@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Vérifier la compatibilité"
+  },
+  "dialog": {
+    "eyebrow": "Catalogue de compatibilité",
+    "title": "Trouver votre cadre ou votre fourche",
+    "close": "Fermer",
+    "tabListLabel": "Sections du catalogue de compatibilité"
+  },
+  "tabs": {
+    "frame": "Compatibilité du cadre",
+    "fork": "Compatibilité de la fourche",
+    "wheelset": "Correspondance de roues"
+  },
+  "search": {
+    "label": "Rechercher",
+    "placeholder": "Rechercher une marque ou un modèle",
+    "yearLabel": "Année du modèle",
+    "yearPlaceholder": "ex. 2024",
+    "submit": "Rechercher",
+    "clear": "Effacer",
+    "searching": "Recherche en cours..."
+  },
+  "states": {
+    "initial": "Saisissez une marque, un modèle ou une année pour rechercher dans le catalogue.",
+    "empty": "Aucun résultat correspondant n'a été trouvé.",
+    "unavailable": "Les données de compatibilité sont temporairement indisponibles. Réessayez.",
+    "noAxleInterfaceStandards": "Aucune norme d'interface d'axe n'a été enregistrée."
+  },
+  "entry": {
+    "series": "Série",
+    "generation": "Génération",
+    "market": "Marché",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Année non précisée",
+    "allYears": "Toutes les années",
+    "axleInterfaceStandards": "Normes d'interface d'axe",
+    "wheelSize": "Taille de roue"
+  },
+  "pagination": {
+    "label": "Résultats de compatibilité",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {page} sur {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Position",
+    "axleType": "Type d'axe",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Avant",
+      "rear": "Arrière"
+    },
+    "axleTypes": {
+      "quickRelease": "Serrage rapide",
+      "thruAxle": "Axe traversant",
+      "boltOn": "Fixation par boulons",
+      "other": "Autre"
+    },
+    "hubOverLocknutDimension": "Entraxe"
+  },
+  "wheelset": {
+    "refineSearch": "Trop de modèles correspondent. Ajoutez une partie du nom de marque ou du modèle.",
+    "noModelOptions": "Aucune paire de cadre et de fourche correspondante n’a été trouvée.",
+    "missingBikeFrame": "Vous ne trouvez pas le cadre de votre vélo ?",
+    "modelLabel": "Modèle et année du vélo",
+    "selectModel": "Sélectionner un modèle",
+    "scopeNotice": "Les résultats comparent uniquement les tailles nominales de roues et interfaces d’axe avant et arrière enregistrées. Les freins, le dégagement des pneus et les autres critères ne sont pas vérifiés.",
+    "searchMinimumLength": "Saisissez au moins deux caractères pour filtrer les modèles.",
+    "incompleteModelOption": "Les spécifications sont incomplètes. Ce modèle ne peut pas encore filtrer les roues."
+  }
+}

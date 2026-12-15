@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Kaupan kategoriat",
+  "children": "Alaluokat",
+  "loading": "Ladataan kategorioita...",
+  "all": "Kaikki",
+  "productFilter": "Tuotesuodatin",
+  "empty": "No shop categories are available yet.",
+  "view": "Näytä",
+  "item": "alaluokka",
+  "items": "alaluokkaa"
+}

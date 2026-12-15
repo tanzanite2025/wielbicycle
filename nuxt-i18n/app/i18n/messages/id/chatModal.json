@@ -1,0 +1,130 @@
+{
+  "actions": {
+    "close": "Tutup obrolan",
+    "collapse": "Ciutkan panel obrolan",
+    "expand": "Luaskan panel obrolan",
+    "closeHistory": "Tutup riwayat penelusuran",
+    "backToWelcome": "Kembali untuk menyambut",
+    "switchToChat": "Beralih ke obrolan",
+    "contactViaWhatsApp": "Hubungi melalui WhatsApp",
+    "whatsapp": "Ada apa",
+    "email": "Surel"
+  },
+  "attachments": {
+    "title": "Tambahkan ke obrolan",
+    "open": "Tambahkan lampiran atau referensi",
+    "photoLibrary": "Kirim gambar telepon",
+    "camera": "Ambil foto",
+    "order": "Kirim pesanan",
+    "product": "Kirim produk"
+  },
+  "productPicker": {
+    "title": "Pilih produk",
+    "description": "Cari produk dan tambahkan ke pesan Anda.",
+    "placeholder": "Cari produk...",
+    "search": "Cari",
+    "searching": "Mencari...",
+    "clear": "Hapus pencarian",
+    "collapse": "Tutup pemilih produk",
+    "empty": "Masukkan nama produk, SKU, atau kata kunci yang akan dicari.",
+    "noResults": "Tidak ada produk yang ditemukan.",
+    "error": "Pencarian produk gagal. Silakan coba lagi.",
+    "send": "Kirim produk",
+    "select": "Pilih produk"
+  },
+  "productDraft": {
+    "selected": "Produk yang dipilih",
+    "remove": "Hapus produk yang dipilih"
+  },
+  "fallback": {
+    "agent": "Petugas layanan pelanggan",
+    "customer": "Pelanggan",
+    "unknown": "Tidak diketahui"
+  },
+  "history": {
+    "title": "Riwayat penelusuran"
+  },
+  "welcome": {
+    "logoAlt": "obrolan dukungan pelanggan",
+    "title": "Halo!",
+    "description": "Ngobrol dengan tim kami, lacak pesanan Anda, atau temukan jawabannya di FAQ kami.",
+    "onlineTeam": "Tim dukungan daring",
+    "onlineSummary": "{count} {agentLabel} online · Tim kami biasanya membalas dalam beberapa menit.",
+    "agentSingular": "petugas layanan pelanggan",
+    "agentPlural": "petugas layanan pelanggan",
+    "startCta": "Mulai — Obrolan, Pesanan & FAQ",
+    "continueCta": "Lanjutkan — Obrolan, Pesanan & FAQ"
+  },
+  "agentSelector": {
+    "online": "Daring",
+    "descriptions": {
+      "tech": "Kompatibilitas, spesifikasi, pengaturan, dan pemecahan masalah",
+      "afterSales": "Pelacakan pesanan, garansi, pengembalian, dan bantuan pasca pembelian",
+      "sales": "Pertanyaan pra-penjualan, harga, dan penawaran",
+      "default": "Ngobrol dengan tim kami untuk bantuan dan bimbingan"
+    }
+  },
+  "agentPanel": {
+    "status": {
+      "online": "Daring",
+      "busy": "Sibuk",
+      "away": "Tidak di tempat",
+      "offline": "Luring"
+    },
+    "conversations": "Percakapan",
+    "emptyConversations": "Belum ada percakapan",
+    "noMessages": "Tidak ada pesan",
+    "refreshConversations": "Segarkan percakapan",
+    "backToList": "Kembali ke daftar percakapan",
+    "messagePlaceholder": "Ketik pesan...",
+    "justNow": "Baru saja"
+  },
+  "tabs": {
+    "chat": "Obrolan",
+    "products": "Produk",
+    "orders": "Pesanan",
+    "test": "Laporan pengujian",
+    "tire": "Ban",
+    "faq": "Pertanyaan umum",
+    "warranty": "Garansi",
+    "member": "Anggota",
+    "calculator": "Kalkulator"
+  },
+  "orders": {
+    "madeToOrder": "Dibuat sesuai pesanan",
+    "stock": "Tersedia",
+    "mixed": "Pemenuhan campuran",
+    "production": "Produksi",
+    "productionStatus": {
+      "notApplicable": "Tidak berlaku",
+      "notStarted": "Menunggu produksi",
+      "started": "Dalam produksi",
+      "completed": "Produksi selesai",
+      "cancelled": "Produksi dibatalkan"
+    },
+    "productionStartedAt": "Produksi dimulai",
+    "productionCompletedAt": "Produksi selesai",
+    "signatureRequired": "Tanda tangan diperlukan pada saat pengiriman",
+    "items": "item",
+    "item": "barang",
+    "loading": "Memuat pesanan...",
+    "empty": "Belum ada pesanan",
+    "confirm": "Konfirmasikan pesanan dengan dukungan"
+  },
+  "transfer": {
+    "title": "Transfer percakapan",
+    "targetAgentLabel": "Agen sasaran *",
+    "targetAgentPlaceholder": "Pilih agen",
+    "noteLabel": "Catatan transfer (opsional)",
+    "notePlaceholder": "Misalnya: pelanggan membutuhkan dukungan teknis...",
+    "cancel": "Batalkan",
+    "transferring": "Mentransfer...",
+    "confirm": "Konfirmasikan transfer",
+    "alertSelectAgent": "Pilih agen untuk mentransfer percakapan ini.",
+    "alertCurrentAgent": "Anda tidak dapat mentransfer percakapan ke agen saat ini.",
+    "alertSuccess": "Percakapan ditransfer ke {agent}.",
+    "alertFailed": "Transfer gagal.",
+    "alertRetry": "Transfer gagal. Silakan coba lagi nanti.",
+    "requestFailed": "Permintaan transfer gagal"
+  }
+}

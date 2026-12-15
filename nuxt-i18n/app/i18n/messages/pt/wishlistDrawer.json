@@ -1,0 +1,16 @@
+{
+  "title": "Lista de desejos",
+  "subtitle": "Os produtos adicionados aos favoritos aparecerão aqui.",
+  "closeAriaLabel": "Fechar favoritos",
+  "loading": "A carregar a lista de desejos...",
+  "productImageAlt": "Imagem do produto",
+  "productFallback": "Produto",
+  "empty": {
+    "title": "Sua lista de favoritos está vazia",
+    "description": "Salve produtos que você gosta para encontrá-los e compartilhá-los rapidamente depois."
+  },
+  "actions": {
+    "shareToChat": "Compartilhar no chat",
+    "remove": "Remover"
+  }
+}

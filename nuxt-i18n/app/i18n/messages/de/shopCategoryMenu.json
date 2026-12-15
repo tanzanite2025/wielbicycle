@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Shop-Kategorien",
+  "children": "Unterkategorien",
+  "loading": "Kategorien werden geladen...",
+  "all": "Alle",
+  "productFilter": "Produktfilter",
+  "empty": "No shop categories are available yet.",
+  "view": "Anzeigen",
+  "item": "Unterkategorie",
+  "items": "Unterkategorien"
+}

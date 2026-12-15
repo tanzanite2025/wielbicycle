@@ -1,0 +1,22 @@
+{
+  "title": "Veelgestelde vragen",
+  "subtitle": "Vind antwoorden op veelgestelde vragen over onze producten en diensten",
+  "ui": {
+    "quickAnswers": "Snelle antwoorden op veelgestelde vragen",
+    "all": "Alles",
+    "viewAll": "Alle FAQ bekijken",
+    "emptySection": "Geen FAQ beschikbaar voor deze sectie.",
+    "pageIntro": "Bekijk veelgestelde vragen en snelle antwoorden over bestellingen, producten en service.",
+    "searchPlaceholder": "FAQ zoeken...",
+    "viewMoreContent": "Meer inhoud bekijken",
+    "noResults": "Geen FAQ gevonden voor \"{query}\"",
+    "loadingAnswers": "Antwoorden laden",
+    "illustrationAlt": "FAQ-afbeelding",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Bronpagina bekijken",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "De antwoorden konden niet worden geladen. Probeer het opnieuw.",
+    "showingSavedAnswers": "De antwoorden konden niet worden bijgewerkt. De laatst geladen antwoorden worden weergegeven."
+  }
+}

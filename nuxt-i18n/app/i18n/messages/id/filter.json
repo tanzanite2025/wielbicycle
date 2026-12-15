@@ -1,0 +1,29 @@
+{
+  "title": "Filter Lanjutan",
+  "priceRange": "Rentang Harga",
+  "stockStatus": "Status Stok",
+  "sortBy": "Urutkan Berdasarkan",
+  "rating": "Penilaian",
+  "inStock": "Tersedia",
+  "preOrder": "Pre-order",
+  "andUp": "& Ke Atas",
+  "reset": "Reset Filter",
+  "sort": {
+    "newest": "Terbaru",
+    "priceLowToHigh": "Harga: Rendah ke Tinggi",
+    "priceHighToLow": "Harga: Tinggi ke Rendah",
+    "popular": "Paling Populer",
+    "rating": "Penilaian Terbaik"
+  },
+  "filters": "Filters",
+  "price": "Price",
+  "resetShort": "Reset",
+  "searchPlaceholder": "Search...",
+  "clearSearch": "Clear search",
+  "categories": "Kategori",
+  "tags": "Tags",
+  "dateRange": "Date Range",
+  "from": "From",
+  "to": "To",
+  "currency": "Currency"
+}

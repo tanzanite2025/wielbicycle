@@ -1,0 +1,22 @@
+{
+  "title": "Usein kysytyt kysymykset",
+  "subtitle": "Löydä vastaukset yleisiin kysymyksiin tuotteistamme ja palveluistamme",
+  "ui": {
+    "quickAnswers": "Nopeat vastaukset yleisiin kysymyksiin",
+    "all": "Kaikki",
+    "viewAll": "Näytä kaikki FAQ:t",
+    "emptySection": "Tälle osiolle ei ole FAQ-sisältöä.",
+    "pageIntro": "Selaa yleisiä kysymyksiä ja nopeita vastauksia tilauksista, tuotteista ja palvelusta.",
+    "searchPlaceholder": "Hae FAQ:sta...",
+    "viewMoreContent": "Näytä lisää sisältöä",
+    "noResults": "Hakua \"{query}\" vastaavia FAQ-tuloksia ei löytynyt",
+    "loadingAnswers": "Ladataan vastauksia",
+    "illustrationAlt": "FAQ-kuvitus",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Näytä lähdesivu",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "Vastauksia ei voitu ladata. Yritä uudelleen.",
+    "showingSavedAnswers": "Vastauksia ei voitu päivittää. Näytetään viimeksi ladatut vastaukset."
+  }
+}

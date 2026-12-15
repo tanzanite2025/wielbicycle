@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Kaikki",
+    "news": "Uutiset",
+    "wheelsbuild": "Kiekon rakentaminen"
+  },
+  "pages": {
+    "all": {
+      "title": "Blogi",
+      "intro": "Uutisia, ilmoituksia ja hyödyllisiä artikkeleita.",
+      "metaTitle": "Blogi"
+    },
+    "news": {
+      "title": "Uutiset",
+      "intro": "Tuotepäivityksiä, ilmoituksia ja lyhyitä oppaita.",
+      "metaTitle": "Blogi · Uutiset"
+    },
+    "wheelsbuild": {
+      "title": "Kiekon rakentaminen",
+      "intro": "Kiekon rakentamisen työvaiheet, tarkistukset ja käytännön vinkit.",
+      "metaTitle": "Blogi · Kiekon rakentaminen"
+    },
+    "detail": {
+      "metaTitle": "Blogi",
+      "metaDescription": "Lue uusin artikkeli."
+    }
+  },
+  "actions": {
+    "readMore": "Lue lisää",
+    "openArticle": "Avaa artikkeli"
+  },
+  "empty": "Artikkeleita ei vielä ole.",
+  "notFound": "Artikkelia ei löytynyt.",
+  "availableInOtherLanguages": "Saatavilla muilla kielillä",
+  "categoryAriaLabel": "Blogin kategoriat"
+}

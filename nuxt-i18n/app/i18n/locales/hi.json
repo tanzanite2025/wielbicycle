@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "खाता साइडबार",
+    "addresses": {
+      "eyebrow": "शिपिंग विवरण",
+      "title": "पता",
+      "boundary": "यह वर्तमान चेकआउट शिपिंग पते को संपादित करता है। एक सतत खाता पता पुस्तिका को बाद में एक बैकएंड स्रोत से कनेक्ट करना चाहिए।",
+      "saveToCheckout": "चेकआउट के लिए उपयोग करें",
+      "saved": "चेकआउट शिपिंग पता अपडेट किया गया",
+      "fields": {
+        "name": "नाम",
+        "phone": "फ़ोन",
+        "address": "पता",
+        "city": "शहर",
+        "state": "राज्य / प्रांत",
+        "zip": "डाक कोड",
+        "country": "देश",
+        "selectStateProvince": "राज्य / प्रांत चुनें",
+        "selectCountryFirst": "पहले देश चुनें",
+        "selectCountry": "देश चुनें"
+      }
+    },
+    "cart": {
+      "eyebrow": "भुगतान करने को तैयार",
+      "title": "गाड़ी"
+    },
+    "actions": {
+      "goShop": "दुकान पर जाओ",
+      "refresh": "ताज़ा करें",
+      "retry": "पुनः प्रयास करें"
+    },
+    "loginPrompt": {
+      "featuresLabel": "खाता सुविधाएँ"
+    },
+    "features": {
+      "points": {
+        "title": "अंक",
+        "desc": "सदस्यता स्तर और अंक संतुलन"
+      },
+      "wishlist": {
+        "title": "इच्छा सूची",
+        "desc": "सहेजे गए उत्पाद और त्वरित ऐड-टू-कार्ट"
+      },
+      "cart": {
+        "title": "गाड़ी",
+        "desc": "उत्पादों की समीक्षा करें और तेजी से चेकआउट करें"
+      },
+      "addresses": {
+        "title": "पते",
+        "desc": "चेकआउट के लिए शिपिंग विवरण तैयार करें"
+      }
+    },
+    "points": {
+      "currentLevel": "वर्तमान स्तर",
+      "progress": "प्रगति",
+      "viewFull": "पूर्ण सदस्यता केंद्र",
+      "unit": "अंक",
+      "progressAriaLabel": "सदस्यता स्तर की प्रगति",
+      "discountRate": "छूट दर"
+    },
+    "kicker": "खाता हब",
+    "guestTitle": "जारी रखने के लिए साइन इन करें",
+    "memberSubtitle": "पॉइंट, इच्छा सूची, कार्ट और चेकआउट विवरण यहां समूहीकृत किए गए हैं।",
+    "guestSubtitle": "यह डॉक शॉर्टकट आपका निजी खाता क्षेत्र खोलता है।",
+    "summary": {
+      "ariaLabel": "खाता सारांश",
+      "saved": "सहेजा गया",
+      "cart": "गाड़ी"
+    },
+    "tabs": {
+      "ariaLabel": "खाता अनुभाग",
+      "referral": "किसी मित्र का संदर्भ लें"
+    },
+    "memberTitle": "मेरा खाता",
+    "referral": {
+      "loading": "आपका रेफरल केंद्र लोड हो रहा है...",
+      "kicker": "किसी मित्र का संदर्भ लें",
+      "title": "अपना रेफरल कोड साझा करें",
+      "description": "अपना अद्वितीय कोड मित्रों के साथ साझा करें. पंजीकरण अंक नए खाते के नियमित अंक शेष में जोड़े जाते हैं।",
+      "yourCode": "आपका रेफरल कोड",
+      "codeGeneratedNote": "इस खाते के लिए आपका अद्वितीय रेफरल कोड स्वचालित रूप से उत्पन्न होता है। पंजीकरण अंक आपके नियमित अंक शेष में जोड़े जाते हैं और अलग से ट्रैक नहीं किए जाते हैं।",
+      "copy": "रेफरल लिंक कॉपी करें",
+      "share": "किसी मित्र को आमंत्रित करें",
+      "invitationLink": "आपका आमंत्रण लिंक",
+      "copyFailed": "किसी मित्र को भेजने के लिए ऊपर दिए गए आमंत्रण लिंक को चुनें और कॉपी करें।",
+      "copied": "रेफ़रल लिंक कॉपी किया गया",
+      "invited": "आमंत्रित",
+      "successful": "सफल",
+      "pendingPoints": "लंबित सन्दर्भदाता पुरस्कार",
+      "settledPoints": "तय किया गया रेफरर इनाम",
+      "registrationPointsRule": "{points} अंक पंजीकरण के तुरंत बाद एक नए खाते में जमा कर दिए जाते हैं और नियमित अंक बने रहते हैं।",
+      "ruleSummary": "{days} दिनों की प्रतीक्षा अवधि समाप्त होने और ऑर्डर डिलीवर होने पर आपको {points} अंक मिलेंगे।",
+      "ruleFallback": "पुरस्कार वर्तमान रेफरल कार्यक्रम नियमों का पालन करते हैं।",
+      "historyKicker": "गतिविधि",
+      "historyTitle": "रेफरल इतिहास",
+      "empty": "आपका पहला रेफरल यहां दिखाई देगा.",
+      "newCustomer": "नया ग्राहक",
+      "disabledTitle": "रेफरल सेंटर रुका हुआ है",
+      "disabledDescription": "यह प्रोग्राम अभी उपलब्ध नहीं है. आपका खाता और अंक अपरिवर्तित रहेंगे।",
+      "signInTitle": "अपना रेफरल कोड देखने के लिए साइन इन करें",
+      "signInDescription": "साइन इन करने के बाद आपका रेफरल कोड और शेयरिंग लिंक उपलब्ध है।",
+      "signIn": "साइन इन करें",
+      "loadFailed": "रेफ़रल डेटा लोड नहीं किया जा सका.",
+      "awaitingOrder": "पहले ऑर्डर का इंतजार है",
+      "status": {
+        "pending": "लंबित",
+        "ordered": "आदेश का भुगतान किया गया",
+        "vesting": "ठंडा होना",
+        "settled": "बसे",
+        "expired": "समाप्त हो गया",
+        "revoked": "निरस्त किया गया",
+        "reversed": "उलटा"
+      },
+      "summaryLabel": "रेफ़रल सारांश"
+    },
+    "wishlist": {
+      "eyebrow": "सहेजे गए उत्पाद",
+      "title": "इच्छा सूची",
+      "addAll": "सभी जोड़ें",
+      "addToCart": "कार्ट में जोड़ें",
+      "missingProduct": "इस सहेजे गए उत्पाद को कार्ट में जोड़ने से पहले उत्पाद डेटा की आवश्यकता होती है।",
+      "added": "कार्ट में जोड़ा गया",
+      "addedAll": "इच्छा सूची उत्पाद कार्ट में जोड़े गए"
+    },
+    "orders": {
+      "eyebrow": "खरीद इतिहास",
+      "title": "मेरे आदेश",
+      "loading": "ऑर्डर लोड हो रहे हैं...",
+      "emptyTitle": "अभी तक कोई आदेश नहीं",
+      "emptyDescription": "पूरी की गई खरीदारी उनके डिलीवरी विवरण के साथ यहां दिखाई देगी।",
+      "item": "आइटम",
+      "items": "आइटम",
+      "loadingDetail": "ऑर्डर विवरण लोड हो रहा है...",
+      "shippingAddress": "शिपिंग पता",
+      "delivery": "डिलिवरी",
+      "product": "उत्पाद",
+      "tracking": "ट्रैकिंग",
+      "loadingTracking": "लोड हो रहा है...",
+      "viewTracking": "अपडेट देखें",
+      "trackingUpdate": "ट्रैकिंग अद्यतन",
+      "afterSales": "बिक्री के बाद समर्थन",
+      "loadingAfterSales": "लोड हो रहा है...",
+      "refreshAfterSales": "ताज़ा करें",
+      "resolution": "संकल्प",
+      "returnTracking": "वापसी ट्रैकिंग",
+      "afterSalesItem": "वस्तु",
+      "quantity": "मात्रा",
+      "reason": "कारण",
+      "description": "विवरण",
+      "submitting": "सबमिट किया जा रहा है...",
+      "submitRequest": "अनुरोध सबमिट करें",
+      "cancelling": "रद्द किया जा रहा है...",
+      "cancel": "ऑर्डर रद्द करें",
+      "previous": "पिछला पृष्ठ",
+      "next": "अगला पेज",
+      "loadFailed": "ऑर्डर लोड नहीं किये जा सके.",
+      "detailFailed": "ऑर्डर विवरण लोड नहीं किया जा सका.",
+      "afterSalesLoadFailed": "बिक्री के बाद के अनुरोध लोड नहीं किए जा सके.",
+      "afterSalesSubmitFailed": "बिक्री के बाद का अनुरोध सबमिट नहीं किया जा सका.",
+      "trackingFailed": "ट्रैकिंग अपडेट अभी उपलब्ध नहीं हैं.",
+      "cancelConfirm": "यह आदेश रद्द करें?",
+      "cancelFailed": "यह आदेश रद्द नहीं किया जा सका.",
+      "status": {
+        "pending": "लंबित"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "पंजीकरण करें",
+    "loginTitle": "लॉगिन",
+    "username": "उपयोगकर्ता नाम",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "registering": "पंजीकरण हो रहा है...",
+    "loggingIn": "लॉगिन हो रहा है...",
+    "alreadyHaveAccount": "पहले से खाता है?",
+    "dontHaveAccount": "खाता नहीं है?",
+    "usernameOrEmail": "उपयोगकर्ता नाम या ईमेल",
+    "rememberMe": "मुझे याद रखें",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "हम आपकी गोपनीयता को गंभीरता से लेते हैं। सभी कनेक्शन एन्क्रिप्टेड हैं और आपका डेटा आपका ही रहता है।",
+    "intro": {
+      "login": "पुनः स्वागत है! साइन इन करने के लिए एक विधि चुनें:",
+      "register": "कुछ ही सेकंड में खाता बनाएं:"
+    },
+    "divider": {
+      "email": "या ईमेल के साथ"
+    },
+    "fields": {
+      "username": "उपयोगकर्ता नाम",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "referralCode": "रेफरल कोड (वैकल्पिक)",
+      "referralCodePlaceholder": "किसी मित्र का रेफ़रल कोड दर्ज करें",
+      "referralCodeHint": "जब आप पंजीकरण के बाद साइन इन करते हैं तो कोड लागू होता है।",
+      "rememberMe": "मुझे याद करो"
+    },
+    "actions": {
+      "close": "साइन-इन संवाद बंद करें",
+      "signIn": "साइन इन करें",
+      "signUp": "साइन अप करें",
+      "signingIn": "साइन इन किया जा रहा है...",
+      "signingUp": "साइन अप किया जा रहा है...",
+      "continueWithGoogle": "Google के साथ जारी रखें"
+    },
+    "switch": {
+      "noAccount": "कोई खाता नहीं है?",
+      "hasAccount": "क्या आपके पास पहले से ही एक खाता है?",
+      "signUpHere": "यहां साइन अप करें",
+      "signInHere": "यहां साइन इन करें"
+    },
+    "completion": {
+      "loginTitle": "साइन इन किया गया",
+      "loginMessage": "आपका खाता डेटा समन्वयित कर दिया गया है. जारी रखने के लिए नीचे क्लिक करें.",
+      "googleLoginMessage": "आपका Google खाता साइन इन है और आपका डेटा सिंक हो गया है।",
+      "loginCta": "ठीक है, वापस आ जाओ",
+      "registerTitle": "खाता बनाया गया",
+      "registerMessage": "आपका अकाउंट बन गया है. साइन इन करने और वापस लौटने के लिए नीचे क्लिक करें।",
+      "registerCta": "अभी साइन इन करें"
+    },
+    "validation": {
+      "invalidEmail": "कृपया एक वैध ईमेल पता दर्ज करें.",
+      "passwordMin": "पासवर्ड कम से कम 8 अक्षर का होना चाहिए.",
+      "passwordUppercase": "पासवर्ड में कम से कम एक बड़ा अक्षर शामिल होना चाहिए."
+    },
+    "errors": {
+      "loginFailed": "लॉगिन विफल. कृपया पुन: प्रयास करें।",
+      "registrationFailed": "पंजीकरण विफल रहा. कृपया पुन: प्रयास करें।",
+      "googleLoginFailed": "Google साइन-इन विफल रहा. कृपया पुन: प्रयास करें।",
+      "googleInitFailed": "Google साइन-इन प्रारंभ नहीं किया जा सका. कृपया पुन: प्रयास करें।"
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "सभी",
+      "news": "समाचार",
+      "wheelsbuild": "पहिया निर्माण"
+    },
+    "pages": {
+      "all": {
+        "title": "ब्लॉग",
+        "intro": "अपडेट, घोषणाएँ और उपयोगी लेख।",
+        "metaTitle": "ब्लॉग"
+      },
+      "news": {
+        "title": "समाचार",
+        "intro": "उत्पाद अपडेट, घोषणाएँ और संक्षिप्त मार्गदर्शिकाएँ।",
+        "metaTitle": "ब्लॉग · समाचार"
+      },
+      "wheelsbuild": {
+        "title": "पहिया निर्माण",
+        "intro": "पहिया बनाने की प्रक्रिया, जाँच और उपयोगी सुझाव।",
+        "metaTitle": "ब्लॉग · पहिया निर्माण"
+      },
+      "detail": {
+        "metaTitle": "ब्लॉग",
+        "metaDescription": "नवीनतम लेख पढ़ें।"
+      }
+    },
+    "actions": {
+      "readMore": "और पढ़ें",
+      "openArticle": "लेख खोलें"
+    },
+    "empty": "अभी कोई लेख नहीं है।",
+    "notFound": "लेख नहीं मिला।",
+    "availableInOtherLanguages": "अन्य भाषाओं में उपलब्ध",
+    "categoryAriaLabel": "ब्लॉग श्रेणियाँ"
+  },
+  "breadcrumbs": {
+    "home": "मुखपृष्ठ",
+    "guides": "मार्गदर्शिकाएँ",
+    "blog": "ब्लॉग",
+    "pageSections": "पृष्ठ अनुभाग",
+    "label": "नेविगेशन पथ",
+    "siteSections": "साइट अनुभाग"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "शॉपिंग कार्ट",
+    "title": "कार्ट",
+    "closeAriaLabel": "कार्ट बंद करें",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "विशलिस्ट में जोड़ें",
+      "remove": "हटाएं",
+      "continueShopping": "खरीदारी जारी रखें",
+      "checkout": "चेकआउट करें"
+    },
+    "empty": {
+      "title": "आपका कार्ट खाली है",
+      "description": "शुरू करने के लिए कुछ उत्पाद जोड़ें!"
+    },
+    "summary": {
+      "subtotal": "उप-योग",
+      "shipping": "शिपिंग",
+      "calculatedAtCheckout": "चेकआउट पर गणना होगी",
+      "tax": "कर",
+      "estimatedTotal": "अनुमानित कुल",
+      "finalShippingNote": "गंतव्य चुनने के बाद अंतिम शिपिंग backend quote से तय होगी।"
+    },
+    "loading": "कार्ट लोड हो रहा है..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "चैट बंद करें",
+      "collapse": "चैट पैनल को संक्षिप्त करें",
+      "expand": "चैट पैनल का विस्तार करें",
+      "closeHistory": "ब्राउज़िंग इतिहास बंद करें",
+      "backToWelcome": "स्वागत के लिए वापस",
+      "switchToChat": "चैट पर स्विच करें",
+      "contactViaWhatsApp": "व्हाट्सएप के माध्यम से संपर्क करें",
+      "whatsapp": "व्हाट्सएप",
+      "email": "ईमेल"
+    },
+    "attachments": {
+      "title": "चैट में जोड़ें",
+      "open": "अनुलग्नक या संदर्भ जोड़ें",
+      "photoLibrary": "फ़ोन छवि भेजें",
+      "camera": "फ़ोटो लें",
+      "order": "आदेश भेजें",
+      "product": "उत्पाद भेजें"
+    },
+    "productPicker": {
+      "title": "एक उत्पाद चुनें",
+      "description": "कोई उत्पाद खोजें और उसे अपने संदेश में जोड़ें।",
+      "placeholder": "उत्पाद खोजें...",
+      "search": "खोजें",
+      "searching": "खोज रहे हैं...",
+      "clear": "स्पष्ट खोज",
+      "collapse": "उत्पाद चयनकर्ता बंद करें",
+      "empty": "खोजने के लिए उत्पाद का नाम, SKU या कीवर्ड दर्ज करें।",
+      "noResults": "कोई उत्पाद नहीं मिला.",
+      "error": "उत्पाद खोज विफल रही. कृपया पुन: प्रयास करें।",
+      "send": "उत्पाद भेजें",
+      "select": "उत्पाद चुनें"
+    },
+    "productDraft": {
+      "selected": "चयनित उत्पाद",
+      "remove": "चयनित उत्पाद हटाएँ"
+    },
+    "fallback": {
+      "agent": "एजेंट",
+      "customer": "ग्राहक",
+      "unknown": "अज्ञात"
+    },
+    "history": {
+      "title": "ब्राउज़िंग इतिहास"
+    },
+    "welcome": {
+      "logoAlt": "ग्राहक सहायता चैट",
+      "title": "नमस्ते!",
+      "description": "हमारी टीम के साथ चैट करें, अपने ऑर्डर ट्रैक करें, या हमारे FAQ में उत्तर खोजें।",
+      "onlineTeam": "ऑनलाइन सहायता टीम",
+      "onlineSummary": "{count} {agentLabel} ऑनलाइन · हमारी टीम आमतौर पर कुछ ही मिनटों में जवाब देती है।",
+      "agentSingular": "एजेंट",
+      "agentPlural": "एजेंट",
+      "startCta": "प्रारंभ - चैट, ऑर्डर और अक्सर पूछे जाने वाले प्रश्न",
+      "continueCta": "जारी रखें - चैट, ऑर्डर और अक्सर पूछे जाने वाले प्रश्न"
+    },
+    "agentSelector": {
+      "online": "ऑनलाइन",
+      "descriptions": {
+        "tech": "संगतता, विशिष्टताएँ, सेटअप और समस्या निवारण",
+        "afterSales": "ऑर्डर ट्रैकिंग, वारंटी, रिटर्न और खरीदारी के बाद सहायता",
+        "sales": "बिक्री-पूर्व प्रश्न, मूल्य निर्धारण और उद्धरण",
+        "default": "सहायता और मार्गदर्शन के लिए हमारी टीम से चैट करें"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "ऑनलाइन",
+        "busy": "व्यस्त",
+        "away": "अनुपस्थित",
+        "offline": "ऑफ़लाइन"
+      },
+      "conversations": "बातचीत",
+      "emptyConversations": "अभी तक कोई बातचीत नहीं",
+      "noMessages": "कोई संदेश नहीं",
+      "refreshConversations": "बातचीत ताज़ा करें",
+      "backToList": "वार्तालाप सूची पर वापस जाएँ",
+      "messagePlaceholder": "एक संदेश टाइप करें...",
+      "justNow": "अभी अभी"
+    },
+    "tabs": {
+      "chat": "बातचीत",
+      "products": "उत्पाद",
+      "orders": "आदेश",
+      "test": "परीक्षण रिपोर्ट",
+      "tire": "टायर",
+      "faq": "अक्सर पूछे जाने वाले प्रश्न",
+      "warranty": "वारंटी",
+      "member": "सदस्य",
+      "calculator": "कैलकुलेटर"
+    },
+    "orders": {
+      "madeToOrder": "ऑर्डर पर बनाया गया",
+      "stock": "स्टॉक में",
+      "mixed": "मिश्रित पूर्ति",
+      "production": "उत्पादन",
+      "productionStatus": {
+        "notApplicable": "लागू नहीं",
+        "notStarted": "उत्पादन की प्रतीक्षा है",
+        "started": "उत्पादन में",
+        "completed": "उत्पादन पूरा हुआ",
+        "cancelled": "उत्पादन रद्द कर दिया गया"
+      },
+      "productionStartedAt": "उत्पादन शुरू हुआ",
+      "productionCompletedAt": "उत्पादन पूरा हुआ",
+      "signatureRequired": "डिलीवरी के समय हस्ताक्षर आवश्यक है",
+      "items": "आइटम",
+      "item": "आइटम",
+      "loading": "ऑर्डर लोड हो रहे हैं...",
+      "empty": "अभी तक कोई आदेश नहीं",
+      "confirm": "समर्थन के साथ आदेश की पुष्टि करें"
+    },
+    "transfer": {
+      "title": "बातचीत स्थानांतरित करें",
+      "targetAgentLabel": "लक्ष्य एजेंट*",
+      "targetAgentPlaceholder": "एक एजेंट चुनें",
+      "noteLabel": "स्थानांतरण नोट (वैकल्पिक)",
+      "notePlaceholder": "उदाहरण के लिए: ग्राहक को तकनीकी सहायता की आवश्यकता है...",
+      "cancel": "रद्द करें",
+      "transferring": "स्थानांतरित किया जा रहा है...",
+      "confirm": "स्थानांतरण की पुष्टि करें",
+      "alertSelectAgent": "इस वार्तालाप को स्थानांतरित करने के लिए एक एजेंट का चयन करें।",
+      "alertCurrentAgent": "आप वार्तालाप को वर्तमान एजेंट को स्थानांतरित नहीं कर सकते.",
+      "alertSuccess": "बातचीत {agent} पर स्थानांतरित कर दी गई।",
+      "alertFailed": "स्थानांतरण विफल रहा.",
+      "alertRetry": "स्थानांतरण विफल रहा. कृपया बाद में पुन: प्रयास करें।",
+      "requestFailed": "स्थानांतरण अनुरोध विफल रहा"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "इस पते के लिए अभी कर की गणना नहीं हो सकी। कृपया बाद में फिर कोशिश करें या सहायता टीम से संपर्क करें।"
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "राज्य या प्रांत चुनें"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "फ़ोन के ब्राउज़र में खोलें",
+      "description": "अगर साइन इन या भुगतान में समस्या हो, तो ऐप के मेन्यू से यह पेज फ़ोन के ब्राउज़र में खोलें या नीचे दिया गया लिंक कॉपी करें।",
+      "linkLabel": "मौजूदा पेज का लिंक",
+      "copyLink": "लिंक कॉपी करें",
+      "copied": "लिंक कॉपी हो गया",
+      "copyFailed": "अपने आप कॉपी नहीं हो सका। ऊपर दिए गए लिंक को चुनकर मैन्युअल रूप से कॉपी करें।",
+      "dismiss": "ब्राउज़र का संदेश बंद करें"
+    },
+    "close": "Close",
+    "share": "साझा करें",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "लोड हो रहा है...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "सोशल मीडिया लिंक"
+  },
+  "company": {
+    "nav": {
+      "about": "हमारे बारे में",
+      "aboutPage": "कंपनी परिचय",
+      "ourStory": "हमारी कहानी",
+      "globalPartners": "वैश्विक साझेदार",
+      "oemOdm": "OEM और ODM निर्माण",
+      "certificates": "प्रमाणपत्र",
+      "membershipPoints": "सदस्यता और अंक",
+      "pictureWarehouse": "चित्र संग्रह",
+      "contact": "संपर्क करें",
+      "aboutWebsite": "मैं और यह वेबसाइट"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "उपयोगकर्ता केंद्र",
+    "openSidebar": "साइडबार खोलें",
+    "menu": "मेनू",
+    "chat": "चैट",
+    "quickBuy": "त्वरित खरीद",
+    "quick": "त्वरित",
+    "openCart": "कार्ट खोलें",
+    "cart": "कार्ट",
+    "openWishlist": "विशलिस्ट खोलें",
+    "saved": "सहेजे"
+  },
+  "faq": {
+    "title": "अक्सर पूछे जाने वाले प्रश्न",
+    "subtitle": "हमारे उत्पादों और सेवाओं के बारे में सामान्य प्रश्नों के उत्तर खोजें",
+    "ui": {
+      "quickAnswers": "सामान्य प्रश्नों के त्वरित उत्तर",
+      "all": "सभी",
+      "viewAll": "सभी FAQ देखें",
+      "emptySection": "इस अनुभाग के लिए कोई FAQ उपलब्ध नहीं है।",
+      "pageIntro": "ऑर्डर, उत्पाद और सेवा के बारे में सामान्य प्रश्न और त्वरित उत्तर देखें।",
+      "searchPlaceholder": "FAQ खोजें...",
+      "viewMoreContent": "और सामग्री देखें",
+      "noResults": "\"{query}\" से मेल खाने वाला कोई FAQ नहीं मिला",
+      "loadingAnswers": "उत्तर लोड हो रहे हैं",
+      "illustrationAlt": "FAQ चित्र",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "स्रोत पृष्ठ देखें",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "उत्तर लोड नहीं हो सके। कृपया फिर प्रयास करें।",
+      "showingSavedAnswers": "उत्तर अपडेट नहीं हो सके। पिछली बार लोड किए गए उत्तर दिखाए जा रहे हैं।"
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "इस पृष्ठ और आपके रोज़ाना उपयोग किए जाने वाले टूल को बेहतर बनाने में हमारी मदद करें।",
+    "empty": "इस पृष्ठ के लिए अभी तक कोई प्रतिक्रिया नहीं मिली है।",
+    "formIntro": "अपनी राय साझा करें या इस पृष्ठ की किसी समस्या की रिपोर्ट करें।",
+    "messageLabel": "संदेश",
+    "messagePlaceholder": "बताएँ कि क्या अच्छा रहा या क्या समस्या हुई…",
+    "optionalName": "आपका नाम (वैकल्पिक)",
+    "namePlaceholder": "अपना नाम दर्ज करें (वैकल्पिक)",
+    "optionalEmail": "आपका ईमेल (वैकल्पिक, सार्वजनिक नहीं)",
+    "emailPlaceholder": "केवल आगे संपर्क करने के लिए उपयोग होगा, इसे सार्वजनिक नहीं किया जाएगा।",
+    "submit": "प्रतिक्रिया भेजें",
+    "loading": "प्रतिक्रिया लोड हो रही है…",
+    "loginRequired": "प्रतिक्रिया देने के लिए कृपया साइन इन करें।",
+    "loginCta": "साइन इन करें या खाता बनाएँ",
+    "liveChatCta": "लाइव चैट खोलें",
+    "searchLabel": "प्रतिक्रिया खोजें",
+    "searchPlaceholder": "इस पृष्ठ की टिप्पणियाँ छाँटने के लिए लिखें…",
+    "anonymous": "सदस्य",
+    "submitting": "भेजा जा रहा है…",
+    "defaultTitle": "अपनी प्रतिक्रिया साझा करें",
+    "storeReply": "स्टोर का जवाब",
+    "required": "भेजने से पहले अपनी प्रतिक्रिया लिखें।",
+    "submitFailed": "प्रतिक्रिया नहीं भेजी जा सकी। कृपया फिर से प्रयास करें।",
+    "pendingMessage": "प्रतिक्रिया भेज दी गई है। समीक्षा के बाद यह दिखाई देगी।",
+    "checkingEligibility": "साइन-इन स्थिति जाँची जा रही है…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "उन्नत फ़िल्टर",
+    "priceRange": "मूल्य सीमा",
+    "stockStatus": "स्टॉक स्थिति",
+    "sortBy": "इसके अनुसार क्रमबद्ध करें",
+    "rating": "रेटिंग",
+    "inStock": "स्टॉक में",
+    "preOrder": "प्री-ऑर्डर",
+    "andUp": "और ऊपर",
+    "reset": "फ़िल्टर रीसेट करें",
+    "sort": {
+      "newest": "नवीनतम",
+      "priceLowToHigh": "मूल्य: कम से अधिक",
+      "priceHighToLow": "मूल्य: अधिक से कम",
+      "popular": "सबसे लोकप्रिय",
+      "rating": "सर्वश्रेष्ठ रेटिंग"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "श्रेणियाँ",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "अनुकूलता जांचें"
+    },
+    "dialog": {
+      "eyebrow": "अनुकूलता कैटलॉग",
+      "title": "अपना फ्रेम या फोर्क खोजें",
+      "close": "बंद करें",
+      "tabListLabel": "अनुकूलता कैटलॉग अनुभाग"
+    },
+    "tabs": {
+      "frame": "फ्रेम अनुकूलता",
+      "fork": "फोर्क अनुकूलता",
+      "wheelset": "व्हीलसेट मिलान"
+    },
+    "search": {
+      "label": "खोजें",
+      "placeholder": "ब्रांड या मॉडल से खोजें",
+      "yearLabel": "मॉडल वर्ष",
+      "yearPlaceholder": "उदाहरण: 2024",
+      "submit": "खोजें",
+      "clear": "साफ़ करें",
+      "searching": "खोज जारी है..."
+    },
+    "states": {
+      "initial": "कैटलॉग खोजने के लिए ब्रांड, मॉडल या वर्ष दर्ज करें।",
+      "empty": "कोई मिलान रिकॉर्ड नहीं मिला।",
+      "unavailable": "अनुकूलता डेटा अस्थायी रूप से उपलब्ध नहीं है। कृपया फिर प्रयास करें।",
+      "noAxleInterfaceStandards": "एक्सल इंटरफ़ेस के कोई मानक दर्ज नहीं हैं।"
+    },
+    "entry": {
+      "series": "सीरीज़",
+      "generation": "पीढ़ी",
+      "market": "बाज़ार",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "वर्ष निर्दिष्ट नहीं है",
+      "allYears": "सभी वर्ष",
+      "axleInterfaceStandards": "एक्सल इंटरफ़ेस मानक",
+      "wheelSize": "पहिए का आकार"
+    },
+    "pagination": {
+      "label": "अनुकूलता परिणाम",
+      "previous": "पिछला पृष्ठ",
+      "next": "अगला पृष्ठ",
+      "page": "{totalPages} में से पृष्ठ {page}"
+    },
+    "axleInterface": {
+      "position": "स्थिति",
+      "axleType": "एक्सल प्रकार",
+      "millimetres": "मिमी",
+      "positions": {
+        "front": "आगे",
+        "rear": "पीछे"
+      },
+      "axleTypes": {
+        "quickRelease": "क्विक रिलीज़",
+        "thruAxle": "थ्रू-एक्सल",
+        "boltOn": "बोल्ट-ऑन",
+        "other": "अन्य"
+      },
+      "hubOverLocknutDimension": "एक्सल स्पेसिंग"
+    },
+    "wheelset": {
+      "refineSearch": "बहुत से मॉडल मिले। ब्रांड या मॉडल नाम का अधिक हिस्सा जोड़ें।",
+      "noModelOptions": "मेल खाता हुआ फ्रेम और फोर्क नहीं मिला।",
+      "missingBikeFrame": "क्या आपको अपनी बाइक का फ्रेम नहीं मिला?",
+      "modelLabel": "बाइक मॉडल और मॉडल वर्ष",
+      "selectModel": "मॉडल चुनें",
+      "scopeNotice": "परिणाम केवल दर्ज किए गए आगे और पीछे के पहिया आकार तथा एक्सल इंटरफ़ेस का मिलान करते हैं। ब्रेक, टायर क्लीयरेंस और अन्य संगतता शर्तें जाँची नहीं जातीं।",
+      "searchMinimumLength": "मॉडल फ़िल्टर करने के लिए कम से कम दो अक्षर दर्ज करें।",
+      "incompleteModelOption": "जानकारी अधूरी है, इसलिए यह मॉडल अभी व्हीलसेट फ़िल्टर नहीं कर सकता।"
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "तकनीक",
+      "products": "उत्पाद",
+      "support": "सहायता",
+      "company": "कंपनी",
+      "resources": "संसाधन",
+      "siteOverview": "वेबसाइट के बारे में",
+      "policies": "नीतियाँ"
+    },
+    "links": {
+      "shop": "दुकान",
+      "aboutTools": "उपकरणों के बारे में",
+      "tireSizeCharts": "टायर मार्गदर्शिका",
+      "blog": "ब्लॉग",
+      "technicalDocs": "तकनीकी दस्तावेज़",
+      "wheelsetBuyersGuide": "व्हीलसेट मार्गदर्शिका",
+      "about": "हमारे बारे में",
+      "aboutUs": "हमारे बारे में",
+      "contact": "संपर्क करें",
+      "contactUs": "संपर्क करें",
+      "ourStory": "हमारी कहानी",
+      "globalPartners": "वैश्विक साझेदार",
+      "oemOdm": "OEM और ODM निर्माण",
+      "certificates": "प्रमाणपत्र",
+      "membershipPoints": "सदस्यता और अंक",
+      "pictureWarehouse": "चित्र संग्रह",
+      "meThisWebsite": "मैं और यह वेबसाइट",
+      "whyThisName": "यह नाम क्यों",
+      "workbenchFeed": "कार्यशाला की खबरें"
+    },
+    "brand": {
+      "line1": "Top Sports Co., Limited. का एक ब्रांड।",
+      "line2": "इकाई 1602, 16वीं मंज़िल, Lucky Centre,",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "हांगकांग।",
+      "hkLabel": "हांगकांग:",
+      "xmLabel": "श्यामेन:"
+    },
+    "support": {
+      "allFaqs": "अक्सर पूछे जाने वाले प्रश्न",
+      "payment": "भुगतान",
+      "afterSales": "बिक्री के बाद की सेवा",
+      "warranty": "वारंटी",
+      "productFeedback": "उत्पाद पर प्रतिक्रिया",
+      "spokecalculator": "स्पोक कैलकुलेटर"
+    },
+    "subscription": {
+      "label": "नए उत्पादों और ब्लॉग अपडेट की सदस्यता लें",
+      "placeholder": "अपना ईमेल दर्ज करें",
+      "emailLabel": "ईमेल पता",
+      "button": "सदस्यता लें",
+      "loading": "सदस्यता ली जा रही है…",
+      "success": "सदस्यता सफल हुई। कृपया अपने ईमेल से पुष्टि करें।",
+      "invalidEmail": "कृपया मान्य ईमेल पता दर्ज करें।",
+      "failed": "सदस्यता नहीं हो सकी। कृपया बाद में फिर प्रयास करें।",
+      "verificationUnavailable": "सत्यापन उपलब्ध नहीं है। कृपया बाद में फिर प्रयास करें।",
+      "verificationFailed": "सत्यापन विफल हुआ। कृपया फिर प्रयास करें।",
+      "verificationExpired": "सत्यापन की अवधि समाप्त हो गई। कृपया फिर प्रयास करें।"
+    },
+    "accessibility": {
+      "navigation": "पादलेख नेविगेशन",
+      "scrollLeft": "पादलेख नेविगेशन को बाएँ स्क्रॉल करें",
+      "scrollRight": "पादलेख नेविगेशन को दाएँ स्क्रॉल करें",
+      "paymentMethods": "स्वीकृत भुगतान विधियाँ",
+      "sslSecure": "सुरक्षित SSL कनेक्शन",
+      "cardPayment": "कार्ड से भुगतान"
+    },
+    "categories": {
+      "wheelset": "प्रमुख उत्पाद",
+      "wheelComponents": "घटक और सहायक उपकरण",
+      "tire": "टायर",
+      "spokeRepairKits": "स्पोक मरम्मत किट",
+      "carbonRim": "कार्बन रिम"
+    },
+    "securityNotice": "सभी पेज SSL एन्क्रिप्शन के साथ HTTPS का उपयोग करते हैं। भुगतान सुरक्षित रूप से संसाधित होते हैं; कार्ड की जानकारी संग्रहीत नहीं की जाती।"
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "मेन्यू लोड हो रहा है…",
+      "loadFailed": "मेन्यू लोड नहीं हो सका। कृपया फिर से प्रयास करें।"
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "मोबाइल का मुख्य मेनू",
+      "previousCategories": "पिछली श्रेणियाँ",
+      "nextCategories": "अगली श्रेणियाँ",
+      "sections": {
+        "products": "दुकान",
+        "technology": "तकनीक",
+        "resources": "संसाधन",
+        "support": "सहायता",
+        "company": "कंपनी",
+        "guides": "मार्गदर्शिकाएँ"
+      }
+    },
+    "searchHint": {
+      "title": "उत्पाद और FAQ खोजें",
+      "body": "उत्पाद, FAQ और अधिक खोजने के लिए क्लिक करें।"
+    },
+    "languagePicker": {
+      "title": "भाषा",
+      "trigger": "भाषा बदलें",
+      "close": "भाषा चयन बंद करें",
+      "optionsLabel": "भाषा चुनें"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "सामग्री खोज नेविगेशन",
+      "optionsLabel": "एक गंतव्य चुनें",
+      "trigger": "खोज विकल्प खोलें",
+      "triggerBody": "उत्पाद, अक्सर पूछे जाने वाले प्रश्न, पृष्ठ या ब्लॉग चुनें।",
+      "afterSalesTitle": "बिक्री के बाद सहायता",
+      "afterSalesDescription": "रिटर्न, वारंटी और बिक्री के बाद की सेवा की जानकारी देखें।",
+      "afterSalesAction": "विवरण देखें",
+      "contactSupportPrompt": "खरीदारी से जुड़ा कोई सवाल है? हमसे संपर्क करें।",
+      "contactSupportAction": "सहायता से संपर्क करें",
+      "quickLinks": {
+        "warrantyTitle": "वारंटी नीति",
+        "companyTitle": "हमारे बारे में",
+        "wheelBuildingTitle": "व्हील निर्माण और गुणवत्ता जांच",
+        "spokeCalculatorTitle": "स्पोक लंबाई कैलकुलेटर",
+        "viewAction": "देखें",
+        "calculateAction": "गणना करें"
+      },
+      "options": {
+        "products": "उत्पाद",
+        "faq": "अक्सर पूछे जाने वाले प्रश्न",
+        "pages": "पृष्ठ",
+        "blog": "ब्लॉग",
+        "productsDescription": "श्रेणियाँ देखें या आकार, राइडिंग शैली और अनुकूलता के अनुसार फ़िल्टर करें।",
+        "faqDescription": "सामान्य प्रश्नों के उत्तर खोजें।",
+        "pagesDescription": "शीर्षक, कीवर्ड या URL से पृष्ठ खोजें।",
+        "blogDescription": "ब्लॉग लेख और विषय देखें।"
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "दुकान",
+      "items": {
+        "0": {
+          "label": "दुकान श्रेणी A"
+        },
+        "1": {
+          "label": "दुकान श्रेणी B"
+        },
+        "2": {
+          "label": "दुकान श्रेणी C"
+        }
+      }
+    },
+    "support": {
+      "label": "सहायता",
+      "items": {
+        "0": {
+          "label": "अक्सर पूछे जाने वाले प्रश्न"
+        },
+        "1": {
+          "label": "हमसे संपर्क करें"
+        },
+        "2": {
+          "label": "वारंटी"
+        }
+      }
+    },
+    "about": {
+      "label": "हमारे बारे में",
+      "items": {
+        "0": {
+          "label": "हमारी कहानी"
+        },
+        "1": {
+          "label": "टीम"
+        },
+        "2": {
+          "label": "करियर"
+        }
+      }
+    },
+    "member": {
+      "label": "सदस्य",
+      "items": {
+        "0": {
+          "label": "सदस्यता योजनाएं"
+        },
+        "1": {
+          "label": "अंक और पुरस्कार"
+        },
+        "2": {
+          "label": "विशेष ऑफर"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "होम",
+    "shop": "दुकान",
+    "about": "हमारे बारे में",
+    "contact": "संपर्क करें",
+    "guideTabs": {
+      "tireFrameClearance": "टायर और फ्रेम के बीच की जगह",
+      "schwalbeCircumference": "Schwalbe टायरों की परिधि",
+      "tubeless": "बिना ट्यूब वाले टायर और उनकी फिटिंग",
+      "overview": "खरीद का परिचय",
+      "safetyInstructions": "सुरक्षा निर्देश",
+      "sampleAssembly": "पहियों की असेंबली और कस्टम विकल्प",
+      "appearanceLogo": "दिखावट और लोगो"
+    }
+  },
+  "policyTabs": {
+    "cookie": "कुकी नीति",
+    "privacy": "गोपनीयता नीति",
+    "refundCancellation": "धनवापसी और रद्दीकरण नीति",
+    "terms": "सेवा की शर्तें"
+  },
+  "privacy": {
+    "button": "गोपनीयता वक्तव्य",
+    "title": "गोपनीयता वक्तव्य"
+  },
+  "privateOrderAttachments": {
+    "attachment": "संलग्नक",
+    "closePreview": "पूर्वावलोकन बंद करें",
+    "download": "डाउनलोड करें",
+    "downloadFailed": "यह संलग्नक डाउनलोड नहीं हो सका। पेज रीफ़्रेश करके फिर प्रयास करें।",
+    "downloadToView": "इस फ़ाइल को देखने के लिए डाउनलोड करें।",
+    "image": "चित्र",
+    "loading": "लोड हो रहा है…",
+    "readFailed": "यह संलग्नक खोला नहीं जा सका। पेज रीफ़्रेश करके फिर प्रयास करें।",
+    "shipmentImage": "शिपमेंट की तस्वीर",
+    "video": "वीडियो"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "उत्पाद जानकारी",
+    "tabListLabel": "उत्पाद जानकारी अनुभाग",
+    "tabs": {
+      "details": "विवरण",
+      "afterSales": "बिक्री के बाद सेवा",
+      "packaging": "पैकेजिंग",
+      "productShippingInfo": "शिपिंग"
+    },
+    "empty": {
+      "details": "उत्पाद विवरण अभी जोड़े नहीं गए हैं।",
+      "afterSales": "बिक्री के बाद सेवा की जानकारी अभी जोड़ी नहीं गई है।",
+      "packaging": "पैकेजिंग जानकारी अभी जोड़ी नहीं गई है।",
+      "productShippingInfo": "शिपिंग जानकारी अभी जोड़ी नहीं गई है।"
+    }
+  },
+  "productReviews": {
+    "eyebrow": "ग्राहक प्रतिक्रिया",
+    "title": "रेटिंग और समीक्षाएं",
+    "summaryLabel": "{count} समीक्षाओं से 5 में से {rating}",
+    "reviewCount": "{count} समीक्षाएं",
+    "loading": "समीक्षाएं लोड हो रही हैं...",
+    "loadError": "समीक्षाएं लोड नहीं हो सकीं।",
+    "retry": "फिर कोशिश करें",
+    "empty": "अभी तक कोई समीक्षा नहीं है।",
+    "ratingLabel": "5 में से {rating} स्टार",
+    "imageAlt": "ग्राहक समीक्षा की छवि",
+    "verifiedPurchase": "सत्यापित खरीद",
+    "helpfulCount": "{count} लोगों को यह उपयोगी लगा",
+    "storeReply": "स्टोर का उत्तर",
+    "loadingMore": "और लोड हो रहा है...",
+    "loadMore": "और समीक्षाएं लोड करें"
+  },
+  "products": {
+    "searchResults": "खोज परिणाम",
+    "searchFor": "खोजें",
+    "allProducts": "सभी उत्पाद",
+    "loading": "लोड हो रहा है...",
+    "noResults": "कोई उत्पाद नहीं मिला",
+    "tryAdjustFilters": "फ़िल्टर समायोजित करने का प्रयास करें",
+    "loadMore": "और लोड करें",
+    "items": "वस्तुएं",
+    "nav": {
+      "shop": "दुकान",
+      "aboutTools": "उपकरणों के बारे में",
+      "tireSizeCharts": "टायर मार्गदर्शिका",
+      "blog": "ब्लॉग",
+      "technicalDocs": "तकनीकी दस्तावेज़",
+      "wheelsetBuyersGuide": "व्हीलसेट मार्गदर्शिका",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "शिपिंग वज़न",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "त्वरित खरीद चरण",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "श्रेणी",
+      "placeholder": "उत्पाद खोजें... (Enter या रुककर खोजें)"
+    },
+    "placeholder": {
+      "stepTitle": "चरण {step}",
+      "stepName": "चरण {step}"
+    },
+    "summary": {
+      "items": "आइटम",
+      "weight": "वजन",
+      "price": "कीमत"
+    },
+    "actions": {
+      "toCart": "कार्ट में जाएं",
+      "payment": "भुगतान",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "फ्रीहब बॉडी",
+      "frontAxle": "फ्रंट हब की दूरी",
+      "rearAxle": "रियर हब की दूरी",
+      "spokeHoleCount": "स्पोक छेदों की संख्या",
+      "drillingPattern": "ड्रिलिंग पैटर्न",
+      "finish": "फिनिश"
+    },
+    "allStepsComplete": "सभी चरण पूरे हो गए हैं।",
+    "editLastStep": "अंतिम चरण की समीक्षा करें"
+  },
+  "recommendations": {
+    "previous": "पिछले सुझाए गए उत्पाद",
+    "next": "अगले सुझाए गए उत्पाद",
+    "title": "सुझाए गए उत्पाद",
+    "empty": "अभी तक कोई सुझाव नहीं",
+    "shopTitle": "सुझाए गए उत्पाद",
+    "productDetailTitle": "आपको यह भी पसंद आ सकता है"
+  },
+  "search": {
+    "placeholder": "खोजें...",
+    "button": "खोजें",
+    "popularTitle": "लोकप्रिय खोजें",
+    "popularAriaLabel": "लोकप्रिय खोजें",
+    "recommendedProducts": "सुझाए गए उत्पाद",
+    "recommendedProductsTitle": "लोकप्रिय विकल्पों से शुरुआत करें",
+    "recommendedCategoriesTitle": "प्रकार के अनुसार देखें"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "दुकान श्रेणियाँ",
+    "children": "उपश्रेणियाँ",
+    "loading": "श्रेणियाँ लोड हो रही हैं...",
+    "all": "सभी",
+    "productFilter": "उत्पाद फ़िल्टर",
+    "empty": "No shop categories are available yet.",
+    "view": "देखें",
+    "item": "उपश्रेणी",
+    "items": "उपश्रेणियाँ"
+  },
+  "shopPage": {
+    "categoryRailLabel": "दुकान श्रेणी नेविगेशन",
+    "products": {
+      "loading": "उत्पाद लोड हो रहे हैं...",
+      "empty": {
+        "title": "अभी कोई उत्पाद उपलब्ध नहीं है।",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "इच्छा सूची में जोड़ें",
+      "view": "देखें"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "फ़िल्टर और अधिक",
+    "staticPages": "पृष्ठ",
+    "categories": "उत्पाद श्रेणियाँ",
+    "categoriesPlaceholder": "उत्पाद श्रेणी ट्री (लागू किया जाना है)",
+    "quickSearch": "त्वरित खोज",
+    "productSearch": "उत्पाद खोज",
+    "searchProductPlaceholder": "उत्पाद का नाम दर्ज करें...",
+    "searchProducts": "उत्पाद खोजें",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "व्हीलसेट, रिम और हब फ़िल्टर करें",
+      "description": "मेल खाते उत्पाद खोजने के लिए श्रेणी, पहिए का आकार या राइडिंग शैली चुनें।",
+      "loading": "उत्पाद फ़िल्टर लोड हो रहे हैं…",
+      "loadFailed": "उत्पाद फ़िल्टर लोड नहीं हो सके।",
+      "retry": "फिर से कोशिश करें",
+      "reset": "फ़िल्टर साफ़ करें",
+      "directSearch": "सीधे खोजें",
+      "viewResults": "मेल खाने वाले उत्पाद खोजें",
+      "wheelSize": "पहिए का आकार",
+      "wheelSizeHint": "दोनों पहियों के लिए एक जैसा आकार चुनें या आगे और पीछे का आकार अलग-अलग तय करें।",
+      "sameFrontRear": "आगे और पीछे एक जैसा आकार",
+      "frontWheelSize": "आगे का पहिया",
+      "rearWheelSize": "पीछे का पहिया",
+      "ridingUse": "राइडिंग शैली",
+      "compatibility": "अनुकूलता",
+      "tubelessSupport": "ट्यूबलेस संगतता",
+      "tubelessSupported": "ट्यूबलेस के लिए उपयुक्त",
+      "selected": "चयनित",
+      "notSure": "मुझे पक्का नहीं पता",
+      "fields": {
+        "frontAxle": "आगे का एक्सल",
+        "rearAxle": "पीछे का एक्सल",
+        "brakeInterface": "ब्रेक इंटरफ़ेस",
+        "freehubBody": "फ्रीहब बॉडी"
+      },
+      "empty": "इस श्रेणी के लिए अभी कोई फ़िल्टर उपलब्ध नहीं है।",
+      "ridingUseLabels": {
+        "allMountain": "ऑल-माउंटेन MTB",
+        "bmx": "BMX",
+        "crossCountry": "क्रॉस-कंट्री MTB",
+        "cyclocross": "साइक्लोक्रॉस",
+        "dirtJump": "डर्ट जंप",
+        "downhill": "डाउनहिल MTB",
+        "enduro": "एंड्यूरो MTB",
+        "fatBike": "फैट बाइक",
+        "foldingBike": "फोल्डिंग बाइक",
+        "gravel": "ग्रेवल साइक्लिंग",
+        "road": "रोड साइक्लिंग",
+        "snow": "स्नो साइक्लिंग",
+        "touringBikepacking": "टूरिंग / बाइकपैकिंग",
+        "trail": "ट्रेल MTB",
+        "track": "ट्रैक साइक्लिंग",
+        "triathlonTimeTrial": "ट्रायथलॉन / टाइम ट्रायल",
+        "trials": "ट्रायल",
+        "urbanCommuting": "शहरी आवागमन"
+      },
+      "addWheelSize": "आकार जोड़ें",
+      "wheelsetsCategory": "व्हीलसेट"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "अक्सर पूछे जाने वाले प्रश्न",
+      "payment": "भुगतान",
+      "shipping": "शिपिंग",
+      "afterSales": "बिक्री के बाद की सेवा",
+      "warranty": "वारंटी",
+      "warrantyCheck": "वारंटी की जाँच",
+      "productFeedback": "उत्पाद पर प्रतिक्रिया",
+      "spokeCalculator": "स्पोक कैलकुलेटर",
+      "testReport": "परीक्षण रिपोर्ट"
+    }
+  },
+  "toolsNavigation": {
+    "label": "उपकरण",
+    "overviewLabel": "उपकरणों का अवलोकन",
+    "eyebrow": "साइकिल के पुर्जों का चयन",
+    "description": "पुर्जों के विनिर्देश खोजें, छाँटें और तुलना करें। हर उपकरण में परिणाम समझने के लिए ज़रूरी जानकारी शामिल है।",
+    "openTool": "उपकरण खोलें",
+    "schwalbeTireSelectorLabel": "Schwalbe टायर चयन उपकरण",
+    "schwalbeTireSelectorDescription": "मॉडल और आकार के अनुसार Schwalbe टायर सूची खोजें और छाँटें, साथ में बनावट और विनिर्देशों की जानकारी देखें।",
+    "brandWheelsetSpokeSpecsLabel": "व्हीलसेट के स्पोक और निप्पल के विनिर्देश",
+    "brandWheelsetSpokeSpecsDescription": "ब्रांड के अनुसार फ़िल्टर करें या व्हीलसेट मॉडल खोजें और स्पोक की लंबाई, लेसिंग पैटर्न, निप्पल विनिर्देश तथा मरम्मत किट संबंधी जानकारी देखें।",
+    "spokeLengthCalculatorLabel": "स्पोक लंबाई कैलकुलेटर",
+    "spokeLengthCalculatorDescription": "रिम, हब, स्पोक बुनाई, सुधार और निप्पल के पूरे चरणों से आगे और पीछे के पहियों की स्पोक लंबाई की गणना करें, साथ में माप और परिणाम समझने के निर्देश देखें।",
+    "spokeLacingTopologySimulatorLabel": "स्पोक बुनाई पैटर्न सिम्युलेटर",
+    "spokeLacingTopologySimulatorDescription": "स्पोक छेदों की स्थिति, लेसिंग पैटर्न, G3 और 2:1 विन्यास तथा दोनों फ्लैंज की ज्यामिति का पूर्वावलोकन करें, साथ में व्याख्या और पूर्वावलोकन की सीमाएँ।",
+    "dynamicTirePressureCalculatorLabel": "गतिशील टायर दबाव कैलकुलेटर",
+    "dynamicTirePressureCalculatorDescription": "जानें कि भार, दबाव, गति और झुकाव टायर के अनुमानित संपर्क क्षेत्र और मोड़ बल को कैसे बदलते हैं।",
+    "spokeStressReliefMechanicsLabel": "स्टेनलेस स्टील स्पोक में तनाव मुक्ति का यांत्रिकी उपकरण",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "इनर ट्यूब वाल्व की लंबाई कैलकुलेटर",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "फ्रीहब और कैसेट संगतता सहायक",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "टायर और रिम की चौड़ाई की संगतता कैलकुलेटर",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "टायर आकार अंकन परिवर्तक",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "memberCenter": "सदस्य केंद्र",
+    "register": "पंजीकरण करें",
+    "login": "लॉगिन",
+    "logout": "लॉगआउट",
+    "closeLogin": "लॉगिन बंद करें",
+    "points": "{count} अंक"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "मुझे नहीं पता"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "इन संगतता विनिर्देशों से मेल खाने वाला कोई व्हीलसेट अभी उपलब्ध नहीं है।",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "मिलान का तरीका",
+      "questionnaire": "आवश्यकताओं के अनुसार",
+      "bikeModel": "बाइक मॉडल के अनुसार"
+    },
+    "optionHelp": {
+      "trigger": "{option} का विवरण देखें"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "इच्छा सूची",
+    "subtitle": "आप जो उत्पाद विशलिस्ट में जोड़ते हैं, वे यहाँ दिखाई देंगे।",
+    "closeAriaLabel": "विशलिस्ट बंद करें",
+    "loading": "इच्छा सूची लोड हो रही है...",
+    "productImageAlt": "उत्पाद छवि",
+    "productFallback": "उत्पाद",
+    "empty": {
+      "title": "आपकी विशलिस्ट खाली है",
+      "description": "पसंदीदा उत्पाद सहेजें ताकि बाद में उन्हें जल्दी ढूंढ और साझा कर सकें।"
+    },
+    "actions": {
+      "shareToChat": "चैट में साझा करें",
+      "remove": "हटाएं"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "कार्यशाला की खबरें",
+      "title": "कार्यशाला नोट्स",
+      "description": "कार्यशाला से वास्तविक असेंबली, मरम्मत, माप और फिटमेंट से जुड़ी जानकारी।",
+      "metaTitle": "वर्कबेंच फ़ीड | कार्यशाला नोट्स",
+      "metaDescription": "कार्यशाला से असेंबली, मरम्मत, माप और फिटमेंट से जुड़ी वास्तविक जानकारी।"
+    },
+    "states": {
+      "unavailable": "कार्यशाला नोट्स अभी उपलब्ध नहीं हैं।",
+      "loading": "कार्यशाला नोट्स लोड हो रहे हैं...",
+      "empty": "अभी तक कोई कार्यशाला नोट प्रकाशित नहीं हुआ है।",
+      "upToDate": "आपने सभी नए अपडेट देख लिए हैं।"
+    },
+    "actions": {
+      "retry": "फिर से कोशिश करें",
+      "loadMore": "और नोट लोड करें",
+      "loadingMore": "लोड हो रहा है..."
+    },
+    "accessibility": {
+      "feed": "कार्यशाला नोट्स",
+      "topics": "प्रविष्टि के विषय"
+    },
+    "entry": {
+      "mentionedOrUsed": "उल्लेखित / उपयोग किया गया",
+      "workshopPhoto": "कार्यशाला की फ़ोटो"
+    },
+    "lightbox": {
+      "label": "कार्यशाला की फ़ोटो",
+      "close": "बंद करें",
+      "previousPhoto": "पिछली फ़ोटो",
+      "nextPhoto": "अगली फ़ोटो"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "privacyNotice": "Nos tomamos en serio su privacidad. Todas las conexiones están cifradas y sus datos siguen siendo suyos.",
+  "intro": {
+    "login": "¡Bienvenidos de nuevo! Elija un método para iniciar sesión:",
+    "register": "Crea una cuenta en segundos:"
+  },
+  "divider": {
+    "email": "o con correo electrónico"
+  },
+  "fields": {
+    "username": "Nombre de usuario",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "referralCode": "Código de referencia (opcional)",
+    "referralCodePlaceholder": "Ingrese el código de referencia de un amigo",
+    "referralCodeHint": "El código se aplica cuando inicia sesión después del registro.",
+    "rememberMe": "Recuérdame"
+  },
+  "actions": {
+    "close": "Cerrar el cuadro de diálogo de inicio de sesión",
+    "signIn": "Iniciar sesión",
+    "signUp": "Regístrate",
+    "signingIn": "Iniciando sesión...",
+    "signingUp": "Registrarse...",
+    "continueWithGoogle": "Continuar con Google"
+  },
+  "switch": {
+    "noAccount": "¿No tienes una cuenta?",
+    "hasAccount": "¿Ya tienes una cuenta?",
+    "signUpHere": "Regístrate aquí",
+    "signInHere": "Regístrate aquí"
+  },
+  "completion": {
+    "loginTitle": "Iniciado sesión",
+    "loginMessage": "Los datos de su cuenta se han sincronizado. Haga clic a continuación para continuar.",
+    "googleLoginMessage": "Su cuenta de Google ha iniciado sesión y sus datos se han sincronizado.",
+    "loginCta": "Bien, regresa",
+    "registerTitle": "Cuenta creada",
+    "registerMessage": "Su cuenta ha sido creada. Haga clic a continuación para iniciar sesión y regresar.",
+    "registerCta": "Iniciar sesión ahora"
+  },
+  "validation": {
+    "invalidEmail": "Por favor ingrese una dirección de correo electrónico válida.",
+    "passwordMin": "La contraseña debe tener al menos 8 caracteres.",
+    "passwordUppercase": "La contraseña debe incluir al menos una letra mayúscula."
+  },
+  "errors": {
+    "loginFailed": "Error al iniciar sesión. Por favor inténtalo de nuevo.",
+    "registrationFailed": "El registro falló. Por favor inténtalo de nuevo.",
+    "googleLoginFailed": "Error al iniciar sesión en Google. Por favor inténtalo de nuevo.",
+    "googleInitFailed": "No se pudo iniciar el inicio de sesión de Google. Por favor inténtalo de nuevo."
+  }
+}

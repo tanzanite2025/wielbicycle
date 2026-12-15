@@ -1,0 +1,53 @@
+{
+  "privacyNotice": "Vi tar din integritet på allvar. Alla anslutningar är krypterade och din data förblir din.",
+  "intro": {
+    "login": "Välkommen tillbaka! Välj en metod för att logga in:",
+    "register": "Skapa ett konto på några sekunder:"
+  },
+  "divider": {
+    "email": "eller med e-post"
+  },
+  "fields": {
+    "username": "Användarnamn",
+    "email": "E-post",
+    "password": "Lösenord",
+    "referralCode": "Referenskod (valfritt)",
+    "referralCodePlaceholder": "Ange en väns hänvisningskod",
+    "referralCodeHint": "Koden tillämpas när du loggar in efter registrering.",
+    "rememberMe": "Kom ihåg mig"
+  },
+  "actions": {
+    "close": "Stäng inloggningsdialogrutan",
+    "signIn": "Logga in",
+    "signUp": "Anmäl dig",
+    "signingIn": "Loggar in...",
+    "signingUp": "Registrerar dig...",
+    "continueWithGoogle": "Fortsätt med Google"
+  },
+  "switch": {
+    "noAccount": "Har du inget konto?",
+    "hasAccount": "Har du redan ett konto?",
+    "signUpHere": "Anmäl dig här",
+    "signInHere": "Logga in här"
+  },
+  "completion": {
+    "loginTitle": "Inloggad",
+    "loginMessage": "Din kontodata har synkroniserats. Klicka nedan för att fortsätta.",
+    "googleLoginMessage": "Ditt Google-konto är inloggat och din data har synkroniserats.",
+    "loginCta": "OK, återvänd",
+    "registerTitle": "Konto skapat",
+    "registerMessage": "Ditt konto har skapats. Klicka nedan för att logga in och återvända.",
+    "registerCta": "Logga in nu"
+  },
+  "validation": {
+    "invalidEmail": "Vänligen ange en giltig e-postadress.",
+    "passwordMin": "Lösenordet måste vara minst 8 tecken.",
+    "passwordUppercase": "Lösenordet måste innehålla minst en stor bokstav."
+  },
+  "errors": {
+    "loginFailed": "Inloggningen misslyckades. Försök igen.",
+    "registrationFailed": "Registreringen misslyckades. Försök igen.",
+    "googleLoginFailed": "Google-inloggning misslyckades. Försök igen.",
+    "googleInitFailed": "Google-inloggning kunde inte startas. Försök igen."
+  }
+}

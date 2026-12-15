@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM/ODM-productie voor merken"
+    },
+    "dealerBuilder": {
+      "title": "Groothandel voor fietswinkels en wielbouwers"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Raceteams en merkambassadeurs"
+    },
+    "inquiryForm": {
+      "eyebrow": "Mondiale partnerschappen",
+      "title": "Vertel ons over uw project",
+      "description": "Vertel kort wat u zoekt in een samenwerking.",
+      "partnershipType": "Partnerschapskanaal",
+      "businessType": "Ik ben een",
+      "organization": "Bedrijf of organisatie",
+      "name": "Naam contactpersoon",
+      "email": "E-mailadres",
+      "whatsapp": "WhatsApp-nummer (optioneel)",
+      "wechat": "WeChat-ID of telefoon (optioneel)",
+      "message": "Projectdetails en vereisten",
+      "responseTime": "We reageren binnen 48 uur.",
+      "cancel": "Annuleer",
+      "submit": "Verzenden",
+      "sending": "Verzenden...",
+      "submitFailed": "We konden uw aanvraag niet verzenden. Controleer uw verbinding en probeer het opnieuw.",
+      "submitSuccess": "Bedankt voor uw aanvraag. We reageren binnen 48 uur.",
+      "businessTypes": {
+        "brand": "Fietsmerk",
+        "bikeShop": "Fietsenwinkel of dealer",
+        "wheelBuilder": "Onafhankelijke wielenbouwer",
+        "team": "Team of wielerclub",
+        "rider": "Individuele ruiter",
+        "other": "Anders"
+      }
+    }
+  }
+}

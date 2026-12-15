@@ -1,0 +1,8 @@
+{
+  "register": "Registrati",
+  "login": "Accedi",
+  "logout": "Esci",
+  "points": "Punto: {count}",
+  "memberCenter": "Member Center",
+  "closeLogin": "Close Login"
+}

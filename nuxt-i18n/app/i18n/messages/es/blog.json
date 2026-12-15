@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Todos",
+    "news": "Novedades",
+    "wheelsbuild": "Montaje de ruedas"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Novedades, anuncios y artículos útiles.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Novedades",
+      "intro": "Actualizaciones de productos, anuncios y guías breves.",
+      "metaTitle": "Blog · Novedades"
+    },
+    "wheelsbuild": {
+      "title": "Montaje de ruedas",
+      "intro": "Procesos de montaje, comprobaciones y consejos prácticos.",
+      "metaTitle": "Blog · Montaje de ruedas"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "Lee el artículo más reciente."
+    }
+  },
+  "actions": {
+    "readMore": "Leer más",
+    "openArticle": "Leer artículo"
+  },
+  "empty": "Aún no hay artículos.",
+  "notFound": "No se encontró el artículo.",
+  "availableInOtherLanguages": "Disponible en otros idiomas",
+  "categoryAriaLabel": "Categorías del blog"
+}

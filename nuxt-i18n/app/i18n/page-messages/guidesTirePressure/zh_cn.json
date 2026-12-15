@@ -1,0 +1,165 @@
+{
+  "guideTitle": "胎压指南",
+  "title": "胎压与过弯受力演示",
+  "description": "查看骑手载荷、胎压、速度和倾角如何改变估算接地面积与过弯受力。",
+  "tabs": {
+    "label": "胎压页面内容分区",
+    "calculator": "胎压与受力",
+    "details": "说明"
+  },
+  "feedbackTitle": "分享您对胎压计算器的反馈",
+  "productSelector": {
+    "title": "选择外胎型号",
+    "searchLabel": "搜索型号、货号或规格",
+    "searchPlaceholder": "例如 Marathon Plus、11100770、40-622",
+    "catalogCount": "本地目录 {count} 个型号",
+    "searchHint": "输入型号、货号或规格的任意一个字符，即可查看匹配结果。",
+    "loading": "正在读取本地产品目录…",
+    "error": "本地产品目录暂时不可用。",
+    "retry": "重试",
+    "resultsLabel": "外胎型号搜索结果",
+    "resultsSummary": "匹配 {count} 个型号",
+    "noResults": "没有匹配的外胎型号。",
+    "resultLimit": "仅显示前 {count} 个结果，请继续输入缩小范围。",
+    "selectedLabel": "已选择型号",
+    "clear": "清除",
+    "pressureUnavailable": "胎压范围未提供"
+  },
+  "dashboard": {
+
+     "modelInfoTitle": "模型信息", "modelVersionLabel": "模型 {value}", "provenanceLabel": "载荷来源：{load}；胎宽来源：{width}；胎体计算基准：{body}", "calculationDataSupportLabel": "所需数据目前缺少完整、准确支撑", "tireBodyBaseline": "归一化基准 {value}", "measuredWidthSource": "实测宽度", "nominalWidthSource": "ETRTO 名义宽度（未做内宽修正）", "manualWidthSource": "手动对比宽度",
+
+    "selectedTirePressure": "选中外胎胎压",
+    "selectedTirePressureHint": "胎压直接读取所选外胎的本地资料。目录只有最低/最高范围，演示值取范围中点，并作为前后轮共同的计算输入；这不是生产胎压建议。",
+    "catalogMaximumPressure": "库中最高胎压 {maximum} PSI",
+    "manualOperatingPressureLabel": "当前实际胎压（PSI）",
+    "manualOperatingPressureHint": "该型号资料未提供最低胎压，请填写当前实际胎压，作为前后轮共同的演示输入。库中最高胎压为 {maximum} PSI。",
+    "manualOperatingPressureRequired": "请在物理输入区补充当前实际胎压",
+    "manualOperatingPressureInvalid": "实际胎压必须是大于 0 的有效数值",
+    "manualOperatingPressureAboveMaximum": "实际胎压不能超过库中最高值 {maximum} PSI",
+    "catalogTireWidthReadonlyHint": "名义胎宽只读所选型号的 ETRTO 资料。",
+    "wideTireVerticalDeformationUnavailable": "当前参考资料没有匹配的宽胎形变测量数据，形变估算暂不提供。",
+    "tireModelNotSelected": "请先在上方选择外胎型号",
+    "tirePressureNotAvailable": "所选型号没有可用胎压范围",
+    "unsupportedTireWidth": "所选型号的胎宽不在模型支持范围内",
+    "unsupportedTireWidthHint": "所选型号的 ETRTO 名义胎宽为 {width} mm，当前演示模型仅支持 {minimum}–{maximum} mm。请选择支持范围内的型号后再计算。",
+    "incompletePressureReferenceHint": "所选型号的本地资料缺少完整、有效的最低/最高胎压范围，无法确定演示胎压，尚未发起计算。请选择胎压范围完整的型号。",
+    "pressureComparisonShow": "面积对比：最低胎压",
+    "pressureComparisonHide": "关闭面积对比",
+    "pressureComparisonUnavailableNoModel": "请先选择一个有胎压资料的外胎型号，再进行对比。",
+    "pressureComparisonUnavailableNoRange": "该型号没有可用的最低/最高胎压范围。",
+    "pressureComparisonUnavailableNoLowerPressure": "该型号的最低胎压不低于演示中点，暂无可比较的降压值。",
+    "pressureComparisonCalculating": "正在重新计算当前胎压对比…",
+    "pressureComparisonError": "胎压对比计算失败。",
+    "pressureComparisonRetry": "重试计算",
+    "pressureComparisonResult": "最低 {pressure} PSI · 估算面积 {area} cm² · 相对中点 {change}",
+    "pressureComparisonDelta": "最低 {pressure} PSI 时，相对中点 {change}",
+    "pressureComparisonDimensions": "接地斑 {reference} → {comparison}",
+    "wetPressureScenarioShow": "湿地压力演示",
+    "wetPressureScenarioHide": "关闭湿地压力演示",
+    "wetPressureScenarioHint": "水膜 {water} mm · 室内路面基准 · 通用橡胶基准",
+    "wetPressureComparisonResult": "湿地演示 {pressure} PSI · 估算面积 {area} cm² · 相对中点 {change}",
+    "wetPressureComparisonDelta": "湿地演示 {pressure} PSI 时，相对中点 {change}",
+    "wetPressureCompensationSummary": "模型等效减压 {reduction} PSI（{reductionPct}%）· 等效胎压 {pressure} PSI · 摩擦保留 {retention}% · 侧向利用率 {demand}% · 湿地参考压力抓地上限 {grip} N",
+    "wetPressureCompensationClampedSummary": "模型等效减压 {reduction} PSI（{reductionPct}%）· 等效胎压受最低值限制为 {pressure} PSI · 摩擦保留 {retention}% · 侧向利用率 {demand}% · 湿地参考压力抓地上限 {grip} N",
+    "title": "胎压、载荷与过弯受力演示",
+    "subtitle": "胎压 · 载荷 · 速度 · 倾角 · 接地面积与动态受力数据",
+
+    "noticeBody": "本看板展示的是临时物理模型，不提供生产胎压推荐。请遵循具体轮胎、轮圈和轮组制造商限制。",
+    "controlBaselineTitle": "建模前提",
+    "controlBaselineBody": "本看板使用简化的一阶基准，演示胎压、载荷、速度、轮胎宽度和倾角如何改变受力与接地面积。路面固定为一个平路条件。结果仅用于解释计算关系，不是实测轮胎测试，也不是生产安全上限。",
+    "frontWheel": "前轮", "rearWheel": "后轮", "load": "载荷", "loadValue": "载荷 {value} kg", "contactValue": "估算承压面积 {value} cm²",
+    "controlsTitle": "1. 物理输入与过弯控制", "totalValue": "总重 {value} kg", "dynamicDataTitle": "2. 动态受力数据", "dataViewStatus": "计算数据", "diagnosticTitle": "受力关系诊断",
+    "scienceTitle": "3. 物理说明：载荷、胎压与受力", "baseline": "工程基准", "mechanicalTitle": "接地面积与摩擦", "mechanicalBody": "通用胎体条件在本计算中固定为归一化基准 1，接地面积用于展示载荷与胎压的关系。结果是计算展示，不代表实测轮胎测试。", "riskTitle": "胎压变化的作用", "riskBody": "改变胎压会改变估算接地面积。本模型不模拟胎纹或胶料变化。", "scopeTitle": "模型范围", "scopeBody": "当前接口返回受力、接地面积和通用参考轮胎的垂向形变估算。压力—摩擦系数所需数据目前缺少完整、准确支撑，因此保留固定摩擦基准，仅用于相对变化演示。",
+    "leanAngle": "过弯倾角", "speed": "行驶速度", "speedHint": "固定倾角时，速度改变等效转弯半径：R = v² / (g·tanθ)。", "lateralAcceleration": "侧向加速度", "turnRadius": "等效转弯半径", "riderWeight": "骑手重量", "bikeGear": "车辆与装备", "posture": "骑行姿势与载荷分配", "roadBaselineTitle": "路面条件", "flatRoadBaseline": "平路（固定演示条件）", "frictionBaselineTitle": "摩擦系数基准", "fixedMuLabel": "μ = {value}", "fixedMuHint": "使用一个固定系数演示受力关系，不代表具体路面或轮胎实测值。", "pressureFrictionDataHint": "压力—摩擦系数所需数据目前没有完整、准确支撑，当前保留固定 μ，仅用于相对变化演示。", "pressureFrictionCoefficientSummary": "压力—摩擦 μ {coefficient} · 相对指数 {index}", "forceDemoStatus": "固定平路受力演示",  "tireWidth": "轮胎名义宽度", "race": "竞赛", "endurance": "耐力", "tt": "计时", "gravel": "碎石", "straight": "直行", "gentle": "缓弯", "fastCorner": "高速过弯", "maximumLean": "极限倾角", "frontMargin": "前轮模型余量", "rearMargin": "后轮模型余量",   "demandValue": "侧向需求 {value} N", "maxGripValue": "横向受力能力 ±{value} N", "resultantForceMetric": "动态合力", "verticalLoadMetric": "垂直载荷", "lateralDemandMetric": "侧向需求", "gripLimitMetric": "抓地上限", "wetGripLimitMetric": "湿地参考压力抓地上限", "gripMarginMetric": "抓地余量", "contactAreaMetric": "接地面积", "verticalDeformationSummary": "形变 {estimated} mm · 参考 {reference} mm · 指数 {index} · 刚度 {stiffness} N/mm", "safe": "模型为正", "warning": "模型余量低", "critical": "模型已超出", "diagnosticBody": "当前 {speed} km/h、{lean}° 倾角下，等效转弯半径约 {radius} m；前后轮侧向需求为 {front} / {rear} N。右侧数据面板显示后端返回的力与接地面积估算。", "backendPending": "等待后端工程演示结果", "backendUnavailable": "后端工程演示暂时不可用"
+  },
+  "intro": {
+    "matching": "为了安全与性能，车辆上的轮胎、车圈和轮组必须按各自制造商的具体文件匹配，无内胎和无钩系统尤其如此。本站不根据品牌、年份或技术名称推断某个型号的兼容性；没有逐型号来源时，结果保持未知。",
+    "width": "车圈内宽会改变轮胎安装后的形状和实际宽度。宽度与胎压只能结合具体轮胎、车圈和轮组文件判断，不能把某个内宽变化系数当作安全限制。",
+    "etrto": "无钩车圈的胎压和轮胎限制取决于具体车圈、轮组和轮胎说明。分别核对这些文件并遵守所有适用的最低上限；不能仅凭车圈类型假定存在统一胎压上限，也不能把缺少来源的型号标记为兼容。"
+  },
+  "sections": {
+    "why": {
+      "title": "1. 为什么胎压很重要",
+      "performanceLabel": "性能",
+      "performance": "胎压过高会降低抓地力；过低会增加滚动阻力。",
+      "safetyLabel": "安全",
+      "safety": "胎压过高可能损伤车圈；过低会增加蛇咬风险。",
+      "comfortLabel": "舒适性",
+      "comfort": "合适的胎压可以减少震动并改善骑行质量。"
+    },
+    "factors": {
+      "title": "2. 影响胎压的关键因素",
+      "headers": {
+        "factor": "因素",
+        "explanation": "说明",
+        "adjustment": "调整方向"
+      },
+      "riderWeight": {
+        "factor": "骑手体重",
+        "explanation": "体重较大的骑手需要更高胎压。",
+        "adjustment": "只能在具体轮胎、车圈和轮组制造商给出的范围内调整；不要使用通用 psi 增量。"
+      },
+      "tireWidth": {
+        "factor": "轮胎宽度",
+        "explanation": "更宽的轮胎可以使用更低胎压。",
+        "adjustment": "胎宽会影响安装形状和载荷分布，但不能单独推出胎压。请使用具体型号的制造商范围。"
+      },
+      "terrain": {
+        "factor": "路况",
+        "explanation": "松软或泥泞路面应降低胎压以提升抓地力；多石路面应提高胎压以保护车圈。",
+        "adjustment": "越野降低，公路提高。"
+      },
+      "ridingStyle": {
+        "factor": "骑行风格",
+        "explanation": "激烈竞赛需要更高胎压；休闲骑行可以使用更低胎压。",
+        "adjustment": "骑行风格只用于在具体制造商范围内选择，不产生统一的高低胎压数值。"
+      },
+      "rimDesign": {
+        "factor": "车圈设计",
+        "explanation": "更宽的车圈支持更低胎压；较窄车圈需要更高胎压。",
+        "adjustment": "遵守制造商给出的范围。"
+      }
+    },
+    "typical": {
+      "title": "3. 常见胎压范围（约值）",
+      "road": "公路胎压示例只能来自具体轮胎、车圈和轮组文件；不同型号不能共用一个范围。",
+      "mountain": "山地胎压取决于具体轮胎型号、轮圈内宽、载荷、路况和制造商限制；请核对具体型号。",
+      "city": "城市和通勤车同样需要以具体轮胎和车圈标示的范围为准。"
+    },
+    "tips": {
+      "title": "4. 实用建议",
+      "sidewall": "查看胎侧，并始终遵守制造商建议的胎压范围。",
+      "gauge": "使用可靠的胎压表，不要只凭手感判断。",
+      "inspect": "定期检查，因为轮胎会自然漏气；建议每周或每次骑行前检查。",
+      "extremes": "避免极端胎压：不要超过最高值，也不要低于最低值。",
+      "seasonal": "根据具体轮胎、车圈和轮组制造商给出的范围调整。"
+    },
+    "warnings": {
+      "title": "5. 风险与警告",
+      "high": "过高：骑行颠簸，并可能损伤车圈。",
+      "low": "过低：容易蛇咬，操控也会变差。",
+      "neglect": "忽略检查：持续漏气会降低性能与安全性。",
+      "hookless": "无钩系统没有可由本页统一代替的安全上限；必须同时遵守具体轮胎、车圈和轮组文件中更低的适用限制。"
+    }
+  },
+  "comparison": {
+    "title": "合适胎压带来最佳抓地力与稳定性",
+    "high": {
+      "title": "高胎压",
+      "stability": "+ 稳定性",
+      "puncture": "+ 防刺保护",
+      "grip": "- 抓地力较低",
+      "comfort": "- 舒适性较差",
+      "rolling": "- 复杂路面滚动阻力更大"
+    },
+    "low": {
+      "title": "低胎压",
+      "grip": "+ 抓地力更强",
+      "rolling": "+ 越野滚动表现更好",
+      "comfort": "+ 更舒适",
+      "stability": "- 稳定性较低",
+      "puncture": "- 防刺保护较弱"
+    }
+  }
+}

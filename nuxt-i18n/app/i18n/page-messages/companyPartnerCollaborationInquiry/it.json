@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Produzione OEM/ODM per marchi"
+    },
+    "dealerBuilder": {
+      "title": "Forniture all’ingrosso per negozi e assemblatori di ruote"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Squadre agonistiche e ambasciatori del marchio"
+    },
+    "inquiryForm": {
+      "eyebrow": "Partenariati globali",
+      "title": "Raccontaci del tuo progetto",
+      "description": "Descrivi brevemente le tue esigenze di collaborazione.",
+      "partnershipType": "Canale di partenariato",
+      "businessType": "Sono un",
+      "organization": "Azienda o organizzazione",
+      "name": "Nome del contatto",
+      "email": "Indirizzo e-mail",
+      "whatsapp": "Numero WhatsApp (facoltativo)",
+      "wechat": "ID WeChat o telefono (opzionale)",
+      "message": "Dettagli e requisiti del progetto",
+      "responseTime": "Risponderemo entro 48 ore.",
+      "cancel": "Annulla",
+      "submit": "Invia",
+      "sending": "Invio...",
+      "submitFailed": "Non è stato possibile inviare la tua richiesta. Controlla la connessione e riprova.",
+      "submitSuccess": "Grazie per la richiesta. Ti risponderemo entro 48 ore.",
+      "businessTypes": {
+        "brand": "Marca di biciclette",
+        "bikeShop": "Negozio o rivenditore di biciclette",
+        "wheelBuilder": "Costruttore di ruote indipendente",
+        "team": "Squadra o club ciclistico",
+        "rider": "Pilota individuale",
+        "other": "Altro"
+      }
+    }
+  }
+}

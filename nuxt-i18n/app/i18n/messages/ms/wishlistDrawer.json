@@ -1,0 +1,16 @@
+{
+  "title": "Senarai hajat",
+  "subtitle": "Produk yang anda tambah ke wishlist akan muncul di sini.",
+  "closeAriaLabel": "Tutup wishlist",
+  "loading": "Sedang memuatkan senarai hajat...",
+  "productImageAlt": "Imej produk",
+  "productFallback": "Produk",
+  "empty": {
+    "title": "Wishlist anda kosong",
+    "description": "Simpan produk yang anda suka supaya mudah dicari dan dikongsi kemudian."
+  },
+  "actions": {
+    "shareToChat": "Kongsi ke chat",
+    "remove": "Buang"
+  }
+}

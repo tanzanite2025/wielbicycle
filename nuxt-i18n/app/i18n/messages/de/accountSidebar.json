@@ -1,0 +1,166 @@
+{
+  "ariaLabel": "Seitenleiste des Kontos",
+  "addresses": {
+    "eyebrow": "Versanddetails",
+    "title": "Adresse",
+    "boundary": "Dadurch wird die aktuelle Versandadresse an der Kasse bearbeitet. Ein dauerhaftes Kontoadressbuch sollte später eine Verbindung zu einer Backend-Quelle herstellen.",
+    "saveToCheckout": "Zur Kasse verwenden",
+    "saved": "Die Lieferadresse an der Kasse wurde aktualisiert",
+    "fields": {
+      "name": "Name",
+      "phone": "Telefon",
+      "address": "Adresse",
+      "city": "Stadt",
+      "state": "Bundesland / Provinz",
+      "zip": "Postleitzahl",
+      "country": "Land",
+      "selectStateProvince": "Bundesland / Provinz auswählen",
+      "selectCountryFirst": "Wählen Sie zuerst ein Land aus",
+      "selectCountry": "Land auswählen"
+    }
+  },
+  "cart": {
+    "eyebrow": "Bereit zur Zahlung",
+    "title": "Warenkorb"
+  },
+  "actions": {
+    "goShop": "Gehen Sie einkaufen",
+    "refresh": "Aktualisieren",
+    "retry": "Versuchen Sie es noch einmal"
+  },
+  "loginPrompt": {
+    "featuresLabel": "Kontofunktionen"
+  },
+  "features": {
+    "points": {
+      "title": "Punkte",
+      "desc": "Mitgliedschaftsstufe und Punktestand"
+    },
+    "wishlist": {
+      "title": "Wunschliste",
+      "desc": "Gespeicherte Produkte und schnelles Hinzufügen zum Warenkorb"
+    },
+    "cart": {
+      "title": "Warenkorb",
+      "desc": "Bewerten Sie Produkte und gehen Sie schneller zur Kasse"
+    },
+    "addresses": {
+      "title": "Adressen",
+      "desc": "Bereiten Sie die Versanddetails für den Checkout vor"
+    }
+  },
+  "points": {
+    "currentLevel": "Aktueller Stand",
+    "progress": "Fortschritt",
+    "viewFull": "Zentrum für Vollmitgliedschaft",
+    "unit": "Punkte",
+    "progressAriaLabel": "Fortschritt der Mitgliedschaftsstufe",
+    "discountRate": "Rabatt"
+  },
+  "kicker": "Konto-Hub",
+  "guestTitle": "Melden Sie sich an, um fortzufahren",
+  "memberSubtitle": "Punkte, Wunschliste, Warenkorb und Checkout-Details werden hier gruppiert.",
+  "guestSubtitle": "Dieser Dock-Eintrag öffnet Ihren persönlichen Kontobereich.",
+  "summary": {
+    "ariaLabel": "Kontozusammenfassung",
+    "saved": "Gespeichert",
+    "cart": "Warenkorb"
+  },
+  "tabs": {
+    "ariaLabel": "Kontoabschnitte",
+    "referral": "Empfehlen Sie einen Freund"
+  },
+  "memberTitle": "Mein Konto",
+  "referral": {
+    "loading": "Ihr Empfehlungscenter wird geladen...",
+    "kicker": "Empfehlen Sie einen Freund",
+    "title": "Teilen Sie Ihren Empfehlungscode",
+    "description": "Teilen Sie Ihren einzigartigen Code mit Freunden. Registrierungspunkte werden dem regulären Punktestand des neuen Kontos hinzugefügt.",
+    "yourCode": "Ihr Empfehlungscode",
+    "codeGeneratedNote": "Ihr eindeutiger Empfehlungscode wird automatisch für dieses Konto generiert. Registrierungspunkte werden Ihrem regulären Punktestand hinzugefügt und nicht separat erfasst.",
+    "copy": "Empfehlungslink kopieren",
+    "share": "Lade einen Freund ein",
+    "invitationLink": "Ihr Einladungslink",
+    "copyFailed": "Wählen Sie den Einladungslink oben aus und kopieren Sie ihn, um ihn an einen Freund zu senden.",
+    "copied": "Empfehlungslink kopiert",
+    "invited": "Eingeladen",
+    "successful": "Erfolgreich",
+    "pendingPoints": "Ausstehende Empfehlungsprämie",
+    "settledPoints": "Abgerechnete Empfehlungsprämie",
+    "registrationPointsRule": "{points}-Punkte werden einem neuen Konto sofort bei der Registrierung gutgeschrieben und bleiben reguläre Punkte.",
+    "ruleSummary": "Sie erhalten {points} Punkte nach der Lieferung, sobald die {days}-tägige Widerrufsfrist abgelaufen ist.",
+    "ruleFallback": "Prämien unterliegen den aktuellen Regeln des Empfehlungsprogramms.",
+    "historyKicker": "Aktivität",
+    "historyTitle": "Empfehlungshistorie",
+    "empty": "Hier erscheint Ihre erste Empfehlung.",
+    "newCustomer": "Neuer Kunde",
+    "disabledTitle": "Das Empfehlungscenter ist pausiert",
+    "disabledDescription": "Dieses Programm ist derzeit nicht verfügbar. Ihr Konto und Ihre Punkte bleiben unverändert.",
+    "signInTitle": "Melden Sie sich an, um Ihren Empfehlungscode anzuzeigen",
+    "signInDescription": "Ihr Empfehlungscode und der Freigabelink sind verfügbar, nachdem Sie sich angemeldet haben.",
+    "signIn": "Melden Sie sich an",
+    "loadFailed": "Empfehlungsdaten konnten nicht geladen werden.",
+    "awaitingOrder": "Warten auf die erste Bestellung",
+    "status": {
+      "pending": "Ausstehend",
+      "ordered": "Bestellung bezahlt",
+      "vesting": "Abkühlung",
+      "settled": "Erledigt",
+      "expired": "Abgelaufen",
+      "revoked": "Widerrufen",
+      "reversed": "Umgekehrt"
+    },
+    "summaryLabel": "Empfehlungsübersicht"
+  },
+  "wishlist": {
+    "eyebrow": "Gespeicherte Produkte",
+    "title": "Wunschliste",
+    "addAll": "Alles hinzufügen",
+    "addToCart": "In den Warenkorb legen",
+    "missingProduct": "Für dieses gespeicherte Produkt sind Produktdaten erforderlich, bevor es in den Warenkorb gelegt werden kann.",
+    "added": "Zum Warenkorb hinzugefügt",
+    "addedAll": "Wunschliste-Produkte zum Warenkorb hinzugefügt"
+  },
+  "orders": {
+    "eyebrow": "Kaufhistorie",
+    "title": "Meine Befehle",
+    "loading": "Bestellungen werden geladen...",
+    "emptyTitle": "Noch keine Bestellungen",
+    "emptyDescription": "Abgeschlossene Einkäufe werden hier mit ihren Lieferdetails angezeigt.",
+    "item": "Artikel",
+    "items": "Artikel",
+    "loadingDetail": "Bestelldetails werden geladen...",
+    "shippingAddress": "Lieferadresse",
+    "delivery": "Lieferung",
+    "product": "Produkt",
+    "tracking": "Verfolgung",
+    "loadingTracking": "Laden...",
+    "viewTracking": "Aktualisierungen anzeigen",
+    "trackingUpdate": "Tracking-Update",
+    "afterSales": "After-Sales-Unterstützung",
+    "loadingAfterSales": "Laden...",
+    "refreshAfterSales": "Aktualisieren",
+    "resolution": "Auflösung",
+    "returnTracking": "Rücksendungsverfolgung",
+    "afterSalesItem": "Artikel",
+    "quantity": "Menge",
+    "reason": "Grund",
+    "description": "Beschreibung",
+    "submitting": "Einreichen...",
+    "submitRequest": "Anfrage abschicken",
+    "cancelling": "Stornierung...",
+    "cancel": "Bestellung stornieren",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "loadFailed": "Bestellungen konnten nicht geladen werden.",
+    "detailFailed": "Bestelldetails konnten nicht geladen werden.",
+    "afterSalesLoadFailed": "After-Sales-Anfragen konnten nicht geladen werden.",
+    "afterSalesSubmitFailed": "Die After-Sales-Anfrage konnte nicht übermittelt werden.",
+    "trackingFailed": "Tracking-Updates sind noch nicht verfügbar.",
+    "cancelConfirm": "Diese Bestellung stornieren?",
+    "cancelFailed": "Diese Bestellung konnte nicht storniert werden.",
+    "status": {
+      "pending": "Ausstehend"
+    }
+  }
+}

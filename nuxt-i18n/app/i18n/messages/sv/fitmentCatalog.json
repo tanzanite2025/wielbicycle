@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Kontrollera kompatibilitet"
+  },
+  "dialog": {
+    "eyebrow": "Kompatibilitetskatalog",
+    "title": "Hitta din ram eller gaffel",
+    "close": "Stäng",
+    "tabListLabel": "Kompatibilitetskatalogens avsnitt"
+  },
+  "tabs": {
+    "frame": "Ramkompatibilitet",
+    "fork": "Gaffelkompatibilitet",
+    "wheelset": "Hjulsetsmatchning"
+  },
+  "search": {
+    "label": "Sök",
+    "placeholder": "Sök efter märke eller modell",
+    "yearLabel": "Modellår",
+    "yearPlaceholder": "t.ex. 2024",
+    "submit": "Sök",
+    "clear": "Rensa",
+    "searching": "Söker..."
+  },
+  "states": {
+    "initial": "Ange ett märke, en modell eller ett år för att söka i katalogen.",
+    "empty": "Inga matchande poster hittades.",
+    "unavailable": "Kompatibilitetsdata är tillfälligt otillgängliga. Försök igen.",
+    "noAxleInterfaceStandards": "Inga axelgränssnittsstandarder har registrerats."
+  },
+  "entry": {
+    "series": "Serie",
+    "generation": "Generation",
+    "market": "Marknad",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "År ej angivet",
+    "allYears": "Alla år",
+    "axleInterfaceStandards": "Axelgränssnittsstandarder",
+    "wheelSize": "Hjulstorlek"
+  },
+  "pagination": {
+    "label": "Kompatibilitetsresultat",
+    "previous": "Föregående sida",
+    "next": "Nästa sida",
+    "page": "Sida {page} av {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Position",
+    "axleType": "Axeltyp",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Fram",
+      "rear": "Bak"
+    },
+    "axleTypes": {
+      "quickRelease": "Snabblås",
+      "thruAxle": "Genomgående axel",
+      "boltOn": "Bultmonterad",
+      "other": "Övrigt"
+    },
+    "hubOverLocknutDimension": "Axelbredd"
+  },
+  "wheelset": {
+    "refineSearch": "För många modeller matchar. Lägg till mer av märkes- eller modellnamnet.",
+    "noModelOptions": "Inget matchande par av ram och gaffel hittades.",
+    "missingBikeFrame": "Hittar du inte din cykelram?",
+    "modelLabel": "Cykelmodell och modellår",
+    "selectModel": "Välj en modell",
+    "scopeNotice": "Resultaten jämför endast registrerade storleksbeteckningar för fram- och bakhjul samt axelgränssnitt. Bromsar, däckutrymme och andra kompatibilitetskrav kontrolleras inte.",
+    "searchMinimumLength": "Ange minst två tecken för att filtrera modeller.",
+    "incompleteModelOption": "Specifikationerna är ofullständiga. Den här modellen kan inte filtrera hjul ännu."
+  }
+}

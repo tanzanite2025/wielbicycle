@@ -1,0 +1,77 @@
+{
+  "links": {
+    "technicalDocs": "Documentation technique",
+    "shop": "Boutique",
+    "aboutTools": "À propos des outils",
+    "tireSizeCharts": "Guide des pneus",
+    "blog": "Blog",
+    "wheelsetBuyersGuide": "Guide des roues",
+    "about": "À propos de nous",
+    "aboutUs": "À propos de nous",
+    "contact": "Nous contacter",
+    "contactUs": "Nous contacter",
+    "ourStory": "Notre histoire",
+    "globalPartners": "Partenaires internationaux",
+    "oemOdm": "Fabrication OEM et ODM",
+    "certificates": "Certificats",
+    "membershipPoints": "Adhésion et points",
+    "pictureWarehouse": "Photothèque",
+    "meThisWebsite": "Moi et ce site",
+    "whyThisName": "Pourquoi ce nom",
+    "workbenchFeed": "Actualités de l’atelier"
+  },
+  "menus": {
+    "technology": "Technologie",
+    "products": "Produits",
+    "support": "Assistance",
+    "company": "Entreprise",
+    "resources": "Ressources",
+    "siteOverview": "À propos du site",
+    "policies": "Politiques"
+  },
+  "brand": {
+    "line1": "Une marque de Top Sports Co., Limited.",
+    "line2": "Appartement 1602, 16e étage, Lucky Centre,",
+    "line3": "165–171 Wan Chai Road, Wan Chai",
+    "line4": "Hong Kong.",
+    "hkLabel": "Hong Kong :",
+    "xmLabel": "Xiamen :"
+  },
+  "support": {
+    "allFaqs": "Questions fréquentes",
+    "payment": "Paiement",
+    "afterSales": "Service après-vente",
+    "warranty": "Garantie",
+    "productFeedback": "Avis sur les produits",
+    "spokecalculator": "Calculateur de rayons"
+  },
+  "subscription": {
+    "label": "Recevez les nouveautés produits et les articles du blog",
+    "placeholder": "Saisissez votre adresse e-mail",
+    "emailLabel": "Adresse e-mail",
+    "button": "S’abonner",
+    "loading": "Abonnement en cours…",
+    "success": "Abonnement réussi. Veuillez confirmer dans votre boîte e-mail.",
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+    "failed": "Échec de l’abonnement. Veuillez réessayer plus tard.",
+    "verificationUnavailable": "La vérification est indisponible. Veuillez réessayer plus tard.",
+    "verificationFailed": "La vérification a échoué. Veuillez réessayer.",
+    "verificationExpired": "La vérification a expiré. Veuillez réessayer."
+  },
+  "accessibility": {
+    "navigation": "Navigation de pied de page",
+    "scrollLeft": "Faire défiler le pied de page vers la gauche",
+    "scrollRight": "Faire défiler le pied de page vers la droite",
+    "paymentMethods": "Moyens de paiement acceptés",
+    "sslSecure": "Connexion SSL sécurisée",
+    "cardPayment": "Paiement par carte"
+  },
+  "categories": {
+    "wheelset": "Produits phares",
+    "wheelComponents": "Composants et accessoires",
+    "tire": "Pneus",
+    "spokeRepairKits": "Kits de réparation de rayons",
+    "carbonRim": "Jantes en carbone"
+  },
+  "securityNotice": "Toutes les pages utilisent HTTPS et le chiffrement SSL. Les paiements sont traités de manière sécurisée ; aucune donnée de carte n’est conservée."
+}

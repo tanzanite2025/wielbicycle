@@ -1,0 +1,43 @@
+{
+  "title": "轮组购买指南",
+  "seo": {
+    "description": "了解公路、砾石路与山地自行车轮组的选购要点，检查轮胎和塔基兼容性、骑行安全要求，并比较轮组组装、定制服务及外观标识选项。",
+    "sections": {
+      "overview": {
+        "description": "根据骑行用途选择公路、砾石路或山地自行车轮组。购买前检查车圈与轮胎适配、轴规格和塔基兼容性，并了解快速选购与定制组装方案。"
+      },
+      "safety-instructions": {
+        "description": "查看自行车轮组安装、胎压、辐条张力与日常维护的安全检查要点，了解需要专业安装或检查的情况，为骑行和保养做好准备。"
+      },
+      "sample-assembly": {
+        "description": "了解中国大陆自行车轮组组装与定制服务，查看大小轮配置、单轮替换、混合车圈、自备部件、服务范围及组装费用。"
+      },
+      "appearance-logo": {
+        "description": "比较碳纤维轮组的表面处理、贴花与激光雕刻标识，查看哑光、亮光及外观定制示例，为轮组选购和个性化设计提供参考。"
+      }
+    }
+  },
+  "feedbackTitle": "分享您对轮组购买指南的反馈或留言",
+  "tabs": {
+    "overview": {
+      "description": "从这里开始了解轮组购买流程和关键检查项。"
+    },
+    "safetyInstructions": {
+      "description": "骑行和维护前需要完成的核心安全检查。"
+    },
+    "sampleAssembly": {
+      "description": "了解中国大陆组装服务、大小轮、单轮替换、混合车圈和定制费用。"
+    },
+    "appearanceLogo": {
+      "description": "查看贴花、表面处理和标识定制说明。"
+    },
+    "chooseFreehub": {
+      "label": "选择塔基",
+      "description": "了解塔基选择与传动系统兼容性。"
+    },
+    "spokeLacingTopology": {
+      "label": "辐条编法拓扑参考",
+      "description": "查看车圈孔位映射、G3 与均孔 2:1 拓扑，以及法兰几何参考。"
+    }
+  }
+}

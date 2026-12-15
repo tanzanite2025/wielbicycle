@@ -1,0 +1,29 @@
+{
+  "embeddedBrowserCompatibility": {
+    "title": "เปิดในเบราว์เซอร์ของโทรศัพท์",
+    "description": "หากเข้าสู่ระบบหรือชำระเงินไม่สำเร็จ ให้ใช้เมนูของแอปเพื่อเปิดหน้านี้ในเบราว์เซอร์ของโทรศัพท์ หรือคัดลอกลิงก์ด้านล่าง",
+    "linkLabel": "ลิงก์ของหน้าปัจจุบัน",
+    "copyLink": "คัดลอกลิงก์",
+    "copied": "คัดลอกลิงก์แล้ว",
+    "copyFailed": "ไม่สามารถคัดลอกอัตโนมัติได้ โปรดเลือกลิงก์ด้านบนแล้วคัดลอกด้วยตนเอง",
+    "dismiss": "ปิดข้อความเบราว์เซอร์"
+  },
+  "close": "Close",
+  "share": "แชร์",
+  "previous": "Previous",
+  "next": "Next",
+  "loading": "กำลังโหลด...",
+  "backToHome": "Back to Home",
+  "viewAll": "View all",
+  "explore": "Explore",
+  "currentPage": "Current page",
+  "retry": "Retry",
+  "yes": "Yes",
+  "no": "No",
+  "decrease": "Decrease",
+  "increase": "Increase",
+  "remove": "Remove",
+  "done": "Done",
+  "shop": "Shop",
+  "socialLinks": "ลิงก์โซเชียลมีเดีย"
+}

@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Cargando menú…",
+    "loadFailed": "No se pudo cargar el menú. Inténtalo de nuevo."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Navegación principal en móviles",
+    "previousCategories": "Categorías anteriores",
+    "nextCategories": "Categorías siguientes",
+    "sections": {
+      "products": "Tienda",
+      "technology": "Tecnología",
+      "resources": "Recursos",
+      "support": "Ayuda",
+      "company": "Empresa",
+      "guides": "Guías"
+    }
+  },
+  "searchHint": {
+    "title": "Buscar productos y FAQ",
+    "body": "Haz clic para buscar productos, FAQ y más."
+  },
+  "languagePicker": {
+    "title": "Idioma",
+    "trigger": "Cambiar idioma",
+    "close": "Cerrar selector de idioma",
+    "optionsLabel": "Elige un idioma"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Navegación de búsqueda de contenido",
+    "optionsLabel": "Elige un destino",
+    "trigger": "Abrir opciones de búsqueda",
+    "triggerBody": "Elige Productos, Preguntas frecuentes, Páginas o Blog.",
+    "afterSalesTitle": "Servicio posventa",
+    "afterSalesDescription": "Consulta información sobre devoluciones, garantía y servicio posventa.",
+    "afterSalesAction": "Ver detalles",
+    "contactSupportPrompt": "¿Tienes dudas sobre una compra? Contáctanos.",
+    "contactSupportAction": "Contactar con soporte",
+    "quickLinks": {
+      "warrantyTitle": "Política de garantía",
+      "companyTitle": "Sobre nosotros",
+      "wheelBuildingTitle": "Montaje de ruedas y control de calidad",
+      "spokeCalculatorTitle": "Calculadora de longitud de radios",
+      "viewAction": "Ver",
+      "calculateAction": "Calcular"
+    },
+    "options": {
+      "products": "Productos",
+      "faq": "Preguntas frecuentes",
+      "pages": "Páginas",
+      "blog": "Blog",
+      "productsDescription": "Explora las categorías o filtra por tamaño, modalidad y compatibilidad.",
+      "faqDescription": "Encuentra respuestas a preguntas frecuentes.",
+      "pagesDescription": "Encuentra páginas por título, palabra clave o URL.",
+      "blogDescription": "Explora artículos y temas del blog."
+    }
+  }
+}

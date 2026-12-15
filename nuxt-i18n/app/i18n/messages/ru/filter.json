@@ -1,0 +1,29 @@
+{
+  "title": "Расширенные фильтры",
+  "priceRange": "Диапазон цен",
+  "stockStatus": "Статус наличия",
+  "sortBy": "Сортировать по",
+  "rating": "Рейтинг",
+  "inStock": "В наличии",
+  "preOrder": "Предзаказ",
+  "andUp": "и выше",
+  "reset": "Сбросить фильтры",
+  "sort": {
+    "newest": "Новинки",
+    "priceLowToHigh": "Цена: По возрастанию",
+    "priceHighToLow": "Цена: По убыванию",
+    "popular": "Популярные",
+    "rating": "Лучший рейтинг"
+  },
+  "filters": "Filters",
+  "price": "Price",
+  "resetShort": "Reset",
+  "searchPlaceholder": "Search...",
+  "clearSearch": "Clear search",
+  "categories": "Категории",
+  "tags": "Tags",
+  "dateRange": "Date Range",
+  "from": "From",
+  "to": "To",
+  "currency": "Currency"
+}

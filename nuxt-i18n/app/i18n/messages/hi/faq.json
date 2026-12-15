@@ -1,0 +1,22 @@
+{
+  "title": "अक्सर पूछे जाने वाले प्रश्न",
+  "subtitle": "हमारे उत्पादों और सेवाओं के बारे में सामान्य प्रश्नों के उत्तर खोजें",
+  "ui": {
+    "quickAnswers": "सामान्य प्रश्नों के त्वरित उत्तर",
+    "all": "सभी",
+    "viewAll": "सभी FAQ देखें",
+    "emptySection": "इस अनुभाग के लिए कोई FAQ उपलब्ध नहीं है।",
+    "pageIntro": "ऑर्डर, उत्पाद और सेवा के बारे में सामान्य प्रश्न और त्वरित उत्तर देखें।",
+    "searchPlaceholder": "FAQ खोजें...",
+    "viewMoreContent": "और सामग्री देखें",
+    "noResults": "\"{query}\" से मेल खाने वाला कोई FAQ नहीं मिला",
+    "loadingAnswers": "उत्तर लोड हो रहे हैं",
+    "illustrationAlt": "FAQ चित्र",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "स्रोत पृष्ठ देखें",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "उत्तर लोड नहीं हो सके। कृपया फिर प्रयास करें।",
+    "showingSavedAnswers": "उत्तर अपडेट नहीं हो सके। पिछली बार लोड किए गए उत्तर दिखाए जा रहे हैं।"
+  }
+}

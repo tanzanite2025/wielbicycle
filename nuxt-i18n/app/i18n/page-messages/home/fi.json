@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "title": "Hiilikuituvanteet ja kiekkosetit huolella valmistettuna",
+    "description": "Talon sisäinen hiilirakenne ja laadunvalvonta – suunniteltu nopeutta, jäykkyyttä ja luotettavuutta varten."
+  },
+  "hero": {
+    "title": "Huolella valmistettu",
+    "subtitle": "Talon sisäinen hiilirakenne ja laadunvalvonta – suunniteltu nopeutta, jäykkyyttä ja luotettavuutta varten.",
+    "stackAriaLabel": "Sankarikuvakortit",
+    "dotAriaLabel": "Siirry kortille {index}",
+    "cards": {
+      "0": {
+        "alt": "Tehdaskohtaiset hiilikuituvanteet ja pyöräkerrat"
+      },
+      "1": {
+        "alt": "Hiilen esimuottiasennustyöpaja"
+      },
+      "2": {
+        "alt": "Lopputarkastus ja pakkaus"
+      }
+    },
+    "cta": {
+      "shop": "Kauppa",
+      "about": "Noin",
+      "pictureWarehouse": "Galleria",
+      "findWheelset": "Etsi minulle sopivia tuotteita",
+      "shopBestSellers": "Katso myydyimmät tuotteet"
+    },
+    "welcome": "TERVETULOA!"
+  },
+  "trust": {
+    "title": "Osta luottavaisin mielin"
+  },
+  "shopWithConfidence": {
+    "eyebrow": "Maksusuojaus",
+    "subtitle": "Maksa tunnistamiesi palveluntarjoajien kautta. Valitse tarvittaessa suoramaksu tai yrityslaskutus laskutuella.",
+    "paymentMethodsLabel": "Tuetut maksutavat",
+    "paymentAssurances": {
+      "0": "Maksupalveluntarjoaja käsittelee maksutiedot turvallisesti.",
+      "1": "Emme tallenna koko korttisi numeroa, CVV-koodia tai PIN-koodia."
+    },
+    "cards": {
+      "securePayment": {
+        "title": "Turvallinen maksu",
+        "description": "Valitse kassalla luotettava kortti- tai lompakkotoimittaja.",
+        "action": "Katso maksuturvallisuus"
+      },
+      "paymentVerification": {
+        "title": "Maksutavat ja laskutus",
+        "description": "Suoramaksu, yrityslaskutus ja laskutuki ovat saatavilla tälle kassalle.",
+        "action": "Katso maksu ja laskutus"
+      },
+      "deliverySupport": {
+        "title": "Tilaus- ja toimitustuki",
+        "description": "Säilytä tilausnumero tai toimittajan viite. Tiimimme voi auttaa tarkistamaan maksu- ja toimituskysymykset kanssasi.",
+        "action": "Katso toimitustiedot"
+      },
+      "afterSalesSupport": {
+        "title": "Takuu ja huoltoapu",
+        "description": "Käytä erityistä tukireittiä kuljetusvaurioiden, takuukysymysten tai palautuspyyntöjen yhteydessä.",
+        "action": "Katso takuu ja tuki"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "Miksi valita meidät",
+    "subtitle": "Tehdasvalmisteiset hiilivanteet ja käsin rakennetut pyöräsarjat, joissa on dokumentoidut prosessit, tasainen laatu ja OEM-valmis tuki.",
+    "items": {
+      "0": {
+        "title": "OEM-valmis valmistus",
+        "description": "Suunniteltu brändeille ja rakentajille, jotka tarvitsevat vakaata tulosta, selkeää viestintää ja toistettavia tuloksia.",
+        "bullets": {
+          "0": "OEM/ODM-tuki vanteille ja pyöräsarjoille",
+          "1": "Spec-lähtöinen tuotannon ja versioiden ohjaus",
+          "2": "Tasainen viimeistely erissä"
+        }
+      },
+      "1": {
+        "title": "Dokumentoitu QC-työnkulku",
+        "description": "Laatu on prosessi. Suoritamme tarkistuspisteitä, jotka auttavat havaitsemaan ongelmat ajoissa ja pitämään johdonmukaisuuden korkeana.",
+        "bullets": {
+          "0": "Saapuvan materiaalin tarkastukset ja prosessinaikainen tarkastus",
+          "1": "Lopputarkastus ennen pakkaamista ja lähetystä",
+          "2": "Kirjaaminen ja jäljitettävyys keskeisille vaiheille"
+        }
+      },
+      "2": {
+        "title": "Mukautettu asettelu ja viimeistelyt",
+        "description": "Valitse jäykkyyskohteet, ajotuntuma ja tuotemerkki – luotettavuudesta tinkimättä.",
+        "bullets": {
+          "0": "Layup-viritys tie-, sora- ja MTB-käyttötapauksiin",
+          "1": "Viimeistelyvaihtoehdot: tarra, maali ja pintakäsittelyt",
+          "2": "Selkeä spesifikaatiovahvistus ennen tuotantoa"
+        }
+      },
+      "3": {
+        "title": "Testatut standardit ja toimitusajat",
+        "description": "Vahvistamme suorituskyvyn ja tarjoamme läpimenoaikavälit etukäteen, jotta voit suunnitella koonnoksia ja julkaisuja.",
+        "bullets": {
+          "0": "Testauslaitteet ja sisäiset standardit",
+          "1": "Selkeä tarjous näytteenotto- ja tuotantoaikatauluista",
+          "2": "Pakkaus- ja lähetyskäytännöt on rakennettu kuljetusturvallisuuden vuoksi"
+        }
+      },
+      "4": {
+        "title": "Tarkka kiekkojen kokoaminen",
+        "description": "Kokeneiden rakentajien valmistamat hiilipyöräkerrat keskittyvät tasapainoon, kestävyyteen ja puhtaaseen lopputulokseen.",
+        "bullets": {
+          "0": "Puhuttiin jännitystä tasapainottavat ja stressinpoistovaiheet",
+          "1": "Tuki suosituille navoille ja useille nauhoituskuvioille",
+          "2": "Rakenna johdonmukaisuutta, joka on suunniteltu todellisiin ajo-olosuhteisiin"
+        }
+      },
+      "5": {
+        "title": "Työkalut, standardit ja benchmarking",
+        "description": "Käytämme nykyaikaisia ​​laitteita ja käytännön osaamista huippuluokan napojen ja pyöräkertojen purkamisesta.",
+        "bullets": {
+          "0": "Kalibroidut säätö- ja jännitysmittaustyökalut",
+          "1": "Rakenna standardeja premium-komponenttien purkamiskokemuksen perusteella",
+          "2": "Prosessin kurinalaisuus, joka parantaa toistettavuutta mittakaavassa"
+        }
+      }
+    }
+  },
+  "features": {
+    "title": "Suorituskyky, sisäänrakennettu",
+    "subtitle": "Hiilivannetehtaan ajattelutapa – keskittyy laatuun, johdonmukaisuuteen ja todelliseen suorituskykyyn.",
+    "items": {
+      "qc": {
+        "title": "Johdonmukainen laadunvalvonta, luotettavat tulokset",
+        "description": "Talon sisäinen laadunvalvonta toistettavia rakennelmia, tiukkoja toleransseja ja luotettavaa toimitusta varten."
+      },
+      "options": {
+        "title": "Tie / sora / MTB vaihtoehdot",
+        "description": "Valitse oikeat tekniset tiedot ratsastusasi varten – suunniteltu vastaamaan todellisia reittejä ja olosuhteita."
+      },
+      "oem": {
+        "title": "OEM/ODM ja mukautettu kokoonpano",
+        "description": "Tuki mukautetuille projekteille – layup virittämisestä tuotemerkkivalmiisiin valmistustyönkulkuihin."
+      },
+      "lightweight": {
+        "title": "Kevyt ilman kompromisseja",
+        "description": "Tasapainoinen paino, jäykkyys ja kestävyys – suunniteltu toimimaan ilman kompromisseja."
+      }
+    }
+  },
+  "factoryStories": {
+    "title": "Tehtaan tarinat",
+    "subtitle": "Kulissien taakse katsaus prosessiimme, materiaaleihin, testaukseen ja työpajalta lähteviin rakenteisiin.",
+    "readMore": "Lue lisää",
+    "viewAll": "Näytä kaikki",
+    "items": {
+      "0": {
+        "title": "Carbon Layup toiminnassa",
+        "description": "Kuinka säädämme layup-aikatauluja vahvuuden, jäykkyyden ja johdonmukaisuuden saavuttamiseksi."
+      },
+      "1": {
+        "title": "Laadunvalvonnan tarkistuslista",
+        "description": "Käytännön katsaus QC-vaiheisiin, jotka suoritamme ennen jokaista lähetystä."
+      },
+      "2": {
+        "title": "Muotista maaliin",
+        "description": "Kierros prosessiimme – muovauksesta viimeistelyyn yksityiskohtiin."
+      },
+      "3": {
+        "title": "Rakennettu oikeaa ratsastusta varten",
+        "description": "Mitä asetamme etusijalle rakentaessamme tie-, sora- ja MTB-olosuhteita."
+      }
+    }
+  },
+  "innovationRd": {
+    "title": "Innovaatiot & T&K",
+    "subtitle": "Katso, mitä rakennamme seuraavaksi – napakonsepteja, suojattua suunnittelutyötä ja seuraavan sukupolven hiilipyöräalustoja.",
+    "readMore": "Lue lisää",
+    "items": {
+      "0": {
+        "title": "Suojattu suunnittelutyö",
+        "description": "Kehitämme alkuperäisiä ratkaisuja useiden ohjelmien kesken. Yksityiskohdat eivät ole julkisia, mutta työmme on IP-tietoista ja dokumentaatiolähtöistä.",
+        "bullets": {
+          "0": "Alkuperäisiä konsepteja kehitetty pitkän aikavälin tuotetiekartoilla",
+          "1": "Suunnittelun iteraatioita seurataan selkeillä versioilla ja vahvistusmerkinnöillä",
+          "2": "Valikoiva jakaminen – julkinen kopio pysyy tarkana ja ei-arkaluonteisena"
+        }
+      },
+      "1": {
+        "title": "Hiljainen Near-Zero Engagement Hub",
+        "description": "Napasuunta, joka keskittyy hiljaiseen, lähes välittömään kytkeytymiseen – tasapainossa kevyen painon ja pitkän aikavälin kestävyyden kanssa.",
+        "bullets": {
+          "0": "Sitoutumiskonsepti viritetty reagoimaan ilman rajua ääntä",
+          "1": "Tasapainotavoitteet: paino, kestävyys ja huollettavuus",
+          "2": "Ensiluokkaisten napojen ja pyöräkertojen purkutyöstä saatu vertailuanalyysi"
+        }
+      },
+      "2": {
+        "title": "Seuraavan sukupolven Carbon Wheel Platforms",
+        "description": "6–12 kuukauden painopisteemme: kevyempien vanteiden työntäminen eteenpäin ja vakaamman integroidun hiilipyöräkerran alustan kehittäminen.",
+        "bullets": {
+          "0": "Kevyempi vanteen kehitys ja tiukat vakaus- ja johdonmukaisuustavoitteet",
+          "1": "Integroitu hiilikuitupyöräkerran suunta parantaa rakenteellista vakautta",
+          "2": "Prototyypit validoitu rakentamisen palautteen ja sisäisten testityönkulujen avulla"
+        }
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Valmiina valitsemaan suosikkituotteesi?",
+    "subtitle": "Selaa tuotteitamme nyt tai tutustu galleriaan nähdäksesi lisää rakennelmia ja yksityiskohtia.",
+    "primary": "Kauppa",
+    "secondary": "Galleria",
+    "readyToRide": "Valmiina ajamaan"
+  },
+  "wheelsetStandards": {
+    "eyebrow": "Pyöräsarjan standardit",
+    "title": "Tiedä, mitä tarkastetaan ennen lähettämistä",
+    "ariaLabel": "Pyöräsarjan standardit",
+    "previous": "Näytä edellinen pyöräsarjan standardi",
+    "next": "Näytä seuraava pyöräsarjan standardi",
+    "progress": "Pyöräsarjan standardit edistyvät",
+    "showStep": "Näytä pyöräsarjan standardi {step}",
+    "steps": {
+      "0": {
+        "step": "01 / Rihtaus",
+        "title": "Tarkkuus tarkistetaan",
+        "description": "Säteittäinen ja sivusuuntainen juoksu tarkastetaan tukijalustalla ennen lopputarkastusta.",
+        "visualLabel": "Heitto",
+        "visualValue": "VALITSE TARKISTUS"
+      },
+      "1": {
+        "step": "02 / Jännitys",
+        "title": "Pinojen jännitys on tasapainossa",
+        "description": "Jännitystä nostetaan asteittain ja pyörän poikki tarkastetaan tasaisen kuormituksen varalta.",
+        "visualLabel": "Jännitys",
+        "visualValue": "JOPA LOAD"
+      },
+      "2": {
+        "step": "03 / Stressin lievitys",
+        "title": "Stressinpoisto sisältyy hintaan",
+        "description": "Pyörä on vapautettu jännityksestä ennen viimeistä jännitystä ja todellista tarkistusta, mikä auttaa rakennetta asettumaan.",
+        "visualLabel": "Korostaa",
+        "visualValue": "HELPOTTUNUT"
+      },
+      "3": {
+        "step": "04 / Tasaus",
+        "title": "Lautas ja kohdistus on tarkistettu",
+        "description": "Navan asento, vanteen keskikohta ja lautanen tarkistetaan valittua runko- ja voimansiirtoasetusta vasten.",
+        "visualLabel": "Tasaus",
+        "visualValue": "VAHVISTETTU"
+      },
+      "4": {
+        "step": "05 / Asennus",
+        "title": "Valittua asetusta kunnioitetaan",
+        "description": "Vannenauha, venttiili, vapaanapa ja muut rakenteen yksityiskohdat noudattavat valitsemaasi pyöräsarjakokoonpanoa.",
+        "visualLabel": "Rakentaa",
+        "visualValue": "SPEC:lle"
+      },
+      "5": {
+        "step": "06 / Kirjautuminen",
+        "title": "Viimeinen laaduntarkastus",
+        "description": "Valmis pyöräsarja saa lopullisen tarkistuksen ennen pakkaamista ja kokoonpano sovitetaan tilaukseen.",
+        "visualLabel": "Laatu",
+        "visualValue": "POIS KIRJETTU"
+      }
+    }
+  },
+  "brandPhotoCarousel": {
+    "eyebrow": "Galleria",
+    "title": "Merkkivalokuva",
+    "ariaLabel": "Merkkivalokuvakaruselli",
+    "previous": "Näytä edellinen brändikuva",
+    "next": "Näytä seuraava tuotemerkkikuva",
+    "progress": "Brändikuvan edistyminen",
+    "showSlide": "Show brand photo {slide}",
+    "viewMore": "Katso lisää",
+    "lightboxClose": "Sulje galleria",
+    "lightboxPreviousImage": "Edellinen kuva",
+    "lightboxNextImage": "Seuraava kuva",
+    "lightboxImageThumbnails": "Galleriakuvien pikkukuvat",
+    "lightboxLoadingDetails": "Ladataan gallerian tietoja...",
+    "lightboxNoImage": "Kuvaa ei ole saatavilla",
+    "lightboxRelatedProducts": "Liittyvät tuotteet",
+    "lightboxNoRelatedProducts": "Asiaan liittyviä tuotteita ei ole määritetty."
+  },
+  "storePicksGuide": {
+    "heading": "Osto-opas ja tuki",
+    "precisionMatching": {
+      "title": "Tarvitsetko täsmällistä sovitusta?",
+      "description": "Katso alta, kuinka valita.",
+      "action": "Katso kuinka valita"
+    },
+    "customProduction": {
+      "title": "Joukkotilaus vai kumppanuus?",
+      "description": "Katso räätälöity tilaus ja täydellinen tuotannon työnkulku.",
+      "action": "Näytä mukautettu työnkulku"
+    },
+    "productGallery": {
+      "title": "Haluatko selata tuotegalleriaan ensin?",
+      "description": "Tutustu tuotevalikoimaamme ennen päätöksentekoa.",
+      "action": "Katso tuotegalleria"
+    },
+    "paymentSafety": {
+      "title": "Maksu ja myynnin jälkeinen turvallisuus",
+      "description": "Tarkista maksut ja myynnin jälkeinen suoja Shop luottavaisin mielin.",
+      "action": "Katso turvallisuustiedot"
+    },
+    "quickbuyBuild": {
+      "title": "Haluatko rakentaa pyöräkerran omilla komponenteillasi?",
+      "description": "Avaa QuickBuy-vaihevalitsin valitaksesi omat komponentit ja rakennuspolun.",
+      "action": "Avaa QuickBuy"
+    }
+  },
+  "mainProductCategories": {
+    "eyebrow": "Kaupan valinnat",
+    "heading": "Suositellut poiminnat myymälästämme",
+    "shopAll": "Osta kaikki",
+    "cardAction": "Katso lisää",
+    "localeFallbackTitle": "Käytä oletuskaupan valintoja",
+    "localeFallbackDescription": "Paikallinen myymälävalikoima ei ole vielä saatavilla.",
+    "loadingTitle": "Ladataan myymälän valintoja",
+    "loadingDescription": "Valmistellaan nykyistä esiteltyä valintaa.",
+    "errorTitle": "Myymälävalinnat eivät ole saatavilla",
+    "errorDescription": "Voit silti selata kaikkia tuotteita.",
+    "emptyConfiguredTitle": "Myymälävalintoja valmistellaan",
+    "emptyConfiguredDescription": "Selaa kaikkia tuotteita, kun esittelyvalikoimaa päivitetään.",
+    "emptyUnconfiguredTitle": "Myymälävalintoja ei ole vielä asetettu",
+    "emptyUnconfiguredDescription": "Voit selata kaikkia tuotteita toistaiseksi."
+  },
+  "purchasePath": {
+    "eyebrow": "Osto-opas",
+    "title": "Etkö ole varma, mikä kiekkosetti sopii pyörääsi?",
+    "cards": {
+      "fitGuide": {
+        "title": "Tarvitsetko apua yhteensopivuuden tarkistamiseen?",
+        "description": "Etsi osto-oppaasta sopiva vaihtoehto ennen tilaamista.",
+        "action": "Avaa osto-opas"
+      },
+      "contactSupport": {
+        "title": "Ota yhteyttä tukeen",
+        "description": "Avaa QuickBuyn tukivaihtoehdot ja lähetä meille sähköpostia tai jatka kiekkosetin kokoonpanoa koskevaa tukikeskustelua.",
+        "action": "Lähetä viesti tai keskustele tuen kanssa"
+      },
+      "quickBuy": {
+        "title": "Valitse QuickBuy-tapasi",
+        "description": "Tiedätkö jo tarvitsemasi tekniset tiedot vai tarvitsetko apua niiden selvittämiseen? Valitse tilanteeseesi sopiva tapa.",
+        "actions": {
+          "directSelect": "Tiedän tekniset tiedot",
+          "findBikeSpecs": "Etsi pyöräni tekniset tiedot"
+        }
+      }
+    }
+  }
+}

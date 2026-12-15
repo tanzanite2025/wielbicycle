@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "互換性を確認"
+  },
+  "dialog": {
+    "eyebrow": "互換性カタログ",
+    "title": "フレームまたはフォークを検索",
+    "close": "閉じる",
+    "tabListLabel": "互換性カタログのセクション"
+  },
+  "tabs": {
+    "frame": "フレームの互換性",
+    "fork": "フォークの互換性",
+    "wheelset": "ホイールセット照合"
+  },
+  "search": {
+    "label": "検索",
+    "placeholder": "ブランドまたはモデルで検索",
+    "yearLabel": "モデル年式",
+    "yearPlaceholder": "例: 2024",
+    "submit": "検索",
+    "clear": "クリア",
+    "searching": "検索中..."
+  },
+  "states": {
+    "initial": "ブランド、モデル、または年式を入力してカタログを検索してください。",
+    "empty": "一致する登録項目が見つかりませんでした。",
+    "unavailable": "互換性データを一時的に利用できません。もう一度お試しください。",
+    "noAxleInterfaceStandards": "アクスルインターフェース規格は登録されていません。"
+  },
+  "entry": {
+    "series": "シリーズ",
+    "generation": "世代",
+    "market": "市場",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "年式未指定",
+    "allYears": "全ての年式",
+    "axleInterfaceStandards": "アクスルインターフェース規格",
+    "wheelSize": "ホイールサイズ"
+  },
+  "pagination": {
+    "label": "互換性の検索結果",
+    "previous": "前のページ",
+    "next": "次のページ",
+    "page": "{totalPages}ページ中{page}ページ"
+  },
+  "axleInterface": {
+    "position": "位置",
+    "axleType": "アクスルタイプ",
+    "millimetres": "mm",
+    "positions": {
+      "front": "フロント",
+      "rear": "リア"
+    },
+    "axleTypes": {
+      "quickRelease": "クイックリリース",
+      "thruAxle": "スルーアクスル",
+      "boltOn": "ボルト固定",
+      "other": "その他"
+    },
+    "hubOverLocknutDimension": "アクスル幅"
+  },
+  "wheelset": {
+    "refineSearch": "該当モデルが多すぎます。ブランド名またはモデル名を追加してください。",
+    "noModelOptions": "一致するフレームとフォークの組み合わせが見つかりません。",
+    "missingBikeFrame": "自分の自転車のフレームが見つかりませんか？",
+    "modelLabel": "自転車モデルと年式",
+    "selectModel": "モデルを選択",
+    "scopeNotice": "結果は登録済みの前後ホイールサイズ表記とアクスル規格のみを照合します。ブレーキ、タイヤクリアランスなど他の適合条件は確認しません。",
+    "searchMinimumLength": "モデルを絞り込むには2文字以上入力してください。",
+    "incompleteModelOption": "仕様が未確認のため、このモデルではまだホイールを絞り込めません。"
+  }
+}

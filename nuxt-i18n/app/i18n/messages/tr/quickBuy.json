@@ -1,0 +1,80 @@
+{
+  "stepsAriaLabel": "Hızlı satın alma adımları",
+  "noPublishedFlow": "No published QUICK flow is available.",
+  "emptyStep": "No products are available for this step.",
+  "search": {
+    "categoryLabel": "Kategori",
+    "placeholder": "Ürün ara... (Enter ya da kısa bekleme ile ara)"
+  },
+  "placeholder": {
+    "stepTitle": "Adım {step}",
+    "stepName": "Adım {step}"
+  },
+  "summary": {
+    "items": "Ürünler",
+    "weight": "Ağırlık",
+    "price": "Fiyat"
+  },
+  "actions": {
+    "toCart": "Sepete",
+    "payment": "Ödeme",
+    "addToCart": "Add to cart",
+    "directPayment": "Pay now"
+  },
+  "entry": {
+    "directSelect": {
+      "title": "I know my specs",
+      "description": "Choose configured items now.",
+      "action": "Start"
+    },
+    "readyMatch": {
+      "title": "Match ready wheelsets",
+      "description": "Coming next."
+    },
+    "eyebrow": "QUICKBUY",
+    "title": "Choose how to start",
+    "wheelsetSelectionAssistant": {
+      "title": "Find my bike specs",
+      "description": "Answer guided fit questions.",
+      "action": "Start",
+      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+    },
+    "contactService": {
+      "modalTitle": "Email or chat with support",
+      "title": "Email support",
+      "description": "Send specs or questions by email.",
+      "action": "Start"
+    }
+  },
+  "help": {
+    "title": "QUICK instructions"
+  },
+  "filters": {
+    "label": "Filters",
+    "clear": "Clear",
+    "empty": "No values available"
+  },
+  "productRail": {
+    "label": "Available products",
+    "empty": "No products are available for this step."
+  },
+  "selection": {
+    "label": "Selected products",
+    "editHint": "Review and adjust your selections"
+  },
+  "defaultSteps": {
+    "step1": "Step 1",
+    "step2": "Step 2",
+    "step3": "Step 3"
+  },
+  "configuration": {
+    "freehubBody": "Ruble gövdesi",
+    "frontAxle": "Ön göbek aralığı",
+    "rearAxle": "Arka göbek aralığı",
+    "spokeHoleCount": "Jant teli deliği sayısı",
+    "drillingPattern": "Delik delme deseni",
+    "finish": "Yüzey işlemi"
+  },
+  "allStepsComplete": "Tüm adımlar tamamlandı.",
+  "editLastStep": "Son adımı gözden geçir"
+}

@@ -1,0 +1,29 @@
+{
+  "embeddedBrowserCompatibility": {
+    "title": "Öppna i telefonens webbläsare",
+    "description": "Om inloggningen eller betalningen misslyckas kan du öppna sidan i telefonens webbläsare via appens meny eller kopiera länken nedan.",
+    "linkLabel": "Länk till den aktuella sidan",
+    "copyLink": "Kopiera länk",
+    "copied": "Länk kopierad",
+    "copyFailed": "Det gick inte att kopiera automatiskt. Markera länken ovan och kopiera den manuellt.",
+    "dismiss": "Stäng webbläsarmeddelandet"
+  },
+  "close": "Close",
+  "share": "Dela",
+  "previous": "Previous",
+  "next": "Next",
+  "loading": "Laddar...",
+  "backToHome": "Back to Home",
+  "viewAll": "View all",
+  "explore": "Explore",
+  "currentPage": "Current page",
+  "retry": "Retry",
+  "yes": "Yes",
+  "no": "No",
+  "decrease": "Decrease",
+  "increase": "Increase",
+  "remove": "Remove",
+  "done": "Done",
+  "shop": "Shop",
+  "socialLinks": "Länkar till sociala medier"
+}

@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "การนำทางหมวดหมู่ร้านค้า",
+  "products": {
+    "loading": "กำลังโหลดสินค้า...",
+    "empty": {
+      "title": "ยังไม่มีสินค้าพร้อมใช้งาน",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "เพิ่มในรายการที่อยากได้",
+    "view": "ดู"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "seo": {
+    "title": "Schwalbe 外胎选型查询 | Tanzanite",
+    "description": "按型号、Article No.、ETRTO 或英制尺寸查询有来源的 Schwalbe 外胎候选目录。"
+  },
+  "kicker": "官方目录查询",
+  "title": "Schwalbe 外胎选型查询",
+  "sectionTabs": {
+    "label": "页面内容",
+    "intro": "介绍",
+    "search": "搜索"
+  },
+  "wheelSizeTabsLabel": "轮径与 BSD 导航",
+  "allWheelSizes": "全部轮径",
+  "multipleWheelSizes": "已选择多个轮径",
+  "wheelSizeDialogTitle": "选择轮径",
+  "wheelSizeDialogClose": "关闭轮径选择",
+  "wheelSizeTabOption": "{diameter}\" · BSD {bsd} mm",
+  "wheelSizeCard": "{diameter}\" · BSD {bsd} mm · ETRTO {etrto}",
+  "search": {
+    "label": "搜索目录",
+    "placeholder": "型号、Article No.、ETRTO 或英制尺寸",
+    "submit": "搜索",
+    "clear": "清除搜索",
+    "active": "搜索：{term}"
+  },
+  "filters": {
+    "tireWidthMin": "最小",
+    "tireWidthMax": "最大",
+    "model": "型号",
+    "allModels": "全部型号",
+    "catalogFilters": "按目录规格筛选",
+    "tireWidth": "胎宽",
+    "clearTireWidth": "清除胎宽",
+    "wheelSize": "轮径（BSD）",
+    "wheelSizeOption": "{diameter} 英寸（BSD {bsd} mm）",
+    "beadSeatDiameter": "车圈直径（胎圈座直径 BSD）",
+    "minimumLoad": "最低单胎承重",
+    "minimumLoadHint": "按官网标注的单条轮胎承重筛选，不等于骑行者体重上限；骑行者、车辆和装备的重量由前后轮共同承受。",
+    "casingConstruction": "胎体结构",
+    "radialGroup": "胎体方向",
+    "radialAll": "ALL",
+    "radial": "Radial（径向）",
+    "bead": "胎圈结构",
+    "beadAll": "ALL",
+    "seal": "密封系统（Seal）",
+    "sealAll": "ALL",
+    "eBikeRating": "E-BIKE 标识",
+    "eBikeRatingAll": "ALL",
+    "eBikeUnrated": "未标注 E-BIKE",
+    "color": "颜色",
+    "compound": "胶料",
+    "clearFilters": "清除筛选",
+    "sortWeightAscendingAria": "按重量排序，从轻到重",
+    "sortWeightDescendingAria": "按重量排序，从重到轻",
+    "openFilters": "筛选",
+    "dialogTitle": "筛选目录",
+    "closeFilters": "关闭筛选",
+    "showResults": "查看结果",
+    "activeCount": "已启用 {count} 项",
+    "groupDimensions": "尺寸",
+    "groupCapacity": "承重与用途",
+    "groupConstruction": "结构",
+    "groupAppearance": "颜色与胶料",
+    "selectedCount": "已选 {count} 项"
+  },
+  "rimWidth": {
+    "recommendationLabel": "工程最佳匹配车圈内宽",
+    "referenceLabel": "工程参考车圈内宽",
+    "hooked": "有钩车圈",
+    "hookless": "无钩车圈",
+    "noRecommendation": "暂无该胎宽的精确推荐数据",
+    "sourceNote": "这些内宽选项由共用的后端工程模型计算。只有 Schwalbe 明确支持该型号时才显示无钩；安装前仍需核对轮圈制造商对轮胎、胎压及无钩系统的要求。"
+  },
+  "summary": "{count} 条候选记录 · 第 {page}/{totalPages} 页",
+  "pagination": {
+    "label": "目录分页",
+    "previous": "上一页目录",
+    "next": "下一页目录"
+  },
+  "states": {
+    "loading": "正在读取官方目录快照…",
+    "error": "当前无法读取目录。",
+    "retry": "重试",
+    "empty": "当前没有可用的目录候选。",
+    "noResults": "没有候选符合这个单一搜索词。",
+    "noFilterResults": "没有候选符合当前筛选条件。",
+    "clearDrawerFilters": "清除弹窗筛选"
+  },
+  "status": {
+    "listed": "商城商品已存在",
+    "candidate": "目录候选"
+  },
+  "fields": {
+    "weight": "重量",
+    "pressure": "胎压",
+    "load": "承重",
+    "epi": "EPI",
+    "version": "版本",
+    "compound": "胶料",
+    "bead": "胎圈",
+    "eBike": "E-Bike",
+    "color": "颜色",
+    "seal": "密封层",
+    "tread": "花纹编号",
+    "ean": "EAN"
+  },
+  "common": {
+    "notProvided": "官网未提供"
+  },
+  "source": {
+    "checked": "来源核验日期：{date}"
+  },
+  "telemetry": {
+    "kicker": "数据边界",
+    "title": "如何理解查询结果",
+    "body": "目录是有官方来源的候选快照。命中目录不代表商城有库存，也不代表与某个特定车圈兼容。",
+    "points": {
+      "catalog": "候选规格来自已保存的 Schwalbe 官方产品页快照。",
+      "sales": "状态标签只说明是否存在匹配的商城 Product；候选没有价格和库存时不会虚构。",
+      "compatibility": "ETRTO、胎压和结构值按来源事实展示，不会据此给出 Hookless 或车圈兼容结论。"
+    }
+  },
+  "telemetryGuide": {
+    "kicker": "SCHWALBE TELEMETRY GUIDE",
+    "title": "2025/2026 世文官方前沿硬核技术图解",
+    "subtitle": "径向胎体 · 防刺结构 · ADDIX 胶料 · Green Marathon 材料——基于官方资料说明。",
+    "badge": "官方技术说明",
+    "tabListLabel": "技术主题",
+    "mobileGroupListLabel": "技术主题组",
+    "mobileGroupLabel": "显示技术主题组 {group}",
+    "collapse": "收起图解 ▲",
+    "expand": "展开图解 ▼",
+    "disclaimer": "技术名称和说明依据已引用的官方资料整理；具体型号规格应以对应官方产品页为准，单独的技术名称不构成统一安全或购买建议。",
+    "tabs": {
+      "radial": "径向胎体",
+      "casing": "胎体结构",
+      "green": "Green Marathon",
+      "protection": "防刺等级 1–7",
+      "addix": "ADDIX / Compound",
+      "color": "颜色",
+      "compound": "胶料"
+    },
+    "radial": {
+      "label": "Radial 径向胎体 · 官方结构",
+      "title": "Radial 胎体改变了什么",
+      "note": "Schwalbe 说明：相较约 45° 的交叉帘线，Radial 采用更钝、接近 90° 的帘线角度。胎体可以更有选择地变形并保持接地；相同胎压下，接地面积约增加 30%。接地面积变大也可能使滚动阻力略有上升，实际效果取决于型号、花纹和设定。",
+      "items": {
+        "casing": {
+          "title": "帘线角度",
+          "body": "传统自行车交叉帘线胎体的角度约为 45°。Radial 采用更钝、接近 90° 的角度，同时不改变胎体层数和材料厚度。"
+        },
+        "contact": {
+          "title": "选择性变形",
+          "body": "胎面下的胎体可以更有选择地变形，让更多橡胶保持接地。Schwalbe 说明相同胎压下接地面积约增加 30%。"
+        },
+        "tradeoff": {
+          "title": "实际取舍",
+          "body": "更大的接地面积可能使滚动阻力略有上升。实际抓地、舒适和控制感取决于型号、花纹、胎压与骑行设定。"
+        }
+      }
+    },
+    "casing": {
+      "label": "胎体结构 · 目录说明",
+      "title": "Schwalbe 目录中的胎体结构分别代表什么",
+      "note": "以下八个值是从目录 version label 中按精确 token 识别的胎体结构名称，用来说明结构方向或使用取向，不是跨系列通用的质量排名。Radial、V-Guard、RaceGuard 等属于其他独立结构，分别在对应技术主题中说明。",
+      "items": {
+        "superRace": {
+          "title": "竞赛取向胎体",
+          "body": "偏轻量和柔顺的竞赛取向结构，常见于竞赛型型号。具体防护层、胶料、胎压范围和用途仍要以完整型号规格为准。"
+        },
+        "superGround": {
+          "title": "XC 与全能越野平衡结构",
+          "body": "面向 XC 和全能越野的平衡型结构，在重量、支撑和日常耐用方向之间取平衡。"
+        },
+        "superTrail": {
+          "title": "Trail 支撑型结构",
+          "body": "Trail 取向结构，更强调胎体支撑和耐用方向，适合技术型越野使用。"
+        },
+        "superDownhill": {
+          "title": "下坡与 Gravity 加强结构",
+          "body": "面向 Gravity/下坡场景的加强结构，用于应对更高冲击和激烈下坡使用。"
+        },
+        "trail": {
+          "title": "TRAIL 系列标签",
+          "body": "Schwalbe Trail 系列的目录结构标签，表示 Trail 家族的使用取向，不能当作跨系列统一性能等级。"
+        },
+        "trailPro": {
+          "title": "TRAIL PRO 系列标签",
+          "body": "Trail Pro 系列的目录结构标签；PRO 是这个系列名称的一部分，不能理解成适用于所有 Schwalbe 胎体的通用排名。"
+        },
+        "gravity": {
+          "title": "GRAVITY 系列标签",
+          "body": "Gravity 取向系列的目录结构标签，指向更高负荷的 Gravity/Enduro 使用场景，具体结构仍需看型号页面。"
+        },
+        "gravityPro": {
+          "title": "GRAVITY PRO 系列标签",
+          "body": "Gravity Pro 系列的目录结构标签；PRO 是系列名称的一部分，不是通用等级，仍要核对具体型号、尺寸、胶料、胎压和防护结构。"
+        }
+      }
+    },
+    "green": {
+      "label": "Green Marathon · 材料与防护",
+      "title": "Green Marathon 使用了什么结构",
+      "note": "以下卡片整理自 Green Marathon 官方产品页说明。该技术说明独立于商品记录，后续可在需要解释这项技术的产品页或弹窗中复用。",
+      "items": {
+        "compound": {
+          "title": "ADDIX Eco",
+          "body": "胶料说明包含回收工业炭黑（rCB）和 100% 天然橡胶。"
+        },
+        "naturalRubber": {
+          "title": "天然橡胶",
+          "body": "产品页标注 Fair Rubber，并说明使用经过认证的天然橡胶材料。"
+        },
+        "greenGuard": {
+          "title": "GreenGuard · 3 mm",
+          "body": "柔性 3 mm 印度橡胶防刺层；页面说明其中部分材料来自回收来源。"
+        },
+        "circularMaterials": {
+          "title": "回收或可再生材料",
+          "body": "官方页面说明材料中 80% 来自回收或可再生来源。"
+        }
+      }
+    },
+    "protection": {
+      "label": "防刺技术 · 官方等级",
+      "title": "Schwalbe 防护等级 1–7",
+      "note": "Schwalbe 官方资料列出 Protection Level 1–7，其中 Super Defense 标为 6+。这些是官方命名的结构和参考等级，不是跨品牌实验室统一耐刺评分；具体外胎结构仍应以该型号官方产品页为准。",
+      "items": {
+        "level7": {
+          "title": "等级 7 · SmartGuard / Smart DualGuard",
+          "body": "SmartGuard 使用约 5 mm 厚的高弹性特殊橡胶层；Smart DualGuard 为 4 mm 特殊橡胶层加两层 RaceGuard 尼龙织物。Schwalbe 对这两类技术使用 Flat-less 称谓，同时明确不能完全排除爆胎。"
+        },
+        "level6Plus": {
+          "title": "Level 6+ · Super Defense",
+          "body": "加固结构、6 层 67 EPI 双层胎体；官方说明其用于高负载防刺，并特别面向货运自行车。"
+        },
+        "level6": {
+          "title": "Level 6 · Double Defense",
+          "body": "胎面与胎侧组合防护。官方变体包括 DD V-Guard、DD GreenGuard 和 DD RaceGuard，并配合 Snake-Skin 胎侧织物。"
+        },
+        "level5": {
+          "title": "等级 5 · V-Guard / GreenGuard / RaceGuard",
+          "body": "V-Guard 是轻量、耐切割的高科技纤维防刺带；GreenGuard 是含回收材料的天然橡胶 3 mm 防刺层。RaceGuard 在官方等级区块中列出，具体双层尼龙织物结构见 Level 4。"
+        },
+        "level4": {
+          "title": "Level 4 · RaceGuard",
+          "body": "由双层尼龙织物构成的防刺带，面向快速、轻量外胎。"
+        },
+        "level3": {
+          "title": "Level 3 · K-Guard",
+          "body": "纤维增强天然橡胶防刺层。"
+        },
+        "level2": {
+          "title": "Level 2 · 67 EPI 胎体",
+          "body": "官方资料将 67 EPI 胎体列为该参考等级。EPI 描述胎体帘线密度，不是单独的统一防刺保证。"
+        },
+        "level1": {
+          "title": "Level 1 · 50 EPI 胎体",
+          "body": "官方资料将 50 EPI 胎体列为基础参考等级。EPI 描述胎体结构，不应单独理解为安全等级。"
+        }
+      },
+      "extra": {
+        "title": "PunctureGuard · 单独命名的结构",
+        "body": "Schwalbe 将 PunctureGuard 描述为入门级 3 mm 防刺层。官方页面把它单独说明，本指南不强行把它归入某个数字等级。"
+      }
+    },
+    "addix": {
+      "label": "ADDIX 胶料 · 官方说明",
+      "title": "ADDIX 胶料体系与颜色线说明",
+      "note": "以下七张卡片保留了 Schwalbe 官方产品资料中出现的 ADDIX 与耐久型配方名称。颜色只是本说明中的视觉识别线，不代表额外认证或统一性能等级；具体型号仍以对应官方产品页为准。",
+      "items": {
+        "race": {
+          "title": "ADDIX Race",
+          "body": "出现在部分竞速取向官方产品页中的配方名称。具体胎体、花纹、规格和适用场景仍应以型号产品页为准。"
+        },
+        "fourSeason": {
+          "title": "ADDIX 4-Season",
+          "body": "出现在部分四季公路与旅行产品中的配方名称；名称本身不等于统一的低温或湿地抓地评级。"
+        },
+        "speed": {
+          "title": "ADDIX Speed",
+          "body": "偏向效率与较低滚动阻力，同时兼顾耐久性、缓震和抓地，适合追求速度的越野骑行。"
+        },
+        "speedGrip": {
+          "title": "ADDIX Mid（原 SpeedGrip）",
+          "body": "官方资料目前将这项平衡型配方称为 Mid（此前称 SpeedGrip）：兼顾较低滚阻、缓震、抓地与最大耐久性。"
+        },
+        "soft": {
+          "title": "ADDIX Soft",
+          "body": "缓震和抓地表现更突出，滚阻适中，并兼顾耐久性。"
+        },
+        "ultraSoft": {
+          "title": "ADDIX Ultra Soft",
+          "body": "滚阻相对最高，同时提供最强缓震和抓地，包括湿地表现；面向需要最大牵引力和控制的极限越野。"
+        },
+        "endurance": {
+          "title": "Endurance Compound",
+          "body": "出现在部分旅行与日常使用产品中的耐久型配方名称。它不是里程承诺，实际耐用性取决于完整型号结构与使用条件。"
+        }
+      }
+    },
+    "color": {
+      "label": "颜色字段 · 目录释义",
+      "title": "本目录中的每一个颜色值",
+      "note": "这一 TAB 解释种子目录中当前出现的 21 个不同颜色值。代码样式文字就是数据库原始值；组合写法仍视为一个完整值，并且只描述外观。",
+      "valuesTitle": "颜色值 · 21 项",
+      "valuesNote": "颜色值描述基础颜色、条纹、侧壁、白边/棕黄色侧壁或反光元素，不会改变胶料、胎体、防刺结构或安装适配。",
+      "items": {
+        "black": {
+          "title": "黑色外观",
+          "body": "黑色外观版本，只说明看得到的配色，不代表胶料、胎体或防刺结构。"
+        },
+        "blackCoffeeReflex": {
+          "title": "黑色／咖啡色 + 反光",
+          "body": "这是一个组合外观值：黑色与咖啡色配色，再加反光元素。斜杠和加号都是原始目录写法，应整体读取。"
+        },
+        "blackBlackReflex": {
+          "title": "黑色 + BlackReflex",
+          "body": "黑色配色，并带有低调的黑色反光元素。Reflex 说的是可见性/外观，不是另一种胶料或防刺层。"
+        },
+        "blackReflex": {
+          "title": "黑色 + 反光",
+          "body": "黑色配色，并带有反光元素。不能据此判断胶料、胎纹或防刺结构。"
+        },
+        "blueStripes": {
+          "title": "蓝色条纹",
+          "body": "带蓝色条纹的配色，条纹只描述外观，不代表橡胶或胎体。"
+        },
+        "bronze": {
+          "title": "青铜色外观",
+          "body": "青铜色配色，只是外观字段，没有独立的抓地、滚阻或防刺等级含义。"
+        },
+        "bronzeSidewall": {
+          "title": "青铜色侧壁",
+          "body": "侧壁为青铜色。该值没有说明胎面颜色，也不会改变外胎结构。"
+        },
+        "bronzeReflex": {
+          "title": "青铜色 + 反光",
+          "body": "青铜色配色加反光元素，两个部分组成一个完整的目录值。"
+        },
+        "brownWhitewallReflex": {
+          "title": "棕色／白边 + 反光",
+          "body": "组合值表示棕色配色、白色侧壁（Whitewall）和反光元素。它是外观配置，不是胶料说明。"
+        },
+        "brownReflex": {
+          "title": "棕色 + 反光",
+          "body": "棕色配色加反光元素，不能用来判断橡胶配方或防刺结构。"
+        },
+        "classic": {
+          "title": "Classic 经典配色",
+          "body": "目录中的经典配色标签。源字段没有定义统一的具体色调或侧壁布局，准确外观要看型号图片/页面。"
+        },
+        "cremeReflex": {
+          "title": "奶油色 + 反光",
+          "body": "奶油色配色加反光元素；目录原文的拼写 Creme 保持不变。"
+        },
+        "greyStripes": {
+          "title": "灰色条纹",
+          "body": "带灰色条纹的配色，只是外观标签。"
+        },
+        "greyBlack": {
+          "title": "灰色／黑色",
+          "body": "灰色与黑色组合配色，不表示由两种胶料组成。"
+        },
+        "gumwall": {
+          "title": "Gumwall 棕黄色侧壁",
+          "body": "Gumwall 风格的天然橡胶/棕黄色侧壁外观。该字段不会改变胎体、胎圈或防刺结构。"
+        },
+        "redStripes": {
+          "title": "红色条纹",
+          "body": "带红色条纹的配色，条纹不代表胶料。"
+        },
+        "transparentSidewall": {
+          "title": "透明侧壁",
+          "body": "透明或半透明的侧壁外观；胎面颜色和胶料仍由其他字段决定。"
+        },
+        "whiteStripes": {
+          "title": "白色条纹",
+          "body": "带白色条纹的配色，不是抓地或防刺等级。"
+        },
+        "whiteBordeaux": {
+          "title": "白色／Bordeaux 酒红色",
+          "body": "白色与 Bordeaux 酒红色组合配色，应作为外观版本读取，不是两种胶料。"
+        },
+        "whitewall": {
+          "title": "白边／白色侧壁",
+          "body": "白色侧壁外观；胎面颜色、胶料和防刺结构仍是独立规格。"
+        },
+        "whitewallReflex": {
+          "title": "白边 + 反光",
+          "body": "白色侧壁加反光元素，两个细节属于同一个完整颜色值。"
+        }
+      }
+    },
+    "compound": {
+      "label": "胶料字段 · 目录释义",
+      "title": "本目录中的每一个胶料值",
+      "note": "这一 TAB 解释种子目录中当前出现的 23 个不同胶料值。数据库原始值保持不变；相似拼写故意分开，不静默合并。",
+      "valuesTitle": "胶料值 · 23 项",
+      "valuesNote": "这些值包含 ADDIX 品牌名称、用途代码和旧式/原始标签。先用精确值确认型号版本，再看完整型号规格。",
+      "items": {
+        "addix": {
+          "title": "ADDIX 通用系列",
+          "body": "源目录中的基本 ADDIX 系列标签。 它没有说明该模型是否使用 Speed、Soft、Race、E 或其他特定的 ADDIX 变体； 检查完整的型号记录。"
+        },
+        "addix365": {
+          "title": "ADDIX 365",
+          "body": "365 系列型号使用的胶料字段。365 是产品系列标记，不是单独的冬季温度或湿地抓地等级。"
+        },
+        "addixFourSeason": {
+          "title": "ADDIX 4-Season 四季",
+          "body": "部分公路/训练型外胎使用的四季胶料名称。只能当作产品系列标签，不能当作统一温度或全天候保证。"
+        },
+        "addixE": {
+          "title": "ADDIX E 电助力取向",
+          "body": "面向电助力车的 ADDIX 胶料。官方产品说明强调耐久、低滚阻及高速抓地；E-25/E-50 是另一个独立字段。"
+        },
+        "addixEco": {
+          "title": "ADDIX Eco 环保系列",
+          "body": "Green Marathon 使用的环保胶料名称。官方说明关联再生工业炭黑和天然橡胶；不能与 ADDIX Green 或 Green Compound 合并。"
+        },
+        "addixGreen": {
+          "title": "ADDIX Green",
+          "body": "Marathon Racer 等型号使用的原始胶料值。目录没有把它定义为 ADDIX Eco 或 Green Compound 的同义值，核对型号时必须保留原文。"
+        },
+        "addixRace": {
+          "title": "ADDIX Race 竞速",
+          "body": "PRO One 等性能型号使用的竞速取向胶料。具体胎体、花纹和无内胎结构仍要看型号记录。"
+        },
+        "addixSoft": {
+          "title": "ADDIX Soft 柔软",
+          "body": "较软的 ADDIX 选项：官方系列说明是更好的缓冲和抓地，滚阻通常高于偏速度选项；不是单独的安全等级。"
+        },
+        "addixSpeed": {
+          "title": "ADDIX Speed 速度",
+          "body": "偏速度的 ADDIX 选项：官方系列说明是低滚阻和较高耐久，同时保留抓地与缓冲；具体表现随型号变化。"
+        },
+        "addixSpeedGrip": {
+          "title": "ADDIX SpeedGrip",
+          "body": "数据库保留的原始目录值。当前 Schwalbe 资料可能把相关的均衡系列称为 Mid（原 SpeedGrip）；识别型号时不要把字段静默改写。"
+        },
+        "addixUltraSoft": {
+          "title": "ADDIX Ultra Soft 超软",
+          "body": "很软的 ADDIX 选项：官方系列说明是最高缓冲和抓地（包括湿地），同时滚阻最高；实际用途仍以型号为准。"
+        },
+        "blackNRoll": {
+          "title": "Black'n'Roll 不留黑痕",
+          "body": "城市/轮椅类胶料名称。官方产品说明强调耐久且不留黑色磨痕，适合室内地面使用场景。"
+        },
+        "endurance": {
+          "title": "Endurance 耐久",
+          "body": "部分旅行/日常型号使用的耐久取向名称，表示设计侧重点，不是里程承诺。"
+        },
+        "grc": {
+          "title": "GRC",
+          "body": "出现在 Marathon Plus Wheelchair、DownTown 等轮椅型号中的未展开目录代码。当前源数据没有统一释义，应按型号胶料代码理解。"
+        },
+        "greenCompound": {
+          "title": "Green Compound 环保胶料",
+          "body": "官方环保胶料名称。Schwalbe 说明其聚合物来自可再生和再生原料，并用于黑色胎面；不能与 ADDIX Green 或 ADDIX Eco 合并。"
+        },
+        "mid": {
+          "title": "MID 中等/均衡取向",
+          "body": "目录中的原始大写值，可理解为中等或均衡取向的标签；它不是 ADDIX SpeedGrip 或 ADDIX Mid 的同一个数据库值，需看具体型号页。"
+        },
+        "sbc": {
+          "title": "SBC",
+          "body": "SBC 是目录中的原始配方标签，部分城市通勤和舒适型轮胎（如 Big Ben 和 Fat Frank）会使用。目录没有提供统一的名称释义或性能等级，应按具体型号原样识别。"
+        },
+        "silica": {
+          "title": "Silica 含硅胶料",
+          "body": "Lugano II 等型号使用的含硅胶料名称。官方产品文案将其描述为改善公路性能的配方；它不是跨型号抓地评分。"
+        },
+        "soft": {
+          "title": "SOFT 柔软标签",
+          "body": "原始大写的软胶料标签，通常表示更软、抓地/缓冲取向；目录没有统一刻度，不能自动并入 ADDIX Soft。"
+        },
+        "speed": {
+          "title": "SPEED 速度标签",
+          "body": "原始大写的速度取向标签，通常表示更重视滚阻/速度；目录没有统一刻度，不能自动并入 ADDIX Speed。"
+        },
+        "ultraSoft": {
+          "title": "ULTRA SOFT 超软标签",
+          "body": "原始大写的超软标签，通常表示更软及抓地取向；目录没有统一刻度，不能自动并入 ADDIX Ultra Soft。"
+        },
+        "wheelStar": {
+          "title": "WheelStar 轮椅专用",
+          "body": "One Wheelchair、Dunk King 等轮椅型号使用的专用胶料名称。源目录没有公布全称或通用自行车性能排名。"
+        },
+        "winter": {
+          "title": "Winter 冬季",
+          "body": "部分冬季型号使用的季节性胶料名称。它只标记目录型号，不能替代对花纹、钉胎、温度适用范围和结构的检查。"
+        }
+      }
+    }
+  }
+}

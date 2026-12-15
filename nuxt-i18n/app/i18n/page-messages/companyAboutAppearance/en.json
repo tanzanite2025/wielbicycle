@@ -1,0 +1,132 @@
+{
+  "title": "Carbon Rim Appearance & Customization",
+  "seo": {
+    "title": "Carbon Rim Finishes & Weave Patterns: UD, Paintless, 3K/12K & Laser Logos",
+    "description": "Compare UD coatings, raw/paintless carbon finishes, 3K/12K twill and marble patterns, and matte vs glossy rims. Explore laser logos and custom lead times.",
+    "imageAlt": "Laser engraving a logo on a carbon fiber rim",
+    "breadcrumbHome": "Home",
+    "videoName": "Laser engraving a logo on a carbon bicycle rim",
+    "videoDescription": "Factory footage showing laser equipment engraving a logo on a carbon bicycle rim. This is logo engraving; laser treatment of a brake track has separate friction and carbon-surface tradeoffs."
+  },
+  "intro": "Our current focus is UD coatings, paintless surfaces, and laser-engraved logos. Choose between a UD coating and a paintless surface, then confirm the logo method for your chosen finish. Other appearances are available by custom order and require additional production time.",
+  "primaryAppearance": {
+    "label": "Current focus",
+    "ud": {
+      "name": "UD Coating",
+      "description": "Our main rim coating option gives the surface a simple appearance. It can also be applied over 3K carbon fabric; consult the specific rim specifications for the underlying material and layup."
+    },
+    "paintless": {
+      "name": "Paintless Surface",
+      "description": "Retains the carbon surface without an additional painting process. This is our main surface finish."
+    },
+    "laserLogo": {
+      "name": "Laser-Engraved Logos",
+      "description": "Our main method for adding logos and lettering. Logo engraving serves a different purpose from laser treatment of a brake track."
+    }
+  },
+  "customizationLeadTime": "Other carbon patterns, painted finishes, and gloss levels are still available by custom order, with longer production times than our main options. Confirm availability and the additional time for your rim model and design before ordering.",
+  "images": {
+    "weavePatternsAlt": "Appearance comparison of a UD coating and butterfly, marble, 3K, and 12K carbon rim patterns",
+    "weavePatternsCaption": "Appearance reference · UD coating is our main option; other appearances require customization",
+    "surfaceFinishesAlt": "Comparison of matte, satin, glossy, paintless, and crystal carbon rim finishes",
+    "surfaceFinishesCaption": "Surface reference · Paintless is our main option; confirm custom lead times for other finishes"
+  },
+  "sections": {
+    "primaryAppearance": "Our Main Appearance Options",
+    "customAppearance": "Custom Carbon Weave Patterns & Surface Finishes",
+    "weavePatterns": "Carbon Fiber Weave Patterns: 3K, 12K, Twill & Marble",
+    "glossLevels": "Matte vs Satin vs Glossy Carbon Rims",
+    "brakeTracks": "Brake Track Heat Resistance and Surface Treatment",
+    "laserEngraving": "Laser-Engraved Logos"
+  },
+  "rimBrakeOnly": "(Rim Brake Only)",
+  "weaves": {
+    "butterfly": {
+      "name": "Butterfly",
+      "description": "Unique organic pattern with high visual impact."
+    },
+    "marble": {
+      "name": "Marble",
+      "description": "Stone-like texture, bold and distinctive."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Classic checkerboard with a balanced look."
+    },
+    "threeKTwillVertical": {
+      "name": "3K Twill (Vertical)",
+      "description": "Diagonal weave with a dynamic appearance."
+    },
+    "threeKTwillHorizontal": {
+      "name": "3K Twill (Horizontal)",
+      "description": "Horizontal twill with a modern aesthetic."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Coarse weave with powerful visual texture."
+    },
+    "twelveKTwillVertical": {
+      "name": "12K Twill (Vertical)",
+      "description": "Bold diagonal weave in a vertical layout."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "12K Twill (Horizontal)",
+      "description": "Horizontal twill with an aggressive style."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Matte",
+      "description": "A low-sheen appearance. Confirm the surface treatment and custom lead time."
+    },
+    "satin": {
+      "name": "Satin",
+      "description": "Soft sheen with balanced texture."
+    },
+    "glossy": {
+      "name": "Glossy",
+      "description": "High shine with a premium look."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Brake Track Heat Resistance: 260°C",
+    "resinDescription": "We use an optimized high-temperature resin system. The heat-resistance specification for the brake track as a whole is 260°C.",
+    "recommendedLabel": "Recommended first choice",
+    "standardTitle": "Standard Brake Track with an Optimized Surface",
+    "standardDescription": "We recommend the standard appearance with its already optimized surface as the first choice for a brake track. The specific surface depends on the selected rim model.",
+    "optionalLabel": "Optional customization · Consider the tradeoff",
+    "laserTitle": "Laser-Treated Brake Track",
+    "laserBenefit": "Laser treatment and other surface treatments are available for the brake track. Laser treatment increases surface friction.",
+    "laserTradeoff": "Laser treatment also affects the outer carbon fiber layer. Although these configurations have been tested, testing does not make them a perfect solution. Consider this tradeoff before choosing."
+  },
+  "laser": {
+    "body": "Laser engraving is our main method for adding logos and lettering. After choosing a UD coating or a paintless surface, confirm the logo placement and engraving effect for your specific finish. Traditional decals, painted graphics, and other options are available by custom order with additional production time.",
+    "bullets": {
+      "0": "Creates the logo on the rim surface without applying a separate decal.",
+      "1": "Confirm the artwork, placement, and desired appearance before ordering.",
+      "2": "Other logo methods remain available by custom order; confirm the additional production time separately."
+    },
+    "guideNote": "This video shows logo engraving. For the friction benefit and carbon surface tradeoff of laser-treated brake tracks, see the brake track section above.",
+    "videoAlt": "Carbon rim logo laser engraving process video",
+    "watchVideo": "Watch Logo Engraving Video"
+  },
+  "selectionAdvice": {
+    "footer": "For OEM, team, or branding orders, contact us to confirm the rim model, logo artwork, appearance requirements, and lead time."
+  },
+  "relatedResources": {
+    "title": "Related Guides and Custom Orders",
+    "buyingGuide": {
+      "title": "Wheelset Appearance and Logo Guide",
+      "description": "Learn more about choosing wheelset appearances and logos."
+    },
+    "oemCustomization": {
+      "title": "OEM / ODM Customization",
+      "description": "Explore the services available for team and brand orders."
+    },
+    "customizationContact": {
+      "title": "Confirm Your Design and Lead Time",
+      "description": "Contact us to confirm the rim model, logo artwork, finish and production time."
+    }
+  },
+  "closeVideo": "Close video"
+}

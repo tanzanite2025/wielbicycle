@@ -1,0 +1,22 @@
+{
+  "title": "Häufig Gestellte Fragen",
+  "subtitle": "Antworten auf häufige Fragen zu unseren Produkten und Services finden",
+  "ui": {
+    "quickAnswers": "Schnelle Antworten auf häufige Fragen",
+    "all": "Alle",
+    "viewAll": "Alle FAQs ansehen",
+    "emptySection": "Für diesen Bereich sind keine FAQs verfügbar.",
+    "pageIntro": "Durchsuchen Sie häufige Fragen und kurze Antworten zu Bestellungen, Produkten und Service.",
+    "searchPlaceholder": "FAQs suchen...",
+    "viewMoreContent": "Mehr Inhalte anzeigen",
+    "noResults": "Keine FAQs gefunden für „{query}“",
+    "loadingAnswers": "Antworten werden geladen",
+    "illustrationAlt": "FAQ-Illustration",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Quellseite ansehen",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "Die Antworten konnten nicht geladen werden. Bitte versuche es erneut.",
+    "showingSavedAnswers": "Die Antworten konnten nicht aktualisiert werden. Die zuletzt geladenen Antworten werden angezeigt."
+  }
+}

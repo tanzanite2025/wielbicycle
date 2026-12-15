@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "Kontots sidofält",
+    "addresses": {
+      "eyebrow": "Fraktdetaljer",
+      "title": "Adress",
+      "boundary": "Detta redigerar den aktuella leveransadressen till kassan. En beständig kontoadressbok bör anslutas till en backend-källa senare.",
+      "saveToCheckout": "Använd för kassan",
+      "saved": "Leveransadressen till kassan uppdaterad",
+      "fields": {
+        "name": "Namn",
+        "phone": "Telefon",
+        "address": "Adress",
+        "city": "Ort",
+        "state": "Län / region",
+        "zip": "Postnummer",
+        "country": "Land",
+        "selectStateProvince": "Välj län / region",
+        "selectCountryFirst": "Välj ett land först",
+        "selectCountry": "Välj land"
+      }
+    },
+    "cart": {
+      "eyebrow": "Redo att betala",
+      "title": "Vagn"
+    },
+    "actions": {
+      "goShop": "Gå till butiken",
+      "refresh": "Uppdatera",
+      "retry": "Försök igen"
+    },
+    "loginPrompt": {
+      "featuresLabel": "Kontofunktioner"
+    },
+    "features": {
+      "points": {
+        "title": "Poäng",
+        "desc": "Medlemsnivå och poängsaldo"
+      },
+      "wishlist": {
+        "title": "önskelista",
+        "desc": "Sparade produkter och snabba tillägg i varukorgen"
+      },
+      "cart": {
+        "title": "Vagn",
+        "desc": "Granska produkterna och betala snabbare"
+      },
+      "addresses": {
+        "title": "Adresser",
+        "desc": "Förbered fraktdetaljer för kassan"
+      }
+    },
+    "points": {
+      "currentLevel": "Aktuell nivå",
+      "progress": "Framsteg",
+      "viewFull": "Fullständigt medlemscenter",
+      "unit": "poäng",
+      "progressAriaLabel": "Medlemsnivåns förlopp",
+      "discountRate": "Rabattnivå"
+    },
+    "kicker": "Kontonav",
+    "guestTitle": "Logga in för att fortsätta",
+    "memberSubtitle": "Poäng, önskelista, varukorg och kassadetaljer är grupperade här.",
+    "guestSubtitle": "Den här Dock-genvägen öppnar ditt personliga konto.",
+    "summary": {
+      "ariaLabel": "Kontosammanfattning",
+      "saved": "Sparad",
+      "cart": "Vagn"
+    },
+    "tabs": {
+      "ariaLabel": "Kontosektioner",
+      "referral": "Hänvisa en vän"
+    },
+    "memberTitle": "Mitt konto",
+    "referral": {
+      "loading": "Laddar ditt remisscenter...",
+      "kicker": "Hänvisa en vän",
+      "title": "Dela din hänvisningskod",
+      "description": "Dela din unika kod med vänner. Registreringspoäng läggs till det nya kontots ordinarie poängsaldo.",
+      "yourCode": "Din remisskod",
+      "codeGeneratedNote": "Din unika hänvisningskod genereras automatiskt för detta konto. Registreringspoäng läggs till ditt vanliga poängsaldo och spåras inte separat.",
+      "copy": "Kopiera remisslänk",
+      "share": "Bjud in en vän",
+      "invitationLink": "Din inbjudningslänk",
+      "copyFailed": "Välj och kopiera inbjudningslänken ovan för att skicka den till en vän.",
+      "copied": "Remisslänk kopierad",
+      "invited": "Inbjudna",
+      "successful": "Framgångsrik",
+      "pendingPoints": "Väntar på hänvisningsbelöning",
+      "settledPoints": "Fastställd hänvisningsbelöning",
+      "registrationPointsRule": "{points} poäng krediteras ett nytt konto direkt vid registreringen och förblir vanliga poäng.",
+      "ruleSummary": "Få {points} poäng när beställningen har levererats och ångerfristen på {days} dagar har löpt ut.",
+      "ruleFallback": "Belöningar följer gällande regler för remissprogram.",
+      "historyKicker": "Aktivitet",
+      "historyTitle": "Remisshistorik",
+      "empty": "Din första remiss kommer att visas här.",
+      "newCustomer": "Ny kund",
+      "disabledTitle": "Remisscentralen är pausad",
+      "disabledDescription": "Det här programmet är inte tillgängligt just nu. Ditt konto och poäng förblir oförändrade.",
+      "signInTitle": "Logga in för att se din hänvisningskod",
+      "signInDescription": "Din hänvisningskod och delningslänk är tillgängliga efter att du loggat in.",
+      "signIn": "Logga in",
+      "loadFailed": "Referensdata kunde inte laddas.",
+      "awaitingOrder": "Väntar på första beställningen",
+      "status": {
+        "pending": "Väntar",
+        "ordered": "Beställning betald",
+        "vesting": "Avkylning",
+        "settled": "Avgjorde",
+        "expired": "Utgått",
+        "revoked": "Återkallad",
+        "reversed": "Omvänt"
+      },
+      "summaryLabel": "Inbjudningsöversikt"
+    },
+    "wishlist": {
+      "eyebrow": "Sparade produkter",
+      "title": "önskelista",
+      "addAll": "Lägg till alla",
+      "addToCart": "Lägg till i varukorgen",
+      "missingProduct": "Den här sparade produkten behöver produktdata innan den läggs till i kundvagnen.",
+      "added": "Lägg till i kundvagnen",
+      "addedAll": "önskelista produkter läggs i varukorgen"
+    },
+    "orders": {
+      "eyebrow": "Köphistorik",
+      "title": "Mina beställningar",
+      "loading": "Laddar beställningar...",
+      "emptyTitle": "Inga beställningar än",
+      "emptyDescription": "Slutförda köp visas här med leveransinformation.",
+      "item": "objekt",
+      "items": "föremål",
+      "loadingDetail": "Laddar beställningsinformation...",
+      "shippingAddress": "Leveransadress",
+      "delivery": "Leverans",
+      "product": "Produkt",
+      "tracking": "Spårning",
+      "loadingTracking": "Laddar...",
+      "viewTracking": "Visa uppdateringar",
+      "trackingUpdate": "Spårningsuppdatering",
+      "afterSales": "Support efter försäljning",
+      "loadingAfterSales": "Laddar...",
+      "refreshAfterSales": "Uppdatera",
+      "resolution": "Upplösning",
+      "returnTracking": "Returspårning",
+      "afterSalesItem": "Objekt",
+      "quantity": "Kvantitet",
+      "reason": "Anledning",
+      "description": "Beskrivning",
+      "submitting": "Skickar...",
+      "submitRequest": "Skicka in begäran",
+      "cancelling": "Avbryter...",
+      "cancel": "Avbryt beställning",
+      "previous": "Föregående sida",
+      "next": "Nästa sida",
+      "loadFailed": "Beställningar kunde inte laddas.",
+      "detailFailed": "Beställningsinformation kunde inte laddas.",
+      "afterSalesLoadFailed": "Kundförfrågningar efter försäljning kunde inte laddas.",
+      "afterSalesSubmitFailed": "Begäran efter försäljning kunde inte skickas in.",
+      "trackingFailed": "Spårningsuppdateringar är inte tillgängliga ännu.",
+      "cancelConfirm": "Vill du avbryta den här beställningen?",
+      "cancelFailed": "Den här beställningen kunde inte avbrytas.",
+      "status": {
+        "pending": "Väntar"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "Registrera",
+    "loginTitle": "Logga in",
+    "username": "Användarnamn",
+    "email": "E-post",
+    "password": "Lösenord",
+    "registering": "Registrerar...",
+    "loggingIn": "Loggar in...",
+    "alreadyHaveAccount": "Har du redan ett konto?",
+    "dontHaveAccount": "Har du inget konto?",
+    "usernameOrEmail": "Användarnamn eller e-post",
+    "rememberMe": "Kom ihåg mig",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "Vi tar din integritet på allvar. Alla anslutningar är krypterade och din data förblir din.",
+    "intro": {
+      "login": "Välkommen tillbaka! Välj en metod för att logga in:",
+      "register": "Skapa ett konto på några sekunder:"
+    },
+    "divider": {
+      "email": "eller med e-post"
+    },
+    "fields": {
+      "username": "Användarnamn",
+      "email": "E-post",
+      "password": "Lösenord",
+      "referralCode": "Referenskod (valfritt)",
+      "referralCodePlaceholder": "Ange en väns hänvisningskod",
+      "referralCodeHint": "Koden tillämpas när du loggar in efter registrering.",
+      "rememberMe": "Kom ihåg mig"
+    },
+    "actions": {
+      "close": "Stäng inloggningsdialogrutan",
+      "signIn": "Logga in",
+      "signUp": "Anmäl dig",
+      "signingIn": "Loggar in...",
+      "signingUp": "Registrerar dig...",
+      "continueWithGoogle": "Fortsätt med Google"
+    },
+    "switch": {
+      "noAccount": "Har du inget konto?",
+      "hasAccount": "Har du redan ett konto?",
+      "signUpHere": "Anmäl dig här",
+      "signInHere": "Logga in här"
+    },
+    "completion": {
+      "loginTitle": "Inloggad",
+      "loginMessage": "Din kontodata har synkroniserats. Klicka nedan för att fortsätta.",
+      "googleLoginMessage": "Ditt Google-konto är inloggat och din data har synkroniserats.",
+      "loginCta": "OK, återvänd",
+      "registerTitle": "Konto skapat",
+      "registerMessage": "Ditt konto har skapats. Klicka nedan för att logga in och återvända.",
+      "registerCta": "Logga in nu"
+    },
+    "validation": {
+      "invalidEmail": "Vänligen ange en giltig e-postadress.",
+      "passwordMin": "Lösenordet måste vara minst 8 tecken.",
+      "passwordUppercase": "Lösenordet måste innehålla minst en stor bokstav."
+    },
+    "errors": {
+      "loginFailed": "Inloggningen misslyckades. Försök igen.",
+      "registrationFailed": "Registreringen misslyckades. Försök igen.",
+      "googleLoginFailed": "Google-inloggning misslyckades. Försök igen.",
+      "googleInitFailed": "Google-inloggning kunde inte startas. Försök igen."
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "Alla",
+      "news": "Nyheter",
+      "wheelsbuild": "Hjulbygge"
+    },
+    "pages": {
+      "all": {
+        "title": "Blogg",
+        "intro": "Uppdateringar, meddelanden och användbara artiklar.",
+        "metaTitle": "Blogg"
+      },
+      "news": {
+        "title": "Nyheter",
+        "intro": "Produktuppdateringar, meddelanden och korta guider.",
+        "metaTitle": "Blogg · Nyheter"
+      },
+      "wheelsbuild": {
+        "title": "Hjulbygge",
+        "intro": "Arbetsflöden, kontroller och praktiska tips för hjulbygge.",
+        "metaTitle": "Blogg · Hjulbygge"
+      },
+      "detail": {
+        "metaTitle": "Blogg",
+        "metaDescription": "Läs den senaste artikeln."
+      }
+    },
+    "actions": {
+      "readMore": "Läs mer",
+      "openArticle": "Öppna artikeln"
+    },
+    "empty": "Det finns inga artiklar ännu.",
+    "notFound": "Artikeln hittades inte.",
+    "availableInOtherLanguages": "Tillgänglig på andra språk",
+    "categoryAriaLabel": "Bloggkategorier"
+  },
+  "breadcrumbs": {
+    "home": "Hem",
+    "guides": "Guider",
+    "blog": "Blogg",
+    "pageSections": "Sidavsnitt",
+    "label": "Brödsmulenavigering",
+    "siteSections": "Webbplatsavsnitt"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "Varukorg",
+    "title": "Korg",
+    "closeAriaLabel": "Stäng varukorg",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "Lägg till i önskelista",
+      "remove": "Ta bort",
+      "continueShopping": "Fortsätt handla",
+      "checkout": "Till kassan"
+    },
+    "empty": {
+      "title": "Din varukorg är tom",
+      "description": "Lägg till några produkter för att komma igång!"
+    },
+    "summary": {
+      "subtotal": "Delsumma",
+      "shipping": "Frakt",
+      "calculatedAtCheckout": "Beräknas i kassan",
+      "tax": "Skatt",
+      "estimatedTotal": "Beräknad totalsumma",
+      "finalShippingNote": "Slutlig frakt använder backend-offerten efter att du valt destination."
+    },
+    "loading": "Laddar varukorgen..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "Stäng chatten",
+      "collapse": "Dölj chattpanelen",
+      "expand": "Utöka chattpanelen",
+      "closeHistory": "Stäng webbhistorik",
+      "backToWelcome": "Tillbaka till välkommen",
+      "switchToChat": "Byt till chatt",
+      "contactViaWhatsApp": "Kontakta via WhatsApp",
+      "whatsapp": "WhatsApp",
+      "email": "E-post"
+    },
+    "attachments": {
+      "title": "Lägg till i chatten",
+      "open": "Lägg till bilaga eller referens",
+      "photoLibrary": "Skicka telefonbild",
+      "camera": "Ta foto",
+      "order": "Skicka beställning",
+      "product": "Skicka produkt"
+    },
+    "productPicker": {
+      "title": "Välj en produkt",
+      "description": "Sök efter en produkt och lägg till den i ditt meddelande.",
+      "placeholder": "Sök efter produkter...",
+      "search": "Sök",
+      "searching": "Söker...",
+      "clear": "Rensa sökning",
+      "collapse": "Stäng produktväljaren",
+      "empty": "Ange ett produktnamn, SKU eller nyckelord för att söka.",
+      "noResults": "Inga produkter hittades.",
+      "error": "Produktsökning misslyckades. Försök igen.",
+      "send": "Skicka produkt",
+      "select": "Välj produkt"
+    },
+    "productDraft": {
+      "selected": "Utvald produkt",
+      "remove": "Ta bort vald produkt"
+    },
+    "fallback": {
+      "agent": "Medarbetare",
+      "customer": "Kund",
+      "unknown": "Okänd"
+    },
+    "history": {
+      "title": "Webbhistorik"
+    },
+    "welcome": {
+      "logoAlt": "kundsupportchatt",
+      "title": "Hej där!",
+      "description": "Chatta med vårt team, spåra dina beställningar eller hitta svar i vår FAQ.",
+      "onlineTeam": "Online supportteam",
+      "onlineSummary": "{count} {agentLabel} online · Vårt team svarar vanligtvis inom några minuter.",
+      "agentSingular": "medarbetare",
+      "agentPlural": "medarbetare",
+      "startCta": "Start — Chatt, Beställningar & FAQ",
+      "continueCta": "Fortsätt — Chatt, beställningar och vanliga frågor"
+    },
+    "agentSelector": {
+      "online": "Tillgänglig",
+      "descriptions": {
+        "tech": "Kompatibilitet, specifikationer, inställningar och felsökning",
+        "afterSales": "Beställningsspårning, garanti, returer och hjälp efter köp",
+        "sales": "Frågor före försäljning, priser och offerter",
+        "default": "Chatta med vårt team för hjälp och vägledning"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "Tillgänglig",
+        "busy": "Upptagen",
+        "away": "Frånvarande",
+        "offline": "Inte tillgänglig"
+      },
+      "conversations": "Samtal",
+      "emptyConversations": "Inga konversationer än",
+      "noMessages": "Inga meddelanden",
+      "refreshConversations": "Uppdatera konversationer",
+      "backToList": "Tillbaka till konversationslistan",
+      "messagePlaceholder": "Skriv ett meddelande...",
+      "justNow": "Just nu"
+    },
+    "tabs": {
+      "chat": "Chatt",
+      "products": "Produkter",
+      "orders": "Beställningar",
+      "test": "Testrapport",
+      "tire": "Däck",
+      "faq": "Vanliga frågor",
+      "warranty": "Garanti",
+      "member": "Medlem",
+      "calculator": "Miniräknare"
+    },
+    "orders": {
+      "madeToOrder": "Gjord på beställning",
+      "stock": "I lager",
+      "mixed": "Blandad uppfyllelse",
+      "production": "Produktion",
+      "productionStatus": {
+        "notApplicable": "Ej tillämpligt",
+        "notStarted": "Väntar på produktion",
+        "started": "I produktion",
+        "completed": "Produktionen avslutad",
+        "cancelled": "Produktionen inställd"
+      },
+      "productionStartedAt": "Produktionen startade",
+      "productionCompletedAt": "Produktionen avslutad",
+      "signatureRequired": "Underskrift krävs vid leverans",
+      "items": "föremål",
+      "item": "objekt",
+      "loading": "Laddar beställningar...",
+      "empty": "Inga beställningar än",
+      "confirm": "Bekräfta beställning med support"
+    },
+    "transfer": {
+      "title": "Överför konversation",
+      "targetAgentLabel": "Målagent *",
+      "targetAgentPlaceholder": "Välj en agent",
+      "noteLabel": "Överföringsnota (valfritt)",
+      "notePlaceholder": "Till exempel: kunden behöver teknisk support...",
+      "cancel": "Avbryt",
+      "transferring": "Överför...",
+      "confirm": "Bekräfta överföringen",
+      "alertSelectAgent": "Välj en agent att överföra den här konversationen till.",
+      "alertCurrentAgent": "Du kan inte överföra konversationen till den aktuella agenten.",
+      "alertSuccess": "Konversation överförs till {agent}.",
+      "alertFailed": "Överföringen misslyckades.",
+      "alertRetry": "Överföringen misslyckades. Försök igen senare.",
+      "requestFailed": "Överföringsbegäran misslyckades"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "Skatten för den här adressen kan inte beräknas just nu. Försök igen senare eller kontakta supporten."
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "Välj en delstat eller provins"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "Öppna i telefonens webbläsare",
+      "description": "Om inloggningen eller betalningen misslyckas kan du öppna sidan i telefonens webbläsare via appens meny eller kopiera länken nedan.",
+      "linkLabel": "Länk till den aktuella sidan",
+      "copyLink": "Kopiera länk",
+      "copied": "Länk kopierad",
+      "copyFailed": "Det gick inte att kopiera automatiskt. Markera länken ovan och kopiera den manuellt.",
+      "dismiss": "Stäng webbläsarmeddelandet"
+    },
+    "close": "Close",
+    "share": "Dela",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Laddar...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "Länkar till sociala medier"
+  },
+  "company": {
+    "nav": {
+      "about": "Om oss",
+      "aboutPage": "Företagsprofil",
+      "ourStory": "Vår historia",
+      "globalPartners": "Globala partner",
+      "oemOdm": "OEM- och ODM-tillverkning",
+      "certificates": "Certifikat",
+      "membershipPoints": "Medlemskap och poäng",
+      "pictureWarehouse": "Bildbibliotek",
+      "contact": "Kontakta oss",
+      "aboutWebsite": "Jag och den här webbplatsen"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "Mitt konto",
+    "openSidebar": "Öppna sidopanel",
+    "menu": "Meny",
+    "chat": "Chatt",
+    "quickBuy": "Snabbköp",
+    "quick": "Snabbt",
+    "openCart": "Öppna varukorg",
+    "cart": "Korg",
+    "openWishlist": "Öppna önskelista",
+    "saved": "Sparat"
+  },
+  "faq": {
+    "title": "Vanliga frågor",
+    "subtitle": "Hitta svar på vanliga frågor om våra produkter och tjänster",
+    "ui": {
+      "quickAnswers": "Snabba svar på vanliga frågor",
+      "all": "Alla",
+      "viewAll": "Visa alla FAQ",
+      "emptySection": "Inga FAQ finns för denna sektion.",
+      "pageIntro": "Bläddra bland vanliga frågor och snabba svar om beställningar, produkter och service.",
+      "searchPlaceholder": "Sök i FAQ...",
+      "viewMoreContent": "Visa mer innehåll",
+      "noResults": "Inga FAQ hittades för \"{query}\"",
+      "loadingAnswers": "Laddar svar",
+      "illustrationAlt": "FAQ-illustration",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "Visa källsidan",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "Svaren kunde inte laddas. Försök igen.",
+      "showingSavedAnswers": "Svaren kunde inte uppdateras. De senast laddade svaren visas."
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "Hjälp oss att förbättra den här sidan och verktygen du använder varje dag.",
+    "empty": "Ingen feedback har skickats för den här sidan ännu.",
+    "formIntro": "Dela dina tankar eller rapportera ett problem på sidan.",
+    "messageLabel": "Meddelande",
+    "messagePlaceholder": "Berätta vad som fungerade bra eller vad som gick fel…",
+    "optionalName": "Ditt namn (valfritt)",
+    "namePlaceholder": "Ange ditt namn (valfritt)",
+    "optionalEmail": "Din e-postadress (valfri, inte offentlig)",
+    "emailPlaceholder": "Används endast för uppföljning och delas aldrig offentligt.",
+    "submit": "Skicka feedback",
+    "loading": "Läser in feedback…",
+    "loginRequired": "Logga in för att lämna feedback.",
+    "loginCta": "Logga in eller skapa ett konto",
+    "liveChatCta": "Öppna livechatten",
+    "searchLabel": "Sök i feedback",
+    "searchPlaceholder": "Skriv för att filtrera kommentarer på den här sidan…",
+    "anonymous": "Medlem",
+    "submitting": "Skickar…",
+    "defaultTitle": "Dela din feedback",
+    "storeReply": "Butikens svar",
+    "required": "Skriv din feedback innan du skickar den.",
+    "submitFailed": "Det gick inte att skicka feedback. Försök igen.",
+    "pendingMessage": "Skickat. Din feedback visas efter granskning.",
+    "checkingEligibility": "Kontrollerar inloggningsstatus…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "Avancerade filter",
+    "priceRange": "Prisintervall",
+    "stockStatus": "Lagerstatus",
+    "sortBy": "Sortera efter",
+    "rating": "Betyg",
+    "inStock": "I lager",
+    "preOrder": "Förbeställning",
+    "andUp": "och uppåt",
+    "reset": "Återställ filter",
+    "sort": {
+      "newest": "Nyaste",
+      "priceLowToHigh": "Pris: Låg till Hög",
+      "priceHighToLow": "Pris: Hög till Låg",
+      "popular": "Mest populära",
+      "rating": "Bästa betyg"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "Kategorier",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "Kontrollera kompatibilitet"
+    },
+    "dialog": {
+      "eyebrow": "Kompatibilitetskatalog",
+      "title": "Hitta din ram eller gaffel",
+      "close": "Stäng",
+      "tabListLabel": "Kompatibilitetskatalogens avsnitt"
+    },
+    "tabs": {
+      "frame": "Ramkompatibilitet",
+      "fork": "Gaffelkompatibilitet",
+      "wheelset": "Hjulsetsmatchning"
+    },
+    "search": {
+      "label": "Sök",
+      "placeholder": "Sök efter märke eller modell",
+      "yearLabel": "Modellår",
+      "yearPlaceholder": "t.ex. 2024",
+      "submit": "Sök",
+      "clear": "Rensa",
+      "searching": "Söker..."
+    },
+    "states": {
+      "initial": "Ange ett märke, en modell eller ett år för att söka i katalogen.",
+      "empty": "Inga matchande poster hittades.",
+      "unavailable": "Kompatibilitetsdata är tillfälligt otillgängliga. Försök igen.",
+      "noAxleInterfaceStandards": "Inga axelgränssnittsstandarder har registrerats."
+    },
+    "entry": {
+      "series": "Serie",
+      "generation": "Generation",
+      "market": "Marknad",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "År ej angivet",
+      "allYears": "Alla år",
+      "axleInterfaceStandards": "Axelgränssnittsstandarder",
+      "wheelSize": "Hjulstorlek"
+    },
+    "pagination": {
+      "label": "Kompatibilitetsresultat",
+      "previous": "Föregående sida",
+      "next": "Nästa sida",
+      "page": "Sida {page} av {totalPages}"
+    },
+    "axleInterface": {
+      "position": "Position",
+      "axleType": "Axeltyp",
+      "millimetres": "mm",
+      "positions": {
+        "front": "Fram",
+        "rear": "Bak"
+      },
+      "axleTypes": {
+        "quickRelease": "Snabblås",
+        "thruAxle": "Genomgående axel",
+        "boltOn": "Bultmonterad",
+        "other": "Övrigt"
+      },
+      "hubOverLocknutDimension": "Axelbredd"
+    },
+    "wheelset": {
+      "refineSearch": "För många modeller matchar. Lägg till mer av märkes- eller modellnamnet.",
+      "noModelOptions": "Inget matchande par av ram och gaffel hittades.",
+      "missingBikeFrame": "Hittar du inte din cykelram?",
+      "modelLabel": "Cykelmodell och modellår",
+      "selectModel": "Välj en modell",
+      "scopeNotice": "Resultaten jämför endast registrerade storleksbeteckningar för fram- och bakhjul samt axelgränssnitt. Bromsar, däckutrymme och andra kompatibilitetskrav kontrolleras inte.",
+      "searchMinimumLength": "Ange minst två tecken för att filtrera modeller.",
+      "incompleteModelOption": "Specifikationerna är ofullständiga. Den här modellen kan inte filtrera hjul ännu."
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "Teknik",
+      "products": "Produkter",
+      "support": "Kundsupport",
+      "company": "Företag",
+      "resources": "Resurser",
+      "siteOverview": "Om webbplatsen",
+      "policies": "Policyer"
+    },
+    "links": {
+      "shop": "Butik",
+      "aboutTools": "Om verktygen",
+      "tireSizeCharts": "Däckguide",
+      "blog": "Blogg",
+      "technicalDocs": "Teknisk dokumentation",
+      "wheelsetBuyersGuide": "Hjulguide",
+      "about": "Om oss",
+      "aboutUs": "Om oss",
+      "contact": "Kontakta oss",
+      "contactUs": "Kontakta oss",
+      "ourStory": "Vår historia",
+      "globalPartners": "Globala partner",
+      "oemOdm": "OEM- och ODM-tillverkning",
+      "certificates": "Certifikat",
+      "membershipPoints": "Medlemskap och poäng",
+      "pictureWarehouse": "Bildbibliotek",
+      "meThisWebsite": "Jag och den här webbplatsen",
+      "whyThisName": "Varför detta namn",
+      "workbenchFeed": "Nytt från verkstaden"
+    },
+    "brand": {
+      "line1": "Ett varumärke som tillhör Top Sports Co., Limited.",
+      "line2": "Enhet 1602, våning 16, Lucky Centre,",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "Hongkong.",
+      "hkLabel": "Hongkong:",
+      "xmLabel": "Xiamen:"
+    },
+    "support": {
+      "allFaqs": "Vanliga frågor",
+      "payment": "Betalning",
+      "afterSales": "Service efter köp",
+      "warranty": "Garanti",
+      "productFeedback": "Produktsynpunkter",
+      "spokecalculator": "Ekerkalkylator"
+    },
+    "subscription": {
+      "label": "Prenumerera på produktnyheter och blogguppdateringar",
+      "placeholder": "Ange din e-postadress",
+      "emailLabel": "E-postadress",
+      "button": "Prenumerera",
+      "loading": "Registrerar…",
+      "success": "Prenumerationen är registrerad. Bekräfta via din e-post.",
+      "invalidEmail": "Ange en giltig e-postadress.",
+      "failed": "Det gick inte att prenumerera. Försök igen senare.",
+      "verificationUnavailable": "Verifiering är inte tillgänglig. Försök igen senare.",
+      "verificationFailed": "Verifieringen misslyckades. Försök igen.",
+      "verificationExpired": "Verifieringen har gått ut. Försök igen."
+    },
+    "accessibility": {
+      "navigation": "Sidfotsnavigering",
+      "scrollLeft": "Rulla sidfotsnavigeringen åt vänster",
+      "scrollRight": "Rulla sidfotsnavigeringen åt höger",
+      "paymentMethods": "Godkända betalningsmetoder",
+      "sslSecure": "Säker SSL-anslutning",
+      "cardPayment": "Kortbetalning"
+    },
+    "categories": {
+      "wheelset": "Flaggskeppsprodukter",
+      "wheelComponents": "Komponenter och tillbehör",
+      "tire": "Däck",
+      "spokeRepairKits": "Reparationssatser för ekrar",
+      "carbonRim": "Kolfiberfälgar"
+    },
+    "securityNotice": "Alla sidor använder HTTPS med SSL-kryptering. Betalningar behandlas säkert; inga kortuppgifter sparas."
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "Läser in menyn…",
+      "loadFailed": "Menyn kunde inte läsas in. Försök igen."
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "Huvudnavigering på mobil",
+      "previousCategories": "Föregående kategorier",
+      "nextCategories": "Nästa kategorier",
+      "sections": {
+        "products": "Butik",
+        "technology": "Teknik",
+        "resources": "Resurser",
+        "support": "Kundsupport",
+        "company": "Företag",
+        "guides": "Guider"
+      }
+    },
+    "searchHint": {
+      "title": "Sök produkter och FAQ",
+      "body": "Klicka för att söka produkter, FAQ och mer."
+    },
+    "languagePicker": {
+      "title": "Språk",
+      "trigger": "Byt språk",
+      "close": "Stäng språkval",
+      "optionsLabel": "Välj ett språk"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "Navigering för innehållssökning",
+      "optionsLabel": "Välj en destination",
+      "trigger": "Öppna sökalternativ",
+      "triggerBody": "Välj produkter, vanliga frågor, sidor eller blogg.",
+      "afterSalesTitle": "Support efter köp",
+      "afterSalesDescription": "Läs om returer, garanti och support efter köp.",
+      "afterSalesAction": "Visa information",
+      "contactSupportPrompt": "Frågor om ett köp? Kontakta oss.",
+      "contactSupportAction": "Kontakta supporten",
+      "quickLinks": {
+        "warrantyTitle": "Garantivillkor",
+        "companyTitle": "Om oss",
+        "wheelBuildingTitle": "Hjulbygge och kvalitetskontroll",
+        "spokeCalculatorTitle": "Ekerlängdskalkylator",
+        "viewAction": "Visa",
+        "calculateAction": "Beräkna"
+      },
+      "options": {
+        "products": "Produkter",
+        "faq": "Vanliga frågor",
+        "pages": "Sidor",
+        "blog": "Blogg",
+        "productsDescription": "Bläddra bland kategorier eller filtrera efter storlek, cykelstil och kompatibilitet.",
+        "faqDescription": "Hitta svar på vanliga frågor.",
+        "pagesDescription": "Hitta sidor efter titel, sökord eller URL.",
+        "blogDescription": "Bläddra bland bloggartiklar och ämnen."
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "Butik",
+      "items": {
+        "0": {
+          "label": "Butikskategori A"
+        },
+        "1": {
+          "label": "Butikskategori B"
+        },
+        "2": {
+          "label": "Butikskategori C"
+        }
+      }
+    },
+    "support": {
+      "label": "Support",
+      "items": {
+        "0": {
+          "label": "Vanliga frågor"
+        },
+        "1": {
+          "label": "Kontakta oss"
+        },
+        "2": {
+          "label": "Garanti"
+        }
+      }
+    },
+    "about": {
+      "label": "Om oss",
+      "items": {
+        "0": {
+          "label": "Vår historia"
+        },
+        "1": {
+          "label": "Team"
+        },
+        "2": {
+          "label": "Karriär"
+        }
+      }
+    },
+    "member": {
+      "label": "Medlem",
+      "items": {
+        "0": {
+          "label": "Medlemsplaner"
+        },
+        "1": {
+          "label": "Poäng & belöningar"
+        },
+        "2": {
+          "label": "Exklusiva erbjudanden"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Hem",
+    "shop": "Butik",
+    "about": "Om oss",
+    "contact": "Kontakt",
+    "guideTabs": {
+      "tireFrameClearance": "Utrymme mellan däck och ram",
+      "schwalbeCircumference": "Omkrets för Schwalbe-däck",
+      "tubeless": "Slanglösa däck och montering",
+      "overview": "Köpöversikt",
+      "safetyInstructions": "Säkerhetsanvisningar",
+      "sampleAssembly": "Hjulbygge och specialbyggen",
+      "appearanceLogo": "Utseende och logotyper"
+    }
+  },
+  "policyTabs": {
+    "cookie": "Cookiepolicy",
+    "privacy": "Integritetspolicy",
+    "refundCancellation": "Återbetalning och avbeställning",
+    "terms": "Användarvillkor"
+  },
+  "privacy": {
+    "button": "Integritetsmeddelande",
+    "title": "Integritetsmeddelande"
+  },
+  "privateOrderAttachments": {
+    "attachment": "Bilaga",
+    "closePreview": "Stäng förhandsvisning",
+    "download": "Ladda ner",
+    "downloadFailed": "Det gick inte att ladda ner bilagan. Uppdatera sidan och försök igen.",
+    "downloadToView": "Ladda ner filen för att visa den.",
+    "image": "Bild",
+    "loading": "Laddar…",
+    "readFailed": "Det gick inte att öppna bilagan. Uppdatera sidan och försök igen.",
+    "shipmentImage": "Leveransbild",
+    "video": "Video"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "Produktinformation",
+    "tabListLabel": "Avsnitt med produktinformation",
+    "tabs": {
+      "details": "Detaljer",
+      "afterSales": "Eftermarknad",
+      "packaging": "Förpackning",
+      "productShippingInfo": "Frakt"
+    },
+    "empty": {
+      "details": "Produktdetaljer har inte lagts till ännu.",
+      "afterSales": "Eftermarknadsinformation har inte lagts till ännu.",
+      "packaging": "Förpackningsinformation har inte lagts till ännu.",
+      "productShippingInfo": "Fraktinformation har inte lagts till ännu."
+    }
+  },
+  "productReviews": {
+    "eyebrow": "Kundfeedback",
+    "title": "Betyg och recensioner",
+    "summaryLabel": "{rating} av 5 från {count} recensioner",
+    "reviewCount": "{count} recensioner",
+    "loading": "Laddar recensioner...",
+    "loadError": "Recensionerna kunde inte laddas.",
+    "retry": "Försök igen",
+    "empty": "Inga recensioner ännu.",
+    "ratingLabel": "{rating} av 5 stjärnor",
+    "imageAlt": "Bild från kundrecension",
+    "verifiedPurchase": "Verifierat köp",
+    "helpfulCount": "{count} tyckte att detta var hjälpsamt",
+    "storeReply": "Butikens svar",
+    "loadingMore": "Laddar fler...",
+    "loadMore": "Ladda fler recensioner"
+  },
+  "products": {
+    "searchResults": "Sökresultat",
+    "searchFor": "Sök efter",
+    "allProducts": "Alla produkter",
+    "loading": "Laddar...",
+    "noResults": "Inga produkter hittades",
+    "tryAdjustFilters": "Försök justera filter",
+    "loadMore": "Ladda mer",
+    "items": "artiklar",
+    "nav": {
+      "shop": "Butik",
+      "aboutTools": "Om verktygen",
+      "tireSizeCharts": "Däckguide",
+      "blog": "Blogg",
+      "technicalDocs": "Teknisk dokumentation",
+      "wheelsetBuyersGuide": "Hjulguide",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "Fraktvikt",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "Steg för snabbköp",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "Kategori",
+      "placeholder": "Sök produkter... (Enter eller paus för att söka)"
+    },
+    "placeholder": {
+      "stepTitle": "Steg {step}",
+      "stepName": "Steg {step}"
+    },
+    "summary": {
+      "items": "Artiklar",
+      "weight": "Vikt",
+      "price": "Pris"
+    },
+    "actions": {
+      "toCart": "Till varukorg",
+      "payment": "Betalning",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "Frihjulskropp",
+      "frontAxle": "Inbyggnadsbredd för framnav",
+      "rearAxle": "Inbyggnadsbredd för baknav",
+      "spokeHoleCount": "Antal ekerhål",
+      "drillingPattern": "Borrmönster",
+      "finish": "Ytbehandling"
+    },
+    "allStepsComplete": "Alla steg är slutförda.",
+    "editLastStep": "Granska det sista steget"
+  },
+  "recommendations": {
+    "previous": "Föregående rekommenderade produkter",
+    "next": "Nästa rekommenderade produkter",
+    "title": "Rekommenderade produkter",
+    "empty": "Inga rekommendationer ännu",
+    "shopTitle": "Rekommenderade produkter",
+    "productDetailTitle": "Du kanske också gillar"
+  },
+  "search": {
+    "placeholder": "Sök...",
+    "button": "Sök",
+    "popularTitle": "Populära sökningar",
+    "popularAriaLabel": "Populära sökningar",
+    "recommendedProducts": "Rekommenderade produkter",
+    "recommendedProductsTitle": "Börja med populära val",
+    "recommendedCategoriesTitle": "Bläddra efter typ"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "Butikskategorier",
+    "children": "Underkategorier",
+    "loading": "Läser in kategorier...",
+    "all": "Alla",
+    "productFilter": "Produktfilter",
+    "empty": "No shop categories are available yet.",
+    "view": "Visa",
+    "item": "underkategori",
+    "items": "underkategorier"
+  },
+  "shopPage": {
+    "categoryRailLabel": "Navigering för butikskategorier",
+    "products": {
+      "loading": "Läser in produkter...",
+      "empty": {
+        "title": "Inga produkter finns tillgängliga ännu.",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "Lägg till i önskelistan",
+      "view": "Visa"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "Filter & Mer",
+    "staticPages": "Sidor",
+    "categories": "Produktkategorier",
+    "categoriesPlaceholder": "Produktkategoriträd (att implementeras)",
+    "quickSearch": "Snabbsökning",
+    "productSearch": "Produktsökning",
+    "searchProductPlaceholder": "Ange produktnamn...",
+    "searchProducts": "Sök produkter",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Filtrera hjulpar, fälgar och nav",
+      "description": "Välj en kategori, hjulstorlek eller cykelstil för att hitta produkter som passar.",
+      "loading": "Laddar produktfilter…",
+      "loadFailed": "Det gick inte att läsa in produktfiltren.",
+      "retry": "Försök igen",
+      "reset": "Rensa filter",
+      "directSearch": "Sök direkt",
+      "viewResults": "Sök matchande produkter",
+      "wheelSize": "Hjulstorlek",
+      "wheelSizeHint": "Välj samma storlek fram och bak eller ställ in hjulen separat.",
+      "sameFrontRear": "Samma storlek fram och bak",
+      "frontWheelSize": "Framhjul",
+      "rearWheelSize": "Bakhjul",
+      "ridingUse": "Cykelstil",
+      "compatibility": "Kompatibilitet",
+      "tubelessSupport": "Slanglös kompatibilitet",
+      "tubelessSupported": "Passar för slanglös montering",
+      "selected": "Valt",
+      "notSure": "Jag är osäker",
+      "fields": {
+        "frontAxle": "Framaxel",
+        "rearAxle": "Bakaxel",
+        "brakeInterface": "Bromsinfästning",
+        "freehubBody": "Frihjulskropp"
+      },
+      "empty": "Det finns inga filter för den här kategorin ännu.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain-MTB",
+        "bmx": "BMX",
+        "crossCountry": "Crosscountry-MTB",
+        "cyclocross": "Cyclocross",
+        "dirtJump": "Dirtjump",
+        "downhill": "Downhill-MTB",
+        "enduro": "Enduro-MTB",
+        "fatBike": "Fatbike",
+        "foldingBike": "Hopfällbar cykel",
+        "gravel": "Gravel",
+        "road": "Landsvägscykling",
+        "snow": "Cykling på snö",
+        "touringBikepacking": "Turer / bikepacking",
+        "trail": "Trail-MTB",
+        "track": "Bancykling",
+        "triathlonTimeTrial": "Triathlon / tempolopp",
+        "trials": "Trial",
+        "urbanCommuting": "Stadscykling"
+      },
+      "addWheelSize": "Lägg till storlek",
+      "wheelsetsCategory": "Hjulset"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "Vanliga frågor",
+      "payment": "Betalning",
+      "shipping": "Frakt",
+      "afterSales": "Service efter köp",
+      "warranty": "Garanti",
+      "warrantyCheck": "Kontrollera garanti",
+      "productFeedback": "Produktsynpunkter",
+      "spokeCalculator": "Ekerkalkylator",
+      "testReport": "Testrapporter"
+    }
+  },
+  "toolsNavigation": {
+    "label": "Verktyg",
+    "overviewLabel": "Verktygsöversikt",
+    "eyebrow": "Val av cykelkomponenter",
+    "description": "Sök, filtrera och jämför komponentspecifikationer. Varje verktyg innehåller förklaringar för att tolka resultaten.",
+    "openTool": "Öppna verktyg",
+    "schwalbeTireSelectorLabel": "Schwalbe-däckväljare",
+    "schwalbeTireSelectorDescription": "Sök och filtrera Schwalbes däckkatalog efter modell och storlek, med förklaringar av konstruktion och specifikationer.",
+    "brandWheelsetSpokeSpecsLabel": "Specifikationer för ekrar och nipplar i hjulset",
+    "brandWheelsetSpokeSpecsDescription": "Filtrera efter märke eller sök efter hjulmodell för att hitta ekerlängder, ekermönster och nippelspecifikationer med information om reparationssatser.",
+    "spokeLengthCalculatorLabel": "Ekerlängdskalkylator",
+    "spokeLengthCalculatorDescription": "Beräkna ekerlängder för fram- och bakhjul med hela guiden för fälg, nav, ekermönster, korrigeringar och nipplar, inklusive mätningsråd och resultatförklaringar.",
+    "spokeLacingTopologySimulatorLabel": "Simulator för ekringsmönster",
+    "spokeLacingTopologySimulatorDescription": "Förhandsvisa ekerhålens lägen, ekringsmönster, G3- och 2:1-layouter samt båda flänsarnas geometri med förklaringar och begränsningar.",
+    "dynamicTirePressureCalculatorLabel": "Dynamisk däcktryckskalkylator",
+    "dynamicTirePressureCalculatorDescription": "Se hur belastning, tryck, hastighet och lutning ändrar den uppskattade kontaktytan och kurvkraften.",
+    "spokeStressReliefMechanicsLabel": "Mekanik för avspänning av rostfria stålekrar",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "Ventillängdskalkylator för innerslangar",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "Kompatibilitetsassistent för frihjulsbody och kassett",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "Kompatibilitetskalkylator för däck- och fälgbredd",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "Omvandlare för däckmått",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "memberCenter": "Medlemscenter",
+    "register": "Registrera",
+    "login": "Logga in",
+    "logout": "Logga ut",
+    "closeLogin": "Stäng inloggning",
+    "points": "{count} poäng"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Jag vet inte"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "Det finns ännu inga hjulset som matchar dessa kompatibilitetsspecifikationer.",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Sökmetod",
+      "questionnaire": "Efter krav",
+      "bikeModel": "Efter cykelmodell"
+    },
+    "optionHelp": {
+      "trigger": "Visa information om {option}"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "Önskelista",
+    "subtitle": "Produkter du lägger till i önskelistan visas här.",
+    "closeAriaLabel": "Stäng önskelista",
+    "loading": "Laddar önskelistan...",
+    "productImageAlt": "Produktbild",
+    "productFallback": "Produkt",
+    "empty": {
+      "title": "Din önskelista är tom",
+      "description": "Spara produkter du gillar så att du snabbt kan hitta och dela dem senare."
+    },
+    "actions": {
+      "shareToChat": "Dela i chatten",
+      "remove": "Ta bort"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "NYTT FRÅN VERKSTADEN",
+      "title": "Verkstadsanteckningar",
+      "description": "Praktiska anteckningar om montering, reparation, mätning och passform direkt från verkstadsgolvet.",
+      "metaTitle": "Verkstadsflöde | Verkstadsanteckningar",
+      "metaDescription": "Praktiska anteckningar om montering, reparation, mätning och passform från verkstaden."
+    },
+    "states": {
+      "unavailable": "Verkstadsanteckningarna är tillfälligt otillgängliga.",
+      "loading": "Laddar verkstadsanteckningar...",
+      "empty": "Inga verkstadsanteckningar har publicerats ännu.",
+      "upToDate": "Du har sett de senaste uppdateringarna."
+    },
+    "actions": {
+      "retry": "Försök igen",
+      "loadMore": "Ladda fler anteckningar",
+      "loadingMore": "Laddar..."
+    },
+    "accessibility": {
+      "feed": "Verkstadsanteckningar",
+      "topics": "Inläggets ämnen"
+    },
+    "entry": {
+      "mentionedOrUsed": "Nämns / används",
+      "workshopPhoto": "Verkstadsfoto"
+    },
+    "lightbox": {
+      "label": "Verkstadsfoto",
+      "close": "Stäng",
+      "previousPhoto": "Föregående foto",
+      "nextPhoto": "Nästa foto"
+    }
+  }
+}

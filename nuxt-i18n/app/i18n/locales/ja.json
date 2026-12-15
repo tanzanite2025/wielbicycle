@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "アカウントのサイドバー",
+    "addresses": {
+      "eyebrow": "発送詳細",
+      "title": "住所",
+      "boundary": "これにより、現在のチェックアウト配送先住所が編集されます。永続的なアカウントのアドレス帳は、後で 1 つのバックエンド ソースに接続する必要があります。",
+      "saveToCheckout": "チェックアウトに使用する",
+      "saved": "チェックアウトの配送先住所が更新されました",
+      "fields": {
+        "name": "氏名",
+        "phone": "電話番号",
+        "address": "住所",
+        "city": "市区町村",
+        "state": "都道府県",
+        "zip": "郵便番号",
+        "country": "国・地域",
+        "selectStateProvince": "都道府県を選択",
+        "selectCountryFirst": "先に国・地域を選択してください",
+        "selectCountry": "国・地域を選択"
+      }
+    },
+    "cart": {
+      "eyebrow": "支払いの準備ができました",
+      "title": "カート"
+    },
+    "actions": {
+      "goShop": "ショップに行く",
+      "refresh": "リフレッシュ",
+      "retry": "再試行"
+    },
+    "loginPrompt": {
+      "featuresLabel": "アカウント機能"
+    },
+    "features": {
+      "points": {
+        "title": "ポイント",
+        "desc": "会員レベルとポイント残高"
+      },
+      "wishlist": {
+        "title": "ウィッシュリスト",
+        "desc": "保存した商品と簡単にカートに追加"
+      },
+      "cart": {
+        "title": "カート",
+        "desc": "商品をレビューしてチェックアウトを迅速化する"
+      },
+      "addresses": {
+        "title": "住所",
+        "desc": "チェックアウトに向けて配送の詳細を準備する"
+      }
+    },
+    "points": {
+      "currentLevel": "現在のレベル",
+      "progress": "進捗状況",
+      "viewFull": "完全会員制センター",
+      "unit": "ポイント",
+      "progressAriaLabel": "会員ランクの進捗",
+      "discountRate": "割引率"
+    },
+    "kicker": "アカウントハブ",
+    "guestTitle": "続行するにはサインインしてください",
+    "memberSubtitle": "ポイント、ウィッシュリスト、カート、チェックアウトの詳細がここにグループ化されています。",
+    "guestSubtitle": "このDockから個人アカウントにアクセスできます。",
+    "summary": {
+      "ariaLabel": "アカウントの概要",
+      "saved": "保存されました",
+      "cart": "カート"
+    },
+    "tabs": {
+      "ariaLabel": "アカウントセクション",
+      "referral": "友達を紹介する"
+    },
+    "memberTitle": "私のアカウント",
+    "referral": {
+      "loading": "紹介センターを読み込んでいます...",
+      "kicker": "友達を紹介する",
+      "title": "紹介コードを共有する",
+      "description": "独自のコードを友達と共有します。登録ポイントは新規アカウントの通常ポイント残高に加算されます。",
+      "yourCode": "あなたの紹介コード",
+      "codeGeneratedNote": "このアカウント用に独自の紹介コードが自動的に生成されます。登録ポイントは通常のポイント残高に追加され、個別に追跡されることはありません。",
+      "copy": "紹介リンクをコピーする",
+      "share": "友達を招待する",
+      "invitationLink": "招待リンク",
+      "copyFailed": "上の招待リンクを選択してコピーし、友人に送信します。",
+      "copied": "紹介リンクがコピーされました",
+      "invited": "招待されました",
+      "successful": "成功しました",
+      "pendingPoints": "保留中の紹介者報酬",
+      "settledPoints": "決済された紹介者報酬",
+      "registrationPointsRule": "{points} ポイントは、登録時にすぐに新しいアカウントにクレジットされ、通常のポイントのままになります。",
+      "ruleSummary": "注文の配達後、{days}日間のクーリングオフ期間が終了すると、{points}ポイントを獲得できます。",
+      "ruleFallback": "特典は現在の紹介プログラムのルールに従います。",
+      "historyKicker": "アクティビティ",
+      "historyTitle": "紹介履歴",
+      "empty": "最初の紹介がここに表示されます。",
+      "newCustomer": "新規のお客様",
+      "disabledTitle": "紹介センターは一時停止しています",
+      "disabledDescription": "このプログラムは現在利用できません。アカウントとポイントは変わりません。",
+      "signInTitle": "サインインして紹介コードを表示します",
+      "signInDescription": "紹介コードと共有リンクは、サインイン後に利用できるようになります。",
+      "signIn": "サインイン",
+      "loadFailed": "紹介データを読み込めませんでした。",
+      "awaitingOrder": "最初の注文を待っています",
+      "status": {
+        "pending": "保留中",
+        "ordered": "注文が支払われた",
+        "vesting": "クーリングオフ",
+        "settled": "決済済み",
+        "expired": "期限切れ",
+        "revoked": "取り消されました",
+        "reversed": "逆向き"
+      },
+      "summaryLabel": "紹介の概要"
+    },
+    "wishlist": {
+      "eyebrow": "保存された製品",
+      "title": "ウィッシュリスト",
+      "addAll": "すべて追加",
+      "addToCart": "カートに追加",
+      "missingProduct": "この保存された製品には、カートに追加する前に製品データが必要です。",
+      "added": "カートに追加されました",
+      "addedAll": "ウィッシュリストの商品がカートに追加されました"
+    },
+    "orders": {
+      "eyebrow": "購入履歴",
+      "title": "私の注文",
+      "loading": "注文を読み込んでいます...",
+      "emptyTitle": "まだ注文はありません",
+      "emptyDescription": "完了した購入は、配送の詳細とともにここに表示されます。",
+      "item": "アイテム",
+      "items": "アイテム",
+      "loadingDetail": "注文の詳細を読み込んでいます...",
+      "shippingAddress": "配送先住所",
+      "delivery": "配送",
+      "product": "製品",
+      "tracking": "追跡",
+      "loadingTracking": "読み込み中...",
+      "viewTracking": "更新情報を表示",
+      "trackingUpdate": "追跡更新",
+      "afterSales": "アフターサポート",
+      "loadingAfterSales": "読み込み中...",
+      "refreshAfterSales": "リフレッシュ",
+      "resolution": "解像度",
+      "returnTracking": "返品追跡",
+      "afterSalesItem": "アイテム",
+      "quantity": "数量",
+      "reason": "理由",
+      "description": "説明",
+      "submitting": "送信中...",
+      "submitRequest": "リクエストを送信する",
+      "cancelling": "キャンセル中...",
+      "cancel": "注文をキャンセルする",
+      "previous": "前のページへ",
+      "next": "次のページ",
+      "loadFailed": "注文を読み込めませんでした。",
+      "detailFailed": "注文の詳細を読み込めませんでした。",
+      "afterSalesLoadFailed": "アフターセールスリクエストをロードできませんでした。",
+      "afterSalesSubmitFailed": "アフターサービスリクエストを送信できませんでした。",
+      "trackingFailed": "追跡更新はまだ利用できません。",
+      "cancelConfirm": "この注文をキャンセルしますか?",
+      "cancelFailed": "この注文はキャンセルできませんでした。",
+      "status": {
+        "pending": "保留中"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "登録",
+    "loginTitle": "ログイン",
+    "username": "ユーザー名",
+    "email": "メール",
+    "password": "パスワード",
+    "registering": "登録中...",
+    "loggingIn": "ログイン中...",
+    "alreadyHaveAccount": "すでにアカウントをお持ちですか？",
+    "dontHaveAccount": "アカウントをお持ちでないですか？",
+    "usernameOrEmail": "ユーザー名またはメール",
+    "rememberMe": "Remember me",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "私たちはあなたのプライバシーを重視しています。すべての接続は暗号化され、データはあなたのもののままになります。",
+    "intro": {
+      "login": "おかえりなさい！サインインする方法を選択します。",
+      "register": "数秒でアカウントを作成できます:"
+    },
+    "divider": {
+      "email": "またはメールで"
+    },
+    "fields": {
+      "username": "ユーザー名",
+      "email": "電子メール",
+      "password": "パスワード",
+      "referralCode": "紹介コード（オプション）",
+      "referralCodePlaceholder": "友達の紹介コードを入力してください",
+      "referralCodeHint": "コードは登録後のサインイン時に適用されます。",
+      "rememberMe": "私を覚えていてください"
+    },
+    "actions": {
+      "close": "サインインダイアログを閉じる",
+      "signIn": "サインイン",
+      "signUp": "サインアップ",
+      "signingIn": "サインイン中...",
+      "signingUp": "サインアップ中...",
+      "continueWithGoogle": "Google を続ける"
+    },
+    "switch": {
+      "noAccount": "アカウントをお持ちでない場合は、",
+      "hasAccount": "すでにアカウントをお持ちですか?",
+      "signUpHere": "ここから登録してください",
+      "signInHere": "ここにサインインしてください"
+    },
+    "completion": {
+      "loginTitle": "サインインしました",
+      "loginMessage": "アカウントデータが同期されました。続行するには以下をクリックしてください。",
+      "googleLoginMessage": "Google アカウントはサインインしており、データは同期されています。",
+      "loginCta": "はい、戻ります",
+      "registerTitle": "アカウントが作成されました",
+      "registerMessage": "アカウントが作成されました。以下をクリックしてサインインして戻ります。",
+      "registerCta": "今すぐサインイン"
+    },
+    "validation": {
+      "invalidEmail": "有効な電子メール アドレスを入力してください。",
+      "passwordMin": "パスワードは 8 文字以上である必要があります。",
+      "passwordUppercase": "パスワードには少なくとも 1 つの大文字が含まれている必要があります。"
+    },
+    "errors": {
+      "loginFailed": "ログインに失敗しました。もう一度試してください。",
+      "registrationFailed": "登録に失敗しました。もう一度試してください。",
+      "googleLoginFailed": "Google サインインに失敗しました。もう一度試してください。",
+      "googleInitFailed": "Google サインインを開始できませんでした。もう一度試してください。"
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "すべて",
+      "news": "お知らせ",
+      "wheelsbuild": "ホイール組み立て"
+    },
+    "pages": {
+      "all": {
+        "title": "ブログ",
+        "intro": "最新情報、お知らせ、お役立ち記事をご紹介します。",
+        "metaTitle": "ブログ"
+      },
+      "news": {
+        "title": "お知らせ",
+        "intro": "製品の更新情報、お知らせ、簡単なガイドをご覧いただけます。",
+        "metaTitle": "ブログ · お知らせ"
+      },
+      "wheelsbuild": {
+        "title": "ホイール組み立て",
+        "intro": "ホイール組み立ての手順、確認事項、実用的なヒントをご紹介します。",
+        "metaTitle": "ブログ · ホイール組み立て"
+      },
+      "detail": {
+        "metaTitle": "ブログ",
+        "metaDescription": "最新の記事をお読みください。"
+      }
+    },
+    "actions": {
+      "readMore": "続きを読む",
+      "openArticle": "記事を読む"
+    },
+    "empty": "記事はまだありません。",
+    "notFound": "記事が見つかりません。",
+    "availableInOtherLanguages": "他の言語で読む",
+    "categoryAriaLabel": "ブログのカテゴリー"
+  },
+  "breadcrumbs": {
+    "home": "ホーム",
+    "guides": "ガイド",
+    "blog": "ブログ",
+    "pageSections": "ページ内のセクション",
+    "label": "パンくずリスト",
+    "siteSections": "サイト内のセクション"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "ショッピングカート",
+    "title": "カート",
+    "closeAriaLabel": "カートを閉じる",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "お気に入りに追加",
+      "remove": "削除",
+      "continueShopping": "買い物を続ける",
+      "checkout": "購入手続きへ"
+    },
+    "empty": {
+      "title": "カートは空です",
+      "description": "まずは商品を追加しましょう！"
+    },
+    "summary": {
+      "subtotal": "小計",
+      "shipping": "配送",
+      "calculatedAtCheckout": "チェックアウト時に計算",
+      "tax": "税金",
+      "estimatedTotal": "見積合計",
+      "finalShippingNote": "配送先を選択した後、最終送料はバックエンドの見積もりで計算されます。"
+    },
+    "loading": "カートを読み込み中..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "チャットを閉じる",
+      "collapse": "チャットパネルを折りたたむ",
+      "expand": "チャットパネルを展開する",
+      "closeHistory": "閲覧履歴を閉じる",
+      "backToWelcome": "ようこそに戻る",
+      "switchToChat": "チャットに切り替える",
+      "contactViaWhatsApp": "WhatsApp経由で連絡する",
+      "whatsapp": "ワッツアップ",
+      "email": "電子メール"
+    },
+    "attachments": {
+      "title": "チャットに追加",
+      "open": "添付ファイルまたは参照を追加する",
+      "photoLibrary": "電話の画像を送信する",
+      "camera": "写真を撮る",
+      "order": "注文を送信する",
+      "product": "商品を送る"
+    },
+    "productPicker": {
+      "title": "製品を選択してください",
+      "description": "商品を検索してメッセージに追加します。",
+      "placeholder": "製品を検索...",
+      "search": "検索",
+      "searching": "検索中...",
+      "clear": "検索をクリア",
+      "collapse": "製品ピッカーを閉じる",
+      "empty": "製品名、SKU、またはキーワードを入力して検索します。",
+      "noResults": "製品が見つかりませんでした。",
+      "error": "商品検索に失敗しました。もう一度試してください。",
+      "send": "商品を送る",
+      "select": "製品を選択してください"
+    },
+    "productDraft": {
+      "selected": "選択された製品",
+      "remove": "選択した製品を削除する"
+    },
+    "fallback": {
+      "agent": "担当者",
+      "customer": "お客様",
+      "unknown": "不明"
+    },
+    "history": {
+      "title": "閲覧履歴"
+    },
+    "welcome": {
+      "logoAlt": "カスタマーサポートチャット",
+      "title": "こんにちは！",
+      "description": "私たちのチームとチャットしたり、注文を追跡したり、よくある質問で答えを見つけたりしてください。",
+      "onlineTeam": "オンラインサポートチーム",
+      "onlineSummary": "{count} {agentLabel} オンライン · 弊社チームは通常、数分以内に返信します。",
+      "agentSingular": "担当者",
+      "agentPlural": "担当者",
+      "startCta": "開始 — チャット、注文、よくある質問",
+      "continueCta": "続行 — チャット、注文、よくある質問"
+    },
+    "agentSelector": {
+      "online": "オンライン",
+      "descriptions": {
+        "tech": "互換性、仕様、セットアップ、トラブルシューティング",
+        "afterSales": "注文追跡、保証、返品、購入後のヘルプ",
+        "sales": "販売前の質問、価格、見積もり",
+        "default": "サポートとガイダンスについてはチームとチャットしてください"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "オンライン",
+        "busy": "忙しい",
+        "away": "離席中",
+        "offline": "オフライン"
+      },
+      "conversations": "会話",
+      "emptyConversations": "まだ会話はありません",
+      "noMessages": "メッセージはありません",
+      "refreshConversations": "会話を更新する",
+      "backToList": "会話リストに戻る",
+      "messagePlaceholder": "メッセージを入力してください...",
+      "justNow": "たった今"
+    },
+    "tabs": {
+      "chat": "チャット",
+      "products": "製品",
+      "orders": "注文",
+      "test": "試験レポート",
+      "tire": "タイヤ",
+      "faq": "よくある質問",
+      "warranty": "保証",
+      "member": "メンバー",
+      "calculator": "電卓"
+    },
+    "orders": {
+      "madeToOrder": "オーダーメイド",
+      "stock": "在庫あり",
+      "mixed": "混合フルフィルメント",
+      "production": "生産",
+      "productionStatus": {
+        "notApplicable": "該当なし",
+        "notStarted": "生産待ち",
+        "started": "生産中",
+        "completed": "生産完了",
+        "cancelled": "生産中止"
+      },
+      "productionStartedAt": "生産開始",
+      "productionCompletedAt": "生産完了",
+      "signatureRequired": "配達時に署名が必要です",
+      "items": "アイテム",
+      "item": "アイテム",
+      "loading": "注文を読み込んでいます...",
+      "empty": "まだ注文はありません",
+      "confirm": "サポートに注文を確認する"
+    },
+    "transfer": {
+      "title": "会話を転送する",
+      "targetAgentLabel": "対象エージェント *",
+      "targetAgentPlaceholder": "エージェントを選択してください",
+      "noteLabel": "振込メモ（オプション）",
+      "notePlaceholder": "例: 顧客は技術サポートを必要としています...",
+      "cancel": "キャンセル",
+      "transferring": "転送中...",
+      "confirm": "転送の確認",
+      "alertSelectAgent": "この会話を転送するエージェントを選択してください。",
+      "alertCurrentAgent": "会話を現在のエージェントに転送することはできません。",
+      "alertSuccess": "会話は {agent} に転送されました。",
+      "alertFailed": "転送に失敗しました。",
+      "alertRetry": "転送に失敗しました。後でもう一度試してください。",
+      "requestFailed": "転送リクエストが失敗しました"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "現在、この住所の税額を計算できません。時間をおいて再試行するか、サポートにお問い合わせください。"
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "州または省を選択"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "スマートフォンのブラウザーで開く",
+      "description": "ログインや決済ができない場合は、アプリのメニューからこのページをスマートフォンのブラウザーで開くか、下のリンクをコピーしてください。",
+      "linkLabel": "現在のページのリンク",
+      "copyLink": "リンクをコピー",
+      "copied": "リンクをコピーしました",
+      "copyFailed": "自動でコピーできませんでした。上のリンクを選択し、手動でコピーしてください。",
+      "dismiss": "ブラウザーの案内を閉じる"
+    },
+    "close": "Close",
+    "share": "共有",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "読み込み中...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "SNSリンク"
+  },
+  "company": {
+    "nav": {
+      "about": "私たちについて",
+      "aboutPage": "会社紹介",
+      "ourStory": "私たちの歩み",
+      "globalPartners": "世界のパートナー",
+      "oemOdm": "OEM・ODM 製造",
+      "certificates": "認証書",
+      "membershipPoints": "会員とポイント",
+      "pictureWarehouse": "写真ライブラリー",
+      "contact": "お問い合わせ",
+      "aboutWebsite": "私とこのウェブサイト"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "ユーザーセンター",
+    "openSidebar": "サイドバーを開く",
+    "menu": "メニュー",
+    "chat": "チャット",
+    "quickBuy": "クイック購入",
+    "quick": "購入",
+    "openCart": "カートを開く",
+    "cart": "カート",
+    "openWishlist": "お気に入りを開く",
+    "saved": "保存"
+  },
+  "faq": {
+    "title": "よくある質問",
+    "subtitle": "製品とサービスに関するよくある質問への回答を確認できます",
+    "ui": {
+      "quickAnswers": "よくある質問へのクイック回答",
+      "all": "すべて",
+      "viewAll": "すべてのFAQを見る",
+      "emptySection": "このセクションに表示できるFAQはありません。",
+      "pageIntro": "注文、製品、サービスに関するよくある質問と回答を確認できます。",
+      "searchPlaceholder": "FAQを検索...",
+      "viewMoreContent": "さらに表示",
+      "noResults": "「{query}」に一致するFAQは見つかりません",
+      "loadingAnswers": "回答を読み込み中",
+      "illustrationAlt": "FAQ画像",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "元のページを見る",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "回答を読み込めませんでした。もう一度お試しください。",
+      "showingSavedAnswers": "回答を更新できませんでした。前回読み込んだ回答を表示しています。"
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "このページや、日々ご利用のツールの改善にご協力ください。",
+    "empty": "このページにはまだフィードバックがありません。",
+    "formIntro": "ご意見や、このページに関する問題をお知らせください。",
+    "messageLabel": "メッセージ",
+    "messagePlaceholder": "良かった点や改善が必要な点をお聞かせください…",
+    "optionalName": "お名前（任意）",
+    "namePlaceholder": "お名前を入力（任意）",
+    "optionalEmail": "メールアドレス（任意・非公開）",
+    "emailPlaceholder": "追加のご連絡にのみ使用し、公開することはありません。",
+    "submit": "フィードバックを送信",
+    "loading": "フィードバックを読み込み中…",
+    "loginRequired": "フィードバックを送信するにはログインしてください。",
+    "loginCta": "ログインまたはアカウントを作成",
+    "liveChatCta": "ライブチャットを開く",
+    "searchLabel": "フィードバックを検索",
+    "searchPlaceholder": "入力してこのページのコメントを絞り込みます…",
+    "anonymous": "メンバー",
+    "submitting": "送信中…",
+    "defaultTitle": "フィードバックを共有",
+    "storeReply": "ショップからの返信",
+    "required": "送信前にフィードバックを入力してください。",
+    "submitFailed": "フィードバックを送信できませんでした。もう一度お試しください。",
+    "pendingMessage": "送信しました。内容を確認した後に表示されます。",
+    "checkingEligibility": "ログイン状態を確認中…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "詳細フィルター",
+    "priceRange": "価格帯",
+    "stockStatus": "在庫状況",
+    "sortBy": "並び替え",
+    "rating": "評価",
+    "inStock": "在庫あり",
+    "preOrder": "予約注文",
+    "andUp": "以上",
+    "reset": "フィルターをリセット",
+    "sort": {
+      "newest": "新着順",
+      "priceLowToHigh": "価格: 安い順",
+      "priceHighToLow": "価格: 高い順",
+      "popular": "人気順",
+      "rating": "評価順"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "カテゴリー",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "互換性を確認"
+    },
+    "dialog": {
+      "eyebrow": "互換性カタログ",
+      "title": "フレームまたはフォークを検索",
+      "close": "閉じる",
+      "tabListLabel": "互換性カタログのセクション"
+    },
+    "tabs": {
+      "frame": "フレームの互換性",
+      "fork": "フォークの互換性",
+      "wheelset": "ホイールセット照合"
+    },
+    "search": {
+      "label": "検索",
+      "placeholder": "ブランドまたはモデルで検索",
+      "yearLabel": "モデル年式",
+      "yearPlaceholder": "例: 2024",
+      "submit": "検索",
+      "clear": "クリア",
+      "searching": "検索中..."
+    },
+    "states": {
+      "initial": "ブランド、モデル、または年式を入力してカタログを検索してください。",
+      "empty": "一致する登録項目が見つかりませんでした。",
+      "unavailable": "互換性データを一時的に利用できません。もう一度お試しください。",
+      "noAxleInterfaceStandards": "アクスルインターフェース規格は登録されていません。"
+    },
+    "entry": {
+      "series": "シリーズ",
+      "generation": "世代",
+      "market": "市場",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "年式未指定",
+      "allYears": "全ての年式",
+      "axleInterfaceStandards": "アクスルインターフェース規格",
+      "wheelSize": "ホイールサイズ"
+    },
+    "pagination": {
+      "label": "互換性の検索結果",
+      "previous": "前のページ",
+      "next": "次のページ",
+      "page": "{totalPages}ページ中{page}ページ"
+    },
+    "axleInterface": {
+      "position": "位置",
+      "axleType": "アクスルタイプ",
+      "millimetres": "mm",
+      "positions": {
+        "front": "フロント",
+        "rear": "リア"
+      },
+      "axleTypes": {
+        "quickRelease": "クイックリリース",
+        "thruAxle": "スルーアクスル",
+        "boltOn": "ボルト固定",
+        "other": "その他"
+      },
+      "hubOverLocknutDimension": "アクスル幅"
+    },
+    "wheelset": {
+      "refineSearch": "該当モデルが多すぎます。ブランド名またはモデル名を追加してください。",
+      "noModelOptions": "一致するフレームとフォークの組み合わせが見つかりません。",
+      "missingBikeFrame": "自分の自転車のフレームが見つかりませんか？",
+      "modelLabel": "自転車モデルと年式",
+      "selectModel": "モデルを選択",
+      "scopeNotice": "結果は登録済みの前後ホイールサイズ表記とアクスル規格のみを照合します。ブレーキ、タイヤクリアランスなど他の適合条件は確認しません。",
+      "searchMinimumLength": "モデルを絞り込むには2文字以上入力してください。",
+      "incompleteModelOption": "仕様が未確認のため、このモデルではまだホイールを絞り込めません。"
+    }
+  },
+  "footer": {
+    "links": {
+      "technicalDocs": "技術資料",
+      "shop": "ショップ",
+      "aboutTools": "ツールについて",
+      "tireSizeCharts": "タイヤガイド",
+      "blog": "ブログ",
+      "wheelsetBuyersGuide": "ホイールガイド",
+      "about": "私たちについて",
+      "aboutUs": "私たちについて",
+      "contact": "お問い合わせ",
+      "contactUs": "お問い合わせ",
+      "ourStory": "私たちの歩み",
+      "globalPartners": "世界のパートナー",
+      "oemOdm": "OEM・ODM 製造",
+      "certificates": "認証書",
+      "membershipPoints": "会員とポイント",
+      "pictureWarehouse": "写真ライブラリー",
+      "meThisWebsite": "私とこのウェブサイト",
+      "whyThisName": "この名前の由来",
+      "workbenchFeed": "工房だより"
+    },
+    "menus": {
+      "technology": "技術情報",
+      "products": "製品",
+      "support": "サポート",
+      "company": "会社情報",
+      "resources": "資料",
+      "siteOverview": "このサイトについて",
+      "policies": "各種ポリシー"
+    },
+    "brand": {
+      "line1": "Top Sports Co., Limited. のブランドです。",
+      "line2": "Lucky Centre 16 階 1602 室",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "香港。",
+      "hkLabel": "香港：",
+      "xmLabel": "厦門："
+    },
+    "support": {
+      "allFaqs": "よくあるご質問",
+      "payment": "お支払い",
+      "afterSales": "アフターサービス",
+      "warranty": "保証",
+      "productFeedback": "製品へのご意見",
+      "spokecalculator": "スポーク計算ツール"
+    },
+    "subscription": {
+      "label": "新製品とブログの更新をメールで受け取る",
+      "placeholder": "メールアドレスを入力",
+      "emailLabel": "メールアドレス",
+      "button": "登録する",
+      "loading": "登録中…",
+      "success": "登録が完了しました。確認メールをご確認ください。",
+      "invalidEmail": "有効なメールアドレスを入力してください。",
+      "failed": "登録に失敗しました。しばらくしてからお試しください。",
+      "verificationUnavailable": "認証サービスを利用できません。しばらくしてからお試しください。",
+      "verificationFailed": "認証に失敗しました。もう一度お試しください。",
+      "verificationExpired": "認証の有効期限が切れました。もう一度お試しください。"
+    },
+    "accessibility": {
+      "navigation": "フッターナビゲーション",
+      "scrollLeft": "フッターを左にスクロール",
+      "scrollRight": "フッターを右にスクロール",
+      "paymentMethods": "ご利用可能なお支払い方法",
+      "sslSecure": "安全な SSL 接続",
+      "cardPayment": "カード払い"
+    },
+    "categories": {
+      "wheelset": "フラッグシップ製品",
+      "wheelComponents": "コンポーネント＆アクセサリー",
+      "tire": "タイヤ",
+      "spokeRepairKits": "スポーク修理キット",
+      "carbonRim": "カーボンリム"
+    },
+    "securityNotice": "すべてのページで HTTPS と SSL 暗号化を使用しています。お支払いは安全に処理され、カード情報は保存されません。"
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "メニューを読み込んでいます…",
+      "loadFailed": "メニューを読み込めませんでした。もう一度お試しください。"
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "メインナビゲーション",
+      "previousCategories": "前のカテゴリ",
+      "nextCategories": "次のカテゴリ",
+      "sections": {
+        "products": "ショップ",
+        "technology": "技術情報",
+        "resources": "資料",
+        "support": "サポート",
+        "company": "会社情報",
+        "guides": "ガイド"
+      }
+    },
+    "searchHint": {
+      "title": "製品とFAQを検索",
+      "body": "クリックして製品検索、FAQ検索などを開きます。"
+    },
+    "languagePicker": {
+      "title": "言語",
+      "trigger": "言語を切り替え",
+      "close": "言語選択を閉じる",
+      "optionsLabel": "言語を選択"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "コンテンツ検索メニュー",
+      "optionsLabel": "検索先を選択",
+      "trigger": "検索オプションを開く",
+      "triggerBody": "商品、よくある質問、ページ、ブログから選択できます。",
+      "afterSalesTitle": "アフターサービス",
+      "afterSalesDescription": "返品、保証、アフターサービスについてご確認ください。",
+      "afterSalesAction": "詳しく見る",
+      "contactSupportPrompt": "購入についてご不明な点がありますか？お気軽にお問い合わせください。",
+      "contactSupportAction": "サポートに問い合わせる",
+      "quickLinks": {
+        "warrantyTitle": "保証ポリシー",
+        "companyTitle": "会社紹介",
+        "wheelBuildingTitle": "ホイール組み立てと品質検査",
+        "spokeCalculatorTitle": "スポーク長計算機",
+        "viewAction": "見る",
+        "calculateAction": "計算する"
+      },
+      "options": {
+        "products": "商品",
+        "faq": "よくある質問",
+        "pages": "ページ",
+        "blog": "ブログ",
+        "productsDescription": "カテゴリー、ホイール径、走行スタイル、互換規格で絞り込めます。",
+        "faqDescription": "よくある質問と回答を検索します。",
+        "pagesDescription": "タイトル、キーワード、URLでページを検索します。",
+        "blogDescription": "ブログの記事やトピックを閲覧します。"
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "ショップ",
+      "items": {
+        "0": {
+          "label": "カテゴリー A"
+        },
+        "1": {
+          "label": "カテゴリー B"
+        },
+        "2": {
+          "label": "カテゴリー C"
+        }
+      }
+    },
+    "support": {
+      "label": "サポート",
+      "items": {
+        "0": {
+          "label": "よくある質問"
+        },
+        "1": {
+          "label": "お問い合わせ"
+        },
+        "2": {
+          "label": "保証"
+        }
+      }
+    },
+    "about": {
+      "label": "会社概要",
+      "items": {
+        "0": {
+          "label": "私たちの物語"
+        },
+        "1": {
+          "label": "チーム"
+        },
+        "2": {
+          "label": "採用情報"
+        }
+      }
+    },
+    "member": {
+      "label": "会員",
+      "items": {
+        "0": {
+          "label": "会員プラン"
+        },
+        "1": {
+          "label": "ポイント＆特典"
+        },
+        "2": {
+          "label": "限定オファー"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "guideTabs": {
+      "tireFrameClearance": "タイヤとフレームのすき間",
+      "schwalbeCircumference": "Schwalbe タイヤの周長",
+      "tubeless": "チューブレスタイヤと取り付け",
+      "overview": "購入ガイドの概要",
+      "safetyInstructions": "安全に関する注意",
+      "sampleAssembly": "ホイール組み立てとカスタム",
+      "appearanceLogo": "外観とロゴ"
+    }
+  },
+  "policyTabs": {
+    "cookie": "Cookie ポリシー",
+    "privacy": "プライバシーポリシー",
+    "refundCancellation": "返金・キャンセルポリシー",
+    "terms": "利用規約"
+  },
+  "privacy": {
+    "button": "プライバシーに関する声明",
+    "title": "プライバシーに関する声明"
+  },
+  "privateOrderAttachments": {
+    "attachment": "添付ファイル",
+    "closePreview": "プレビューを閉じる",
+    "download": "ダウンロード",
+    "downloadFailed": "添付ファイルをダウンロードできませんでした。ページを更新して、もう一度お試しください。",
+    "downloadToView": "このファイルを表示するには、ダウンロードしてください。",
+    "image": "画像",
+    "loading": "読み込み中…",
+    "readFailed": "添付ファイルを開けませんでした。ページを更新して、もう一度お試しください。",
+    "shipmentImage": "発送画像",
+    "video": "動画"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "商品情報",
+    "tabListLabel": "商品情報セクション",
+    "tabs": {
+      "details": "詳細",
+      "afterSales": "アフターサービス",
+      "packaging": "梱包",
+      "productShippingInfo": "配送"
+    },
+    "empty": {
+      "details": "商品詳細はまだ追加されていません。",
+      "afterSales": "アフターサービス情報はまだ追加されていません。",
+      "packaging": "梱包情報はまだ追加されていません。",
+      "productShippingInfo": "配送情報はまだ追加されていません。"
+    }
+  },
+  "productReviews": {
+    "eyebrow": "お客様の声",
+    "title": "評価とレビュー",
+    "summaryLabel": "{count}件のレビューで5点満点中{rating}点",
+    "reviewCount": "{count}件のレビュー",
+    "loading": "レビューを読み込んでいます...",
+    "loadError": "レビューを読み込めませんでした。",
+    "retry": "再試行",
+    "empty": "レビューはまだありません。",
+    "ratingLabel": "5点満点中{rating}つ星",
+    "imageAlt": "お客様レビューの画像",
+    "verifiedPurchase": "購入確認済み",
+    "helpfulCount": "{count}人が役に立ったと回答",
+    "storeReply": "ショップからの返信",
+    "loadingMore": "さらに読み込んでいます...",
+    "loadMore": "レビューをさらに読み込む"
+  },
+  "products": {
+    "searchResults": "検索結果",
+    "searchFor": "検索",
+    "allProducts": "すべての商品",
+    "loading": "読み込み中...",
+    "noResults": "商品が見つかりません",
+    "tryAdjustFilters": "フィルターを調整してください",
+    "loadMore": "もっと読み込む",
+    "items": "件",
+    "nav": {
+      "technicalDocs": "技術資料",
+      "shop": "ショップ",
+      "aboutTools": "ツールについて",
+      "tireSizeCharts": "タイヤガイド",
+      "blog": "ブログ",
+      "wheelsetBuyersGuide": "ホイールガイド",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "出荷重量",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "fullName": "氏名",
+    "company": "会社",
+    "country": "国/地域",
+    "phone": "電話",
+    "title": "Profile"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "クイック購入の手順",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "カテゴリー",
+      "placeholder": "商品を検索...（Enter または少し待つと検索）"
+    },
+    "placeholder": {
+      "stepTitle": "ステップ {step}",
+      "stepName": "ステップ {step}"
+    },
+    "summary": {
+      "items": "点数",
+      "weight": "重量",
+      "price": "価格"
+    },
+    "actions": {
+      "toCart": "カートへ",
+      "payment": "支払い",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "フリーハブボディ",
+      "frontAxle": "フロントハブのエンド幅",
+      "rearAxle": "リアハブのエンド幅",
+      "spokeHoleCount": "スポーク穴数",
+      "drillingPattern": "穴あけパターン",
+      "finish": "仕上げ"
+    },
+    "allStepsComplete": "すべての手順が完了しました。",
+    "editLastStep": "最後の手順を確認"
+  },
+  "recommendations": {
+    "previous": "前のおすすめ商品",
+    "next": "次のおすすめ商品",
+    "title": "おすすめ商品",
+    "empty": "おすすめ商品はまだありません",
+    "shopTitle": "おすすめ商品",
+    "productDetailTitle": "こちらもおすすめ"
+  },
+  "search": {
+    "placeholder": "検索...",
+    "button": "検索",
+    "popularTitle": "人気の検索",
+    "popularAriaLabel": "人気の検索",
+    "recommendedProducts": "おすすめ商品",
+    "recommendedProductsTitle": "人気商品から探す",
+    "recommendedCategoriesTitle": "種類から探す"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "ショップカテゴリ",
+    "children": "サブカテゴリ",
+    "loading": "カテゴリを読み込み中...",
+    "all": "すべて",
+    "productFilter": "商品フィルター",
+    "empty": "No shop categories are available yet.",
+    "view": "表示",
+    "item": "項目",
+    "items": "項目"
+  },
+  "shopPage": {
+    "categoryRailLabel": "ショップカテゴリナビゲーション",
+    "products": {
+      "loading": "商品を読み込み中...",
+      "empty": {
+        "title": "利用可能な商品はまだありません。",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "欲しいものリストに追加",
+      "view": "表示"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "フィルターとその他",
+    "staticPages": "ページ",
+    "categories": "商品カテゴリー",
+    "categoriesPlaceholder": "商品カテゴリーツリー（実装予定）",
+    "quickSearch": "クイック検索",
+    "productSearch": "商品検索",
+    "searchProductPlaceholder": "商品名を入力...",
+    "searchProducts": "商品を検索",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "ホイールセット・リム・ハブの絞り込み",
+      "description": "カテゴリー、ホイール径、走行スタイルを選んで商品を絞り込めます。",
+      "loading": "絞り込み項目を読み込み中…",
+      "loadFailed": "絞り込み項目を読み込めませんでした。",
+      "retry": "再試行",
+      "reset": "条件をクリア",
+      "directSearch": "直接検索",
+      "viewResults": "条件に合う商品を検索",
+      "wheelSize": "ホイール径",
+      "wheelSizeHint": "前後同じサイズを選ぶか、前輪と後輪を個別に指定してください。",
+      "sameFrontRear": "前後同じサイズ",
+      "frontWheelSize": "前輪",
+      "rearWheelSize": "後輪",
+      "ridingUse": "走行スタイル",
+      "compatibility": "互換規格",
+      "tubelessSupport": "チューブレス対応",
+      "tubelessSupported": "チューブレス対応あり",
+      "selected": "選択済み",
+      "notSure": "よくわからない",
+      "fields": {
+        "frontAxle": "フロントアクスル",
+        "rearAxle": "リアアクスル",
+        "brakeInterface": "ブレーキ規格",
+        "freehubBody": "フリーハブ"
+      },
+      "empty": "このカテゴリーには現在利用できる絞り込み項目がありません。",
+      "ridingUseLabels": {
+        "allMountain": "オールマウンテン MTB",
+        "bmx": "BMX",
+        "crossCountry": "クロスカントリー MTB",
+        "cyclocross": "シクロクロス",
+        "dirtJump": "ダートジャンプ",
+        "downhill": "ダウンヒル MTB",
+        "enduro": "エンデューロ MTB",
+        "fatBike": "ファットバイク",
+        "foldingBike": "折りたたみ自転車",
+        "gravel": "グラベル",
+        "road": "ロードサイクリング",
+        "snow": "スノーサイクリング",
+        "touringBikepacking": "ツーリング / バイクパッキング",
+        "trail": "トレイル MTB",
+        "track": "トラック競技",
+        "triathlonTimeTrial": "トライアスロン / タイムトライアル",
+        "trials": "トライアル",
+        "urbanCommuting": "街乗り"
+      },
+      "addWheelSize": "サイズを追加",
+      "wheelsetsCategory": "ホイールセット"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "よくあるご質問",
+      "payment": "お支払い",
+      "shipping": "配送",
+      "afterSales": "アフターサービス",
+      "warranty": "保証",
+      "warrantyCheck": "保証の確認",
+      "productFeedback": "製品へのご意見",
+      "spokeCalculator": "スポーク計算ツール",
+      "testReport": "試験報告書"
+    }
+  },
+  "toolsNavigation": {
+    "label": "ツール",
+    "overviewLabel": "ツール一覧",
+    "eyebrow": "自転車部品の選定",
+    "description": "部品の仕様を検索、絞り込み、比較できます。各ツールには結果を理解するための説明が含まれています。",
+    "openTool": "ツールを開く",
+    "schwalbeTireSelectorLabel": "Schwalbe タイヤ選択ツール",
+    "schwalbeTireSelectorDescription": "モデルとサイズで Schwalbe タイヤカタログを検索・絞り込みし、構造と仕様の説明を確認できます。",
+    "brandWheelsetSpokeSpecsLabel": "ホイールのスポーク・ニップル仕様検索",
+    "brandWheelsetSpokeSpecsDescription": "ブランドで絞り込むかホイールモデルを検索し、スポーク長、組み方、ニップル仕様と補修キットの説明を確認できます。",
+    "spokeLengthCalculatorLabel": "スポーク長計算ツール",
+    "spokeLengthCalculatorDescription": "リム、ハブ、組み方、補正、ニップルを設定する完全なウィザードで前後輪のスポーク長を計算し、測定方法と結果の説明を確認できます。",
+    "spokeLacingTopologySimulatorLabel": "スポーク組みシミュレーター",
+    "spokeLacingTopologySimulatorDescription": "スポーク穴位置、組み方、G3・2:1配置、左右フランジの形状を操作して確認できます。説明とプレビューの制限を含みます。",
+    "dynamicTirePressureCalculatorLabel": "動的タイヤ空気圧計算ツール",
+    "dynamicTirePressureCalculatorDescription": "荷重、空気圧、速度、リーン角が推定接地面積とコーナリングフォースをどう変えるかを確認できます。",
+    "spokeStressReliefMechanicsLabel": "ステンレススポークの応力除去力学",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "チューブのバルブ長適合計算ツール",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "フリーボディとカセットの互換性確認",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "タイヤ幅とリム幅の適合計算ツール",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "タイヤサイズ表記変換ツール",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "register": "登録",
+    "login": "ログイン",
+    "logout": "ログアウト",
+    "points": "ポイント: {count}",
+    "memberCenter": "Member Center",
+    "closeLogin": "Close Login"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "わかりません"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "これらの適合仕様に一致するホイールセットはまだありません。",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "照合方法",
+      "questionnaire": "条件から探す",
+      "bikeModel": "自転車モデルから探す"
+    },
+    "optionHelp": {
+      "trigger": "{option}の詳細を表示"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "お気に入り",
+    "subtitle": "お気に入りに追加した商品がここに表示されます。",
+    "closeAriaLabel": "お気に入りを閉じる",
+    "loading": "お気に入りを読み込み中...",
+    "productImageAlt": "商品画像",
+    "productFallback": "商品",
+    "empty": {
+      "title": "お気に入りは空です",
+      "description": "気に入った商品を保存して、あとで素早く見つけたり共有したりできます。"
+    },
+    "actions": {
+      "shareToChat": "チャットで共有",
+      "remove": "削除"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "工房だより",
+      "title": "工房ノート",
+      "description": "工房の現場から、組み立て、修理、測定、適合に関する実際の記録をお届けします。",
+      "metaTitle": "工房だより | 工房ノート",
+      "metaDescription": "工房の現場から、組み立て、修理、測定、適合に関する実際の記録をお届けします。"
+    },
+    "states": {
+      "unavailable": "工房ノートを一時的に読み込めません。",
+      "loading": "工房ノートを読み込み中...",
+      "empty": "工房ノートはまだ公開されていません。",
+      "upToDate": "すべて表示しました。"
+    },
+    "actions": {
+      "retry": "再試行",
+      "loadMore": "ノートをさらに読み込む",
+      "loadingMore": "読み込み中..."
+    },
+    "accessibility": {
+      "feed": "工房ノート",
+      "topics": "投稿のトピック"
+    },
+    "entry": {
+      "mentionedOrUsed": "紹介・使用製品",
+      "workshopPhoto": "工房の写真"
+    },
+    "lightbox": {
+      "label": "工房の写真",
+      "close": "閉じる",
+      "previousPhoto": "前の写真",
+      "nextPhoto": "次の写真"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Uyumluluğu kontrol et"
+  },
+  "dialog": {
+    "eyebrow": "Uyumluluk kataloğu",
+    "title": "Kadro veya maşa bul",
+    "close": "Kapat",
+    "tabListLabel": "Uyumluluk kataloğu bölümleri"
+  },
+  "tabs": {
+    "frame": "Kadro uyumluluğu",
+    "fork": "Maşa uyumluluğu",
+    "wheelset": "Jant seti eşleştirme"
+  },
+  "search": {
+    "label": "Ara",
+    "placeholder": "Marka veya modele göre ara",
+    "yearLabel": "Model yılı",
+    "yearPlaceholder": "örn. 2024",
+    "submit": "Ara",
+    "clear": "Temizle",
+    "searching": "Aranıyor..."
+  },
+  "states": {
+    "initial": "Katalogda arama yapmak için marka, model veya yıl girin.",
+    "empty": "Eşleşen kayıt bulunamadı.",
+    "unavailable": "Uyumluluk verileri geçici olarak kullanılamıyor. Lütfen tekrar deneyin.",
+    "noAxleInterfaceStandards": "Aks arayüz standardı kaydedilmemiş."
+  },
+  "entry": {
+    "series": "Seri",
+    "generation": "Nesil",
+    "market": "Pazar",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Yıl belirtilmemiş",
+    "allYears": "Tüm yıllar",
+    "axleInterfaceStandards": "Aks arayüz standartları",
+    "wheelSize": "Tekerlek boyutu"
+  },
+  "pagination": {
+    "label": "Uyumluluk sonuçları",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "page": "{totalPages} sayfadan {page}. sayfa"
+  },
+  "axleInterface": {
+    "position": "Konum",
+    "axleType": "Aks tipi",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Ön",
+      "rear": "Arka"
+    },
+    "axleTypes": {
+      "quickRelease": "Hızlı bırakma",
+      "thruAxle": "Thru axle",
+      "boltOn": "Cıvatalı",
+      "other": "Diğer"
+    },
+    "hubOverLocknutDimension": "Aks aralığı"
+  },
+  "wheelset": {
+    "refineSearch": "Çok fazla model eşleşti. Marka veya model adını genişletin.",
+    "noModelOptions": "Eşleşen kadro ve maşa çifti bulunamadı.",
+    "missingBikeFrame": "Bisikletinizin kadrosunu bulamadınız mı?",
+    "modelLabel": "Bisiklet modeli ve model yılı",
+    "selectModel": "Model seçin",
+    "scopeNotice": "Sonuçlar yalnızca kayıtlı ön ve arka tekerlek boyutu etiketleri ile aks arayüzlerini eşleştirir. Fren, lastik boşluğu ve diğer uyumluluk koşulları denetlenmez.",
+    "searchMinimumLength": "Modelleri filtrelemek için en az iki karakter girin.",
+    "incompleteModelOption": "Teknik özellikler eksik. Bu model henüz jant seti filtreleyemez."
+  }
+}

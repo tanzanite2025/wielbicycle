@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Winkelcategorieën",
+  "children": "Subcategorieën",
+  "loading": "Categorieën laden...",
+  "all": "Alles",
+  "productFilter": "Productfilter",
+  "empty": "No shop categories are available yet.",
+  "view": "Bekijken",
+  "item": "subcategorie",
+  "items": "subcategorieën"
+}

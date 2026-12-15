@@ -1,0 +1,77 @@
+{
+  "menus": {
+    "technology": "Teknologi",
+    "products": "Produk",
+    "support": "Sokongan",
+    "company": "Syarikat",
+    "resources": "Sumber",
+    "siteOverview": "Tentang laman",
+    "policies": "Dasar"
+  },
+  "links": {
+    "shop": "Kedai",
+    "aboutTools": "Tentang alat",
+    "tireSizeCharts": "Panduan tayar",
+    "blog": "Blog",
+    "technicalDocs": "Dokumentasi teknikal",
+    "wheelsetBuyersGuide": "Panduan set roda",
+    "about": "Tentang kami",
+    "aboutUs": "Tentang kami",
+    "contact": "Hubungi kami",
+    "contactUs": "Hubungi kami",
+    "ourStory": "Kisah kami",
+    "globalPartners": "Rakan kongsi global",
+    "oemOdm": "Pembuatan OEM dan ODM",
+    "certificates": "Sijil",
+    "membershipPoints": "Keahlian dan mata",
+    "pictureWarehouse": "Galeri gambar",
+    "meThisWebsite": "Saya dan laman ini",
+    "whyThisName": "Mengapa nama ini",
+    "workbenchFeed": "Berita bengkel"
+  },
+  "brand": {
+    "line1": "Jenama milik Top Sports Co., Limited.",
+    "line2": "Unit 1602, tingkat 16, Lucky Centre,",
+    "line3": "165–171 Wan Chai Road, Wan Chai",
+    "line4": "Hong Kong.",
+    "hkLabel": "Hong Kong:",
+    "xmLabel": "Xiamen:"
+  },
+  "support": {
+    "allFaqs": "Soalan lazim",
+    "payment": "Pembayaran",
+    "afterSales": "Perkhidmatan selepas jualan",
+    "warranty": "Waranti",
+    "productFeedback": "Maklum balas produk",
+    "spokecalculator": "Kalkulator jejari"
+  },
+  "subscription": {
+    "label": "Langgan berita produk baharu dan kemas kini blog",
+    "placeholder": "Masukkan alamat e-mel",
+    "emailLabel": "Alamat e-mel",
+    "button": "Langgan",
+    "loading": "Sedang melanggan…",
+    "success": "Langganan berjaya. Sila sahkan melalui e-mel anda.",
+    "invalidEmail": "Sila masukkan alamat e-mel yang sah.",
+    "failed": "Langganan gagal. Sila cuba lagi kemudian.",
+    "verificationUnavailable": "Pengesahan tidak tersedia. Sila cuba lagi kemudian.",
+    "verificationFailed": "Pengesahan gagal. Sila cuba lagi.",
+    "verificationExpired": "Pengesahan telah tamat tempoh. Sila cuba lagi."
+  },
+  "accessibility": {
+    "navigation": "Navigasi pengaki",
+    "scrollLeft": "Tatal navigasi pengaki ke kiri",
+    "scrollRight": "Tatal navigasi pengaki ke kanan",
+    "paymentMethods": "Kaedah pembayaran yang diterima",
+    "sslSecure": "Sambungan SSL selamat",
+    "cardPayment": "Pembayaran kad"
+  },
+  "categories": {
+    "wheelset": "Produk Utama",
+    "wheelComponents": "Komponen dan Aksesori",
+    "tire": "Tayar",
+    "spokeRepairKits": "Kit pembaikan jejari",
+    "carbonRim": "Rim karbon"
+  },
+  "securityNotice": "Semua halaman menggunakan HTTPS dengan penyulitan SSL. Pembayaran diproses dengan selamat; maklumat kad tidak disimpan."
+}

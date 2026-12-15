@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Indlæser menu…",
+    "loadFailed": "Menuen kunne ikke indlæses. Prøv igen."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Hovednavigation på mobilen",
+    "previousCategories": "Forrige kategorier",
+    "nextCategories": "Næste kategorier",
+    "sections": {
+      "products": "Butik",
+      "technology": "Teknologi",
+      "resources": "Ressourcer",
+      "support": "Kundeservice",
+      "company": "Virksomhed",
+      "guides": "Vejledninger"
+    }
+  },
+  "searchHint": {
+    "title": "Søg produkter og FAQ",
+    "body": "Klik for at søge produkter, FAQ og mere."
+  },
+  "languagePicker": {
+    "title": "Sprog",
+    "trigger": "Skift sprog",
+    "close": "Luk sprogmenu",
+    "optionsLabel": "Vælg et sprog"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Navigation til indholdssøgning",
+    "optionsLabel": "Vælg en destination",
+    "trigger": "Åbn søgevalg",
+    "triggerBody": "Vælg produkter, ofte stillede spørgsmål, sider eller blog.",
+    "afterSalesTitle": "Eftersalgsservice",
+    "afterSalesDescription": "Læs om returnering, garanti og service efter købet.",
+    "afterSalesAction": "Se oplysninger",
+    "contactSupportPrompt": "Spørgsmål om køb? Kontakt os.",
+    "contactSupportAction": "Kontakt support",
+    "quickLinks": {
+      "warrantyTitle": "Garantipolitik",
+      "companyTitle": "Om os",
+      "wheelBuildingTitle": "Hjulbygning og kvalitetskontrol",
+      "spokeCalculatorTitle": "Beregner til egerlængde",
+      "viewAction": "Se",
+      "calculateAction": "Beregn"
+    },
+    "options": {
+      "products": "Produkter",
+      "faq": "Ofte stillede spørgsmål",
+      "pages": "Sider",
+      "blog": "Blog",
+      "productsDescription": "Gennemse kategorier eller filtrér efter størrelse, kørestil og kompatibilitet.",
+      "faqDescription": "Find svar på ofte stillede spørgsmål.",
+      "pagesDescription": "Find sider efter titel, søgeord eller URL.",
+      "blogDescription": "Gennemse blogindlæg og emner."
+    }
+  }
+}

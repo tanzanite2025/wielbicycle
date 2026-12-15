@@ -1,0 +1,498 @@
+{
+  "seo": {
+    "title": "Pemilih tayar Schwalbe | Tanzanite",
+    "description": "Cari katalog calon tayar Schwalbe berdasarkan model, No. Artikel, ETRTO atau sebutan inci."
+  },
+  "kicker": "Carian katalog rasmi",
+  "title": "Pemilih tayar Schwalbe",
+  "sectionTabs": {
+    "label": "Bahagian halaman",
+    "intro": "Pengenalan",
+    "search": "Cari"
+  },
+  "wheelSizeTabsLabel": "Navigasi saiz roda",
+  "allWheelSizes": "Semua saiz roda",
+  "multipleWheelSizes": "Berbilang saiz roda dipilih",
+  "wheelSizeDialogTitle": "Pilih saiz roda",
+  "wheelSizeDialogClose": "Tutup pemilih saiz roda",
+  "wheelSizeTabOption": "{diameter}\" · BSD {bsd} mm",
+  "wheelSizeCard": "{diameter}\" · BSD {bsd} mm · ETRTO {etrto}",
+  "search": {
+    "label": "Cari katalog",
+    "placeholder": "Model, No. Artikel, ETRTO atau saiz inci",
+    "submit": "Cari",
+    "clear": "Kosongkan carian",
+    "active": "Carian: {term}"
+  },
+  "filters": {
+    "tireWidthMin": "Min",
+    "tireWidthMax": "Maks",
+    "model": "Model",
+    "allModels": "Semua model",
+    "catalogFilters": "Katalog penapis",
+    "tireWidth": "Lebar tayar",
+    "clearTireWidth": "Lebar tayar jelas",
+    "wheelSize": "Saiz roda (BSD)",
+    "wheelSizeOption": "{diameter}\" (BSD {bsd} mm)",
+    "beadSeatDiameter": "Diameter rim roda (BSD)",
+    "minimumLoad": "Kapasiti beban minimum setiap tayar",
+    "minimumLoadHint": "Nilai ini dibandingkan dengan beban rasmi bagi satu tayar. Ini bukan had berat penunggang; beban penunggang, basikal dan kelengkapan diagihkan antara tayar hadapan dan belakang.",
+    "casingConstruction": "Pembinaan sarung",
+    "radialGroup": "Orientasi sarung",
+    "radialAll": "SEMUA",
+    "radial": "Jejari",
+    "bead": "Manik",
+    "beadAll": "SEMUA",
+    "seal": "Meterai",
+    "sealAll": "SEMUA",
+    "eBikeRating": "Penandaan E-Bike",
+    "eBikeRatingAll": "SEMUA",
+    "eBikeUnrated": "Tiada tanda E-Bike disenaraikan",
+    "color": "Warna",
+    "compound": "Kompaun",
+    "clearFilters": "Kosongkan penapis",
+    "sortWeightAscendingAria": "Isih mengikut berat, ringan kepada berat",
+    "sortWeightDescendingAria": "Isih mengikut berat, berat kepada ringan",
+    "openFilters": "Penapis",
+    "dialogTitle": "Tapis katalog",
+    "closeFilters": "Tutup penapis",
+    "showResults": "Lihat hasil",
+    "activeCount": "{count} aktif",
+    "groupDimensions": "Saiz",
+    "groupCapacity": "Beban & kegunaan",
+    "groupConstruction": "Binaan",
+    "groupAppearance": "Warna & kompaun",
+    "selectedCount": "{count} dipilih"
+  },
+  "rimWidth": {
+    "recommendationLabel": "Kejuruteraan pilihan lebar dalam rim paling sesuai",
+    "referenceLabel": "Rim rujukan kejuruteraan lebar dalam",
+    "hooked": "Rim bercangkuk",
+    "hookless": "Rim tanpa cangkuk",
+    "noRecommendation": "Tiada cadangan tepat untuk lebar tayar ini",
+    "sourceNote": "Pilihan lebar dalam ini datang daripada model kejuruteraan yang dikongsi. Baris Hookless muncul hanya apabila Schwalbe menyokong model secara jelas. Periksa keperluan tayar, tekanan dan Hookless pembuat rim yang tepat sebelum dipasang."
+  },
+  "summary": "{count} rekod calon · halaman {page} daripada {totalPages}",
+  "pagination": {
+    "label": "Halaman katalog",
+    "previous": "Halaman katalog sebelumnya",
+    "next": "Halaman katalog seterusnya"
+  },
+  "states": {
+    "loading": "Memuatkan petikan katalog rasmi…",
+    "error": "Katalog tidak dapat dimuatkan sekarang.",
+    "retry": "Cuba lagi",
+    "empty": "Tiada calon katalog tersedia.",
+    "noResults": "Tiada calon yang sepadan dengan istilah carian tunggal ini.",
+    "noFilterResults": "Tiada calon yang sepadan dengan penapis ini.",
+    "clearDrawerFilters": "Kosongkan penapis laci"
+  },
+  "status": {
+    "listed": "Produk kedai wujud",
+    "candidate": "Calon katalog"
+  },
+  "fields": {
+    "weight": "Berat",
+    "pressure": "Tekanan",
+    "load": "Muatkan",
+    "epi": "EPI",
+    "version": "Versi",
+    "compound": "Kompaun",
+    "bead": "Manik",
+    "eBike": "E-Bike",
+    "color": "Warna",
+    "seal": "Meterai",
+    "tread": "Tapak",
+    "ean": "EAN"
+  },
+  "common": {
+    "notProvided": "Tidak disediakan"
+  },
+  "source": {
+    "checked": "Sumber disemak {date}"
+  },
+  "telemetry": {
+    "kicker": "Sempadan data",
+    "title": "Cara membaca keputusan ini",
+    "body": "Katalog ialah petikan calon sumber rasmi. Padanan katalog bukanlah janji bahawa item itu ada dalam stok atau serasi dengan rim tertentu.",
+    "points": {
+      "catalog": "Fakta calon datang daripada petikan halaman produk Schwalbe yang disimpan.",
+      "sales": "Cip status hanya melaporkan sama ada Produk kedai yang sepadan wujud; harga dan stok tidak dicipta untuk calon.",
+      "compatibility": "ETRTO, tekanan dan nilai pembinaan ditunjukkan sebagai fakta sumber dan tidak menghasilkan keputusan Hookless atau keserasian rim."
+    }
+  },
+  "telemetryGuide": {
+    "kicker": "PANDUAN TELEMETRI SCHWALBE",
+    "title": "Panduan teknologi 2025/2026",
+    "subtitle": "Selongsong jejari · pembinaan perlindungan · Sebatian ADDIX · Bahan Green Marathon — dijelaskan daripada nota sumber rasmi.",
+    "badge": "Nota teknologi rasmi",
+    "tabListLabel": "Topik teknologi",
+    "mobileGroupListLabel": "Kumpulan topik teknologi",
+    "mobileGroupLabel": "Tunjukkan kumpulan topik teknologi {group}",
+    "collapse": "Panduan runtuh ▲",
+    "expand": "Kembangkan panduan ▼",
+    "disclaimer": "Nama teknikal dan penerangan mengikut nota sumber rasmi yang dipetik. Spesifikasi khusus model hendaklah disahkan pada halaman produk rasmi yang berkaitan; nama teknologi sahaja bukanlah cadangan keselamatan atau pembelian sejagat.",
+    "tabs": {
+      "radial": "Sarung jejari",
+      "casing": "Pembinaan sarung",
+      "green": "Green Marathon",
+      "protection": "Tahap Perlindungan 1–7",
+      "addix": "ADDIX / Kompaun",
+      "color": "Warna",
+      "compound": "Kompaun"
+    },
+    "radial": {
+      "label": "Selongsong jejari · struktur rasmi",
+      "title": "Apakah perubahan dalam sarung Radial",
+      "note": "Schwalbe menerangkan sudut benang yang tumpul, hampir 90° dan bukannya susun atur lapis silang kira-kira 45°. Selongsong boleh berubah bentuk dengan lebih selektif dan mengekalkan sentuhan tanah; pada tekanan udara yang sama, kawasan sentuhan adalah lebih kurang 30% lebih besar. Kawasan sentuhan yang lebih besar boleh meningkatkan sedikit rintangan guling, jadi hasilnya bergantung pada model, bunga dan persediaan.",
+      "items": {
+        "casing": {
+          "title": "Sudut benang",
+          "body": "Sarung lapis silang basikal tradisional menggunakan sudut kira-kira 45°. Selongsong jejari menggunakan sudut tumpul menghampiri 90° sambil mengekalkan lapisan selongsong dan ketebalan bahan."
+        },
+        "contact": {
+          "title": "Ubah bentuk terpilih",
+          "body": "Selongsong boleh berubah bentuk dengan lebih selektif di bawah bunga dan mengekalkan lebih banyak getah bersentuhan dengan tanah. Schwalbe melaporkan kira-kira 30% lebih banyak kawasan sentuhan pada tekanan udara yang sama."
+        },
+        "tradeoff": {
+          "title": "Tukar ganti praktikal",
+          "body": "Kawasan sentuhan yang lebih besar boleh meningkatkan sedikit rintangan bergolek. Cengkaman, keselesaan dan kawalan sebenar bergantung pada model, bunga, tekanan dan persediaan menunggang."
+        }
+      }
+    },
+    "casing": {
+      "label": "Pembinaan selongsong · glosari katalog",
+      "title": "Apakah maksud nilai pembinaan selongsong Schwalbe",
+      "note": "Lapan nilai ini ialah token pembinaan selongsong yang disemak yang diekstrak daripada label versi katalog. Mereka menerangkan pembinaan atau arah penggunaan yang dimaksudkan; mereka bukan ranking kualiti sejagat. Radial, V-Guard, RaceGuard dan token perlindungan lain adalah binaan berasingan dan kekal dijelaskan dalam topik mereka sendiri.",
+      "items": {
+        "superRace": {
+          "title": "Sarung berorientasikan kaum",
+          "body": "Arah sarung yang ringan dan lembut untuk model berfokuskan perlumbaan. Lapisan tusukan yang tepat, sebatian, julat tekanan, dan penggunaan yang dimaksudkan masih datang daripada spesifikasi model lengkap."
+        },
+        "superGround": {
+          "title": "Selongsong merentas desa seimbang",
+          "body": "Arah pembinaan yang seimbang untuk tunggangan merentas desa dan luar jalan, menggabungkan berat rendah dengan sokongan dan ketahanan setiap hari."
+        },
+        "superTrail": {
+          "title": "Sarung sokongan jejak",
+          "body": "Arah pembinaan berorientasikan jejak dengan lebih menekankan pada sokongan selongsong dan ketahanan untuk tunggangan luar jalan teknikal."
+        },
+        "superDownhill": {
+          "title": "Turun bukit dan selongsong graviti",
+          "body": "Arah pembinaan graviti/turun bukit yang diperkukuh untuk kesan yang menuntut dan penggunaan menurun bukit yang agresif."
+        },
+        "trail": {
+          "title": "Label keluarga TRAIL",
+          "body": "Label katalog untuk pembinaan keluarga Jejak Schwalbe. Ia mengenal pasti hala tuju keluarga produk; ia bukan gred prestasi merentas keluarga."
+        },
+        "trailPro": {
+          "title": "Label keluarga TRAIL PRO",
+          "body": "Label katalog untuk pembinaan Trail Pro. PRO tergolong dalam nama keluarga ini dan tidak boleh dibaca sebagai kedudukan universal merentas semua sarung Schwalbe."
+        },
+        "gravity": {
+          "title": "Label keluarga GRAVITI",
+          "body": "Label katalog untuk keluarga pembinaan berorientasikan graviti. Ia menunjukkan kepada menuntut penggunaan graviti dan enduro, manakala pembinaan yang tepat kekal khusus model."
+        },
+        "gravityPro": {
+          "title": "Label keluarga GRAVITY PRO",
+          "body": "Label katalog untuk pembinaan Gravity Pro. PRO ialah sebahagian daripada nama keluarga, bukan gred universal; semak model, saiz, kompaun, tekanan dan butiran perlindungan yang tepat."
+        }
+      }
+    },
+    "green": {
+      "label": "Green Marathon · bahan dan perlindungan",
+      "title": "Apa yang digunakan oleh pembinaan Green Marathon",
+      "note": "Kad ini meringkaskan nota halaman produk Green Marathon rasmi. Panduan ini bebas daripada rekod produk dan boleh digunakan semula di mana sahaja teknologi memerlukan penjelasan.",
+      "items": {
+        "compound": {
+          "title": "ADDIX Eco",
+          "body": "Nota kompaun termasuk karbon hitam industri kitar semula (rCB) dan 100% getah asli."
+        },
+        "naturalRubber": {
+          "title": "Getah asli",
+          "body": "Halaman produk mengenal pasti Getah Adil dan menerangkan penggunaan bahan getah asli yang diperakui."
+        },
+        "greenGuard": {
+          "title": "GreenGuard · 3 mm",
+          "body": "Lapisan tusukan getah India 3 mm yang fleksibel; halaman tersebut menyatakan bahawa sebahagian daripada bahan berasal daripada sumber kitar semula."
+        },
+        "circularMaterials": {
+          "title": "Bahan kitar semula atau boleh diperbaharui",
+          "body": "Halaman rasmi menyatakan bahawa 80% bahan datang daripada sumber kitar semula atau boleh diperbaharui."
+        }
+      }
+    },
+    "protection": {
+      "label": "Perlindungan tusukan · peringkat rasmi",
+      "title": "Tahap Perlindungan Schwalbe 1–7",
+      "note": "Panduan rasmi Schwalbe membentangkan Tahap Perlindungan 1–7, dengan Super Defense ditunjukkan sebagai 6+. Ini dinamakan pembinaan dan tahap rujukan, bukan skor tusukan seluruh makmal; sahkan pembinaan yang tepat pada halaman produk rasmi model.",
+      "items": {
+        "level7": {
+          "title": "Tahap 7 · SmartGuard / Smart DualGuard",
+          "body": "SmartGuard menggunakan sisipan kira-kira 5 mm yang diperbuat daripada getah khas yang sangat anjal. Smart DualGuard menggabungkan sisipan getah khas 4 mm dengan dua lapisan fabrik nilon RaceGuard. Schwalbe menggunakan sebutan Flat-less untuk teknologi ini, sambil menyatakan bahawa tusukan tidak boleh diketepikan sepenuhnya."
+        },
+        "level6Plus": {
+          "title": "Tahap 6+ · Super Defense",
+          "body": "Binaan yang diperkukuh dengan bangkai berganda 6 lapis, 67 EPI, diterangkan untuk perlindungan tusukan yang boleh dipercayai di bawah beban tinggi dan untuk basikal kargo."
+        },
+        "level6": {
+          "title": "Tahap 6 · Double Defense",
+          "body": "Perlindungan gabungan di bawah tapak dan di dinding sisi. Varian rasmi termasuk DD V-Guard, DD GreenGuard dan DD RaceGuard dengan fabrik dinding sisi Snake-Skin."
+        },
+        "level5": {
+          "title": "Tahap 5 · V-Guard / GreenGuard / RaceGuard",
+          "body": "V-Guard ialah tali pinggang gentian berteknologi tinggi yang ringan dan tahan potong. GreenGuard ialah sisipan getah asli 3 mm dengan bahan kitar semula. RaceGuard disenaraikan dalam bahagian peringkat rasmi ini; pembinaan terperincinya ialah tali pinggang nilon dua lapisan yang diterangkan pada Tahap 4."
+        },
+        "level4": {
+          "title": "Tahap 4 · RaceGuard",
+          "body": "Tali pinggang perlindungan tusukan yang diperbuat daripada dua lapisan fabrik nilon dua lapis untuk tayar yang laju dan ringan."
+        },
+        "level3": {
+          "title": "Tahap 3 · K-Guard",
+          "body": "Sisipan perlindungan tusukan diperbuat daripada getah asli bertetulang gentian."
+        },
+        "level2": {
+          "title": "Tahap 2 · 67 EPI bangkai",
+          "body": "Panduan rasmi menyenaraikan bangkai 67 EPI sebagai tahap rujukan ini. EPI menerangkan ketumpatan benang selongsong; ia bukan jaminan tusukan sejagat."
+        },
+        "level1": {
+          "title": "Tahap 1 · 50 EPI bangkai",
+          "body": "Panduan rasmi menyenaraikan 50 bangkai EPI sebagai tahap rujukan asasnya. EPI menerangkan pembinaan selongsong dan tidak boleh dibaca sebagai penilaian keselamatan kendiri."
+        }
+      },
+      "extra": {
+        "title": "PunctureGuard · pembinaan dinamakan secara berasingan",
+        "body": "Schwalbe menerangkan PunctureGuard sebagai sisipan perlindungan tusukan 3 mm untuk segmen peringkat permulaan. Halaman membentangkannya secara berasingan; panduan ini tidak memaksanya ke tahap bernombor."
+      }
+    },
+    "addix": {
+      "label": "Sebatian ADDIX · penerangan rasmi",
+      "title": "Keluarga kompaun ADDIX dan panduan garis visual",
+      "note": "Tujuh kad ini mengekalkan ADDIX yang dinamakan dan garisan ketahanan yang digunakan di seluruh bahan produk rasmi Schwalbe. Warna adalah penanda visual untuk panduan ini, bukan pensijilan berasingan atau skala prestasi universal. Sesuatu produk boleh menggunakan nama kompaun lain; sahkan halaman model yang tepat.",
+      "items": {
+        "race": {
+          "title": "ADDIX Race",
+          "body": "Kompaun bernama yang digunakan pada halaman produk berorientasikan kaum terpilih. Halaman model kekal sebagai sumber untuk sarung, bunga, saiz dan kegunaan yang tepat."
+        },
+        "fourSeason": {
+          "title": "ADDIX 4-Season",
+          "body": "Kompaun bernama yang digunakan pada jalan raya sepanjang musim terpilih dan produk pelancongan. Nama sahaja bukanlah suhu universal atau rating genggaman basah."
+        },
+        "speed": {
+          "title": "ADDIX Speed",
+          "body": "Direka untuk tunggangan luar jalan yang cekap, pantas, dengan rintangan gulingan rendah dan ketahanan tinggi sambil mengekalkan redaman dan cengkaman."
+        },
+        "speedGrip": {
+          "title": "ADDIX Mid (dahulunya SpeedGrip)",
+          "body": "Bahan rasmi kini memanggil kompaun seimbang ini Mid (dahulunya SpeedGrip): rintangan gelek rendah dengan redaman tinggi, cengkaman yang baik dan ketahanan maksimum."
+        },
+        "soft": {
+          "title": "ADDIX Soft",
+          "body": "Menawarkan kusyen dan cengkaman yang lebih ketara, dengan rintangan guling yang sederhana dan ketahanan yang baik."
+        },
+        "ultraSoft": {
+          "title": "ADDIX Ultra Soft",
+          "body": "Mempunyai rintangan rolling tertinggi, dengan redaman terbaik dan cengkaman maksimum, walaupun dalam keadaan basah; bertujuan untuk laluan melampau yang memerlukan daya tarikan dan kawalan maksimum."
+        },
+        "endurance": {
+          "title": "Endurance Compound",
+          "body": "Kompaun ketahanan bernama yang terdapat pada produk pelancongan dan harian terpilih. Ia adalah label kompaun, bukan janji perbatuan; ketahanan sebenar bergantung kepada pembinaan dan penggunaan model yang lengkap."
+        }
+      }
+    },
+    "color": {
+      "label": "Medan warna · glosari katalog",
+      "title": "Setiap nilai warna dalam katalog ini",
+      "note": "Tab ini menerangkan kesemua 21 nilai warna berbeza yang terdapat dalam katalog yang telah dibiji. Teks gaya kod ialah nilai pangkalan data asal; label gabungan adalah nilai tunggal dan menerangkan penampilan sahaja.",
+      "valuesTitle": "Nilai warna · 21 entri",
+      "valuesNote": "Nilai warna menerangkan warna asas, jalur, dinding sisi, dinding putih/dinding gusi atau unsur pemantulan. Mereka tidak menukar kompaun tayar, selongsong, perlindungan atau muat.",
+      "items": {
+        "black": {
+          "title": "Warna hitam",
+          "body": "Varian penampilan hitam. Ia menerangkan kemasan yang boleh dilihat sahaja; ia tidak mengenal pasti kompaun, selongsong, atau perlindungan tusukan."
+        },
+        "blackCoffeeReflex": {
+          "title": "Hitam / kopi + Refleks",
+          "body": "Label penampilan komposit: warna hitam dan kopi serta elemen pemantulan. Baca nilai penuh sebagai satu varian katalog; tanda miring dan tambah adalah sebahagian daripada perkataan sumber."
+        },
+        "blackBlackReflex": {
+          "title": "Hitam + HitamReflex",
+          "body": "Jalur warna hitam dengan unsur refleks hitam yang bijaksana. Refleks menerangkan keterlihatan/penampilan, bukan sebatian getah atau lapisan perlindungan yang berbeza."
+        },
+        "blackReflex": {
+          "title": "Hitam + Refleks",
+          "body": "Jalur warna hitam dengan unsur pemantulan. Ia tidak membayangkan kompaun, tapak, atau pembinaan tusukan yang berbeza."
+        },
+        "blueStripes": {
+          "title": "Jalur biru",
+          "body": "Jalur warna dengan aksen jalur biru. Jalur adalah perincian penampilan dan tidak menggambarkan getah atau selongsong."
+        },
+        "bronze": {
+          "title": "Jalan warna gangsa",
+          "body": "Varian penampilan gangsa. Medan warna tidak membawa cengkaman bebas, rintangan-guling atau rating perlindungan."
+        },
+        "bronzeSidewall": {
+          "title": "Dinding sisi gangsa",
+          "body": "Dinding sisi ditunjukkan dalam gangsa. Nilai ini tidak menyatakan warna bunga atau mengubah struktur tayar."
+        },
+        "bronzeReflex": {
+          "title": "Gangsa + Refleks",
+          "body": "Jalur warna gangsa dengan unsur reflektif. Simpan kedua-dua bahagian kerana ini adalah satu nilai katalog yang lengkap."
+        },
+        "brownWhitewallReflex": {
+          "title": "Coklat / Dinding Putih + Refleks",
+          "body": "Varian komposit dengan skema warna coklat, dinding putih dan elemen reflektif. Ia adalah konfigurasi rupa, bukan perihalan kompaun."
+        },
+        "brownReflex": {
+          "title": "Coklat + Refleks",
+          "body": "Jalur warna coklat dengan unsur reflektif. Nilai tidak menyatakan formula getah atau perlindungan."
+        },
+        "classic": {
+          "title": "Klasik",
+          "body": "Label jalur warna klasik. Medan sumber tidak mentakrifkan rona universal atau reka letak dinding sisi, jadi gunakan foto/halaman model untuk penampilan yang tepat."
+        },
+        "cremeReflex": {
+          "title": "Krim + Refleks",
+          "body": "Jalur warna krem dengan unsur pemantul. Ejaan asal \"Creme\" dikekalkan daripada katalog."
+        },
+        "greyStripes": {
+          "title": "Jalur kelabu",
+          "body": "Jalur warna dengan aksen jalur kelabu. Ia adalah label penampilan sahaja."
+        },
+        "greyBlack": {
+          "title": "Kelabu / Hitam",
+          "body": "Kombinasi warna kelabu dan hitam. Ia tidak menggambarkan sebatian getah dua bahagian."
+        },
+        "gumwall": {
+          "title": "Gumwall",
+          "body": "Penampilan dinding sisi getah asli/sawo matang gaya gumwall. Medan tidak mengubah pembinaan selongsong, manik, atau tusukan."
+        },
+        "redStripes": {
+          "title": "Jalur merah",
+          "body": "Jalur warna dengan aksen jalur merah. Jalur tidak mengenal pasti kompaun."
+        },
+        "transparentSidewall": {
+          "title": "Dinding sisi lutsinar",
+          "body": "Penampilan dinding sisi telus atau lut sinar. Warna bunga dan sebatian getah adalah medan yang berasingan."
+        },
+        "whiteStripes": {
+          "title": "Jalur putih",
+          "body": "Jalur warna dengan aksen jalur putih. Ia bukan penilaian cengkaman atau perlindungan."
+        },
+        "whiteBordeaux": {
+          "title": "Putih / Bordeaux",
+          "body": "Gabungan warna putih-dan-Bordeaux. Bacanya sebagai varian penampilan, bukan sebagai dua sebatian."
+        },
+        "whitewall": {
+          "title": "Tembok putih",
+          "body": "Penampilan dinding sisi putih. Warna bunga, kompaun, dan perlindungan kekal sebagai spesifikasi berasingan."
+        },
+        "whitewallReflex": {
+          "title": "Dinding putih + Refleks",
+          "body": "Dinding sisi putih dengan unsur reflektif. Kedua-dua butiran tergolong dalam nilai warna lengkap yang sama."
+        }
+      }
+    },
+    "compound": {
+      "label": "Medan kompaun · glosari katalog",
+      "title": "Setiap nilai kompaun dalam katalog ini",
+      "note": "Tab ini menerangkan kesemua 23 nilai kompaun berbeza yang kini terdapat dalam katalog berbiji. Nilai pangkalan data asal dikekalkan; ejaan yang serupa disimpan berasingan dan bukannya digabungkan secara senyap.",
+      "valuesTitle": "Nilai kompaun · 23 entri",
+      "valuesNote": "Nilai ini termasuk nama ADDIX berjenama, kod khusus penggunaan dan label lama/mentah. Gunakan nilai yang tepat untuk mengenal pasti varian model, kemudian semak spesifikasi model lengkap.",
+      "items": {
+        "addix": {
+          "title": "ADDIX",
+          "body": "Label keluarga ADDIX asas dalam katalog sumber. Ia tidak menyatakan sama ada model itu menggunakan Kelajuan, Lembut, Perlumbaan, E atau varian ADDIX tertentu yang lain; semak rekod model lengkap."
+        },
+        "addix365": {
+          "title": "ADDIX 365",
+          "body": "Label kompaun yang digunakan oleh model siri 365. \"365\" mengenal pasti keluarga produk; ia bukan penarafan suhu musim sejuk atau genggaman basah yang tersendiri."
+        },
+        "addixFourSeason": {
+          "title": "ADDIX 4-Season",
+          "body": "Kompaun empat musim yang dinamakan digunakan oleh jalan dan tayar latihan terpilih. Bacanya sebagai label keluarga model, bukan suhu sejagat atau jaminan cuaca."
+        },
+        "addixE": {
+          "title": "ADDIX E",
+          "body": "Kompaun ADDIX berorientasikan e-basikal. Nota produk rasmi menggambarkannya sebagai dioptimumkan untuk ketahanan, rintangan gelek yang rendah dan cengkaman pada kelajuan yang lebih tinggi; Penilaian E-25/E-50 adalah medan berasingan."
+        },
+        "addixEco": {
+          "title": "ADDIX Eco",
+          "body": "Label kompaun yang digunakan oleh Green Marathon. Nota rasmi mengaitkan produk ini dengan karbon hitam dan getah asli industri kitar semula; ia tidak boleh ditukar ganti dengan ADDIX Green atau Green Compound."
+        },
+        "addixGreen": {
+          "title": "ADDIX Green",
+          "body": "Nilai kompaun bernama yang digunakan oleh model seperti Marathon Racer. Katalog tidak mentakrifkannya sebagai nilai yang sama seperti ADDIX Eco atau Green Compound, jadi kekalkan label asal."
+        },
+        "addixRace": {
+          "title": "ADDIX Race",
+          "body": "Kompaun berorientasikan kaum yang digunakan oleh PRO One dan model prestasi lain. Pembinaan selongsong, bunga dan tanpa tiub yang tepat masih datang daripada rekod model."
+        },
+        "addixSoft": {
+          "title": "ADDIX Soft",
+          "body": "Pilihan ADDIX yang lebih lembut. Nota keluarga rasmi menerangkan lebih banyak redaman dan cengkaman, dengan lebih banyak rintangan berguling daripada pilihan fokus kelajuan; ia bukan penilaian keselamatan yang berdiri sendiri."
+        },
+        "addixSpeed": {
+          "title": "ADDIX Speed",
+          "body": "Pilihan ADDIX berfokuskan kelajuan. Nota keluarga rasmi menggambarkan rintangan berguling yang rendah dan ketahanan yang tinggi sambil mengekalkan cengkaman dan redaman; tingkah laku yang tepat bergantung pada model."
+        },
+        "addixSpeedGrip": {
+          "title": "ADDIX SpeedGrip",
+          "body": "Nilai katalog asal. Bahan Schwalbe semasa mungkin menggambarkan keluarga seimbang yang berkaitan sebagai Mid (dahulunya SpeedGrip); simpan nilai pangkalan data yang tepat ini apabila mengenal pasti varian."
+        },
+        "addixUltraSoft": {
+          "title": "ADDIX Ultra Soft",
+          "body": "Pilihan ADDIX yang sangat lembut. Nota keluarga rasmi menerangkan redaman dan cengkaman maksimum, termasuk dalam keadaan basah, dengan rintangan berguling tertinggi; tujuan penggunaan bergantung pada model."
+        },
+        "blackNRoll": {
+          "title": "Black'n'Roll",
+          "body": "Label kompaun bandar/kerusi roda. Nota produk rasmi menerangkan bunga yang tahan lama dan tidak bertanda yang tidak meninggalkan kesan lelasan hitam pada lantai dalaman."
+        },
+        "endurance": {
+          "title": "Ketahanan",
+          "body": "Label kompaun berorientasikan ketahanan yang digunakan oleh model pelancongan dan harian terpilih. Ia mencadangkan keutamaan ketahanan tetapi bukan janji perbatuan."
+        },
+        "grc": {
+          "title": "GRC",
+          "body": "Kod katalog yang tidak dikembangkan ditemui pada model berorientasikan kerusi roda seperti Marathon Plus Wheelchair dan DownTown. Data sumber tidak memberikan pengembangan universal, jadi gunakannya sebagai kod kompaun khusus model."
+        },
+        "greenCompound": {
+          "title": "Green Compound",
+          "body": "Label kompaun mampan rasmi. Schwalbe menerangkan polimer yang diperbuat daripada bahan mentah yang boleh diperbaharui dan dikitar semula dan mengatakan ia digunakan pada tapak hitam; jangan gabungkannya dengan ADDIX Green atau ADDIX Eco."
+        },
+        "mid": {
+          "title": "PERTENGAHAN",
+          "body": "Label katalog huruf besar mentah untuk kompaun pertengahan atau seimbang. Ia bukan nilai pangkalan data yang sama secara automatik seperti ADDIX SpeedGrip atau ADDIX Mid; ikut halaman model yang tepat."
+        },
+        "sbc": {
+          "title": "SBC",
+          "body": "Kompaun katalog mentah yang digunakan oleh bandar terpilih dan model keselesaan seperti Big Ben dan Fat Frank. Katalog yang dibekalkan tidak menerbitkan skala pengembangan atau prestasi universal, jadi anggap SBC sebagai label model yang tepat."
+        },
+        "silica": {
+          "title": "Silika",
+          "body": "Label sebatian silika yang digunakan oleh produk seperti Lugano II. Salinan produk rasmi membentangkannya sebagai kompaun yang lebih baik untuk prestasi jalan; ia bukan skor cengkaman model silang."
+        },
+        "soft": {
+          "title": "LEMBUT",
+          "body": "Label majmuk lembut huruf besar mentah. Ia biasanya menunjukkan arah cengkaman dan redaman yang lebih lembut, tetapi katalog tidak memberikan skala biasa; jangan senyap menggabungkannya dengan ADDIX Soft."
+        },
+        "speed": {
+          "title": "KELAJUAN",
+          "body": "Label kompaun kelajuan huruf besar mentah. Ia secara amnya menunjuk kepada rintangan-guling dan arah kelajuan, tetapi katalog tidak memberikan skala biasa; jangan gabungkannya secara senyap dengan ADDIX Speed."
+        },
+        "ultraSoft": {
+          "title": "ULTRA LEMBUT",
+          "body": "Label kompaun huruf besar mentah yang sangat lembut. Ia biasanya menunjukkan kelembutan dan cengkaman maksimum, tetapi katalog tidak memberikan skala biasa; jangan senyap menggabungkannya dengan ADDIX Ultra Soft."
+        },
+        "wheelStar": {
+          "title": "WheelStar",
+          "body": "Label kompaun khusus kerusi roda yang digunakan oleh One Wheelchair dan Dunk King. Katalog sumber tidak menerbitkan pembesaran atau kedudukan prestasi basikal am."
+        },
+        "winter": {
+          "title": "Musim sejuk",
+          "body": "Label kompaun bermusim yang digunakan oleh produk musim sejuk terpilih. Ia mengenal pasti varian katalog; periksa bunga bunga model, kancing, panduan suhu dan pembinaan lain secara berasingan."
+        }
+      }
+    }
+  }
+}

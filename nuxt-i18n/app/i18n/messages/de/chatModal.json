@@ -1,0 +1,130 @@
+{
+  "actions": {
+    "close": "Chat schließen",
+    "collapse": "Chat-Panel einklappen",
+    "expand": "Erweitern Sie das Chat-Panel",
+    "closeHistory": "Browserverlauf schließen",
+    "backToWelcome": "Zurück zur Begrüßung",
+    "switchToChat": "Wechseln Sie zum Chat",
+    "contactViaWhatsApp": "Kontakt über WhatsApp",
+    "whatsapp": "WhatsApp",
+    "email": "E-Mail"
+  },
+  "attachments": {
+    "title": "Zum Chat hinzufügen",
+    "open": "Anhang oder Referenz hinzufügen",
+    "photoLibrary": "Telefonbild senden",
+    "camera": "Machen Sie ein Foto",
+    "order": "Bestellung absenden",
+    "product": "Produkt versenden"
+  },
+  "productPicker": {
+    "title": "Wählen Sie ein Produkt aus",
+    "description": "Suchen Sie nach einem Produkt und fügen Sie es Ihrer Nachricht hinzu.",
+    "placeholder": "Produkte suchen...",
+    "search": "Suchen",
+    "searching": "Suche...",
+    "clear": "Suche löschen",
+    "collapse": "Produktauswahl schließen",
+    "empty": "Geben Sie einen Produktnamen, eine Artikelnummer oder ein Schlüsselwort für die Suche ein.",
+    "noResults": "Keine Produkte gefunden.",
+    "error": "Die Produktsuche ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "send": "Produkt versenden",
+    "select": "Produkt auswählen"
+  },
+  "productDraft": {
+    "selected": "Ausgewähltes Produkt",
+    "remove": "Ausgewähltes Produkt entfernen"
+  },
+  "fallback": {
+    "agent": "Mitarbeiter",
+    "customer": "Kunde",
+    "unknown": "Unbekannt"
+  },
+  "history": {
+    "title": "Browserverlauf"
+  },
+  "welcome": {
+    "logoAlt": "Kundensupport-Chat",
+    "title": "Hallo!",
+    "description": "Chatten Sie mit unserem Team, verfolgen Sie Ihre Bestellungen oder finden Sie Antworten in unseren FAQ.",
+    "onlineTeam": "Online-Support-Team",
+    "onlineSummary": "{count} {agentLabel} online · Unser Team antwortet normalerweise innerhalb weniger Minuten.",
+    "agentSingular": "Mitarbeiter",
+    "agentPlural": "Mitarbeiter",
+    "startCta": "Start – Chat, Bestellungen und FAQ",
+    "continueCta": "Weiter – Chat, Bestellungen und FAQ"
+  },
+  "agentSelector": {
+    "online": "Verfügbar",
+    "descriptions": {
+      "tech": "Kompatibilität, Spezifikationen, Einrichtung und Fehlerbehebung",
+      "afterSales": "Auftragsverfolgung, Garantie, Rücksendungen und Hilfe nach dem Kauf",
+      "sales": "Fragen vor dem Verkauf, Preise und Angebote",
+      "default": "Chatten Sie mit unserem Team, um Hilfe und Anleitung zu erhalten"
+    }
+  },
+  "agentPanel": {
+    "status": {
+      "online": "Verfügbar",
+      "busy": "Beschäftigt",
+      "away": "Abwesend",
+      "offline": "Nicht verfügbar"
+    },
+    "conversations": "Gespräche",
+    "emptyConversations": "Noch keine Gespräche",
+    "noMessages": "Keine Nachrichten",
+    "refreshConversations": "Gespräche auffrischen",
+    "backToList": "Zurück zur Konversationsliste",
+    "messagePlaceholder": "Geben Sie eine Nachricht ein...",
+    "justNow": "Gerade eben"
+  },
+  "tabs": {
+    "chat": "Chat",
+    "products": "Produkte",
+    "orders": "Bestellungen",
+    "test": "Prüfbericht",
+    "tire": "Reifen",
+    "faq": "Häufige Fragen",
+    "warranty": "Garantie",
+    "member": "Mitglied",
+    "calculator": "Rechner"
+  },
+  "orders": {
+    "madeToOrder": "Auf Bestellung gefertigt",
+    "stock": "Auf Lager",
+    "mixed": "Gemischte Erfüllung",
+    "production": "Produktion",
+    "productionStatus": {
+      "notApplicable": "Nicht anwendbar",
+      "notStarted": "Warten auf Produktion",
+      "started": "In Produktion",
+      "completed": "Produktion abgeschlossen",
+      "cancelled": "Produktion abgebrochen"
+    },
+    "productionStartedAt": "Die Produktion hat begonnen",
+    "productionCompletedAt": "Produktion abgeschlossen",
+    "signatureRequired": "Unterschrift bei Lieferung erforderlich",
+    "items": "Artikel",
+    "item": "Artikel",
+    "loading": "Bestellungen werden geladen...",
+    "empty": "Noch keine Bestellungen",
+    "confirm": "Bestellung mit Support bestätigen"
+  },
+  "transfer": {
+    "title": "Gespräch übertragen",
+    "targetAgentLabel": "Zielagent *",
+    "targetAgentPlaceholder": "Wählen Sie einen Agenten aus",
+    "noteLabel": "Überweisungsschein (optional)",
+    "notePlaceholder": "Zum Beispiel: Der Kunde benötigt technische Unterstützung...",
+    "cancel": "Abbrechen",
+    "transferring": "Übertragen...",
+    "confirm": "Bestätigen Sie die Übertragung",
+    "alertSelectAgent": "Wählen Sie einen Agenten aus, an den dieses Gespräch weitergeleitet werden soll.",
+    "alertCurrentAgent": "Sie können das Gespräch nicht an den aktuellen Agenten übergeben.",
+    "alertSuccess": "Konversation an {agent} weitergeleitet.",
+    "alertFailed": "Die Übertragung ist fehlgeschlagen.",
+    "alertRetry": "Die Übertragung ist fehlgeschlagen. Bitte versuchen Sie es später noch einmal.",
+    "requestFailed": "Die Übertragungsanforderung ist fehlgeschlagen"
+  }
+}

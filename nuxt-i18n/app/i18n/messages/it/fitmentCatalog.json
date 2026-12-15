@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Verifica compatibilità"
+  },
+  "dialog": {
+    "eyebrow": "Catalogo compatibilità",
+    "title": "Trova il tuo telaio o la tua forcella",
+    "close": "Chiudi",
+    "tabListLabel": "Sezioni del catalogo compatibilità"
+  },
+  "tabs": {
+    "frame": "Compatibilità del telaio",
+    "fork": "Compatibilità della forcella",
+    "wheelset": "Abbinamento ruote"
+  },
+  "search": {
+    "label": "Cerca",
+    "placeholder": "Cerca per marca o modello",
+    "yearLabel": "Anno del modello",
+    "yearPlaceholder": "es. 2024",
+    "submit": "Cerca",
+    "clear": "Cancella",
+    "searching": "Ricerca in corso..."
+  },
+  "states": {
+    "initial": "Inserisci una marca, un modello o un anno per cercare nel catalogo.",
+    "empty": "Non sono stati trovati risultati corrispondenti.",
+    "unavailable": "I dati di compatibilità non sono temporaneamente disponibili. Riprova.",
+    "noAxleInterfaceStandards": "Non sono stati registrati standard di interfaccia dell'asse."
+  },
+  "entry": {
+    "series": "Serie",
+    "generation": "Generazione",
+    "market": "Mercato",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Anno non specificato",
+    "allYears": "Tutti gli anni",
+    "axleInterfaceStandards": "Standard di interfaccia dell'asse",
+    "wheelSize": "Misura ruota"
+  },
+  "pagination": {
+    "label": "Risultati compatibilità",
+    "previous": "Pagina precedente",
+    "next": "Pagina successiva",
+    "page": "Pagina {page} di {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Posizione",
+    "axleType": "Tipo di asse",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Anteriore",
+      "rear": "Posteriore"
+    },
+    "axleTypes": {
+      "quickRelease": "Sgancio rapido",
+      "thruAxle": "Perno passante",
+      "boltOn": "Fissaggio con bulloni",
+      "other": "Altro"
+    },
+    "hubOverLocknutDimension": "Battuta asse"
+  },
+  "wheelset": {
+    "refineSearch": "Troppi modelli corrispondono. Aggiungi parte del nome del marchio o del modello.",
+    "noModelOptions": "Non è stata trovata una coppia corrispondente di telaio e forcella.",
+    "missingBikeFrame": "Non trovi il telaio della tua bici?",
+    "modelLabel": "Modello e anno della bici",
+    "selectModel": "Seleziona un modello",
+    "scopeNotice": "I risultati confrontano solo le misure nominali delle ruote e le interfacce degli assi anteriore e posteriore registrate. Freni, spazio per gli pneumatici e altri requisiti non vengono verificati.",
+    "searchMinimumLength": "Inserisci almeno due caratteri per filtrare i modelli.",
+    "incompleteModelOption": "Le specifiche sono incomplete. Questo modello non può ancora filtrare le ruote."
+  }
+}

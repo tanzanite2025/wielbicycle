@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Comprobar compatibilidad"
+  },
+  "dialog": {
+    "eyebrow": "Catálogo de compatibilidad",
+    "title": "Busca tu cuadro o tu horquilla",
+    "close": "Cerrar",
+    "tabListLabel": "Secciones del catálogo de compatibilidad"
+  },
+  "tabs": {
+    "frame": "Compatibilidad del cuadro",
+    "fork": "Compatibilidad de la horquilla",
+    "wheelset": "Compatibilidad de ruedas"
+  },
+  "search": {
+    "label": "Buscar",
+    "placeholder": "Buscar por marca o modelo",
+    "yearLabel": "Año del modelo",
+    "yearPlaceholder": "p. ej., 2024",
+    "submit": "Buscar",
+    "clear": "Borrar",
+    "searching": "Buscando..."
+  },
+  "states": {
+    "initial": "Introduce una marca, un modelo o un año para buscar en el catálogo.",
+    "empty": "No se encontraron registros coincidentes.",
+    "unavailable": "Los datos de compatibilidad no están disponibles temporalmente. Inténtalo de nuevo.",
+    "noAxleInterfaceStandards": "No se han registrado estándares de interfaz del eje."
+  },
+  "entry": {
+    "series": "Serie",
+    "generation": "Generación",
+    "market": "Mercado",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Año no especificado",
+    "allYears": "Todos los años",
+    "axleInterfaceStandards": "Estándares de interfaz del eje",
+    "wheelSize": "Tamaño de rueda"
+  },
+  "pagination": {
+    "label": "Resultados de compatibilidad",
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "page": "Página {page} de {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Posición",
+    "axleType": "Tipo de eje",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Delantera",
+      "rear": "Trasera"
+    },
+    "axleTypes": {
+      "quickRelease": "Cierre rápido",
+      "thruAxle": "Eje pasante",
+      "boltOn": "Atornillado",
+      "other": "Otro"
+    },
+    "hubOverLocknutDimension": "Separación del eje"
+  },
+  "wheelset": {
+    "refineSearch": "Hay demasiados modelos. Añade más texto del nombre de marca o modelo.",
+    "noModelOptions": "No se encontró una pareja compatible de cuadro y horquilla.",
+    "missingBikeFrame": "¿No encuentras el cuadro de tu bicicleta?",
+    "modelLabel": "Modelo y año de la bicicleta",
+    "selectModel": "Selecciona un modelo",
+    "scopeNotice": "Los resultados solo comparan las etiquetas registradas de tamaño de rueda y las interfaces de eje delantera y trasera. No se comprueban los frenos, el espacio para neumáticos ni otros requisitos de compatibilidad.",
+    "searchMinimumLength": "Introduce al menos dos caracteres para filtrar modelos.",
+    "incompleteModelOption": "Las especificaciones están incompletas. Este modelo aún no puede filtrar ruedas."
+  }
+}

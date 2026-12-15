@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Fabricación OEM/ODM para marcas"
+    },
+    "dealerBuilder": {
+      "title": "Venta mayorista para tiendas y montadores de ruedas"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Equipos de competición y embajadores"
+    },
+    "inquiryForm": {
+      "eyebrow": "Asociaciones globales",
+      "title": "Cuéntanos tu proyecto",
+      "description": "Cuéntenos brevemente qué tipo de colaboración busca.",
+      "partnershipType": "Canal de asociación",
+      "businessType": "soy un",
+      "organization": "Empresa u organización",
+      "name": "Nombre de contacto",
+      "email": "Dirección de correo electrónico",
+      "whatsapp": "Número de WhatsApp (opcional)",
+      "wechat": "ID de WeChat o teléfono (opcional)",
+      "message": "Detalles y requisitos del proyecto.",
+      "responseTime": "Responderemos en un plazo de 48 horas.",
+      "cancel": "Cancelar",
+      "submit": "Enviar",
+      "sending": "Enviando...",
+      "submitFailed": "No pudimos enviar su consulta. Por favor verifique su conexión e inténtelo nuevamente.",
+      "submitSuccess": "Gracias por su consulta. Le responderemos en un plazo de 48 horas.",
+      "businessTypes": {
+        "brand": "Marca de bicicleta",
+        "bikeShop": "Tienda o distribuidor de bicicletas",
+        "wheelBuilder": "Constructor de ruedas independiente",
+        "team": "Equipo o club ciclista",
+        "rider": "Jinete individual",
+        "other": "Otro"
+      }
+    }
+  }
+}

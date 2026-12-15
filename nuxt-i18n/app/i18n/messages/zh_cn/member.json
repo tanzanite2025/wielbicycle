@@ -1,0 +1,18 @@
+{
+  "tabs": {
+    "myInfo": "我的信息",
+    "levers": "等级权益",
+    "exchange": "积分兑换",
+    "referral": "推荐码",
+    "ariaLabel": "会员内容分区"
+  },
+  "points": {
+    "unit": "积分"
+  },
+  "brief": {
+    "discountRate": "折扣率"
+  },
+  "coupons": "优惠券",
+  "pointCards": "积分卡",
+  "viewAll": "查看全部"
+}

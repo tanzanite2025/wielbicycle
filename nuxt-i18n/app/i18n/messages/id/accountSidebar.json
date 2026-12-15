@@ -1,0 +1,166 @@
+{
+  "ariaLabel": "Bilah samping akun",
+  "addresses": {
+    "eyebrow": "Detail pengiriman",
+    "title": "Alamat",
+    "boundary": "Ini mengedit alamat pengiriman checkout saat ini. Buku alamat akun persisten nantinya akan terhubung ke satu sumber backend.",
+    "saveToCheckout": "Gunakan untuk pembayaran",
+    "saved": "Alamat pengiriman checkout diperbarui",
+    "fields": {
+      "name": "Nama",
+      "phone": "Telepon",
+      "address": "Alamat",
+      "city": "Kota",
+      "state": "Provinsi",
+      "zip": "Kode pos",
+      "country": "Negara",
+      "selectStateProvince": "Pilih provinsi",
+      "selectCountryFirst": "Pilih negara terlebih dahulu",
+      "selectCountry": "Pilih negara"
+    }
+  },
+  "cart": {
+    "eyebrow": "Siap membayar",
+    "title": "Gerobak"
+  },
+  "actions": {
+    "goShop": "Pergi berbelanja",
+    "refresh": "Segarkan",
+    "retry": "Coba lagi"
+  },
+  "loginPrompt": {
+    "featuresLabel": "Fitur akun"
+  },
+  "features": {
+    "points": {
+      "title": "Poin",
+      "desc": "Tingkat keanggotaan dan saldo poin"
+    },
+    "wishlist": {
+      "title": "Daftar Keinginan",
+      "desc": "Produk tersimpan dan cepat ditambahkan ke troli"
+    },
+    "cart": {
+      "title": "Gerobak",
+      "desc": "Tinjau produk dan checkout lebih cepat"
+    },
+    "addresses": {
+      "title": "Alamat",
+      "desc": "Siapkan detail pengiriman untuk checkout"
+    }
+  },
+  "points": {
+    "currentLevel": "Tingkat saat ini",
+    "progress": "Kemajuan",
+    "viewFull": "Pusat keanggotaan penuh",
+    "unit": "poin",
+    "progressAriaLabel": "Progres tingkat keanggotaan",
+    "discountRate": "Tingkat diskon"
+  },
+  "kicker": "Pusat Akun",
+  "guestTitle": "Masuk untuk melanjutkan",
+  "memberSubtitle": "Detail poin, daftar keinginan, keranjang, dan pembayaran dikelompokkan di sini.",
+  "guestSubtitle": "Pintasan Dock ini membuka area akun pribadi Anda.",
+  "summary": {
+    "ariaLabel": "Ringkasan akun",
+    "saved": "Disimpan",
+    "cart": "Gerobak"
+  },
+  "tabs": {
+    "ariaLabel": "Bagian akun",
+    "referral": "Referensikan teman"
+  },
+  "memberTitle": "akun saya",
+  "referral": {
+    "loading": "Memuat pusat rujukan Anda...",
+    "kicker": "Referensikan teman",
+    "title": "Bagikan kode referensi Anda",
+    "description": "Bagikan kode unik Anda dengan teman. Poin pendaftaran ditambahkan ke saldo poin reguler akun baru.",
+    "yourCode": "Kode referensi Anda",
+    "codeGeneratedNote": "Kode referral unik Anda dibuat secara otomatis untuk akun ini. Poin pendaftaran ditambahkan ke saldo poin reguler Anda dan tidak dilacak secara terpisah.",
+    "copy": "Salin tautan rujukan",
+    "share": "Undang teman",
+    "invitationLink": "Tautan undangan Anda",
+    "copyFailed": "Pilih dan salin tautan undangan di atas untuk mengirimkannya ke teman.",
+    "copied": "Tautan rujukan disalin",
+    "invited": "Diundang",
+    "successful": "Berhasil",
+    "pendingPoints": "Hadiah perujuk yang tertunda",
+    "settledPoints": "Hadiah perujuk yang diselesaikan",
+    "registrationPointsRule": "Poin {points} dikreditkan ke akun baru segera setelah pendaftaran dan tetap menjadi poin reguler.",
+    "ruleSummary": "Dapatkan {points} poin setelah pesanan diterima dan masa tunggu {days} hari berakhir.",
+    "ruleFallback": "Hadiah mengikuti aturan program rujukan saat ini.",
+    "historyKicker": "Aktivitas",
+    "historyTitle": "Riwayat rujukan",
+    "empty": "Referensi pertama Anda akan muncul di sini.",
+    "newCustomer": "Pelanggan baru",
+    "disabledTitle": "Pusat rujukan dijeda",
+    "disabledDescription": "Program ini tidak tersedia saat ini. Akun dan poin Anda tetap tidak berubah.",
+    "signInTitle": "Masuk untuk melihat kode referensi Anda",
+    "signInDescription": "Kode referensi dan tautan berbagi Anda tersedia setelah Anda masuk.",
+    "signIn": "Masuk",
+    "loadFailed": "Data rujukan tidak dapat dimuat.",
+    "awaitingOrder": "Menunggu pesanan pertama",
+    "status": {
+      "pending": "Tertunda",
+      "ordered": "Pesanan dibayar",
+      "vesting": "Pendinginan",
+      "settled": "Menetap",
+      "expired": "Kedaluwarsa",
+      "revoked": "Dicabut",
+      "reversed": "Terbalik"
+    },
+    "summaryLabel": "Ringkasan referral"
+  },
+  "wishlist": {
+    "eyebrow": "Produk yang disimpan",
+    "title": "Daftar Keinginan",
+    "addAll": "Tambahkan semua",
+    "addToCart": "Tambahkan ke troli",
+    "missingProduct": "Produk yang disimpan ini memerlukan data produk sebelum ditambahkan ke keranjang.",
+    "added": "Ditambahkan ke troli",
+    "addedAll": "Produk Wishlist ditambahkan ke troli"
+  },
+  "orders": {
+    "eyebrow": "Riwayat pembelian",
+    "title": "Pesanan saya",
+    "loading": "Memuat pesanan...",
+    "emptyTitle": "Belum ada pesanan",
+    "emptyDescription": "Pembelian yang telah selesai akan muncul di sini dengan rincian pengirimannya.",
+    "item": "barang",
+    "items": "item",
+    "loadingDetail": "Memuat detail pesanan...",
+    "shippingAddress": "Alamat pengiriman",
+    "delivery": "Pengiriman",
+    "product": "Produk",
+    "tracking": "Pelacakan",
+    "loadingTracking": "Memuat...",
+    "viewTracking": "Lihat pembaruan",
+    "trackingUpdate": "Pembaruan pelacakan",
+    "afterSales": "Dukungan purna jual",
+    "loadingAfterSales": "Memuat...",
+    "refreshAfterSales": "Segarkan",
+    "resolution": "Resolusi",
+    "returnTracking": "Pelacakan pengembalian",
+    "afterSalesItem": "Barang",
+    "quantity": "Kuantitas",
+    "reason": "Alasan",
+    "description": "Deskripsi",
+    "submitting": "Mengirimkan...",
+    "submitRequest": "Kirim permintaan",
+    "cancelling": "Membatalkan...",
+    "cancel": "Batalkan pesanan",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman berikutnya",
+    "loadFailed": "Pesanan tidak dapat dimuat.",
+    "detailFailed": "Detail pesanan tidak dapat dimuat.",
+    "afterSalesLoadFailed": "Permintaan purna jual tidak dapat dimuat.",
+    "afterSalesSubmitFailed": "Permintaan purna jual tidak dapat diajukan.",
+    "trackingFailed": "Pembaruan pelacakan belum tersedia.",
+    "cancelConfirm": "Batalkan pesanan ini?",
+    "cancelFailed": "Pesanan ini tidak dapat dibatalkan.",
+    "status": {
+      "pending": "Tertunda"
+    }
+  }
+}

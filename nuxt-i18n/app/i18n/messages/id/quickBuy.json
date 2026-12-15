@@ -1,0 +1,80 @@
+{
+  "stepsAriaLabel": "Langkah beli cepat",
+  "noPublishedFlow": "No published QUICK flow is available.",
+  "emptyStep": "No products are available for this step.",
+  "search": {
+    "categoryLabel": "Kategori",
+    "placeholder": "Cari produk... (Enter atau jeda untuk mencari)"
+  },
+  "placeholder": {
+    "stepTitle": "Langkah {step}",
+    "stepName": "Langkah {step}"
+  },
+  "summary": {
+    "items": "Item",
+    "weight": "Berat",
+    "price": "Harga"
+  },
+  "actions": {
+    "toCart": "Ke keranjang",
+    "payment": "Pembayaran",
+    "addToCart": "Add to cart",
+    "directPayment": "Pay now"
+  },
+  "entry": {
+    "directSelect": {
+      "title": "I know my specs",
+      "description": "Choose configured items now.",
+      "action": "Start"
+    },
+    "readyMatch": {
+      "title": "Match ready wheelsets",
+      "description": "Coming next."
+    },
+    "eyebrow": "QUICKBUY",
+    "title": "Choose how to start",
+    "wheelsetSelectionAssistant": {
+      "title": "Find my bike specs",
+      "description": "Answer guided fit questions.",
+      "action": "Start",
+      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+    },
+    "contactService": {
+      "modalTitle": "Email or chat with support",
+      "title": "Email support",
+      "description": "Send specs or questions by email.",
+      "action": "Start"
+    }
+  },
+  "help": {
+    "title": "QUICK instructions"
+  },
+  "filters": {
+    "label": "Filters",
+    "clear": "Clear",
+    "empty": "No values available"
+  },
+  "productRail": {
+    "label": "Available products",
+    "empty": "No products are available for this step."
+  },
+  "selection": {
+    "label": "Selected products",
+    "editHint": "Review and adjust your selections"
+  },
+  "defaultSteps": {
+    "step1": "Step 1",
+    "step2": "Step 2",
+    "step3": "Step 3"
+  },
+  "configuration": {
+    "freehubBody": "Bodi freehub",
+    "frontAxle": "Jarak hub depan",
+    "rearAxle": "Jarak hub belakang",
+    "spokeHoleCount": "Jumlah lubang jari-jari",
+    "drillingPattern": "Pola pengeboran",
+    "finish": "Finishing"
+  },
+  "allStepsComplete": "Semua langkah telah selesai.",
+  "editLastStep": "Tinjau langkah terakhir"
+}

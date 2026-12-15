@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM/ODM-tillverkning för cykelmärken"
+    },
+    "dealerBuilder": {
+      "title": "Partihandel för cykelbutiker och hjulbyggare"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Tävlingslag och varumärkesambassadörer"
+    },
+    "inquiryForm": {
+      "eyebrow": "Globala partnerskap",
+      "title": "Berätta om ditt projekt",
+      "description": "Berätta kort om dina önskemål kring ett samarbete.",
+      "partnershipType": "Partnerskapskanal",
+      "businessType": "jag är en",
+      "organization": "Företag eller organisation",
+      "name": "Kontaktnamn",
+      "email": "E-postadress",
+      "whatsapp": "WhatsApp-nummer (valfritt)",
+      "wechat": "WeChat ID eller telefon (valfritt)",
+      "message": "Projektdetaljer och krav",
+      "responseTime": "Vi svarar inom 48 timmar.",
+      "cancel": "Avbryt",
+      "submit": "Skicka",
+      "sending": "Skickar...",
+      "submitFailed": "Vi kunde inte skicka din förfrågan. Kontrollera din anslutning och försök igen.",
+      "submitSuccess": "Tack för din förfrågan. Vi svarar inom 48 timmar.",
+      "businessTypes": {
+        "brand": "Cykelmärke",
+        "bikeShop": "Cykelaffär eller återförsäljare",
+        "wheelBuilder": "Oberoende hjulbyggare",
+        "team": "Lag eller cykelklubb",
+        "rider": "Individuell ryttare",
+        "other": "Annat"
+      }
+    }
+  }
+}

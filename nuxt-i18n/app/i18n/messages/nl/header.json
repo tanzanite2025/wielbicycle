@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Menu wordt geladen…",
+    "loadFailed": "Het menu kon niet worden geladen. Probeer het opnieuw."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Mobiele hoofdnavigatie",
+    "previousCategories": "Vorige categorieën",
+    "nextCategories": "Volgende categorieën",
+    "sections": {
+      "products": "Winkel",
+      "technology": "Technologie",
+      "resources": "Informatie",
+      "support": "Ondersteuning",
+      "company": "Bedrijf",
+      "guides": "Gidsen"
+    }
+  },
+  "searchHint": {
+    "title": "Producten en FAQ zoeken",
+    "body": "Klik om producten, FAQ en meer te zoeken."
+  },
+  "languagePicker": {
+    "title": "Taal",
+    "trigger": "Taal wijzigen",
+    "close": "Taalkeuze sluiten",
+    "optionsLabel": "Kies een taal"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Navigatie voor inhoud zoeken",
+    "optionsLabel": "Kies een bestemming",
+    "trigger": "Zoekopties openen",
+    "triggerBody": "Kies Producten, Veelgestelde vragen, Pagina’s of Blog.",
+    "afterSalesTitle": "After-salesondersteuning",
+    "afterSalesDescription": "Lees meer over retouren, garantie en after-saleservice.",
+    "afterSalesAction": "Bekijk details",
+    "contactSupportPrompt": "Vragen over een aankoop? Neem contact met ons op.",
+    "contactSupportAction": "Contact opnemen",
+    "quickLinks": {
+      "warrantyTitle": "Garantiebeleid",
+      "companyTitle": "Over ons",
+      "wheelBuildingTitle": "Wielbouw en kwaliteitscontrole",
+      "spokeCalculatorTitle": "Spaaklengtecalculator",
+      "viewAction": "Bekijk",
+      "calculateAction": "Bereken"
+    },
+    "options": {
+      "products": "Producten",
+      "faq": "Veelgestelde vragen",
+      "pages": "Pagina’s",
+      "blog": "Blog",
+      "productsDescription": "Bekijk categorieën of filter op wielmaat, rijstijl en compatibiliteit.",
+      "faqDescription": "Vind antwoorden op veelgestelde vragen.",
+      "pagesDescription": "Zoek pagina’s op titel, trefwoord of URL.",
+      "blogDescription": "Bekijk blogartikelen en onderwerpen."
+    }
+  }
+}

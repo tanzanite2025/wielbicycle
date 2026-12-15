@@ -1,0 +1,53 @@
+{
+  "privacyNotice": "私たちはあなたのプライバシーを重視しています。すべての接続は暗号化され、データはあなたのもののままになります。",
+  "intro": {
+    "login": "おかえりなさい！サインインする方法を選択します。",
+    "register": "数秒でアカウントを作成できます:"
+  },
+  "divider": {
+    "email": "またはメールで"
+  },
+  "fields": {
+    "username": "ユーザー名",
+    "email": "電子メール",
+    "password": "パスワード",
+    "referralCode": "紹介コード（オプション）",
+    "referralCodePlaceholder": "友達の紹介コードを入力してください",
+    "referralCodeHint": "コードは登録後のサインイン時に適用されます。",
+    "rememberMe": "私を覚えていてください"
+  },
+  "actions": {
+    "close": "サインインダイアログを閉じる",
+    "signIn": "サインイン",
+    "signUp": "サインアップ",
+    "signingIn": "サインイン中...",
+    "signingUp": "サインアップ中...",
+    "continueWithGoogle": "Google を続ける"
+  },
+  "switch": {
+    "noAccount": "アカウントをお持ちでない場合は、",
+    "hasAccount": "すでにアカウントをお持ちですか?",
+    "signUpHere": "ここから登録してください",
+    "signInHere": "ここにサインインしてください"
+  },
+  "completion": {
+    "loginTitle": "サインインしました",
+    "loginMessage": "アカウントデータが同期されました。続行するには以下をクリックしてください。",
+    "googleLoginMessage": "Google アカウントはサインインしており、データは同期されています。",
+    "loginCta": "はい、戻ります",
+    "registerTitle": "アカウントが作成されました",
+    "registerMessage": "アカウントが作成されました。以下をクリックしてサインインして戻ります。",
+    "registerCta": "今すぐサインイン"
+  },
+  "validation": {
+    "invalidEmail": "有効な電子メール アドレスを入力してください。",
+    "passwordMin": "パスワードは 8 文字以上である必要があります。",
+    "passwordUppercase": "パスワードには少なくとも 1 つの大文字が含まれている必要があります。"
+  },
+  "errors": {
+    "loginFailed": "ログインに失敗しました。もう一度試してください。",
+    "registrationFailed": "登録に失敗しました。もう一度試してください。",
+    "googleLoginFailed": "Google サインインに失敗しました。もう一度試してください。",
+    "googleInitFailed": "Google サインインを開始できませんでした。もう一度試してください。"
+  }
+}

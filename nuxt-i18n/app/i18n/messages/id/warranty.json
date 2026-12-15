@@ -1,0 +1,8 @@
+{
+  "errors": {
+    "check_tips": {
+      "0": "Check that the order number was entered exactly as shown on your order.",
+      "1": "Contact support if the shipped order still cannot be found."
+    }
+  }
+}

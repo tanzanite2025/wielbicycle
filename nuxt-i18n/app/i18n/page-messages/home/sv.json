@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "title": "Kolfälgar och hjulsatser, tillverkade med omsorg",
+    "description": "Intern kolfiberlaminering och kvalitetskontroll – utvecklad för hastighet, styvhet och tillförlitlighet."
+  },
+  "hero": {
+    "title": "Tillverkat med omsorg",
+    "subtitle": "Intern kolfiberlaminering och kvalitetskontroll – utvecklad för hastighet, styvhet och tillförlitlighet.",
+    "stackAriaLabel": "Hjälte bildkort",
+    "dotAriaLabel": "Gå till kortet {index}",
+    "cards": {
+      "0": {
+        "alt": "Fabriksdirekta kolfälgar och hjulset"
+      },
+      "1": {
+        "alt": "Uppläggningsverkstad för kolförformning"
+      },
+      "2": {
+        "alt": "Slutbesiktning och packning"
+      }
+    },
+    "cta": {
+      "shop": "Handla",
+      "about": "Om",
+      "pictureWarehouse": "Galleri",
+      "findWheelset": "Hitta produkter som passar mig",
+      "shopBestSellers": "Visa bästsäljare"
+    },
+    "welcome": "VÄLKOMNA!"
+  },
+  "trust": {
+    "title": "Handla med självförtroende"
+  },
+  "shopWithConfidence": {
+    "eyebrow": "Betalningsskydd",
+    "subtitle": "Betala via leverantörer du känner igen. Välj direktbetalning eller företagsfakturering med fakturasupport vid behov.",
+    "paymentMethodsLabel": "Betalningsmetoder som stöds",
+    "paymentAssurances": {
+      "0": "Betalningsuppgifter hanteras säkert av betalningsleverantören.",
+      "1": "Vi lagrar inte ditt fullständiga kortnummer, CVV eller PIN-kod."
+    },
+    "cards": {
+      "securePayment": {
+        "title": "Säker betalning",
+        "description": "Välj en pålitlig kort- eller plånboksleverantör i kassan.",
+        "action": "Se betalningssäkerhet"
+      },
+      "paymentVerification": {
+        "title": "Betalningsmetoder och fakturering",
+        "description": "Direktbetalning, företagsfakturering och fakturasupport är tillgängliga för den här kassan.",
+        "action": "Se betalning och fakturering"
+      },
+      "deliverySupport": {
+        "title": "Beställnings- och leveransstöd",
+        "description": "Behåll ditt ordernummer eller leverantörsreferens. Vårt team kan hjälpa dig att kontrollera betalnings- och leveransfrågor med dig.",
+        "action": "Visa fraktinformation"
+      },
+      "afterSalesSupport": {
+        "title": "Garanti och efterförsäljning hjälp",
+        "description": "För transportskador, garantifrågor eller returförfrågningar, använd den dedikerade supportvägen.",
+        "action": "Se garanti och support"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "Varför välja oss",
+    "subtitle": "Fabriksbyggda kolfälgar och handbyggda hjulset med dokumenterade processer, jämn kvalitet och OEM-färdigt support.",
+    "items": {
+      "0": {
+        "title": "OEM-färdig tillverkning",
+        "description": "Byggd för varumärken och byggare som behöver stabil produktion, tydlig kommunikation och repeterbara resultat.",
+        "bullets": {
+          "0": "OEM/ODM-stöd för fälgar och hjulsatser",
+          "1": "Specidriven produktions- och revisionskontroll",
+          "2": "Konsekvent finish över batcher"
+        }
+      },
+      "1": {
+        "title": "Dokumenterat QC-arbetsflöde",
+        "description": "Kvalitet är en process. Vi kör kontrollpunkter som hjälper till att fånga upp problem tidigt och hålla konsistensen hög.",
+        "bullets": {
+          "0": "Inkommande materialkontroller och pågående inspektion",
+          "1": "Slutbesiktning före packning och leverans",
+          "2": "Register och spårbarhet för viktiga steg"
+        }
+      },
+      "2": {
+        "title": "Anpassad layout och finish",
+        "description": "Välj styvhetsmål, åkkänsla och märkesutseende – utan att kompromissa med tillförlitligheten.",
+        "bullets": {
+          "0": "Layup tuning för användningsfall för väg, grus och MTB",
+          "1": "Finishalternativ: dekal, färg och ytbehandlingar",
+          "2": "Tydlig specbekräftelse före produktion"
+        }
+      },
+      "3": {
+        "title": "Testade standarder och ledtider",
+        "description": "Vi validerar prestanda och tillhandahåller ledtidsintervall i förväg så att du kan planera byggnationer och lanseringar.",
+        "bullets": {
+          "0": "Testutrustning och interna standarder",
+          "1": "Tydlig offert för provtagning och produktionsscheman",
+          "2": "Förpacknings- och fraktmetoder byggda för transportsäkerhet"
+        }
+      },
+      "4": {
+        "title": "Precisionshjulsbyggnad",
+        "description": "Kolfiberhjulset byggda av erfarna byggare – fokuserade på balans, hållbarhet och en ren slutlig finish.",
+        "bullets": {
+          "0": "Talade spänningsbalanserande och stressavlastande steg",
+          "1": "Stöd för populära nav och flera snörningsmönster",
+          "2": "Bygg konsistens designad för riktiga körförhållanden"
+        }
+      },
+      "5": {
+        "title": "Verktyg, standarder och benchmarking",
+        "description": "Vi använder modern utrustning och praktisk know-how från toppklassiga nav och hjuluppsättningar.",
+        "bullets": {
+          "0": "Kalibrerade verktyg för mätning och spänningsmätning",
+          "1": "Bygg standarder som bygger på erfarenhet av att förstöra komponenter",
+          "2": "Processdisciplin som förbättrar repeterbarheten i stor skala"
+        }
+      }
+    }
+  },
+  "features": {
+    "title": "Prestanda, Inbyggd",
+    "subtitle": "Ett tänkesätt från fabriken av kolfälgar – fokuserat på kvalitet, konsekvens och verklig prestanda.",
+    "items": {
+      "qc": {
+        "title": "Konsekvent kvalitetskontroll, tillförlitliga resultat",
+        "description": "Intern kvalitetskontroll för repeterbara konstruktioner, snäva toleranser och pålitlig leverans."
+      },
+      "options": {
+        "title": "Väg / grus / MTB-alternativ",
+        "description": "Välj rätt specifikationer för din åkning – byggd för att matcha verkliga rutter och verkliga förhållanden."
+      },
+      "oem": {
+        "title": "OEM/ODM och anpassad kolfiberlaminering",
+        "description": "Stöd för anpassade projekt – från layup-justering till varumärkesklara tillverkningsarbetsflöden."
+      },
+      "lightweight": {
+        "title": "Lättvikt utan kompromisser",
+        "description": "Balanserad vikt, styvhet och hållbarhet – konstruerad för att prestera utan avvägningar."
+      }
+    }
+  },
+  "factoryStories": {
+    "title": "Fabriksberättelser",
+    "subtitle": "En titt bakom kulisserna på vår process, material, tester och de byggnader som lämnar vår verkstad.",
+    "readMore": "Läs mer",
+    "viewAll": "Visa alla",
+    "items": {
+      "0": {
+        "title": "Carbon Layup i aktion",
+        "description": "Hur vi ställer in uppläggningsscheman för styrka, styvhet och konsistens."
+      },
+      "1": {
+        "title": "Checklista för kvalitetskontroll",
+        "description": "En praktisk titt på QC-stegen vi kör före varje leverans."
+      },
+      "2": {
+        "title": "Från mögel till finish",
+        "description": "En rundtur i vår process – från formning till efterbehandlingsdetaljer."
+      },
+      "3": {
+        "title": "Byggd för riktig ridning",
+        "description": "Vad vi prioriterar när vi bygger för väg-, grus- och MTB-förhållanden."
+      }
+    }
+  },
+  "innovationRd": {
+    "title": "Innovation & FoU",
+    "subtitle": "En titt på vad vi bygger härnäst – navkoncept, skyddat designarbete och nästa generations kolfiberplattformar.",
+    "readMore": "Läs mer",
+    "items": {
+      "0": {
+        "title": "Skyddat designarbete",
+        "description": "Vi utvecklar originallösningar för flera program. Detaljer är inte offentliga, men vårt arbete är IP-medvetet och dokumentationsdrivet.",
+        "bullets": {
+          "0": "Ursprungliga koncept utvecklade med långsiktiga produktfärdplaner",
+          "1": "Designiterationer spåras med tydliga revisioner och valideringsanteckningar",
+          "2": "Selektiv delning – offentlig kopia förblir korrekt och okänslig"
+        }
+      },
+      "1": {
+        "title": "Tyst Near-Zero Engagement Hub",
+        "description": "En navriktning fokuserad på tyst, nästan omedelbar inkoppling – balanserad med låg vikt och långvarig hållbarhet.",
+        "bullets": {
+          "0": "Engagemangskoncept inställt för lyhördhet utan hårt ljud",
+          "1": "Balansmål: vikt, hållbarhet och användbarhet",
+          "2": "Benchmarking informerad av rivningsarbete på premiumnav och hjuluppsättningar"
+        }
+      },
+      "2": {
+        "title": "Nästa generations kolhjulsplattformar",
+        "description": "Vårt 6–12 månaders fokus: att driva lättare fälgar ytterligare och utveckla en mer stabil integrerad hjulsatsplattform i kolfiber.",
+        "bullets": {
+          "0": "Lättare fälgutveckling med strikta stabilitets- och konsistensmål",
+          "1": "Integrerad kolfiberhjulsatsriktning för förbättrad strukturell stabilitet",
+          "2": "Prototyper validerade genom byggfeedback och interna testarbetsflöden"
+        }
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Redo att välja dina favoritprodukter?",
+    "subtitle": "Bläddra bland våra produkter nu eller utforska galleriet för att se fler konstruktioner och detaljer.",
+    "primary": "Handla",
+    "secondary": "Galleri",
+    "readyToRide": "Redo för nästa tur"
+  },
+  "wheelsetStandards": {
+    "eyebrow": "Hjulsats standarder",
+    "title": "Vet vad som kontrolleras innan det skickas",
+    "ariaLabel": "Hjulsats standarder",
+    "previous": "Visa tidigare hjulset standard",
+    "next": "Visa nästa hjulset standard",
+    "progress": "Hjulsatsstandarder utvecklas",
+    "showStep": "Visa hjulset standard {step}",
+    "steps": {
+      "0": {
+        "step": "01 / Riktning",
+        "title": "Precisionen kontrolleras",
+        "description": "Radiellt och lateralt utlopp kontrolleras på ett riktställ före slutinspektion.",
+        "visualLabel": "Kast",
+        "visualValue": "DIAL KONTROLL"
+      },
+      "1": {
+        "step": "02 / Spänning",
+        "title": "Ekerspänningen är balanserad",
+        "description": "Spänningen höjs gradvis och kontrolleras över hjulet för en jämn lastbana.",
+        "visualLabel": "Spänning",
+        "visualValue": "Jämn LADDA"
+      },
+      "2": {
+        "step": "03 / Stressavlastning",
+        "title": "Stressavlastning ingår",
+        "description": "Hjulet är stressavlastat innan den sista spänningen och äkta kontrollen, vilket hjälper bygget att sätta sig.",
+        "visualLabel": "Ekerspänning",
+        "visualValue": "LÄTTAD"
+      },
+      "3": {
+        "step": "04 / Uppriktning",
+        "title": "Skål och inriktning är verifierad",
+        "description": "Navposition, fälgcentrum och tallrik kontrolleras mot den valda ramen och drivlinan.",
+        "visualLabel": "Inriktning",
+        "visualValue": "VERIFIERAD"
+      },
+      "4": {
+        "step": "05 / Inställning",
+        "title": "Den valda inställningen respekteras",
+        "description": "Fälgband, ventil, frinav och andra konstruktionsdetaljer följer den hjulsatskonfiguration du väljer.",
+        "visualLabel": "Bygga",
+        "visualValue": "TILL SPEC"
+      },
+      "5": {
+        "step": "06 / Slutkontroll",
+        "title": "Slutlig kvalitetskontroll",
+        "description": "Det färdiga hjulsetet får en sista granskning innan packning, med konstruktionen anpassad till beställningen.",
+        "visualLabel": "Kvalitet",
+        "visualValue": "SKRIVAD AV"
+      }
+    }
+  },
+  "brandPhotoCarousel": {
+    "eyebrow": "Galleri",
+    "title": "Märke Foto",
+    "ariaLabel": "Märkesfotokarusell",
+    "previous": "Visa tidigare märkesfoto",
+    "next": "Visa nästa märkesfoto",
+    "progress": "Varumärkesfotoframsteg",
+    "showSlide": "Show brand photo {slide}",
+    "viewMore": "Se mer",
+    "lightboxClose": "Stäng galleriet",
+    "lightboxPreviousImage": "Föregående bild",
+    "lightboxNextImage": "Nästa bild",
+    "lightboxImageThumbnails": "Galleribildsminiatyrer",
+    "lightboxLoadingDetails": "Laddar galleridetaljer...",
+    "lightboxNoImage": "Ingen bild tillgänglig",
+    "lightboxRelatedProducts": "Relaterade produkter",
+    "lightboxNoRelatedProducts": "Inga relaterade produkter har konfigurerats."
+  },
+  "storePicksGuide": {
+    "heading": "Köpråd och support",
+    "precisionMatching": {
+      "title": "Behöver du precisionsmatchning?",
+      "description": "Se nedan hur du väljer.",
+      "action": "Se hur du väljer"
+    },
+    "customProduction": {
+      "title": "Bulk custom eller partnerskap?",
+      "description": "Se vår skräddarsydda beställning och hela produktionsarbetsflödet.",
+      "action": "Visa anpassat arbetsflöde"
+    },
+    "productGallery": {
+      "title": "Vill du bläddra i produktgalleriet först?",
+      "description": "Se vårt produktgalleri innan du bestämmer dig.",
+      "action": "Se produktgalleri"
+    },
+    "paymentSafety": {
+      "title": "Betalning och säkerhet efter försäljning",
+      "description": "Granska betalnings- och eftermarknadsskydd i Shop with Confidence.",
+      "action": "Visa säkerhetsdetaljer"
+    },
+    "quickbuyBuild": {
+      "title": "Vill du bygga ett hjulset med dina egna komponenter?",
+      "description": "Öppna QuickBuy-stegväljaren för att välja dina egna komponenter och byggväg.",
+      "action": "Öppna QuickBuy"
+    }
+  },
+  "mainProductCategories": {
+    "eyebrow": "Butiksval",
+    "heading": "Utvalda val från vår butik",
+    "shopAll": "Handla allt",
+    "cardAction": "Visa mer",
+    "localeFallbackTitle": "Använder standardbutiksvalen",
+    "localeFallbackDescription": "Ett lokaliserat butiksval är inte tillgängligt ännu.",
+    "loadingTitle": "Laddar butiksplock",
+    "loadingDescription": "Förbereder det aktuella urvalet.",
+    "errorTitle": "Butiksval är inte tillgängliga",
+    "errorDescription": "Du kan fortfarande bläddra bland alla produkter.",
+    "emptyConfiguredTitle": "Butiksplock förbereds",
+    "emptyConfiguredDescription": "Bläddra bland alla produkter medan det utvalda urvalet uppdateras.",
+    "emptyUnconfiguredTitle": "Butiksval är inte satta ännu",
+    "emptyUnconfiguredDescription": "Du kan bläddra bland alla produkter just nu."
+  },
+  "purchasePath": {
+    "eyebrow": "Köpguide",
+    "title": "Är du osäker på vilket hjulset som passar din cykel?",
+    "cards": {
+      "fitGuide": {
+        "title": "Vill du ha hjälp att kontrollera kompatibiliteten?",
+        "description": "Använd köpguide för att hitta ett hjulset som passar din cykel innan du beställer.",
+        "action": "Öppna köpguide"
+      },
+      "contactSupport": {
+        "title": "Kontakta supporten",
+        "description": "Öppna QuickBuy supportalternativ för att mejla oss eller fortsätta chatta med supporten om konfigurationen av ditt hjulset.",
+        "action": "Mejla eller chatta med supporten"
+      },
+      "quickBuy": {
+        "title": "Välj hur du vill använda QuickBuy",
+        "description": "Vet du redan vilka specifikationer du behöver eller vill du ha hjälp att hitta dem? Välj det alternativ som passar dig.",
+        "actions": {
+          "directSelect": "Jag vet vilka specifikationer jag behöver",
+          "findBikeSpecs": "Hitta specifikationerna för min cykel"
+        }
+      }
+    }
+  }
+}

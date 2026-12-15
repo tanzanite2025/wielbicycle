@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Todos",
+    "news": "Novidades",
+    "wheelsbuild": "Montagem de rodas"
+  },
+  "pages": {
+    "all": {
+      "title": "Blogue",
+      "intro": "Novidades, anúncios e artigos úteis.",
+      "metaTitle": "Blogue"
+    },
+    "news": {
+      "title": "Novidades",
+      "intro": "Atualizações de produtos, anúncios e guias rápidos.",
+      "metaTitle": "Blogue · Novidades"
+    },
+    "wheelsbuild": {
+      "title": "Montagem de rodas",
+      "intro": "Processos de montagem, verificações e dicas práticas.",
+      "metaTitle": "Blogue · Montagem de rodas"
+    },
+    "detail": {
+      "metaTitle": "Blogue",
+      "metaDescription": "Leia o artigo mais recente."
+    }
+  },
+  "actions": {
+    "readMore": "Ler mais",
+    "openArticle": "Ler artigo"
+  },
+  "empty": "Ainda não há artigos.",
+  "notFound": "Artigo não encontrado.",
+  "availableInOtherLanguages": "Disponível noutros idiomas",
+  "categoryAriaLabel": "Categorias do blogue"
+}

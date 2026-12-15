@@ -1,0 +1,37 @@
+/* Navigation Component Styles */
+
+/* -------------------------------------------------------------
+   Pill Tabs (Membership / Policies / Company / FAQs)
+   Global Standard: Pill shape + Soft Diffuse Shadow
+   Strictly implements .premium-button from tailwind.css
+------------------------------------------------------------- */
+.nav-pill-tabs {
+  @apply mb-8 flex flex-wrap justify-center gap-2;
+}
+
+.nav-pill-item {
+  @apply border-none rounded-full px-5 text-[14px] font-semibold cursor-pointer transition-all duration-200 inline-flex items-center no-underline;
+  justify-content: center;
+  min-height: var(--tz-pill-button-min-height);
+  padding-block: var(--tz-pill-button-padding-block);
+  line-height: var(--tz-pill-button-line-height);
+  background: #ffffff;
+  color: var(--tz-text-secondary);
+  border: 1px solid var(--tz-border-strong);
+  box-shadow: 0 6px 16px rgb(15 23 42 / 0.06);
+}
+
+.nav-pill-item:hover {
+  background: var(--tz-input-surface);
+  color: var(--tz-text-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgb(15 23 42 / 0.1);
+}
+
+.nav-pill-item--active {
+  @apply font-semibold;
+  background: var(--tz-site-accent);
+  color: #ffffff;
+  border-color: var(--tz-site-accent);
+  box-shadow: 0 8px 18px rgb(5 150 105 / 0.18);
+}

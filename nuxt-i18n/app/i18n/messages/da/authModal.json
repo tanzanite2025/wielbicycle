@@ -1,0 +1,53 @@
+{
+  "privacyNotice": "Vi tager dit privatliv alvorligt. Alle forbindelser er krypteret, og dine data forbliver dine.",
+  "intro": {
+    "login": "Velkommen tilbage! Vælg en metode til at logge på:",
+    "register": "Opret en konto på få sekunder:"
+  },
+  "divider": {
+    "email": "eller med e-mail"
+  },
+  "fields": {
+    "username": "Brugernavn",
+    "email": "E-mail",
+    "password": "Adgangskode",
+    "referralCode": "Henvisningskode (valgfrit)",
+    "referralCodePlaceholder": "Indtast en vens henvisningskode",
+    "referralCodeHint": "Koden anvendes, når du logger ind efter registrering.",
+    "rememberMe": "Husk mig"
+  },
+  "actions": {
+    "close": "Luk login-dialogen",
+    "signIn": "Log ind",
+    "signUp": "Tilmeld dig",
+    "signingIn": "Logger ind...",
+    "signingUp": "Tilmelder dig...",
+    "continueWithGoogle": "Fortsæt med Google"
+  },
+  "switch": {
+    "noAccount": "Har du ikke en konto?",
+    "hasAccount": "Har du allerede en konto?",
+    "signUpHere": "Tilmeld dig her",
+    "signInHere": "Log ind her"
+  },
+  "completion": {
+    "loginTitle": "Logget ind",
+    "loginMessage": "Dine kontodata er blevet synkroniseret. Klik nedenfor for at fortsætte.",
+    "googleLoginMessage": "Din Google-konto er logget ind, og dine data er blevet synkroniseret.",
+    "loginCta": "OK, vend tilbage",
+    "registerTitle": "Konto oprettet",
+    "registerMessage": "Din konto er blevet oprettet. Klik nedenfor for at logge ind og vende tilbage.",
+    "registerCta": "Log ind nu"
+  },
+  "validation": {
+    "invalidEmail": "Indtast venligst en gyldig e-mailadresse.",
+    "passwordMin": "Adgangskoden skal være på mindst 8 tegn.",
+    "passwordUppercase": "Adgangskoden skal indeholde mindst ét stort bogstav."
+  },
+  "errors": {
+    "loginFailed": "Login mislykkedes. Prøv venligst igen.",
+    "registrationFailed": "Registreringen mislykkedes. Prøv venligst igen.",
+    "googleLoginFailed": "Google-login mislykkedes. Prøv venligst igen.",
+    "googleInitFailed": "Google-login kunne ikke startes. Prøv venligst igen."
+  }
+}

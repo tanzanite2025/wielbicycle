@@ -1,0 +1,79 @@
+{
+  "title": "轮胎尺寸标注解读",
+  "actions": {
+    "title": "继续查看相关指南",
+    "schwalbeSelector": "Schwalbe 外胎选型",
+    "chooseTire": "如何选择外胎",
+    "chooseInnerTube": "如何选择内胎"
+  },
+  "calculator": {
+    "title": "尺寸标注映射计算器",
+    "description": "选择任意一种尺寸写法，另外两种会自动同步；遇到同名写法时，选项会附带 ETRTO。",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "英寸 / 英式",
+      "french": "法式"
+    },
+    "resultLabel": "当前对应关系",
+    "note": "这里只列出三种标注都明确的常见组合。它用于识别尺寸，安装前仍需核对车圈、车架间隙和制造商适配要求。"
+  },
+  "images": {
+    "overviewAlt": "自行车轮胎 ETRTO、英寸与法式尺寸标注图表"
+  },
+  "standards": {
+    "title": "先读懂三种尺寸标注",
+    "description": "同一条外胎可能同时印有三种写法。它们表示同一个尺寸，但用途和精确度不同：先用 ETRTO 核对车圈，再用英寸和法式标注识别包装或胎侧信息。",
+    "etrto": {
+      "name": "ETRTO / ISO 标注",
+      "example": "例如 37-622",
+      "description": "格式是“宽度–胎圈座直径（BSD）”，单位都是毫米。37-622 中，37 是额定宽度，622 是 BSD；选车圈时优先核对第二个数字。"
+    },
+    "inch": {
+      "name": "英寸（英式）标注",
+      "example": "例如 28 x 1.40",
+      "description": "传统的外径 × 宽度写法，数值通常是约数。同一个英寸名称可能对应不同 BSD，看到旧车胎或包装时最好回到 ETRTO 确认。"
+    },
+    "french": {
+      "name": "法式标注",
+      "example": "例如 700 x 35C",
+      "description": "外径 × 宽度后加字母代码，例如 700 × 35C。C 表示轮圈直径类别，常见于公路和砾石车；字母本身不能替代 ETRTO/BSD。"
+    }
+  },
+  "availability": {
+    "title": "常见尺寸标注速查",
+    "description": "下面按常见轮圈尺寸分组，展开后可快速查找同一尺寸的不同名称。",
+    "sizeCount": "{count} 个标注组合",
+    "sizeCountSingular": "{count} 个标注组合",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "英寸尺寸",
+      "french": "法式 / 其他写法"
+    },
+    "groups": {
+      "12-inch": "12 英寸",
+      "14-inch": "14 英寸",
+      "16-inch": "16 英寸",
+      "17-inch": "17 英寸",
+      "18-inch": "18 英寸",
+      "20-inch": "20 英寸",
+      "22-inch": "22 英寸",
+      "24-inch": "24 英寸",
+      "25-inch": "25 英寸",
+      "26-inch": "26 英寸",
+      "27-inch": "27 英寸",
+      "27-5-inch": "27.5 英寸 / 650B",
+      "28-inch": "28 英寸 / 700C",
+      "29-inch": "29 英寸"
+    }
+  },
+  "mystery": {
+    "title": "为什么 28 英寸和 29 英寸都可能是 622",
+    "same": "相同",
+    "innerDiameter": "胎圈座直径（BSD）",
+    "sameDescription": "28 英寸旅行车或公路车胎和 29 英寸山地车胎都可能采用 622 mm BSD；最终还要看宽度、车架间隙和具体轮胎结构。",
+    "contextTitle": "历史与背景",
+    "contextBody": "28 英寸是传统的欧洲旅行车尺寸。29 英寸则是美国市场为大体积山地车轮胎引入的营销名称，安装后外径大约为 29 英寸。",
+    "realityTitle": "实际情况",
+    "realityBody": "这两种名称都不够精确。较窄的 28 英寸公路车胎外径可能只有约 26 英寸，而宽度达到 60 mm 或更宽的山地车胎外径可能接近 30 英寸。"
+  }
+}

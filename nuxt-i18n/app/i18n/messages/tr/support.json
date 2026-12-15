@@ -1,0 +1,13 @@
+{
+  "nav": {
+    "faqs": "Sık sorulan sorular",
+    "payment": "Ödeme",
+    "shipping": "Kargo",
+    "afterSales": "Satış sonrası hizmet",
+    "warranty": "Garanti",
+    "warrantyCheck": "Garanti sorgulama",
+    "productFeedback": "Ürün geri bildirimi",
+    "spokeCalculator": "Jant teli hesaplayıcı",
+    "testReport": "Test raporları"
+  }
+}

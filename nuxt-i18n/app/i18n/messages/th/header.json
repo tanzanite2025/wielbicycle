@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "กำลังโหลดเมนู…",
+    "loadFailed": "ไม่สามารถโหลดเมนูได้ โปรดลองอีกครั้ง"
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "เมนูหลักบนมือถือ",
+    "previousCategories": "หมวดหมู่ก่อนหน้า",
+    "nextCategories": "หมวดหมู่ถัดไป",
+    "sections": {
+      "products": "ร้านค้า",
+      "technology": "เทคโนโลยี",
+      "resources": "แหล่งข้อมูล",
+      "support": "ช่วยเหลือ",
+      "company": "บริษัท",
+      "guides": "คู่มือ"
+    }
+  },
+  "searchHint": {
+    "title": "ค้นหาสินค้าและ FAQ",
+    "body": "คลิกเพื่อค้นหาสินค้า FAQ และอื่นๆ"
+  },
+  "languagePicker": {
+    "title": "ภาษา",
+    "trigger": "เปลี่ยนภาษา",
+    "close": "ปิดตัวเลือกภาษา",
+    "optionsLabel": "เลือกภาษา"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "เมนูค้นหาเนื้อหา",
+    "optionsLabel": "เลือกปลายทาง",
+    "trigger": "เปิดตัวเลือกการค้นหา",
+    "triggerBody": "เลือกสินค้า คำถามที่พบบ่อย หน้า หรือบล็อก",
+    "afterSalesTitle": "บริการหลังการขาย",
+    "afterSalesDescription": "อ่านข้อมูลเกี่ยวกับการคืนสินค้า การรับประกัน และบริการหลังการขาย",
+    "afterSalesAction": "ดูรายละเอียด",
+    "contactSupportPrompt": "มีข้อสงสัยเกี่ยวกับการซื้อหรือไม่ ติดต่อเราได้เลย",
+    "contactSupportAction": "ติดต่อฝ่ายสนับสนุน",
+    "quickLinks": {
+      "warrantyTitle": "นโยบายการรับประกัน",
+      "companyTitle": "เกี่ยวกับเรา",
+      "wheelBuildingTitle": "การประกอบล้อและตรวจสอบคุณภาพ",
+      "spokeCalculatorTitle": "เครื่องคำนวณความยาวซี่ลวด",
+      "viewAction": "ดู",
+      "calculateAction": "คำนวณ"
+    },
+    "options": {
+      "products": "สินค้า",
+      "faq": "คำถามที่พบบ่อย",
+      "pages": "หน้า",
+      "blog": "บล็อก",
+      "productsDescription": "เลือกดูหมวดหมู่หรือกรองตามขนาดล้อ รูปแบบการปั่น และความเข้ากันได้",
+      "faqDescription": "ค้นหาคำตอบสำหรับคำถามที่พบบ่อย",
+      "pagesDescription": "ค้นหาหน้าด้วยชื่อ คำค้น หรือ URL",
+      "blogDescription": "เลือกชมบทความและหัวข้อต่าง ๆ ในบล็อก"
+    }
+  }
+}

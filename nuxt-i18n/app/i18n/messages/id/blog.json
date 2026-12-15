@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Semua",
+    "news": "Berita",
+    "wheelsbuild": "Perakitan roda"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Pembaruan, pengumuman, dan artikel bermanfaat.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Berita",
+      "intro": "Pembaruan produk, pengumuman, dan panduan singkat.",
+      "metaTitle": "Blog · Berita"
+    },
+    "wheelsbuild": {
+      "title": "Perakitan roda",
+      "intro": "Proses perakitan roda, pemeriksaan, dan kiat praktis.",
+      "metaTitle": "Blog · Perakitan roda"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "Baca artikel terbaru."
+    }
+  },
+  "actions": {
+    "readMore": "Baca selengkapnya",
+    "openArticle": "Buka artikel"
+  },
+  "empty": "Belum ada artikel.",
+  "notFound": "Artikel tidak ditemukan.",
+  "availableInOtherLanguages": "Tersedia dalam bahasa lain",
+  "categoryAriaLabel": "Kategori blog"
+}

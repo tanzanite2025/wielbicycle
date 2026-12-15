@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "about": "关于我们",
+    "aboutPage": "公司介绍",
+    "ourStory": "我们的故事",
+    "globalPartners": "全球合作伙伴",
+    "oemOdm": "代工与设计制造服务",
+    "certificates": "资质证书",
+    "membershipPoints": "会员与积分",
+    "pictureWarehouse": "图片库",
+    "contact": "联系我们",
+    "aboutWebsite": "我与这个网站"
+  },
+  "index": {
+    "title": "Company",
+    "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+    "cards": {
+      "about": {
+        "description": "Learn about our mission, values, and team.",
+        "cta": "About us"
+      },
+      "ourStory": {
+        "description": "Background on our product vision and the work behind it.",
+        "cta": "Read our story"
+      },
+      "globalPartners": {
+        "description": "Explore our global network of partners and collaborations.",
+        "cta": "View partners"
+      },
+      "oemOdm": {
+        "description": "Discover how we support OEM and ODM programs from design to delivery.",
+        "cta": "Learn about OEM & ODM"
+      },
+      "certificates": {
+        "description": "Review certifications and standards that support our quality commitments.",
+        "cta": "View certificates"
+      },
+      "contact": {
+        "description": "Get in touch with our team for enquiries and support.",
+        "cta": "Contact us"
+      }
+    }
+  },
+  "pages": {
+    "placeholder": "Content coming soon."
+  },
+  "aboutTabs": {
+    "ariaLabel": "关于我们页面导航",
+    "factory": {
+      "label": "工厂",
+      "description": "生产规模、车间流程与工厂介绍。"
+    },
+    "appearance": {
+      "label": "外观",
+      "description": "碳圈表面处理、标识与外观定制。"
+    },
+    "holePatterns": {
+      "label": "孔位设计",
+      "description": "根据花鼓图纸与辐条编法匹配定制打孔角度。"
+    }
+  }
+}

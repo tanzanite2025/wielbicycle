@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Alle",
+    "news": "Nieuws",
+    "wheelsbuild": "Wielbouw"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Updates, aankondigingen en handige artikelen.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Nieuws",
+      "intro": "Productupdates, aankondigingen en korte handleidingen.",
+      "metaTitle": "Blog · Nieuws"
+    },
+    "wheelsbuild": {
+      "title": "Wielbouw",
+      "intro": "Werkwijzen, controles en praktische tips voor wielbouw.",
+      "metaTitle": "Blog · Wielbouw"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "Lees het nieuwste artikel."
+    }
+  },
+  "actions": {
+    "readMore": "Lees meer",
+    "openArticle": "Artikel openen"
+  },
+  "empty": "Er zijn nog geen artikelen.",
+  "notFound": "Artikel niet gevonden.",
+  "availableInOtherLanguages": "Beschikbaar in andere talen",
+  "categoryAriaLabel": "Blogcategorieën"
+}

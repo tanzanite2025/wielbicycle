@@ -1,0 +1,77 @@
+{
+  "menus": {
+    "technology": "Tecnologia",
+    "products": "Produtos",
+    "support": "Apoio",
+    "company": "Empresa",
+    "resources": "Recursos",
+    "siteOverview": "Sobre o site",
+    "policies": "Políticas"
+  },
+  "links": {
+    "shop": "Loja",
+    "aboutTools": "Sobre as ferramentas",
+    "tireSizeCharts": "Guia de pneus",
+    "blog": "Blogue",
+    "technicalDocs": "Documentação técnica",
+    "wheelsetBuyersGuide": "Guia de rodas",
+    "about": "Sobre nós",
+    "aboutUs": "Sobre nós",
+    "contact": "Contacte-nos",
+    "contactUs": "Contacte-nos",
+    "ourStory": "A nossa história",
+    "globalPartners": "Parceiros internacionais",
+    "oemOdm": "Fabrico OEM e ODM",
+    "certificates": "Certificados",
+    "membershipPoints": "Adesão e pontos",
+    "pictureWarehouse": "Galeria de imagens",
+    "meThisWebsite": "Eu e este site",
+    "whyThisName": "Porquê este nome",
+    "workbenchFeed": "Novidades da oficina"
+  },
+  "brand": {
+    "line1": "Uma marca da Top Sports Co., Limited.",
+    "line2": "Unidade 1602, 16.º andar, Lucky Centre,",
+    "line3": "165–171 Wan Chai Road, Wan Chai",
+    "line4": "Hong Kong.",
+    "hkLabel": "Hong Kong:",
+    "xmLabel": "Xiamen:"
+  },
+  "support": {
+    "allFaqs": "Perguntas frequentes",
+    "payment": "Pagamento",
+    "afterSales": "Assistência pós-venda",
+    "warranty": "Garantia",
+    "productFeedback": "Opiniões sobre produtos",
+    "spokecalculator": "Calculadora de raios"
+  },
+  "subscription": {
+    "label": "Subscreva as novidades de produtos e do blogue",
+    "placeholder": "Introduza o seu e-mail",
+    "emailLabel": "Endereço de e-mail",
+    "button": "Subscrever",
+    "loading": "A subscrever…",
+    "success": "Subscrição concluída. Confirme no seu e-mail.",
+    "invalidEmail": "Introduza um endereço de e-mail válido.",
+    "failed": "Não foi possível subscrever. Tente mais tarde.",
+    "verificationUnavailable": "A verificação está indisponível. Tente mais tarde.",
+    "verificationFailed": "A verificação falhou. Tente novamente.",
+    "verificationExpired": "A verificação expirou. Tente novamente."
+  },
+  "accessibility": {
+    "navigation": "Navegação do rodapé",
+    "scrollLeft": "Deslocar a navegação para a esquerda",
+    "scrollRight": "Deslocar a navegação para a direita",
+    "paymentMethods": "Métodos de pagamento aceites",
+    "sslSecure": "Ligação SSL segura",
+    "cardPayment": "Pagamento com cartão"
+  },
+  "categories": {
+    "wheelset": "Produtos principais",
+    "wheelComponents": "Componentes e acessórios",
+    "tire": "Pneus",
+    "spokeRepairKits": "Kits de reparação de raios",
+    "carbonRim": "Aros de carbono"
+  },
+  "securityNotice": "Todas as páginas utilizam HTTPS com encriptação SSL. Os pagamentos são processados de forma segura; não são guardados dados de cartões."
+}

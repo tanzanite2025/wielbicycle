@@ -1,0 +1,29 @@
+{
+  "embeddedBrowserCompatibility": {
+    "title": "Buka di browser ponsel",
+    "description": "Jika proses masuk atau pembayaran gagal, gunakan menu aplikasi untuk membuka halaman ini di browser ponsel, atau salin tautan di bawah.",
+    "linkLabel": "Tautan halaman saat ini",
+    "copyLink": "Salin tautan",
+    "copied": "Tautan disalin",
+    "copyFailed": "Tidak dapat menyalin otomatis. Pilih tautan di atas dan salin secara manual.",
+    "dismiss": "Tutup pesan browser"
+  },
+  "close": "Close",
+  "share": "Bagikan",
+  "previous": "Previous",
+  "next": "Next",
+  "loading": "Memuat...",
+  "backToHome": "Back to Home",
+  "viewAll": "View all",
+  "explore": "Explore",
+  "currentPage": "Current page",
+  "retry": "Retry",
+  "yes": "Yes",
+  "no": "No",
+  "decrease": "Decrease",
+  "increase": "Increase",
+  "remove": "Remove",
+  "done": "Done",
+  "shop": "Shop",
+  "socialLinks": "Tautan media sosial"
+}

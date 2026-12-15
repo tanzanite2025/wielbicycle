@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Caricamento del menu…",
+    "loadFailed": "Impossibile caricare il menu. Riprova."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Navigazione principale su dispositivi mobili",
+    "previousCategories": "Categorie precedenti",
+    "nextCategories": "Categorie successive",
+    "sections": {
+      "products": "Negozio",
+      "technology": "Tecnologia",
+      "resources": "Risorse",
+      "support": "Assistenza",
+      "company": "Azienda",
+      "guides": "Guide"
+    }
+  },
+  "searchHint": {
+    "title": "Cerca prodotti e FAQ",
+    "body": "Fai clic per cercare prodotti, FAQ e altro."
+  },
+  "languagePicker": {
+    "title": "Lingua",
+    "trigger": "Cambia lingua",
+    "close": "Chiudi selettore lingua",
+    "optionsLabel": "Scegli una lingua"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Navigazione della ricerca nei contenuti",
+    "optionsLabel": "Scegli una destinazione",
+    "trigger": "Apri le opzioni di ricerca",
+    "triggerBody": "Scegli Prodotti, Domande frequenti, Pagine o Blog.",
+    "afterSalesTitle": "Assistenza post-vendita",
+    "afterSalesDescription": "Scopri le informazioni su resi, garanzia e assistenza post-vendita.",
+    "afterSalesAction": "Vedi i dettagli",
+    "contactSupportPrompt": "Hai domande sull’acquisto? Contattaci.",
+    "contactSupportAction": "Contatta l’assistenza",
+    "quickLinks": {
+      "warrantyTitle": "Politica di garanzia",
+      "companyTitle": "Chi siamo",
+      "wheelBuildingTitle": "Assemblaggio ruote e controllo qualità",
+      "spokeCalculatorTitle": "Calcolatore lunghezza raggi",
+      "viewAction": "Scopri",
+      "calculateAction": "Calcola"
+    },
+    "options": {
+      "products": "Prodotti",
+      "faq": "Domande frequenti",
+      "pages": "Pagine",
+      "blog": "Blog",
+      "productsDescription": "Sfoglia le categorie o filtra per misura, percorso e compatibilità.",
+      "faqDescription": "Trova risposte alle domande più frequenti.",
+      "pagesDescription": "Cerca pagine per titolo, parola chiave o URL.",
+      "blogDescription": "Sfoglia gli articoli e gli argomenti del blog."
+    }
+  }
+}

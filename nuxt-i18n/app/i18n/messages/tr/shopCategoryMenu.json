@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Mağaza kategorileri",
+  "children": "Alt kategoriler",
+  "loading": "Kategoriler yükleniyor...",
+  "all": "Tümü",
+  "productFilter": "Ürün filtresi",
+  "empty": "No shop categories are available yet.",
+  "view": "Görüntüle",
+  "item": "alt kategori",
+  "items": "alt kategori"
+}

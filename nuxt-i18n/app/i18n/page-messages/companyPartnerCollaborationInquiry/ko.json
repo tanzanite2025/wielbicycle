@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "브랜드 OEM/ODM 제조"
+    },
+    "dealerBuilder": {
+      "title": "대리점 및 휠 빌더 도매"
+    },
+    "teamsAndAmbassadors": {
+      "title": "레이싱 팀 및 브랜드 앰배서더"
+    },
+    "inquiryForm": {
+      "eyebrow": "글로벌 파트너십",
+      "title": "귀하의 프로젝트에 대해 알려주십시오.",
+      "description": "희망하시는 협업 내용을 간단히 알려 주세요.",
+      "partnershipType": "파트너십 채널",
+      "businessType": "나는",
+      "organization": "회사 또는 조직",
+      "name": "담당자 이름",
+      "email": "이메일 주소",
+      "whatsapp": "WhatsApp 번호(선택사항)",
+      "wechat": "WeChat ID 또는 전화번호(선택사항)",
+      "message": "프로젝트 세부정보 및 요구사항",
+      "responseTime": "48시간 이내에 답변드리겠습니다.",
+      "cancel": "취소",
+      "submit": "보내기",
+      "sending": "보내는 중...",
+      "submitFailed": "귀하의 문의사항을 보낼 수 없습니다. 연결을 확인하고 다시 시도해 주세요.",
+      "submitSuccess": "문의해 주셔서 감사합니다. 48시간 이내에 답변드리겠습니다.",
+      "businessTypes": {
+        "brand": "자전거 브랜드",
+        "bikeShop": "자전거 상점 또는 대리점",
+        "wheelBuilder": "독립 휠 빌더",
+        "team": "팀 또는 사이클링 클럽",
+        "rider": "개인 라이더",
+        "other": "기타"
+      }
+    }
+  }
+}

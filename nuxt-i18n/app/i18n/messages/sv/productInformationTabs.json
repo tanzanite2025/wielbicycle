@@ -1,0 +1,16 @@
+{
+  "sectionLabel": "Produktinformation",
+  "tabListLabel": "Avsnitt med produktinformation",
+  "tabs": {
+    "details": "Detaljer",
+    "afterSales": "Eftermarknad",
+    "packaging": "Förpackning",
+    "productShippingInfo": "Frakt"
+  },
+  "empty": {
+    "details": "Produktdetaljer har inte lagts till ännu.",
+    "afterSales": "Eftermarknadsinformation har inte lagts till ännu.",
+    "packaging": "Förpackningsinformation har inte lagts till ännu.",
+    "productShippingInfo": "Fraktinformation har inte lagts till ännu."
+  }
+}

@@ -1,0 +1,293 @@
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./admin-shared-theme-colors-and-pill-button-tokens.css";
+@import "./admin-mobile-modal-viewport-layout.css";
+
+/* Admin uses the same built-in Maple UI CJK shard as the storefront. */
+@font-face {
+  font-family: 'MapleUICJK';
+  src: url('../assets/fonts/maple-ui/MapleUI-CJK.f8ce6d72e8cb.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --tz-font-admin-ui: 'MapleUICJK';
+}
+
+@theme inline {
+  --font-sans: var(--tz-font-admin-ui);
+  --font-mono: var(--tz-font-admin-ui);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-admin-selected-foreground: var(--admin-control-selected-foreground);
+  --color-admin-selected-icon: var(--admin-control-selected-icon);
+  --color-admin-selected-soft: var(--admin-control-selected-soft);
+  --color-admin-selected-border: var(--admin-control-selected-border);
+  --color-admin-selected: var(--admin-control-selected);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body,
+  #app {
+    @apply min-h-full min-w-80;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    margin: 0;
+    font-family: var(--tz-font-admin-ui);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    letter-spacing: 0;
+  }
+
+  small,
+  sup,
+  sub {
+    font-size: 14px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+}
+
+/* ==========================================================================
+   ERP UDS 视觉系统规范 (v1.0) 实用类
+   注：所有类严格保持现有布局高密度，不扩充高度与间距
+   ========================================================================== */
+
+/* 排版 - 工业级规范 */
+.uds-title-main {
+  @apply text-lg font-black tracking-tighter uppercase;
+}
+
+.uds-title-card {
+ @apply text-sm font-black tracking-tighter;
+}
+
+.uds-label {
+  @apply text-[14px] font-black uppercase tracking-widest text-muted-foreground/60;
+}
+
+/* 全局表格表头保持移动端可读字号 */
+th, [data-slot="table-head"] {
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  color: var(--muted-foreground) !important;
+  opacity: 1 !important;
+}
+
+/* 全局表单提示文字保持移动端可读字号 */
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder,
+input::-moz-placeholder,
+textarea::-moz-placeholder,
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder,
+input::placeholder,
+textarea::placeholder,
+[data-slot="input"]::placeholder,
+[data-slot="textarea"]::placeholder,
+[data-slot="select-trigger"] [data-placeholder] {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  color: var(--muted-foreground) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--muted-foreground) !important;
+}
+
+.uds-desc {
+  @apply text-[14px] font-black uppercase tracking-widest opacity-60;
+}
+
+.uds-mono {
+  @apply text-[14px] font-mono;
+}
+
+/* 物理容器与工业虚线边框 */
+.uds-header-box {
+  @apply rounded-[32px] border border-dashed border-border/70 bg-muted/10 relative overflow-hidden;
+}
+
+.uds-card-box {
+  @apply rounded-[24px] border border-dashed border-border/80 bg-card relative overflow-hidden;
+}
+
+/* 工业级状态语义徽章 */
+.uds-badge-healthy {
+  @apply bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-full font-mono text-[14px] h-4 px-2 inline-flex items-center gap-1 font-bold;
+}
+
+.uds-badge-alert {
+  @apply bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-full font-mono text-[14px] h-4 px-2 inline-flex items-center gap-1 font-bold;
+}
+
+.uds-badge-critical {
+  @apply bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-full font-mono text-[14px] h-4 px-2 inline-flex items-center gap-1 font-bold animate-pulse;
+}
+
+/* 按钮 - 工业主胶囊与幽灵按钮 */
+.uds-btn-primary {
+  @apply rounded-full h-9 px-4 font-black text-[14px] uppercase tracking-widest bg-primary text-primary-foreground shadow-[var(--admin-action-primary-shadow)] hover:bg-primary/90 transition-all active:scale-[0.98];
+}
+
+  .uds-btn-ghost {
+    @apply rounded-full h-9 px-3 font-black text-[14px] uppercase tracking-widest hover:bg-muted transition-all;
+  }
+
+/*
+ * Keep the standard shadcn controls on the shared light-theme surface
+ * hierarchy. Individual forms should not need to restate these colors.
+ */
+input:not([type='checkbox']):not([type='radio']):not([type='range']),
+textarea,
+select,
+[data-slot='input'],
+[data-slot='textarea'],
+[data-slot='select-trigger'] {
+  background-color: var(--card);
+  color: var(--foreground);
+  border-color: var(--input);
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='range']):disabled,
+textarea:disabled,
+select:disabled,
+[data-slot='input']:disabled,
+[data-slot='textarea']:disabled,
+[data-slot='select-trigger']:disabled {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  opacity: 1;
+  -webkit-text-fill-color: var(--muted-foreground);
+  cursor: not-allowed;
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='range'])::placeholder,
+textarea::placeholder,
+[data-slot='input']::placeholder,
+[data-slot='textarea']::placeholder {
+  color: var(--muted-foreground);
+}
+
+@layer utilities {
+  .bg-emerald-500\/5,
+  .bg-emerald-500\/10,
+  .bg-emerald-500\/20 {
+    background-color: #ecfdf5;
+  }
+
+  .bg-amber-500\/5,
+  .bg-amber-500\/10,
+  .bg-amber-500\/20 {
+    background-color: #fffbeb;
+  }
+
+  .bg-rose-500\/5,
+  .bg-rose-500\/10,
+  .bg-rose-500\/20,
+  .bg-red-500\/5,
+  .bg-red-500\/10,
+  .bg-red-500\/20 {
+    background-color: #fef2f2;
+  }
+
+  .bg-blue-500\/5,
+  .bg-blue-500\/10,
+  .bg-blue-500\/20,
+  .bg-sky-500\/5,
+  .bg-sky-500\/10,
+  .bg-sky-500\/20 {
+    background-color: #eff6ff;
+  }
+
+  .text-emerald-600 {
+    color: #059669;
+  }
+
+  .text-amber-600 {
+    color: #d97706;
+  }
+
+  .text-rose-600,
+  .text-red-600 {
+    color: #dc2626;
+  }
+
+  .text-blue-600,
+  .text-sky-600 {
+    color: #2563eb;
+  }
+}
+
+  /* 后台界面排版不使用斜体，避免斜体字形外伸后被 truncate/flex 边界裁剪。 */
+@layer utilities {
+  .italic {
+    font-style: normal !important;
+  }
+}

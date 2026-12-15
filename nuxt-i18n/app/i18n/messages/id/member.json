@@ -1,0 +1,18 @@
+{
+  "tabs": {
+    "ariaLabel": "Membership sections",
+    "myInfo": "My info",
+    "levers": "Levers",
+    "exchange": "Exchange",
+    "referral": "Referral code"
+  },
+  "points": {
+    "unit": "pts"
+  },
+  "brief": {
+    "discountRate": "Discount Rate"
+  },
+  "coupons": "Coupons",
+  "pointCards": "Point Cards",
+  "viewAll": "View Full"
+}

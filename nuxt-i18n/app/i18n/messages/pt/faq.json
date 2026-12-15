@@ -1,0 +1,22 @@
+{
+  "title": "Perguntas Frequentes",
+  "subtitle": "Encontre respostas para perguntas comuns sobre nossos produtos e serviços",
+  "ui": {
+    "quickAnswers": "Respostas rápidas para perguntas comuns",
+    "all": "Tudo",
+    "viewAll": "Ver todas as FAQ",
+    "emptySection": "Nenhuma FAQ disponível para esta seção.",
+    "pageIntro": "Veja perguntas comuns e respostas rápidas sobre pedidos, produtos e atendimento.",
+    "searchPlaceholder": "Pesquisar FAQ...",
+    "viewMoreContent": "Ver mais conteúdo",
+    "noResults": "Nenhuma FAQ encontrada para \"{query}\"",
+    "loadingAnswers": "Carregando respostas",
+    "illustrationAlt": "Ilustração de FAQ",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Ver página de origem",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "Não foi possível carregar as respostas. Tente novamente.",
+    "showingSavedAnswers": "Não foi possível atualizar as respostas. As últimas respostas carregadas são exibidas."
+  }
+}

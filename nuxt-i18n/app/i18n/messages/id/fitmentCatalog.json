@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Periksa kompatibilitas"
+  },
+  "dialog": {
+    "eyebrow": "Katalog kompatibilitas",
+    "title": "Cari frame atau fork Anda",
+    "close": "Tutup",
+    "tabListLabel": "Bagian katalog kompatibilitas"
+  },
+  "tabs": {
+    "frame": "Kompatibilitas frame",
+    "fork": "Kompatibilitas fork",
+    "wheelset": "Pencocokan wheelset"
+  },
+  "search": {
+    "label": "Cari",
+    "placeholder": "Cari berdasarkan merek atau model",
+    "yearLabel": "Tahun model",
+    "yearPlaceholder": "mis. 2024",
+    "submit": "Cari",
+    "clear": "Hapus",
+    "searching": "Mencari..."
+  },
+  "states": {
+    "initial": "Masukkan merek, model, atau tahun untuk mencari di katalog.",
+    "empty": "Tidak ada catatan yang cocok.",
+    "unavailable": "Data kompatibilitas sedang tidak tersedia. Silakan coba lagi.",
+    "noAxleInterfaceStandards": "Belum ada standar antarmuka as roda yang tercatat."
+  },
+  "entry": {
+    "series": "Seri",
+    "generation": "Generasi",
+    "market": "Pasar",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Tahun tidak ditentukan",
+    "allYears": "Semua tahun",
+    "axleInterfaceStandards": "Standar antarmuka as roda",
+    "wheelSize": "Ukuran roda"
+  },
+  "pagination": {
+    "label": "Hasil kompatibilitas",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman berikutnya",
+    "page": "Halaman {page} dari {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Posisi",
+    "axleType": "Jenis as",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Depan",
+      "rear": "Belakang"
+    },
+    "axleTypes": {
+      "quickRelease": "Quick release",
+      "thruAxle": "Thru axle",
+      "boltOn": "Bolt-on",
+      "other": "Lainnya"
+    },
+    "hubOverLocknutDimension": "Jarak as"
+  },
+  "wheelset": {
+    "refineSearch": "Terlalu banyak model yang cocok. Tambahkan nama merek atau model.",
+    "noModelOptions": "Pasangan rangka dan garpu yang cocok tidak ditemukan.",
+    "missingBikeFrame": "Tidak menemukan rangka sepeda Anda?",
+    "modelLabel": "Model sepeda dan tahun model",
+    "selectModel": "Pilih model",
+    "scopeNotice": "Hasil hanya mencocokkan label ukuran roda depan dan belakang serta antarmuka as yang tercatat. Rem, jarak bebas ban, dan persyaratan kompatibilitas lain tidak diperiksa.",
+    "searchMinimumLength": "Masukkan sedikitnya dua karakter untuk menyaring model.",
+    "incompleteModelOption": "Spesifikasi belum lengkap, jadi model ini belum dapat menyaring wheelset."
+  }
+}

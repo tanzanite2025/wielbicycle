@@ -1,0 +1,77 @@
+{
+  "menus": {
+    "technology": "Technology",
+    "products": "Products",
+    "support": "Support",
+    "company": "Company",
+    "policies": "Policies",
+    "resources": "Resources",
+    "siteOverview": "Site overview"
+  },
+  "links": {
+    "shop": "Shop",
+    "aboutTools": "About tools",
+    "tireSizeCharts": "Tire guides",
+    "blog": "Blog",
+    "technicalDocs": "Technical",
+    "wheelsetBuyersGuide": "Wheelset guide",
+    "about": "About us",
+    "aboutUs": "About us",
+    "contact": "Contact us",
+    "contactUs": "Contact us",
+    "ourStory": "Our story",
+    "globalPartners": "Global partners",
+    "oemOdm": "OEM & ODM",
+    "certificates": "Certificates",
+    "membershipPoints": "Membership & points",
+    "pictureWarehouse": "Picture library",
+    "meThisWebsite": "Me & this website",
+    "whyThisName": "Why this name",
+    "workbenchFeed": "Workshop updates"
+  },
+  "brand": {
+    "line1": "A brand of Top Sports Co., Limited.",
+    "line2": "Flat 1602, 16/F, Lucky Centre,",
+    "line3": "No. 165–171 Wan Chai Road, Wan Chai",
+    "line4": "Hong Kong.",
+    "hkLabel": "Hong Kong:",
+    "xmLabel": "Xiamen:"
+  },
+  "support": {
+    "allFaqs": "All FAQs",
+    "payment": "Payment",
+    "afterSales": "After-sales service",
+    "warranty": "Warranty",
+    "productFeedback": "Product feedback",
+    "spokecalculator": "Spoke calculator"
+  },
+  "subscription": {
+    "label": "Subscribe for new products & blog updates",
+    "placeholder": "Enter your email",
+    "emailLabel": "Email address",
+    "button": "Subscribe",
+    "loading": "Subscribing…",
+    "success": "Subscription successful. Please check your email to confirm.",
+    "invalidEmail": "Please enter a valid email address.",
+    "failed": "Subscription failed. Please try again later.",
+    "verificationUnavailable": "Verification is unavailable. Please try again later.",
+    "verificationFailed": "Verification failed. Please try again.",
+    "verificationExpired": "Verification expired. Please try again."
+  },
+  "accessibility": {
+    "navigation": "Footer navigation",
+    "scrollLeft": "Scroll footer navigation left",
+    "scrollRight": "Scroll footer navigation right",
+    "paymentMethods": "Accepted payment methods",
+    "sslSecure": "Secure SSL connection",
+    "cardPayment": "Card payment"
+  },
+  "categories": {
+    "wheelset": "Flagship Products",
+    "wheelComponents": "Components & Accessories",
+    "tire": "Tires",
+    "spokeRepairKits": "Spoke repair kits",
+    "carbonRim": "Carbon rims"
+  },
+  "securityNotice": "All pages use HTTPS with SSL encryption. Payments are processed securely; no card details are stored."
+}

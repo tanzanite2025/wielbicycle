@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "쇼핑 카테고리 내비게이션",
+  "products": {
+    "loading": "제품을 불러오는 중...",
+    "empty": {
+      "title": "아직 사용할 수 있는 제품이 없습니다.",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "위시리스트에 추가",
+    "view": "보기"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}

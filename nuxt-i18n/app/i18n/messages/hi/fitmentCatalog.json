@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "अनुकूलता जांचें"
+  },
+  "dialog": {
+    "eyebrow": "अनुकूलता कैटलॉग",
+    "title": "अपना फ्रेम या फोर्क खोजें",
+    "close": "बंद करें",
+    "tabListLabel": "अनुकूलता कैटलॉग अनुभाग"
+  },
+  "tabs": {
+    "frame": "फ्रेम अनुकूलता",
+    "fork": "फोर्क अनुकूलता",
+    "wheelset": "व्हीलसेट मिलान"
+  },
+  "search": {
+    "label": "खोजें",
+    "placeholder": "ब्रांड या मॉडल से खोजें",
+    "yearLabel": "मॉडल वर्ष",
+    "yearPlaceholder": "उदाहरण: 2024",
+    "submit": "खोजें",
+    "clear": "साफ़ करें",
+    "searching": "खोज जारी है..."
+  },
+  "states": {
+    "initial": "कैटलॉग खोजने के लिए ब्रांड, मॉडल या वर्ष दर्ज करें।",
+    "empty": "कोई मिलान रिकॉर्ड नहीं मिला।",
+    "unavailable": "अनुकूलता डेटा अस्थायी रूप से उपलब्ध नहीं है। कृपया फिर प्रयास करें।",
+    "noAxleInterfaceStandards": "एक्सल इंटरफ़ेस के कोई मानक दर्ज नहीं हैं।"
+  },
+  "entry": {
+    "series": "सीरीज़",
+    "generation": "पीढ़ी",
+    "market": "बाज़ार",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "वर्ष निर्दिष्ट नहीं है",
+    "allYears": "सभी वर्ष",
+    "axleInterfaceStandards": "एक्सल इंटरफ़ेस मानक",
+    "wheelSize": "पहिए का आकार"
+  },
+  "pagination": {
+    "label": "अनुकूलता परिणाम",
+    "previous": "पिछला पृष्ठ",
+    "next": "अगला पृष्ठ",
+    "page": "{totalPages} में से पृष्ठ {page}"
+  },
+  "axleInterface": {
+    "position": "स्थिति",
+    "axleType": "एक्सल प्रकार",
+    "millimetres": "मिमी",
+    "positions": {
+      "front": "आगे",
+      "rear": "पीछे"
+    },
+    "axleTypes": {
+      "quickRelease": "क्विक रिलीज़",
+      "thruAxle": "थ्रू-एक्सल",
+      "boltOn": "बोल्ट-ऑन",
+      "other": "अन्य"
+    },
+    "hubOverLocknutDimension": "एक्सल स्पेसिंग"
+  },
+  "wheelset": {
+    "refineSearch": "बहुत से मॉडल मिले। ब्रांड या मॉडल नाम का अधिक हिस्सा जोड़ें।",
+    "noModelOptions": "मेल खाता हुआ फ्रेम और फोर्क नहीं मिला।",
+    "missingBikeFrame": "क्या आपको अपनी बाइक का फ्रेम नहीं मिला?",
+    "modelLabel": "बाइक मॉडल और मॉडल वर्ष",
+    "selectModel": "मॉडल चुनें",
+    "scopeNotice": "परिणाम केवल दर्ज किए गए आगे और पीछे के पहिया आकार तथा एक्सल इंटरफ़ेस का मिलान करते हैं। ब्रेक, टायर क्लीयरेंस और अन्य संगतता शर्तें जाँची नहीं जातीं।",
+    "searchMinimumLength": "मॉडल फ़िल्टर करने के लिए कम से कम दो अक्षर दर्ज करें।",
+    "incompleteModelOption": "जानकारी अधूरी है, इसलिए यह मॉडल अभी व्हीलसेट फ़िल्टर नहीं कर सकता।"
+  }
+}

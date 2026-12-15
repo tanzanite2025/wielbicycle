@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Tjek kompatibilitet"
+  },
+  "dialog": {
+    "eyebrow": "Kompatibilitetskatalog",
+    "title": "Find dit stel eller din forgaffel",
+    "close": "Luk",
+    "tabListLabel": "Sektioner i kompatibilitetskataloget"
+  },
+  "tabs": {
+    "frame": "Stelkompatibilitet",
+    "fork": "Forgaffelkompatibilitet",
+    "wheelset": "Hjulmatch"
+  },
+  "search": {
+    "label": "Søg",
+    "placeholder": "Søg efter mærke eller model",
+    "yearLabel": "Modelår",
+    "yearPlaceholder": "f.eks. 2024",
+    "submit": "Søg",
+    "clear": "Ryd",
+    "searching": "Søger..."
+  },
+  "states": {
+    "initial": "Indtast et mærke, en model eller et år for at søge i kataloget.",
+    "empty": "Der blev ikke fundet nogen matchende registreringer.",
+    "unavailable": "Kompatibilitetsdata er midlertidigt utilgængelige. Prøv igen.",
+    "noAxleInterfaceStandards": "Der er ikke registreret standarder for akselgrænseflader."
+  },
+  "entry": {
+    "series": "Serie",
+    "generation": "Generation",
+    "market": "Marked",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "År ikke angivet",
+    "allYears": "Alle år",
+    "axleInterfaceStandards": "Standarder for akselgrænseflader",
+    "wheelSize": "Hjulstørrelse"
+  },
+  "pagination": {
+    "label": "Kompatibilitetsresultater",
+    "previous": "Forrige side",
+    "next": "Næste side",
+    "page": "Side {page} af {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Position",
+    "axleType": "Akseltype",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Foran",
+      "rear": "Bagpå"
+    },
+    "axleTypes": {
+      "quickRelease": "Quick release",
+      "thruAxle": "Gennemgående aksel",
+      "boltOn": "Boltmonteret",
+      "other": "Andet"
+    },
+    "hubOverLocknutDimension": "Akselafstand"
+  },
+  "wheelset": {
+    "refineSearch": "For mange modeller matcher. Tilføj mere af mærke- eller modelnavnet.",
+    "noModelOptions": "Der blev ikke fundet et matchende sæt med stel og gaffel.",
+    "missingBikeFrame": "Kan du ikke finde min cykelramme?",
+    "modelLabel": "Cykelmodel og modelår",
+    "selectModel": "Vælg en model",
+    "scopeNotice": "Resultaterne matcher kun de registrerede for- og baghjulsstørrelser og akselgrænseflader. Bremser, dækfrigang og andre kompatibilitetskrav kontrolleres ikke.",
+    "searchMinimumLength": "Indtast mindst to tegn for at filtrere modeller.",
+    "incompleteModelOption": "Specifikationerne er ufuldstændige, så modellen kan endnu ikke filtrere hjulsæt."
+  }
+}

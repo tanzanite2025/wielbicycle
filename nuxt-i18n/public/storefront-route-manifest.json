@@ -1,0 +1,437 @@
+{
+  "version": "2026-10-24",
+  "routes": [
+    {
+      "key": "tools",
+      "path": "/tools",
+      "label": "Tools",
+      "description": "Interactive bicycle component selection tools with explanations",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "home",
+      "path": "/",
+      "label": "Home",
+      "description": "Storefront home page",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "shop",
+      "path": "/shop",
+      "label": "Shop",
+      "description": "Product catalog",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "resources-blog",
+      "path": "/resources/blog",
+      "label": "Blog",
+      "description": "Blog landing page",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-about",
+      "path": "/company/about",
+      "label": "About Us",
+      "description": "Company and product philosophy",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-about-appearance",
+      "path": "/company/about/appearance",
+      "label": "Carbon Rim Appearance and Customization",
+      "description": "UD rim coatings, paintless surfaces, laser logos, custom lead times and brake track heat resistance",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-about-factory",
+      "path": "/company/about/factory",
+      "label": "Factory",
+      "description": "Carbon rim factory, production scale and workshop flow",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-about-hole-patterns",
+      "path": "/company/about/hole-patterns",
+      "label": "Hole Patterns",
+      "description": "Rim drilling layouts and spoke hole customization",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-certificates",
+      "path": "/company/certificates",
+      "label": "Certificates",
+      "description": "Company certificates",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-contact",
+      "path": "/company/contact",
+      "label": "Contact",
+      "description": "Contact information",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-global-partners",
+      "path": "/company/global-partners",
+      "label": "Global Partners",
+      "description": "Global partner network",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-oem-odm",
+      "path": "/company/oem-odm",
+      "label": "OEM / ODM",
+      "description": "OEM and ODM services",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "company-ourstory",
+      "path": "/company/ourstory",
+      "label": "Our Story",
+      "description": "Company history",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "website",
+      "path": "/website",
+      "label": "Website",
+      "description": "Information about this website",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "website-me-this-website",
+      "path": "/website/me-this-website",
+      "label": "Me & This Website",
+      "description": "The person and work behind this website",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "website-why-this-name",
+      "path": "/website/why-this-name",
+      "label": "Why This Name",
+      "description": "Why this website uses its name",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides",
+      "path": "/guides",
+      "label": "Guides",
+      "description": "Tire, wheelset, and spoke engineering guides",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides",
+      "path": "/guides/tireguides",
+      "label": "Tire Guides",
+      "description": "Tire guides",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides-how-to-choose-tire",
+      "path": "/guides/tireguides/how-to-choose-tire",
+      "label": "How to choose a tire",
+      "description": "Choose a bicycle tire by rim compatibility, size, frame clearance, and riding surface",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides-tire-size-markings",
+      "path": "/tools/tire-size-marking-converter",
+      "label": "Tire size marking converter",
+      "description": "Convert ETRTO, inch, and French tire markings with the complete size reference",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides-tire-frame-clearance",
+      "path": "/guides/tireguides/tire-frame-clearance",
+      "label": "Tire and frame clearance guide",
+      "description": "Compare tire dimensions with bicycle frame, fork, and stay clearance",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides-tire-rim-width-compatibility",
+      "path": "/tools/tire-rim-width-compatibility-engine",
+      "label": "Tire and rim width compatibility engine",
+      "description": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+      "sitemap_locales": ["en", "zh_cn"],
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides-schwalbe-tire-circumference",
+      "path": "/guides/tireguides/schwalbe-tire-circumference",
+      "label": "Schwalbe tire circumference guide",
+      "description": "Reference circumference values for Schwalbe bicycle tire sizes",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides-schwalbe-tire-selector",
+      "path": "/tools/schwalbe-tire-selector",
+      "label": "Schwalbe tire selector",
+      "description": "Search the sourced Schwalbe tire catalog by model and size",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides-tire-pressure",
+      "path": "/tools/dynamic-tire-pressure-calculator",
+      "label": "Dynamic tire pressure calculator",
+      "description": "Explore how rider load, tire pressure, speed, and lean change estimated contact area and cornering force",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-tireguides-choose-inner-tube",
+      "path": "/tools/valve-length-fitment-calculator",
+      "label": "Inner tube valve-length fitment calculator",
+      "description": "Choose inner-tube size, valve type, material, and deep-rim valve length with the complete guide and calculator",
+      "sitemap_locales": ["en", "zh_cn"],
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-wheelset-buyers",
+      "path": "/guides/wheelset-buyers",
+      "label": "Wheelset Buyers Guide",
+      "description": "Wheelset buying guide",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-wheelset-buyers-choose-freehub",
+      "path": "/tools/freehub-cassette-fitment-engine",
+      "label": "Bicycle freehub body compatibility guide",
+      "description": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-spokeguides-stainless-steel-microstructural-dislocation-mechanics",
+      "path": "/tools/spoke-stress-relief-mechanics",
+      "label": "Stainless Steel Spoke Stress-Relief Mechanics",
+      "description": "Interactive axial elongation calculator with cold-drawn stainless steel material context",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "resources-membershipandpoints",
+      "path": "/resources/membershipandpoints",
+      "label": "Membership and Points",
+      "description": "Membership and points",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "resources-picture-warehouse",
+      "path": "/resources/picture-warehouse",
+      "label": "Picture Warehouse",
+      "description": "Product image reference gallery",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "policies-cookie",
+      "path": "/policies/cookie",
+      "label": "Cookie Policy",
+      "description": "Cookie policy",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "policies-privacy",
+      "path": "/policies/privacy",
+      "label": "Privacy Policy",
+      "description": "Privacy policy",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "policies-refund-cancellation",
+      "path": "/policies/refund-cancellation",
+      "label": "Refund & Cancellation Policy",
+      "description": "Refund & Cancellation Policy",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "policies-terms",
+      "path": "/policies/terms",
+      "label": "Terms of Service",
+      "description": "Terms of service",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-spokeguides-spoke-length-calculator",
+      "path": "/tools/spoke-length-calculator",
+      "label": "Spoke Calculator",
+      "description": "Spoke length calculator",
+      "sitemap_locales": ["en", "zh_cn"],
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-spokeguides-brand-wheelset-spoke-specs",
+      "path": "/tools/brand-wheelset-spoke-specs",
+      "label": "Complete Wheelset Spoke Specs",
+      "description": "Market-available branded wheelset spoke lengths, types, and lacing references",
+      "sitemap_locales": ["en", "zh_cn"],
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-wheelset-buyers-spoke-lacing-topology",
+      "path": "/tools/spoke-lacing-topology-simulator",
+      "label": "Wheelset spoke lacing topology",
+      "description": "Interactive rim-hole mapping and geometric reference for wheelset spoke lacing",
+      "sitemap_locales": ["en", "zh_cn"],
+      "faq_locales": ["en", "zh_cn", "fr", "de", "es", "ja", "ko", "it", "pt", "ru", "ar", "nl", "tr", "id", "th", "sv", "da", "fi", "hi", "ms"],
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "support-faqs",
+      "path": "/support/faqs",
+      "label": "FAQs",
+      "description": "All frequently asked questions",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "support-payment",
+      "path": "/support/payment",
+      "label": "Payment Support",
+      "description": "Payment support",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "support-shipping",
+      "path": "/support/shipping",
+      "label": "Shipping Support",
+      "description": "Shipping support",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "technology-rim-test-report",
+      "path": "/technology/rim-test-report",
+      "label": "Rim Test",
+      "description": "Rim testing documents and compliance references",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "technology-wheelset-test-report",
+      "path": "/technology/wheelset-test-report",
+      "label": "Wheelset Test",
+      "description": "Wheelset testing reports and validation data",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "technology-wheelset-building-quality-checks",
+      "path": "/technology/wheel-building-quality-checks",
+      "label": "Wheel Building & Quality Checks",
+      "description": "Wheel building, spoke tension standards, and final quality checks",
+      "sitemap_locales": ["en", "zh_cn"],
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "support-warranty-check",
+      "path": "/support/warranty-check",
+      "label": "Warranty Check",
+      "description": "Warranty verification",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "support-warranty",
+      "path": "/support/warranty",
+      "label": "Warranty",
+      "description": "Warranty information",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "legacy-faq",
+      "path": "/faq",
+      "label": "FAQ (Legacy Alias)",
+      "description": "Legacy FAQ route redirected to the FAQ index",
+      "canonical_path": "/support/faqs",
+      "is_alias": true,
+      "is_searchable": false,
+      "is_checkable": true,
+      "is_indexable": false
+    }
+  ]
+}

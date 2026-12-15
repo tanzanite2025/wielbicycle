@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Категории магазина",
+  "children": "Подкатегории",
+  "loading": "Загрузка категорий...",
+  "all": "Все",
+  "productFilter": "Фильтр товаров",
+  "empty": "No shop categories are available yet.",
+  "view": "Смотреть",
+  "item": "подкатегория",
+  "items": "подкатегории"
+}

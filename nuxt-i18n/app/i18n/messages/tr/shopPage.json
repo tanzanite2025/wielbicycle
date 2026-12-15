@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "Mağaza kategori gezintisi",
+  "products": {
+    "loading": "Ürünler yükleniyor...",
+    "empty": {
+      "title": "Henüz kullanılabilir ürün yok.",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "İstek listesine ekle",
+    "view": "Görüntüle"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}

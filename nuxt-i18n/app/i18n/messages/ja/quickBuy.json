@@ -1,0 +1,80 @@
+{
+  "stepsAriaLabel": "クイック購入の手順",
+  "noPublishedFlow": "No published QUICK flow is available.",
+  "emptyStep": "No products are available for this step.",
+  "search": {
+    "categoryLabel": "カテゴリー",
+    "placeholder": "商品を検索...（Enter または少し待つと検索）"
+  },
+  "placeholder": {
+    "stepTitle": "ステップ {step}",
+    "stepName": "ステップ {step}"
+  },
+  "summary": {
+    "items": "点数",
+    "weight": "重量",
+    "price": "価格"
+  },
+  "actions": {
+    "toCart": "カートへ",
+    "payment": "支払い",
+    "addToCart": "Add to cart",
+    "directPayment": "Pay now"
+  },
+  "entry": {
+    "directSelect": {
+      "title": "I know my specs",
+      "description": "Choose configured items now.",
+      "action": "Start"
+    },
+    "readyMatch": {
+      "title": "Match ready wheelsets",
+      "description": "Coming next."
+    },
+    "eyebrow": "QUICKBUY",
+    "title": "Choose how to start",
+    "wheelsetSelectionAssistant": {
+      "title": "Find my bike specs",
+      "description": "Answer guided fit questions.",
+      "action": "Start",
+      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+    },
+    "contactService": {
+      "modalTitle": "Email or chat with support",
+      "title": "Email support",
+      "description": "Send specs or questions by email.",
+      "action": "Start"
+    }
+  },
+  "help": {
+    "title": "QUICK instructions"
+  },
+  "filters": {
+    "label": "Filters",
+    "clear": "Clear",
+    "empty": "No values available"
+  },
+  "productRail": {
+    "label": "Available products",
+    "empty": "No products are available for this step."
+  },
+  "selection": {
+    "label": "Selected products",
+    "editHint": "Review and adjust your selections"
+  },
+  "defaultSteps": {
+    "step1": "Step 1",
+    "step2": "Step 2",
+    "step3": "Step 3"
+  },
+  "configuration": {
+    "freehubBody": "フリーハブボディ",
+    "frontAxle": "フロントハブのエンド幅",
+    "rearAxle": "リアハブのエンド幅",
+    "spokeHoleCount": "スポーク穴数",
+    "drillingPattern": "穴あけパターン",
+    "finish": "仕上げ"
+  },
+  "allStepsComplete": "すべての手順が完了しました。",
+  "editLastStep": "最後の手順を確認"
+}

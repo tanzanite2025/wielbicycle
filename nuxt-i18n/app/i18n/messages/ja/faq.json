@@ -1,0 +1,22 @@
+{
+  "title": "よくある質問",
+  "subtitle": "製品とサービスに関するよくある質問への回答を確認できます",
+  "ui": {
+    "quickAnswers": "よくある質問へのクイック回答",
+    "all": "すべて",
+    "viewAll": "すべてのFAQを見る",
+    "emptySection": "このセクションに表示できるFAQはありません。",
+    "pageIntro": "注文、製品、サービスに関するよくある質問と回答を確認できます。",
+    "searchPlaceholder": "FAQを検索...",
+    "viewMoreContent": "さらに表示",
+    "noResults": "「{query}」に一致するFAQは見つかりません",
+    "loadingAnswers": "回答を読み込み中",
+    "illustrationAlt": "FAQ画像",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "元のページを見る",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "回答を読み込めませんでした。もう一度お試しください。",
+    "showingSavedAnswers": "回答を更新できませんでした。前回読み込んだ回答を表示しています。"
+  }
+}

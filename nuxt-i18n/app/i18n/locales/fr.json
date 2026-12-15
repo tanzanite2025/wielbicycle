@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "Barre latérale du compte",
+    "addresses": {
+      "eyebrow": "Détails d'expédition",
+      "title": "Adresse",
+      "boundary": "Cela modifie l’adresse de livraison actuelle du paiement. Un carnet d'adresses de compte persistant devrait se connecter ultérieurement à une source back-end.",
+      "saveToCheckout": "Utiliser pour le paiement",
+      "saved": "Adresse de livraison mise à jour",
+      "fields": {
+        "name": "Nom",
+        "phone": "Téléphone",
+        "address": "Adresse",
+        "city": "Ville",
+        "state": "Région / province",
+        "zip": "Code postal",
+        "country": "Pays",
+        "selectStateProvince": "Sélectionner une région / province",
+        "selectCountryFirst": "Sélectionnez d’abord un pays",
+        "selectCountry": "Sélectionner un pays"
+      }
+    },
+    "cart": {
+      "eyebrow": "Prêt à payer",
+      "title": "Panier"
+    },
+    "actions": {
+      "goShop": "Aller à la boutique",
+      "refresh": "Actualiser",
+      "retry": "Réessayer"
+    },
+    "loginPrompt": {
+      "featuresLabel": "Fonctionnalités du compte"
+    },
+    "features": {
+      "points": {
+        "title": "Points",
+        "desc": "Niveau d’adhésion et solde de points"
+      },
+      "wishlist": {
+        "title": "Liste de souhaits",
+        "desc": "Produits enregistrés et ajout rapide au panier"
+      },
+      "cart": {
+        "title": "Panier",
+        "desc": "Évaluez les produits et passez votre commande plus rapidement"
+      },
+      "addresses": {
+        "title": "Adresses",
+        "desc": "Préparer les détails d'expédition pour le paiement"
+      }
+    },
+    "points": {
+      "currentLevel": "Niveau actuel",
+      "progress": "Progrès",
+      "viewFull": "Centre d'adhésion complet",
+      "unit": "points",
+      "progressAriaLabel": "Progression du niveau d’adhésion",
+      "discountRate": "Taux de remise"
+    },
+    "kicker": "Centre de compte",
+    "guestTitle": "Connectez-vous pour continuer",
+    "memberSubtitle": "Les points, la liste de souhaits, le panier et les détails du paiement sont regroupés ici.",
+    "guestSubtitle": "Ce raccourci du Dock ouvre votre espace de compte personnel.",
+    "summary": {
+      "ariaLabel": "Sommaire du compte",
+      "saved": "Enregistré",
+      "cart": "Panier"
+    },
+    "tabs": {
+      "ariaLabel": "Sections du compte",
+      "referral": "Parrainez un ami"
+    },
+    "memberTitle": "Mon compte",
+    "referral": {
+      "loading": "Chargement de votre centre de référence...",
+      "kicker": "Parrainez un ami",
+      "title": "Partagez votre code de parrainage",
+      "description": "Partagez votre code unique avec vos amis. Les points d'inscription sont ajoutés au solde de points régulier du nouveau compte.",
+      "yourCode": "Votre code de parrainage",
+      "codeGeneratedNote": "Votre code de parrainage unique est généré automatiquement pour ce compte. Les points d'inscription sont ajoutés à votre solde de points habituel et ne sont pas suivis séparément.",
+      "copy": "Copier le lien de parrainage",
+      "share": "Inviter un ami",
+      "invitationLink": "Votre lien d'invitation",
+      "copyFailed": "Sélectionnez et copiez le lien d'invitation ci-dessus pour l'envoyer à un ami.",
+      "copied": "Lien de parrainage copié",
+      "invited": "Invité",
+      "successful": "Réussi",
+      "pendingPoints": "Récompense du parrain en attente",
+      "settledPoints": "Récompense du parrain réglée",
+      "registrationPointsRule": "Les points {points} sont crédités sur un nouveau compte immédiatement lors de l'inscription et restent des points réguliers.",
+      "ruleSummary": "Gagnez {points} points après la livraison de la commande et à la fin du délai de rétractation de {days} jours.",
+      "ruleFallback": "Les récompenses suivent les règles actuelles du programme de parrainage.",
+      "historyKicker": "Activité",
+      "historyTitle": "Historique des références",
+      "empty": "Votre première référence apparaîtra ici.",
+      "newCustomer": "Nouveau client",
+      "disabledTitle": "Le centre de référence est en pause",
+      "disabledDescription": "Ce programme n'est pas disponible pour le moment. Votre compte et vos points restent inchangés.",
+      "signInTitle": "Connectez-vous pour voir votre code de parrainage",
+      "signInDescription": "Votre code de parrainage et votre lien de partage sont disponibles après votre connexion.",
+      "signIn": "Connectez-vous",
+      "loadFailed": "Les données de référence n'ont pas pu être chargées.",
+      "awaitingOrder": "En attente de la première commande",
+      "status": {
+        "pending": "En attente",
+        "ordered": "Commande payée",
+        "vesting": "Se rafraîchir",
+        "settled": "Installé",
+        "expired": "Expiré",
+        "revoked": "Révoqué",
+        "reversed": "Inversé"
+      },
+      "summaryLabel": "Résumé des parrainages"
+    },
+    "wishlist": {
+      "eyebrow": "Produits enregistrés",
+      "title": "Liste de souhaits",
+      "addAll": "Ajouter tout",
+      "addToCart": "Ajouter au panier",
+      "missingProduct": "Ce produit enregistré a besoin de données produit avant d'être ajouté au panier.",
+      "added": "Ajouté au panier",
+      "addedAll": "Produits de la liste de souhaits ajoutés au panier"
+    },
+    "orders": {
+      "eyebrow": "Historique des achats",
+      "title": "Mes commandes",
+      "loading": "Chargement des commandes...",
+      "emptyTitle": "Aucune commande pour l'instant",
+      "emptyDescription": "Les achats terminés apparaîtront ici avec leurs détails de livraison.",
+      "item": "article",
+      "items": "articles",
+      "loadingDetail": "Chargement des détails de la commande...",
+      "shippingAddress": "Adresse de livraison",
+      "delivery": "Livraison",
+      "product": "Produit",
+      "tracking": "Suivi",
+      "loadingTracking": "Chargement...",
+      "viewTracking": "Afficher les mises à jour",
+      "trackingUpdate": "Mise à jour du suivi",
+      "afterSales": "Assistance après-vente",
+      "loadingAfterSales": "Chargement...",
+      "refreshAfterSales": "Actualiser",
+      "resolution": "Résolution",
+      "returnTracking": "Suivi des retours",
+      "afterSalesItem": "Article",
+      "quantity": "Quantité",
+      "reason": "Raison",
+      "description": "Descriptif",
+      "submitting": "Envoi...",
+      "submitRequest": "Soumettre la demande",
+      "cancelling": "Annulation...",
+      "cancel": "Annuler la commande",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "loadFailed": "Les commandes n'ont pas pu être chargées.",
+      "detailFailed": "Les détails de la commande n'ont pas pu être chargés.",
+      "afterSalesLoadFailed": "Les demandes après-vente n'ont pas pu être chargées.",
+      "afterSalesSubmitFailed": "La demande après-vente n'a pas pu être soumise.",
+      "trackingFailed": "Les mises à jour de suivi ne sont pas encore disponibles.",
+      "cancelConfirm": "Annuler cette commande ?",
+      "cancelFailed": "Cette commande n'a pas pu être annulée.",
+      "status": {
+        "pending": "En attente"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "S'inscrire",
+    "loginTitle": "Connexion",
+    "username": "Nom d'utilisateur",
+    "email": "Email",
+    "password": "Mot de passe",
+    "registering": "Inscription...",
+    "loggingIn": "Connexion...",
+    "alreadyHaveAccount": "Vous avez déjà un compte?",
+    "dontHaveAccount": "Vous n'avez pas de compte?",
+    "usernameOrEmail": "Nom d'utilisateur ou Email",
+    "rememberMe": "Remember me",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "Nous prenons votre vie privée au sérieux. Toutes les connexions sont cryptées et vos données restent les vôtres.",
+    "intro": {
+      "login": "Bon retour ! Choisissez une méthode pour vous connecter :",
+      "register": "Créez un compte en quelques secondes :"
+    },
+    "divider": {
+      "email": "ou par email"
+    },
+    "fields": {
+      "username": "Nom d'utilisateur",
+      "email": "Courriel",
+      "password": "Mot de passe",
+      "referralCode": "Code de référence (facultatif)",
+      "referralCodePlaceholder": "Entrez le code de parrainage d'un ami",
+      "referralCodeHint": "Le code est appliqué lorsque vous vous connectez après l'inscription.",
+      "rememberMe": "Souviens-toi de moi"
+    },
+    "actions": {
+      "close": "Fermer la boîte de dialogue de connexion",
+      "signIn": "Connectez-vous",
+      "signUp": "Inscrivez-vous",
+      "signingIn": "Connexion...",
+      "signingUp": "Inscription...",
+      "continueWithGoogle": "Continuer avec Google"
+    },
+    "switch": {
+      "noAccount": "Vous n'avez pas de compte ?",
+      "hasAccount": "Vous avez déjà un compte ?",
+      "signUpHere": "Inscrivez-vous ici",
+      "signInHere": "Connectez-vous ici"
+    },
+    "completion": {
+      "loginTitle": "Connecté",
+      "loginMessage": "Les données de votre compte ont été synchronisées. Cliquez ci-dessous pour continuer.",
+      "googleLoginMessage": "Votre compte Google est connecté et vos données ont été synchronisées.",
+      "loginCta": "OK, reviens",
+      "registerTitle": "Compte créé",
+      "registerMessage": "Votre compte a été créé. Cliquez ci-dessous pour vous connecter et revenir.",
+      "registerCta": "Connectez-vous maintenant"
+    },
+    "validation": {
+      "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+      "passwordMin": "Le mot de passe doit comporter au moins 8 caractères.",
+      "passwordUppercase": "Le mot de passe doit inclure au moins une lettre majuscule."
+    },
+    "errors": {
+      "loginFailed": "La connexion a échoué. Veuillez réessayer.",
+      "registrationFailed": "L'enregistrement a échoué. Veuillez réessayer.",
+      "googleLoginFailed": "La connexion à Google a échoué. Veuillez réessayer.",
+      "googleInitFailed": "La connexion à Google n'a pas pu démarrer. Veuillez réessayer."
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "Tous",
+      "news": "Actualités",
+      "wheelsbuild": "Montage de roues"
+    },
+    "pages": {
+      "all": {
+        "title": "Blog",
+        "intro": "Actualités, annonces et articles pratiques.",
+        "metaTitle": "Blog"
+      },
+      "news": {
+        "title": "Actualités",
+        "intro": "Nouveautés produits, annonces et guides pratiques.",
+        "metaTitle": "Blog · Actualités"
+      },
+      "wheelsbuild": {
+        "title": "Montage de roues",
+        "intro": "Étapes de montage, vérifications et conseils pratiques.",
+        "metaTitle": "Blog · Montage de roues"
+      },
+      "detail": {
+        "metaTitle": "Blog",
+        "metaDescription": "Lisez notre dernier article."
+      }
+    },
+    "actions": {
+      "readMore": "Lire la suite",
+      "openArticle": "Lire l’article"
+    },
+    "empty": "Aucun article pour le moment.",
+    "notFound": "Article introuvable.",
+    "availableInOtherLanguages": "Disponible dans d’autres langues",
+    "categoryAriaLabel": "Catégories du blog"
+  },
+  "breadcrumbs": {
+    "home": "Accueil",
+    "guides": "Guides",
+    "blog": "Blogue",
+    "pageSections": "Rubriques de la page",
+    "label": "Fil d’Ariane",
+    "siteSections": "Rubriques du site"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "Panier",
+    "title": "Panier",
+    "closeAriaLabel": "Fermer le panier",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "Ajouter à la liste de souhaits",
+      "remove": "Retirer",
+      "continueShopping": "Continuer vos achats",
+      "checkout": "Passer à la caisse"
+    },
+    "empty": {
+      "title": "Votre panier est vide",
+      "description": "Ajoutez quelques produits pour commencer !"
+    },
+    "summary": {
+      "subtotal": "Sous-total",
+      "shipping": "Livraison",
+      "calculatedAtCheckout": "Calculée au paiement",
+      "tax": "Taxes",
+      "estimatedTotal": "Total estimé",
+      "finalShippingNote": "La livraison finale utilise le devis backend après le choix de la destination."
+    },
+    "loading": "Chargement du panier..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "Fermer le chat",
+      "collapse": "Réduire le panneau de discussion",
+      "expand": "Développer le panneau de discussion",
+      "closeHistory": "Fermer l'historique de navigation",
+      "backToWelcome": "Retour à l'accueil",
+      "switchToChat": "Passer au chat",
+      "contactViaWhatsApp": "Contacter par WhatsApp",
+      "whatsapp": "WhatsApp",
+      "email": "Courriel"
+    },
+    "attachments": {
+      "title": "Ajouter au chat",
+      "open": "Ajouter une pièce jointe ou une référence",
+      "photoLibrary": "Envoyer l'image du téléphone",
+      "camera": "Prendre une photo",
+      "order": "Envoyer la commande",
+      "product": "Envoyer le produit"
+    },
+    "productPicker": {
+      "title": "Sélectionnez un produit",
+      "description": "Recherchez un produit et ajoutez-le à votre message.",
+      "placeholder": "Rechercher des produits...",
+      "search": "Rechercher",
+      "searching": "Recherche...",
+      "clear": "Effacer la recherche",
+      "collapse": "Fermer le sélecteur de produits",
+      "empty": "Saisissez un nom de produit, un SKU ou un mot-clé à rechercher.",
+      "noResults": "Aucun produit trouvé.",
+      "error": "La recherche de produit a échoué. Veuillez réessayer.",
+      "send": "Envoyer le produit",
+      "select": "Sélectionner un produit"
+    },
+    "productDraft": {
+      "selected": "Produit sélectionné",
+      "remove": "Supprimer le produit sélectionné"
+    },
+    "fallback": {
+      "agent": "Conseiller",
+      "customer": "Client",
+      "unknown": "Inconnu"
+    },
+    "history": {
+      "title": "Historique de navigation"
+    },
+    "welcome": {
+      "logoAlt": "chat du support client",
+      "title": "Salut!",
+      "description": "Discutez avec notre équipe, suivez vos commandes ou trouvez des réponses dans notre FAQ.",
+      "onlineTeam": "Équipe d'assistance en ligne",
+      "onlineSummary": "{count} {agentLabel} en ligne · Notre équipe répond généralement en quelques minutes.",
+      "agentSingular": "conseiller",
+      "agentPlural": "conseillers",
+      "startCta": "Démarrer — Chat, commandes et FAQ",
+      "continueCta": "Continuer — Chat, commandes et FAQ"
+    },
+    "agentSelector": {
+      "online": "En ligne",
+      "descriptions": {
+        "tech": "Compatibilité, spécifications, configuration et dépannage",
+        "afterSales": "Suivi des commandes, garantie, retours et aide post-achat",
+        "sales": "Questions avant-vente, prix et devis",
+        "default": "Discutez avec notre équipe pour obtenir de l'aide et des conseils"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "En ligne",
+        "busy": "Occupé",
+        "away": "Absent",
+        "offline": "Hors ligne"
+      },
+      "conversations": "Conversations",
+      "emptyConversations": "Aucune conversation pour l'instant",
+      "noMessages": "Aucun message",
+      "refreshConversations": "Actualiser les conversations",
+      "backToList": "Retour à la liste des conversations",
+      "messagePlaceholder": "Tapez un message...",
+      "justNow": "Juste maintenant"
+    },
+    "tabs": {
+      "chat": "Chat",
+      "products": "Produits",
+      "orders": "Commandes",
+      "test": "Rapport de test",
+      "tire": "Pneu",
+      "faq": "Questions fréquentes",
+      "warranty": "Garantie",
+      "member": "Membre",
+      "calculator": "Calculatrice"
+    },
+    "orders": {
+      "madeToOrder": "Fabriqué sur commande",
+      "stock": "En stock",
+      "mixed": "Réalisation mixte",
+      "production": "Fabrication",
+      "productionStatus": {
+        "notApplicable": "Sans objet",
+        "notStarted": "En attente de production",
+        "started": "En production",
+        "completed": "Production terminée",
+        "cancelled": "Production annulée"
+      },
+      "productionStartedAt": "La production a commencé",
+      "productionCompletedAt": "Production terminée",
+      "signatureRequired": "Signature requise à la livraison",
+      "items": "articles",
+      "item": "article",
+      "loading": "Chargement des commandes...",
+      "empty": "Aucune commande pour l'instant",
+      "confirm": "Confirmer la commande avec le support"
+    },
+    "transfer": {
+      "title": "Transférer une conversation",
+      "targetAgentLabel": "Agent cible *",
+      "targetAgentPlaceholder": "Sélectionnez un mandataire",
+      "noteLabel": "Note de transfert (facultatif)",
+      "notePlaceholder": "Par exemple : le client a besoin d’un support technique...",
+      "cancel": "Annuler",
+      "transferring": "Transfert...",
+      "confirm": "Confirmer le transfert",
+      "alertSelectAgent": "Sélectionnez un agent vers lequel transférer cette conversation.",
+      "alertCurrentAgent": "Vous ne pouvez pas transférer la conversation vers l'agent actuel.",
+      "alertSuccess": "Conversation transférée vers {agent}.",
+      "alertFailed": "Le transfert a échoué.",
+      "alertRetry": "Le transfert a échoué. Veuillez réessayer plus tard.",
+      "requestFailed": "La demande de transfert a échoué"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "Impossible de calculer les taxes pour cette adresse pour le moment. Réessayez plus tard ou contactez l’assistance."
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "Sélectionnez un État ou une province"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "Ouvrir dans le navigateur du téléphone",
+      "description": "Si la connexion ou le paiement échoue, ouvrez cette page dans le navigateur du téléphone via le menu de l’application, ou copiez le lien ci-dessous.",
+      "linkLabel": "Lien de la page actuelle",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié",
+      "copyFailed": "La copie automatique a échoué. Sélectionnez le lien ci-dessus et copiez-le manuellement.",
+      "dismiss": "Fermer le message du navigateur"
+    },
+    "close": "Close",
+    "share": "Partager",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Chargement...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "Liens vers les réseaux sociaux"
+  },
+  "company": {
+    "nav": {
+      "about": "À propos de nous",
+      "aboutPage": "Présentation de l’entreprise",
+      "ourStory": "Notre histoire",
+      "globalPartners": "Partenaires internationaux",
+      "oemOdm": "Fabrication OEM et ODM",
+      "certificates": "Certificats",
+      "membershipPoints": "Adhésion et points",
+      "pictureWarehouse": "Photothèque",
+      "contact": "Nous contacter",
+      "aboutWebsite": "Moi et ce site"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "Espace personnel",
+    "openSidebar": "Ouvrir le menu latéral",
+    "menu": "Menu",
+    "chat": "Chat",
+    "quickBuy": "Achat rapide",
+    "quick": "Rapide",
+    "openCart": "Ouvrir le panier",
+    "cart": "Panier",
+    "openWishlist": "Ouvrir la liste",
+    "saved": "Favoris"
+  },
+  "faq": {
+    "title": "Questions Fréquentes",
+    "subtitle": "Trouvez des réponses aux questions courantes sur nos produits et services",
+    "ui": {
+      "quickAnswers": "Réponses rapides aux questions courantes",
+      "all": "Tout",
+      "viewAll": "Voir toutes les FAQ",
+      "emptySection": "Aucune FAQ disponible pour cette section.",
+      "pageIntro": "Parcourez les questions courantes et les réponses rapides sur les commandes, les produits et le service.",
+      "searchPlaceholder": "Rechercher dans la FAQ...",
+      "viewMoreContent": "Voir plus de contenu",
+      "noResults": "Aucune FAQ trouvée pour « {query} »",
+      "loadingAnswers": "Chargement des réponses",
+      "illustrationAlt": "Illustration FAQ",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "Voir la page source",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "Impossible de charger les réponses. Veuillez réessayer.",
+      "showingSavedAnswers": "Impossible de mettre à jour les réponses. Les dernières réponses chargées sont affichées."
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "Aidez-nous à améliorer cette page et les outils que vous utilisez au quotidien.",
+    "empty": "Aucun avis n’a encore été publié pour cette page.",
+    "formIntro": "Partagez votre avis ou signalez un problème concernant cette page.",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Dites-nous ce que vous en pensez ou ce qui n’a pas fonctionné…",
+    "optionalName": "Votre nom (facultatif)",
+    "namePlaceholder": "Saisissez votre nom (facultatif)",
+    "optionalEmail": "Votre e-mail (facultatif, non public)",
+    "emailPlaceholder": "Uniquement pour le suivi, jamais publié.",
+    "submit": "Envoyer l’avis",
+    "loading": "Chargement des avis…",
+    "loginRequired": "Connectez-vous pour laisser un avis.",
+    "loginCta": "Se connecter ou créer un compte",
+    "liveChatCta": "Ouvrir le chat",
+    "searchLabel": "Rechercher des avis",
+    "searchPlaceholder": "Saisissez un mot pour filtrer les commentaires de cette page…",
+    "anonymous": "Membre",
+    "submitting": "Envoi…",
+    "defaultTitle": "Partagez votre avis",
+    "storeReply": "Réponse de la boutique",
+    "required": "Veuillez saisir votre avis avant de l’envoyer.",
+    "submitFailed": "Échec de l’envoi de votre avis. Veuillez réessayer.",
+    "pendingMessage": "Envoi réussi. Votre avis apparaîtra après vérification.",
+    "checkingEligibility": "Vérification de la connexion…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "Filtres avancés",
+    "priceRange": "Gamme de prix",
+    "stockStatus": "État du stock",
+    "sortBy": "Trier par",
+    "rating": "Évaluation",
+    "inStock": "En stock",
+    "preOrder": "Précommande",
+    "andUp": "et plus",
+    "reset": "Réinitialiser les filtres",
+    "sort": {
+      "newest": "Plus récent",
+      "priceLowToHigh": "Prix: Bas à Élevé",
+      "priceHighToLow": "Prix: Élevé à Bas",
+      "popular": "Plus populaire",
+      "rating": "Meilleure évaluation"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "Catégories",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "Vérifier la compatibilité"
+    },
+    "dialog": {
+      "eyebrow": "Catalogue de compatibilité",
+      "title": "Trouver votre cadre ou votre fourche",
+      "close": "Fermer",
+      "tabListLabel": "Sections du catalogue de compatibilité"
+    },
+    "tabs": {
+      "frame": "Compatibilité du cadre",
+      "fork": "Compatibilité de la fourche",
+      "wheelset": "Correspondance de roues"
+    },
+    "search": {
+      "label": "Rechercher",
+      "placeholder": "Rechercher une marque ou un modèle",
+      "yearLabel": "Année du modèle",
+      "yearPlaceholder": "ex. 2024",
+      "submit": "Rechercher",
+      "clear": "Effacer",
+      "searching": "Recherche en cours..."
+    },
+    "states": {
+      "initial": "Saisissez une marque, un modèle ou une année pour rechercher dans le catalogue.",
+      "empty": "Aucun résultat correspondant n'a été trouvé.",
+      "unavailable": "Les données de compatibilité sont temporairement indisponibles. Réessayez.",
+      "noAxleInterfaceStandards": "Aucune norme d'interface d'axe n'a été enregistrée."
+    },
+    "entry": {
+      "series": "Série",
+      "generation": "Génération",
+      "market": "Marché",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "Année non précisée",
+      "allYears": "Toutes les années",
+      "axleInterfaceStandards": "Normes d'interface d'axe",
+      "wheelSize": "Taille de roue"
+    },
+    "pagination": {
+      "label": "Résultats de compatibilité",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {page} sur {totalPages}"
+    },
+    "axleInterface": {
+      "position": "Position",
+      "axleType": "Type d'axe",
+      "millimetres": "mm",
+      "positions": {
+        "front": "Avant",
+        "rear": "Arrière"
+      },
+      "axleTypes": {
+        "quickRelease": "Serrage rapide",
+        "thruAxle": "Axe traversant",
+        "boltOn": "Fixation par boulons",
+        "other": "Autre"
+      },
+      "hubOverLocknutDimension": "Entraxe"
+    },
+    "wheelset": {
+      "refineSearch": "Trop de modèles correspondent. Ajoutez une partie du nom de marque ou du modèle.",
+      "noModelOptions": "Aucune paire de cadre et de fourche correspondante n’a été trouvée.",
+      "missingBikeFrame": "Vous ne trouvez pas le cadre de votre vélo ?",
+      "modelLabel": "Modèle et année du vélo",
+      "selectModel": "Sélectionner un modèle",
+      "scopeNotice": "Les résultats comparent uniquement les tailles nominales de roues et interfaces d’axe avant et arrière enregistrées. Les freins, le dégagement des pneus et les autres critères ne sont pas vérifiés.",
+      "searchMinimumLength": "Saisissez au moins deux caractères pour filtrer les modèles.",
+      "incompleteModelOption": "Les spécifications sont incomplètes. Ce modèle ne peut pas encore filtrer les roues."
+    }
+  },
+  "footer": {
+    "links": {
+      "technicalDocs": "Documentation technique",
+      "shop": "Boutique",
+      "aboutTools": "À propos des outils",
+      "tireSizeCharts": "Guide des pneus",
+      "blog": "Blog",
+      "wheelsetBuyersGuide": "Guide des roues",
+      "about": "À propos de nous",
+      "aboutUs": "À propos de nous",
+      "contact": "Nous contacter",
+      "contactUs": "Nous contacter",
+      "ourStory": "Notre histoire",
+      "globalPartners": "Partenaires internationaux",
+      "oemOdm": "Fabrication OEM et ODM",
+      "certificates": "Certificats",
+      "membershipPoints": "Adhésion et points",
+      "pictureWarehouse": "Photothèque",
+      "meThisWebsite": "Moi et ce site",
+      "whyThisName": "Pourquoi ce nom",
+      "workbenchFeed": "Actualités de l’atelier"
+    },
+    "menus": {
+      "technology": "Technologie",
+      "products": "Produits",
+      "support": "Assistance",
+      "company": "Entreprise",
+      "resources": "Ressources",
+      "siteOverview": "À propos du site",
+      "policies": "Politiques"
+    },
+    "brand": {
+      "line1": "Une marque de Top Sports Co., Limited.",
+      "line2": "Appartement 1602, 16e étage, Lucky Centre,",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "Hong Kong.",
+      "hkLabel": "Hong Kong :",
+      "xmLabel": "Xiamen :"
+    },
+    "support": {
+      "allFaqs": "Questions fréquentes",
+      "payment": "Paiement",
+      "afterSales": "Service après-vente",
+      "warranty": "Garantie",
+      "productFeedback": "Avis sur les produits",
+      "spokecalculator": "Calculateur de rayons"
+    },
+    "subscription": {
+      "label": "Recevez les nouveautés produits et les articles du blog",
+      "placeholder": "Saisissez votre adresse e-mail",
+      "emailLabel": "Adresse e-mail",
+      "button": "S’abonner",
+      "loading": "Abonnement en cours…",
+      "success": "Abonnement réussi. Veuillez confirmer dans votre boîte e-mail.",
+      "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+      "failed": "Échec de l’abonnement. Veuillez réessayer plus tard.",
+      "verificationUnavailable": "La vérification est indisponible. Veuillez réessayer plus tard.",
+      "verificationFailed": "La vérification a échoué. Veuillez réessayer.",
+      "verificationExpired": "La vérification a expiré. Veuillez réessayer."
+    },
+    "accessibility": {
+      "navigation": "Navigation de pied de page",
+      "scrollLeft": "Faire défiler le pied de page vers la gauche",
+      "scrollRight": "Faire défiler le pied de page vers la droite",
+      "paymentMethods": "Moyens de paiement acceptés",
+      "sslSecure": "Connexion SSL sécurisée",
+      "cardPayment": "Paiement par carte"
+    },
+    "categories": {
+      "wheelset": "Produits phares",
+      "wheelComponents": "Composants et accessoires",
+      "tire": "Pneus",
+      "spokeRepairKits": "Kits de réparation de rayons",
+      "carbonRim": "Jantes en carbone"
+    },
+    "securityNotice": "Toutes les pages utilisent HTTPS et le chiffrement SSL. Les paiements sont traités de manière sécurisée ; aucune donnée de carte n’est conservée."
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "Chargement du menu…",
+      "loadFailed": "Impossible de charger le menu. Veuillez réessayer."
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "Navigation principale sur mobile",
+      "previousCategories": "Catégories précédentes",
+      "nextCategories": "Catégories suivantes",
+      "sections": {
+        "products": "Boutique",
+        "technology": "Technologie",
+        "resources": "Ressources",
+        "support": "Assistance",
+        "company": "Entreprise",
+        "guides": "Guides"
+      }
+    },
+    "searchHint": {
+      "title": "Rechercher produits et FAQ",
+      "body": "Cliquez pour rechercher des produits, la FAQ et plus encore."
+    },
+    "languagePicker": {
+      "title": "Langue",
+      "trigger": "Changer de langue",
+      "close": "Fermer le sélecteur de langue",
+      "optionsLabel": "Choisir une langue"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "Navigation de recherche de contenu",
+      "optionsLabel": "Choisissez une destination",
+      "trigger": "Ouvrir les options de recherche",
+      "triggerBody": "Choisissez Produits, FAQ, Pages ou Blog.",
+      "afterSalesTitle": "Service après-vente",
+      "afterSalesDescription": "Consultez les informations sur les retours, la garantie et le service après-vente.",
+      "afterSalesAction": "Voir les détails",
+      "contactSupportPrompt": "Des questions sur un achat ? Contactez-nous.",
+      "contactSupportAction": "Contacter l’assistance",
+      "quickLinks": {
+        "warrantyTitle": "Politique de garantie",
+        "companyTitle": "À propos",
+        "wheelBuildingTitle": "Montage des roues et contrôle qualité",
+        "spokeCalculatorTitle": "Calculateur de longueur de rayons",
+        "viewAction": "Voir",
+        "calculateAction": "Calculer"
+      },
+      "options": {
+        "products": "Produits",
+        "faq": "FAQ",
+        "pages": "Pages",
+        "blog": "Blog",
+        "productsDescription": "Parcourez les catégories ou filtrez par diamètre, pratique et compatibilité.",
+        "faqDescription": "Trouvez des réponses aux questions fréquentes.",
+        "pagesDescription": "Recherchez des pages par titre, mot-clé ou URL.",
+        "blogDescription": "Parcourez les articles et les thèmes du blog."
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "Boutique",
+      "items": {
+        "0": {
+          "label": "Catégorie A"
+        },
+        "1": {
+          "label": "Catégorie B"
+        },
+        "2": {
+          "label": "Catégorie C"
+        }
+      }
+    },
+    "support": {
+      "label": "Support",
+      "items": {
+        "0": {
+          "label": "FAQ"
+        },
+        "1": {
+          "label": "Contactez-nous"
+        },
+        "2": {
+          "label": "Garantie"
+        }
+      }
+    },
+    "about": {
+      "label": "À Propos",
+      "items": {
+        "0": {
+          "label": "Notre Histoire"
+        },
+        "1": {
+          "label": "Équipe"
+        },
+        "2": {
+          "label": "Carrières"
+        }
+      }
+    },
+    "member": {
+      "label": "Membre",
+      "items": {
+        "0": {
+          "label": "Plans d'Adhésion"
+        },
+        "1": {
+          "label": "Points et Récompenses"
+        },
+        "2": {
+          "label": "Offres Exclusives"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "guideTabs": {
+      "tireFrameClearance": "Dégagement entre pneu et cadre",
+      "schwalbeCircumference": "Circonférence des pneus Schwalbe",
+      "tubeless": "Pneus sans chambre et montage",
+      "overview": "Vue d’ensemble avant l’achat",
+      "safetyInstructions": "Consignes de sécurité",
+      "sampleAssembly": "Montage de roues sur mesure",
+      "appearanceLogo": "Finitions et logos"
+    }
+  },
+  "policyTabs": {
+    "cookie": "Politique relative aux cookies",
+    "privacy": "Politique de confidentialité",
+    "refundCancellation": "Remboursements et annulations",
+    "terms": "Conditions d’utilisation"
+  },
+  "privacy": {
+    "button": "Déclaration de confidentialité",
+    "title": "Déclaration de confidentialité"
+  },
+  "privateOrderAttachments": {
+    "attachment": "Pièce jointe",
+    "closePreview": "Fermer l’aperçu",
+    "download": "Télécharger",
+    "downloadFailed": "Impossible de télécharger cette pièce jointe. Actualisez la page et réessayez.",
+    "downloadToView": "Téléchargez ce fichier pour le consulter.",
+    "image": "Image",
+    "loading": "Chargement…",
+    "readFailed": "Impossible d’ouvrir cette pièce jointe. Actualisez la page et réessayez.",
+    "shipmentImage": "Photo de l’expédition",
+    "video": "Vidéo"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "Informations produit",
+    "tabListLabel": "Sections d'informations produit",
+    "tabs": {
+      "details": "Détails",
+      "afterSales": "Service après-vente",
+      "packaging": "Emballage",
+      "productShippingInfo": "Livraison"
+    },
+    "empty": {
+      "details": "Les détails du produit n'ont pas encore été ajoutés.",
+      "afterSales": "Les informations de service après-vente n'ont pas encore été ajoutées.",
+      "packaging": "Les informations d'emballage n'ont pas encore été ajoutées.",
+      "productShippingInfo": "Les informations de livraison n'ont pas encore été ajoutées."
+    }
+  },
+  "productReviews": {
+    "eyebrow": "Avis clients",
+    "title": "Notes et avis",
+    "summaryLabel": "{rating} sur 5 pour {count} avis",
+    "reviewCount": "{count} avis",
+    "loading": "Chargement des avis...",
+    "loadError": "Les avis ne peuvent pas être chargés.",
+    "retry": "Réessayer",
+    "empty": "Aucun avis pour le moment.",
+    "ratingLabel": "{rating} étoiles sur 5",
+    "imageAlt": "Image de l'avis client",
+    "verifiedPurchase": "Achat vérifié",
+    "helpfulCount": "{count} personne(s) ont trouvé cela utile",
+    "storeReply": "Réponse de la boutique",
+    "loadingMore": "Chargement...",
+    "loadMore": "Charger plus d'avis"
+  },
+  "products": {
+    "searchResults": "Résultats de recherche",
+    "searchFor": "Rechercher",
+    "allProducts": "Tous les produits",
+    "loading": "Chargement...",
+    "noResults": "Aucun produit trouvé",
+    "tryAdjustFilters": "Essayez d'ajuster les filtres",
+    "loadMore": "Charger plus",
+    "items": "articles",
+    "nav": {
+      "technicalDocs": "Documentation technique",
+      "shop": "Boutique",
+      "aboutTools": "À propos des outils",
+      "tireSizeCharts": "Guide des pneus",
+      "blog": "Blog",
+      "wheelsetBuyersGuide": "Guide des roues",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "Poids d’expédition",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "Étapes d'achat rapide",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "Catégorie",
+      "placeholder": "Rechercher des produits... (Entrée ou pause pour chercher)"
+    },
+    "placeholder": {
+      "stepTitle": "Étape {step}",
+      "stepName": "Étape {step}"
+    },
+    "summary": {
+      "items": "Articles",
+      "weight": "Poids",
+      "price": "Prix"
+    },
+    "actions": {
+      "toCart": "Au panier",
+      "payment": "Paiement",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "Corps de roue libre",
+      "frontAxle": "Entraxe du moyeu avant",
+      "rearAxle": "Entraxe du moyeu arrière",
+      "spokeHoleCount": "Nombre de trous de rayons",
+      "drillingPattern": "Motif de perçage",
+      "finish": "Finition"
+    },
+    "allStepsComplete": "Toutes les étapes sont terminées.",
+    "editLastStep": "Vérifier la dernière étape"
+  },
+  "recommendations": {
+    "previous": "Produits recommandés précédents",
+    "next": "Produits recommandés suivants",
+    "title": "Produits recommandés",
+    "empty": "Aucune recommandation pour le moment",
+    "shopTitle": "Produits recommandés",
+    "productDetailTitle": "Vous aimerez peut-être aussi"
+  },
+  "search": {
+    "placeholder": "Rechercher...",
+    "button": "Rechercher",
+    "popularTitle": "Recherches populaires",
+    "popularAriaLabel": "Recherches populaires",
+    "recommendedProducts": "Produits recommandés",
+    "recommendedProductsTitle": "Commencez par les articles populaires",
+    "recommendedCategoriesTitle": "Parcourir par type"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "Catégories de la boutique",
+    "children": "Sous-catégories",
+    "loading": "Chargement des catégories...",
+    "all": "Tout",
+    "productFilter": "Filtre de produits",
+    "empty": "No shop categories are available yet.",
+    "view": "Voir",
+    "item": "sous-catégorie",
+    "items": "sous-catégories"
+  },
+  "shopPage": {
+    "categoryRailLabel": "Navigation des catégories de la boutique",
+    "products": {
+      "loading": "Chargement des produits...",
+      "empty": {
+        "title": "Aucun produit n’est encore disponible.",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "Ajouter à la liste de souhaits",
+      "view": "Voir"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "Filtre et plus",
+    "staticPages": "Pages",
+    "categories": "Catégories de produits",
+    "categoriesPlaceholder": "Arbre des catégories de produits (à implémenter)",
+    "quickSearch": "Recherche rapide",
+    "productSearch": "Recherche de produits",
+    "searchProductPlaceholder": "Entrez le nom du produit...",
+    "searchProducts": "Rechercher des produits",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Filtrer les paires de roues, jantes et moyeux",
+      "description": "Choisissez une catégorie, un diamètre de roue ou une pratique pour trouver les produits correspondants.",
+      "loading": "Chargement des filtres…",
+      "loadFailed": "Impossible de charger les filtres.",
+      "retry": "Réessayer",
+      "reset": "Effacer les filtres",
+      "directSearch": "Rechercher directement",
+      "viewResults": "Rechercher les produits correspondants",
+      "wheelSize": "Diamètre de roue",
+      "wheelSizeHint": "Choisissez le même diamètre pour les deux roues ou réglez-les séparément.",
+      "sameFrontRear": "Même diamètre à l’avant et à l’arrière",
+      "frontWheelSize": "Roue avant",
+      "rearWheelSize": "Roue arrière",
+      "ridingUse": "Pratique",
+      "compatibility": "Compatibilité",
+      "tubelessSupport": "Compatibilité tubeless",
+      "tubelessSupported": "Compatible tubeless",
+      "selected": "Sélectionné",
+      "notSure": "Je ne sais pas",
+      "fields": {
+        "frontAxle": "Axe avant",
+        "rearAxle": "Axe arrière",
+        "brakeInterface": "Interface de freinage",
+        "freehubBody": "Corps de roue libre"
+      },
+      "empty": "Aucun filtre n’est disponible pour cette catégorie pour le moment.",
+      "ridingUseLabels": {
+        "allMountain": "VTT all-mountain",
+        "bmx": "BMX",
+        "crossCountry": "VTT cross-country",
+        "cyclocross": "Cyclo-cross",
+        "dirtJump": "Saut sur terre",
+        "downhill": "VTT de descente",
+        "enduro": "VTT enduro",
+        "fatBike": "Fatbike",
+        "foldingBike": "Vélo pliant",
+        "gravel": "Gravel",
+        "road": "Cyclisme sur route",
+        "snow": "Cyclisme sur neige",
+        "touringBikepacking": "Voyage / bikepacking",
+        "trail": "VTT trail",
+        "track": "Cyclisme sur piste",
+        "triathlonTimeTrial": "Triathlon / contre-la-montre",
+        "trials": "Trial",
+        "urbanCommuting": "Déplacements urbains"
+      },
+      "addWheelSize": "Ajouter la taille",
+      "wheelsetsCategory": "Paires de roues"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "Questions fréquentes",
+      "payment": "Paiement",
+      "shipping": "Livraison",
+      "afterSales": "Service après-vente",
+      "warranty": "Garantie",
+      "warrantyCheck": "Vérifier la garantie",
+      "productFeedback": "Avis sur les produits",
+      "spokeCalculator": "Calculateur de rayons",
+      "testReport": "Rapports d’essai"
+    }
+  },
+  "toolsNavigation": {
+    "label": "Outils",
+    "overviewLabel": "Vue d’ensemble des outils",
+    "eyebrow": "Choix des composants vélo",
+    "description": "Recherchez, filtrez et comparez les caractéristiques des composants. Chaque outil comprend les explications nécessaires pour comprendre ses résultats.",
+    "openTool": "Ouvrir l’outil",
+    "schwalbeTireSelectorLabel": "Sélecteur de pneus Schwalbe",
+    "schwalbeTireSelectorDescription": "Recherchez et filtrez le catalogue de pneus Schwalbe par modèle et taille, avec des explications sur la construction et les caractéristiques.",
+    "brandWheelsetSpokeSpecsLabel": "Spécifications des rayons et écrous de roues",
+    "brandWheelsetSpokeSpecsDescription": "Filtrez par marque ou recherchez un modèle de roue pour consulter les longueurs de rayons, les croisements et les spécifications des écrous, avec les notes sur les kits de réparation.",
+    "spokeLengthCalculatorLabel": "Calculateur de longueur de rayons",
+    "spokeLengthCalculatorDescription": "Calculez la longueur des rayons avant et arrière avec un assistant complet pour la jante, le moyeu, le rayonnage, les corrections et les écrous, avec les conseils de mesure et de lecture des résultats.",
+    "spokeLacingTopologySimulatorLabel": "Simulateur de motifs de rayonnage",
+    "spokeLacingTopologySimulatorDescription": "Visualisez les positions des trous, les motifs de rayonnage, les dispositions G3 et 2:1 et la géométrie des deux flasques, avec explications et limites de prévisualisation.",
+    "dynamicTirePressureCalculatorLabel": "Calculateur dynamique de pression des pneus",
+    "dynamicTirePressureCalculatorDescription": "Découvrez comment la charge, la pression, la vitesse et l’inclinaison modifient la surface de contact et la force en virage estimées.",
+    "spokeStressReliefMechanicsLabel": "Mécanique de détente des rayons en acier inoxydable",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "Calculateur de longueur de valve de chambre à air",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "Assistant de compatibilité corps de roue libre et cassette",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "Calculateur de compatibilité des largeurs de pneu et de jante",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "Convertisseur de dimensions de pneus",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "register": "S'inscrire",
+    "login": "Connexion",
+    "logout": "Déconnexion",
+    "points": "Point: {count}",
+    "memberCenter": "Member Center",
+    "closeLogin": "Close Login"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Je ne sais pas"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "Aucune paire de roues ne correspond encore à ces critères de compatibilité.",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Mode de recherche",
+      "questionnaire": "Par critères",
+      "bikeModel": "Par modèle de vélo"
+    },
+    "optionHelp": {
+      "trigger": "Afficher les détails sur {option}"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "Liste de souhaits",
+    "subtitle": "Les produits ajoutés à votre liste apparaîtront ici.",
+    "closeAriaLabel": "Fermer la liste de souhaits",
+    "loading": "Chargement de la liste de souhaits...",
+    "productImageAlt": "Image du produit",
+    "productFallback": "Produit",
+    "empty": {
+      "title": "Votre liste de souhaits est vide",
+      "description": "Enregistrez les produits que vous aimez pour les retrouver et les partager rapidement plus tard."
+    },
+    "actions": {
+      "shareToChat": "Partager dans le chat",
+      "remove": "Retirer"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "ACTUALITÉS DE L’ATELIER",
+      "title": "Notes de l’atelier",
+      "description": "Des notes concrètes sur le montage, les réparations, les mesures et la compatibilité, directement depuis l’atelier.",
+      "metaTitle": "Actualités de l’atelier | Notes de l’atelier",
+      "metaDescription": "Des notes concrètes sur le montage, les réparations, les mesures et la compatibilité, directement depuis l’atelier."
+    },
+    "states": {
+      "unavailable": "Les notes de l’atelier sont temporairement indisponibles.",
+      "loading": "Chargement des notes de l’atelier...",
+      "empty": "Aucune note de l’atelier n’a encore été publiée.",
+      "upToDate": "Vous êtes à jour."
+    },
+    "actions": {
+      "retry": "Réessayer",
+      "loadMore": "Afficher plus de notes",
+      "loadingMore": "Chargement..."
+    },
+    "accessibility": {
+      "feed": "Notes de l’atelier",
+      "topics": "Sujets de la note"
+    },
+    "entry": {
+      "mentionedOrUsed": "Mentionné / utilisé",
+      "workshopPhoto": "Photo de l’atelier"
+    },
+    "lightbox": {
+      "label": "Photo de l’atelier",
+      "close": "Fermer",
+      "previousPhoto": "Photo précédente",
+      "nextPhoto": "Photo suivante"
+    }
+  }
+}

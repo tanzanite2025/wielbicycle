@@ -1,0 +1,80 @@
+{
+  "stepsAriaLabel": "Steg för snabbköp",
+  "noPublishedFlow": "No published QUICK flow is available.",
+  "emptyStep": "No products are available for this step.",
+  "search": {
+    "categoryLabel": "Kategori",
+    "placeholder": "Sök produkter... (Enter eller paus för att söka)"
+  },
+  "placeholder": {
+    "stepTitle": "Steg {step}",
+    "stepName": "Steg {step}"
+  },
+  "summary": {
+    "items": "Artiklar",
+    "weight": "Vikt",
+    "price": "Pris"
+  },
+  "actions": {
+    "toCart": "Till varukorg",
+    "payment": "Betalning",
+    "addToCart": "Add to cart",
+    "directPayment": "Pay now"
+  },
+  "entry": {
+    "directSelect": {
+      "title": "I know my specs",
+      "description": "Choose configured items now.",
+      "action": "Start"
+    },
+    "readyMatch": {
+      "title": "Match ready wheelsets",
+      "description": "Coming next."
+    },
+    "eyebrow": "QUICKBUY",
+    "title": "Choose how to start",
+    "wheelsetSelectionAssistant": {
+      "title": "Find my bike specs",
+      "description": "Answer guided fit questions.",
+      "action": "Start",
+      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+    },
+    "contactService": {
+      "modalTitle": "Email or chat with support",
+      "title": "Email support",
+      "description": "Send specs or questions by email.",
+      "action": "Start"
+    }
+  },
+  "help": {
+    "title": "QUICK instructions"
+  },
+  "filters": {
+    "label": "Filters",
+    "clear": "Clear",
+    "empty": "No values available"
+  },
+  "productRail": {
+    "label": "Available products",
+    "empty": "No products are available for this step."
+  },
+  "selection": {
+    "label": "Selected products",
+    "editHint": "Review and adjust your selections"
+  },
+  "defaultSteps": {
+    "step1": "Step 1",
+    "step2": "Step 2",
+    "step3": "Step 3"
+  },
+  "configuration": {
+    "freehubBody": "Frihjulskropp",
+    "frontAxle": "Inbyggnadsbredd för framnav",
+    "rearAxle": "Inbyggnadsbredd för baknav",
+    "spokeHoleCount": "Antal ekerhål",
+    "drillingPattern": "Borrmönster",
+    "finish": "Ytbehandling"
+  },
+  "allStepsComplete": "Alla steg är slutförda.",
+  "editLastStep": "Granska det sista steget"
+}

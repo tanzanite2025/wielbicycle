@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "全部",
+    "news": "资讯",
+    "wheelsbuild": "轮组制作"
+  },
+  "pages": {
+    "all": {
+      "title": "博客",
+      "intro": "最新动态、公告与实用文章。",
+      "metaTitle": "博客"
+    },
+    "news": {
+      "title": "资讯",
+      "intro": "产品更新、公告与实用指南。",
+      "metaTitle": "博客 · 资讯"
+    },
+    "wheelsbuild": {
+      "title": "轮组制作",
+      "intro": "轮组编制流程、检查要点与实用技巧。",
+      "metaTitle": "博客 · 轮组制作"
+    },
+    "detail": {
+      "metaTitle": "博客",
+      "metaDescription": "阅读最新文章。"
+    }
+  },
+  "actions": {
+    "readMore": "阅读更多",
+    "openArticle": "阅读文章"
+  },
+  "empty": "暂无文章。",
+  "notFound": "未找到文章。",
+  "availableInOtherLanguages": "其他语言版本",
+  "categoryAriaLabel": "博客分类"
+}

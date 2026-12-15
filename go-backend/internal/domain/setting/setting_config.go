@@ -1,0 +1,61 @@
+package setting
+
+// SiteSettings 站点设置响应
+type SiteSettings struct {
+	SiteName          string `json:"site_name"`
+	SiteDescription   string `json:"site_description"`
+	SiteLogo          string `json:"site_logo"`
+	SiteLogoWidth     int    `json:"site_logo_width,omitempty"`
+	SiteLogoHeight    int    `json:"site_logo_height,omitempty"`
+	SiteFavicon       string `json:"site_favicon"`
+	ContactEmail      string `json:"contact_email"`
+	ContactPhone      string `json:"contact_phone"`
+	SocialLinks       string `json:"social_links"` // JSON格式
+	AdminBrandName    string `json:"admin_brand_name"`
+	AdminBrandInitial string `json:"admin_brand_initial"`
+	AdminPanelLabel   string `json:"admin_panel_label"`
+	AdminLoginTitle   string `json:"admin_login_title"`
+	AdminFooterText   string `json:"admin_footer_text"`
+	AdminHTMLTitle    string `json:"admin_html_title"`
+}
+
+// LoyaltySettings 积分获取规则配置。
+type LoyaltySettings struct {
+	ReferralReferrerPoints    int `json:"referral_referrer_points"`
+	ReferralRefereePoints     int `json:"referral_referee_points"`
+	CheckInBasePoints         int `json:"checkin_base_points"`
+	CheckInStreakIntervalDays int `json:"checkin_streak_interval_days"`
+	CheckInStreakBonusPoints  int `json:"checkin_streak_bonus_points"`
+	CheckInMaxPoints          int `json:"checkin_max_points"`
+}
+
+// DefaultLoyaltySettings 返回与默认种子数据一致的积分规则。
+func DefaultLoyaltySettings() LoyaltySettings {
+	return LoyaltySettings{
+		ReferralReferrerPoints:    100,
+		ReferralRefereePoints:     50,
+		CheckInBasePoints:         10,
+		CheckInStreakIntervalDays: 7,
+		CheckInStreakBonusPoints:  5,
+		CheckInMaxPoints:          50,
+	}
+}
+
+// EmailSettings 邮件设置
+type EmailSettings struct {
+	SMTPHost     string `json:"smtp_host"`
+	SMTPPort     int    `json:"smtp_port"`
+	SMTPUsername string `json:"smtp_username"`
+	SMTPPassword string `json:"smtp_password"` // 敏感信息，不应公开
+	FromEmail    string `json:"from_email"`
+	FromName     string `json:"from_name"`
+}
+
+// SocialSettings 社交媒体设置
+type SocialSettings struct {
+	Facebook  string `json:"facebook"`
+	Instagram string `json:"instagram"`
+	X         string `json:"x"`
+	YouTube   string `json:"youtube"`
+	Reddit    string `json:"reddit"`
+}

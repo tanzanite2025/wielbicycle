@@ -1,0 +1,80 @@
+{
+  "stepsAriaLabel": "त्वरित खरीद चरण",
+  "noPublishedFlow": "No published QUICK flow is available.",
+  "emptyStep": "No products are available for this step.",
+  "search": {
+    "categoryLabel": "श्रेणी",
+    "placeholder": "उत्पाद खोजें... (Enter या रुककर खोजें)"
+  },
+  "placeholder": {
+    "stepTitle": "चरण {step}",
+    "stepName": "चरण {step}"
+  },
+  "summary": {
+    "items": "आइटम",
+    "weight": "वजन",
+    "price": "कीमत"
+  },
+  "actions": {
+    "toCart": "कार्ट में जाएं",
+    "payment": "भुगतान",
+    "addToCart": "Add to cart",
+    "directPayment": "Pay now"
+  },
+  "entry": {
+    "directSelect": {
+      "title": "I know my specs",
+      "description": "Choose configured items now.",
+      "action": "Start"
+    },
+    "readyMatch": {
+      "title": "Match ready wheelsets",
+      "description": "Coming next."
+    },
+    "eyebrow": "QUICKBUY",
+    "title": "Choose how to start",
+    "wheelsetSelectionAssistant": {
+      "title": "Find my bike specs",
+      "description": "Answer guided fit questions.",
+      "action": "Start",
+      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+    },
+    "contactService": {
+      "modalTitle": "Email or chat with support",
+      "title": "Email support",
+      "description": "Send specs or questions by email.",
+      "action": "Start"
+    }
+  },
+  "help": {
+    "title": "QUICK instructions"
+  },
+  "filters": {
+    "label": "Filters",
+    "clear": "Clear",
+    "empty": "No values available"
+  },
+  "productRail": {
+    "label": "Available products",
+    "empty": "No products are available for this step."
+  },
+  "selection": {
+    "label": "Selected products",
+    "editHint": "Review and adjust your selections"
+  },
+  "defaultSteps": {
+    "step1": "Step 1",
+    "step2": "Step 2",
+    "step3": "Step 3"
+  },
+  "configuration": {
+    "freehubBody": "फ्रीहब बॉडी",
+    "frontAxle": "फ्रंट हब की दूरी",
+    "rearAxle": "रियर हब की दूरी",
+    "spokeHoleCount": "स्पोक छेदों की संख्या",
+    "drillingPattern": "ड्रिलिंग पैटर्न",
+    "finish": "फिनिश"
+  },
+  "allStepsComplete": "सभी चरण पूरे हो गए हैं।",
+  "editLastStep": "अंतिम चरण की समीक्षा करें"
+}

@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Alle",
+    "news": "Neuigkeiten",
+    "wheelsbuild": "Laufradbau"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Neuigkeiten, Ankündigungen und hilfreiche Artikel.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Neuigkeiten",
+      "intro": "Produktneuheiten, Ankündigungen und kurze Ratgeber.",
+      "metaTitle": "Blog · Neuigkeiten"
+    },
+    "wheelsbuild": {
+      "title": "Laufradbau",
+      "intro": "Abläufe, Prüfungen und praktische Tipps zum Laufradbau.",
+      "metaTitle": "Blog · Laufradbau"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "Lesen Sie unseren neuesten Artikel."
+    }
+  },
+  "actions": {
+    "readMore": "Mehr lesen",
+    "openArticle": "Artikel lesen"
+  },
+  "empty": "Noch keine Artikel vorhanden.",
+  "notFound": "Artikel nicht gefunden.",
+  "availableInOtherLanguages": "In weiteren Sprachen verfügbar",
+  "categoryAriaLabel": "Blogkategorien"
+}

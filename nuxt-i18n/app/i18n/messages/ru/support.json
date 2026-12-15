@@ -1,0 +1,13 @@
+{
+  "nav": {
+    "faqs": "Частые вопросы",
+    "payment": "Оплата",
+    "shipping": "Доставка",
+    "afterSales": "Послепродажное обслуживание",
+    "warranty": "Гарантия",
+    "warrantyCheck": "Проверка гарантии",
+    "productFeedback": "Отзывы о товарах",
+    "spokeCalculator": "Калькулятор спиц",
+    "testReport": "Отчёты об испытаниях"
+  }
+}

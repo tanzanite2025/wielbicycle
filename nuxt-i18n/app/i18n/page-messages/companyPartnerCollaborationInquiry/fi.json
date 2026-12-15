@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM/ODM-merkkivalmistus"
+    },
+    "dealerBuilder": {
+      "title": "Tukku myymälöille ja kiekonrakentajille"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Kilpajoukkueet ja brändilähettiläät"
+    },
+    "inquiryForm": {
+      "eyebrow": "Globaalit kumppanuudet",
+      "title": "Kerro meille projektistasi",
+      "description": "Kerro lyhyesti yhteistyötarpeistasi.",
+      "partnershipType": "Yhteistyökanava",
+      "businessType": "Olen a",
+      "organization": "Yritys tai organisaatio",
+      "name": "Yhteyshenkilön nimi",
+      "email": "Sähköpostiosoite",
+      "whatsapp": "WhatsApp-numero (valinnainen)",
+      "wechat": "WeChat-tunnus tai puhelin (valinnainen)",
+      "message": "Hankkeen tiedot ja vaatimukset",
+      "responseTime": "Vastaamme 48 tunnin kuluessa.",
+      "cancel": "Peruuta",
+      "submit": "Lähetä",
+      "sending": "Lähetetään...",
+      "submitFailed": "Emme voineet lähettää kyselyäsi. Tarkista yhteys ja yritä uudelleen.",
+      "submitSuccess": "Kiitos yhteydenotostasi. Vastaamme 48 tunnin kuluessa.",
+      "businessTypes": {
+        "brand": "Polkupyörän merkki",
+        "bikeShop": "Pyöräkauppa tai jälleenmyyjä",
+        "wheelBuilder": "Itsenäinen pyöränrakentaja",
+        "team": "Joukkue tai pyöräilyseura",
+        "rider": "Yksittäinen ratsastaja",
+        "other": "muu"
+      }
+    }
+  }
+}

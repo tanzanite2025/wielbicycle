@@ -1,0 +1,77 @@
+{
+  "links": {
+    "technicalDocs": "Technische Dokumentation",
+    "shop": "Shop",
+    "aboutTools": "Über die Werkzeuge",
+    "tireSizeCharts": "Reifenratgeber",
+    "blog": "Blog",
+    "wheelsetBuyersGuide": "Laufradratgeber",
+    "about": "Über uns",
+    "aboutUs": "Über uns",
+    "contact": "Kontakt",
+    "contactUs": "Kontakt",
+    "ourStory": "Unsere Geschichte",
+    "globalPartners": "Weltweite Partner",
+    "oemOdm": "OEM- und ODM-Fertigung",
+    "certificates": "Zertifikate",
+    "membershipPoints": "Mitgliedschaft und Punkte",
+    "pictureWarehouse": "Bildergalerie",
+    "meThisWebsite": "Ich und diese Website",
+    "whyThisName": "Warum dieser Name",
+    "workbenchFeed": "Neuigkeiten aus der Werkstatt"
+  },
+  "menus": {
+    "technology": "Technologie",
+    "products": "Produkte",
+    "support": "Kundenservice",
+    "company": "Unternehmen",
+    "resources": "Ressourcen",
+    "siteOverview": "Über diese Website",
+    "policies": "Richtlinien"
+  },
+  "brand": {
+    "line1": "Eine Marke von Top Sports Co., Limited.",
+    "line2": "Einheit 1602, 16. Etage, Lucky Centre,",
+    "line3": "165–171 Wan Chai Road, Wan Chai",
+    "line4": "Hongkong.",
+    "hkLabel": "Hongkong:",
+    "xmLabel": "Xiamen:"
+  },
+  "support": {
+    "allFaqs": "Häufige Fragen",
+    "payment": "Zahlung",
+    "afterSales": "Kundendienst",
+    "warranty": "Garantie",
+    "productFeedback": "Produktrückmeldungen",
+    "spokecalculator": "Speichenrechner"
+  },
+  "subscription": {
+    "label": "Neue Produkte und Blogbeiträge abonnieren",
+    "placeholder": "E-Mail-Adresse eingeben",
+    "emailLabel": "E-Mail-Adresse",
+    "button": "Abonnieren",
+    "loading": "Wird abonniert…",
+    "success": "Erfolgreich abonniert. Bitte bestätigen Sie das Abonnement per E-Mail.",
+    "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "failed": "Das Abonnement ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "verificationUnavailable": "Die Verifizierung ist nicht verfügbar. Bitte versuchen Sie es später erneut.",
+    "verificationFailed": "Die Verifizierung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "verificationExpired": "Die Verifizierung ist abgelaufen. Bitte versuchen Sie es erneut."
+  },
+  "accessibility": {
+    "navigation": "Fußzeilennavigation",
+    "scrollLeft": "Fußzeilennavigation nach links scrollen",
+    "scrollRight": "Fußzeilennavigation nach rechts scrollen",
+    "paymentMethods": "Akzeptierte Zahlungsmethoden",
+    "sslSecure": "Sichere SSL-Verbindung",
+    "cardPayment": "Kartenzahlung"
+  },
+  "categories": {
+    "wheelset": "Spitzenprodukte",
+    "wheelComponents": "Komponenten und Zubehör",
+    "tire": "Reifen",
+    "spokeRepairKits": "Speichen-Reparatursets",
+    "carbonRim": "Carbonfelgen"
+  },
+  "securityNotice": "Alle Seiten verwenden HTTPS mit SSL-Verschlüsselung. Zahlungen werden sicher verarbeitet; es werden keine Kartendaten gespeichert."
+}

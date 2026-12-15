@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "Shop category navigation",
+  "products": {
+    "loading": "Loading products...",
+    "empty": {
+      "title": "No products are available yet.",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "Add to wishlist",
+    "view": "View"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}

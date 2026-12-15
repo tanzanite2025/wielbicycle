@@ -1,0 +1,100 @@
+node_modules/
+.nuxt/
+.output/
+.env
+.env.*
+.DS_Store
+dist/
+output/
+/local-development-reviewed-historical-customer-service-attachment-access.json
+*.log
+*.err
+.cache/
+vendor/
+.playwright-cli/
+.codex-gh-artifacts-*/
+go-backend/uploads/
+go-backend/site-logo-uploads/
+go-backend/uploads-private/
+nuxt-i18n/public/company/.storefront-release-version
+
+# IDE & OS
+.vscode/
+.vs/
+.idea/
+Thumbs.db
+.gemini/
+
+# Archives & Large Files
+*.zip
+*.tar.gz
+*.tar
+*.rar
+*.7z
+
+# Databases
+*.sql
+!go-backend/migrations/*.sql
+*.sqlite
+*.db
+
+# Temporary & Build files
+tmp/
+temp/
+build/
+.gocache/
+coverage/
+playwright-report/
+test-results/
+
+# Hostinger runtime environment
+deployment/production.env
+
+# Release boundary evidence is retained outside Git
+release-evidence/
+/preview-schwalbe-tire-selector.html
+
+# Local confidential documentation and HTML reference folders
+**/[dD][oO][cC][sS]/
+**/[hH][tT][mM][lL]资料/
+
+# Local licensed standards and private engineering reference manuals
+/ETRTO_Standard_2024_Tire_Rim_Combinations.pdf
+/ISO-5775-1-2023.pdf
+/ISO-5775-2-2021.pdf
+/ISO_5775_与_ETRTO_2024_自行车轮胎车圈工程标准手册.md
+/ISO_5775与ETRTO全套工程数据完全解密手册.md
+
+# Local reference images previously excluded from releases
+/hooked-rim-tc.jpg
+/hookless-rim-tss.jpg
+/无钩车圈_Hookless_TSS_剖面图.jpg
+/有钩车圈_Hooked_TC_剖面图.jpg
+/nuxt-i18n/public/images/hooked-rim-tc.jpg
+/nuxt-i18n/public/images/hookless-rim-tss.jpg
+
+# Local photo placement instructions are not website content
+/nuxt-i18n/public/media/company/about/hole-patterns/drilled-rim-lacing-photos/PHOTO-WALL-IMAGE-PLACEMENT-AND-NAMING-GUIDE.md
+
+# Local private BOM spreadsheets and one-off Excel repair tools
+/target.xlsx
+/fixed.xlsx
+/fix_excel.ps1
+/inspect_excel.ps1
+/repair.ps1
+
+# Local HTML report references and temporary report previews
+/modular_report/
+/report_temp.html
+
+# Internal media placement guides are not public storefront content
+/nuxt-i18n/public/testreport/**/*.md
+
+# Local Codex validation output must not enter release commits
+/nuxt-i18n/.nitro-codex-validation/
+/nuxt-i18n/.nuxt-codex-validation/
+/nuxt-i18n/.output-codex-validation/
+
+# Private local competitor wheelset planning references
+/wheelset_matrix.html
+/wheelset_planner/

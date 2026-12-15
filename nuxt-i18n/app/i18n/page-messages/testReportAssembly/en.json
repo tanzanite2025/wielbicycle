@@ -1,0 +1,185 @@
+{
+  "title": "Wheelset Assembly Instructions",
+  "homePreview": {
+    "viewGuide": "View the full wheel building guide",
+    "opensInNewTab": "(opens in a new tab)",
+    "preparationAndLacing": {
+      "step": "01 / Lacing",
+      "title": "Check parts and lace the wheel",
+      "description": "Check the rim, hub, spokes and nipples, then lace the specified pattern.",
+      "visualLabel": "Components",
+      "visualValue": "LACING"
+    },
+    "spokeTension": {
+      "step": "02 / Tension",
+      "title": "Balance tension on each side",
+      "description": "Raise tension in stages and compare spokes on the same side with a meter.",
+      "visualLabel": "Spoke tension",
+      "visualValue": "SAME SIDE"
+    },
+    "truingAndDish": {
+      "step": "03 / Truing",
+      "title": "Check trueness and dish",
+      "description": "Measure lateral and radial runout, then check rim centering at the hub.",
+      "visualLabel": "Alignment",
+      "visualValue": "RUNOUT & DISH"
+    },
+    "stressRelief": {
+      "step": "04 / Stress relief",
+      "title": "Recheck after stress relief",
+      "description": "Repeat stress relief and remeasure until tension and trueness are stable.",
+      "visualLabel": "Stress relief",
+      "visualValue": "RECHECKED"
+    },
+    "finalInspection": {
+      "step": "05 / Inspection",
+      "title": "Inspect the finished wheel",
+      "description": "Verify final tension and dish, then spin the wheel to check smooth rotation.",
+      "visualLabel": "Quality check",
+      "visualValue": "FINAL CHECK"
+    },
+    "packing": {
+      "step": "06 / Packing",
+      "title": "Match the order and pack",
+      "description": "Fit rim tape and tires as specified, then check the build against the order before packing.",
+      "visualLabel": "Order configuration",
+      "visualValue": "TO SPEC"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Preparation",
+      "items": [
+        "Inspect all components to ensure they are intact (rim, hub, spokes, nipples).",
+        "We use our self-developed semi-automatic wheel truing stand, which allows centering adjustments without the need for a dishing tool, together with the Xieda spoke tension meter and several other tools we have designed ourselves."
+      ],
+      "images": [
+        {
+          "alt": "Self-developed wheel truing stand",
+          "caption": "Truing Stand"
+        },
+        {
+          "alt": "Wheel building tools",
+          "caption": "Building Tools"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Lacing the Wheel",
+      "items": [
+        "Insert the spokes into the hub flange according to the selected lacing pattern (e.g., 3-cross). To avoid scratches, use a dedicated lacing jig.",
+        "Thread the spokes through the rim holes in sequence, alternating inside and outside spokes to maintain balance."
+      ],
+      "images": [
+        {
+          "alt": "Spoke lacing process"
+        },
+        {
+          "alt": "Spoke lacing detail"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Installing Nipples",
+      "items": [
+        "Screw the nipples onto the ends of the spokes, tightening them lightly at first.",
+        "Ensure all spokes are correctly seated in both the hub and rim, with the lacing pattern properly aligned."
+      ],
+      "note": {
+        "jBendLabel": "J-bend spokes:",
+        "jBendBody": "follow SHIMANO's standard orientation for inside/outside placement.",
+        "straightPullLabel": "Straight-pull spokes:",
+        "straightPullBody": "the lacing is fixed and determined solely by hub design."
+      },
+      "images": [
+        {
+          "alt": "Installing nipples"
+        },
+        {
+          "alt": "Finished nipple installation"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Tensioning the Spokes",
+      "items": [
+        "Gradually and evenly tighten the nipples, working around the rim in multiple passes.",
+        "Use a tension meter to check spoke tension, slowly narrowing the tension differences on the same side."
+      ],
+      "images": [
+        {
+          "alt": "Tightening nipples"
+        },
+        {
+          "alt": "Measuring spoke tension"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Truing the Wheel",
+      "items": [
+        "Place the wheelset in the truing stand (our proprietary truing station ensures precise centering).",
+        "Adjust spoke tension to correct lateral deviations (side-to-side) and radial deviations (up-and-down).",
+        "Check the dish (rim centering relative to the hub) to ensure proper alignment."
+      ],
+      "images": [
+        {
+          "alt": "Self-developed wheel building equipment"
+        },
+        {
+          "alt": "Truing and checking tension"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Stress Relief",
+      "items": [
+        "Perform stress relief using appropriate equipment, typically 3-5 times, until spoke tension and trueness remain stable without noticeable changes.",
+        "If tension or trueness shifts after stress relief, continue adjusting and repeat the process until stability is achieved."
+      ]
+    },
+    "finalInspection": {
+      "title": "Final Inspection",
+      "items": [
+        "Confirm uniform spoke tension and apply low-strength threadlocker to ensure long-term stability of the wheelset.",
+        "Spin the wheel to check for smooth rotation and proper centering.",
+        "Install rim tape and, if required, mount the tire."
+      ],
+      "complete": "Process Complete",
+      "images": [
+        {
+          "alt": "Tubeless rim tape installation"
+        },
+        {
+          "alt": "Final packaging"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Click to Play"
+  },
+  "notes": {
+    "title": "Important Technical Notes",
+    "spokeTension": {
+      "title": "Spoke Tension",
+      "bodyBefore": "Tension values vary by specific configurations. Typical ranges are",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Tension differences on the same side should generally be within",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Check the tension range of different wheel sets",
+    "tolerances": {
+      "title": "Tolerances",
+      "lateralRadial": "Lateral/Radial runout:",
+      "dishOffset": "Dish offset:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Measurement Standards",
+      "body": "All measurements must be quantified using standard tools. Subjective feedback such as \"visual impression\" will be considered technically unreliable, and the company reserves the right to deny after-sales service in such cases."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+node_modules
+.git
+.nuxt
+.output
+dist
+output
+.cache
+*.log
+playwright-report
+test-results
+.playwright-cli
+
+# Local secrets and confidential reference material
+.env
+.env.*
+**/[dD][oO][cC][sS]
+**/[hH][tT][mM][lL]资料
+
+# Local photo placement instructions are not website content
+public/media/company/about/hole-patterns/drilled-rim-lacing-photos/PHOTO-WALL-IMAGE-PLACEMENT-AND-NAMING-GUIDE.md

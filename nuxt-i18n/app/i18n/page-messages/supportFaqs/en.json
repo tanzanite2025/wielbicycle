@@ -1,0 +1,17 @@
+{
+  "title": "Frequently Asked Questions",
+  "metaDescription": "Find answers about bicycle wheelset care, warranty, tire and rim compatibility, orders, shipping, and after-sales support in our FAQ help center.",
+  "ui": {
+    "categorizedSupport": "Categorized Support",
+    "categoriesAriaLabel": "FAQ categories",
+    "categoriesLabel": "FAQ Categories",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "all": "All",
+    "pageIntro": "Browse common questions and quick answers about orders, products, and service.",
+    "searchPlaceholder": "Search FAQs...",
+    "viewMoreContent": "View More Content",
+    "noResults": "No FAQs found matching \"{query}\"",
+    "allFaqsMetaTitle": "All FAQs"
+  }
+}

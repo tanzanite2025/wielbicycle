@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Semak keserasian"
+  },
+  "dialog": {
+    "eyebrow": "Katalog keserasian",
+    "title": "Cari rangka atau fork anda",
+    "close": "Tutup",
+    "tabListLabel": "Bahagian katalog keserasian"
+  },
+  "tabs": {
+    "frame": "Keserasian rangka",
+    "fork": "Keserasian fork",
+    "wheelset": "Padanan wheelset"
+  },
+  "search": {
+    "label": "Cari",
+    "placeholder": "Cari mengikut jenama atau model",
+    "yearLabel": "Tahun model",
+    "yearPlaceholder": "cth. 2024",
+    "submit": "Cari",
+    "clear": "Kosongkan",
+    "searching": "Sedang mencari..."
+  },
+  "states": {
+    "initial": "Masukkan jenama, model atau tahun untuk mencari dalam katalog.",
+    "empty": "Tiada rekod yang sepadan ditemui.",
+    "unavailable": "Data keserasian tidak tersedia buat sementara waktu. Sila cuba lagi.",
+    "noAxleInterfaceStandards": "Tiada piawaian antara muka gandar direkodkan."
+  },
+  "entry": {
+    "series": "Siri",
+    "generation": "Generasi",
+    "market": "Pasaran",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Tahun tidak dinyatakan",
+    "allYears": "Semua tahun",
+    "axleInterfaceStandards": "Piawaian antara muka gandar",
+    "wheelSize": "Saiz roda"
+  },
+  "pagination": {
+    "label": "Hasil keserasian",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman seterusnya",
+    "page": "Halaman {page} daripada {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Kedudukan",
+    "axleType": "Jenis gandar",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Hadapan",
+      "rear": "Belakang"
+    },
+    "axleTypes": {
+      "quickRelease": "Pelepas cepat",
+      "thruAxle": "Gandar tembus",
+      "boltOn": "Dipasang dengan bolt",
+      "other": "Lain-lain"
+    },
+    "hubOverLocknutDimension": "Jarak gandar"
+  },
+  "wheelset": {
+    "refineSearch": "Terlalu banyak model sepadan. Tambahkan nama jenama atau model.",
+    "noModelOptions": "Pasangan rangka dan fork yang sepadan tidak ditemui.",
+    "missingBikeFrame": "Tidak jumpa rangka basikal anda?",
+    "modelLabel": "Model basikal dan tahun model",
+    "selectModel": "Pilih model",
+    "scopeNotice": "Hasil hanya memadankan label saiz roda depan dan belakang serta antara muka gandar yang direkodkan. Brek, ruang tayar dan syarat keserasian lain tidak diperiksa.",
+    "searchMinimumLength": "Masukkan sekurang-kurangnya dua aksara untuk menapis model.",
+    "incompleteModelOption": "Spesifikasi belum lengkap, jadi model ini belum boleh menapis wheelset."
+  }
+}

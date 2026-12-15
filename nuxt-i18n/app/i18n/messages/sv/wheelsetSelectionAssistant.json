@@ -1,0 +1,48 @@
+{
+  "title": "Wheelset fit helper",
+  "eyebrow": "Wheelset guide",
+  "question": {
+    "back": "Back"
+  },
+  "axleQuestion": {
+    "unknown": "Jag vet inte"
+  },
+  "support": {
+    "title": "Need help choosing?",
+    "description": "Contact support with your bike model or requirements.",
+    "action": "Contact support"
+  },
+  "states": {
+    "loading": "Loading fit questions...",
+    "retry": "Try again",
+    "empty": "No fit question is available yet.",
+    "unavailable": "The fit service is temporarily unavailable. Please try again."
+  },
+  "outcome": {
+    "eyebrow": "Fit profile",
+    "fallbackTitle": "Your fit profile is ready.",
+    "back": "Review previous answer",
+    "contact": "Copy and send to support"
+  },
+  "results": {
+    "title": "Wheelset products",
+    "loading": "Matching wheelsets...",
+    "empty": "Det finns ännu inga hjulset som matchar dessa kompatibilitetsspecifikationer.",
+    "unavailable": "Matching products are temporarily unavailable. Please try again.",
+    "pagination": "Wheelset product result pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
+  },
+  "questionPagination": {
+    "label": "Question cards",
+    "goToQuestion": "Show question"
+  },
+  "modes": {
+    "label": "Sökmetod",
+    "questionnaire": "Efter krav",
+    "bikeModel": "Efter cykelmodell"
+  },
+  "optionHelp": {
+    "trigger": "Visa information om {option}"
+  }
+}

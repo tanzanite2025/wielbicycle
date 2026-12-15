@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "Kaupan kategorianavigointi",
+  "products": {
+    "loading": "Ladataan tuotteita...",
+    "empty": {
+      "title": "Tuotteita ei ole vielä saatavilla.",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "Lisää toivelistalle",
+    "view": "Näytä"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}

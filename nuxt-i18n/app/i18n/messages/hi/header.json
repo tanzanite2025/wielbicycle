@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "मेन्यू लोड हो रहा है…",
+    "loadFailed": "मेन्यू लोड नहीं हो सका। कृपया फिर से प्रयास करें।"
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "मोबाइल का मुख्य मेनू",
+    "previousCategories": "पिछली श्रेणियाँ",
+    "nextCategories": "अगली श्रेणियाँ",
+    "sections": {
+      "products": "दुकान",
+      "technology": "तकनीक",
+      "resources": "संसाधन",
+      "support": "सहायता",
+      "company": "कंपनी",
+      "guides": "मार्गदर्शिकाएँ"
+    }
+  },
+  "searchHint": {
+    "title": "उत्पाद और FAQ खोजें",
+    "body": "उत्पाद, FAQ और अधिक खोजने के लिए क्लिक करें।"
+  },
+  "languagePicker": {
+    "title": "भाषा",
+    "trigger": "भाषा बदलें",
+    "close": "भाषा चयन बंद करें",
+    "optionsLabel": "भाषा चुनें"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "सामग्री खोज नेविगेशन",
+    "optionsLabel": "एक गंतव्य चुनें",
+    "trigger": "खोज विकल्प खोलें",
+    "triggerBody": "उत्पाद, अक्सर पूछे जाने वाले प्रश्न, पृष्ठ या ब्लॉग चुनें।",
+    "afterSalesTitle": "बिक्री के बाद सहायता",
+    "afterSalesDescription": "रिटर्न, वारंटी और बिक्री के बाद की सेवा की जानकारी देखें।",
+    "afterSalesAction": "विवरण देखें",
+    "contactSupportPrompt": "खरीदारी से जुड़ा कोई सवाल है? हमसे संपर्क करें।",
+    "contactSupportAction": "सहायता से संपर्क करें",
+    "quickLinks": {
+      "warrantyTitle": "वारंटी नीति",
+      "companyTitle": "हमारे बारे में",
+      "wheelBuildingTitle": "व्हील निर्माण और गुणवत्ता जांच",
+      "spokeCalculatorTitle": "स्पोक लंबाई कैलकुलेटर",
+      "viewAction": "देखें",
+      "calculateAction": "गणना करें"
+    },
+    "options": {
+      "products": "उत्पाद",
+      "faq": "अक्सर पूछे जाने वाले प्रश्न",
+      "pages": "पृष्ठ",
+      "blog": "ब्लॉग",
+      "productsDescription": "श्रेणियाँ देखें या आकार, राइडिंग शैली और अनुकूलता के अनुसार फ़िल्टर करें।",
+      "faqDescription": "सामान्य प्रश्नों के उत्तर खोजें।",
+      "pagesDescription": "शीर्षक, कीवर्ड या URL से पृष्ठ खोजें।",
+      "blogDescription": "ब्लॉग लेख और विषय देखें।"
+    }
+  }
+}

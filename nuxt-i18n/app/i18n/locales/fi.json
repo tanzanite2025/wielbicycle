@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "Tilin sivupalkki",
+    "addresses": {
+      "eyebrow": "Toimitustiedot",
+      "title": "Osoite",
+      "boundary": "Tämä muokkaa nykyistä kassatoimitusosoitetta. Pysyvän tilin osoitekirjan pitäisi muodostaa yhteys yhteen taustalähteeseen myöhemmin.",
+      "saveToCheckout": "Käytä kassalle",
+      "saved": "Checkoutin toimitusosoite päivitetty",
+      "fields": {
+        "name": "Nimi",
+        "phone": "Puhelin",
+        "address": "Osoite",
+        "city": "Kaupunki",
+        "state": "Osavaltio / maakunta",
+        "zip": "Postinumero",
+        "country": "Maa",
+        "selectStateProvince": "Valitse osavaltio / maakunta",
+        "selectCountryFirst": "Valitse ensin maa",
+        "selectCountry": "Valitse maa"
+      }
+    },
+    "cart": {
+      "eyebrow": "Valmiina maksamaan",
+      "title": "Kärry"
+    },
+    "actions": {
+      "goShop": "Mene kauppaan",
+      "refresh": "Päivitä",
+      "retry": "Yritä uudelleen"
+    },
+    "loginPrompt": {
+      "featuresLabel": "Tilin ominaisuudet"
+    },
+    "features": {
+      "points": {
+        "title": "Pisteet",
+        "desc": "Jäsentaso ja pisteiden saldo"
+      },
+      "wishlist": {
+        "title": "Toivelista",
+        "desc": "Tallennetut tuotteet ja nopea lisäys ostoskoriin"
+      },
+      "cart": {
+        "title": "Kärry",
+        "desc": "Tarkista tuotteet ja tee kassalla nopeammin"
+      },
+      "addresses": {
+        "title": "Osoitteet",
+        "desc": "Valmistele toimitustiedot kassalle"
+      }
+    },
+    "points": {
+      "currentLevel": "Nykyinen taso",
+      "progress": "Edistyminen",
+      "viewFull": "Täysi jäsenkeskus",
+      "unit": "pistettä",
+      "progressAriaLabel": "Jäsentason edistyminen",
+      "discountRate": "Alennusprosentti"
+    },
+    "kicker": "Tilikeskus",
+    "guestTitle": "Kirjaudu sisään jatkaaksesi",
+    "memberSubtitle": "Pisteet, toivelista, ostoskori ja kassatiedot on ryhmitelty tähän.",
+    "guestSubtitle": "Tämä Dock-pikavalinta avaa henkilökohtaisen tilisi.",
+    "summary": {
+      "ariaLabel": "Tilin yhteenveto",
+      "saved": "Tallennettu",
+      "cart": "Kärry"
+    },
+    "tabs": {
+      "ariaLabel": "Tiliosiot",
+      "referral": "Suosittele ystävääsi"
+    },
+    "memberTitle": "Minun tilini",
+    "referral": {
+      "loading": "Ladataan viittauskeskustasi...",
+      "kicker": "Suosittele ystävääsi",
+      "title": "Jaa suosituskoodisi",
+      "description": "Jaa ainutlaatuinen koodisi ystäviesi kanssa. Rekisteröintipisteet lisätään uuden tilin normaaliin pistesaldoon.",
+      "yourCode": "Suosituskoodisi",
+      "codeGeneratedNote": "Ainutlaatuinen viittauskoodisi luodaan automaattisesti tälle tilille. Rekisteröitymispisteet lisätään tavalliseen pistesaldosi, eikä niitä seurata erikseen.",
+      "copy": "Kopioi viittauslinkki",
+      "share": "Kutsu ystävä",
+      "invitationLink": "Kutsulinkkisi",
+      "copyFailed": "Valitse ja kopioi yllä oleva kutsulinkki lähettääksesi sen ystävälle.",
+      "copied": "Viittauslinkki kopioitu",
+      "invited": "Kutsuttu",
+      "successful": "Onnistunut",
+      "pendingPoints": "Odottaa suosittelijan palkintoa",
+      "settledPoints": "Ratkaistu viittaajan palkinto",
+      "registrationPointsRule": "{points}-pisteet hyvitetään uudelle tilille heti rekisteröitymisen yhteydessä ja pysyvät tavallisina pisteinä.",
+      "ruleSummary": "Saat {points} pistettä, kun tilaus on toimitettu ja {days} päivän harkinta-aika on päättynyt.",
+      "ruleFallback": "Palkinnot noudattavat tämänhetkisiä suositteluohjelman sääntöjä.",
+      "historyKicker": "Toiminta",
+      "historyTitle": "Viittaushistoria",
+      "empty": "Ensimmäinen viittauksesi näkyy täällä.",
+      "newCustomer": "Uusi asiakas",
+      "disabledTitle": "Viittauskeskus on keskeytetty",
+      "disabledDescription": "Tämä ohjelma ei ole saatavilla juuri nyt. Tilisi ja pisteesi pysyvät ennallaan.",
+      "signInTitle": "Kirjaudu sisään nähdäksesi viittauskoodisi",
+      "signInDescription": "Suosituskoodisi ja jakamislinkkisi ovat saatavilla sisäänkirjautumisen jälkeen.",
+      "signIn": "Kirjaudu sisään",
+      "loadFailed": "Viittaustietoja ei voitu ladata.",
+      "awaitingOrder": "Ensimmäistä tilausta odotellessa",
+      "status": {
+        "pending": "Odottaa",
+        "ordered": "Tilaus maksettu",
+        "vesting": "Jäähtymässä",
+        "settled": "Rajattu",
+        "expired": "Vanhentunut",
+        "revoked": "Peruutettu",
+        "reversed": "Käänteinen"
+      },
+      "summaryLabel": "Suositteluyhteenveto"
+    },
+    "wishlist": {
+      "eyebrow": "Tallennetut tuotteet",
+      "title": "Toivelista",
+      "addAll": "Lisää kaikki",
+      "addToCart": "Lisää ostoskoriin",
+      "missingProduct": "Tämä tallennettu tuote tarvitsee tuotetiedot ennen ostoskoriin lisäämistä.",
+      "added": "Lisätty ostoskoriin",
+      "addedAll": "Toivelista tuotteet lisätty ostoskoriin"
+    },
+    "orders": {
+      "eyebrow": "Ostoshistoria",
+      "title": "Minun tilaukseni",
+      "loading": "Ladataan tilauksia...",
+      "emptyTitle": "Ei vielä tilauksia",
+      "emptyDescription": "Valmiit ostokset näkyvät täällä toimitustietojen kera.",
+      "item": "kohde",
+      "items": "kohteita",
+      "loadingDetail": "Ladataan tilauksen tietoja...",
+      "shippingAddress": "Toimitusosoite",
+      "delivery": "Toimitus",
+      "product": "Tuote",
+      "tracking": "Seuranta",
+      "loadingTracking": "Ladataan...",
+      "viewTracking": "Näytä päivitykset",
+      "trackingUpdate": "Seurantapäivitys",
+      "afterSales": "Myynnin jälkeinen tuki",
+      "loadingAfterSales": "Ladataan...",
+      "refreshAfterSales": "Päivitä",
+      "resolution": "Resoluutio",
+      "returnTracking": "Palautuksen seuranta",
+      "afterSalesItem": "Tuote",
+      "quantity": "Määrä",
+      "reason": "Syy",
+      "description": "Kuvaus",
+      "submitting": "Lähetetään...",
+      "submitRequest": "Lähetä pyyntö",
+      "cancelling": "Perutaan...",
+      "cancel": "Peruuta tilaus",
+      "previous": "Edellinen sivu",
+      "next": "Seuraava sivu",
+      "loadFailed": "Tilauksia ei voitu ladata.",
+      "detailFailed": "Tilauksen tietoja ei voitu ladata.",
+      "afterSalesLoadFailed": "Myynnin jälkeisiä pyyntöjä ei voitu ladata.",
+      "afterSalesSubmitFailed": "Jälkimyyntipyyntöä ei voitu lähettää.",
+      "trackingFailed": "Seurantapäivitykset eivät ole vielä saatavilla.",
+      "cancelConfirm": "Perutaanko tämä tilaus?",
+      "cancelFailed": "Tätä tilausta ei voitu peruuttaa.",
+      "status": {
+        "pending": "Odottaa"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "Rekisteröidy",
+    "loginTitle": "Kirjaudu",
+    "username": "Käyttäjänimi",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "registering": "Rekisteröidään...",
+    "loggingIn": "Kirjaudutaan...",
+    "alreadyHaveAccount": "Onko sinulla jo tili?",
+    "dontHaveAccount": "Eikö sinulla ole tiliä?",
+    "usernameOrEmail": "Käyttäjänimi tai sähköposti",
+    "rememberMe": "Remember me",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "Otamme yksityisyytesi vakavasti. Kaikki yhteydet ovat salattuja ja tietosi pysyvät sinun.",
+    "intro": {
+      "login": "Tervetuloa takaisin! Valitse sisäänkirjautumistapa:",
+      "register": "Luo tili sekunneissa:"
+    },
+    "divider": {
+      "email": "tai sähköpostilla"
+    },
+    "fields": {
+      "username": "Käyttäjätunnus",
+      "email": "Sähköposti",
+      "password": "Salasana",
+      "referralCode": "Viittauskoodi (valinnainen)",
+      "referralCodePlaceholder": "Syötä ystävän viittauskoodi",
+      "referralCodeHint": "Koodi otetaan käyttöön, kun kirjaudut sisään rekisteröitymisen jälkeen.",
+      "rememberMe": "Muista minut"
+    },
+    "actions": {
+      "close": "Sulje kirjautumisikkuna",
+      "signIn": "Kirjaudu sisään",
+      "signUp": "Rekisteröidy",
+      "signingIn": "Kirjaudutaan sisään...",
+      "signingUp": "Ilmoittautuminen...",
+      "continueWithGoogle": "Jatka Googlella"
+    },
+    "switch": {
+      "noAccount": "Eikö sinulla ole tiliä?",
+      "hasAccount": "Onko sinulla jo tili?",
+      "signUpHere": "Rekisteröidy tästä",
+      "signInHere": "Kirjaudu sisään tästä"
+    },
+    "completion": {
+      "loginTitle": "Kirjautunut sisään",
+      "loginMessage": "Tilisi tiedot on synkronoitu. Napsauta alla jatkaaksesi.",
+      "googleLoginMessage": "Google-tilisi on kirjautunut sisään ja tietosi on synkronoitu.",
+      "loginCta": "OK, palaa",
+      "registerTitle": "Tili luotu",
+      "registerMessage": "Tilisi on luotu. Napsauta alla kirjautuaksesi sisään ja palataksesi takaisin.",
+      "registerCta": "Kirjaudu sisään nyt"
+    },
+    "validation": {
+      "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+      "passwordMin": "Salasanassa on oltava vähintään 8 merkkiä.",
+      "passwordUppercase": "Salasanassa on oltava vähintään yksi iso kirjain."
+    },
+    "errors": {
+      "loginFailed": "Kirjautuminen epäonnistui. Yritä uudelleen.",
+      "registrationFailed": "Rekisteröinti epäonnistui. Yritä uudelleen.",
+      "googleLoginFailed": "Google-sisäänkirjautuminen epäonnistui. Yritä uudelleen.",
+      "googleInitFailed": "Google-sisäänkirjautumista ei voitu aloittaa. Yritä uudelleen."
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "Kaikki",
+      "news": "Uutiset",
+      "wheelsbuild": "Kiekon rakentaminen"
+    },
+    "pages": {
+      "all": {
+        "title": "Blogi",
+        "intro": "Uutisia, ilmoituksia ja hyödyllisiä artikkeleita.",
+        "metaTitle": "Blogi"
+      },
+      "news": {
+        "title": "Uutiset",
+        "intro": "Tuotepäivityksiä, ilmoituksia ja lyhyitä oppaita.",
+        "metaTitle": "Blogi · Uutiset"
+      },
+      "wheelsbuild": {
+        "title": "Kiekon rakentaminen",
+        "intro": "Kiekon rakentamisen työvaiheet, tarkistukset ja käytännön vinkit.",
+        "metaTitle": "Blogi · Kiekon rakentaminen"
+      },
+      "detail": {
+        "metaTitle": "Blogi",
+        "metaDescription": "Lue uusin artikkeli."
+      }
+    },
+    "actions": {
+      "readMore": "Lue lisää",
+      "openArticle": "Avaa artikkeli"
+    },
+    "empty": "Artikkeleita ei vielä ole.",
+    "notFound": "Artikkelia ei löytynyt.",
+    "availableInOtherLanguages": "Saatavilla muilla kielillä",
+    "categoryAriaLabel": "Blogin kategoriat"
+  },
+  "breadcrumbs": {
+    "home": "Etusivu",
+    "guides": "Oppaat",
+    "blog": "Blogi",
+    "pageSections": "Sivun osiot",
+    "label": "Murupolku",
+    "siteSections": "Sivuston osiot"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "Ostoskori",
+    "title": "Kori",
+    "closeAriaLabel": "Sulje kori",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "Lisää suosikkeihin",
+      "remove": "Poista",
+      "continueShopping": "Jatka ostoksia",
+      "checkout": "Siirry kassalle"
+    },
+    "empty": {
+      "title": "Korisi on tyhjä",
+      "description": "Lisää tuotteita aloittaaksesi!"
+    },
+    "summary": {
+      "subtotal": "Välisumma",
+      "shipping": "Toimitus",
+      "calculatedAtCheckout": "Lasketaan kassalla",
+      "tax": "Vero",
+      "estimatedTotal": "Arvioitu yhteensä",
+      "finalShippingNote": "Lopullinen toimitus käyttää backend-tarjousta, kun olet valinnut määränpään."
+    },
+    "loading": "Ladataan ostoskoria..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "Sulje chat",
+      "collapse": "Tiivistä keskustelupaneeli",
+      "expand": "Laajenna chat-paneeli",
+      "closeHistory": "Sulje selaushistoria",
+      "backToWelcome": "Takaisin tervetuloa",
+      "switchToChat": "Vaihda chattiin",
+      "contactViaWhatsApp": "Ota yhteyttä WhatsAppin kautta",
+      "whatsapp": "WhatsApp",
+      "email": "Sähköposti"
+    },
+    "attachments": {
+      "title": "Lisää keskusteluun",
+      "open": "Lisää liite tai viite",
+      "photoLibrary": "Lähetä puhelimen kuva",
+      "camera": "Ota valokuva",
+      "order": "Lähetä tilaus",
+      "product": "Lähetä tuote"
+    },
+    "productPicker": {
+      "title": "Valitse tuote",
+      "description": "Etsi tuote ja lisää se viestiisi.",
+      "placeholder": "Hae tuotteita...",
+      "search": "Etsi",
+      "searching": "Haetaan...",
+      "clear": "Tyhjennä haku",
+      "collapse": "Sulje tuotevalitsin",
+      "empty": "Kirjoita hakuun tuotteen nimi, SKU tai avainsana.",
+      "noResults": "Tuotteita ei löytynyt.",
+      "error": "Tuotehaku epäonnistui. Yritä uudelleen.",
+      "send": "Lähetä tuote",
+      "select": "Valitse tuote"
+    },
+    "productDraft": {
+      "selected": "Valittu tuote",
+      "remove": "Poista valittu tuote"
+    },
+    "fallback": {
+      "agent": "Asiakaspalvelija",
+      "customer": "Asiakas",
+      "unknown": "Tuntematon"
+    },
+    "history": {
+      "title": "Selaushistoria"
+    },
+    "welcome": {
+      "logoAlt": "asiakastuen chat",
+      "title": "Hei!",
+      "description": "Keskustele tiimimme kanssa, seuraa tilauksiasi tai etsi vastauksia usein kysytyistä kysymyksistämme.",
+      "onlineTeam": "Verkkotukiryhmä",
+      "onlineSummary": "{count} {agentLabel} verkossa · Tiimimme vastaa yleensä muutamassa minuutissa.",
+      "agentSingular": "asiakaspalvelija",
+      "agentPlural": "asiakaspalvelijat",
+      "startCta": "Aloita – Chat, Tilaukset ja UKK",
+      "continueCta": "Jatka — Chat, tilaukset ja usein kysytyt kysymykset"
+    },
+    "agentSelector": {
+      "online": "verkossa",
+      "descriptions": {
+        "tech": "Yhteensopivuus, tekniset tiedot, asetukset ja vianetsintä",
+        "afterSales": "Tilausten seuranta, takuu, palautukset ja oston jälkeinen apu",
+        "sales": "Ennakkomyyntiä koskevat kysymykset, hinnat ja tarjoukset",
+        "default": "Keskustele tiimimme kanssa saadaksesi apua ja ohjeita"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "verkossa",
+        "busy": "Varattu",
+        "away": "Poissa",
+        "offline": "Offline-tilassa"
+      },
+      "conversations": "Keskustelut",
+      "emptyConversations": "Ei vielä keskusteluja",
+      "noMessages": "Ei viestejä",
+      "refreshConversations": "Päivitä keskustelut",
+      "backToList": "Takaisin keskusteluluetteloon",
+      "messagePlaceholder": "Kirjoita viesti...",
+      "justNow": "Juuri nyt"
+    },
+    "tabs": {
+      "chat": "Keskustelu",
+      "products": "Tuotteet",
+      "orders": "Tilaukset",
+      "test": "Testiraportti",
+      "tire": "Rengas",
+      "faq": "Usein kysytyt kysymykset",
+      "warranty": "Takuu",
+      "member": "jäsen",
+      "calculator": "Laskin"
+    },
+    "orders": {
+      "madeToOrder": "Valmistettu tilauksesta",
+      "stock": "Varastossa",
+      "mixed": "Sekalainen toteutus",
+      "production": "Tuotanto",
+      "productionStatus": {
+        "notApplicable": "Ei sovellu",
+        "notStarted": "Tuotantoa odotellessa",
+        "started": "Tuotannossa",
+        "completed": "Tuotanto valmis",
+        "cancelled": "Tuotanto peruttu"
+      },
+      "productionStartedAt": "Tuotanto aloitettu",
+      "productionCompletedAt": "Tuotanto valmis",
+      "signatureRequired": "Allekirjoitus vaaditaan toimituksen yhteydessä",
+      "items": "kohteita",
+      "item": "kohde",
+      "loading": "Ladataan tilauksia...",
+      "empty": "Ei vielä tilauksia",
+      "confirm": "Vahvista tilaus tuella"
+    },
+    "transfer": {
+      "title": "Siirrä keskustelu",
+      "targetAgentLabel": "Kohdeagentti*",
+      "targetAgentPlaceholder": "Valitse agentti",
+      "noteLabel": "Siirtomuistio (valinnainen)",
+      "notePlaceholder": "Esimerkiksi: Asiakas tarvitsee teknistä tukea...",
+      "cancel": "Peruuta",
+      "transferring": "Siirretään...",
+      "confirm": "Vahvista siirto",
+      "alertSelectAgent": "Valitse edustaja, jolle tämä keskustelu siirretään.",
+      "alertCurrentAgent": "Et voi siirtää keskustelua nykyiselle edustajalle.",
+      "alertSuccess": "Keskustelu siirrettiin asiakaspalvelijalle {agent}.",
+      "alertFailed": "Siirto epäonnistui.",
+      "alertRetry": "Siirto epäonnistui. Yritä myöhemmin uudelleen.",
+      "requestFailed": "Siirtopyyntö epäonnistui"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "Tämän osoitteen veroa ei voi laskea juuri nyt. Yritä myöhemmin uudelleen tai ota yhteyttä tukeen."
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "Valitse osavaltio tai provinssi"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "Avaa puhelimen selaimessa",
+      "description": "Jos kirjautuminen tai maksaminen ei onnistu, avaa tämä sivu puhelimen selaimessa sovelluksen valikosta tai kopioi alla oleva linkki.",
+      "linkLabel": "Nykyisen sivun linkki",
+      "copyLink": "Kopioi linkki",
+      "copied": "Linkki kopioitu",
+      "copyFailed": "Automaattinen kopiointi ei onnistunut. Valitse yllä oleva linkki ja kopioi se käsin.",
+      "dismiss": "Sulje selainilmoitus"
+    },
+    "close": "Close",
+    "share": "Jaa",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Ladataan...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "Sosiaalisen median linkit"
+  },
+  "company": {
+    "nav": {
+      "about": "Tietoa meistä",
+      "aboutPage": "Yritysesittely",
+      "ourStory": "Tarinamme",
+      "globalPartners": "Kansainväliset kumppanit",
+      "oemOdm": "OEM- ja ODM-valmistus",
+      "certificates": "Sertifikaatit",
+      "membershipPoints": "Jäsenyys ja pisteet",
+      "pictureWarehouse": "Kuvakirjasto",
+      "contact": "Ota yhteyttä",
+      "aboutWebsite": "Minä ja tämä sivusto"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "Käyttäjäkeskus",
+    "openSidebar": "Avaa sivupalkki",
+    "menu": "Valikko",
+    "chat": "Chat",
+    "quickBuy": "Pikaosto",
+    "quick": "Pika",
+    "openCart": "Avaa kori",
+    "cart": "Kori",
+    "openWishlist": "Avaa suosikit",
+    "saved": "Tallennetut"
+  },
+  "faq": {
+    "title": "Usein kysytyt kysymykset",
+    "subtitle": "Löydä vastaukset yleisiin kysymyksiin tuotteistamme ja palveluistamme",
+    "ui": {
+      "quickAnswers": "Nopeat vastaukset yleisiin kysymyksiin",
+      "all": "Kaikki",
+      "viewAll": "Näytä kaikki FAQ:t",
+      "emptySection": "Tälle osiolle ei ole FAQ-sisältöä.",
+      "pageIntro": "Selaa yleisiä kysymyksiä ja nopeita vastauksia tilauksista, tuotteista ja palvelusta.",
+      "searchPlaceholder": "Hae FAQ:sta...",
+      "viewMoreContent": "Näytä lisää sisältöä",
+      "noResults": "Hakua \"{query}\" vastaavia FAQ-tuloksia ei löytynyt",
+      "loadingAnswers": "Ladataan vastauksia",
+      "illustrationAlt": "FAQ-kuvitus",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "Näytä lähdesivu",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "Vastauksia ei voitu ladata. Yritä uudelleen.",
+      "showingSavedAnswers": "Vastauksia ei voitu päivittää. Näytetään viimeksi ladatut vastaukset."
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "Auta meitä parantamaan tätä sivua ja päivittäin käyttämiäsi työkaluja.",
+    "empty": "Tälle sivulle ei ole vielä lähetetty palautetta.",
+    "formIntro": "Kerro mielipiteesi tai ilmoita sivulla havaitsemastasi ongelmasta.",
+    "messageLabel": "Viesti",
+    "messagePlaceholder": "Kerro, mikä toimi hyvin tai mikä meni pieleen…",
+    "optionalName": "Nimesi (valinnainen)",
+    "namePlaceholder": "Kirjoita nimesi (valinnainen)",
+    "optionalEmail": "Sähköpostiosoitteesi (valinnainen, ei julkinen)",
+    "emailPlaceholder": "Käytetään vain yhteydenottoon, eikä jaeta julkisesti.",
+    "submit": "Lähetä palaute",
+    "loading": "Ladataan palautetta…",
+    "loginRequired": "Kirjaudu sisään antaaksesi palautetta.",
+    "loginCta": "Kirjaudu sisään tai luo tili",
+    "liveChatCta": "Siirry live-chatiin",
+    "searchLabel": "Hae palautteesta",
+    "searchPlaceholder": "Suodata tämän sivun kommentteja kirjoittamalla…",
+    "anonymous": "Jäsen",
+    "submitting": "Lähetetään…",
+    "defaultTitle": "Jaa palautteesi",
+    "storeReply": "Kaupan vastaus",
+    "required": "Kirjoita palautteesi ennen lähettämistä.",
+    "submitFailed": "Palautteen lähettäminen epäonnistui. Yritä uudelleen.",
+    "pendingMessage": "Lähetetty. Palautteesi näytetään tarkistuksen jälkeen.",
+    "checkingEligibility": "Tarkistetaan kirjautumistilaa…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "Lisäsuodattimet",
+    "priceRange": "Hintahaarukka",
+    "stockStatus": "Varastotilanne",
+    "sortBy": "Lajittele",
+    "rating": "Arvostelu",
+    "inStock": "Varastossa",
+    "preOrder": "Ennakkotilaus",
+    "andUp": "ja ylöspäin",
+    "reset": "Nollaa suodattimet",
+    "sort": {
+      "newest": "Uusin",
+      "priceLowToHigh": "Hinta: Matala - Korkea",
+      "priceHighToLow": "Hinta: Korkea - Matala",
+      "popular": "Suosituin",
+      "rating": "Paras arvostelu"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "Kategoriat",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "Tarkista yhteensopivuus"
+    },
+    "dialog": {
+      "eyebrow": "Yhteensopivuusluettelo",
+      "title": "Etsi runko tai haarukka",
+      "close": "Sulje",
+      "tabListLabel": "Yhteensopivuusluettelon osiot"
+    },
+    "tabs": {
+      "frame": "Rungon yhteensopivuus",
+      "fork": "Haarukan yhteensopivuus",
+      "wheelset": "Kiekkosovitus"
+    },
+    "search": {
+      "label": "Haku",
+      "placeholder": "Hae merkin tai mallin perusteella",
+      "yearLabel": "Mallivuosi",
+      "yearPlaceholder": "esim. 2024",
+      "submit": "Hae",
+      "clear": "Tyhjennä",
+      "searching": "Haetaan..."
+    },
+    "states": {
+      "initial": "Syötä merkki, malli tai vuosi etsiäksesi luettelosta.",
+      "empty": "Vastaavia tietueita ei löytynyt.",
+      "unavailable": "Yhteensopivuustiedot eivät ole tilapäisesti saatavilla. Yritä uudelleen.",
+      "noAxleInterfaceStandards": "Akselirajapintastandardeja ei ole tallennettu."
+    },
+    "entry": {
+      "series": "Sarja",
+      "generation": "Sukupolvi",
+      "market": "Markkina",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "Vuotta ei määritetty",
+      "allYears": "Kaikki vuodet",
+      "axleInterfaceStandards": "Akselirajapintastandardit",
+      "wheelSize": "Kiekon koko"
+    },
+    "pagination": {
+      "label": "Yhteensopivuustulokset",
+      "previous": "Edellinen sivu",
+      "next": "Seuraava sivu",
+      "page": "Sivu {page}/{totalPages}"
+    },
+    "axleInterface": {
+      "position": "Sijainti",
+      "axleType": "Akselityyppi",
+      "millimetres": "mm",
+      "positions": {
+        "front": "Etu",
+        "rear": "Taka"
+      },
+      "axleTypes": {
+        "quickRelease": "Pikalinkku",
+        "thruAxle": "Läpiakseli",
+        "boltOn": "Pulttikiinnitys",
+        "other": "Muu"
+      },
+      "hubOverLocknutDimension": "Akseliväli"
+    },
+    "wheelset": {
+      "refineSearch": "Liian monta mallia löytyi. Lisää merkki- tai mallinimen osa.",
+      "noModelOptions": "Yhteensopivaa runko- ja haarukkaparia ei löytynyt.",
+      "missingBikeFrame": "Eikö pyöräsi runkoa löydy?",
+      "modelLabel": "Pyörämalli ja mallivuosi",
+      "selectModel": "Valitse malli",
+      "scopeNotice": "Tulokset vertaavat vain tallennettuja etu- ja takakiekon kokomerkintöjä ja akselirajapintoja. Jarruja, rengastilaa tai muita yhteensopivuusvaatimuksia ei tarkisteta.",
+      "searchMinimumLength": "Suodata malleja kirjoittamalla vähintään kaksi merkkiä.",
+      "incompleteModelOption": "Tekniset tiedot ovat puutteelliset, joten tällä mallilla ei voi vielä suodattaa kiekkoja."
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "Teknologia",
+      "products": "Tuotteet",
+      "support": "Asiakastuki",
+      "company": "Yritys",
+      "resources": "Aineistot",
+      "siteOverview": "Tietoa sivustosta",
+      "policies": "Käytännöt"
+    },
+    "links": {
+      "shop": "Kauppa",
+      "aboutTools": "Tietoa työkaluista",
+      "tireSizeCharts": "Rengasopas",
+      "blog": "Blogi",
+      "technicalDocs": "Tekninen dokumentaatio",
+      "wheelsetBuyersGuide": "Kiekko-opas",
+      "about": "Tietoa meistä",
+      "aboutUs": "Tietoa meistä",
+      "contact": "Ota yhteyttä",
+      "contactUs": "Ota yhteyttä",
+      "ourStory": "Tarinamme",
+      "globalPartners": "Kansainväliset kumppanit",
+      "oemOdm": "OEM- ja ODM-valmistus",
+      "certificates": "Sertifikaatit",
+      "membershipPoints": "Jäsenyys ja pisteet",
+      "pictureWarehouse": "Kuvakirjasto",
+      "meThisWebsite": "Minä ja tämä sivusto",
+      "whyThisName": "Miksi tämä nimi",
+      "workbenchFeed": "Uutisia verstaalta"
+    },
+    "brand": {
+      "line1": "Top Sports Co., Limited. -yhtiön tuotemerkki.",
+      "line2": "Huoneisto 1602, 16. kerros, Lucky Centre,",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "Hongkong.",
+      "hkLabel": "Hongkong:",
+      "xmLabel": "Xiamen:"
+    },
+    "support": {
+      "allFaqs": "Usein kysytyt kysymykset",
+      "payment": "Maksaminen",
+      "afterSales": "Myynnin jälkeinen palvelu",
+      "warranty": "Takuu",
+      "productFeedback": "Tuotepalaute",
+      "spokecalculator": "Pinnalaskuri"
+    },
+    "subscription": {
+      "label": "Tilaa tuoteuutiset ja blogipäivitykset",
+      "placeholder": "Anna sähköpostiosoitteesi",
+      "emailLabel": "Sähköpostiosoite",
+      "button": "Tilaa",
+      "loading": "Tilataan…",
+      "success": "Tilaus onnistui. Vahvista se sähköpostistasi.",
+      "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+      "failed": "Tilaus epäonnistui. Yritä myöhemmin uudelleen.",
+      "verificationUnavailable": "Vahvistus ei ole käytettävissä. Yritä myöhemmin uudelleen.",
+      "verificationFailed": "Vahvistus epäonnistui. Yritä uudelleen.",
+      "verificationExpired": "Vahvistus on vanhentunut. Yritä uudelleen."
+    },
+    "accessibility": {
+      "navigation": "Alatunnisteen navigaatio",
+      "scrollLeft": "Vieritä alatunnisteen navigaatiota vasemmalle",
+      "scrollRight": "Vieritä alatunnisteen navigaatiota oikealle",
+      "paymentMethods": "Hyväksytyt maksutavat",
+      "sslSecure": "Suojattu SSL-yhteys",
+      "cardPayment": "Korttimaksu"
+    },
+    "categories": {
+      "wheelset": "Lippulaivatuotteet",
+      "wheelComponents": "Komponentit ja tarvikkeet",
+      "tire": "Renkaat",
+      "spokeRepairKits": "Pinnojen korjaussarjat",
+      "carbonRim": "Hiilikuituvanteet"
+    },
+    "securityNotice": "Kaikki sivut käyttävät HTTPS-yhteyttä ja SSL-salausta. Maksut käsitellään turvallisesti; korttitietoja ei tallenneta."
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "Ladataan valikkoa…",
+      "loadFailed": "Valikkoa ei voitu ladata. Yritä uudelleen."
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "Mobiilisivuston päävalikko",
+      "previousCategories": "Edelliset kategoriat",
+      "nextCategories": "Seuraavat kategoriat",
+      "sections": {
+        "products": "Kauppa",
+        "technology": "Teknologia",
+        "resources": "Aineistot",
+        "support": "Asiakastuki",
+        "company": "Yritys",
+        "guides": "Oppaat"
+      }
+    },
+    "searchHint": {
+      "title": "Hae tuotteita ja UKK:ta",
+      "body": "Napsauta hakeaksesi tuotteita, UKK:ta ja muuta."
+    },
+    "languagePicker": {
+      "title": "Kieli",
+      "trigger": "Vaihda kieltä",
+      "close": "Sulje kielivalitsin",
+      "optionsLabel": "Valitse kieli"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "Sisältöhaun kohteet",
+      "optionsLabel": "Valitse kohde",
+      "trigger": "Avaa hakuvaihtoehdot",
+      "triggerBody": "Valitse tuotteet, usein kysytyt kysymykset, sivut tai blogi.",
+      "afterSalesTitle": "Tuki oston jälkeen",
+      "afterSalesDescription": "Lue palautuksista, takuusta ja oston jälkeisestä tuesta.",
+      "afterSalesAction": "Katso lisätiedot",
+      "contactSupportPrompt": "Kysyttävää ostamisesta? Ota yhteyttä.",
+      "contactSupportAction": "Ota yhteyttä tukeen",
+      "quickLinks": {
+        "warrantyTitle": "Takuuehdot",
+        "companyTitle": "Tietoa meistä",
+        "wheelBuildingTitle": "Kiekon rakentaminen ja laadunvalvonta",
+        "spokeCalculatorTitle": "Pinnamittalaskuri",
+        "viewAction": "Katso",
+        "calculateAction": "Laske"
+      },
+      "options": {
+        "products": "Tuotteet",
+        "faq": "Usein kysytyt kysymykset",
+        "pages": "Sivut",
+        "blog": "Blogi",
+        "productsDescription": "Selaa kategorioita tai suodata koon, ajotyylin ja yhteensopivuuden mukaan.",
+        "faqDescription": "Etsi vastauksia usein kysyttyihin kysymyksiin.",
+        "pagesDescription": "Etsi sivuja otsikon, hakusanan tai URL-osoitteen perusteella.",
+        "blogDescription": "Selaa blogiartikkeleita ja aiheita."
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "Kauppa",
+      "items": {
+        "0": {
+          "label": "Kategoria A"
+        },
+        "1": {
+          "label": "Kategoria B"
+        },
+        "2": {
+          "label": "Kategoria C"
+        }
+      }
+    },
+    "support": {
+      "label": "Tuki",
+      "items": {
+        "0": {
+          "label": "UKK"
+        },
+        "1": {
+          "label": "Ota yhteyttä"
+        },
+        "2": {
+          "label": "Takuu"
+        }
+      }
+    },
+    "about": {
+      "label": "Tietoa meistä",
+      "items": {
+        "0": {
+          "label": "Tarinmme"
+        },
+        "1": {
+          "label": "Tiimi"
+        },
+        "2": {
+          "label": "Urat"
+        }
+      }
+    },
+    "member": {
+      "label": "Jäsen",
+      "items": {
+        "0": {
+          "label": "Jäsensuunnitelmat"
+        },
+        "1": {
+          "label": "Pisteet ja palkinnot"
+        },
+        "2": {
+          "label": "Eksklusiiviset tarjoukset"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "guideTabs": {
+      "tireFrameClearance": "Renkaan ja rungon välys",
+      "schwalbeCircumference": "Schwalbe-renkaiden ympärysmitta",
+      "tubeless": "Sisärenkaattomat renkaat ja asennus",
+      "overview": "Ostajan yleiskatsaus",
+      "safetyInstructions": "Turvallisuusohjeet",
+      "sampleAssembly": "Kiekkojen kasaus ja räätälöinti",
+      "appearanceLogo": "Ulkoasu ja logot"
+    }
+  },
+  "policyTabs": {
+    "cookie": "Evästekäytäntö",
+    "privacy": "Tietosuojakäytäntö",
+    "refundCancellation": "Hyvitykset ja peruutukset",
+    "terms": "Käyttöehdot"
+  },
+  "privacy": {
+    "button": "Tietosuojalausunto",
+    "title": "Tietosuojalausunto"
+  },
+  "privateOrderAttachments": {
+    "attachment": "Liite",
+    "closePreview": "Sulje esikatselu",
+    "download": "Lataa",
+    "downloadFailed": "Liitettä ei voitu ladata. Päivitä sivu ja yritä uudelleen.",
+    "downloadToView": "Lataa tiedosto, jotta voit katsella sitä.",
+    "image": "Kuva",
+    "loading": "Ladataan…",
+    "readFailed": "Liitettä ei voitu avata. Päivitä sivu ja yritä uudelleen.",
+    "shipmentImage": "Lähetyksen kuva",
+    "video": "Video"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "Tuotetiedot",
+    "tabListLabel": "Tuotetietojen osiot",
+    "tabs": {
+      "details": "Tiedot",
+      "afterSales": "Jälkipalvelu",
+      "packaging": "Pakkaus",
+      "productShippingInfo": "Toimitus"
+    },
+    "empty": {
+      "details": "Tuotetietoja ei ole vielä lisätty.",
+      "afterSales": "Jälkipalvelutietoja ei ole vielä lisätty.",
+      "packaging": "Pakkaustietoja ei ole vielä lisätty.",
+      "productShippingInfo": "Toimitustietoja ei ole vielä lisätty."
+    }
+  },
+  "productReviews": {
+    "eyebrow": "Asiakaspalaute",
+    "title": "Arvostelut ja arviot",
+    "summaryLabel": "{rating}/5 perustuen {count} arvioon",
+    "reviewCount": "{count} arviota",
+    "loading": "Ladataan arvioita...",
+    "loadError": "Arvioita ei voitu ladata.",
+    "retry": "Yritä uudelleen",
+    "empty": "Ei vielä arvioita.",
+    "ratingLabel": "{rating} tähteä viidestä",
+    "imageAlt": "Asiakasarvion kuva",
+    "verifiedPurchase": "Vahvistettu ostos",
+    "helpfulCount": "{count} piti tätä hyödyllisenä",
+    "storeReply": "Kaupan vastaus",
+    "loadingMore": "Ladataan lisää...",
+    "loadMore": "Lataa lisää arvioita"
+  },
+  "products": {
+    "searchResults": "Hakutulokset",
+    "searchFor": "Hae",
+    "allProducts": "Kaikki tuotteet",
+    "loading": "Ladataan...",
+    "noResults": "Tuotteita ei löytynyt",
+    "tryAdjustFilters": "Yritä säätää suodattimia",
+    "loadMore": "Lataa lisää",
+    "items": "kpl",
+    "nav": {
+      "shop": "Kauppa",
+      "aboutTools": "Tietoa työkaluista",
+      "tireSizeCharts": "Rengasopas",
+      "blog": "Blogi",
+      "technicalDocs": "Tekninen dokumentaatio",
+      "wheelsetBuyersGuide": "Kiekko-opas",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "Toimituspaino",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "Pikaoston vaiheet",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "Kategoria",
+      "placeholder": "Hae tuotteita... (Enter tai tauko hakee)"
+    },
+    "placeholder": {
+      "stepTitle": "Vaihe {step}",
+      "stepName": "Vaihe {step}"
+    },
+    "summary": {
+      "items": "Tuotteet",
+      "weight": "Paino",
+      "price": "Hinta"
+    },
+    "actions": {
+      "toCart": "Koriin",
+      "payment": "Maksu",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "Vapaaratasrunko",
+      "frontAxle": "Etunavan asennusleveys",
+      "rearAxle": "Takanavan asennusleveys",
+      "spokeHoleCount": "Pinnareikien määrä",
+      "drillingPattern": "Porauskuvio",
+      "finish": "Pintakäsittely"
+    },
+    "allStepsComplete": "Kaikki vaiheet on suoritettu.",
+    "editLastStep": "Tarkista viimeinen vaihe"
+  },
+  "recommendations": {
+    "previous": "Edelliset suositellut tuotteet",
+    "next": "Seuraavat suositellut tuotteet",
+    "title": "Suositellut tuotteet",
+    "empty": "Ei suosituksia vielä",
+    "shopTitle": "Suositellut tuotteet",
+    "productDetailTitle": "Saatat pitää myös näistä"
+  },
+  "search": {
+    "placeholder": "Hae...",
+    "button": "Hae",
+    "popularTitle": "Suositut haut",
+    "popularAriaLabel": "Suositut haut",
+    "recommendedProducts": "Suositellut tuotteet",
+    "recommendedProductsTitle": "Aloita suosituista valinnoista",
+    "recommendedCategoriesTitle": "Selaa tyypin mukaan"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "Kaupan kategoriat",
+    "children": "Alaluokat",
+    "loading": "Ladataan kategorioita...",
+    "all": "Kaikki",
+    "productFilter": "Tuotesuodatin",
+    "empty": "No shop categories are available yet.",
+    "view": "Näytä",
+    "item": "alaluokka",
+    "items": "alaluokkaa"
+  },
+  "shopPage": {
+    "categoryRailLabel": "Kaupan kategorianavigointi",
+    "products": {
+      "loading": "Ladataan tuotteita...",
+      "empty": {
+        "title": "Tuotteita ei ole vielä saatavilla.",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "Lisää toivelistalle",
+      "view": "Näytä"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "Suodatin ja lisää",
+    "staticPages": "Sivut",
+    "categories": "Tuoteluokat",
+    "categoriesPlaceholder": "Tuoteluokkapuu (toteutetaan)",
+    "quickSearch": "Pikahaku",
+    "productSearch": "Tuotehaku",
+    "searchProductPlaceholder": "Syötä tuotteen nimi...",
+    "searchProducts": "Hae tuotteita",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Suodata kiekkosettejä, vanteita ja napoja",
+      "description": "Valitse kategoria, kiekon koko tai ajotyyli löytääksesi sopivat tuotteet.",
+      "loading": "Ladataan tuotesuodattimia…",
+      "loadFailed": "Tuotesuodattimien lataaminen epäonnistui.",
+      "retry": "Yritä uudelleen",
+      "reset": "Tyhjennä suodattimet",
+      "directSearch": "Hae suoraan",
+      "viewResults": "Hae sopivia tuotteita",
+      "wheelSize": "Kiekon koko",
+      "wheelSizeHint": "Valitse sama koko molempiin kiekkoihin tai määritä etu- ja takakiekko erikseen.",
+      "sameFrontRear": "Edessä ja takana sama koko",
+      "frontWheelSize": "Etukiekko",
+      "rearWheelSize": "Takakiekko",
+      "ridingUse": "Ajotyyli",
+      "compatibility": "Yhteensopivuus",
+      "tubelessSupport": "Sisärenkaaton yhteensopivuus",
+      "tubelessSupported": "Sopii sisärenkaattomaan käyttöön",
+      "selected": "Valittu",
+      "notSure": "En ole varma",
+      "fields": {
+        "frontAxle": "Etuakseli",
+        "rearAxle": "Taka-akseli",
+        "brakeInterface": "Jarrukiinnitys",
+        "freehubBody": "Vapaaratasrunko"
+      },
+      "empty": "Tälle kategorialle ei ole vielä suodattimia.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain-maastopyöräily",
+        "bmx": "BMX",
+        "crossCountry": "Maastopyöräilyn XC",
+        "cyclocross": "Cyclocross",
+        "dirtJump": "Dirt jump",
+        "downhill": "Maastopyöräilyn DH",
+        "enduro": "Enduro-maastopyöräily",
+        "fatBike": "Läskipyöräily",
+        "foldingBike": "Taittopyörä",
+        "gravel": "Gravel-pyöräily",
+        "road": "Maantiepyöräily",
+        "snow": "Lumipyöräily",
+        "touringBikepacking": "Retkipyöräily / bikepacking",
+        "trail": "Trail-maastopyöräily",
+        "track": "Rata-ajo",
+        "triathlonTimeTrial": "Triathlon / aika-ajo",
+        "trials": "Trial",
+        "urbanCommuting": "Kaupunkipyöräily"
+      },
+      "addWheelSize": "Lisää koko",
+      "wheelsetsCategory": "Kiekkosetit"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "Usein kysytyt kysymykset",
+      "payment": "Maksaminen",
+      "shipping": "Toimitus",
+      "afterSales": "Myynnin jälkeinen palvelu",
+      "warranty": "Takuu",
+      "warrantyCheck": "Takuun tarkistus",
+      "productFeedback": "Tuotepalaute",
+      "spokeCalculator": "Pinnalaskuri",
+      "testReport": "Testiraportit"
+    }
+  },
+  "toolsNavigation": {
+    "label": "Työkalut",
+    "overviewLabel": "Työkalujen yleiskatsaus",
+    "eyebrow": "Polkupyörän osien valinta",
+    "description": "Hae, suodata ja vertaa osien teknisiä tietoja. Jokainen työkalu sisältää selitykset tulosten ymmärtämiseen.",
+    "openTool": "Avaa työkalu",
+    "schwalbeTireSelectorLabel": "Schwalbe-rengasvalitsin",
+    "schwalbeTireSelectorDescription": "Hae ja suodata Schwalben rengasluetteloa mallin ja koon mukaan sekä tutustu rakenteen ja teknisten tietojen selityksiin.",
+    "brandWheelsetSpokeSpecsLabel": "Kiekkojen pinnojen ja nippelien tekniset tiedot",
+    "brandWheelsetSpokeSpecsDescription": "Suodata merkin mukaan tai etsi kiekkomallia nähdäksesi pinnojen pituudet, puolauksen ja nippelien tiedot sekä korjaussarjojen huomautukset.",
+    "spokeLengthCalculatorLabel": "Pinnan pituuslaskuri",
+    "spokeLengthCalculatorDescription": "Laske etu- ja takapyörän pinnojen pituudet vanteen, navan, puolauksen, korjausten ja nippelien kattavan ohjatun toiminnon avulla sekä tutustu mittaus- ja tulosohjeisiin.",
+    "spokeLacingTopologySimulatorLabel": "Pinnauskuvioiden simulaattori",
+    "spokeLacingTopologySimulatorDescription": "Esikatsele pinnanreikien sijainteja, puolauskuvioita, G3- ja 2:1-järjestelyjä sekä molempien laippojen geometriaa selityksineen ja rajoituksineen.",
+    "dynamicTirePressureCalculatorLabel": "Dynaaminen rengaspainelaskuri",
+    "dynamicTirePressureCalculatorDescription": "Tutki, miten kuorma, paine, nopeus ja kallistus muuttavat renkaan arvioitua kosketusalaa ja kaarrevoimaa.",
+    "spokeStressReliefMechanicsLabel": "Ruostumattomien teräspinnojen jännityksenpoiston mekaniikka",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "Sisärenkaan venttiilin pituuslaskuri",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "Vapaarungon ja rataspakan yhteensopivuusavustaja",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "Renkaan ja vanteen leveyden yhteensopivuuslaskuri",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "Rengaskokomerkintöjen muunnin",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "register": "Rekisteröidy",
+    "login": "Kirjaudu",
+    "logout": "Kirjaudu ulos",
+    "points": "Pisteet: {count}",
+    "memberCenter": "Member Center",
+    "closeLogin": "Close Login"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "En tiedä"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "Näitä yhteensopivuusmäärityksiä vastaavia kiekkosarjoja ei vielä ole.",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Hakutapa",
+      "questionnaire": "Vaatimusten mukaan",
+      "bikeModel": "Pyörämallin mukaan"
+    },
+    "optionHelp": {
+      "trigger": "Näytä kohteen {option} tiedot"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "Toivelista",
+    "subtitle": "Suosikkeihin lisäämäsi tuotteet näkyvät täällä.",
+    "closeAriaLabel": "Sulje suosikit",
+    "loading": "Ladataan toivelistaa...",
+    "productImageAlt": "Tuotekuva",
+    "productFallback": "Tuote",
+    "empty": {
+      "title": "Suosikkilistasi on tyhjä",
+      "description": "Tallenna tuotteita, joista pidät, jotta löydät ja jaat ne nopeasti myöhemmin."
+    },
+    "actions": {
+      "shareToChat": "Jaa chatissa",
+      "remove": "Poista"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "UUTISIA VERSTAALTA",
+      "title": "Verstaan muistiinpanot",
+      "description": "Käytännön havaintoja kokoonpanosta, korjauksista, mittauksista ja yhteensopivuudesta suoraan verstaalta.",
+      "metaTitle": "Verstaan uutisvirta | Verstaan muistiinpanot",
+      "metaDescription": "Käytännön havaintoja kokoonpanosta, korjauksista, mittauksista ja yhteensopivuudesta verstaalta."
+    },
+    "states": {
+      "unavailable": "Verstaan muistiinpanot eivät ole tilapäisesti saatavilla.",
+      "loading": "Ladataan verstaan muistiinpanoja...",
+      "empty": "Verstaan muistiinpanoja ei ole vielä julkaistu.",
+      "upToDate": "Olet ajan tasalla."
+    },
+    "actions": {
+      "retry": "Yritä uudelleen",
+      "loadMore": "Lataa lisää muistiinpanoja",
+      "loadingMore": "Ladataan..."
+    },
+    "accessibility": {
+      "feed": "Verstaan muistiinpanot",
+      "topics": "Kirjoituksen aiheet"
+    },
+    "entry": {
+      "mentionedOrUsed": "Mainittu / käytetty",
+      "workshopPhoto": "Kuva verstaalta"
+    },
+    "lightbox": {
+      "label": "Kuva verstaalta",
+      "close": "Sulje",
+      "previousPhoto": "Edellinen kuva",
+      "nextPhoto": "Seuraava kuva"
+    }
+  }
+}

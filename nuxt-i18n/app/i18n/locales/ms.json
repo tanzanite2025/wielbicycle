@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "Bar sisi akaun",
+    "addresses": {
+      "eyebrow": "Butiran penghantaran",
+      "title": "Alamat",
+      "boundary": "Ini mengedit alamat penghantaran pembayaran semasa. Buku alamat akaun yang berterusan harus disambungkan ke satu sumber bahagian belakang kemudian.",
+      "saveToCheckout": "Gunakan untuk checkout",
+      "saved": "Alamat penghantaran pembayaran dikemas kini",
+      "fields": {
+        "name": "Nama",
+        "phone": "Telefon",
+        "address": "Alamat",
+        "city": "Bandar",
+        "state": "Negeri / wilayah",
+        "zip": "Poskod",
+        "country": "Negara",
+        "selectStateProvince": "Pilih negeri / wilayah",
+        "selectCountryFirst": "Pilih negara dahulu",
+        "selectCountry": "Pilih negara"
+      }
+    },
+    "cart": {
+      "eyebrow": "Siap bayar",
+      "title": "Troli"
+    },
+    "actions": {
+      "goShop": "Pergi kedai",
+      "refresh": "Segarkan semula",
+      "retry": "Cuba semula"
+    },
+    "loginPrompt": {
+      "featuresLabel": "Ciri akaun"
+    },
+    "features": {
+      "points": {
+        "title": "mata",
+        "desc": "Tahap keahlian dan baki mata"
+      },
+      "wishlist": {
+        "title": "Senarai hajat",
+        "desc": "Produk yang disimpan dan tambah cepat pada troli"
+      },
+      "cart": {
+        "title": "Troli",
+        "desc": "Semak produk dan daftar keluar dengan lebih cepat"
+      },
+      "addresses": {
+        "title": "Alamat",
+        "desc": "Sediakan butiran penghantaran untuk pembayaran"
+      }
+    },
+    "points": {
+      "currentLevel": "Tahap semasa",
+      "progress": "Kemajuan",
+      "viewFull": "Pusat keahlian penuh",
+      "unit": "mata",
+      "progressAriaLabel": "Kemajuan tahap keahlian",
+      "discountRate": "Kadar diskaun"
+    },
+    "kicker": "Hab Akaun",
+    "guestTitle": "Log masuk untuk meneruskan",
+    "memberSubtitle": "Butiran mata, senarai hajat, troli dan daftar keluar dikumpulkan di sini.",
+    "guestSubtitle": "Pintasan Dock ini membuka kawasan akaun peribadi anda.",
+    "summary": {
+      "ariaLabel": "Ringkasan akaun",
+      "saved": "Disimpan",
+      "cart": "Troli"
+    },
+    "tabs": {
+      "ariaLabel": "Bahagian akaun",
+      "referral": "Rujuk kawan"
+    },
+    "memberTitle": "akaun saya",
+    "referral": {
+      "loading": "Memuatkan pusat rujukan anda...",
+      "kicker": "Rujuk kawan",
+      "title": "Kongsi kod rujukan anda",
+      "description": "Kongsi kod unik anda dengan rakan. Mata pendaftaran ditambah pada baki mata biasa akaun baharu.",
+      "yourCode": "Kod rujukan anda",
+      "codeGeneratedNote": "Kod rujukan unik anda dijana secara automatik untuk akaun ini. Mata pendaftaran ditambah pada baki mata biasa anda dan tidak dijejaki secara berasingan.",
+      "copy": "Salin pautan rujukan",
+      "share": "Ajak kawan",
+      "invitationLink": "Pautan jemputan anda",
+      "copyFailed": "Pilih dan salin pautan jemputan di atas untuk menghantarnya kepada rakan.",
+      "copied": "Pautan rujukan disalin",
+      "invited": "dijemput",
+      "successful": "Berjaya",
+      "pendingPoints": "Ganjaran perujuk yang belum selesai",
+      "settledPoints": "Ganjaran perujuk yang diselesaikan",
+      "registrationPointsRule": "Mata {points} dikreditkan ke akaun baharu serta-merta semasa pendaftaran dan kekal sebagai mata biasa.",
+      "ruleSummary": "Dapatkan {points} mata selepas pesanan dihantar dan tempoh bertenang selama {days} hari tamat.",
+      "ruleFallback": "Ganjaran mengikut peraturan program rujukan semasa.",
+      "historyKicker": "Aktiviti",
+      "historyTitle": "Sejarah rujukan",
+      "empty": "Rujukan pertama anda akan dipaparkan di sini.",
+      "newCustomer": "Pelanggan baru",
+      "disabledTitle": "Pusat rujukan dijeda",
+      "disabledDescription": "Program ini tidak tersedia sekarang. Akaun dan mata anda kekal tidak berubah.",
+      "signInTitle": "Log masuk untuk melihat kod rujukan anda",
+      "signInDescription": "Kod rujukan dan pautan perkongsian anda tersedia selepas anda melog masuk.",
+      "signIn": "Log masuk",
+      "loadFailed": "Data rujukan tidak dapat dimuatkan.",
+      "awaitingOrder": "Menunggu pesanan pertama",
+      "status": {
+        "pending": "Belum selesai",
+        "ordered": "Pesanan dibayar",
+        "vesting": "Menyejukkan badan",
+        "settled": "Selesai",
+        "expired": "Tamat tempoh",
+        "revoked": "Dibatalkan",
+        "reversed": "Terbalik"
+      },
+      "summaryLabel": "Ringkasan jemputan"
+    },
+    "wishlist": {
+      "eyebrow": "Produk yang disimpan",
+      "title": "Senarai hajat",
+      "addAll": "Tambah semua",
+      "addToCart": "Tambah ke troli",
+      "missingProduct": "Produk yang disimpan ini memerlukan data produk sebelum ditambahkan pada troli.",
+      "added": "Ditambah pada troli",
+      "addedAll": "Produk senarai keinginan ditambahkan pada troli"
+    },
+    "orders": {
+      "eyebrow": "Sejarah pembelian",
+      "title": "pesanan saya",
+      "loading": "Memuatkan pesanan...",
+      "emptyTitle": "Tiada pesanan lagi",
+      "emptyDescription": "Pembelian yang telah selesai akan dipaparkan di sini dengan butiran penghantaran mereka.",
+      "item": "barang",
+      "items": "barang",
+      "loadingDetail": "Memuatkan butiran pesanan...",
+      "shippingAddress": "Alamat penghantaran",
+      "delivery": "Penghantaran",
+      "product": "produk",
+      "tracking": "Penjejakan",
+      "loadingTracking": "Memuatkan...",
+      "viewTracking": "Lihat kemas kini",
+      "trackingUpdate": "Kemas kini penjejakan",
+      "afterSales": "Sokongan selepas jualan",
+      "loadingAfterSales": "Memuatkan...",
+      "refreshAfterSales": "Segarkan semula",
+      "resolution": "Resolusi",
+      "returnTracking": "Penjejakan kembali",
+      "afterSalesItem": "item",
+      "quantity": "Kuantiti",
+      "reason": "Sebab",
+      "description": "Penerangan",
+      "submitting": "Menyerahkan...",
+      "submitRequest": "Hantar permintaan",
+      "cancelling": "Membatalkan...",
+      "cancel": "Batalkan pesanan",
+      "previous": "Halaman sebelumnya",
+      "next": "Halaman seterusnya",
+      "loadFailed": "Pesanan tidak dapat dimuatkan.",
+      "detailFailed": "Butiran pesanan tidak dapat dimuatkan.",
+      "afterSalesLoadFailed": "Permintaan selepas jualan tidak dapat dimuatkan.",
+      "afterSalesSubmitFailed": "Permintaan selepas jualan tidak dapat diserahkan.",
+      "trackingFailed": "Kemas kini penjejakan belum tersedia lagi.",
+      "cancelConfirm": "Batalkan pesanan ini?",
+      "cancelFailed": "Pesanan ini tidak dapat dibatalkan.",
+      "status": {
+        "pending": "Belum selesai"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "Daftar",
+    "loginTitle": "Log Masuk",
+    "username": "Nama Pengguna",
+    "email": "E-mel",
+    "password": "Kata Laluan",
+    "registering": "Mendaftar...",
+    "loggingIn": "Log masuk...",
+    "alreadyHaveAccount": "Sudah mempunyai akaun?",
+    "dontHaveAccount": "Tidak mempunyai akaun?",
+    "usernameOrEmail": "Nama Pengguna atau E-mel",
+    "rememberMe": "Ingat saya",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "Kami mengambil serius tentang privasi anda. Semua sambungan disulitkan dan data anda kekal milik anda.",
+    "intro": {
+      "login": "Selamat kembali! Pilih kaedah untuk log masuk:",
+      "register": "Buat akaun dalam beberapa saat:"
+    },
+    "divider": {
+      "email": "atau dengan e-mel"
+    },
+    "fields": {
+      "username": "Nama pengguna",
+      "email": "E-mel",
+      "password": "Kata laluan",
+      "referralCode": "Kod rujukan (pilihan)",
+      "referralCodePlaceholder": "Masukkan kod rujukan rakan",
+      "referralCodeHint": "Kod digunakan apabila anda log masuk selepas pendaftaran.",
+      "rememberMe": "Ingat saya"
+    },
+    "actions": {
+      "close": "Tutup dialog log masuk",
+      "signIn": "Log masuk",
+      "signUp": "daftar",
+      "signingIn": "Melog masuk...",
+      "signingUp": "Mendaftar...",
+      "continueWithGoogle": "Teruskan dengan Google"
+    },
+    "switch": {
+      "noAccount": "Tiada akaun?",
+      "hasAccount": "Sudah mempunyai akaun?",
+      "signUpHere": "Daftar di sini",
+      "signInHere": "Log masuk di sini"
+    },
+    "completion": {
+      "loginTitle": "Log masuk",
+      "loginMessage": "Data akaun anda telah disegerakkan. Klik di bawah untuk meneruskan.",
+      "googleLoginMessage": "Akaun Google anda telah dilog masuk dan data anda telah disegerakkan.",
+      "loginCta": "OK, kembali",
+      "registerTitle": "Akaun dibuat",
+      "registerMessage": "Akaun anda telah dibuat. Klik di bawah untuk log masuk dan kembali.",
+      "registerCta": "Log masuk sekarang"
+    },
+    "validation": {
+      "invalidEmail": "Sila masukkan alamat e-mel yang sah.",
+      "passwordMin": "Kata laluan mestilah sekurang-kurangnya 8 aksara.",
+      "passwordUppercase": "Kata laluan mesti mengandungi sekurang-kurangnya satu huruf besar."
+    },
+    "errors": {
+      "loginFailed": "Log masuk gagal. Sila cuba lagi.",
+      "registrationFailed": "Pendaftaran gagal. Sila cuba lagi.",
+      "googleLoginFailed": "Log masuk Google gagal. Sila cuba lagi.",
+      "googleInitFailed": "Log masuk Google tidak dapat dimulakan. Sila cuba lagi."
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "Semua",
+      "news": "Berita",
+      "wheelsbuild": "Pembinaan roda"
+    },
+    "pages": {
+      "all": {
+        "title": "Blog",
+        "intro": "Kemas kini, pengumuman dan artikel berguna.",
+        "metaTitle": "Blog"
+      },
+      "news": {
+        "title": "Berita",
+        "intro": "Kemas kini produk, pengumuman dan panduan ringkas.",
+        "metaTitle": "Blog · Berita"
+      },
+      "wheelsbuild": {
+        "title": "Pembinaan roda",
+        "intro": "Aliran kerja pembinaan roda, pemeriksaan dan petua praktikal.",
+        "metaTitle": "Blog · Pembinaan roda"
+      },
+      "detail": {
+        "metaTitle": "Blog",
+        "metaDescription": "Baca artikel terkini."
+      }
+    },
+    "actions": {
+      "readMore": "Baca lagi",
+      "openArticle": "Buka artikel"
+    },
+    "empty": "Belum ada artikel.",
+    "notFound": "Artikel tidak ditemui.",
+    "availableInOtherLanguages": "Tersedia dalam bahasa lain",
+    "categoryAriaLabel": "Kategori blog"
+  },
+  "breadcrumbs": {
+    "home": "Laman utama",
+    "guides": "Panduan",
+    "blog": "Blog",
+    "pageSections": "Bahagian halaman",
+    "label": "Navigasi jejak halaman",
+    "siteSections": "Bahagian laman"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "Troli beli-belah",
+    "title": "Troli",
+    "closeAriaLabel": "Tutup troli",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "Tambah ke wishlist",
+      "remove": "Buang",
+      "continueShopping": "Terus membeli-belah",
+      "checkout": "Teruskan ke pembayaran"
+    },
+    "empty": {
+      "title": "Troli anda kosong",
+      "description": "Tambah beberapa produk untuk bermula!"
+    },
+    "summary": {
+      "subtotal": "Subjumlah",
+      "shipping": "Penghantaran",
+      "calculatedAtCheckout": "Dikira semasa checkout",
+      "tax": "Cukai",
+      "estimatedTotal": "Jumlah anggaran",
+      "finalShippingNote": "Penghantaran akhir menggunakan sebut harga backend selepas anda memilih destinasi."
+    },
+    "loading": "Sedang memuatkan troli..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "Tutup sembang",
+      "collapse": "Runtuhkan panel sembang",
+      "expand": "Kembangkan panel sembang",
+      "closeHistory": "Tutup sejarah penyemakan imbas",
+      "backToWelcome": "Kembali menyambut",
+      "switchToChat": "Tukar kepada sembang",
+      "contactViaWhatsApp": "Hubungi melalui WhatsApp",
+      "whatsapp": "WhatsApp",
+      "email": "E-mel"
+    },
+    "attachments": {
+      "title": "Tambahkan pada sembang",
+      "open": "Tambah lampiran atau rujukan",
+      "photoLibrary": "Hantar imej telefon",
+      "camera": "Ambil gambar",
+      "order": "Hantar pesanan",
+      "product": "Hantar produk"
+    },
+    "productPicker": {
+      "title": "Pilih produk",
+      "description": "Cari produk dan tambahkannya pada mesej anda.",
+      "placeholder": "Cari produk...",
+      "search": "Cari",
+      "searching": "Mencari...",
+      "clear": "Kosongkan carian",
+      "collapse": "Tutup pemilih produk",
+      "empty": "Masukkan nama produk, SKU atau kata kunci untuk mencari.",
+      "noResults": "Tiada produk ditemui.",
+      "error": "Carian produk gagal. Sila cuba lagi.",
+      "send": "Hantar produk",
+      "select": "Pilih produk"
+    },
+    "productDraft": {
+      "selected": "Produk terpilih",
+      "remove": "Alih keluar produk yang dipilih"
+    },
+    "fallback": {
+      "agent": "Petugas khidmat pelanggan",
+      "customer": "Pelanggan",
+      "unknown": "Tidak diketahui"
+    },
+    "history": {
+      "title": "Sejarah menyemak imbas"
+    },
+    "welcome": {
+      "logoAlt": "sembang sokongan pelanggan",
+      "title": "Hai!",
+      "description": "Sembang dengan pasukan kami, jejak pesanan anda atau cari jawapan dalam Soalan Lazim kami.",
+      "onlineTeam": "Pasukan sokongan dalam talian",
+      "onlineSummary": "{count} {agentLabel} dalam talian · Pasukan kami biasanya membalas dalam beberapa minit.",
+      "agentSingular": "petugas khidmat pelanggan",
+      "agentPlural": "petugas khidmat pelanggan",
+      "startCta": "Mula — Sembang, Pesanan & Soalan Lazim",
+      "continueCta": "Teruskan — Sembang, Pesanan & Soalan Lazim"
+    },
+    "agentSelector": {
+      "online": "dalam talian",
+      "descriptions": {
+        "tech": "Keserasian, spesifikasi, persediaan dan penyelesaian masalah",
+        "afterSales": "Penjejakan pesanan, jaminan, pemulangan dan bantuan selepas pembelian",
+        "sales": "Soalan pra-jualan, harga dan sebut harga",
+        "default": "Berbual dengan pasukan kami untuk mendapatkan bantuan dan bimbingan"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "dalam talian",
+        "busy": "Sibuk",
+        "away": "Tiada",
+        "offline": "Luar talian"
+      },
+      "conversations": "Perbualan",
+      "emptyConversations": "Tiada perbualan lagi",
+      "noMessages": "Tiada mesej",
+      "refreshConversations": "Muat semula perbualan",
+      "backToList": "Kembali ke senarai perbualan",
+      "messagePlaceholder": "Taip mesej...",
+      "justNow": "tadi"
+    },
+    "tabs": {
+      "chat": "Sembang",
+      "products": "Produk",
+      "orders": "Pesanan",
+      "test": "Laporan ujian",
+      "tire": "tayar",
+      "faq": "Soalan lazim",
+      "warranty": "Waranti",
+      "member": "Ahli",
+      "calculator": "Kalkulator"
+    },
+    "orders": {
+      "madeToOrder": "Dibuat mengikut pesanan",
+      "stock": "Dalam stok",
+      "mixed": "Pemenuhan bercampur",
+      "production": "Pengeluaran",
+      "productionStatus": {
+        "notApplicable": "Tidak berkenaan",
+        "notStarted": "Menunggu pengeluaran",
+        "started": "Dalam pengeluaran",
+        "completed": "Pengeluaran selesai",
+        "cancelled": "Pengeluaran dibatalkan"
+      },
+      "productionStartedAt": "Pengeluaran bermula",
+      "productionCompletedAt": "Pengeluaran selesai",
+      "signatureRequired": "Tandatangan diperlukan semasa penghantaran",
+      "items": "barang",
+      "item": "barang",
+      "loading": "Memuatkan pesanan...",
+      "empty": "Tiada pesanan lagi",
+      "confirm": "Sahkan pesanan dengan sokongan"
+    },
+    "transfer": {
+      "title": "Pindahkan perbualan",
+      "targetAgentLabel": "Ejen sasaran *",
+      "targetAgentPlaceholder": "Pilih ejen",
+      "noteLabel": "Nota pemindahan (pilihan)",
+      "notePlaceholder": "Contohnya: pelanggan memerlukan sokongan teknikal...",
+      "cancel": "Batal",
+      "transferring": "Memindahkan...",
+      "confirm": "Sahkan pemindahan",
+      "alertSelectAgent": "Pilih ejen untuk memindahkan perbualan ini.",
+      "alertCurrentAgent": "Anda tidak boleh memindahkan perbualan kepada ejen semasa.",
+      "alertSuccess": "Perbualan dipindahkan ke {agent}.",
+      "alertFailed": "Pemindahan gagal.",
+      "alertRetry": "Pemindahan gagal. Sila cuba lagi kemudian.",
+      "requestFailed": "Permintaan pemindahan gagal"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "Cukai untuk alamat ini tidak dapat dikira sekarang. Cuba lagi kemudian atau hubungi sokongan."
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "Pilih negeri atau wilayah"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "Buka dalam pelayar telefon",
+      "description": "Jika log masuk atau pembayaran gagal, gunakan menu aplikasi untuk membuka halaman ini dalam pelayar telefon, atau salin pautan di bawah.",
+      "linkLabel": "Pautan halaman semasa",
+      "copyLink": "Salin pautan",
+      "copied": "Pautan disalin",
+      "copyFailed": "Tidak dapat menyalin secara automatik. Pilih pautan di atas dan salin secara manual.",
+      "dismiss": "Tutup mesej pelayar"
+    },
+    "close": "Close",
+    "share": "Kongsi",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Sedang memuatkan...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "Pautan media sosial"
+  },
+  "company": {
+    "nav": {
+      "about": "Tentang kami",
+      "aboutPage": "Profil syarikat",
+      "ourStory": "Kisah kami",
+      "globalPartners": "Rakan kongsi global",
+      "oemOdm": "Pembuatan OEM dan ODM",
+      "certificates": "Sijil",
+      "membershipPoints": "Keahlian dan mata",
+      "pictureWarehouse": "Galeri gambar",
+      "contact": "Hubungi kami",
+      "aboutWebsite": "Saya dan laman ini"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "Pusat pengguna",
+    "openSidebar": "Buka bar sisi",
+    "menu": "Menu",
+    "chat": "Chat",
+    "quickBuy": "Beli pantas",
+    "quick": "Pantas",
+    "openCart": "Buka troli",
+    "cart": "Troli",
+    "openWishlist": "Buka wishlist",
+    "saved": "Disimpan"
+  },
+  "faq": {
+    "title": "Soalan Lazim",
+    "subtitle": "Cari jawapan kepada soalan umum tentang produk dan perkhidmatan kami",
+    "ui": {
+      "quickAnswers": "Jawapan pantas untuk soalan umum",
+      "all": "Semua",
+      "viewAll": "Lihat semua FAQ",
+      "emptySection": "Tiada FAQ tersedia untuk bahagian ini.",
+      "pageIntro": "Lihat soalan umum dan jawapan pantas tentang pesanan, produk dan perkhidmatan.",
+      "searchPlaceholder": "Cari FAQ...",
+      "viewMoreContent": "Lihat lebih banyak kandungan",
+      "noResults": "Tiada FAQ ditemui untuk \"{query}\"",
+      "loadingAnswers": "Memuatkan jawapan",
+      "illustrationAlt": "Ilustrasi FAQ",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "Lihat halaman sumber",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "Jawapan tidak dapat dimuatkan. Sila cuba lagi.",
+      "showingSavedAnswers": "Jawapan tidak dapat dikemas kini. Memaparkan jawapan terakhir yang dimuatkan."
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "Bantu kami menambah baik halaman ini dan alatan yang anda gunakan setiap hari.",
+    "empty": "Belum ada maklum balas untuk halaman ini.",
+    "formIntro": "Kongsikan pandangan anda atau laporkan masalah pada halaman ini.",
+    "messageLabel": "Mesej",
+    "messagePlaceholder": "Beritahu kami perkara yang berjalan lancar atau yang boleh diperbaiki…",
+    "optionalName": "Nama anda (pilihan)",
+    "namePlaceholder": "Masukkan nama anda (pilihan)",
+    "optionalEmail": "E-mel anda (pilihan, tidak dipaparkan kepada umum)",
+    "emailPlaceholder": "Untuk tindakan susulan sahaja dan tidak akan dikongsi kepada umum.",
+    "submit": "Hantar maklum balas",
+    "loading": "Memuatkan maklum balas…",
+    "loginRequired": "Log masuk untuk memberikan maklum balas.",
+    "loginCta": "Log masuk atau cipta akaun",
+    "liveChatCta": "Buka sembang langsung",
+    "searchLabel": "Cari maklum balas",
+    "searchPlaceholder": "Taip untuk menapis komen pada halaman ini…",
+    "anonymous": "Ahli",
+    "submitting": "Menghantar…",
+    "defaultTitle": "Kongsikan maklum balas anda",
+    "storeReply": "Balasan kedai",
+    "required": "Masukkan maklum balas sebelum menghantarnya.",
+    "submitFailed": "Maklum balas gagal dihantar. Sila cuba lagi.",
+    "pendingMessage": "Berjaya dihantar. Maklum balas anda akan dipaparkan selepas disemak.",
+    "checkingEligibility": "Menyemak status log masuk…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "Penapis Lanjutan",
+    "priceRange": "Julat Harga",
+    "stockStatus": "Status Stok",
+    "sortBy": "Isih Mengikut",
+    "rating": "Penilaian",
+    "inStock": "Ada Stok",
+    "preOrder": "Pra-tempahan",
+    "andUp": "& Ke Atas",
+    "reset": "Set Semula Penapis",
+    "sort": {
+      "newest": "Terbaru",
+      "priceLowToHigh": "Harga: Rendah ke Tinggi",
+      "priceHighToLow": "Harga: Tinggi ke Rendah",
+      "popular": "Paling Popular",
+      "rating": "Penilaian Terbaik"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "Kategori",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "Semak keserasian"
+    },
+    "dialog": {
+      "eyebrow": "Katalog keserasian",
+      "title": "Cari rangka atau fork anda",
+      "close": "Tutup",
+      "tabListLabel": "Bahagian katalog keserasian"
+    },
+    "tabs": {
+      "frame": "Keserasian rangka",
+      "fork": "Keserasian fork",
+      "wheelset": "Padanan wheelset"
+    },
+    "search": {
+      "label": "Cari",
+      "placeholder": "Cari mengikut jenama atau model",
+      "yearLabel": "Tahun model",
+      "yearPlaceholder": "cth. 2024",
+      "submit": "Cari",
+      "clear": "Kosongkan",
+      "searching": "Sedang mencari..."
+    },
+    "states": {
+      "initial": "Masukkan jenama, model atau tahun untuk mencari dalam katalog.",
+      "empty": "Tiada rekod yang sepadan ditemui.",
+      "unavailable": "Data keserasian tidak tersedia buat sementara waktu. Sila cuba lagi.",
+      "noAxleInterfaceStandards": "Tiada piawaian antara muka gandar direkodkan."
+    },
+    "entry": {
+      "series": "Siri",
+      "generation": "Generasi",
+      "market": "Pasaran",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "Tahun tidak dinyatakan",
+      "allYears": "Semua tahun",
+      "axleInterfaceStandards": "Piawaian antara muka gandar",
+      "wheelSize": "Saiz roda"
+    },
+    "pagination": {
+      "label": "Hasil keserasian",
+      "previous": "Halaman sebelumnya",
+      "next": "Halaman seterusnya",
+      "page": "Halaman {page} daripada {totalPages}"
+    },
+    "axleInterface": {
+      "position": "Kedudukan",
+      "axleType": "Jenis gandar",
+      "millimetres": "mm",
+      "positions": {
+        "front": "Hadapan",
+        "rear": "Belakang"
+      },
+      "axleTypes": {
+        "quickRelease": "Pelepas cepat",
+        "thruAxle": "Gandar tembus",
+        "boltOn": "Dipasang dengan bolt",
+        "other": "Lain-lain"
+      },
+      "hubOverLocknutDimension": "Jarak gandar"
+    },
+    "wheelset": {
+      "refineSearch": "Terlalu banyak model sepadan. Tambahkan nama jenama atau model.",
+      "noModelOptions": "Pasangan rangka dan fork yang sepadan tidak ditemui.",
+      "missingBikeFrame": "Tidak jumpa rangka basikal anda?",
+      "modelLabel": "Model basikal dan tahun model",
+      "selectModel": "Pilih model",
+      "scopeNotice": "Hasil hanya memadankan label saiz roda depan dan belakang serta antara muka gandar yang direkodkan. Brek, ruang tayar dan syarat keserasian lain tidak diperiksa.",
+      "searchMinimumLength": "Masukkan sekurang-kurangnya dua aksara untuk menapis model.",
+      "incompleteModelOption": "Spesifikasi belum lengkap, jadi model ini belum boleh menapis wheelset."
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "Teknologi",
+      "products": "Produk",
+      "support": "Sokongan",
+      "company": "Syarikat",
+      "resources": "Sumber",
+      "siteOverview": "Tentang laman",
+      "policies": "Dasar"
+    },
+    "links": {
+      "shop": "Kedai",
+      "aboutTools": "Tentang alat",
+      "tireSizeCharts": "Panduan tayar",
+      "blog": "Blog",
+      "technicalDocs": "Dokumentasi teknikal",
+      "wheelsetBuyersGuide": "Panduan set roda",
+      "about": "Tentang kami",
+      "aboutUs": "Tentang kami",
+      "contact": "Hubungi kami",
+      "contactUs": "Hubungi kami",
+      "ourStory": "Kisah kami",
+      "globalPartners": "Rakan kongsi global",
+      "oemOdm": "Pembuatan OEM dan ODM",
+      "certificates": "Sijil",
+      "membershipPoints": "Keahlian dan mata",
+      "pictureWarehouse": "Galeri gambar",
+      "meThisWebsite": "Saya dan laman ini",
+      "whyThisName": "Mengapa nama ini",
+      "workbenchFeed": "Berita bengkel"
+    },
+    "brand": {
+      "line1": "Jenama milik Top Sports Co., Limited.",
+      "line2": "Unit 1602, tingkat 16, Lucky Centre,",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "Hong Kong.",
+      "hkLabel": "Hong Kong:",
+      "xmLabel": "Xiamen:"
+    },
+    "support": {
+      "allFaqs": "Soalan lazim",
+      "payment": "Pembayaran",
+      "afterSales": "Perkhidmatan selepas jualan",
+      "warranty": "Waranti",
+      "productFeedback": "Maklum balas produk",
+      "spokecalculator": "Kalkulator jejari"
+    },
+    "subscription": {
+      "label": "Langgan berita produk baharu dan kemas kini blog",
+      "placeholder": "Masukkan alamat e-mel",
+      "emailLabel": "Alamat e-mel",
+      "button": "Langgan",
+      "loading": "Sedang melanggan…",
+      "success": "Langganan berjaya. Sila sahkan melalui e-mel anda.",
+      "invalidEmail": "Sila masukkan alamat e-mel yang sah.",
+      "failed": "Langganan gagal. Sila cuba lagi kemudian.",
+      "verificationUnavailable": "Pengesahan tidak tersedia. Sila cuba lagi kemudian.",
+      "verificationFailed": "Pengesahan gagal. Sila cuba lagi.",
+      "verificationExpired": "Pengesahan telah tamat tempoh. Sila cuba lagi."
+    },
+    "accessibility": {
+      "navigation": "Navigasi pengaki",
+      "scrollLeft": "Tatal navigasi pengaki ke kiri",
+      "scrollRight": "Tatal navigasi pengaki ke kanan",
+      "paymentMethods": "Kaedah pembayaran yang diterima",
+      "sslSecure": "Sambungan SSL selamat",
+      "cardPayment": "Pembayaran kad"
+    },
+    "categories": {
+      "wheelset": "Produk Utama",
+      "wheelComponents": "Komponen dan Aksesori",
+      "tire": "Tayar",
+      "spokeRepairKits": "Kit pembaikan jejari",
+      "carbonRim": "Rim karbon"
+    },
+    "securityNotice": "Semua halaman menggunakan HTTPS dengan penyulitan SSL. Pembayaran diproses dengan selamat; maklumat kad tidak disimpan."
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "Memuatkan menu…",
+      "loadFailed": "Menu tidak dapat dimuatkan. Sila cuba lagi."
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "Navigasi utama mudah alih",
+      "previousCategories": "Kategori sebelumnya",
+      "nextCategories": "Kategori seterusnya",
+      "sections": {
+        "products": "Kedai",
+        "technology": "Teknologi",
+        "resources": "Sumber",
+        "support": "Sokongan",
+        "company": "Syarikat",
+        "guides": "Panduan"
+      }
+    },
+    "searchHint": {
+      "title": "Cari produk dan FAQ",
+      "body": "Klik untuk mencari produk, FAQ dan banyak lagi."
+    },
+    "languagePicker": {
+      "title": "Bahasa",
+      "trigger": "Tukar bahasa",
+      "close": "Tutup pemilih bahasa",
+      "optionsLabel": "Pilih bahasa"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "Navigasi carian kandungan",
+      "optionsLabel": "Pilih destinasi",
+      "trigger": "Buka pilihan carian",
+      "triggerBody": "Pilih Produk, Soalan Lazim, Halaman atau Blog.",
+      "afterSalesTitle": "Sokongan selepas jualan",
+      "afterSalesDescription": "Ketahui tentang pemulangan, waranti dan sokongan selepas jualan.",
+      "afterSalesAction": "Lihat butiran",
+      "contactSupportPrompt": "Ada soalan tentang pembelian? Hubungi kami.",
+      "contactSupportAction": "Hubungi sokongan",
+      "quickLinks": {
+        "warrantyTitle": "Polisi waranti",
+        "companyTitle": "Tentang kami",
+        "wheelBuildingTitle": "Pemasangan roda dan pemeriksaan kualiti",
+        "spokeCalculatorTitle": "Kalkulator panjang jejari",
+        "viewAction": "Lihat",
+        "calculateAction": "Kira"
+      },
+      "options": {
+        "products": "Produk",
+        "faq": "Soalan Lazim",
+        "pages": "Halaman",
+        "blog": "Blog",
+        "productsDescription": "Lihat kategori atau tapis mengikut saiz, gaya kayuhan dan keserasian.",
+        "faqDescription": "Cari jawapan kepada soalan lazim.",
+        "pagesDescription": "Cari halaman mengikut tajuk, kata kunci atau URL.",
+        "blogDescription": "Lihat artikel dan topik blog."
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "Kedai",
+      "items": {
+        "0": {
+          "label": "Kategori Kedai A"
+        },
+        "1": {
+          "label": "Kategori Kedai B"
+        },
+        "2": {
+          "label": "Kategori Kedai C"
+        }
+      }
+    },
+    "support": {
+      "label": "Sokongan",
+      "items": {
+        "0": {
+          "label": "Soalan Lazim"
+        },
+        "1": {
+          "label": "Hubungi Kami"
+        },
+        "2": {
+          "label": "Waranti"
+        }
+      }
+    },
+    "about": {
+      "label": "Tentang Kami",
+      "items": {
+        "0": {
+          "label": "Kisah Kami"
+        },
+        "1": {
+          "label": "Pasukan"
+        },
+        "2": {
+          "label": "Kerjaya"
+        }
+      }
+    },
+    "member": {
+      "label": "Ahli",
+      "items": {
+        "0": {
+          "label": "Pelan Keahlian"
+        },
+        "1": {
+          "label": "Mata & Ganjaran"
+        },
+        "2": {
+          "label": "Tawaran Eksklusif"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Laman Utama",
+    "shop": "Kedai",
+    "about": "Tentang Kami",
+    "contact": "Hubungi",
+    "guideTabs": {
+      "tireFrameClearance": "Ruang antara tayar dengan rangka",
+      "schwalbeCircumference": "Lilitan tayar Schwalbe",
+      "tubeless": "Tayar tanpa tiub dan pemasangan",
+      "overview": "Ringkasan pembelian",
+      "safetyInstructions": "Arahan keselamatan",
+      "sampleAssembly": "Pemasangan roda dan binaan tersuai",
+      "appearanceLogo": "Kemasan dan logo"
+    }
+  },
+  "policyTabs": {
+    "cookie": "Dasar kuki",
+    "privacy": "Dasar privasi",
+    "refundCancellation": "Dasar bayaran balik dan pembatalan",
+    "terms": "Syarat perkhidmatan"
+  },
+  "privacy": {
+    "button": "Pernyataan privasi",
+    "title": "Pernyataan privasi"
+  },
+  "privateOrderAttachments": {
+    "attachment": "Lampiran",
+    "closePreview": "Tutup pratonton",
+    "download": "Muat turun",
+    "downloadFailed": "Lampiran ini tidak dapat dimuat turun. Muat semula halaman dan cuba lagi.",
+    "downloadToView": "Muat turun fail ini untuk melihatnya.",
+    "image": "Imej",
+    "loading": "Sedang memuatkan…",
+    "readFailed": "Lampiran ini tidak dapat dibuka. Muat semula halaman dan cuba lagi.",
+    "shipmentImage": "Imej penghantaran",
+    "video": "Video"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "Maklumat produk",
+    "tabListLabel": "Bahagian maklumat produk",
+    "tabs": {
+      "details": "Butiran",
+      "afterSales": "Selepas jualan",
+      "packaging": "Pembungkusan",
+      "productShippingInfo": "Penghantaran"
+    },
+    "empty": {
+      "details": "Butiran produk belum ditambah.",
+      "afterSales": "Maklumat selepas jualan belum ditambah.",
+      "packaging": "Maklumat pembungkusan belum ditambah.",
+      "productShippingInfo": "Maklumat penghantaran belum ditambah."
+    }
+  },
+  "productReviews": {
+    "eyebrow": "Maklum balas pelanggan",
+    "title": "Penilaian dan ulasan",
+    "summaryLabel": "{rating} daripada 5 berdasarkan {count} ulasan",
+    "reviewCount": "{count} ulasan",
+    "loading": "Memuatkan ulasan...",
+    "loadError": "Ulasan tidak dapat dimuatkan.",
+    "retry": "Cuba lagi",
+    "empty": "Belum ada ulasan.",
+    "ratingLabel": "{rating} daripada 5 bintang",
+    "imageAlt": "Imej ulasan pelanggan",
+    "verifiedPurchase": "Pembelian disahkan",
+    "helpfulCount": "{count} mendapati ini membantu",
+    "storeReply": "Balasan kedai",
+    "loadingMore": "Memuatkan lagi...",
+    "loadMore": "Muatkan lebih banyak ulasan"
+  },
+  "products": {
+    "searchResults": "Hasil Carian",
+    "searchFor": "Cari",
+    "allProducts": "Semua Produk",
+    "loading": "Memuatkan...",
+    "noResults": "Tiada produk dijumpai",
+    "tryAdjustFilters": "Cuba laraskan penapis",
+    "loadMore": "Muat Lebih Banyak",
+    "items": "item",
+    "nav": {
+      "shop": "Kedai",
+      "aboutTools": "Tentang alat",
+      "tireSizeCharts": "Panduan tayar",
+      "blog": "Blog",
+      "technicalDocs": "Dokumentasi teknikal",
+      "wheelsetBuyersGuide": "Panduan set roda",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "Berat penghantaran",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "Langkah beli pantas",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "Kategori",
+      "placeholder": "Cari produk... (Enter atau berhenti seketika untuk mencari)"
+    },
+    "placeholder": {
+      "stepTitle": "Langkah {step}",
+      "stepName": "Langkah {step}"
+    },
+    "summary": {
+      "items": "Item",
+      "weight": "Berat",
+      "price": "Harga"
+    },
+    "actions": {
+      "toCart": "Ke troli",
+      "payment": "Pembayaran",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "Badan freehub",
+      "frontAxle": "Jarak hab hadapan",
+      "rearAxle": "Jarak hab belakang",
+      "spokeHoleCount": "Bilangan lubang jejari",
+      "drillingPattern": "Corak gerudi",
+      "finish": "Kemasan"
+    },
+    "allStepsComplete": "Semua langkah telah selesai.",
+    "editLastStep": "Semak langkah terakhir"
+  },
+  "recommendations": {
+    "previous": "Produk disyorkan sebelumnya",
+    "next": "Produk disyorkan seterusnya",
+    "title": "Produk disyorkan",
+    "empty": "Belum ada cadangan",
+    "shopTitle": "Produk disyorkan",
+    "productDetailTitle": "Anda mungkin juga suka"
+  },
+  "search": {
+    "placeholder": "Cari...",
+    "button": "Cari",
+    "popularTitle": "Carian popular",
+    "popularAriaLabel": "Carian popular",
+    "recommendedProducts": "Produk disyorkan",
+    "recommendedProductsTitle": "Mulakan dengan pilihan popular",
+    "recommendedCategoriesTitle": "Lihat mengikut jenis"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "Kategori kedai",
+    "children": "Subkategori",
+    "loading": "Memuatkan kategori...",
+    "all": "Semua",
+    "productFilter": "Penapis produk",
+    "empty": "No shop categories are available yet.",
+    "view": "Lihat",
+    "item": "subkategori",
+    "items": "subkategori"
+  },
+  "shopPage": {
+    "categoryRailLabel": "Navigasi kategori kedai",
+    "products": {
+      "loading": "Memuatkan produk...",
+      "empty": {
+        "title": "Belum ada produk tersedia.",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "Tambah ke senarai hajat",
+      "view": "Lihat"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "Penapis & Lagi",
+    "staticPages": "Halaman",
+    "categories": "Kategori Produk",
+    "categoriesPlaceholder": "Pokok Kategori Produk (Akan dilaksanakan)",
+    "quickSearch": "Carian Pantas",
+    "productSearch": "Carian Produk",
+    "searchProductPlaceholder": "Masukkan nama produk...",
+    "searchProducts": "Cari Produk",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Tapis set roda, rim dan hab",
+      "description": "Pilih kategori, saiz roda atau gaya kayuhan untuk mencari produk yang sepadan.",
+      "loading": "Memuatkan penapis produk…",
+      "loadFailed": "Penapis produk tidak dapat dimuatkan.",
+      "retry": "Cuba lagi",
+      "reset": "Kosongkan penapis",
+      "directSearch": "Cari terus",
+      "viewResults": "Cari produk yang sepadan",
+      "wheelSize": "Saiz roda",
+      "wheelSizeHint": "Pilih saiz yang sama untuk kedua-dua roda atau tetapkan roda depan dan belakang secara berasingan.",
+      "sameFrontRear": "Saiz depan dan belakang sama",
+      "frontWheelSize": "Roda depan",
+      "rearWheelSize": "Roda belakang",
+      "ridingUse": "Gaya kayuhan",
+      "compatibility": "Keserasian",
+      "tubelessSupport": "Keserasian tanpa tiub",
+      "tubelessSupported": "Serasi tanpa tiub",
+      "selected": "Dipilih",
+      "notSure": "Saya tidak pasti",
+      "fields": {
+        "frontAxle": "Gandar depan",
+        "rearAxle": "Gandar belakang",
+        "brakeInterface": "Antara muka brek",
+        "freehubBody": "Badan freehub"
+      },
+      "empty": "Belum ada penapis untuk kategori ini.",
+      "ridingUseLabels": {
+        "allMountain": "MTB all-mountain",
+        "bmx": "BMX",
+        "crossCountry": "MTB cross-country",
+        "cyclocross": "Siklokros",
+        "dirtJump": "Lompatan tanah",
+        "downhill": "MTB downhill",
+        "enduro": "MTB enduro",
+        "fatBike": "Fat bike",
+        "foldingBike": "Basikal lipat",
+        "gravel": "Kayuhan gravel",
+        "road": "Kayuhan jalan raya",
+        "snow": "Kayuhan salji",
+        "touringBikepacking": "Jelajah / bikepacking",
+        "trail": "MTB trail",
+        "track": "Kayuhan trek",
+        "triathlonTimeTrial": "Triatlon / ujian masa",
+        "trials": "Trials",
+        "urbanCommuting": "Kayuhan bandar"
+      },
+      "addWheelSize": "Tambah saiz",
+      "wheelsetsCategory": "Set roda"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "Soalan lazim",
+      "payment": "Pembayaran",
+      "shipping": "Penghantaran",
+      "afterSales": "Perkhidmatan selepas jualan",
+      "warranty": "Waranti",
+      "warrantyCheck": "Semakan waranti",
+      "productFeedback": "Maklum balas produk",
+      "spokeCalculator": "Kalkulator jejari",
+      "testReport": "Laporan ujian"
+    }
+  },
+  "toolsNavigation": {
+    "label": "Alat",
+    "overviewLabel": "Gambaran keseluruhan alat",
+    "eyebrow": "Pemilihan komponen basikal",
+    "description": "Cari, tapis dan bandingkan spesifikasi komponen. Setiap alat menyertakan penerangan untuk memahami hasilnya.",
+    "openTool": "Buka alat",
+    "schwalbeTireSelectorLabel": "Pemilih tayar Schwalbe",
+    "schwalbeTireSelectorDescription": "Cari dan tapis katalog tayar Schwalbe mengikut model dan saiz, dengan penerangan binaan dan spesifikasi.",
+    "brandWheelsetSpokeSpecsLabel": "Spesifikasi jejari dan puting jejari set roda",
+    "brandWheelsetSpokeSpecsDescription": "Tapis mengikut jenama atau cari model set roda untuk melihat panjang jejari, corak anyaman dan spesifikasi nipel bersama nota kit pembaikan.",
+    "spokeLengthCalculatorLabel": "Kalkulator panjang jejari",
+    "spokeLengthCalculatorDescription": "Kira panjang jejari roda hadapan dan belakang melalui panduan lengkap rim, hab, corak anyaman, pembetulan dan puting, termasuk arahan pengukuran dan penerangan hasil.",
+    "spokeLacingTopologySimulatorLabel": "Simulator corak anyaman jejari",
+    "spokeLacingTopologySimulatorDescription": "Pratonton kedudukan lubang jejari, corak susunan, susun atur G3 dan 2:1 serta geometri kedua-dua bebibir, dengan penerangan dan had pratonton.",
+    "dynamicTirePressureCalculatorLabel": "Kalkulator tekanan tayar dinamik",
+    "dynamicTirePressureCalculatorDescription": "Lihat bagaimana beban, tekanan, kelajuan dan kecondongan mengubah anggaran kawasan sentuhan tayar serta daya membelok.",
+    "spokeStressReliefMechanicsLabel": "Mekanik pelepasan tegasan jejari keluli tahan karat",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "Kalkulator panjang injap tiub dalam",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "Pembantu keserasian badan freehub dan kaset",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "Kalkulator keserasian lebar tayar dan rim",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "Penukar ukuran tayar",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "memberCenter": "Pusat Ahli",
+    "register": "Daftar",
+    "login": "Log Masuk",
+    "logout": "Log Keluar",
+    "closeLogin": "Tutup Log Masuk",
+    "points": "{count} mata"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Saya tidak tahu"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "Belum ada set roda yang sepadan dengan spesifikasi keserasian ini.",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Kaedah padanan",
+      "questionnaire": "Mengikut keperluan",
+      "bikeModel": "Mengikut model basikal"
+    },
+    "optionHelp": {
+      "trigger": "Lihat butiran tentang {option}"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "Senarai hajat",
+    "subtitle": "Produk yang anda tambah ke wishlist akan muncul di sini.",
+    "closeAriaLabel": "Tutup wishlist",
+    "loading": "Sedang memuatkan senarai hajat...",
+    "productImageAlt": "Imej produk",
+    "productFallback": "Produk",
+    "empty": {
+      "title": "Wishlist anda kosong",
+      "description": "Simpan produk yang anda suka supaya mudah dicari dan dikongsi kemudian."
+    },
+    "actions": {
+      "shareToChat": "Kongsi ke chat",
+      "remove": "Buang"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "BERITA BENGKEL",
+      "title": "Catatan bengkel",
+      "description": "Catatan sebenar tentang pemasangan, pembaikan, ukuran dan kesesuaian terus dari ruang kerja bengkel.",
+      "metaTitle": "Suapan bengkel | Catatan bengkel",
+      "metaDescription": "Catatan sebenar tentang pemasangan, pembaikan, ukuran dan kesesuaian dari bengkel."
+    },
+    "states": {
+      "unavailable": "Catatan bengkel tidak tersedia buat sementara waktu.",
+      "loading": "Sedang memuatkan catatan bengkel...",
+      "empty": "Belum ada catatan bengkel yang diterbitkan.",
+      "upToDate": "Anda telah melihat kemas kini terkini."
+    },
+    "actions": {
+      "retry": "Cuba lagi",
+      "loadMore": "Muatkan lebih banyak catatan",
+      "loadingMore": "Sedang memuatkan..."
+    },
+    "accessibility": {
+      "feed": "Catatan bengkel",
+      "topics": "Topik catatan"
+    },
+    "entry": {
+      "mentionedOrUsed": "Disebut / digunakan",
+      "workshopPhoto": "Foto bengkel"
+    },
+    "lightbox": {
+      "label": "Foto bengkel",
+      "close": "Tutup",
+      "previousPhoto": "Foto sebelumnya",
+      "nextPhoto": "Foto seterusnya"
+    }
+  }
+}

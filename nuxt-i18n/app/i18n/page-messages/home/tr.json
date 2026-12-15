@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "title": "Karbon jantlar ve tekerlek setleri, ustalıkla üretildi",
+    "description": "Şirket içinde karbon katmanlama ve kalite kontrol; hız, rijitlik ve güvenilirlik için tasarlandı."
+  },
+  "hero": {
+    "title": "Ustalıkla üretildi",
+    "subtitle": "Şirket içinde karbon katmanlama ve kalite kontrol; hız, rijitlik ve güvenilirlik için tasarlandı.",
+    "stackAriaLabel": "Kahraman resim kartları",
+    "dotAriaLabel": "{index} kartına git",
+    "cards": {
+      "0": {
+        "alt": "Fabrikadan doğrudan karbon jantlar ve tekerlek setleri"
+      },
+      "1": {
+        "alt": "Karbon ön kalıplama atölyesi"
+      },
+      "2": {
+        "alt": "Son muayene ve paketleme"
+      }
+    },
+    "cta": {
+      "shop": "Mağaza",
+      "about": "Hakkında",
+      "pictureWarehouse": "Galeri",
+      "findWheelset": "Bana uygun ürünleri bul",
+      "shopBestSellers": "Çok satanları görüntüle"
+    },
+    "welcome": "HOŞ GELDİN!"
+  },
+  "trust": {
+    "title": "Güvenle Alışveriş Yapın"
+  },
+  "shopWithConfidence": {
+    "eyebrow": "Ödeme koruması",
+    "subtitle": "Tanıdığınız sağlayıcılar aracılığıyla ödeme yapın. Gerektiğinde doğrudan ödemeyi veya fatura desteğiyle işletme faturalandırmasını seçin.",
+    "paymentMethodsLabel": "Desteklenen ödeme yöntemleri",
+    "paymentAssurances": {
+      "0": "Ödeme ayrıntıları ödeme sağlayıcısı tarafından güvenli bir şekilde işlenir.",
+      "1": "Tam kart numaranızı, CVV'nizi veya PIN'inizi saklamayız."
+    },
+    "cards": {
+      "securePayment": {
+        "title": "Güvenli ödeme",
+        "description": "Ödeme sırasında güvenilir bir kart veya cüzdan sağlayıcısı seçin.",
+        "action": "Ödeme güvenliğini görüntüle"
+      },
+      "paymentVerification": {
+        "title": "Ödeme yöntemleri ve faturalandırma",
+        "description": "Bu ödeme için doğrudan ödeme, işletme faturalandırması ve fatura desteği mevcuttur.",
+        "action": "Ödeme ve faturalandırmayı görüntüleyin"
+      },
+      "deliverySupport": {
+        "title": "Sipariş ve teslimat desteği",
+        "description": "Sipariş numaranızı veya sağlayıcı referansınızı saklayın. Ekibimiz sizinle birlikte ödeme ve teslimatla ilgili soruların kontrol edilmesine yardımcı olabilir.",
+        "action": "Gönderim bilgilerini görüntüle"
+      },
+      "afterSalesSupport": {
+        "title": "Garanti ve satış sonrası yardım",
+        "description": "Nakliye hasarları, garanti soruları veya iade talepleri için özel destek yolunu kullanın.",
+        "action": "Garanti ve desteği görüntüleyin"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "Neden Bizi Seçmelisiniz?",
+    "subtitle": "Fabrikada üretilmiş karbon jantlar ve belgelenmiş süreçlere, tutarlı kaliteye ve OEM'e hazır desteğe sahip el yapımı tekerlek setleri.",
+    "items": {
+      "0": {
+        "title": "OEM'e Hazır Üretim",
+        "description": "İstikrarlı çıktı, net iletişim ve tekrarlanabilir sonuçlara ihtiyaç duyan markalar ve inşaatçılar için tasarlandı.",
+        "bullets": {
+          "0": "Jantlar ve tekerlek takımları için OEM/ODM desteği",
+          "1": "Spesifikasyona dayalı üretim ve revizyon kontrolü",
+          "2": "Partiler arasında tutarlı sonlandırmalar"
+        }
+      },
+      "1": {
+        "title": "Belgelenmiş Kalite Kontrol İş Akışı",
+        "description": "Kalite bir süreçtir. Sorunları erken tespit etmeye ve tutarlılığı yüksek tutmaya yardımcı olan kontrol noktaları çalıştırıyoruz.",
+        "bullets": {
+          "0": "Gelen malzeme kontrolleri ve süreç içi denetim",
+          "1": "Paketleme ve sevkiyat öncesi son kontrol",
+          "2": "Önemli adımlar için kayıtlar ve izlenebilirlik"
+        }
+      },
+      "2": {
+        "title": "Özel Düzenleme ve Kaplamalar",
+        "description": "Güvenilirlikten ödün vermeden sertlik hedeflerini, sürüş hissini ve marka görünümünü seçin.",
+        "bullets": {
+          "0": "Yol, çakıl ve MTB kullanım durumları için düzenleme ayarı",
+          "1": "Kaplama seçenekleri: çıkartma, boya ve yüzey işlemleri",
+          "2": "Üretimden önce spesifikasyon onayını temizleyin"
+        }
+      },
+      "3": {
+        "title": "Test Edilmiş Standartlar ve Teslimat Süreleri",
+        "description": "Yapımları ve lansmanları planlayabilmeniz için performansı doğruluyor ve teslim süresi aralıklarını önceden sağlıyoruz.",
+        "bullets": {
+          "0": "Test ekipmanı ve iç standartlar",
+          "1": "Numune alma ve üretim programları için net fiyat teklifi",
+          "2": "Transit güvenliği için geliştirilmiş paketleme ve nakliye uygulamaları"
+        }
+      },
+      "4": {
+        "title": "Hassas Tekerlek Yapımı",
+        "description": "Deneyimli inşaatçılar tarafından denge, dayanıklılık ve temiz bir son kaplamaya odaklanan karbon tekerlek setleri.",
+        "bullets": {
+          "0": "Gerginliği dengeleme ve stres giderme adımlarını anlattı",
+          "1": "Popüler göbekler ve çoklu bağlama desenleri desteği",
+          "2": "Gerçek sürüş koşulları için tasarlanmış tutarlılık oluşturun"
+        }
+      },
+      "5": {
+        "title": "Araçlar, Standartlar ve Karşılaştırma",
+        "description": "Üst düzey göbek ve tekerlek takımı sökme işlemlerinden modern ekipman ve uygulamalı bilgi birikimi kullanıyoruz.",
+        "bullets": {
+          "0": "Kalibre edilmiş düzeltme ve gerginlik ölçüm araçları",
+          "1": "Birinci sınıf bileşen sökme deneyiminden yararlanarak standartlar oluşturun",
+          "2": "Büyük ölçekte tekrarlanabilirliği artıran süreç disiplini"
+        }
+      }
+    }
+  },
+  "features": {
+    "title": "Performans, Şirket İçinde Yerleşik",
+    "subtitle": "Kaliteye, tutarlılığa ve gerçek dünya performansına odaklanan karbon jant fabrikası zihniyeti.",
+    "items": {
+      "qc": {
+        "title": "Tutarlı Kalite Kontrol, Güvenilir Sonuçlar",
+        "description": "Tekrarlanabilir yapılar, sıkı toleranslar ve güvenilir teslimat için şirket içi kalite kontrolü."
+      },
+      "options": {
+        "title": "Yol / Çakıl / MTB Seçenekleri",
+        "description": "Sürüşünüz için gerçek rotalara ve gerçek koşullara uyacak şekilde tasarlanmış doğru özellikleri seçin."
+      },
+      "oem": {
+        "title": "OEM/ODM ve Özel Düzenleme",
+        "description": "Düzenleme ayarlarından markaya hazır üretim iş akışlarına kadar özel projeler için destek."
+      },
+      "lightweight": {
+        "title": "Ödün Vermeyen Hafiflik",
+        "description": "Dengeli ağırlık, sertlik ve dayanıklılık; ödün vermeden performans gösterecek şekilde tasarlanmıştır."
+      }
+    }
+  },
+  "factoryStories": {
+    "title": "Fabrika Hikayeleri",
+    "subtitle": "Sürecimize, malzemelerimize, testlerimize ve atölyemizden çıkan yapılara perde arkası bir bakış.",
+    "readMore": "Devamını oku",
+    "viewAll": "Tümünü görüntüle",
+    "items": {
+      "0": {
+        "title": "Karbon Düzenlemesi İş Başında",
+        "description": "Güç, sertlik ve tutarlılık için yerleştirme programlarını nasıl ayarlıyoruz?"
+      },
+      "1": {
+        "title": "Kalite Kontrol Kontrol Listesi",
+        "description": "Her sevkiyattan önce yürüttüğümüz kalite kontrol adımlarına pratik bir bakış."
+      },
+      "2": {
+        "title": "Kalıptan Bitişe",
+        "description": "Kalıplamadan bitirme detaylarına kadar sürecimize dair bir tur."
+      },
+      "3": {
+        "title": "Gerçek Sürüş için Tasarlandı",
+        "description": "Yol, çakıl ve MTB koşulları için inşaat yaparken öncelik verdiğimiz şeyler."
+      }
+    }
+  },
+  "innovationRd": {
+    "title": "İnovasyon ve Ar-Ge",
+    "subtitle": "Bundan sonra neleri inşa ettiğimize bir bakış: göbek konseptleri, korumalı tasarım çalışmaları ve yeni nesil karbon tekerlek platformlarımız.",
+    "readMore": "Devamını oku",
+    "items": {
+      "0": {
+        "title": "Korumalı Tasarım Çalışması",
+        "description": "Birden fazla programda özgün çözümler geliştiriyoruz. Ayrıntılar kamuya açık değildir ancak çalışmalarımız IP uyumlu ve dokümantasyona dayalıdır.",
+        "bullets": {
+          "0": "Uzun vadeli ürün yol haritalarıyla geliştirilen özgün konseptler",
+          "1": "Açık revizyonlar ve doğrulama notlarıyla takip edilen tasarım yinelemeleri",
+          "2": "Seçici paylaşım—genel kopya doğru kalır ve hassas değildir"
+        }
+      },
+      "1": {
+        "title": "Sıfıra Yakın Sessiz Etkileşim Merkezi",
+        "description": "Düşük ağırlık ve uzun vadeli dayanıklılıkla dengelenmiş, sessiz, neredeyse anında etkileşime odaklanan bir merkez yönü.",
+        "bullets": {
+          "0": "Etkileşim konsepti, sert ses olmadan hızlı yanıt verecek şekilde ayarlandı",
+          "1": "Denge hedefleri: ağırlık, dayanıklılık ve servis kolaylığı",
+          "2": "Birinci sınıf göbekler ve tekerlek takımları üzerindeki sökme çalışmalarından bilgi alan kıyaslama"
+        }
+      },
+      "2": {
+        "title": "Yeni Nesil Karbon Tekerlekli Platformlar",
+        "description": "6-12 aylık odak noktamız: Daha hafif jantları daha da ileriye taşımak ve daha stabil bir entegre karbon tekerlek takımı platformu geliştirmek.",
+        "bullets": {
+          "0": "Sıkı stabilite ve tutarlılık hedefleriyle daha hafif jant geliştirme",
+          "1": "Geliştirilmiş yapısal stabilite için entegre karbon tekerlek takımı yönü",
+          "2": "Yapı geri bildirimi ve şirket içi test iş akışları yoluyla doğrulanan prototipler"
+        }
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Beğendiğiniz ürünleri seçmeye hazır mısınız?",
+    "subtitle": "Şimdi ürünlerimize göz atın veya daha fazla yapı ve ayrıntı görmek için galeriyi keşfedin.",
+    "primary": "Mağaza",
+    "secondary": "Galeri",
+    "readyToRide": "Sürüşe hazır"
+  },
+  "wheelsetStandards": {
+    "eyebrow": "Tekerlek seti standartları",
+    "title": "Gönderilmeden önce nelerin kontrol edildiğini öğrenin",
+    "ariaLabel": "Tekerlek seti standartları",
+    "previous": "Önceki tekerlek seti standardını göster",
+    "next": "Sonraki tekerlek seti standardını göster",
+    "progress": "Tekerlek seti standartlarında ilerleme",
+    "showStep": "Tekerlek seti standardını göster {step}",
+    "steps": {
+      "0": {
+        "step": "01 / Düzeltme",
+        "title": "Hassasiyet kontrol edilir",
+        "description": "Radyal ve yanal salgı, son kontrolden önce düzeltme standında kontrol edilir.",
+        "visualLabel": "Salgı",
+        "visualValue": "ARAMA KONTROLÜ"
+      },
+      "1": {
+        "step": "02 / Gerginlik",
+        "title": "Tel gerginliği dengelidir",
+        "description": "Eşit bir yük yolu için gerginlik kademeli olarak artırılır ve tekerlek boyunca kontrol edilir.",
+        "visualLabel": "Tansiyon",
+        "visualValue": "EŞİT YÜK"
+      },
+      "2": {
+        "step": "03 / Stres giderme",
+        "title": "Stres giderme dahildir",
+        "description": "Son gerilim ve gerçek kontrolden önce tekerleğin gerilimi giderilir ve yapının yerleşmesine yardımcı olur.",
+        "visualLabel": "Stres",
+        "visualValue": "RAHATLAMAK"
+      },
+      "3": {
+        "step": "04 / Hizalama",
+        "title": "Çanak ve hizalama doğrulandı",
+        "description": "Göbek konumu, jant merkezi ve çanak, seçilen çerçeve ve aktarma organları kurulumuna göre kontrol edilir.",
+        "visualLabel": "Hizalama",
+        "visualValue": "DOĞRULANDI"
+      },
+      "4": {
+        "step": "05 / Kurulum",
+        "title": "Seçilen kuruluma uyulur",
+        "description": "Jant bandı, valf, göbek ve diğer yapı ayrıntıları, seçtiğiniz tekerlek takımı konfigürasyonunu takip eder.",
+        "visualLabel": "İnşa etmek",
+        "visualValue": "ÖZELLİKLERE"
+      },
+      "5": {
+        "step": "06 / Oturumu Kapatma",
+        "title": "Son kalite kontrolü",
+        "description": "Bitmiş tekerlek seti, siparişe uygun yapıyla birlikte paketlemeden önce son bir incelemeye tabi tutulur.",
+        "visualLabel": "Kalite",
+        "visualValue": "İMZA KAPATILDI"
+      }
+    }
+  },
+  "brandPhotoCarousel": {
+    "eyebrow": "Galeri",
+    "title": "Marka Fotoğrafı",
+    "ariaLabel": "Marka fotoğrafı atlıkarıncası",
+    "previous": "Önceki marka fotoğrafını göster",
+    "next": "Sonraki marka fotoğrafını göster",
+    "progress": "Marka fotoğrafı ilerlemesi",
+    "showSlide": "Show brand photo {slide}",
+    "viewMore": "Daha fazlasını görüntüle",
+    "lightboxClose": "Galeriyi kapat",
+    "lightboxPreviousImage": "Önceki resim",
+    "lightboxNextImage": "Sonraki resim",
+    "lightboxImageThumbnails": "Galeri görselinin küçük resimleri",
+    "lightboxLoadingDetails": "Galeri ayrıntıları yükleniyor...",
+    "lightboxNoImage": "Resim mevcut değil",
+    "lightboxRelatedProducts": "İlgili ürünler",
+    "lightboxNoRelatedProducts": "İlgili ürün yapılandırılmadı."
+  },
+  "storePicksGuide": {
+    "heading": "Satın alma rehberi ve destek",
+    "precisionMatching": {
+      "title": "Hassas eşleştirmeye mi ihtiyacınız var?",
+      "description": "Nasıl seçileceğini aşağıya bakın.",
+      "action": "Nasıl seçileceğini görün"
+    },
+    "customProduction": {
+      "title": "Toplu özel mi yoksa ortaklık mı?",
+      "description": "Özel siparişimizi ve tam üretim iş akışımızı görüntüleyin.",
+      "action": "Özel iş akışını görüntüle"
+    },
+    "productGallery": {
+      "title": "Önce ürün galerisine göz atmak ister misiniz?",
+      "description": "Karar vermeden önce ürün galerimizi inceleyin.",
+      "action": "Ürün galerisini görüntüle"
+    },
+    "paymentSafety": {
+      "title": "Ödeme ve satış sonrası güvenlik",
+      "description": "Güvenle Alışveriş'te ödeme ve satış sonrası korumayı inceleyin.",
+      "action": "Güvenlik ayrıntılarını görüntüle"
+    },
+    "quickbuyBuild": {
+      "title": "Kendi bileşenlerinizle bir tekerlek seti mi oluşturmak istiyorsunuz?",
+      "description": "Kendi bileşenlerinizi ve yol oluşturmanızı seçmek için QuickBuy adım seçicisini açın.",
+      "action": "QuickBuy'u açın"
+    }
+  },
+  "mainProductCategories": {
+    "eyebrow": "Mağaza seçtikleri",
+    "heading": "Mağazamızdan öne çıkan seçimler",
+    "shopAll": "Tümünü satın al",
+    "cardAction": "Daha fazlasını gör",
+    "localeFallbackTitle": "Varsayılan mağaza seçimlerini kullanma",
+    "localeFallbackDescription": "Yerelleştirilmiş mağazadan seçim seçeneği henüz mevcut değil.",
+    "loadingTitle": "Mağaza seçimleri yükleniyor",
+    "loadingDescription": "Mevcut öne çıkan seçim hazırlanıyor.",
+    "errorTitle": "Mağaza seçimleri kullanılamıyor",
+    "errorDescription": "Yine de tüm ürünlere göz atabilirsiniz.",
+    "emptyConfiguredTitle": "Mağaza seçimleri hazırlanıyor",
+    "emptyConfiguredDescription": "Öne çıkan seçim güncellenirken tüm ürünlere göz atın.",
+    "emptyUnconfiguredTitle": "Mağaza seçimleri henüz belirlenmedi",
+    "emptyUnconfiguredDescription": "Şimdilik tüm ürünlere göz atabilirsiniz."
+  },
+  "purchasePath": {
+    "eyebrow": "Satın alma rehberi",
+    "title": "Hangi tekerlek setinin bisikletinize uygun olduğundan emin değil misiniz?",
+    "cards": {
+      "fitGuide": {
+        "title": "Uyumluluğu kontrol etmek için yardıma mı ihtiyacınız var?",
+        "description": "Sipariş vermeden önce bisikletinize uygun bir seçenek bulmak için satın alma rehberine göz atın.",
+        "action": "Rehberi aç"
+      },
+      "contactSupport": {
+        "title": "Destek ekibiyle iletişime geçin",
+        "description": "Bize e-posta göndermek veya tekerlek seti yapılandırmanız hakkında destek ekibiyle sohbet etmek için QuickBuy destek seçeneklerini açın.",
+        "action": "Destek ekibine e-posta gönderin veya sohbet edin"
+      },
+      "quickBuy": {
+        "title": "QuickBuy kullanım yolunuzu seçin",
+        "description": "Gerekli teknik özellikleri biliyor musunuz, yoksa bunları bulmak için yardıma mı ihtiyacınız var? Size uygun seçeneği belirleyin.",
+        "actions": {
+          "directSelect": "Gerekli özellikleri biliyorum",
+          "findBikeSpecs": "Bisikletimin özelliklerini bul"
+        }
+      }
+    }
+  }
+}

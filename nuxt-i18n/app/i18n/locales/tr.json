@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "Hesap kenar çubuğu",
+    "addresses": {
+      "eyebrow": "Gönderim detayları",
+      "title": "Adres",
+      "boundary": "Bu, mevcut ödeme teslimat adresini düzenler. Kalıcı bir hesap adres defteri daha sonra bir arka uç kaynağına bağlanmalıdır.",
+      "saveToCheckout": "Ödeme için kullanın",
+      "saved": "Ödeme gönderim adresi güncellendi",
+      "fields": {
+        "name": "Ad",
+        "phone": "Telefon",
+        "address": "Adres",
+        "city": "Şehir",
+        "state": "Eyalet / il",
+        "zip": "Posta kodu",
+        "country": "Ülke",
+        "selectStateProvince": "Eyalet / il seçin",
+        "selectCountryFirst": "Önce bir ülke seçin",
+        "selectCountry": "Ülke seçin"
+      }
+    },
+    "cart": {
+      "eyebrow": "Ödemeye hazır",
+      "title": "Sepet"
+    },
+    "actions": {
+      "goShop": "Alışverişe git",
+      "refresh": "Yenile",
+      "retry": "Yeniden dene"
+    },
+    "loginPrompt": {
+      "featuresLabel": "Hesap özellikleri"
+    },
+    "features": {
+      "points": {
+        "title": "Puanlar",
+        "desc": "Üyelik seviyesi ve puan bakiyesi"
+      },
+      "wishlist": {
+        "title": "İstek listesi",
+        "desc": "Kaydedilen ürünler ve hızlı sepete ekleme"
+      },
+      "cart": {
+        "title": "Sepet",
+        "desc": "Ürünleri inceleyin ve daha hızlı ödeme yapın"
+      },
+      "addresses": {
+        "title": "Adresler",
+        "desc": "Ödeme için gönderim ayrıntılarını hazırlayın"
+      }
+    },
+    "points": {
+      "currentLevel": "Mevcut seviye",
+      "progress": "İlerleme",
+      "viewFull": "Tam üyelik merkezi",
+      "unit": "puan",
+      "progressAriaLabel": "Üyelik seviyesi ilerlemesi",
+      "discountRate": "İndirim oranı"
+    },
+    "kicker": "Hesap Merkezi",
+    "guestTitle": "Devam etmek için oturum açın",
+    "memberSubtitle": "Puanlar, istek listesi, sepet ve ödeme ayrıntıları burada gruplandırılmıştır.",
+    "guestSubtitle": "Bu Dock kısayolu kişisel hesap alanınızı açar.",
+    "summary": {
+      "ariaLabel": "Hesap özeti",
+      "saved": "Kaydedildi",
+      "cart": "Sepet"
+    },
+    "tabs": {
+      "ariaLabel": "Hesap bölümleri",
+      "referral": "Bir arkadaşınıza tavsiye edin"
+    },
+    "memberTitle": "Hesabım",
+    "referral": {
+      "loading": "Yönlendirme merkeziniz yükleniyor...",
+      "kicker": "Bir arkadaşınıza tavsiye edin",
+      "title": "Referans kodunuzu paylaşın",
+      "description": "Benzersiz kodunuzu arkadaşlarınızla paylaşın. Kayıt puanları yeni hesabın normal puan bakiyesine eklenir.",
+      "yourCode": "Referans kodunuz",
+      "codeGeneratedNote": "Bu hesap için benzersiz yönlendirme kodunuz otomatik olarak oluşturulur. Kayıt puanları normal puan bakiyenize eklenir ve ayrıca takip edilmez.",
+      "copy": "Yönlendirme bağlantısını kopyala",
+      "share": "Bir arkadaşınızı davet edin",
+      "invitationLink": "Davet bağlantınız",
+      "copyFailed": "Bir arkadaşınıza göndermek için yukarıdaki davet bağlantısını seçip kopyalayın.",
+      "copied": "Yönlendirme bağlantısı kopyalandı",
+      "invited": "Davet edildi",
+      "successful": "Başarılı",
+      "pendingPoints": "Yönlendiren ödülü bekleniyor",
+      "settledPoints": "Yerleşik yönlendiren ödülü",
+      "registrationPointsRule": "{points} puanları kayıt anında yeni bir hesaba aktarılır ve normal puan olarak kalır.",
+      "ruleSummary": "Sipariş teslim edildikten ve {days} günlük cayma süresi sona erdikten sonra {points} puan kazanın.",
+      "ruleFallback": "Ödüller mevcut yönlendirme programı kurallarına uygundur.",
+      "historyKicker": "Etkinlik",
+      "historyTitle": "Yönlendirme geçmişi",
+      "empty": "İlk yönlendirmeniz burada görünecek.",
+      "newCustomer": "Yeni müşteri",
+      "disabledTitle": "Yönlendirme merkezi duraklatıldı",
+      "disabledDescription": "Bu program şu anda kullanılamıyor. Hesabınız ve puanlarınız değişmeden kalır.",
+      "signInTitle": "Referans kodunuzu görüntülemek için oturum açın",
+      "signInDescription": "Yönlendirme kodunuz ve paylaşım bağlantınız oturum açtıktan sonra kullanılabilir.",
+      "signIn": "Oturum aç",
+      "loadFailed": "Yönlendirme verileri yüklenemedi.",
+      "awaitingOrder": "İlk sipariş bekleniyor",
+      "status": {
+        "pending": "Beklemede",
+        "ordered": "Sipariş ödendi",
+        "vesting": "Soğuma",
+        "settled": "Yerleşik",
+        "expired": "Süresi dolmuş",
+        "revoked": "İptal edildi",
+        "reversed": "Ters çevrilmiş"
+      },
+      "summaryLabel": "Davet özeti"
+    },
+    "wishlist": {
+      "eyebrow": "Kayıtlı ürünler",
+      "title": "İstek listesi",
+      "addAll": "Tümünü ekle",
+      "addToCart": "Sepete ekle",
+      "missingProduct": "Kaydedilen bu ürünün sepete eklenmeden önce ürün verilerine ihtiyacı var.",
+      "added": "Sepete eklendi",
+      "addedAll": "İstek listesi ürünleri sepete eklendi"
+    },
+    "orders": {
+      "eyebrow": "Satın alma geçmişi",
+      "title": "Siparişlerim",
+      "loading": "Siparişler yükleniyor...",
+      "emptyTitle": "Henüz sipariş yok",
+      "emptyDescription": "Tamamlanan satın alma işlemleri teslimat ayrıntılarıyla birlikte burada görünecektir.",
+      "item": "öğe",
+      "items": "öğeler",
+      "loadingDetail": "Sipariş ayrıntıları yükleniyor...",
+      "shippingAddress": "Teslimat adresi",
+      "delivery": "Teslimat",
+      "product": "Ürün",
+      "tracking": "Takip",
+      "loadingTracking": "Yükleniyor...",
+      "viewTracking": "Güncellemeleri görüntüle",
+      "trackingUpdate": "İzleme güncellemesi",
+      "afterSales": "Satış sonrası destek",
+      "loadingAfterSales": "Yükleniyor...",
+      "refreshAfterSales": "Yenile",
+      "resolution": "Çözünürlük",
+      "returnTracking": "İade takibi",
+      "afterSalesItem": "Öğe",
+      "quantity": "miktar",
+      "reason": "Sebep",
+      "description": "Açıklama",
+      "submitting": "Gönderiliyor...",
+      "submitRequest": "İsteği gönder",
+      "cancelling": "İptal ediliyor...",
+      "cancel": "Siparişi iptal et",
+      "previous": "Önceki sayfa",
+      "next": "Sonraki sayfa",
+      "loadFailed": "Siparişler yüklenemedi.",
+      "detailFailed": "Sipariş ayrıntıları yüklenemedi.",
+      "afterSalesLoadFailed": "Satış sonrası talepler yüklenemedi.",
+      "afterSalesSubmitFailed": "Satış sonrası talep gönderilemedi.",
+      "trackingFailed": "İzleme güncellemeleri henüz mevcut değil.",
+      "cancelConfirm": "Bu sipariş iptal edilsin mi?",
+      "cancelFailed": "Bu sipariş iptal edilemedi.",
+      "status": {
+        "pending": "Beklemede"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "Kayıt Ol",
+    "loginTitle": "Giriş Yap",
+    "username": "Kullanıcı Adı",
+    "email": "E-posta",
+    "password": "Şifre",
+    "registering": "Kayıt olunuyor...",
+    "loggingIn": "Giriş yapılıyor...",
+    "alreadyHaveAccount": "Zaten hesabınız var mı?",
+    "dontHaveAccount": "Hesabınız yok mu?",
+    "usernameOrEmail": "Kullanıcı Adı veya E-posta",
+    "rememberMe": "Beni hatırla",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "Gizliliğinizi ciddiye alıyoruz. Tüm bağlantılar şifrelenir ve verileriniz size ait kalır.",
+    "intro": {
+      "login": "Tekrar hoş geldiniz! Oturum açmak için bir yöntem seçin:",
+      "register": "Saniyeler içinde bir hesap oluşturun:"
+    },
+    "divider": {
+      "email": "veya e-postayla"
+    },
+    "fields": {
+      "username": "Kullanıcı adı",
+      "email": "E-posta",
+      "password": "Şifre",
+      "referralCode": "Yönlendirme kodu (isteğe bağlı)",
+      "referralCodePlaceholder": "Bir arkadaşınızın tavsiye kodunu girin",
+      "referralCodeHint": "Kayıt olduktan sonra giriş yaptığınızda kod uygulanır.",
+      "rememberMe": "Beni hatırla"
+    },
+    "actions": {
+      "close": "Oturum açma iletişim kutusunu kapat",
+      "signIn": "Oturum aç",
+      "signUp": "Kayıt ol",
+      "signingIn": "Oturum açılıyor...",
+      "signingUp": "Kayıt olunuyor...",
+      "continueWithGoogle": "Google ile devam et"
+    },
+    "switch": {
+      "noAccount": "Hesabınız yok mu?",
+      "hasAccount": "Zaten bir hesabınız var mı?",
+      "signUpHere": "Buradan kaydolun",
+      "signInHere": "Burada oturum açın"
+    },
+    "completion": {
+      "loginTitle": "Oturum açıldı",
+      "loginMessage": "Hesap verileriniz senkronize edildi. Devam etmek için aşağıya tıklayın.",
+      "googleLoginMessage": "Google hesabınızda oturum açıldı ve verileriniz senkronize edildi.",
+      "loginCta": "Tamam, geri dön",
+      "registerTitle": "Hesap oluşturuldu",
+      "registerMessage": "Hesabınız oluşturuldu. Oturum açmak ve geri dönmek için aşağıya tıklayın.",
+      "registerCta": "Şimdi oturum açın"
+    },
+    "validation": {
+      "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+      "passwordMin": "Şifre en az 8 karakter olmalıdır.",
+      "passwordUppercase": "Şifre en az bir büyük harf içermelidir."
+    },
+    "errors": {
+      "loginFailed": "Giriş başarısız oldu. Lütfen tekrar deneyin.",
+      "registrationFailed": "Kayıt başarısız oldu. Lütfen tekrar deneyin.",
+      "googleLoginFailed": "Google'da oturum açma başarısız oldu. Lütfen tekrar deneyin.",
+      "googleInitFailed": "Google ile oturum açma başlatılamadı. Lütfen tekrar deneyin."
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "Tümü",
+      "news": "Haberler",
+      "wheelsbuild": "Tekerlek dizimi"
+    },
+    "pages": {
+      "all": {
+        "title": "Blog",
+        "intro": "Güncellemeler, duyurular ve faydalı yazılar.",
+        "metaTitle": "Blog"
+      },
+      "news": {
+        "title": "Haberler",
+        "intro": "Ürün güncellemeleri, duyurular ve kısa kılavuzlar.",
+        "metaTitle": "Blog · Haberler"
+      },
+      "wheelsbuild": {
+        "title": "Tekerlek dizimi",
+        "intro": "Tekerlek dizimi süreçleri, kontrolleri ve pratik ipuçları.",
+        "metaTitle": "Blog · Tekerlek dizimi"
+      },
+      "detail": {
+        "metaTitle": "Blog",
+        "metaDescription": "En yeni yazıyı okuyun."
+      }
+    },
+    "actions": {
+      "readMore": "Devamını oku",
+      "openArticle": "Yazıyı aç"
+    },
+    "empty": "Henüz makale yok.",
+    "notFound": "Makale bulunamadı.",
+    "availableInOtherLanguages": "Diğer dillerde mevcut",
+    "categoryAriaLabel": "Blog kategorileri"
+  },
+  "breadcrumbs": {
+    "home": "Ana sayfa",
+    "guides": "Kılavuzlar",
+    "blog": "Blog",
+    "pageSections": "Sayfa bölümleri",
+    "label": "İçerik haritası",
+    "siteSections": "Site bölümleri"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "Alışveriş sepeti",
+    "title": "Sepet",
+    "closeAriaLabel": "Sepeti kapat",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "İstek listesine ekle",
+      "remove": "Kaldır",
+      "continueShopping": "Alışverişe devam et",
+      "checkout": "Ödemeye geç"
+    },
+    "empty": {
+      "title": "Sepetiniz boş",
+      "description": "Başlamak için birkaç ürün ekleyin!"
+    },
+    "summary": {
+      "subtotal": "Ara toplam",
+      "shipping": "Kargo",
+      "calculatedAtCheckout": "Ödemede hesaplanır",
+      "tax": "Vergi",
+      "estimatedTotal": "Tahmini toplam",
+      "finalShippingNote": "Son kargo ücreti, hedef seçildikten sonra backend teklifiyle hesaplanır."
+    },
+    "loading": "Sepet yükleniyor..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "Sohbeti kapat",
+      "collapse": "Sohbet panelini daralt",
+      "expand": "Sohbet panelini genişlet",
+      "closeHistory": "Göz atma geçmişini kapat",
+      "backToWelcome": "Karşılamaya geri dön",
+      "switchToChat": "Sohbete geç",
+      "contactViaWhatsApp": "WhatsApp aracılığıyla iletişim kurun",
+      "whatsapp": "WhatsApp",
+      "email": "E-posta"
+    },
+    "attachments": {
+      "title": "Sohbete ekle",
+      "open": "Ek veya referans ekleyin",
+      "photoLibrary": "Telefon resmini gönder",
+      "camera": "Fotoğraf çek",
+      "order": "Siparişi gönder",
+      "product": "Ürünü gönder"
+    },
+    "productPicker": {
+      "title": "Bir ürün seçin",
+      "description": "Bir ürün arayın ve mesajınıza ekleyin.",
+      "placeholder": "Ürünleri arayın...",
+      "search": "Ara",
+      "searching": "Aranıyor...",
+      "clear": "Aramayı temizle",
+      "collapse": "Ürün seçiciyi kapat",
+      "empty": "Aramak için bir ürün adı, SKU veya anahtar kelime girin.",
+      "noResults": "Ürün bulunamadı.",
+      "error": "Ürün araması başarısız oldu. Lütfen tekrar deneyin.",
+      "send": "Ürünü gönder",
+      "select": "Ürün seçin"
+    },
+    "productDraft": {
+      "selected": "Seçilen ürün",
+      "remove": "Seçilen ürünü kaldır"
+    },
+    "fallback": {
+      "agent": "Temsilci",
+      "customer": "Müşteri",
+      "unknown": "Bilinmiyor"
+    },
+    "history": {
+      "title": "Tarama geçmişi"
+    },
+    "welcome": {
+      "logoAlt": "müşteri destek sohbeti",
+      "title": "Merhaba!",
+      "description": "Ekibimizle sohbet edin, siparişlerinizi takip edin veya SSS bölümümüzde yanıtları bulun.",
+      "onlineTeam": "Çevrimiçi destek ekibi",
+      "onlineSummary": "{count} {agentLabel} çevrimiçi · Ekibimiz genellikle birkaç dakika içinde yanıt verir.",
+      "agentSingular": "ajan",
+      "agentPlural": "ajanlar",
+      "startCta": "Başlat — Sohbet, Siparişler ve SSS",
+      "continueCta": "Devam — Sohbet, Siparişler ve SSS"
+    },
+    "agentSelector": {
+      "online": "Çevrimiçi",
+      "descriptions": {
+        "tech": "Uyumluluk, teknik özellikler, kurulum ve sorun giderme",
+        "afterSales": "Sipariş takibi, garanti, iadeler ve satın alma sonrası yardım",
+        "sales": "Satış öncesi sorular, fiyatlandırma ve teklifler",
+        "default": "Yardım ve rehberlik için ekibimizle sohbet edin"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "Çevrimiçi",
+        "busy": "Meşgul",
+        "away": "uzakta",
+        "offline": "Çevrimdışı"
+      },
+      "conversations": "Konuşmalar",
+      "emptyConversations": "Henüz görüşme yok",
+      "noMessages": "Mesaj yok",
+      "refreshConversations": "Konuşmaları yenile",
+      "backToList": "Konuşma listesine geri dön",
+      "messagePlaceholder": "Bir mesaj yazın...",
+      "justNow": "Az önce"
+    },
+    "tabs": {
+      "chat": "Sohbet",
+      "products": "Ürünler",
+      "orders": "Siparişler",
+      "test": "Test raporu",
+      "tire": "Lastik",
+      "faq": "Sık sorulan sorular",
+      "warranty": "Garanti",
+      "member": "Üye",
+      "calculator": "Hesap Makinesi"
+    },
+    "orders": {
+      "madeToOrder": "Sipariş üzerine üretildi",
+      "stock": "Stokta var",
+      "mixed": "Karışık yerine getirme",
+      "production": "Üretim",
+      "productionStatus": {
+        "notApplicable": "Geçerli değil",
+        "notStarted": "Üretim bekleniyor",
+        "started": "Üretimde",
+        "completed": "Üretim tamamlandı",
+        "cancelled": "Üretim iptal edildi"
+      },
+      "productionStartedAt": "Üretim başladı",
+      "productionCompletedAt": "Üretim tamamlandı",
+      "signatureRequired": "Teslimatta imza gereklidir",
+      "items": "öğeler",
+      "item": "öğe",
+      "loading": "Siparişler yükleniyor...",
+      "empty": "Henüz sipariş yok",
+      "confirm": "Siparişi destekle onaylayın"
+    },
+    "transfer": {
+      "title": "Konuşmayı aktar",
+      "targetAgentLabel": "Hedef temsilci *",
+      "targetAgentPlaceholder": "Bir temsilci seçin",
+      "noteLabel": "Transfer notu (isteğe bağlı)",
+      "notePlaceholder": "Örneğin: müşterinin teknik desteğe ihtiyacı var...",
+      "cancel": "İptal",
+      "transferring": "Aktarılıyor...",
+      "confirm": "Aktarımı onayla",
+      "alertSelectAgent": "Bu görüşmenin aktarılacağı temsilciyi seçin.",
+      "alertCurrentAgent": "Görüşmeyi mevcut temsilciye aktaramazsınız.",
+      "alertSuccess": "Görüşme {agent}'ye aktarıldı.",
+      "alertFailed": "Aktarım başarısız oldu.",
+      "alertRetry": "Aktarım başarısız oldu. Lütfen daha sonra tekrar deneyin.",
+      "requestFailed": "Aktarım isteği başarısız oldu"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "Bu adres için vergi şu anda hesaplanamıyor. Lütfen daha sonra tekrar deneyin veya destek ekibiyle iletişime geçin."
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "Eyalet veya il seçin"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "Telefonunuzun tarayıcısında açın",
+      "description": "Giriş veya ödeme başarısız olursa uygulama menüsünden bu sayfayı telefonunuzun tarayıcısında açın ya da aşağıdaki bağlantıyı kopyalayın.",
+      "linkLabel": "Geçerli sayfanın bağlantısı",
+      "copyLink": "Bağlantıyı kopyala",
+      "copied": "Bağlantı kopyalandı",
+      "copyFailed": "Otomatik olarak kopyalanamadı. Yukarıdaki bağlantıyı seçip elle kopyalayın.",
+      "dismiss": "Tarayıcı mesajını kapat"
+    },
+    "close": "Close",
+    "share": "Paylaş",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Yükleniyor...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "Sosyal medya bağlantıları"
+  },
+  "company": {
+    "nav": {
+      "about": "Hakkımızda",
+      "aboutPage": "Şirket profili",
+      "ourStory": "Hikâyemiz",
+      "globalPartners": "Küresel iş ortakları",
+      "oemOdm": "OEM ve ODM üretimi",
+      "certificates": "Sertifikalar",
+      "membershipPoints": "Üyelik ve puanlar",
+      "pictureWarehouse": "Fotoğraf arşivi",
+      "contact": "İletişim",
+      "aboutWebsite": "Ben ve bu web sitesi"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "Kullanıcı merkezi",
+    "openSidebar": "Kenar çubuğunu aç",
+    "menu": "Menü",
+    "chat": "Sohbet",
+    "quickBuy": "Hızlı satın al",
+    "quick": "Hızlı",
+    "openCart": "Sepeti aç",
+    "cart": "Sepet",
+    "openWishlist": "İstek listesini aç",
+    "saved": "Kayıtlı"
+  },
+  "faq": {
+    "title": "Sık Sorulan Sorular",
+    "subtitle": "Ürünlerimiz ve hizmetlerimiz hakkında sık sorulan soruların yanıtlarını bulun",
+    "ui": {
+      "quickAnswers": "Sık sorulara hızlı yanıtlar",
+      "all": "Tümü",
+      "viewAll": "Tüm FAQ’ları gör",
+      "emptySection": "Bu bölüm için FAQ bulunmuyor.",
+      "pageIntro": "Siparişler, ürünler ve hizmet hakkında sık sorulan soruları ve hızlı yanıtları inceleyin.",
+      "searchPlaceholder": "FAQ ara...",
+      "viewMoreContent": "Daha fazla içerik göster",
+      "noResults": "\"{query}\" ile eşleşen FAQ bulunamadı",
+      "loadingAnswers": "Yanıtlar yükleniyor",
+      "illustrationAlt": "FAQ görseli",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "Kaynak sayfayı görüntüle",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "Yanıtlar yüklenemedi. Lütfen tekrar deneyin.",
+      "showingSavedAnswers": "Yanıtlar güncellenemedi. Son yüklenen yanıtlar gösteriliyor."
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "Bu sayfayı ve her gün kullandığınız araçları geliştirmemize yardımcı olun.",
+    "empty": "Bu sayfa için henüz geri bildirim gönderilmedi.",
+    "formIntro": "Görüşlerinizi paylaşın veya bu sayfayla ilgili bir sorunu bildirin.",
+    "messageLabel": "Mesaj",
+    "messagePlaceholder": "Nelerin iyi gittiğini veya neyin geliştirilebileceğini bize bildirin…",
+    "optionalName": "Adınız (isteğe bağlı)",
+    "namePlaceholder": "Adınızı girin (isteğe bağlı)",
+    "optionalEmail": "E-posta adresiniz (isteğe bağlı, herkese açık değil)",
+    "emailPlaceholder": "Yalnızca takip amacıyla kullanılır, asla herkese açık paylaşılmaz.",
+    "submit": "Geri bildirim gönder",
+    "loading": "Geri bildirimler yükleniyor…",
+    "loginRequired": "Geri bildirim bırakmak için lütfen oturum açın.",
+    "loginCta": "Oturum açın veya hesap oluşturun",
+    "liveChatCta": "Canlı sohbete geç",
+    "searchLabel": "Geri bildirim ara",
+    "searchPlaceholder": "Bu sayfadaki yorumları filtrelemek için yazın…",
+    "anonymous": "Üye",
+    "submitting": "Gönderiliyor…",
+    "defaultTitle": "Geri bildiriminizi paylaşın",
+    "storeReply": "Mağaza yanıtı",
+    "required": "Göndermeden önce geri bildiriminizi yazın.",
+    "submitFailed": "Geri bildirim gönderilemedi. Lütfen yeniden deneyin.",
+    "pendingMessage": "Gönderildi. Geri bildiriminiz incelendikten sonra yayınlanacak.",
+    "checkingEligibility": "Oturum açma durumu kontrol ediliyor…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "Gelişmiş Filtreler",
+    "priceRange": "Fiyat Aralığı",
+    "stockStatus": "Stok Durumu",
+    "sortBy": "Sırala",
+    "rating": "Değerlendirme",
+    "inStock": "Stokta",
+    "preOrder": "Ön Sipariş",
+    "andUp": "ve Üzeri",
+    "reset": "Filtreleri Sıfırla",
+    "sort": {
+      "newest": "En Yeni",
+      "priceLowToHigh": "Fiyat: Düşükten Yükseğe",
+      "priceHighToLow": "Fiyat: Yüksekten Düşüğe",
+      "popular": "En Popüler",
+      "rating": "En İyi Değerlendirme"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "Kategoriler",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "Uyumluluğu kontrol et"
+    },
+    "dialog": {
+      "eyebrow": "Uyumluluk kataloğu",
+      "title": "Kadro veya maşa bul",
+      "close": "Kapat",
+      "tabListLabel": "Uyumluluk kataloğu bölümleri"
+    },
+    "tabs": {
+      "frame": "Kadro uyumluluğu",
+      "fork": "Maşa uyumluluğu",
+      "wheelset": "Jant seti eşleştirme"
+    },
+    "search": {
+      "label": "Ara",
+      "placeholder": "Marka veya modele göre ara",
+      "yearLabel": "Model yılı",
+      "yearPlaceholder": "örn. 2024",
+      "submit": "Ara",
+      "clear": "Temizle",
+      "searching": "Aranıyor..."
+    },
+    "states": {
+      "initial": "Katalogda arama yapmak için marka, model veya yıl girin.",
+      "empty": "Eşleşen kayıt bulunamadı.",
+      "unavailable": "Uyumluluk verileri geçici olarak kullanılamıyor. Lütfen tekrar deneyin.",
+      "noAxleInterfaceStandards": "Aks arayüz standardı kaydedilmemiş."
+    },
+    "entry": {
+      "series": "Seri",
+      "generation": "Nesil",
+      "market": "Pazar",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "Yıl belirtilmemiş",
+      "allYears": "Tüm yıllar",
+      "axleInterfaceStandards": "Aks arayüz standartları",
+      "wheelSize": "Tekerlek boyutu"
+    },
+    "pagination": {
+      "label": "Uyumluluk sonuçları",
+      "previous": "Önceki sayfa",
+      "next": "Sonraki sayfa",
+      "page": "{totalPages} sayfadan {page}. sayfa"
+    },
+    "axleInterface": {
+      "position": "Konum",
+      "axleType": "Aks tipi",
+      "millimetres": "mm",
+      "positions": {
+        "front": "Ön",
+        "rear": "Arka"
+      },
+      "axleTypes": {
+        "quickRelease": "Hızlı bırakma",
+        "thruAxle": "Thru axle",
+        "boltOn": "Cıvatalı",
+        "other": "Diğer"
+      },
+      "hubOverLocknutDimension": "Aks aralığı"
+    },
+    "wheelset": {
+      "refineSearch": "Çok fazla model eşleşti. Marka veya model adını genişletin.",
+      "noModelOptions": "Eşleşen kadro ve maşa çifti bulunamadı.",
+      "missingBikeFrame": "Bisikletinizin kadrosunu bulamadınız mı?",
+      "modelLabel": "Bisiklet modeli ve model yılı",
+      "selectModel": "Model seçin",
+      "scopeNotice": "Sonuçlar yalnızca kayıtlı ön ve arka tekerlek boyutu etiketleri ile aks arayüzlerini eşleştirir. Fren, lastik boşluğu ve diğer uyumluluk koşulları denetlenmez.",
+      "searchMinimumLength": "Modelleri filtrelemek için en az iki karakter girin.",
+      "incompleteModelOption": "Teknik özellikler eksik. Bu model henüz jant seti filtreleyemez."
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "Teknoloji",
+      "products": "Ürünler",
+      "support": "Destek",
+      "company": "Şirket",
+      "resources": "Kaynaklar",
+      "siteOverview": "Site hakkında",
+      "policies": "Politikalar"
+    },
+    "links": {
+      "shop": "Mağaza",
+      "aboutTools": "Araçlar hakkında",
+      "tireSizeCharts": "Lastik rehberi",
+      "blog": "Blog",
+      "technicalDocs": "Teknik belgeler",
+      "wheelsetBuyersGuide": "Tekerlek seti rehberi",
+      "about": "Hakkımızda",
+      "aboutUs": "Hakkımızda",
+      "contact": "İletişim",
+      "contactUs": "İletişim",
+      "ourStory": "Hikâyemiz",
+      "globalPartners": "Küresel iş ortakları",
+      "oemOdm": "OEM ve ODM üretimi",
+      "certificates": "Sertifikalar",
+      "membershipPoints": "Üyelik ve puanlar",
+      "pictureWarehouse": "Fotoğraf arşivi",
+      "meThisWebsite": "Ben ve bu web sitesi",
+      "whyThisName": "Neden bu isim",
+      "workbenchFeed": "Atölyeden haberler"
+    },
+    "brand": {
+      "line1": "Top Sports Co., Limited. markasıdır.",
+      "line2": "Birim 1602, 16. kat, Lucky Centre,",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "Hong Kong.",
+      "hkLabel": "Hong Kong:",
+      "xmLabel": "Xiamen:"
+    },
+    "support": {
+      "allFaqs": "Sık sorulan sorular",
+      "payment": "Ödeme",
+      "afterSales": "Satış sonrası hizmet",
+      "warranty": "Garanti",
+      "productFeedback": "Ürün geri bildirimi",
+      "spokecalculator": "Jant teli hesaplayıcı"
+    },
+    "subscription": {
+      "label": "Yeni ürünler ve blog güncellemeleri için abone olun",
+      "placeholder": "E-posta adresinizi girin",
+      "emailLabel": "E-posta adresi",
+      "button": "Abone ol",
+      "loading": "Abone olunuyor…",
+      "success": "Abonelik başarılı. Lütfen e-postanızdan onaylayın.",
+      "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+      "failed": "Abonelik başarısız. Lütfen daha sonra tekrar deneyin.",
+      "verificationUnavailable": "Doğrulama kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+      "verificationFailed": "Doğrulama başarısız. Lütfen tekrar deneyin.",
+      "verificationExpired": "Doğrulamanın süresi doldu. Lütfen tekrar deneyin."
+    },
+    "accessibility": {
+      "navigation": "Alt bilgi gezinmesi",
+      "scrollLeft": "Alt bilgi menüsünü sola kaydır",
+      "scrollRight": "Alt bilgi menüsünü sağa kaydır",
+      "paymentMethods": "Kabul edilen ödeme yöntemleri",
+      "sslSecure": "Güvenli SSL bağlantısı",
+      "cardPayment": "Kartla ödeme"
+    },
+    "categories": {
+      "wheelset": "Amiral Ürünler",
+      "wheelComponents": "Bileşenler ve Aksesuarlar",
+      "tire": "Lastikler",
+      "spokeRepairKits": "Jant teli tamir kitleri",
+      "carbonRim": "Karbon jantlar"
+    },
+    "securityNotice": "Tüm sayfalar SSL şifrelemeli HTTPS kullanır. Ödemeler güvenli biçimde işlenir; kart bilgileri saklanmaz."
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "Menü yükleniyor…",
+      "loadFailed": "Menü yüklenemedi. Lütfen tekrar deneyin."
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "Mobil ana gezinme menüsü",
+      "previousCategories": "Önceki kategoriler",
+      "nextCategories": "Sonraki kategoriler",
+      "sections": {
+        "products": "Mağaza",
+        "technology": "Teknoloji",
+        "resources": "Kaynaklar",
+        "support": "Destek",
+        "company": "Şirket",
+        "guides": "Rehberler"
+      }
+    },
+    "searchHint": {
+      "title": "Ürünleri ve SSSyi ara",
+      "body": "Ürün arama, SSS arama ve daha fazlası için tıklayın."
+    },
+    "languagePicker": {
+      "title": "Dil",
+      "trigger": "Dili değiştir",
+      "close": "Dil seçiciyi kapat",
+      "optionsLabel": "Bir dil seçin"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "İçerik arama menüsü",
+      "optionsLabel": "Bir hedef seçin",
+      "trigger": "Arama seçeneklerini aç",
+      "triggerBody": "Ürünler, sık sorulan sorular, sayfalar veya blog arasından seçim yapın.",
+      "afterSalesTitle": "Satış sonrası destek",
+      "afterSalesDescription": "İade, garanti ve satış sonrası hizmetler hakkında bilgi alın.",
+      "afterSalesAction": "Ayrıntıları görüntüle",
+      "contactSupportPrompt": "Satın alma hakkında sorunuz mu var? Bize ulaşın.",
+      "contactSupportAction": "Destek ekibiyle iletişime geçin",
+      "quickLinks": {
+        "warrantyTitle": "Garanti politikası",
+        "companyTitle": "Hakkımızda",
+        "wheelBuildingTitle": "Jant dizimi ve kalite kontrolü",
+        "spokeCalculatorTitle": "Jant teli uzunluğu hesaplayıcı",
+        "viewAction": "İncele",
+        "calculateAction": "Hesapla"
+      },
+      "options": {
+        "products": "Ürünler",
+        "faq": "Sık sorulan sorular",
+        "pages": "Sayfalar",
+        "blog": "Blog",
+        "productsDescription": "Kategorilere göz atın veya ölçü, sürüş tarzı ve uyumluluğa göre filtreleyin.",
+        "faqDescription": "Sık sorulan soruların yanıtlarını bulun.",
+        "pagesDescription": "Sayfaları başlığa, anahtar kelimeye veya URL’ye göre bulun.",
+        "blogDescription": "Blog yazılarına ve konularına göz atın."
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "Mağaza",
+      "items": {
+        "0": {
+          "label": "Mağaza Kategorisi A"
+        },
+        "1": {
+          "label": "Mağaza Kategorisi B"
+        },
+        "2": {
+          "label": "Mağaza Kategorisi C"
+        }
+      }
+    },
+    "support": {
+      "label": "Destek",
+      "items": {
+        "0": {
+          "label": "SSS"
+        },
+        "1": {
+          "label": "Bize Ulaşın"
+        },
+        "2": {
+          "label": "Garanti"
+        }
+      }
+    },
+    "about": {
+      "label": "Hakkımızda",
+      "items": {
+        "0": {
+          "label": "Hikayemiz"
+        },
+        "1": {
+          "label": "Ekip"
+        },
+        "2": {
+          "label": "Kariyer"
+        }
+      }
+    },
+    "member": {
+      "label": "Üye",
+      "items": {
+        "0": {
+          "label": "Üyelik Planları"
+        },
+        "1": {
+          "label": "Puanlar ve Ödüller"
+        },
+        "2": {
+          "label": "Özel Teklifler"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "shop": "Mağaza",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "guideTabs": {
+      "tireFrameClearance": "Lastik ile kadro arasındaki boşluk",
+      "schwalbeCircumference": "Schwalbe lastik çevresi",
+      "tubeless": "İç lastiksiz lastikler ve montaj",
+      "overview": "Satın almaya genel bakış",
+      "safetyInstructions": "Güvenlik talimatları",
+      "sampleAssembly": "Tekerlek toplama ve özel montaj",
+      "appearanceLogo": "Görünüm ve logolar"
+    }
+  },
+  "policyTabs": {
+    "cookie": "Çerez politikası",
+    "privacy": "Gizlilik politikası",
+    "refundCancellation": "İade ve iptal politikası",
+    "terms": "Hizmet koşulları"
+  },
+  "privacy": {
+    "button": "Gizlilik bildirimi",
+    "title": "Gizlilik bildirimi"
+  },
+  "privateOrderAttachments": {
+    "attachment": "Ek",
+    "closePreview": "Önizlemeyi kapat",
+    "download": "İndir",
+    "downloadFailed": "Bu ek indirilemedi. Sayfayı yenileyip tekrar deneyin.",
+    "downloadToView": "Bu dosyayı görüntülemek için indirin.",
+    "image": "Görsel",
+    "loading": "Yükleniyor…",
+    "readFailed": "Bu ek açılamadı. Sayfayı yenileyip tekrar deneyin.",
+    "shipmentImage": "Gönderi görseli",
+    "video": "Video"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "Ürün bilgileri",
+    "tabListLabel": "Ürün bilgisi bölümleri",
+    "tabs": {
+      "details": "Detaylar",
+      "afterSales": "Satış sonrası",
+      "packaging": "Paketleme",
+      "productShippingInfo": "Gönderim"
+    },
+    "empty": {
+      "details": "Ürün detayları henüz eklenmedi.",
+      "afterSales": "Satış sonrası bilgileri henüz eklenmedi.",
+      "packaging": "Paketleme bilgileri henüz eklenmedi.",
+      "productShippingInfo": "Gönderim bilgileri henüz eklenmedi."
+    }
+  },
+  "productReviews": {
+    "eyebrow": "Müşteri geri bildirimi",
+    "title": "Puanlar ve yorumlar",
+    "summaryLabel": "{count} yoruma göre 5 üzerinden {rating}",
+    "reviewCount": "{count} yorum",
+    "loading": "Yorumlar yükleniyor...",
+    "loadError": "Yorumlar yüklenemedi.",
+    "retry": "Tekrar dene",
+    "empty": "Henüz yorum yok.",
+    "ratingLabel": "5 üzerinden {rating} yıldız",
+    "imageAlt": "Müşteri yorumu görseli",
+    "verifiedPurchase": "Doğrulanmış satın alma",
+    "helpfulCount": "{count} kişi faydalı buldu",
+    "storeReply": "Mağaza yanıtı",
+    "loadingMore": "Daha fazla yükleniyor...",
+    "loadMore": "Daha fazla yorum yükle"
+  },
+  "products": {
+    "searchResults": "Arama Sonuçları",
+    "searchFor": "Ara",
+    "allProducts": "Tüm Ürünler",
+    "loading": "Yükleniyor...",
+    "noResults": "Ürün bulunamadı",
+    "tryAdjustFilters": "Filtreleri ayarlamayı deneyin",
+    "loadMore": "Daha Fazla Yükle",
+    "items": "ürün",
+    "nav": {
+      "shop": "Mağaza",
+      "aboutTools": "Araçlar hakkında",
+      "tireSizeCharts": "Lastik rehberi",
+      "blog": "Blog",
+      "technicalDocs": "Teknik belgeler",
+      "wheelsetBuyersGuide": "Tekerlek seti rehberi",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "Gönderim ağırlığı",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "Hızlı satın alma adımları",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "Kategori",
+      "placeholder": "Ürün ara... (Enter ya da kısa bekleme ile ara)"
+    },
+    "placeholder": {
+      "stepTitle": "Adım {step}",
+      "stepName": "Adım {step}"
+    },
+    "summary": {
+      "items": "Ürünler",
+      "weight": "Ağırlık",
+      "price": "Fiyat"
+    },
+    "actions": {
+      "toCart": "Sepete",
+      "payment": "Ödeme",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "Ruble gövdesi",
+      "frontAxle": "Ön göbek aralığı",
+      "rearAxle": "Arka göbek aralığı",
+      "spokeHoleCount": "Jant teli deliği sayısı",
+      "drillingPattern": "Delik delme deseni",
+      "finish": "Yüzey işlemi"
+    },
+    "allStepsComplete": "Tüm adımlar tamamlandı.",
+    "editLastStep": "Son adımı gözden geçir"
+  },
+  "recommendations": {
+    "previous": "Önceki önerilen ürünler",
+    "next": "Sonraki önerilen ürünler",
+    "title": "Önerilen ürünler",
+    "empty": "Henüz öneri yok",
+    "shopTitle": "Önerilen ürünler",
+    "productDetailTitle": "Bunlar da ilginizi çekebilir"
+  },
+  "search": {
+    "placeholder": "Ara...",
+    "button": "Ara",
+    "popularTitle": "Popüler aramalar",
+    "popularAriaLabel": "Popüler aramalar",
+    "recommendedProducts": "Önerilen ürünler",
+    "recommendedProductsTitle": "Popüler ürünlerle başlayın",
+    "recommendedCategoriesTitle": "Türe göre göz atın"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "Mağaza kategorileri",
+    "children": "Alt kategoriler",
+    "loading": "Kategoriler yükleniyor...",
+    "all": "Tümü",
+    "productFilter": "Ürün filtresi",
+    "empty": "No shop categories are available yet.",
+    "view": "Görüntüle",
+    "item": "alt kategori",
+    "items": "alt kategori"
+  },
+  "shopPage": {
+    "categoryRailLabel": "Mağaza kategori gezintisi",
+    "products": {
+      "loading": "Ürünler yükleniyor...",
+      "empty": {
+        "title": "Henüz kullanılabilir ürün yok.",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "İstek listesine ekle",
+      "view": "Görüntüle"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "Filtre ve Daha Fazlası",
+    "staticPages": "Sayfalar",
+    "categories": "Ürün Kategorileri",
+    "categoriesPlaceholder": "Ürün Kategori Ağacı (uygulanacak)",
+    "quickSearch": "Hızlı Arama",
+    "productSearch": "Ürün Arama",
+    "searchProductPlaceholder": "Ürün adını girin...",
+    "searchProducts": "Ürün Ara",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Jant setlerini, jantları ve göbekleri filtrele",
+      "description": "Uygun ürünleri bulmak için kategori, tekerlek ölçüsü veya sürüş tarzı seçin.",
+      "loading": "Ürün filtreleri yükleniyor…",
+      "loadFailed": "Ürün filtreleri yüklenemedi.",
+      "retry": "Yeniden dene",
+      "reset": "Filtreleri temizle",
+      "directSearch": "Doğrudan ara",
+      "viewResults": "Eşleşen ürünleri ara",
+      "wheelSize": "Tekerlek ölçüsü",
+      "wheelSizeHint": "İki tekerlek için aynı ölçüyü seçin veya ön ve arkayı ayrı ayrı belirleyin.",
+      "sameFrontRear": "Ön ve arka aynı ölçü",
+      "frontWheelSize": "Ön tekerlek",
+      "rearWheelSize": "Arka tekerlek",
+      "ridingUse": "Sürüş tarzı",
+      "compatibility": "Uyumluluk",
+      "tubelessSupport": "İç lastiksiz kullanım uyumluluğu",
+      "tubelessSupported": "İç lastiksiz kullanıma uygun",
+      "selected": "Seçildi",
+      "notSure": "Emin değilim",
+      "fields": {
+        "frontAxle": "Ön aks",
+        "rearAxle": "Arka aks",
+        "brakeInterface": "Fren bağlantısı",
+        "freehubBody": "Ruble göbeği"
+      },
+      "empty": "Bu kategori için henüz filtre yok.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain MTB",
+        "bmx": "BMX",
+        "crossCountry": "Cross-country MTB",
+        "cyclocross": "Siklokros",
+        "dirtJump": "Dirt jump",
+        "downhill": "Downhill MTB",
+        "enduro": "Enduro MTB",
+        "fatBike": "Fat bike",
+        "foldingBike": "Katlanır bisiklet",
+        "gravel": "Gravel",
+        "road": "Yol bisikleti",
+        "snow": "Karda bisiklet",
+        "touringBikepacking": "Tur / bikepacking",
+        "trail": "Trail MTB",
+        "track": "Pist bisikleti",
+        "triathlonTimeTrial": "Triatlon / zamana karşı",
+        "trials": "Trial",
+        "urbanCommuting": "Şehir içi ulaşım"
+      },
+      "addWheelSize": "Ölçü ekle",
+      "wheelsetsCategory": "Jant setleri"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "Sık sorulan sorular",
+      "payment": "Ödeme",
+      "shipping": "Kargo",
+      "afterSales": "Satış sonrası hizmet",
+      "warranty": "Garanti",
+      "warrantyCheck": "Garanti sorgulama",
+      "productFeedback": "Ürün geri bildirimi",
+      "spokeCalculator": "Jant teli hesaplayıcı",
+      "testReport": "Test raporları"
+    }
+  },
+  "toolsNavigation": {
+    "label": "Araçlar",
+    "overviewLabel": "Araçlara genel bakış",
+    "eyebrow": "Bisiklet bileşeni seçimi",
+    "description": "Bileşen özelliklerini arayın, filtreleyin ve karşılaştırın. Her araç, sonuçları anlamak için gerekli açıklamaları içerir.",
+    "openTool": "Aracı aç",
+    "schwalbeTireSelectorLabel": "Schwalbe lastik seçici",
+    "schwalbeTireSelectorDescription": "Schwalbe lastik kataloğunu model ve boyuta göre arayın ve filtreleyin; yapı ve özellik açıklamalarını inceleyin.",
+    "brandWheelsetSpokeSpecsLabel": "Tekerlek seti jant teli ve nipel özellikleri",
+    "brandWheelsetSpokeSpecsDescription": "Tel uzunluklarını, örgü düzenlerini ve nipel özelliklerini onarım kiti notlarıyla birlikte görmek için markaya göre filtreleyin veya jant modeli arayın.",
+    "spokeLengthCalculatorLabel": "Jant teli uzunluğu hesaplayıcı",
+    "spokeLengthCalculatorDescription": "Ölçüm ve sonuç açıklamalarıyla birlikte jant, göbek, örüm, düzeltme ve nipel adımlarının tamamını kullanarak ön ve arka tekerlek tel uzunluklarını hesaplayın.",
+    "spokeLacingTopologySimulatorLabel": "Jant teli örüm düzeni simülatörü",
+    "spokeLacingTopologySimulatorDescription": "Tel deliği konumlarını, örüm düzenlerini, G3 ve 2:1 yerleşimlerini ve iki flanşın geometrisini açıklamalar ve önizleme sınırlarıyla inceleyin.",
+    "dynamicTirePressureCalculatorLabel": "Dinamik lastik basıncı hesaplayıcı",
+    "dynamicTirePressureCalculatorDescription": "Yükün, basıncın, hızın ve yatış açısının tahmini lastik temas alanını ve viraj kuvvetini nasıl değiştirdiğini inceleyin.",
+    "spokeStressReliefMechanicsLabel": "Paslanmaz çelik jant tellerinde gerilim giderme mekaniği",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "İç lastik sibop uzunluğu hesaplayıcı",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "Ruble gövdesi ve kaset uyumluluk yardımcısı",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "Lastik ve jant genişliği uyumluluk hesaplayıcı",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "Lastik ölçüsü dönüştürücü",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "memberCenter": "Üye Merkezi",
+    "register": "Kayıt Ol",
+    "login": "Giriş Yap",
+    "logout": "Çıkış Yap",
+    "closeLogin": "Girişi Kapat",
+    "points": "{count} puan"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Bilmiyorum"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "Bu uyumluluk özelliklerine uyan bir jant seti henüz yok.",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Eşleştirme yöntemi",
+      "questionnaire": "Gereksinimlere göre",
+      "bikeModel": "Bisiklet modeline göre"
+    },
+    "optionHelp": {
+      "trigger": "{option} ayrıntılarını görüntüle"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "İstek listesi",
+    "subtitle": "İstek listenize eklediğiniz ürünler burada görünür.",
+    "closeAriaLabel": "İstek listesini kapat",
+    "loading": "İstek listesi yükleniyor...",
+    "productImageAlt": "Ürün görseli",
+    "productFallback": "Ürün",
+    "empty": {
+      "title": "İstek listeniz boş",
+      "description": "Beğendiğiniz ürünleri kaydedin; sonra hızlıca bulup paylaşabilirsiniz."
+    },
+    "actions": {
+      "shareToChat": "Sohbette paylaş",
+      "remove": "Kaldır"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "ATÖLYEDEN HABERLER",
+      "title": "Atölye notları",
+      "description": "Atölyeden gerçek montaj, onarım, ölçüm ve uyumluluk notları.",
+      "metaTitle": "Atölye akışı | Atölye notları",
+      "metaDescription": "Atölyeden gerçek montaj, onarım, ölçüm ve uyumluluk notları."
+    },
+    "states": {
+      "unavailable": "Atölye notları şu anda kullanılamıyor.",
+      "loading": "Atölye notları yükleniyor...",
+      "empty": "Henüz atölye notu yayımlanmadı.",
+      "upToDate": "Güncel bilgileri görüntülüyorsunuz."
+    },
+    "actions": {
+      "retry": "Tekrar dene",
+      "loadMore": "Daha fazla not yükle",
+      "loadingMore": "Yükleniyor..."
+    },
+    "accessibility": {
+      "feed": "Atölye notları",
+      "topics": "Gönderi konuları"
+    },
+    "entry": {
+      "mentionedOrUsed": "Bahsedilen / kullanılan",
+      "workshopPhoto": "Atölye fotoğrafı"
+    },
+    "lightbox": {
+      "label": "Atölye fotoğrafı",
+      "close": "Kapat",
+      "previousPhoto": "Önceki fotoğraf",
+      "nextPhoto": "Sonraki fotoğraf"
+    }
+  }
+}

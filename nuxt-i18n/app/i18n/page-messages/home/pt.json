@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "title": "Aros e conjuntos de rodas em carbono, feitos com maestria",
+    "description": "Laminação de carbono e controlo de qualidade internos - concebidos para velocidade, rigidez e fiabilidade."
+  },
+  "hero": {
+    "title": "Feito com maestria",
+    "subtitle": "Laminação de carbono e controlo de qualidade internos - concebidos para velocidade, rigidez e fiabilidade.",
+    "stackAriaLabel": "Cartões de imagem de herói",
+    "dotAriaLabel": "Vá para o cartão {index}",
+    "cards": {
+      "0": {
+        "alt": "Jantes e rodados em carbono direto da fábrica"
+      },
+      "1": {
+        "alt": "Workshop de disposição de pré-moldados de carbono"
+      },
+      "2": {
+        "alt": "Inspeção final e embalagem"
+      }
+    },
+    "cta": {
+      "shop": "Loja",
+      "about": "Sobre",
+      "pictureWarehouse": "Galeria",
+      "findWheelset": "Encontre produtos adequados para mim",
+      "shopBestSellers": "Ver os mais vendidos"
+    },
+    "welcome": "BOAS-VINDAS!"
+  },
+  "trust": {
+    "title": "Compre com confiança"
+  },
+  "shopWithConfidence": {
+    "eyebrow": "Proteção de pagamento",
+    "subtitle": "Pague através de fornecedores que reconhece. Escolha o pagamento direto ou faturação comercial com suporte de fatura quando necessário.",
+    "paymentMethodsLabel": "Métodos de pagamento suportados",
+    "paymentAssurances": {
+      "0": "Os dados do pagamento são tratados de forma segura pelo fornecedor de pagamento.",
+      "1": "Não armazenamos o número completo do seu cartão, CVV ou PIN."
+    },
+    "cards": {
+      "securePayment": {
+        "title": "Pagamento seguro",
+        "description": "Escolha um cartão ou fornecedor de carteira de confiança na finalização da compra.",
+        "action": "Ver segurança de pagamento"
+      },
+      "paymentVerification": {
+        "title": "Métodos de pagamento e faturação",
+        "description": "O pagamento direto, a faturação comercial e o suporte de fatura estão disponíveis para esta finalização de compra.",
+        "action": "Ver pagamento e faturação"
+      },
+      "deliverySupport": {
+        "title": "Suporte para encomendas e entrega",
+        "description": "Guarde o número do seu pedido ou a referência do fornecedor. A nossa equipa pode ajudá-lo a verificar questões de pagamento e entrega.",
+        "action": "Ver informações de envio"
+      },
+      "afterSalesSupport": {
+        "title": "Garantia e ajuda pós-venda",
+        "description": "Para danos durante o transporte, dúvidas sobre a garantia ou pedidos de devolução, utilize a rota de assistência dedicada.",
+        "action": "Ver garantia e assistência"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "Porquê nos escolher",
+    "subtitle": "Jantes de carbono fabricadas de fábrica e rodados feitos à mão com processos documentados, qualidade consistente e suporte pronto para OEM.",
+    "items": {
+      "0": {
+        "title": "Fabrico pronto para OEM",
+        "description": "Criado para marcas e construtores que necessitam de resultados estáveis, comunicação clara e resultados repetíveis.",
+        "bullets": {
+          "0": "Suporte OEM/ODM para jantes e rodados",
+          "1": "Produção orientada por especificações e controlo de revisão",
+          "2": "Acabamentos consistentes em todos os lotes"
+        }
+      },
+      "1": {
+        "title": "Fluxo de trabalho de controlo de qualidade documentado",
+        "description": "A qualidade é um processo. Executamos pontos de verificação que ajudam a detetar problemas antecipadamente e a manter uma elevada consistência.",
+        "bullets": {
+          "0": "Verificações de materiais rececionados e inspeção em processo",
+          "1": "Inspeção final antes da embalagem e expedição",
+          "2": "Registos e rastreabilidade para etapas principais"
+        }
+      },
+      "2": {
+        "title": "Layout e acabamentos personalizados",
+        "description": "Escolha objetivos de rigidez, sensação de condução e aparência da marca – sem comprometer a fiabilidade.",
+        "bullets": {
+          "0": "Ajuste de layup para casos de utilização de estrada, gravilha e BTT",
+          "1": "Opções de acabamento: decalque, pintura e tratamentos de superfície",
+          "2": "Confirmação clara das especificações antes da produção"
+        }
+      },
+      "3": {
+        "title": "Padrões testados e prazos de entrega",
+        "description": "Validamos o desempenho e fornecemos intervalos de prazo de entrega antecipadamente para que possa planear construções e lançamentos.",
+        "bullets": {
+          "0": "Equipamento de teste e normas internas",
+          "1": "Orçamento claro para amostragem e planos de produção",
+          "2": "Práticas de embalagem e expedição desenvolvidas para a segurança no trânsito"
+        }
+      },
+      "4": {
+        "title": "Construção de rodas de precisão",
+        "description": "Rodas de carbono construídas por construtores experientes - focadas no equilíbrio, durabilidade e acabamento final limpo.",
+        "bullets": {
+          "0": "Passos de equilíbrio de tensão e alívio do stress",
+          "1": "Suporte para cubos populares e vários padrões de amarração",
+          "2": "Consistência de construção concebida para condições reais de pilotagem"
+        }
+      },
+      "5": {
+        "title": "Ferramentas, normas e benchmarking",
+        "description": "Utilizamos equipamentos modernos e um know-how prático de desmontagem de cubos e rodados de primeira linha.",
+        "bullets": {
+          "0": "Ferramentas calibradas de alinhamento e medição de tensão",
+          "1": "Crie padrões baseados na experiência de desmontagem de componentes premium",
+          "2": "Disciplina de processo que melhora a repetibilidade em escala"
+        }
+      }
+    }
+  },
+  "features": {
+    "title": "Desempenho, construído internamente",
+    "subtitle": "Uma mentalidade de fábrica de jantes de carbono — focada na qualidade, consistência e desempenho no mundo real.",
+    "items": {
+      "qc": {
+        "title": "CQ consistente, resultados fiáveis",
+        "description": "Controlo de qualidade interno para construções repetíveis, tolerâncias rigorosas e entrega fiável."
+      },
+      "options": {
+        "title": "Opções de estrada/cascalho/BTT",
+        "description": "Escolha as especificações certas para a sua pilotagem - construídas para combinar com as rotas e as condições reais."
+      },
+      "oem": {
+        "title": "OEM/ODM e disposição personalizada",
+        "description": "Suporte para projetos personalizados, desde o ajuste de layout até aos fluxos de trabalho de fabrico prontos para a marca."
+      },
+      "lightweight": {
+        "title": "Leve sem compromisso",
+        "description": "Peso, rigidez e durabilidade equilibrados - concebidos para funcionar sem compromissos."
+      }
+    }
+  },
+  "factoryStories": {
+    "title": "Histórias de fábrica",
+    "subtitle": "Uma visão dos bastidores do nosso processo, materiais, testes e construções que saem da nossa oficina.",
+    "readMore": "Leia mais",
+    "viewAll": "Ver tudo",
+    "items": {
+      "0": {
+        "title": "Acumulação de carbono em ação",
+        "description": "Como ajustamos os horários de layup para obter força, rigidez e consistência."
+      },
+      "1": {
+        "title": "Lista de verificação de controlo de qualidade",
+        "description": "Uma visão prática das etapas de controlo de qualidade que executamos antes de cada expedição."
+      },
+      "2": {
+        "title": "Do molde ao acabamento",
+        "description": "Um passeio pelo nosso processo – desde a moldagem aos detalhes de acabamento."
+      },
+      "3": {
+        "title": "Construído para andar de verdade",
+        "description": "O que priorizamos ao construir para condições de estrada, gravilha e BTT."
+      }
+    }
+  },
+  "innovationRd": {
+    "title": "Inovação e I&D",
+    "subtitle": "Uma análise do que estamos a construir a seguir: conceitos de hub, trabalho de design protegido e as nossas plataformas de rodas de carbono da próxima geração.",
+    "readMore": "Leia mais",
+    "items": {
+      "0": {
+        "title": "Trabalho de design protegido",
+        "description": "Desenvolvemos soluções originais em vários programas. Os detalhes não são públicos, mas o nosso trabalho é baseado em IP e baseado em documentação.",
+        "bullets": {
+          "0": "Conceitos originais desenvolvidos com roadmaps de produtos a longo prazo",
+          "1": "Iterações de design monitorizadas com revisões claras e notas de validação",
+          "2": "Partilha seletiva – a cópia pública permanece precisa e não confidencial"
+        }
+      },
+      "1": {
+        "title": "Hub silencioso de envolvimento quase nulo",
+        "description": "Uma direção central focada no envolvimento silencioso e quase instantâneo – equilibrado com baixo peso e durabilidade a longo prazo.",
+        "bullets": {
+          "0": "Conceito de envolvimento ajustado para capacidade de resposta sem som áspero",
+          "1": "Objetivos de equilíbrio: peso, durabilidade e facilidade de manutenção",
+          "2": "Benchmarking baseado em trabalhos de desmontagem em cubos e rodados premium"
+        }
+      },
+      "2": {
+        "title": "Plataformas de rodas em carbono da próxima geração",
+        "description": "O nosso foco de 6 a 12 meses: levar ainda mais aros mais leves e desenvolver uma plataforma integrada de rodados de carbono mais estável.",
+        "bullets": {
+          "0": "Desenvolvimento de aro mais leve com metas rígidas de estabilidade e consistência",
+          "1": "Direção integrada do rodado de carbono para maior estabilidade estrutural",
+          "2": "Protótipos validados através de feedback de construção e fluxos de trabalho de teste internos"
+        }
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Pronto para escolher os seus produtos favoritos?",
+    "subtitle": "Navegue pelos nossos produtos agora ou explore a galeria para ver mais construções e detalhes.",
+    "primary": "Loja",
+    "secondary": "Galeria",
+    "readyToRide": "Pronto para pedalar"
+  },
+  "wheelsetStandards": {
+    "eyebrow": "Padrões de rodados",
+    "title": "Saiba o que é verificado antes de ser enviado",
+    "ariaLabel": "Padrões de rodados",
+    "previous": "Mostrar padrão de rodado anterior",
+    "next": "Mostrar próximo padrão de rodado",
+    "progress": "Progresso dos padrões de rodados",
+    "showStep": "Mostrar rodado standard {step}",
+    "steps": {
+      "0": {
+        "step": "01 / Verdade",
+        "title": "A precisão é verificada",
+        "description": "O desvio radial e lateral é verificado num suporte de alinhamento antes da inspeção final.",
+        "visualLabel": "Acabar",
+        "visualValue": "VERIFICAÇÃO DE MARCAÇÃO"
+      },
+      "1": {
+        "step": "02 / Tensão",
+        "title": "A tensão do raio está equilibrada",
+        "description": "A tensão é aumentada progressivamente e verificada ao longo da roda para obter um percurso de carga uniforme.",
+        "visualLabel": "Tensão",
+        "visualValue": "MESMO CARREGAR"
+      },
+      "2": {
+        "step": "03 / Alívio do stress",
+        "title": "O alívio do stress está incluído",
+        "description": "A roda é aliviada de tensão antes da última tensão e verificação verdadeira, ajudando a estabilização da construção.",
+        "visualLabel": "Tensão dos raios",
+        "visualValue": "ALIVIADO"
+      },
+      "3": {
+        "step": "04 / Alinhamento",
+        "title": "O prato e o alinhamento são verificados",
+        "description": "A posição do cubo, o centro do aro e o prato são verificados em relação ao quadro selecionado e à configuração do sistema de transmissão.",
+        "visualLabel": "Alinhamento",
+        "visualValue": "VERIFICADO"
+      },
+      "4": {
+        "step": "05 / Configuração",
+        "title": "A configuração selecionada é respeitada",
+        "description": "A fita do aro, a válvula, o cubo livre e outros detalhes de construção seguem a configuração do rodado que escolher.",
+        "visualLabel": "Construir",
+        "visualValue": "PARA ESPECIFICAÇÃO"
+      },
+      "5": {
+        "step": "06 / Aprovação",
+        "title": "Verificação final da qualidade",
+        "description": "O rodado finalizado passa por uma revisão final antes de ser embalado, com a construção de acordo com o pedido.",
+        "visualLabel": "Qualidade",
+        "visualValue": "ASSINADO"
+      }
+    }
+  },
+  "brandPhotoCarousel": {
+    "eyebrow": "Galeria",
+    "title": "Foto da marca",
+    "ariaLabel": "Carrossel de fotos da marca",
+    "previous": "Mostrar foto anterior da marca",
+    "next": "Mostrar a próxima foto da marca",
+    "progress": "Progresso da foto da marca",
+    "showSlide": "Show brand photo {slide}",
+    "viewMore": "Ver mais",
+    "lightboxClose": "Fechar galeria",
+    "lightboxPreviousImage": "Imagem anterior",
+    "lightboxNextImage": "Próxima imagem",
+    "lightboxImageThumbnails": "Miniaturas de imagens da galeria",
+    "lightboxLoadingDetails": "A carregar detalhes da galeria...",
+    "lightboxNoImage": "Sem imagem disponível",
+    "lightboxRelatedProducts": "Produtos relacionados",
+    "lightboxNoRelatedProducts": "Nenhum produto relacionado configurado."
+  },
+  "storePicksGuide": {
+    "heading": "Orientação de compra e suporte",
+    "precisionMatching": {
+      "title": "Precisa de correspondência precisa?",
+      "description": "Veja abaixo como escolher.",
+      "action": "Veja como escolher"
+    },
+    "customProduction": {
+      "title": "Personalizado em massa ou em parceria?",
+      "description": "Veja o nosso pedido personalizado e o fluxo de trabalho de produção completo.",
+      "action": "Ver fluxo de trabalho personalizado"
+    },
+    "productGallery": {
+      "title": "Quer navegar primeiro na galeria de produtos?",
+      "description": "Veja a nossa galeria de produtos antes de decidir.",
+      "action": "Ver galeria de produtos"
+    },
+    "paymentSafety": {
+      "title": "Segurança de pagamento e pós-venda",
+      "description": "Reveja o pagamento e a proteção pós-venda no Compre com confiança.",
+      "action": "Ver detalhes de segurança"
+    },
+    "quickbuyBuild": {
+      "title": "Quer construir um rodado com os seus próprios componentes?",
+      "description": "Abra o seletor de passos QuickBuy para escolher os seus próprios componentes e caminho de construção.",
+      "action": "Abra o QuickBuy"
+    }
+  },
+  "mainProductCategories": {
+    "eyebrow": "Escolhas da loja",
+    "heading": "Escolhas em destaque na nossa loja",
+    "shopAll": "Compre tudo",
+    "cardAction": "Ver mais",
+    "localeFallbackTitle": "Utilizando as opções padrão da loja",
+    "localeFallbackDescription": "Uma seleção localizada de seleção na loja ainda não está disponível.",
+    "loadingTitle": "Carregando escolhas da loja",
+    "loadingDescription": "Preparação da seleção em destaque atual.",
+    "errorTitle": "As opções da loja não estão disponíveis",
+    "errorDescription": "Pode ainda navegar por todos os produtos.",
+    "emptyConfiguredTitle": "As escolhas da loja estão a ser preparadas",
+    "emptyConfiguredDescription": "Navegue por todos os produtos enquanto a seleção em destaque está a ser atualizada.",
+    "emptyUnconfiguredTitle": "As escolhas da loja ainda não estão definidas",
+    "emptyUnconfiguredDescription": "Pode navegar por todos os produtos por enquanto."
+  },
+  "purchasePath": {
+    "eyebrow": "Guia de compra",
+    "title": "Não sabe qual conjunto de rodas é o mais adequado para si?",
+    "cards": {
+      "fitGuide": {
+        "title": "Precisa de ajuda para verificar a compatibilidade?",
+        "description": "Consulte o guia de compra para encontrar uma opção adequada à sua bicicleta antes de encomendar.",
+        "action": "Abrir o guia"
+      },
+      "contactSupport": {
+        "title": "Contactar o suporte",
+        "description": "Abra as opções de suporte QuickBuy para nos enviar um e-mail ou continuar uma conversa com a equipa sobre a configuração do seu conjunto de rodas.",
+        "action": "Enviar e-mail ou conversar com o suporte"
+      },
+      "quickBuy": {
+        "title": "Escolha o seu percurso QuickBuy",
+        "description": "Já conhece as especificações ou precisa de ajuda para as encontrar? Escolha a opção mais adequada para si.",
+        "actions": {
+          "directSelect": "Já conheço as especificações",
+          "findBikeSpecs": "Encontrar as especificações da minha bicicleta"
+        }
+      }
+    }
+  }
+}

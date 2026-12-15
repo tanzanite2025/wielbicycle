@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Loading menu…",
+    "loadFailed": "The menu could not be loaded. Please try again."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Mobile primary navigation",
+    "previousCategories": "Previous categories",
+    "nextCategories": "Next categories",
+    "sections": {
+      "products": "Shop",
+      "technology": "Technology",
+      "resources": "Resources",
+      "support": "Support",
+      "company": "Company",
+      "guides": "Guides"
+    }
+  },
+  "searchHint": {
+    "title": "Search products and FAQ",
+    "body": "Click to search products, FAQ, and more."
+  },
+  "languagePicker": {
+    "title": "Language",
+    "trigger": "Switch language",
+    "close": "Close language picker",
+    "optionsLabel": "Choose a language"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Search destinations",
+    "optionsLabel": "Choose a destination",
+    "trigger": "Open content navigation",
+    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "afterSalesTitle": "After-sales support",
+    "afterSalesDescription": "Read about returns, warranty, and after-sales service.",
+    "afterSalesAction": "View details",
+    "contactSupportPrompt": "Questions about buying? Contact us.",
+    "contactSupportAction": "Contact support",
+    "quickLinks": {
+      "warrantyTitle": "Warranty policy",
+      "companyTitle": "About us",
+      "wheelBuildingTitle": "Wheel building & QC",
+      "spokeCalculatorTitle": "Spoke length calculator",
+      "viewAction": "View",
+      "calculateAction": "Calculate"
+    },
+    "options": {
+      "products": "Products",
+      "faq": "FAQ",
+      "pages": "Pages",
+      "blog": "Blog",
+      "productsDescription": "Browse categories or filter by wheel size, riding style, and compatibility.",
+      "faqDescription": "Find answers to common questions.",
+      "pagesDescription": "Find pages by title, keyword, or URL.",
+      "blogDescription": "Browse articles and topics in our blog."
+    }
+  }
+}

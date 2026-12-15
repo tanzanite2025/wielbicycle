@@ -1,0 +1,53 @@
+{
+  "privacyNotice": "Levamos a sua privacidade a sério. Todas as conexões são criptografadas e seus dados permanecem seus.",
+  "intro": {
+    "login": "Bem-vindo de volta! Escolha um método para fazer login:",
+    "register": "Crie uma conta em segundos:"
+  },
+  "divider": {
+    "email": "ou com e-mail"
+  },
+  "fields": {
+    "username": "Nome de usuário",
+    "email": "E-mail",
+    "password": "Senha",
+    "referralCode": "Código de referência (opcional)",
+    "referralCodePlaceholder": "Insira o código de indicação de um amigo",
+    "referralCodeHint": "O código é aplicado quando você faz login após o registro.",
+    "rememberMe": "Lembre-se de mim"
+  },
+  "actions": {
+    "close": "Fechar caixa de diálogo de login",
+    "signIn": "Faça login",
+    "signUp": "Inscreva-se",
+    "signingIn": "Fazendo login...",
+    "signingUp": "Inscrever-se...",
+    "continueWithGoogle": "Continuar com o Google"
+  },
+  "switch": {
+    "noAccount": "Não tem uma conta?",
+    "hasAccount": "Já tem uma conta?",
+    "signUpHere": "Inscreva-se aqui",
+    "signInHere": "Faça login aqui"
+  },
+  "completion": {
+    "loginTitle": "Conectado",
+    "loginMessage": "Os dados da sua conta foram sincronizados. Clique abaixo para continuar.",
+    "googleLoginMessage": "Sua conta do Google está conectada e seus dados foram sincronizados.",
+    "loginCta": "OK, retorne",
+    "registerTitle": "Conta criada",
+    "registerMessage": "Sua conta foi criada. Clique abaixo para fazer login e retornar.",
+    "registerCta": "Faça login agora"
+  },
+  "validation": {
+    "invalidEmail": "Insira um endereço de e-mail válido.",
+    "passwordMin": "A senha deve ter pelo menos 8 caracteres.",
+    "passwordUppercase": "A senha deve incluir pelo menos uma letra maiúscula."
+  },
+  "errors": {
+    "loginFailed": "Falha no login. Por favor, tente novamente.",
+    "registrationFailed": "Falha no registro. Por favor, tente novamente.",
+    "googleLoginFailed": "Falha no login do Google. Por favor, tente novamente.",
+    "googleInitFailed": "Não foi possível iniciar o login do Google. Por favor, tente novamente."
+  }
+}

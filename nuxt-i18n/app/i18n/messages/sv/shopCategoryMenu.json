@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Butikskategorier",
+  "children": "Underkategorier",
+  "loading": "Läser in kategorier...",
+  "all": "Alla",
+  "productFilter": "Produktfilter",
+  "empty": "No shop categories are available yet.",
+  "view": "Visa",
+  "item": "underkategori",
+  "items": "underkategorier"
+}

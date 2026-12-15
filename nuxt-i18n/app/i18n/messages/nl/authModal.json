@@ -1,0 +1,53 @@
+{
+  "privacyNotice": "Wij nemen uw privacy serieus. Alle verbindingen zijn gecodeerd en uw gegevens blijven van u.",
+  "intro": {
+    "login": "Welkom terug! Kies een methode om in te loggen:",
+    "register": "Maak binnen enkele seconden een account aan:"
+  },
+  "divider": {
+    "email": "of met e-mail"
+  },
+  "fields": {
+    "username": "Gebruikersnaam",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "referralCode": "Verwijzingscode (optioneel)",
+    "referralCodePlaceholder": "Voer de verwijzingscode van een vriend in",
+    "referralCodeHint": "De code wordt toegepast wanneer u zich na registratie aanmeldt.",
+    "rememberMe": "Onthoud mij"
+  },
+  "actions": {
+    "close": "Sluit het aanmeldingsdialoogvenster",
+    "signIn": "Log in",
+    "signUp": "Schrijf je in",
+    "signingIn": "Aanmelden...",
+    "signingUp": "Aanmelden...",
+    "continueWithGoogle": "Ga verder met Google"
+  },
+  "switch": {
+    "noAccount": "Heeft u geen account?",
+    "hasAccount": "Heeft u al een account?",
+    "signUpHere": "Meld u hier aan",
+    "signInHere": "Meld u hier aan"
+  },
+  "completion": {
+    "loginTitle": "Ingelogd",
+    "loginMessage": "Uw accountgegevens zijn gesynchroniseerd. Klik hieronder om verder te gaan.",
+    "googleLoginMessage": "Uw Google-account is aangemeld en uw gegevens zijn gesynchroniseerd.",
+    "loginCta": "Oké, terug",
+    "registerTitle": "Account aangemaakt",
+    "registerMessage": "Uw account is aangemaakt. Klik hieronder om in te loggen en terug te keren.",
+    "registerCta": "Meld u nu aan"
+  },
+  "validation": {
+    "invalidEmail": "Voer een geldig e-mailadres in.",
+    "passwordMin": "Wachtwoord moet minimaal 8 tekens lang zijn.",
+    "passwordUppercase": "Het wachtwoord moet minimaal één hoofdletter bevatten."
+  },
+  "errors": {
+    "loginFailed": "Inloggen mislukt. Probeer het opnieuw.",
+    "registrationFailed": "Registratie mislukt. Probeer het opnieuw.",
+    "googleLoginFailed": "Inloggen bij Google is mislukt. Probeer het opnieuw.",
+    "googleInitFailed": "Inloggen bij Google kan niet worden gestart. Probeer het opnieuw."
+  }
+}

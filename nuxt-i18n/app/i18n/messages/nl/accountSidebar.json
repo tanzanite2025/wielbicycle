@@ -1,0 +1,166 @@
+{
+  "ariaLabel": "Accountzijbalk",
+  "addresses": {
+    "eyebrow": "Verzendgegevens",
+    "title": "Adres",
+    "boundary": "Hiermee wordt het huidige afrekenadres bewerkt. Een persistent accountadresboek zou later verbinding moeten maken met één backend-bron.",
+    "saveToCheckout": "Gebruik voor het afrekenen",
+    "saved": "Verzendadres voor afrekenen bijgewerkt",
+    "fields": {
+      "name": "Naam",
+      "phone": "Telefoon",
+      "address": "Adres",
+      "city": "Plaats",
+      "state": "Provincie",
+      "zip": "Postcode",
+      "country": "Land",
+      "selectStateProvince": "Selecteer provincie",
+      "selectCountryFirst": "Selecteer eerst een land",
+      "selectCountry": "Selecteer een land"
+    }
+  },
+  "cart": {
+    "eyebrow": "Klaar om te betalen",
+    "title": "Winkelwagen"
+  },
+  "actions": {
+    "goShop": "Ga naar winkel",
+    "refresh": "Vernieuwen",
+    "retry": "Opnieuw proberen"
+  },
+  "loginPrompt": {
+    "featuresLabel": "Accountfuncties"
+  },
+  "features": {
+    "points": {
+      "title": "Punten",
+      "desc": "Lidmaatschapsniveau en puntensaldo"
+    },
+    "wishlist": {
+      "title": "Verlanglijst",
+      "desc": "Opgeslagen producten en snel toevoegen aan winkelwagen"
+    },
+    "cart": {
+      "title": "Winkelwagen",
+      "desc": "Beoordeel producten en reken sneller af"
+    },
+    "addresses": {
+      "title": "Adressen",
+      "desc": "Verzendgegevens voorbereiden voor het afrekenen"
+    }
+  },
+  "points": {
+    "currentLevel": "Huidig niveau",
+    "progress": "Vooruitgang",
+    "viewFull": "Volledig lidmaatschapscentrum",
+    "unit": "punten",
+    "progressAriaLabel": "Voortgang van lidmaatschapsniveau",
+    "discountRate": "Kortingspercentage"
+  },
+  "kicker": "Accounthub",
+  "guestTitle": "Meld u aan om door te gaan",
+  "memberSubtitle": "Punten, verlanglijst, winkelwagen en afrekengegevens zijn hier gegroepeerd.",
+  "guestSubtitle": "Met deze Dock-knop opent u uw persoonlijke accountomgeving.",
+  "summary": {
+    "ariaLabel": "Rekeningoverzicht",
+    "saved": "Opgeslagen",
+    "cart": "Winkelwagen"
+  },
+  "tabs": {
+    "ariaLabel": "Accountsecties",
+    "referral": "Verwijs een vriend"
+  },
+  "memberTitle": "Mijn rekening",
+  "referral": {
+    "loading": "Uw verwijzingscentrum laden...",
+    "kicker": "Verwijs een vriend",
+    "title": "Deel uw verwijzingscode",
+    "description": "Deel uw unieke code met vrienden. Registratiepunten worden toegevoegd aan het reguliere puntensaldo van het nieuwe account.",
+    "yourCode": "Uw verwijzingscode",
+    "codeGeneratedNote": "Uw unieke verwijzingscode wordt automatisch gegenereerd voor dit account. Registratiepunten worden toegevoegd aan uw reguliere puntensaldo en worden niet afzonderlijk bijgehouden.",
+    "copy": "Kopieer de verwijzingslink",
+    "share": "Nodig een vriend uit",
+    "invitationLink": "Uw uitnodigingslink",
+    "copyFailed": "Selecteer en kopieer de bovenstaande uitnodigingslink om deze naar een vriend te sturen.",
+    "copied": "Verwijzingslink gekopieerd",
+    "invited": "Uitgenodigd",
+    "successful": "Succesvol",
+    "pendingPoints": "In afwachting van verwijzerbeloning",
+    "settledPoints": "Verrekende verwijzerbeloning",
+    "registrationPointsRule": "{points}-punten worden onmiddellijk bij registratie op een nieuw account bijgeschreven en blijven reguliere punten.",
+    "ruleSummary": "Ontvang {points} punten nadat de bestelling is bezorgd en de bedenktijd van {days} dagen is afgelopen.",
+    "ruleFallback": "Beloningen volgen de huidige regels van het verwijzingsprogramma.",
+    "historyKicker": "Activiteit",
+    "historyTitle": "Verwijzingsgeschiedenis",
+    "empty": "Hier verschijnt uw eerste verwijzing.",
+    "newCustomer": "Nieuwe klant",
+    "disabledTitle": "Het verwijzingscentrum is onderbroken",
+    "disabledDescription": "Dit programma is momenteel niet beschikbaar. Uw account en punten blijven ongewijzigd.",
+    "signInTitle": "Meld u aan om uw verwijzingscode te bekijken",
+    "signInDescription": "Uw verwijzingscode en deellink zijn beschikbaar nadat u zich heeft aangemeld.",
+    "signIn": "Log in",
+    "loadFailed": "Verwijzingsgegevens konden niet worden geladen.",
+    "awaitingOrder": "In afwachting van de eerste bestelling",
+    "status": {
+      "pending": "In behandeling",
+      "ordered": "Bestelling betaald",
+      "vesting": "Afkoelen",
+      "settled": "Gevestigd",
+      "expired": "Verlopen",
+      "revoked": "Ingetrokken",
+      "reversed": "Omgekeerd"
+    },
+    "summaryLabel": "Overzicht van uitnodigingen"
+  },
+  "wishlist": {
+    "eyebrow": "Opgeslagen producten",
+    "title": "Verlanglijst",
+    "addAll": "Voeg alles toe",
+    "addToCart": "Voeg toe aan winkelwagen",
+    "missingProduct": "Dit opgeslagen product heeft productgegevens nodig voordat het aan de winkelwagen wordt toegevoegd.",
+    "added": "Toegevoegd aan winkelwagen",
+    "addedAll": "Verlanglijstproducten toegevoegd aan winkelwagen"
+  },
+  "orders": {
+    "eyebrow": "Aankoopgeschiedenis",
+    "title": "Mijn bestellingen",
+    "loading": "Bestellingen laden...",
+    "emptyTitle": "Nog geen bestellingen",
+    "emptyDescription": "Voltooide aankopen worden hier weergegeven met hun leveringsgegevens.",
+    "item": "artikel",
+    "items": "artikelen",
+    "loadingDetail": "Bestelgegevens laden...",
+    "shippingAddress": "Verzendadres",
+    "delivery": "Levering",
+    "product": "Product",
+    "tracking": "Volgen",
+    "loadingTracking": "Laden...",
+    "viewTracking": "Bekijk updates",
+    "trackingUpdate": "Tracking-update",
+    "afterSales": "Ondersteuning na verkoop",
+    "loadingAfterSales": "Laden...",
+    "refreshAfterSales": "Vernieuwen",
+    "resolution": "Resolutie",
+    "returnTracking": "Traceren van retourzendingen",
+    "afterSalesItem": "Artikel",
+    "quantity": "Hoeveelheid",
+    "reason": "Reden",
+    "description": "Beschrijving",
+    "submitting": "Verzenden...",
+    "submitRequest": "Verzoek indienen",
+    "cancelling": "Annuleren...",
+    "cancel": "Bestelling annuleren",
+    "previous": "Vorige pagina",
+    "next": "Volgende pagina",
+    "loadFailed": "Bestellingen konden niet worden geladen.",
+    "detailFailed": "Bestelgegevens konden niet worden geladen.",
+    "afterSalesLoadFailed": "Aftersales-aanvragen konden niet worden geladen.",
+    "afterSalesSubmitFailed": "Het after-salesverzoek kon niet worden ingediend.",
+    "trackingFailed": "Er zijn nog geen trackingupdates beschikbaar.",
+    "cancelConfirm": "Deze bestelling annuleren?",
+    "cancelFailed": "Deze bestelling kon niet worden geannuleerd.",
+    "status": {
+      "pending": "In behandeling"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "title": "全球合作伙伴",
+  "seo": {
+    "title": "全球合作伙伴与 OEM/ODM 制造网络",
+    "factoryTitle": "{brandName} 自行车轮组工厂",
+    "description": "探索我们的全球自行车制造合作网络。总部位于福建厦门，为 {countriesAndRegionsMinimumCount}+ 个国家的 {brandPartnersMinimumCount}+ 个品牌提供 OEM/ODM 碳纤维轮圈、精密编轮与静音花鼓解决方案。"
+  },
+  "hero": {
+    "tagline": "为品牌、车店、自编技师及车队提供轮组部件与合作服务"
+  },
+  "partnershipChannels": {
+    "title": "选择适合您的合作通道",
+    "description": "围绕品牌制造、批发采购与骑行项目，提供三种合作方向。",
+    "conditionsNote": "各通道的合作条件按项目沟通确认；OEM/ODM 起订量、样品费用及其他项目费用以报价为准。",
+    "contactEyebrow": "您的合作咨询方向",
+    "contactPanelTitle": "沟通您的合作需求",
+    "contactPanelDescription": "通过邮件或在线客服介绍您的项目，并沟通对应通道的合作条件。",
+    "oemOdmDetails": "了解 OEM / ODM 能力与流程",
+    "oemOdm": {
+      "audience": "面向自行车品牌与产品团队",
+      "description": "围绕品牌产品需求，开发私标碳圈与定制整轮。",
+      "features": {
+        "tooling": "专属模具研发与产品设计",
+        "privateLabelAndWheelsets": "私标碳圈及整轮批量定制",
+        "drawingsAndSampleTesting": "工程图纸对接与样品测试"
+      },
+      "cta": "咨询代工起订量与交期",
+      "contactDescription": "请说明产品类型、定制需求与预计采购数量，以沟通代工起订量、样品测试及交期。",
+      "emailSubject": "OEM / ODM 代工咨询：起订量与交期"
+    },
+    "dealerBuilder": {
+      "audience": "面向车店与独立编轮技师",
+      "description": "为车店经营与编轮业务提供轮组部件批发合作。",
+      "features": {
+        "mixedOrders": "支持小批量混合进货",
+        "technicalSupport": "专属选型与轮组编制技术支持",
+        "wholesalePricing": "车店与技师批发价体系"
+      },
+      "cta": "咨询车店 / 技师批发合作",
+      "contactDescription": "请介绍您的车店或编轮业务、采购需求与所在市场，以沟通批发合作、混合进货及技术支持。",
+      "emailSubject": "车店 / 自编技师批发合作咨询"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "面向俱乐部、职业及业余车手",
+      "description": "围绕训练、骑行与赛事活动，洽谈赞助和器材验证合作。",
+      "features": {
+        "clubsAndRiders": "国内外俱乐部与车手合作",
+        "sponsorship": "赞助与器材支持方案洽谈",
+        "equipmentValidation": "训练及比赛中的器材验证反馈"
+      },
+      "cta": "提交车队 / 大使合作意向",
+      "contactDescription": "请介绍俱乐部或车手背景、活动计划与器材需求，以沟通赞助支持及器材验证合作。",
+      "emailSubject": "车队 / 骑行大使合作意向"
+    }
+  },
+  "stats": {
+    "asOf": "截至",
+    "countries": {
+      "label": "国家与地区",
+      "description": "已服务的国家与地区。"
+    },
+    "brandPartners": {
+      "label": "合作品牌",
+      "description": "曾开展 OEM / ODM 项目合作的品牌。"
+    },
+    "productsDelivered": {
+      "label": "已交付产品",
+      "description": "累计发运的轮组部件。"
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "认证与质量标准",
+    "description": "为适用产品提供赛事合规认证、标准测试与国际出口合规支持。",
+    "uci": {
+      "title": "UCI 赛事合规认证",
+      "description": "获批轮组符合国际自行车联盟赛事使用要求，适用型号与赛事范围以认证资料为准。"
+    },
+    "iso": {
+      "title": "安全与尺寸标准",
+      "description": "产品符合 ISO 4210 自行车安全测试及 ISO 5775 轮胎与轮圈尺寸要求。"
+    },
+    "sgs": {
+      "title": "100,000 次动态滚筒疲劳测试",
+      "description": "轮组通过 SGS 100,000 次动态滚筒疲劳测试，验证重复载荷下的耐久性。"
+    },
+    "exportCompliance": {
+      "title": "国际出口合规",
+      "description": "适用产品具备 TÜV 认证及 CE 合规文件，按目标市场要求对接出口。"
+    },
+    "scopeNote": "认证与测试适用具体产品型号，相关范围和结果以对应证书、报告为准。",
+    "contactCta": "咨询资质与测试报告"
+  },
+  "confidentiality": "我们尊重合作伙伴的品牌与项目保密约定。合作统计包含已公开及按约定保密的合作，地图与目录仅展示经双方确认可公开的信息。",
+  "whyPartner": {
+    "title": "我们如何配合您的项目",
+    "trust": {
+      "title": "项目沟通",
+      "description": "围绕产品规格、报价与交期沟通合作需求。"
+    },
+    "technology": {
+      "title": "产品开发",
+      "description": "讨论轮圈、花鼓与轮组的设计、样品及制造要求。"
+    },
+    "support": {
+      "title": "交付对接",
+      "description": "按项目需求沟通包装、发运与后续问题。"
+    }
+  },
+  "map": {
+    "title": "从厦门开始合作",
+    "description": "为各地品牌、车店与骑行团队提供轮组部件和合作服务。",
+    "directoryTitle": "合作伙伴与联络地点",
+    "directoryHeading": "公开合作伙伴",
+    "contactEyebrow": "合作咨询",
+    "contactTitle": "一起开展您的下一个项目",
+    "contactDescription": "欢迎品牌、车店与骑行团队联系我们，沟通产品与合作需求。",
+    "contactCta": "洽谈合作",
+    "locationHeading": "联络地点",
+    "xiamenLocation": "中国 · 厦门",
+    "contactTeam": "联络团队",
+    "xiamenContactMarker": "厦门 · 联络团队",
+    "contactLocationDescription": "由厦门团队对接产品开发、采购与项目合作需求。",
+    "partnerWebsite": "访问合作伙伴网站",
+    "svgTitle": "合作伙伴与厦门联络团队位置地图",
+    "svgDescription": "简洁世界地图，标注位于中国厦门的联络团队。",
+    "svgDescriptionWithPartners": "世界地图上标注厦门联络团队与已获授权公开的合作伙伴。可通过地图标记或左侧目录选择合作伙伴。",
+    "partnerTypes": {
+      "oemOdm": "OEM / ODM 品牌合作",
+      "dealerBuilder": "车店 / 编轮技师",
+      "teamsAndAmbassadors": "车队 / 骑行大使"
+    }
+  }
+}

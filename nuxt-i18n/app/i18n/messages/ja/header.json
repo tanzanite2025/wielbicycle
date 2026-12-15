@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "メニューを読み込んでいます…",
+    "loadFailed": "メニューを読み込めませんでした。もう一度お試しください。"
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "メインナビゲーション",
+    "previousCategories": "前のカテゴリ",
+    "nextCategories": "次のカテゴリ",
+    "sections": {
+      "products": "ショップ",
+      "technology": "技術情報",
+      "resources": "資料",
+      "support": "サポート",
+      "company": "会社情報",
+      "guides": "ガイド"
+    }
+  },
+  "searchHint": {
+    "title": "製品とFAQを検索",
+    "body": "クリックして製品検索、FAQ検索などを開きます。"
+  },
+  "languagePicker": {
+    "title": "言語",
+    "trigger": "言語を切り替え",
+    "close": "言語選択を閉じる",
+    "optionsLabel": "言語を選択"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "コンテンツ検索メニュー",
+    "optionsLabel": "検索先を選択",
+    "trigger": "検索オプションを開く",
+    "triggerBody": "商品、よくある質問、ページ、ブログから選択できます。",
+    "afterSalesTitle": "アフターサービス",
+    "afterSalesDescription": "返品、保証、アフターサービスについてご確認ください。",
+    "afterSalesAction": "詳しく見る",
+    "contactSupportPrompt": "購入についてご不明な点がありますか？お気軽にお問い合わせください。",
+    "contactSupportAction": "サポートに問い合わせる",
+    "quickLinks": {
+      "warrantyTitle": "保証ポリシー",
+      "companyTitle": "会社紹介",
+      "wheelBuildingTitle": "ホイール組み立てと品質検査",
+      "spokeCalculatorTitle": "スポーク長計算機",
+      "viewAction": "見る",
+      "calculateAction": "計算する"
+    },
+    "options": {
+      "products": "商品",
+      "faq": "よくある質問",
+      "pages": "ページ",
+      "blog": "ブログ",
+      "productsDescription": "カテゴリー、ホイール径、走行スタイル、互換規格で絞り込めます。",
+      "faqDescription": "よくある質問と回答を検索します。",
+      "pagesDescription": "タイトル、キーワード、URLでページを検索します。",
+      "blogDescription": "ブログの記事やトピックを閲覧します。"
+    }
+  }
+}

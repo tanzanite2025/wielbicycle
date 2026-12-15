@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "Navigatie voor winkelcategorieën",
+  "products": {
+    "loading": "Producten laden...",
+    "empty": {
+      "title": "Er zijn nog geen producten beschikbaar.",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "Toevoegen aan verlanglijst",
+    "view": "Bekijken"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}

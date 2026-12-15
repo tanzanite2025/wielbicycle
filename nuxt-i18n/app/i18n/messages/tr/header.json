@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Menü yükleniyor…",
+    "loadFailed": "Menü yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Mobil ana gezinme menüsü",
+    "previousCategories": "Önceki kategoriler",
+    "nextCategories": "Sonraki kategoriler",
+    "sections": {
+      "products": "Mağaza",
+      "technology": "Teknoloji",
+      "resources": "Kaynaklar",
+      "support": "Destek",
+      "company": "Şirket",
+      "guides": "Rehberler"
+    }
+  },
+  "searchHint": {
+    "title": "Ürünleri ve SSSyi ara",
+    "body": "Ürün arama, SSS arama ve daha fazlası için tıklayın."
+  },
+  "languagePicker": {
+    "title": "Dil",
+    "trigger": "Dili değiştir",
+    "close": "Dil seçiciyi kapat",
+    "optionsLabel": "Bir dil seçin"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "İçerik arama menüsü",
+    "optionsLabel": "Bir hedef seçin",
+    "trigger": "Arama seçeneklerini aç",
+    "triggerBody": "Ürünler, sık sorulan sorular, sayfalar veya blog arasından seçim yapın.",
+    "afterSalesTitle": "Satış sonrası destek",
+    "afterSalesDescription": "İade, garanti ve satış sonrası hizmetler hakkında bilgi alın.",
+    "afterSalesAction": "Ayrıntıları görüntüle",
+    "contactSupportPrompt": "Satın alma hakkında sorunuz mu var? Bize ulaşın.",
+    "contactSupportAction": "Destek ekibiyle iletişime geçin",
+    "quickLinks": {
+      "warrantyTitle": "Garanti politikası",
+      "companyTitle": "Hakkımızda",
+      "wheelBuildingTitle": "Jant dizimi ve kalite kontrolü",
+      "spokeCalculatorTitle": "Jant teli uzunluğu hesaplayıcı",
+      "viewAction": "İncele",
+      "calculateAction": "Hesapla"
+    },
+    "options": {
+      "products": "Ürünler",
+      "faq": "Sık sorulan sorular",
+      "pages": "Sayfalar",
+      "blog": "Blog",
+      "productsDescription": "Kategorilere göz atın veya ölçü, sürüş tarzı ve uyumluluğa göre filtreleyin.",
+      "faqDescription": "Sık sorulan soruların yanıtlarını bulun.",
+      "pagesDescription": "Sayfaları başlığa, anahtar kelimeye veya URL’ye göre bulun.",
+      "blogDescription": "Blog yazılarına ve konularına göz atın."
+    }
+  }
+}

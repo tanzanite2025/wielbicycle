@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "सभी",
+    "news": "समाचार",
+    "wheelsbuild": "पहिया निर्माण"
+  },
+  "pages": {
+    "all": {
+      "title": "ब्लॉग",
+      "intro": "अपडेट, घोषणाएँ और उपयोगी लेख।",
+      "metaTitle": "ब्लॉग"
+    },
+    "news": {
+      "title": "समाचार",
+      "intro": "उत्पाद अपडेट, घोषणाएँ और संक्षिप्त मार्गदर्शिकाएँ।",
+      "metaTitle": "ब्लॉग · समाचार"
+    },
+    "wheelsbuild": {
+      "title": "पहिया निर्माण",
+      "intro": "पहिया बनाने की प्रक्रिया, जाँच और उपयोगी सुझाव।",
+      "metaTitle": "ब्लॉग · पहिया निर्माण"
+    },
+    "detail": {
+      "metaTitle": "ब्लॉग",
+      "metaDescription": "नवीनतम लेख पढ़ें।"
+    }
+  },
+  "actions": {
+    "readMore": "और पढ़ें",
+    "openArticle": "लेख खोलें"
+  },
+  "empty": "अभी कोई लेख नहीं है।",
+  "notFound": "लेख नहीं मिला।",
+  "availableInOtherLanguages": "अन्य भाषाओं में उपलब्ध",
+  "categoryAriaLabel": "ब्लॉग श्रेणियाँ"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Pertanyaan yang Sering Diajukan",
+  "subtitle": "Temukan jawaban atas pertanyaan umum tentang produk dan layanan kami",
+  "ui": {
+    "quickAnswers": "Jawaban cepat untuk pertanyaan umum",
+    "all": "Semua",
+    "viewAll": "Lihat semua FAQ",
+    "emptySection": "Tidak ada FAQ untuk bagian ini.",
+    "pageIntro": "Telusuri pertanyaan umum dan jawaban cepat tentang pesanan, produk, dan layanan.",
+    "searchPlaceholder": "Cari FAQ...",
+    "viewMoreContent": "Lihat konten lainnya",
+    "noResults": "Tidak ada FAQ yang cocok dengan \"{query}\"",
+    "loadingAnswers": "Memuat jawaban",
+    "illustrationAlt": "Ilustrasi FAQ",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Lihat halaman sumber",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "Jawaban tidak dapat dimuat. Silakan coba lagi.",
+    "showingSavedAnswers": "Jawaban tidak dapat diperbarui. Menampilkan jawaban yang terakhir dimuat."
+  }
+}

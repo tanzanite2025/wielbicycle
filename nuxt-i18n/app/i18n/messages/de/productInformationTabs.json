@@ -1,0 +1,16 @@
+{
+  "sectionLabel": "Produktinformationen",
+  "tabListLabel": "Abschnitte der Produktinformationen",
+  "tabs": {
+    "details": "Details",
+    "afterSales": "Kundendienst",
+    "packaging": "Verpackung",
+    "productShippingInfo": "Versand"
+  },
+  "empty": {
+    "details": "Produktdetails wurden noch nicht hinzugefügt.",
+    "afterSales": "Informationen zum Kundendienst wurden noch nicht hinzugefügt.",
+    "packaging": "Verpackungsinformationen wurden noch nicht hinzugefügt.",
+    "productShippingInfo": "Versandinformationen wurden noch nicht hinzugefügt."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Check compatibility"
+  },
+  "dialog": {
+    "eyebrow": "Compatibility catalog",
+    "title": "Find your frame or fork",
+    "close": "Close",
+    "tabListLabel": "Compatibility catalog sections"
+  },
+  "tabs": {
+    "frame": "Frame compatibility",
+    "fork": "Fork compatibility",
+    "wheelset": "Wheelset match"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search by brand or model",
+    "yearLabel": "Model year",
+    "yearPlaceholder": "e.g. 2024",
+    "submit": "Search",
+    "clear": "Clear",
+    "searching": "Searching..."
+  },
+  "states": {
+    "initial": "Enter a brand, model, or year to search the catalog.",
+    "empty": "No matching records were found.",
+    "unavailable": "Compatibility data is temporarily unavailable. Please try again.",
+    "noAxleInterfaceStandards": "No axle interface standards have been recorded."
+  },
+  "entry": {
+    "series": "Series",
+    "generation": "Generation",
+    "market": "Market",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Year not specified",
+    "allYears": "All years",
+    "axleInterfaceStandards": "Axle interface standards",
+    "wheelSize": "Wheel size"
+  },
+  "pagination": {
+    "label": "Compatibility results",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page} of {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Position",
+    "axleType": "Axle type",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Front",
+      "rear": "Rear"
+    },
+    "axleTypes": {
+      "quickRelease": "Quick release",
+      "thruAxle": "Thru axle",
+      "boltOn": "Bolt-on",
+      "other": "Other"
+    },
+    "hubOverLocknutDimension": "Hub OLD"
+  },
+  "wheelset": {
+    "refineSearch": "Too many models match. Add more of the brand or model name.",
+    "noModelOptions": "No matching frame and fork pair was found.",
+    "missingBikeFrame": "Can't find your bike frame?",
+    "modelLabel": "Bike model and model year",
+    "selectModel": "Select a model",
+    "scopeNotice": "Results match only the recorded front and rear wheel-size labels and axle interfaces. Brake, tire-clearance, and other compatibility requirements are not checked.",
+    "searchMinimumLength": "Enter at least two characters to filter models.",
+    "incompleteModelOption": "Specifications are incomplete. This model cannot filter wheelsets yet."
+  }
+}

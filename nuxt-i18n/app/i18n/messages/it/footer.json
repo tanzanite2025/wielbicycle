@@ -1,0 +1,77 @@
+{
+  "links": {
+    "technicalDocs": "Documentazione tecnica",
+    "shop": "Negozio",
+    "aboutTools": "Informazioni sugli strumenti",
+    "tireSizeCharts": "Guida agli pneumatici",
+    "blog": "Blog",
+    "wheelsetBuyersGuide": "Guida alle ruote",
+    "about": "Chi siamo",
+    "aboutUs": "Chi siamo",
+    "contact": "Contattaci",
+    "contactUs": "Contattaci",
+    "ourStory": "La nostra storia",
+    "globalPartners": "Partner internazionali",
+    "oemOdm": "Produzione OEM e ODM",
+    "certificates": "Certificati",
+    "membershipPoints": "Iscrizione e punti",
+    "pictureWarehouse": "Galleria fotografica",
+    "meThisWebsite": "Io e questo sito",
+    "whyThisName": "Perché questo nome",
+    "workbenchFeed": "Novità dall’officina"
+  },
+  "menus": {
+    "technology": "Tecnologia",
+    "products": "Prodotti",
+    "support": "Assistenza",
+    "company": "Azienda",
+    "resources": "Risorse",
+    "siteOverview": "Informazioni sul sito",
+    "policies": "Politiche"
+  },
+  "brand": {
+    "line1": "Un marchio di Top Sports Co., Limited.",
+    "line2": "Unità 1602, 16° piano, Lucky Centre,",
+    "line3": "165–171 Wan Chai Road, Wan Chai",
+    "line4": "Hong Kong.",
+    "hkLabel": "Hong Kong:",
+    "xmLabel": "Xiamen:"
+  },
+  "support": {
+    "allFaqs": "Domande frequenti",
+    "payment": "Pagamento",
+    "afterSales": "Assistenza post-vendita",
+    "warranty": "Garanzia",
+    "productFeedback": "Opinioni sui prodotti",
+    "spokecalculator": "Calcolatore dei raggi"
+  },
+  "subscription": {
+    "label": "Iscriviti per ricevere novità sui prodotti e sul blog",
+    "placeholder": "Inserisci la tua e-mail",
+    "emailLabel": "Indirizzo e-mail",
+    "button": "Iscriviti",
+    "loading": "Iscrizione in corso…",
+    "success": "Iscrizione riuscita. Controlla la tua e-mail per confermare.",
+    "invalidEmail": "Inserisci un indirizzo e-mail valido.",
+    "failed": "Iscrizione non riuscita. Riprova più tardi.",
+    "verificationUnavailable": "Verifica non disponibile. Riprova più tardi.",
+    "verificationFailed": "Verifica non riuscita. Riprova.",
+    "verificationExpired": "La verifica è scaduta. Riprova."
+  },
+  "accessibility": {
+    "navigation": "Navigazione a piè di pagina",
+    "scrollLeft": "Scorri la navigazione a sinistra",
+    "scrollRight": "Scorri la navigazione a destra",
+    "paymentMethods": "Metodi di pagamento accettati",
+    "sslSecure": "Connessione SSL sicura",
+    "cardPayment": "Pagamento con carta"
+  },
+  "categories": {
+    "wheelset": "Prodotti di punta",
+    "wheelComponents": "Componenti e accessori",
+    "tire": "Pneumatici",
+    "spokeRepairKits": "Kit di riparazione dei raggi",
+    "carbonRim": "Cerchi in carbonio"
+  },
+  "securityNotice": "Tutte le pagine utilizzano HTTPS con crittografia SSL. I pagamenti vengono elaborati in sicurezza; nessun dato della carta viene memorizzato."
+}

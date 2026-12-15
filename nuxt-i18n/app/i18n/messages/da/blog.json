@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Alle",
+    "news": "Nyheder",
+    "wheelsbuild": "Hjulbygning"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Opdateringer, meddelelser og nyttige artikler.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Nyheder",
+      "intro": "Produktnyheder, meddelelser og korte vejledninger.",
+      "metaTitle": "Blog · Nyheder"
+    },
+    "wheelsbuild": {
+      "title": "Hjulbygning",
+      "intro": "Arbejdsgange, kontrolpunkter og praktiske tips til hjulbygning.",
+      "metaTitle": "Blog · Hjulbygning"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "Læs den nyeste artikel."
+    }
+  },
+  "actions": {
+    "readMore": "Læs mere",
+    "openArticle": "Åbn artiklen"
+  },
+  "empty": "Der er ingen artikler endnu.",
+  "notFound": "Artiklen blev ikke fundet.",
+  "availableInOtherLanguages": "Findes på andre sprog",
+  "categoryAriaLabel": "Blogkategorier"
+}

@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "title": "Rim dan set roda karbon, dihasilkan dengan teliti",
+    "description": "Susunan karbon dalaman dan QC—dicipta untuk kelajuan, kekakuan dan kebolehpercayaan."
+  },
+  "hero": {
+    "title": "Dihasilkan dengan teliti",
+    "subtitle": "Susunan karbon dalaman dan QC—dicipta untuk kelajuan, kekakuan dan kebolehpercayaan.",
+    "stackAriaLabel": "Kad imej wira",
+    "dotAriaLabel": "Pergi ke kad {index}",
+    "cards": {
+      "0": {
+        "alt": "Rim karbon langsung kilang dan set roda"
+      },
+      "1": {
+        "alt": "Bengkel susun atur pra-acuan karbon"
+      },
+      "2": {
+        "alt": "Pemeriksaan akhir dan pembungkusan"
+      }
+    },
+    "cta": {
+      "shop": "Kedai",
+      "about": "Tentang",
+      "pictureWarehouse": "Galeri",
+      "findWheelset": "Cari produk yang sesuai untuk saya",
+      "shopBestSellers": "Lihat produk terlaris"
+    },
+    "welcome": "SELAMAT DATANG!"
+  },
+  "trust": {
+    "title": "Belilah dengan Yakin"
+  },
+  "shopWithConfidence": {
+    "eyebrow": "Perlindungan pembayaran",
+    "subtitle": "Bayar melalui pembekal yang anda kenali. Pilih pembayaran langsung atau pengebilan perniagaan dengan sokongan invois apabila diperlukan.",
+    "paymentMethodsLabel": "Kaedah pembayaran yang disokong",
+    "paymentAssurances": {
+      "0": "Butiran pembayaran dikendalikan dengan selamat oleh penyedia pembayaran.",
+      "1": "Kami tidak menyimpan nombor kad penuh, CVV atau PIN anda."
+    },
+    "cards": {
+      "securePayment": {
+        "title": "Pembayaran selamat",
+        "description": "Pilih pembekal kad atau dompet yang dipercayai semasa membuat pembayaran.",
+        "action": "Lihat keselamatan pembayaran"
+      },
+      "paymentVerification": {
+        "title": "Kaedah pembayaran dan invois",
+        "description": "Pembayaran langsung, pengebilan perniagaan dan sokongan invois tersedia untuk pembayaran ini.",
+        "action": "Lihat pembayaran dan invois"
+      },
+      "deliverySupport": {
+        "title": "Sokongan pesanan dan penghantaran",
+        "description": "Simpan nombor pesanan atau rujukan pembekal anda. Pasukan kami boleh membantu menyemak soalan pembayaran dan penghantaran dengan anda.",
+        "action": "Lihat maklumat penghantaran"
+      },
+      "afterSalesSupport": {
+        "title": "Jaminan dan bantuan selepas jualan",
+        "description": "Untuk kerosakan transit, soalan waranti atau permintaan pemulangan, gunakan laluan sokongan khusus.",
+        "action": "Lihat jaminan dan sokongan"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "Kenapa Pilih Kami",
+    "subtitle": "Rim karbon binaan kilang dan set roda buatan tangan dengan proses yang didokumenkan, kualiti yang konsisten dan sokongan sedia OEM.",
+    "items": {
+      "0": {
+        "title": "Pengilangan Sedia OEM",
+        "description": "Dibina untuk jenama dan pembina yang memerlukan output yang stabil, komunikasi yang jelas dan hasil yang boleh diulang.",
+        "bullets": {
+          "0": "Sokongan OEM/ODM untuk rim dan set roda",
+          "1": "Kawalan pengeluaran dan semakan berdasarkan spesifikasi",
+          "2": "Kemasan yang konsisten merentas kelompok"
+        }
+      },
+      "1": {
+        "title": "Aliran Kerja QC yang didokumenkan",
+        "description": "Kualiti adalah satu proses. Kami menjalankan pusat pemeriksaan yang membantu menangani isu lebih awal dan mengekalkan konsistensi yang tinggi.",
+        "bullets": {
+          "0": "Pemeriksaan bahan masuk dan pemeriksaan dalam proses",
+          "1": "Pemeriksaan akhir sebelum pembungkusan dan penghantaran",
+          "2": "Rekod dan kebolehkesanan untuk langkah utama"
+        }
+      },
+      "2": {
+        "title": "Susun & Kemasan Tersuai",
+        "description": "Pilih sasaran kekakuan, rasa tunggangan dan rupa jenama—tanpa menjejaskan kebolehpercayaan.",
+        "bullets": {
+          "0": "Penalaan susun atur untuk kes penggunaan jalan, batu kelikir dan MTB",
+          "1": "Pilihan kemasan: decal, cat dan rawatan permukaan",
+          "2": "Pengesahan spesifikasi yang jelas sebelum pengeluaran"
+        }
+      },
+      "3": {
+        "title": "Piawaian & Masa Utama yang Diuji",
+        "description": "Kami mengesahkan prestasi dan menyediakan julat masa pendahuluan terlebih dahulu supaya anda boleh merancang binaan dan pelancaran.",
+        "bullets": {
+          "0": "Peralatan ujian dan piawaian dalaman",
+          "1": "Petikan yang jelas untuk jadual pensampelan dan pengeluaran",
+          "2": "Amalan pembungkusan dan penghantaran dibina untuk keselamatan transit"
+        }
+      },
+      "4": {
+        "title": "Bangunan Roda Ketepatan",
+        "description": "Set roda karbon yang dibina oleh pembina berpengalaman—memfokuskan pada keseimbangan, ketahanan dan kemasan akhir yang bersih.",
+        "bullets": {
+          "0": "Bercakap mengimbangi ketegangan dan langkah melegakan tekanan",
+          "1": "Sokongan untuk hab popular dan berbilang corak lacing",
+          "2": "Bina konsistensi yang direka untuk keadaan tunggangan sebenar"
+        }
+      },
+      "5": {
+        "title": "Alat, Piawaian & Penandaarasan",
+        "description": "Kami menggunakan peralatan moden dan pengetahuan amali daripada hab peringkat atasan dan pembongkaran set roda.",
+        "bullets": {
+          "0": "Alat pengukuran truing dan tegangan yang ditentukur",
+          "1": "Bina piawaian yang dimaklumkan oleh pengalaman pembongkaran komponen premium",
+          "2": "Disiplin proses yang meningkatkan kebolehulangan pada skala"
+        }
+      }
+    }
+  },
+  "features": {
+    "title": "Prestasi, Dibina Dalam Rumah",
+    "subtitle": "Pemikiran kilang rim karbon—tertumpu pada kualiti, konsistensi dan prestasi dunia sebenar.",
+    "items": {
+      "qc": {
+        "title": "QC Konsisten, Hasil Boleh Dipercayai",
+        "description": "Kawalan kualiti dalaman untuk binaan berulang, toleransi yang ketat dan penghantaran yang boleh dipercayai."
+      },
+      "options": {
+        "title": "Pilihan Jalan / Kerikil / MTB",
+        "description": "Pilih spesifikasi yang sesuai untuk tunggangan anda—dibina agar sepadan dengan laluan sebenar dan keadaan sebenar."
+      },
+      "oem": {
+        "title": "OEM/ODM & Susun Tersuai",
+        "description": "Sokongan untuk projek tersuai—dari penalaan susun atur kepada aliran kerja pembuatan sedia jenama."
+      },
+      "lightweight": {
+        "title": "Ringan Tanpa Kompromi",
+        "description": "Berat seimbang, kekakuan dan ketahanan—dicipta untuk berprestasi tanpa pertukaran."
+      }
+    }
+  },
+  "factoryStories": {
+    "title": "Cerita Kilang",
+    "subtitle": "Lihat di belakang tabir proses, bahan, ujian dan binaan kami yang meninggalkan bengkel kami.",
+    "readMore": "Baca lagi",
+    "viewAll": "Lihat semua",
+    "items": {
+      "0": {
+        "title": "Susun Karbon dalam Tindakan",
+        "description": "Cara kami menala jadual susun atur untuk kekuatan, kekakuan dan konsistensi."
+      },
+      "1": {
+        "title": "Senarai Semak Kawalan Kualiti",
+        "description": "Pandangan praktikal pada langkah QC yang kami jalankan sebelum setiap penghantaran."
+      },
+      "2": {
+        "title": "Dari Acuan hingga Selesai",
+        "description": "Lawatan ke proses kami—daripada mengacu kepada butiran kemasan."
+      },
+      "3": {
+        "title": "Dibina untuk Menunggang Sebenar",
+        "description": "Perkara yang kami utamakan semasa membina untuk keadaan jalan raya, batu kelikir dan MTB."
+      }
+    }
+  },
+  "innovationRd": {
+    "title": "Inovasi & R&D",
+    "subtitle": "Lihat apa yang kami bina seterusnya—konsep hab, kerja reka bentuk yang dilindungi dan platform roda karbon generasi seterusnya kami.",
+    "readMore": "Baca lagi",
+    "items": {
+      "0": {
+        "title": "Kerja Reka Bentuk Terlindung",
+        "description": "Kami membangunkan penyelesaian asal merentas pelbagai program. Butiran tidak terbuka, tetapi kerja kami adalah sedar IP dan didorong oleh dokumentasi.",
+        "bullets": {
+          "0": "Konsep asal dibangunkan dengan pelan hala tuju produk jangka panjang",
+          "1": "Lelaran reka bentuk dijejaki dengan semakan yang jelas dan nota pengesahan",
+          "2": "Perkongsian terpilih—salinan awam kekal tepat dan tidak sensitif"
+        }
+      },
+      "1": {
+        "title": "Hab Penglibatan Dekat-Sifar Senyap",
+        "description": "Arah hab tertumpu pada penglibatan yang senyap dan hampir serta-merta—seimbang dengan berat rendah dan ketahanan jangka panjang.",
+        "bullets": {
+          "0": "Konsep penglibatan ditala untuk responsif tanpa bunyi yang kasar",
+          "1": "Sasaran keseimbangan: berat, ketahanan dan kebolehkhidmatan",
+          "2": "Penandaarasan dimaklumkan oleh kerja merobek hab dan set roda premium"
+        }
+      },
+      "2": {
+        "title": "Platform Roda Karbon Generasi Seterusnya",
+        "description": "Fokus 6–12 bulan kami: menolak rim yang lebih ringan dan membangunkan platform set roda karbon bersepadu yang lebih stabil.",
+        "bullets": {
+          "0": "Pembangunan rim yang lebih ringan dengan matlamat kestabilan dan konsistensi yang ketat",
+          "1": "Arah set roda karbon bersepadu untuk kestabilan struktur yang lebih baik",
+          "2": "Prototaip disahkan melalui maklum balas binaan dan aliran kerja ujian dalaman"
+        }
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Bersedia untuk memilih produk kegemaran anda?",
+    "subtitle": "Semak imbas produk kami sekarang atau teroka galeri untuk melihat lebih banyak binaan dan butiran.",
+    "primary": "Kedai",
+    "secondary": "Galeri",
+    "readyToRide": "Bersedia untuk berbasikal"
+  },
+  "wheelsetStandards": {
+    "eyebrow": "Standard set roda",
+    "title": "Ketahui perkara yang diperiksa sebelum dihantar",
+    "ariaLabel": "Standard set roda",
+    "previous": "Tunjukkan standard set roda sebelumnya",
+    "next": "Tunjukkan standard set roda seterusnya",
+    "progress": "Kemajuan standard set roda",
+    "showStep": "Tunjukkan set roda standard {step}",
+    "steps": {
+      "0": {
+        "step": "01 / Pelarasan",
+        "title": "Ketepatan diperiksa",
+        "description": "Runout jejari dan sisi diperiksa pada dirian truing sebelum pemeriksaan akhir.",
+        "visualLabel": "Larian sisi",
+        "visualValue": "SEMAK DAIL"
+      },
+      "1": {
+        "step": "02 / Ketegangan",
+        "title": "Ketegangan bercakap adalah seimbang",
+        "description": "Ketegangan dibangkitkan secara progresif dan diperiksa merentasi roda untuk laluan beban yang sekata.",
+        "visualLabel": "Ketegangan",
+        "visualValue": "MALAH MUAT"
+      },
+      "2": {
+        "step": "03 / Melegakan tekanan",
+        "title": "Pelepasan tekanan disertakan",
+        "description": "Roda dilepaskan tekanan sebelum ketegangan terakhir dan pemeriksaan sebenar, membantu binaan selesai.",
+        "visualLabel": "Tekanan",
+        "visualValue": "LEga"
+      },
+      "3": {
+        "step": "04 / Penjajaran",
+        "title": "Hidangan dan penjajaran disahkan",
+        "description": "Kedudukan hab, tengah rim dan hidangan disemak terhadap tetapan rangka dan pacuan yang dipilih.",
+        "visualLabel": "Penjajaran",
+        "visualValue": "DISAHKAN"
+      },
+      "4": {
+        "step": "05 / Persediaan",
+        "title": "Persediaan yang dipilih dihormati",
+        "description": "Pita rim, injap, freehub dan butiran binaan lain mengikut konfigurasi set roda yang anda pilih.",
+        "visualLabel": "bina",
+        "visualValue": "UNTUK SPEC"
+      },
+      "5": {
+        "step": "06 / Daftar keluar",
+        "title": "Pemeriksaan kualiti akhir",
+        "description": "Set roda yang telah siap mendapat semakan terakhir sebelum pembungkusan, dengan binaan dipadankan dengan pesanan.",
+        "visualLabel": "Kualiti",
+        "visualValue": "DITETAPKAN"
+      }
+    }
+  },
+  "brandPhotoCarousel": {
+    "eyebrow": "Galeri",
+    "title": "Foto Jenama",
+    "ariaLabel": "Karusel foto jenama",
+    "previous": "Tunjukkan foto jenama sebelumnya",
+    "next": "Tunjukkan foto jenama seterusnya",
+    "progress": "Kemajuan foto jenama",
+    "showSlide": "Show brand photo {slide}",
+    "viewMore": "Lihat lagi",
+    "lightboxClose": "Tutup galeri",
+    "lightboxPreviousImage": "Imej sebelumnya",
+    "lightboxNextImage": "Imej seterusnya",
+    "lightboxImageThumbnails": "Lakaran kenit imej galeri",
+    "lightboxLoadingDetails": "Memuatkan butiran galeri...",
+    "lightboxNoImage": "Tiada imej tersedia",
+    "lightboxRelatedProducts": "Produk berkaitan",
+    "lightboxNoRelatedProducts": "Tiada produk berkaitan dikonfigurasikan."
+  },
+  "storePicksGuide": {
+    "heading": "Panduan pembelian dan sokongan",
+    "precisionMatching": {
+      "title": "Perlukan padanan ketepatan?",
+      "description": "Lihat di bawah cara memilih.",
+      "action": "Lihat bagaimana untuk memilih"
+    },
+    "customProduction": {
+      "title": "Tersuai atau perkongsian pukal?",
+      "description": "Lihat pesanan tersuai kami dan aliran kerja pengeluaran penuh.",
+      "action": "Lihat aliran kerja tersuai"
+    },
+    "productGallery": {
+      "title": "Mahu menyemak imbas galeri produk dahulu?",
+      "description": "Lihat galeri produk kami sebelum membuat keputusan.",
+      "action": "Lihat galeri produk"
+    },
+    "paymentSafety": {
+      "title": "Keselamatan pembayaran dan selepas jualan",
+      "description": "Semak pembayaran dan perlindungan selepas jualan dalam Beli dengan Keyakinan.",
+      "action": "Lihat butiran keselamatan"
+    },
+    "quickbuyBuild": {
+      "title": "Ingin membina set roda dengan komponen anda sendiri?",
+      "description": "Buka pemilih langkah QuickBuy untuk memilih komponen anda sendiri dan membina laluan.",
+      "action": "Buka QuickBuy"
+    }
+  },
+  "mainProductCategories": {
+    "eyebrow": "Pilihan kedai",
+    "heading": "Pilihan pilihan dari kedai kami",
+    "shopAll": "Beli semua",
+    "cardAction": "Lihat lagi",
+    "localeFallbackTitle": "Menggunakan pilihan kedai lalai",
+    "localeFallbackDescription": "Pilihan pilihan kedai setempat belum tersedia lagi.",
+    "loadingTitle": "Memuatkan pilihan kedai",
+    "loadingDescription": "Menyediakan pilihan yang ditampilkan semasa.",
+    "errorTitle": "Pilihan kedai tidak tersedia",
+    "errorDescription": "Anda masih boleh menyemak imbas semua produk.",
+    "emptyConfiguredTitle": "Pilihan kedai sedang disediakan",
+    "emptyConfiguredDescription": "Semak imbas semua produk semasa pilihan yang ditampilkan sedang dikemas kini.",
+    "emptyUnconfiguredTitle": "Pilihan kedai belum ditetapkan lagi",
+    "emptyUnconfiguredDescription": "Anda boleh menyemak imbas semua produk buat masa ini."
+  },
+  "purchasePath": {
+    "eyebrow": "Panduan pembelian",
+    "title": "Tidak pasti wheelset mana yang sesuai untuk anda?",
+    "cards": {
+      "fitGuide": {
+        "title": "Perlukan bantuan menyemak keserasian?",
+        "description": "Rujuk panduan pembeli untuk mencari pilihan yang lebih sesuai sebelum membeli.",
+        "action": "Buka panduan"
+      },
+      "contactSupport": {
+        "title": "Hubungi sokongan",
+        "description": "Buka pilihan sokongan QuickBuy untuk menghantar e-mel kepada kami atau berbual dengan pasukan sokongan tentang konfigurasi wheelset anda.",
+        "action": "E-mel atau berbual dengan sokongan"
+      },
+      "quickBuy": {
+        "title": "Pilih cara QuickBuy",
+        "description": "Sudah tahu spesifikasi yang diperlukan atau perlukan bantuan mencarinya? Pilih cara yang sesuai untuk anda.",
+        "actions": {
+          "directSelect": "Saya tahu spesifikasi yang diperlukan",
+          "findBikeSpecs": "Cari spesifikasi basikal saya"
+        }
+      }
+    }
+  }
+}

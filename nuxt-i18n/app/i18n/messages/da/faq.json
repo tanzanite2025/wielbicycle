@@ -1,0 +1,22 @@
+{
+  "title": "Ofte stillede spørgsmål",
+  "subtitle": "Find svar på almindelige spørgsmål om vores produkter og tjenester",
+  "ui": {
+    "quickAnswers": "Hurtige svar på almindelige spørgsmål",
+    "all": "Alle",
+    "viewAll": "Se alle FAQ",
+    "emptySection": "Der er ingen FAQ til denne sektion.",
+    "pageIntro": "Gennemse almindelige spørgsmål og hurtige svar om ordrer, produkter og service.",
+    "searchPlaceholder": "Søg i FAQ...",
+    "viewMoreContent": "Vis mere indhold",
+    "noResults": "Ingen FAQ fundet for \"{query}\"",
+    "loadingAnswers": "Indlæser svar",
+    "illustrationAlt": "FAQ-illustration",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Se kildesiden",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "Svarene kunne ikke indlæses. Prøv igen.",
+    "showingSavedAnswers": "Svarene kunne ikke opdateres. De senest indlæste svar vises."
+  }
+}

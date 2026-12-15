@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "جارٍ تحميل القائمة…",
+    "loadFailed": "تعذر تحميل القائمة. يُرجى المحاولة مرة أخرى."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "قائمة التنقل الرئيسية على الجوال",
+    "previousCategories": "الفئات السابقة",
+    "nextCategories": "الفئات التالية",
+    "sections": {
+      "products": "المتجر",
+      "technology": "التقنية",
+      "resources": "الموارد",
+      "support": "الدعم",
+      "company": "الشركة",
+      "guides": "الأدلة"
+    }
+  },
+  "searchHint": {
+    "title": "ابحث عن المنتجات والأسئلة الشائعة",
+    "body": "انقر للبحث عن المنتجات والأسئلة الشائعة والمزيد."
+  },
+  "languagePicker": {
+    "title": "اللغة",
+    "trigger": "تبديل اللغة",
+    "close": "إغلاق محدد اللغة",
+    "optionsLabel": "اختر لغة"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "قائمة البحث في المحتوى",
+    "optionsLabel": "اختر وجهة",
+    "trigger": "فتح خيارات البحث",
+    "triggerBody": "اختر المنتجات أو الأسئلة الشائعة أو الصفحات أو المدونة.",
+    "afterSalesTitle": "دعم ما بعد البيع",
+    "afterSalesDescription": "اطّلع على معلومات الإرجاع والضمان وخدمات ما بعد البيع.",
+    "afterSalesAction": "عرض التفاصيل",
+    "contactSupportPrompt": "هل لديك أسئلة حول الشراء؟ تواصل معنا.",
+    "contactSupportAction": "تواصل مع الدعم",
+    "quickLinks": {
+      "warrantyTitle": "سياسة الضمان",
+      "companyTitle": "من نحن",
+      "wheelBuildingTitle": "تجميع العجلات وفحص الجودة",
+      "spokeCalculatorTitle": "حاسبة طول الأسلاك",
+      "viewAction": "عرض",
+      "calculateAction": "احسب"
+    },
+    "options": {
+      "products": "المنتجات",
+      "faq": "الأسئلة الشائعة",
+      "pages": "الصفحات",
+      "blog": "المدونة",
+      "productsDescription": "تصفّح الفئات أو صفِّ حسب المقاس ونمط القيادة والتوافق.",
+      "faqDescription": "اعثر على إجابات للأسئلة الشائعة.",
+      "pagesDescription": "ابحث عن الصفحات حسب العنوان أو الكلمة المفتاحية أو الرابط.",
+      "blogDescription": "تصفّح مقالات المدونة وموضوعاتها."
+    }
+  }
+}

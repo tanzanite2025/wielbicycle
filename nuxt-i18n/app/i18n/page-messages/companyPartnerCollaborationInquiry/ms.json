@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Pembuatan OEM/ODM untuk jenama"
+    },
+    "dealerBuilder": {
+      "title": "Pemborongan untuk kedai basikal dan pembina roda"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Pasukan lumba dan duta jenama"
+    },
+    "inquiryForm": {
+      "eyebrow": "Perkongsian global",
+      "title": "Beritahu kami tentang projek anda",
+      "description": "Kongsikan secara ringkas keperluan kerjasama anda.",
+      "partnershipType": "Saluran perkongsian",
+      "businessType": "saya seorang",
+      "organization": "Syarikat atau organisasi",
+      "name": "Nama kenalan",
+      "email": "Alamat e-mel",
+      "whatsapp": "Nombor WhatsApp (pilihan)",
+      "wechat": "ID atau telefon WeChat (pilihan)",
+      "message": "Butiran dan keperluan projek",
+      "responseTime": "Kami akan membalas dalam masa 48 jam.",
+      "cancel": "Batal",
+      "submit": "Hantar",
+      "sending": "Menghantar...",
+      "submitFailed": "Kami tidak dapat menghantar pertanyaan anda. Sila semak sambungan anda dan cuba lagi.",
+      "submitSuccess": "Terima kasih atas pertanyaan anda. Kami akan membalas dalam masa 48 jam.",
+      "businessTypes": {
+        "brand": "Jenama basikal",
+        "bikeShop": "Kedai basikal atau peniaga",
+        "wheelBuilder": "Pembina roda bebas",
+        "team": "Pasukan atau kelab berbasikal",
+        "rider": "Penunggang individu",
+        "other": "Lain-lain"
+      }
+    }
+  }
+}

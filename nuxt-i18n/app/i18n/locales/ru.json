@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "Боковая панель аккаунта",
+    "addresses": {
+      "eyebrow": "Детали доставки",
+      "title": "Адрес",
+      "boundary": "Это изменяет текущий адрес доставки при оформлении заказа. Адресная книга постоянной учетной записи должна позже подключиться к одному серверному источнику.",
+      "saveToCheckout": "Используйте для оформления заказа",
+      "saved": "Адрес доставки при оформлении заказа обновлен.",
+      "fields": {
+        "name": "Имя",
+        "phone": "Телефон",
+        "address": "Адрес",
+        "city": "Город",
+        "state": "Штат / область",
+        "zip": "Почтовый индекс",
+        "country": "Страна",
+        "selectStateProvince": "Выберите штат / область",
+        "selectCountryFirst": "Сначала выберите страну",
+        "selectCountry": "Выберите страну"
+      }
+    },
+    "cart": {
+      "eyebrow": "Готов заплатить",
+      "title": "Корзина"
+    },
+    "actions": {
+      "goShop": "Перейти в магазин",
+      "refresh": "Обновить",
+      "retry": "Повторить попытку"
+    },
+    "loginPrompt": {
+      "featuresLabel": "Функции аккаунта"
+    },
+    "features": {
+      "points": {
+        "title": "Очки",
+        "desc": "Уровень членства и баланс баллов"
+      },
+      "wishlist": {
+        "title": "Список желаний",
+        "desc": "Сохраненные товары и быстрое добавление в корзину"
+      },
+      "cart": {
+        "title": "Корзина",
+        "desc": "Просматривайте продукты и оформляйте заказ быстрее"
+      },
+      "addresses": {
+        "title": "Адреса",
+        "desc": "Подготовьте детали доставки для оформления заказа"
+      }
+    },
+    "points": {
+      "currentLevel": "Текущий уровень",
+      "progress": "Прогресс",
+      "viewFull": "Полный членский центр",
+      "unit": "баллов",
+      "progressAriaLabel": "Прогресс уровня участника",
+      "discountRate": "Скидка"
+    },
+    "kicker": "Центр учетных записей",
+    "guestTitle": "Войдите, чтобы продолжить",
+    "memberSubtitle": "Здесь сгруппированы баллы, список желаний, информация о корзине и оформлении заказа.",
+    "guestSubtitle": "Этот пункт Dock открывает ваш личный кабинет.",
+    "summary": {
+      "ariaLabel": "Сводка по аккаунту",
+      "saved": "Сохранено",
+      "cart": "Корзина"
+    },
+    "tabs": {
+      "ariaLabel": "Разделы аккаунта",
+      "referral": "Приведи друга"
+    },
+    "memberTitle": "Мой аккаунт",
+    "referral": {
+      "loading": "Загрузка вашего справочного центра...",
+      "kicker": "Приведи друга",
+      "title": "Поделитесь своим реферальным кодом",
+      "description": "Поделитесь своим уникальным кодом с друзьями. Регистрационные баллы добавляются к обычному балансу баллов нового аккаунта.",
+      "yourCode": "Ваш реферальный код",
+      "codeGeneratedNote": "Ваш уникальный реферальный код генерируется автоматически для этой учетной записи. Регистрационные баллы добавляются к вашему обычному балансу баллов и отдельно не отслеживаются.",
+      "copy": "Скопировать реферальную ссылку",
+      "share": "Пригласить друга",
+      "invitationLink": "Ваша ссылка-приглашение",
+      "copyFailed": "Выберите и скопируйте ссылку-приглашение выше, чтобы отправить ее другу.",
+      "copied": "Реферальная ссылка скопирована.",
+      "invited": "Приглашенный",
+      "successful": "Успешный",
+      "pendingPoints": "Ожидаемое вознаграждение реферала",
+      "settledPoints": "Установленное вознаграждение реферала",
+      "registrationPointsRule": "Баллы {points} зачисляются на новый счет сразу при регистрации и остаются обычными баллами.",
+      "ruleSummary": "Получите {points} баллов после доставки заказа и окончания периода ожидания в {days} дней.",
+      "ruleFallback": "Награды соответствуют текущим правилам реферальной программы.",
+      "historyKicker": "Деятельность",
+      "historyTitle": "История рефералов",
+      "empty": "Здесь появится ваш первый реферал.",
+      "newCustomer": "Новый клиент",
+      "disabledTitle": "Справочный центр приостановлен",
+      "disabledDescription": "Эта программа сейчас недоступна. Ваш счет и баллы остаются неизменными.",
+      "signInTitle": "Войдите, чтобы просмотреть свой реферальный код",
+      "signInDescription": "Ваш реферальный код и ссылка для обмена будут доступны после входа в систему.",
+      "signIn": "Войти",
+      "loadFailed": "Не удалось загрузить реферальные данные.",
+      "awaitingOrder": "Жду первого заказа",
+      "status": {
+        "pending": "Ожидается",
+        "ordered": "Заказ оплачен",
+        "vesting": "Охлаждение",
+        "settled": "Поселенный",
+        "expired": "Срок действия истек",
+        "revoked": "Отозван",
+        "reversed": "Перевернутый"
+      },
+      "summaryLabel": "Сводка по приглашениям"
+    },
+    "wishlist": {
+      "eyebrow": "Сохраненные продукты",
+      "title": "Список желаний",
+      "addAll": "Добавить все",
+      "addToCart": "В корзину",
+      "missingProduct": "Для этого сохраненного продукта необходимы данные о нем, прежде чем добавлять его в корзину.",
+      "added": "Добавлено в корзину",
+      "addedAll": "Товары из списка желаний добавлены в корзину"
+    },
+    "orders": {
+      "eyebrow": "История покупок",
+      "title": "Мои заказы",
+      "loading": "Загрузка заказов...",
+      "emptyTitle": "Заказов пока нет",
+      "emptyDescription": "Завершенные покупки будут отображаться здесь с информацией о доставке.",
+      "item": "предмет",
+      "items": "предметы",
+      "loadingDetail": "Загрузка деталей заказа...",
+      "shippingAddress": "Адрес доставки",
+      "delivery": "Доставка",
+      "product": "Продукт",
+      "tracking": "Отслеживание",
+      "loadingTracking": "Загрузка...",
+      "viewTracking": "Просмотр обновлений",
+      "trackingUpdate": "Обновление отслеживания",
+      "afterSales": "Послепродажная поддержка",
+      "loadingAfterSales": "Загрузка...",
+      "refreshAfterSales": "Обновить",
+      "resolution": "Разрешение",
+      "returnTracking": "Отслеживание возврата",
+      "afterSalesItem": "Товар",
+      "quantity": "Количество",
+      "reason": "Причина",
+      "description": "Описание",
+      "submitting": "Отправка...",
+      "submitRequest": "Отправить запрос",
+      "cancelling": "Отмена...",
+      "cancel": "Отменить заказ",
+      "previous": "Предыдущая страница",
+      "next": "Следующая страница",
+      "loadFailed": "Не удалось загрузить заказы.",
+      "detailFailed": "Не удалось загрузить данные заказа.",
+      "afterSalesLoadFailed": "Не удалось загрузить запросы послепродажного обслуживания.",
+      "afterSalesSubmitFailed": "Не удалось отправить запрос на послепродажное обслуживание.",
+      "trackingFailed": "Обновления отслеживания пока недоступны.",
+      "cancelConfirm": "Отменить этот заказ?",
+      "cancelFailed": "Этот заказ не может быть отменен.",
+      "status": {
+        "pending": "Ожидается"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "Регистрация",
+    "loginTitle": "Войти",
+    "username": "Имя пользователя",
+    "email": "Электронная почта",
+    "password": "Пароль",
+    "registering": "Регистрация...",
+    "loggingIn": "Вход...",
+    "alreadyHaveAccount": "Уже есть аккаунт?",
+    "dontHaveAccount": "Нет аккаунта?",
+    "usernameOrEmail": "Имя пользователя или электронная почта",
+    "rememberMe": "Remember me",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "Мы серьезно относимся к вашей конфиденциальности. Все соединения зашифрованы, и ваши данные остаются вашими.",
+    "intro": {
+      "login": "Добро пожаловать обратно! Выберите способ входа:",
+      "register": "Создайте учетную запись за считанные секунды:"
+    },
+    "divider": {
+      "email": "или по электронной почте"
+    },
+    "fields": {
+      "username": "Имя пользователя",
+      "email": "электронная почта",
+      "password": "Пароль",
+      "referralCode": "Реферальный код (необязательно)",
+      "referralCodePlaceholder": "Введите реферальный код друга",
+      "referralCodeHint": "Код применяется при входе в систему после регистрации.",
+      "rememberMe": "Запомни меня"
+    },
+    "actions": {
+      "close": "Закрыть диалоговое окно входа",
+      "signIn": "Войти",
+      "signUp": "Зарегистрироваться",
+      "signingIn": "Вход в систему...",
+      "signingUp": "Регистрация...",
+      "continueWithGoogle": "Продолжить с Google"
+    },
+    "switch": {
+      "noAccount": "У вас нет учетной записи?",
+      "hasAccount": "У вас уже есть аккаунт?",
+      "signUpHere": "Зарегистрируйтесь здесь",
+      "signInHere": "Войдите здесь"
+    },
+    "completion": {
+      "loginTitle": "Вошёл в систему",
+      "loginMessage": "Данные вашего аккаунта синхронизированы. Нажмите ниже, чтобы продолжить.",
+      "googleLoginMessage": "В вашу учетную запись Google выполнен вход, и ваши данные синхронизированы.",
+      "loginCta": "ОК, вернись",
+      "registerTitle": "Аккаунт создан",
+      "registerMessage": "Ваша учетная запись создана. Нажмите ниже, чтобы войти и вернуться.",
+      "registerCta": "Войдите сейчас"
+    },
+    "validation": {
+      "invalidEmail": "Пожалуйста, введите действительный адрес электронной почты.",
+      "passwordMin": "Пароль должен быть не менее 8 символов.",
+      "passwordUppercase": "Пароль должен содержать хотя бы одну заглавную букву."
+    },
+    "errors": {
+      "loginFailed": "Не удалось войти в систему. Пожалуйста, попробуйте еще раз.",
+      "registrationFailed": "Регистрация не удалась. Пожалуйста, попробуйте еще раз.",
+      "googleLoginFailed": "Не удалось войти в Google. Пожалуйста, попробуйте еще раз.",
+      "googleInitFailed": "Не удалось начать вход в Google. Пожалуйста, попробуйте еще раз."
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "Все",
+      "news": "Новости",
+      "wheelsbuild": "Сборка колёс"
+    },
+    "pages": {
+      "all": {
+        "title": "Блог",
+        "intro": "Новости, объявления и полезные статьи.",
+        "metaTitle": "Блог"
+      },
+      "news": {
+        "title": "Новости",
+        "intro": "Обновления товаров, объявления и краткие руководства.",
+        "metaTitle": "Блог · Новости"
+      },
+      "wheelsbuild": {
+        "title": "Сборка колёс",
+        "intro": "Процесс сборки, проверки и практические советы.",
+        "metaTitle": "Блог · Сборка колёс"
+      },
+      "detail": {
+        "metaTitle": "Блог",
+        "metaDescription": "Читайте последнюю статью."
+      }
+    },
+    "actions": {
+      "readMore": "Читать далее",
+      "openArticle": "Открыть статью"
+    },
+    "empty": "Статей пока нет.",
+    "notFound": "Статья не найдена.",
+    "availableInOtherLanguages": "Доступно на других языках",
+    "categoryAriaLabel": "Категории блога"
+  },
+  "breadcrumbs": {
+    "home": "Главная",
+    "guides": "Руководства",
+    "blog": "Блог",
+    "pageSections": "Разделы страницы",
+    "label": "Навигационная цепочка",
+    "siteSections": "Разделы сайта"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "Корзина",
+    "title": "Корзина",
+    "closeAriaLabel": "Закрыть корзину",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "Добавить в избранное",
+      "remove": "Удалить",
+      "continueShopping": "Продолжить покупки",
+      "checkout": "Перейти к оформлению"
+    },
+    "empty": {
+      "title": "Ваша корзина пуста",
+      "description": "Добавьте несколько товаров, чтобы начать!"
+    },
+    "summary": {
+      "subtotal": "Промежуточный итог",
+      "shipping": "Доставка",
+      "calculatedAtCheckout": "Рассчитывается при оформлении",
+      "tax": "Налог",
+      "estimatedTotal": "Ориентировочный итог",
+      "finalShippingNote": "Окончательная стоимость доставки рассчитывается backend после выбора пункта назначения."
+    },
+    "loading": "Загрузка корзины..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "Закрыть чат",
+      "collapse": "Свернуть панель чата",
+      "expand": "Развернуть панель чата",
+      "closeHistory": "Закрыть историю просмотров",
+      "backToWelcome": "Вернуться к приветствию",
+      "switchToChat": "Переключиться в чат",
+      "contactViaWhatsApp": "Связаться через WhatsApp",
+      "whatsapp": "WhatsApp",
+      "email": "электронная почта"
+    },
+    "attachments": {
+      "title": "Добавить в чат",
+      "open": "Добавить вложение или ссылку",
+      "photoLibrary": "Отправить изображение телефона",
+      "camera": "Сфотографироваться",
+      "order": "Отправить заказ",
+      "product": "Отправить товар"
+    },
+    "productPicker": {
+      "title": "Выберите продукт",
+      "description": "Найдите товар и добавьте его в сообщение.",
+      "placeholder": "Поиск продуктов...",
+      "search": "Поиск",
+      "searching": "Поиск...",
+      "clear": "Очистить поиск",
+      "collapse": "Закрыть выбор продуктов",
+      "empty": "Введите название продукта, артикул или ключевое слово для поиска.",
+      "noResults": "Товары не найдены.",
+      "error": "Поиск продукта не удался. Пожалуйста, попробуйте еще раз.",
+      "send": "Отправить товар",
+      "select": "Выберите продукт"
+    },
+    "productDraft": {
+      "selected": "Выбранный продукт",
+      "remove": "Удалить выбранный продукт"
+    },
+    "fallback": {
+      "agent": "Специалист поддержки",
+      "customer": "Клиент",
+      "unknown": "Неизвестно"
+    },
+    "history": {
+      "title": "История просмотра"
+    },
+    "welcome": {
+      "logoAlt": "чат поддержки клиентов",
+      "title": "Привет!",
+      "description": "Общайтесь с нашей командой, отслеживайте свои заказы или находите ответы в нашем разделе часто задаваемых вопросов.",
+      "onlineTeam": "Служба онлайн-поддержки",
+      "onlineSummary": "{count} {agentLabel} онлайн · Наша команда обычно отвечает в течение нескольких минут.",
+      "agentSingular": "специалист поддержки",
+      "agentPlural": "специалисты поддержки",
+      "startCta": "Старт — Чат, Заказы и FAQ",
+      "continueCta": "Продолжить — Чат, Заказы и Часто задаваемые вопросы"
+    },
+    "agentSelector": {
+      "online": "Онлайн",
+      "descriptions": {
+        "tech": "Совместимость, характеристики, настройка и устранение неполадок",
+        "afterSales": "Отслеживание заказов, гарантия, возврат и помощь после покупки.",
+        "sales": "Предпродажные вопросы, цены и предложения",
+        "default": "Поговорите с нашей командой для получения помощи и рекомендаций"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "Онлайн",
+        "busy": "Занят",
+        "away": "Нет на месте",
+        "offline": "Не в сети"
+      },
+      "conversations": "Разговоры",
+      "emptyConversations": "Пока нет разговоров",
+      "noMessages": "Нет сообщений",
+      "refreshConversations": "Обновить беседы",
+      "backToList": "Вернуться к списку разговоров",
+      "messagePlaceholder": "Введите сообщение...",
+      "justNow": "только что"
+    },
+    "tabs": {
+      "chat": "Чат",
+      "products": "Продукты",
+      "orders": "Заказы",
+      "test": "Отчёт об испытании",
+      "tire": "Шина",
+      "faq": "Часто задаваемые вопросы",
+      "warranty": "Гарантия",
+      "member": "Член",
+      "calculator": "Калькулятор"
+    },
+    "orders": {
+      "madeToOrder": "Сделано на заказ",
+      "stock": "В наличии",
+      "mixed": "Смешанное исполнение",
+      "production": "Производство",
+      "productionStatus": {
+        "notApplicable": "Не применимо",
+        "notStarted": "Ожидание производства",
+        "started": "В производстве",
+        "completed": "Производство завершено",
+        "cancelled": "Производство отменено"
+      },
+      "productionStartedAt": "Начало производства",
+      "productionCompletedAt": "Производство завершено",
+      "signatureRequired": "Подпись обязательна при доставке",
+      "items": "предметы",
+      "item": "предмет",
+      "loading": "Загрузка заказов...",
+      "empty": "Заказов пока нет",
+      "confirm": "Подтвердить заказ через службу поддержки"
+    },
+    "transfer": {
+      "title": "Перевести разговор",
+      "targetAgentLabel": "Целевой агент *",
+      "targetAgentPlaceholder": "Выберите агента",
+      "noteLabel": "Примечание о переводе (необязательно)",
+      "notePlaceholder": "Например: клиенту нужна техническая поддержка...",
+      "cancel": "Отмена",
+      "transferring": "Перенос...",
+      "confirm": "Подтвердить перевод",
+      "alertSelectAgent": "Выберите агента, которому нужно передать этот разговор.",
+      "alertCurrentAgent": "Вы не можете передать разговор текущему агенту.",
+      "alertSuccess": "Диалог передан сотруднику {agent}.",
+      "alertFailed": "Перенос не удался.",
+      "alertRetry": "Перенос не удался. Пожалуйста, повторите попытку позже.",
+      "requestFailed": "Запрос на перенос не выполнен"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "Сейчас не удаётся рассчитать налог для этого адреса. Повторите попытку позже или обратитесь в службу поддержки."
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "Выберите штат или провинцию"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "Открыть в браузере телефона",
+      "description": "Если не удаётся войти или оформить заказ, откройте эту страницу в браузере телефона через меню приложения или скопируйте ссылку ниже.",
+      "linkLabel": "Ссылка на текущую страницу",
+      "copyLink": "Копировать ссылку",
+      "copied": "Ссылка скопирована",
+      "copyFailed": "Не удалось скопировать автоматически. Выделите ссылку выше и скопируйте её вручную.",
+      "dismiss": "Закрыть сообщение браузера"
+    },
+    "close": "Close",
+    "share": "Поделиться",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Загрузка...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "Ссылки на соцсети"
+  },
+  "company": {
+    "nav": {
+      "about": "О нас",
+      "aboutPage": "О компании",
+      "ourStory": "Наша история",
+      "globalPartners": "Международные партнёры",
+      "oemOdm": "Производство OEM и ODM",
+      "certificates": "Сертификаты",
+      "membershipPoints": "Участие и баллы",
+      "pictureWarehouse": "Фотогалерея",
+      "contact": "Связаться с нами",
+      "aboutWebsite": "Я и этот сайт"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "Личный кабинет",
+    "openSidebar": "Открыть боковую панель",
+    "menu": "Меню",
+    "chat": "Чат",
+    "quickBuy": "Быстрая покупка",
+    "quick": "Быстро",
+    "openCart": "Открыть корзину",
+    "cart": "Корзина",
+    "openWishlist": "Открыть избранное",
+    "saved": "Сохранено"
+  },
+  "faq": {
+    "title": "Часто задаваемые вопросы",
+    "subtitle": "Найдите ответы на распространенные вопросы о наших продуктах и сервисе",
+    "ui": {
+      "quickAnswers": "Краткие ответы на частые вопросы",
+      "all": "Все",
+      "viewAll": "Смотреть все FAQ",
+      "emptySection": "Для этого раздела FAQ пока нет.",
+      "pageIntro": "Просмотрите частые вопросы и краткие ответы о заказах, продуктах и сервисе.",
+      "searchPlaceholder": "Поиск по FAQ...",
+      "viewMoreContent": "Показать больше",
+      "noResults": "FAQ по запросу «{query}» не найдены",
+      "loadingAnswers": "Загрузка ответов",
+      "illustrationAlt": "Иллюстрация FAQ",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "Открыть исходную страницу",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "Не удалось загрузить ответы. Попробуйте ещё раз.",
+      "showingSavedAnswers": "Не удалось обновить ответы. Показаны последние загруженные ответы."
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "Помогите нам улучшить эту страницу и инструменты, которыми вы пользуетесь каждый день.",
+    "empty": "Для этой страницы пока нет отзывов.",
+    "formIntro": "Поделитесь мнением или сообщите о проблеме на этой странице.",
+    "messageLabel": "Сообщение",
+    "messagePlaceholder": "Расскажите, что вам понравилось или что пошло не так…",
+    "optionalName": "Ваше имя (необязательно)",
+    "namePlaceholder": "Введите имя (необязательно)",
+    "optionalEmail": "Электронная почта (необязательно, не публикуется)",
+    "emailPlaceholder": "Используется только для связи и никогда не публикуется.",
+    "submit": "Отправить отзыв",
+    "loading": "Загрузка отзывов…",
+    "loginRequired": "Войдите, чтобы оставить отзыв.",
+    "loginCta": "Войти или создать аккаунт",
+    "liveChatCta": "Открыть чат",
+    "searchLabel": "Поиск отзывов",
+    "searchPlaceholder": "Введите текст, чтобы отфильтровать комментарии на этой странице…",
+    "anonymous": "Участник",
+    "submitting": "Отправка…",
+    "defaultTitle": "Поделитесь отзывом",
+    "storeReply": "Ответ магазина",
+    "required": "Введите отзыв перед отправкой.",
+    "submitFailed": "Не удалось отправить отзыв. Попробуйте ещё раз.",
+    "pendingMessage": "Отправлено. Отзыв появится после проверки.",
+    "checkingEligibility": "Проверка статуса входа…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "Расширенные фильтры",
+    "priceRange": "Диапазон цен",
+    "stockStatus": "Статус наличия",
+    "sortBy": "Сортировать по",
+    "rating": "Рейтинг",
+    "inStock": "В наличии",
+    "preOrder": "Предзаказ",
+    "andUp": "и выше",
+    "reset": "Сбросить фильтры",
+    "sort": {
+      "newest": "Новинки",
+      "priceLowToHigh": "Цена: По возрастанию",
+      "priceHighToLow": "Цена: По убыванию",
+      "popular": "Популярные",
+      "rating": "Лучший рейтинг"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "Категории",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "Проверить совместимость"
+    },
+    "dialog": {
+      "eyebrow": "Каталог совместимости",
+      "title": "Найти раму или вилку",
+      "close": "Закрыть",
+      "tabListLabel": "Разделы каталога совместимости"
+    },
+    "tabs": {
+      "frame": "Совместимость рамы",
+      "fork": "Совместимость вилки",
+      "wheelset": "Подбор колёс"
+    },
+    "search": {
+      "label": "Поиск",
+      "placeholder": "Поиск по бренду или модели",
+      "yearLabel": "Год модели",
+      "yearPlaceholder": "например, 2024",
+      "submit": "Найти",
+      "clear": "Очистить",
+      "searching": "Поиск..."
+    },
+    "states": {
+      "initial": "Введите бренд, модель или год для поиска в каталоге.",
+      "empty": "Подходящие записи не найдены.",
+      "unavailable": "Данные о совместимости временно недоступны. Повторите попытку.",
+      "noAxleInterfaceStandards": "Стандарты интерфейса оси не указаны."
+    },
+    "entry": {
+      "series": "Серия",
+      "generation": "Поколение",
+      "market": "Рынок",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "Год не указан",
+      "allYears": "Все годы",
+      "axleInterfaceStandards": "Стандарты интерфейса оси",
+      "wheelSize": "Размер колеса"
+    },
+    "pagination": {
+      "label": "Результаты совместимости",
+      "previous": "Предыдущая страница",
+      "next": "Следующая страница",
+      "page": "Страница {page} из {totalPages}"
+    },
+    "axleInterface": {
+      "position": "Положение",
+      "axleType": "Тип оси",
+      "millimetres": "мм",
+      "positions": {
+        "front": "Передняя",
+        "rear": "Задняя"
+      },
+      "axleTypes": {
+        "quickRelease": "Эксцентрик",
+        "thruAxle": "Сквозная ось",
+        "boltOn": "Болтовое крепление",
+        "other": "Другое"
+      },
+      "hubOverLocknutDimension": "Монтажная ширина"
+    },
+    "wheelset": {
+      "refineSearch": "Найдено слишком много моделей. Уточните марку или модель.",
+      "noModelOptions": "Подходящая пара рамы и вилки не найдена.",
+      "missingBikeFrame": "Не нашли раму своего велосипеда?",
+      "modelLabel": "Модель велосипеда и модельный год",
+      "selectModel": "Выберите модель",
+      "scopeNotice": "Результаты сравнивают только записанные обозначения размеров переднего и заднего колеса и интерфейсы осей. Тормоза, зазор для покрышки и другие условия совместимости не проверяются.",
+      "searchMinimumLength": "Введите не менее двух символов, чтобы отфильтровать модели.",
+      "incompleteModelOption": "Характеристики заполнены не полностью. Эта модель пока не может фильтровать колёса."
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "Технологии",
+      "products": "Товары",
+      "support": "Поддержка",
+      "company": "Компания",
+      "resources": "Материалы",
+      "siteOverview": "О сайте",
+      "policies": "Правила"
+    },
+    "links": {
+      "shop": "Магазин",
+      "aboutTools": "Об инструментах",
+      "tireSizeCharts": "Руководство по покрышкам",
+      "blog": "Блог",
+      "technicalDocs": "Техническая документация",
+      "wheelsetBuyersGuide": "Руководство по колёсам",
+      "about": "О нас",
+      "aboutUs": "О нас",
+      "contact": "Связаться с нами",
+      "contactUs": "Связаться с нами",
+      "ourStory": "Наша история",
+      "globalPartners": "Международные партнёры",
+      "oemOdm": "Производство OEM и ODM",
+      "certificates": "Сертификаты",
+      "membershipPoints": "Участие и баллы",
+      "pictureWarehouse": "Фотогалерея",
+      "meThisWebsite": "Я и этот сайт",
+      "whyThisName": "Почему такое название",
+      "workbenchFeed": "Новости мастерской"
+    },
+    "brand": {
+      "line1": "Бренд компании Top Sports Co., Limited.",
+      "line2": "Офис 1602, 16-й этаж, Lucky Centre,",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "Гонконг.",
+      "hkLabel": "Гонконг:",
+      "xmLabel": "Сямынь:"
+    },
+    "support": {
+      "allFaqs": "Частые вопросы",
+      "payment": "Оплата",
+      "afterSales": "Послепродажное обслуживание",
+      "warranty": "Гарантия",
+      "productFeedback": "Отзывы о товарах",
+      "spokecalculator": "Калькулятор спиц"
+    },
+    "subscription": {
+      "label": "Подпишитесь на новости о товарах и блоге",
+      "placeholder": "Введите адрес электронной почты",
+      "emailLabel": "Электронная почта",
+      "button": "Подписаться",
+      "loading": "Оформление подписки…",
+      "success": "Подписка оформлена. Подтвердите её в письме на вашей почте.",
+      "invalidEmail": "Введите действительный адрес электронной почты.",
+      "failed": "Не удалось оформить подписку. Повторите попытку позже.",
+      "verificationUnavailable": "Проверка недоступна. Повторите попытку позже.",
+      "verificationFailed": "Проверка не пройдена. Повторите попытку.",
+      "verificationExpired": "Срок действия проверки истёк. Повторите попытку."
+    },
+    "accessibility": {
+      "navigation": "Навигация внизу страницы",
+      "scrollLeft": "Прокрутить нижнюю навигацию влево",
+      "scrollRight": "Прокрутить нижнюю навигацию вправо",
+      "paymentMethods": "Принимаемые способы оплаты",
+      "sslSecure": "Безопасное SSL-соединение",
+      "cardPayment": "Оплата картой"
+    },
+    "categories": {
+      "wheelset": "Флагманские продукты",
+      "wheelComponents": "Компоненты и аксессуары",
+      "tire": "Покрышки",
+      "spokeRepairKits": "Ремкомплекты спиц",
+      "carbonRim": "Карбоновые обода"
+    },
+    "securityNotice": "Все страницы используют HTTPS с шифрованием SSL. Платежи обрабатываются безопасно; данные карт не сохраняются."
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "Загрузка меню…",
+      "loadFailed": "Не удалось загрузить меню. Повторите попытку."
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "Основная навигация на мобильных устройствах",
+      "previousCategories": "Предыдущие категории",
+      "nextCategories": "Следующие категории",
+      "sections": {
+        "products": "Магазин",
+        "technology": "Технологии",
+        "resources": "Материалы",
+        "support": "Поддержка",
+        "company": "Компания",
+        "guides": "Руководства"
+      }
+    },
+    "searchHint": {
+      "title": "Поиск товаров и FAQ",
+      "body": "Нажмите, чтобы искать товары, FAQ и многое другое."
+    },
+    "languagePicker": {
+      "title": "Язык",
+      "trigger": "Сменить язык",
+      "close": "Закрыть выбор языка",
+      "optionsLabel": "Выберите язык"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "Навигация по поиску контента",
+      "optionsLabel": "Выберите раздел",
+      "trigger": "Открыть варианты поиска",
+      "triggerBody": "Выберите товары, частые вопросы, страницы или блог.",
+      "afterSalesTitle": "Послепродажная поддержка",
+      "afterSalesDescription": "Информация о возврате, гарантии и послепродажном обслуживании.",
+      "afterSalesAction": "Подробнее",
+      "contactSupportPrompt": "Есть вопросы о покупке? Свяжитесь с нами.",
+      "contactSupportAction": "Связаться с поддержкой",
+      "quickLinks": {
+        "warrantyTitle": "Гарантийная политика",
+        "companyTitle": "О компании",
+        "wheelBuildingTitle": "Сборка и контроль качества колёс",
+        "spokeCalculatorTitle": "Калькулятор длины спиц",
+        "viewAction": "Подробнее",
+        "calculateAction": "Рассчитать"
+      },
+      "options": {
+        "products": "Товары",
+        "faq": "Частые вопросы",
+        "pages": "Страницы",
+        "blog": "Блог",
+        "productsDescription": "Просматривайте категории или фильтруйте по размеру, стилю катания и совместимости.",
+        "faqDescription": "Найдите ответы на частые вопросы.",
+        "pagesDescription": "Ищите страницы по заголовку, ключевому слову или URL.",
+        "blogDescription": "Читайте статьи и изучайте темы блога."
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "Магазин",
+      "items": {
+        "0": {
+          "label": "Категория A"
+        },
+        "1": {
+          "label": "Категория B"
+        },
+        "2": {
+          "label": "Категория C"
+        }
+      }
+    },
+    "support": {
+      "label": "Поддержка",
+      "items": {
+        "0": {
+          "label": "Часто задаваемые вопросы"
+        },
+        "1": {
+          "label": "Связаться с нами"
+        },
+        "2": {
+          "label": "Гарантия"
+        }
+      }
+    },
+    "about": {
+      "label": "О Нас",
+      "items": {
+        "0": {
+          "label": "Наша История"
+        },
+        "1": {
+          "label": "Команда"
+        },
+        "2": {
+          "label": "Карьера"
+        }
+      }
+    },
+    "member": {
+      "label": "Участник",
+      "items": {
+        "0": {
+          "label": "Планы членства"
+        },
+        "1": {
+          "label": "Баллы и Награды"
+        },
+        "2": {
+          "label": "Эксклюзивные Предложения"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "guideTabs": {
+      "tireFrameClearance": "Зазор между покрышкой и рамой",
+      "schwalbeCircumference": "Окружность покрышек Schwalbe",
+      "tubeless": "Бескамерные покрышки и монтаж",
+      "overview": "Обзор перед покупкой",
+      "safetyInstructions": "Инструкции по безопасности",
+      "sampleAssembly": "Сборка колёс на заказ",
+      "appearanceLogo": "Внешний вид и логотипы"
+    }
+  },
+  "policyTabs": {
+    "cookie": "Политика использования файлов cookie",
+    "privacy": "Политика конфиденциальности",
+    "refundCancellation": "Возврат средств и отмена заказа",
+    "terms": "Условия использования"
+  },
+  "privacy": {
+    "button": "Заявление о конфиденциальности",
+    "title": "Заявление о конфиденциальности"
+  },
+  "privateOrderAttachments": {
+    "attachment": "Вложение",
+    "closePreview": "Закрыть предпросмотр",
+    "download": "Скачать",
+    "downloadFailed": "Не удалось скачать это вложение. Обновите страницу и повторите попытку.",
+    "downloadToView": "Скачайте файл, чтобы просмотреть его.",
+    "image": "Изображение",
+    "loading": "Загрузка…",
+    "readFailed": "Не удалось открыть это вложение. Обновите страницу и повторите попытку.",
+    "shipmentImage": "Фото отправления",
+    "video": "Видео"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "Информация о товаре",
+    "tabListLabel": "Разделы информации о товаре",
+    "tabs": {
+      "details": "Описание",
+      "afterSales": "Послепродажное обслуживание",
+      "packaging": "Упаковка",
+      "productShippingInfo": "Доставка"
+    },
+    "empty": {
+      "details": "Описание товара пока не добавлено.",
+      "afterSales": "Информация о послепродажном обслуживании пока не добавлена.",
+      "packaging": "Информация об упаковке пока не добавлена.",
+      "productShippingInfo": "Информация о доставке пока не добавлена."
+    }
+  },
+  "productReviews": {
+    "eyebrow": "Отзывы клиентов",
+    "title": "Оценки и отзывы",
+    "summaryLabel": "{rating} из 5 на основе {count} отзывов",
+    "reviewCount": "{count} отзывов",
+    "loading": "Загрузка отзывов...",
+    "loadError": "Не удалось загрузить отзывы.",
+    "retry": "Повторить",
+    "empty": "Отзывов пока нет.",
+    "ratingLabel": "{rating} из 5 звёзд",
+    "imageAlt": "Изображение из отзыва клиента",
+    "verifiedPurchase": "Покупка подтверждена",
+    "helpfulCount": "Полезно для {count}",
+    "storeReply": "Ответ магазина",
+    "loadingMore": "Загрузка ещё...",
+    "loadMore": "Загрузить ещё отзывы"
+  },
+  "products": {
+    "searchResults": "Результаты поиска",
+    "searchFor": "Поиск",
+    "allProducts": "Все товары",
+    "loading": "Загрузка...",
+    "noResults": "Товары не найдены",
+    "tryAdjustFilters": "Попробуйте изменить фильтры",
+    "loadMore": "Загрузить ещё",
+    "items": "шт",
+    "nav": {
+      "shop": "Магазин",
+      "aboutTools": "Об инструментах",
+      "tireSizeCharts": "Руководство по покрышкам",
+      "blog": "Блог",
+      "technicalDocs": "Техническая документация",
+      "wheelsetBuyersGuide": "Руководство по колёсам",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "Вес для отправки",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "Шаги быстрой покупки",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "Категория",
+      "placeholder": "Искать товары... (Enter или пауза для поиска)"
+    },
+    "placeholder": {
+      "stepTitle": "Шаг {step}",
+      "stepName": "Шаг {step}"
+    },
+    "summary": {
+      "items": "Товары",
+      "weight": "Вес",
+      "price": "Цена"
+    },
+    "actions": {
+      "toCart": "В корзину",
+      "payment": "Оплата",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "Корпус втулки свободного хода",
+      "frontAxle": "Монтажная ширина передней втулки",
+      "rearAxle": "Монтажная ширина задней втулки",
+      "spokeHoleCount": "Количество отверстий для спиц",
+      "drillingPattern": "Схема сверления",
+      "finish": "Отделка"
+    },
+    "allStepsComplete": "Все шаги выполнены.",
+    "editLastStep": "Проверить последний шаг"
+  },
+  "recommendations": {
+    "previous": "Предыдущие рекомендуемые товары",
+    "next": "Следующие рекомендуемые товары",
+    "title": "Рекомендуемые товары",
+    "empty": "Рекомендаций пока нет",
+    "shopTitle": "Рекомендуемые товары",
+    "productDetailTitle": "Вам также может понравиться"
+  },
+  "search": {
+    "placeholder": "Поиск...",
+    "button": "Поиск",
+    "popularTitle": "Популярные запросы",
+    "popularAriaLabel": "Популярные запросы",
+    "recommendedProducts": "Рекомендуемые товары",
+    "recommendedProductsTitle": "Начните с популярных товаров",
+    "recommendedCategoriesTitle": "Выбрать по типу"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "Категории магазина",
+    "children": "Подкатегории",
+    "loading": "Загрузка категорий...",
+    "all": "Все",
+    "productFilter": "Фильтр товаров",
+    "empty": "No shop categories are available yet.",
+    "view": "Смотреть",
+    "item": "подкатегория",
+    "items": "подкатегории"
+  },
+  "shopPage": {
+    "categoryRailLabel": "Навигация по категориям магазина",
+    "products": {
+      "loading": "Загрузка товаров...",
+      "empty": {
+        "title": "Товары пока недоступны.",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "Добавить в список желаний",
+      "view": "Посмотреть"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "Фильтр и ещё",
+    "staticPages": "Страницы",
+    "categories": "Категории товаров",
+    "categoriesPlaceholder": "Дерево категорий товаров (в разработке)",
+    "quickSearch": "Быстрый поиск",
+    "productSearch": "Поиск товаров",
+    "searchProductPlaceholder": "Введите название товара...",
+    "searchProducts": "Искать товары",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Фильтр комплектов колёс, ободов и втулок",
+      "description": "Выберите категорию, размер колеса или стиль катания.",
+      "loading": "Загрузка фильтров…",
+      "loadFailed": "Не удалось загрузить фильтры.",
+      "retry": "Повторить",
+      "reset": "Сбросить фильтры",
+      "directSearch": "Искать напрямую",
+      "viewResults": "Искать подходящие товары",
+      "wheelSize": "Размер колеса",
+      "wheelSizeHint": "Выберите одинаковый размер для обоих колёс или задайте переднее и заднее отдельно.",
+      "sameFrontRear": "Одинаковый размер спереди и сзади",
+      "frontWheelSize": "Переднее колесо",
+      "rearWheelSize": "Заднее колесо",
+      "ridingUse": "Стиль катания",
+      "compatibility": "Совместимость",
+      "tubelessSupport": "Совместимость с бескамерной установкой",
+      "tubelessSupported": "Подходит для бескамерной установки",
+      "selected": "Выбрано",
+      "notSure": "Не знаю",
+      "fields": {
+        "frontAxle": "Передняя ось",
+        "rearAxle": "Задняя ось",
+        "brakeInterface": "Тип тормозного крепления",
+        "freehubBody": "Барабан"
+      },
+      "empty": "Для этой категории пока нет доступных фильтров.",
+      "ridingUseLabels": {
+        "allMountain": "Олл-маунтин MTB",
+        "bmx": "BMX",
+        "crossCountry": "Кросс-кантри MTB",
+        "cyclocross": "Велокросс",
+        "dirtJump": "Дёрт-джамп",
+        "downhill": "Даунхилл MTB",
+        "enduro": "Эндуро MTB",
+        "fatBike": "Фэтбайк",
+        "foldingBike": "Складной велосипед",
+        "gravel": "Гравийный велоспорт",
+        "road": "Шоссейный велоспорт",
+        "snow": "Велоспорт по снегу",
+        "touringBikepacking": "Туризм / байкпакинг",
+        "trail": "Трейл MTB",
+        "track": "Трековый велоспорт",
+        "triathlonTimeTrial": "Триатлон / гонка на время",
+        "trials": "Триал",
+        "urbanCommuting": "Городские поездки"
+      },
+      "addWheelSize": "Добавить размер",
+      "wheelsetsCategory": "Комплекты колёс"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "Частые вопросы",
+      "payment": "Оплата",
+      "shipping": "Доставка",
+      "afterSales": "Послепродажное обслуживание",
+      "warranty": "Гарантия",
+      "warrantyCheck": "Проверка гарантии",
+      "productFeedback": "Отзывы о товарах",
+      "spokeCalculator": "Калькулятор спиц",
+      "testReport": "Отчёты об испытаниях"
+    }
+  },
+  "toolsNavigation": {
+    "label": "Инструменты",
+    "overviewLabel": "Обзор инструментов",
+    "eyebrow": "Подбор велосипедных компонентов",
+    "description": "Ищите, фильтруйте и сравнивайте характеристики компонентов. Каждый инструмент содержит пояснения к результатам.",
+    "openTool": "Открыть инструмент",
+    "schwalbeTireSelectorLabel": "Подбор покрышек Schwalbe",
+    "schwalbeTireSelectorDescription": "Поиск и фильтрация каталога шин Schwalbe по модели и размеру с пояснениями по конструкции и характеристикам.",
+    "brandWheelsetSpokeSpecsLabel": "Характеристики спиц и ниппелей колёс",
+    "brandWheelsetSpokeSpecsDescription": "Выберите бренд или найдите модель колеса, чтобы узнать длины спиц, схему спицовки и характеристики ниппелей с примечаниями о ремонтных комплектах.",
+    "spokeLengthCalculatorLabel": "Калькулятор длины спиц",
+    "spokeLengthCalculatorDescription": "Рассчитайте длину спиц переднего и заднего колеса с полным мастером настройки обода, втулки, схемы спицовки, поправок и ниппелей, включая пояснения к измерениям и результатам.",
+    "spokeLacingTopologySimulatorLabel": "Симулятор схем спицовки",
+    "spokeLacingTopologySimulatorDescription": "Просмотр расположения отверстий, схем спицовки, компоновок G3 и 2:1 и геометрии обоих фланцев с пояснениями и ограничениями предварительного просмотра.",
+    "dynamicTirePressureCalculatorLabel": "Калькулятор динамического давления в шинах",
+    "dynamicTirePressureCalculatorDescription": "Посмотрите, как нагрузка, давление, скорость и наклон меняют расчётную площадь контакта и силу в повороте.",
+    "spokeStressReliefMechanicsLabel": "Механика снятия напряжений в спицах из нержавеющей стали",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "Калькулятор длины вентиля камеры",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "Помощник по совместимости барабана и кассеты",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "Калькулятор совместимости ширины покрышки и обода",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "Конвертер маркировки размеров шин",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "register": "Регистрация",
+    "login": "Войти",
+    "logout": "Выйти",
+    "points": "Баллы: {count}",
+    "memberCenter": "Member Center",
+    "closeLogin": "Close Login"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Не знаю"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "Пока нет комплектов колёс, соответствующих этим параметрам совместимости.",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Способ подбора",
+      "questionnaire": "По требованиям",
+      "bikeModel": "По модели велосипеда"
+    },
+    "optionHelp": {
+      "trigger": "Показать подробности о варианте «{option}»"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "Список желаний",
+    "subtitle": "Товары, добавленные в избранное, появятся здесь.",
+    "closeAriaLabel": "Закрыть избранное",
+    "loading": "Загрузка списка желаний...",
+    "productImageAlt": "Изображение товара",
+    "productFallback": "Товар",
+    "empty": {
+      "title": "Список избранного пуст",
+      "description": "Сохраняйте понравившиеся товары, чтобы быстро найти и поделиться ими позже."
+    },
+    "actions": {
+      "shareToChat": "Поделиться в чате",
+      "remove": "Удалить"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "НОВОСТИ МАСТЕРСКОЙ",
+      "title": "Заметки из мастерской",
+      "description": "Практические заметки о сборке, ремонте, измерениях и совместимости прямо из мастерской.",
+      "metaTitle": "Лента мастерской | Заметки из мастерской",
+      "metaDescription": "Практические заметки о сборке, ремонте, измерениях и совместимости прямо из мастерской."
+    },
+    "states": {
+      "unavailable": "Заметки из мастерской временно недоступны.",
+      "loading": "Загрузка заметок из мастерской...",
+      "empty": "Заметок из мастерской пока нет.",
+      "upToDate": "Вы просмотрели все обновления."
+    },
+    "actions": {
+      "retry": "Повторить",
+      "loadMore": "Загрузить ещё заметки",
+      "loadingMore": "Загрузка..."
+    },
+    "accessibility": {
+      "feed": "Заметки из мастерской",
+      "topics": "Темы записи"
+    },
+    "entry": {
+      "mentionedOrUsed": "Упоминается / используется",
+      "workshopPhoto": "Фото из мастерской"
+    },
+    "lightbox": {
+      "label": "Фото из мастерской",
+      "close": "Закрыть",
+      "previousPhoto": "Предыдущее фото",
+      "nextPhoto": "Следующее фото"
+    }
+  }
+}

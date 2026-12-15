@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Memuat menu…",
+    "loadFailed": "Menu tidak dapat dimuat. Silakan coba lagi."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Navigasi utama seluler",
+    "previousCategories": "Kategori sebelumnya",
+    "nextCategories": "Kategori berikutnya",
+    "sections": {
+      "products": "Toko",
+      "technology": "Teknologi",
+      "resources": "Referensi",
+      "support": "Bantuan",
+      "company": "Perusahaan",
+      "guides": "Panduan"
+    }
+  },
+  "searchHint": {
+    "title": "Cari produk dan FAQ",
+    "body": "Klik untuk mencari produk, FAQ, dan lainnya."
+  },
+  "languagePicker": {
+    "title": "Bahasa",
+    "trigger": "Ganti bahasa",
+    "close": "Tutup pemilih bahasa",
+    "optionsLabel": "Pilih bahasa"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Navigasi pencarian konten",
+    "optionsLabel": "Pilih tujuan",
+    "trigger": "Buka opsi pencarian",
+    "triggerBody": "Pilih Produk, Tanya Jawab, Halaman, atau Blog.",
+    "afterSalesTitle": "Dukungan purnajual",
+    "afterSalesDescription": "Baca informasi tentang pengembalian, garansi, dan layanan purnajual.",
+    "afterSalesAction": "Lihat detail",
+    "contactSupportPrompt": "Ada pertanyaan tentang pembelian? Hubungi kami.",
+    "contactSupportAction": "Hubungi dukungan",
+    "quickLinks": {
+      "warrantyTitle": "Kebijakan garansi",
+      "companyTitle": "Tentang kami",
+      "wheelBuildingTitle": "Perakitan roda dan pemeriksaan kualitas",
+      "spokeCalculatorTitle": "Kalkulator panjang jari-jari",
+      "viewAction": "Lihat",
+      "calculateAction": "Hitung"
+    },
+    "options": {
+      "products": "Produk",
+      "faq": "Tanya Jawab",
+      "pages": "Halaman",
+      "blog": "Blog",
+      "productsDescription": "Jelajahi kategori atau filter berdasarkan ukuran roda, gaya bersepeda, dan kompatibilitas.",
+      "faqDescription": "Temukan jawaban atas pertanyaan umum.",
+      "pagesDescription": "Cari halaman berdasarkan judul, kata kunci, atau URL.",
+      "blogDescription": "Jelajahi artikel dan topik blog."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Tümü",
+    "news": "Haberler",
+    "wheelsbuild": "Tekerlek dizimi"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Güncellemeler, duyurular ve faydalı yazılar.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Haberler",
+      "intro": "Ürün güncellemeleri, duyurular ve kısa kılavuzlar.",
+      "metaTitle": "Blog · Haberler"
+    },
+    "wheelsbuild": {
+      "title": "Tekerlek dizimi",
+      "intro": "Tekerlek dizimi süreçleri, kontrolleri ve pratik ipuçları.",
+      "metaTitle": "Blog · Tekerlek dizimi"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "En yeni yazıyı okuyun."
+    }
+  },
+  "actions": {
+    "readMore": "Devamını oku",
+    "openArticle": "Yazıyı aç"
+  },
+  "empty": "Henüz makale yok.",
+  "notFound": "Makale bulunamadı.",
+  "availableInOtherLanguages": "Diğer dillerde mevcut",
+  "categoryAriaLabel": "Blog kategorileri"
+}

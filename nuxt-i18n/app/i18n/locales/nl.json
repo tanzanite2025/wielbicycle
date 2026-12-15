@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "Accountzijbalk",
+    "addresses": {
+      "eyebrow": "Verzendgegevens",
+      "title": "Adres",
+      "boundary": "Hiermee wordt het huidige afrekenadres bewerkt. Een persistent accountadresboek zou later verbinding moeten maken met één backend-bron.",
+      "saveToCheckout": "Gebruik voor het afrekenen",
+      "saved": "Verzendadres voor afrekenen bijgewerkt",
+      "fields": {
+        "name": "Naam",
+        "phone": "Telefoon",
+        "address": "Adres",
+        "city": "Plaats",
+        "state": "Provincie",
+        "zip": "Postcode",
+        "country": "Land",
+        "selectStateProvince": "Selecteer provincie",
+        "selectCountryFirst": "Selecteer eerst een land",
+        "selectCountry": "Selecteer een land"
+      }
+    },
+    "cart": {
+      "eyebrow": "Klaar om te betalen",
+      "title": "Winkelwagen"
+    },
+    "actions": {
+      "goShop": "Ga naar winkel",
+      "refresh": "Vernieuwen",
+      "retry": "Opnieuw proberen"
+    },
+    "loginPrompt": {
+      "featuresLabel": "Accountfuncties"
+    },
+    "features": {
+      "points": {
+        "title": "Punten",
+        "desc": "Lidmaatschapsniveau en puntensaldo"
+      },
+      "wishlist": {
+        "title": "Verlanglijst",
+        "desc": "Opgeslagen producten en snel toevoegen aan winkelwagen"
+      },
+      "cart": {
+        "title": "Winkelwagen",
+        "desc": "Beoordeel producten en reken sneller af"
+      },
+      "addresses": {
+        "title": "Adressen",
+        "desc": "Verzendgegevens voorbereiden voor het afrekenen"
+      }
+    },
+    "points": {
+      "currentLevel": "Huidig niveau",
+      "progress": "Vooruitgang",
+      "viewFull": "Volledig lidmaatschapscentrum",
+      "unit": "punten",
+      "progressAriaLabel": "Voortgang van lidmaatschapsniveau",
+      "discountRate": "Kortingspercentage"
+    },
+    "kicker": "Accounthub",
+    "guestTitle": "Meld u aan om door te gaan",
+    "memberSubtitle": "Punten, verlanglijst, winkelwagen en afrekengegevens zijn hier gegroepeerd.",
+    "guestSubtitle": "Met deze Dock-knop opent u uw persoonlijke accountomgeving.",
+    "summary": {
+      "ariaLabel": "Rekeningoverzicht",
+      "saved": "Opgeslagen",
+      "cart": "Winkelwagen"
+    },
+    "tabs": {
+      "ariaLabel": "Accountsecties",
+      "referral": "Verwijs een vriend"
+    },
+    "memberTitle": "Mijn rekening",
+    "referral": {
+      "loading": "Uw verwijzingscentrum laden...",
+      "kicker": "Verwijs een vriend",
+      "title": "Deel uw verwijzingscode",
+      "description": "Deel uw unieke code met vrienden. Registratiepunten worden toegevoegd aan het reguliere puntensaldo van het nieuwe account.",
+      "yourCode": "Uw verwijzingscode",
+      "codeGeneratedNote": "Uw unieke verwijzingscode wordt automatisch gegenereerd voor dit account. Registratiepunten worden toegevoegd aan uw reguliere puntensaldo en worden niet afzonderlijk bijgehouden.",
+      "copy": "Kopieer de verwijzingslink",
+      "share": "Nodig een vriend uit",
+      "invitationLink": "Uw uitnodigingslink",
+      "copyFailed": "Selecteer en kopieer de bovenstaande uitnodigingslink om deze naar een vriend te sturen.",
+      "copied": "Verwijzingslink gekopieerd",
+      "invited": "Uitgenodigd",
+      "successful": "Succesvol",
+      "pendingPoints": "In afwachting van verwijzerbeloning",
+      "settledPoints": "Verrekende verwijzerbeloning",
+      "registrationPointsRule": "{points}-punten worden onmiddellijk bij registratie op een nieuw account bijgeschreven en blijven reguliere punten.",
+      "ruleSummary": "Ontvang {points} punten nadat de bestelling is bezorgd en de bedenktijd van {days} dagen is afgelopen.",
+      "ruleFallback": "Beloningen volgen de huidige regels van het verwijzingsprogramma.",
+      "historyKicker": "Activiteit",
+      "historyTitle": "Verwijzingsgeschiedenis",
+      "empty": "Hier verschijnt uw eerste verwijzing.",
+      "newCustomer": "Nieuwe klant",
+      "disabledTitle": "Het verwijzingscentrum is onderbroken",
+      "disabledDescription": "Dit programma is momenteel niet beschikbaar. Uw account en punten blijven ongewijzigd.",
+      "signInTitle": "Meld u aan om uw verwijzingscode te bekijken",
+      "signInDescription": "Uw verwijzingscode en deellink zijn beschikbaar nadat u zich heeft aangemeld.",
+      "signIn": "Log in",
+      "loadFailed": "Verwijzingsgegevens konden niet worden geladen.",
+      "awaitingOrder": "In afwachting van de eerste bestelling",
+      "status": {
+        "pending": "In behandeling",
+        "ordered": "Bestelling betaald",
+        "vesting": "Afkoelen",
+        "settled": "Gevestigd",
+        "expired": "Verlopen",
+        "revoked": "Ingetrokken",
+        "reversed": "Omgekeerd"
+      },
+      "summaryLabel": "Overzicht van uitnodigingen"
+    },
+    "wishlist": {
+      "eyebrow": "Opgeslagen producten",
+      "title": "Verlanglijst",
+      "addAll": "Voeg alles toe",
+      "addToCart": "Voeg toe aan winkelwagen",
+      "missingProduct": "Dit opgeslagen product heeft productgegevens nodig voordat het aan de winkelwagen wordt toegevoegd.",
+      "added": "Toegevoegd aan winkelwagen",
+      "addedAll": "Verlanglijstproducten toegevoegd aan winkelwagen"
+    },
+    "orders": {
+      "eyebrow": "Aankoopgeschiedenis",
+      "title": "Mijn bestellingen",
+      "loading": "Bestellingen laden...",
+      "emptyTitle": "Nog geen bestellingen",
+      "emptyDescription": "Voltooide aankopen worden hier weergegeven met hun leveringsgegevens.",
+      "item": "artikel",
+      "items": "artikelen",
+      "loadingDetail": "Bestelgegevens laden...",
+      "shippingAddress": "Verzendadres",
+      "delivery": "Levering",
+      "product": "Product",
+      "tracking": "Volgen",
+      "loadingTracking": "Laden...",
+      "viewTracking": "Bekijk updates",
+      "trackingUpdate": "Tracking-update",
+      "afterSales": "Ondersteuning na verkoop",
+      "loadingAfterSales": "Laden...",
+      "refreshAfterSales": "Vernieuwen",
+      "resolution": "Resolutie",
+      "returnTracking": "Traceren van retourzendingen",
+      "afterSalesItem": "Artikel",
+      "quantity": "Hoeveelheid",
+      "reason": "Reden",
+      "description": "Beschrijving",
+      "submitting": "Verzenden...",
+      "submitRequest": "Verzoek indienen",
+      "cancelling": "Annuleren...",
+      "cancel": "Bestelling annuleren",
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "loadFailed": "Bestellingen konden niet worden geladen.",
+      "detailFailed": "Bestelgegevens konden niet worden geladen.",
+      "afterSalesLoadFailed": "Aftersales-aanvragen konden niet worden geladen.",
+      "afterSalesSubmitFailed": "Het after-salesverzoek kon niet worden ingediend.",
+      "trackingFailed": "Er zijn nog geen trackingupdates beschikbaar.",
+      "cancelConfirm": "Deze bestelling annuleren?",
+      "cancelFailed": "Deze bestelling kon niet worden geannuleerd.",
+      "status": {
+        "pending": "In behandeling"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "Registreren",
+    "loginTitle": "Inloggen",
+    "username": "Gebruikersnaam",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "registering": "Registreren...",
+    "loggingIn": "Inloggen...",
+    "alreadyHaveAccount": "Heb je al een account?",
+    "dontHaveAccount": "Heb je geen account?",
+    "usernameOrEmail": "Gebruikersnaam of e-mail",
+    "rememberMe": "Onthoud mij",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "Wij nemen uw privacy serieus. Alle verbindingen zijn gecodeerd en uw gegevens blijven van u.",
+    "intro": {
+      "login": "Welkom terug! Kies een methode om in te loggen:",
+      "register": "Maak binnen enkele seconden een account aan:"
+    },
+    "divider": {
+      "email": "of met e-mail"
+    },
+    "fields": {
+      "username": "Gebruikersnaam",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "referralCode": "Verwijzingscode (optioneel)",
+      "referralCodePlaceholder": "Voer de verwijzingscode van een vriend in",
+      "referralCodeHint": "De code wordt toegepast wanneer u zich na registratie aanmeldt.",
+      "rememberMe": "Onthoud mij"
+    },
+    "actions": {
+      "close": "Sluit het aanmeldingsdialoogvenster",
+      "signIn": "Log in",
+      "signUp": "Schrijf je in",
+      "signingIn": "Aanmelden...",
+      "signingUp": "Aanmelden...",
+      "continueWithGoogle": "Ga verder met Google"
+    },
+    "switch": {
+      "noAccount": "Heeft u geen account?",
+      "hasAccount": "Heeft u al een account?",
+      "signUpHere": "Meld u hier aan",
+      "signInHere": "Meld u hier aan"
+    },
+    "completion": {
+      "loginTitle": "Ingelogd",
+      "loginMessage": "Uw accountgegevens zijn gesynchroniseerd. Klik hieronder om verder te gaan.",
+      "googleLoginMessage": "Uw Google-account is aangemeld en uw gegevens zijn gesynchroniseerd.",
+      "loginCta": "Oké, terug",
+      "registerTitle": "Account aangemaakt",
+      "registerMessage": "Uw account is aangemaakt. Klik hieronder om in te loggen en terug te keren.",
+      "registerCta": "Meld u nu aan"
+    },
+    "validation": {
+      "invalidEmail": "Voer een geldig e-mailadres in.",
+      "passwordMin": "Wachtwoord moet minimaal 8 tekens lang zijn.",
+      "passwordUppercase": "Het wachtwoord moet minimaal één hoofdletter bevatten."
+    },
+    "errors": {
+      "loginFailed": "Inloggen mislukt. Probeer het opnieuw.",
+      "registrationFailed": "Registratie mislukt. Probeer het opnieuw.",
+      "googleLoginFailed": "Inloggen bij Google is mislukt. Probeer het opnieuw.",
+      "googleInitFailed": "Inloggen bij Google kan niet worden gestart. Probeer het opnieuw."
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "Alle",
+      "news": "Nieuws",
+      "wheelsbuild": "Wielbouw"
+    },
+    "pages": {
+      "all": {
+        "title": "Blog",
+        "intro": "Updates, aankondigingen en handige artikelen.",
+        "metaTitle": "Blog"
+      },
+      "news": {
+        "title": "Nieuws",
+        "intro": "Productupdates, aankondigingen en korte handleidingen.",
+        "metaTitle": "Blog · Nieuws"
+      },
+      "wheelsbuild": {
+        "title": "Wielbouw",
+        "intro": "Werkwijzen, controles en praktische tips voor wielbouw.",
+        "metaTitle": "Blog · Wielbouw"
+      },
+      "detail": {
+        "metaTitle": "Blog",
+        "metaDescription": "Lees het nieuwste artikel."
+      }
+    },
+    "actions": {
+      "readMore": "Lees meer",
+      "openArticle": "Artikel openen"
+    },
+    "empty": "Er zijn nog geen artikelen.",
+    "notFound": "Artikel niet gevonden.",
+    "availableInOtherLanguages": "Beschikbaar in andere talen",
+    "categoryAriaLabel": "Blogcategorieën"
+  },
+  "breadcrumbs": {
+    "home": "Startpagina",
+    "guides": "Gidsen",
+    "blog": "Blog",
+    "pageSections": "Paginaonderdelen",
+    "label": "Broodkruimelnavigatie",
+    "siteSections": "Websiteonderdelen"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "Winkelwagen",
+    "title": "Wagen",
+    "closeAriaLabel": "Winkelwagen sluiten",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "Toevoegen aan verlanglijst",
+      "remove": "Verwijderen",
+      "continueShopping": "Verder winkelen",
+      "checkout": "Afrekenen"
+    },
+    "empty": {
+      "title": "Je winkelwagen is leeg",
+      "description": "Voeg producten toe om te beginnen!"
+    },
+    "summary": {
+      "subtotal": "Subtotaal",
+      "shipping": "Verzending",
+      "calculatedAtCheckout": "Berekend bij afrekenen",
+      "tax": "Belasting",
+      "estimatedTotal": "Geschat totaal",
+      "finalShippingNote": "De uiteindelijke verzending gebruikt de backend-offerte nadat je een bestemming kiest."
+    },
+    "loading": "Winkelwagen laden..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "Chat sluiten",
+      "collapse": "Chatpaneel samenvouwen",
+      "expand": "Vouw het chatvenster uit",
+      "closeHistory": "Browsegeschiedenis sluiten",
+      "backToWelcome": "Terug naar welkom",
+      "switchToChat": "Schakel over naar chatten",
+      "contactViaWhatsApp": "Neem contact op via WhatsApp",
+      "whatsapp": "WhatsAppen",
+      "email": "E-mail"
+    },
+    "attachments": {
+      "title": "Voeg toe aan chat",
+      "open": "Voeg bijlage of referentie toe",
+      "photoLibrary": "Telefoonafbeelding verzenden",
+      "camera": "Maak een foto",
+      "order": "Bestelling verzenden",
+      "product": "Verzend product"
+    },
+    "productPicker": {
+      "title": "Selecteer een product",
+      "description": "Zoek een product en voeg het toe aan uw bericht.",
+      "placeholder": "Producten zoeken...",
+      "search": "Zoeken",
+      "searching": "Zoeken...",
+      "clear": "Duidelijke zoekopdracht",
+      "collapse": "Sluit de productkiezer",
+      "empty": "Voer een productnaam, SKU of trefwoord in om te zoeken.",
+      "noResults": "Geen producten gevonden.",
+      "error": "Zoeken naar producten is mislukt. Probeer het opnieuw.",
+      "send": "Verzend product",
+      "select": "Selecteer product"
+    },
+    "productDraft": {
+      "selected": "Geselecteerd product",
+      "remove": "Geselecteerd product verwijderen"
+    },
+    "fallback": {
+      "agent": "Medewerker",
+      "customer": "Klant",
+      "unknown": "Onbekend"
+    },
+    "history": {
+      "title": "Geschiedenis doorbladeren"
+    },
+    "welcome": {
+      "logoAlt": "chat voor klantenondersteuning",
+      "title": "Hallo daar!",
+      "description": "Chat met ons team, volg uw bestellingen of vind antwoorden in onze FAQ.",
+      "onlineTeam": "Online ondersteuningsteam",
+      "onlineSummary": "{count} {agentLabel} online · Ons team antwoordt doorgaans binnen een paar minuten.",
+      "agentSingular": "medewerker",
+      "agentPlural": "medewerkers",
+      "startCta": "Start — Chat, bestellingen en veelgestelde vragen",
+      "continueCta": "Ga verder - Chat, bestellingen en veelgestelde vragen"
+    },
+    "agentSelector": {
+      "online": "Beschikbaar",
+      "descriptions": {
+        "tech": "Compatibiliteit, specificaties, installatie en probleemoplossing",
+        "afterSales": "Volgen van bestellingen, garantie, retourzendingen en hulp na aankoop",
+        "sales": "Pre-sales vragen, prijzen en offertes",
+        "default": "Chat met ons team voor hulp en begeleiding"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "Beschikbaar",
+        "busy": "Bezet",
+        "away": "Afwezig",
+        "offline": "Niet beschikbaar"
+      },
+      "conversations": "Gesprekken",
+      "emptyConversations": "Nog geen gesprekken",
+      "noMessages": "Geen berichten",
+      "refreshConversations": "Vernieuw gesprekken",
+      "backToList": "Terug naar de gesprekslijst",
+      "messagePlaceholder": "Typ een bericht...",
+      "justNow": "Zojuist"
+    },
+    "tabs": {
+      "chat": "Chat",
+      "products": "Producten",
+      "orders": "Bestellingen",
+      "test": "Testrapport",
+      "tire": "Band",
+      "faq": "Veelgestelde vragen",
+      "warranty": "Garantie",
+      "member": "Lid",
+      "calculator": "Rekenmachine"
+    },
+    "orders": {
+      "madeToOrder": "Op bestelling gemaakt",
+      "stock": "Op voorraad",
+      "mixed": "Gemengde vervulling",
+      "production": "Productie",
+      "productionStatus": {
+        "notApplicable": "Niet van toepassing",
+        "notStarted": "In afwachting van productie",
+        "started": "In productie",
+        "completed": "Productie voltooid",
+        "cancelled": "Productie geannuleerd"
+      },
+      "productionStartedAt": "De productie is gestart",
+      "productionCompletedAt": "Productie voltooid",
+      "signatureRequired": "Handtekening vereist bij levering",
+      "items": "artikelen",
+      "item": "artikel",
+      "loading": "Bestellingen laden...",
+      "empty": "Nog geen bestellingen",
+      "confirm": "Bevestig bestelling met ondersteuning"
+    },
+    "transfer": {
+      "title": "Gesprek doorverbinden",
+      "targetAgentLabel": "Doelagent *",
+      "targetAgentPlaceholder": "Selecteer een agent",
+      "noteLabel": "Overboekingsnota (optioneel)",
+      "notePlaceholder": "Bijvoorbeeld: de klant heeft technische ondersteuning nodig...",
+      "cancel": "Annuleer",
+      "transferring": "Overdragen...",
+      "confirm": "Bevestig de overdracht",
+      "alertSelectAgent": "Selecteer een agent naar wie u dit gesprek wilt overbrengen.",
+      "alertCurrentAgent": "U kunt het gesprek niet overdragen aan de huidige agent.",
+      "alertSuccess": "Gesprek overgedragen naar {agent}.",
+      "alertFailed": "Overdracht mislukt.",
+      "alertRetry": "Overdracht mislukt. Probeer het later opnieuw.",
+      "requestFailed": "Overdrachtsverzoek is mislukt"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "De belasting voor dit adres kan momenteel niet worden berekend. Probeer het later opnieuw of neem contact op met support."
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "Selecteer een staat of provincie"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "Open in de browser van je telefoon",
+      "description": "Als inloggen of afrekenen mislukt, open deze pagina dan via het appmenu in de browser van je telefoon of kopieer de onderstaande link.",
+      "linkLabel": "Link naar de huidige pagina",
+      "copyLink": "Link kopiëren",
+      "copied": "Link gekopieerd",
+      "copyFailed": "Automatisch kopiëren mislukt. Selecteer de link hierboven en kopieer deze handmatig.",
+      "dismiss": "Browsermelding sluiten"
+    },
+    "close": "Close",
+    "share": "Delen",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Laden...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "Socialemediakoppelingen"
+  },
+  "company": {
+    "nav": {
+      "about": "Over ons",
+      "aboutPage": "Bedrijfsprofiel",
+      "ourStory": "Ons verhaal",
+      "globalPartners": "Internationale partners",
+      "oemOdm": "OEM- en ODM-productie",
+      "certificates": "Certificaten",
+      "membershipPoints": "Lidmaatschap en punten",
+      "pictureWarehouse": "Fotobibliotheek",
+      "contact": "Contact",
+      "aboutWebsite": "Ik en deze website"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "Gebruikerscentrum",
+    "openSidebar": "Zijbalk openen",
+    "menu": "Menu",
+    "chat": "Chat",
+    "quickBuy": "Snel kopen",
+    "quick": "Snel",
+    "openCart": "Winkelwagen openen",
+    "cart": "Wagen",
+    "openWishlist": "Verlanglijst openen",
+    "saved": "Bewaard"
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "subtitle": "Vind antwoorden op veelgestelde vragen over onze producten en diensten",
+    "ui": {
+      "quickAnswers": "Snelle antwoorden op veelgestelde vragen",
+      "all": "Alles",
+      "viewAll": "Alle FAQ bekijken",
+      "emptySection": "Geen FAQ beschikbaar voor deze sectie.",
+      "pageIntro": "Bekijk veelgestelde vragen en snelle antwoorden over bestellingen, producten en service.",
+      "searchPlaceholder": "FAQ zoeken...",
+      "viewMoreContent": "Meer inhoud bekijken",
+      "noResults": "Geen FAQ gevonden voor \"{query}\"",
+      "loadingAnswers": "Antwoorden laden",
+      "illustrationAlt": "FAQ-afbeelding",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "Bronpagina bekijken",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "De antwoorden konden niet worden geladen. Probeer het opnieuw.",
+      "showingSavedAnswers": "De antwoorden konden niet worden bijgewerkt. De laatst geladen antwoorden worden weergegeven."
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "Help ons deze pagina en de tools die je dagelijks gebruikt te verbeteren.",
+    "empty": "Er is nog geen feedback voor deze pagina ingediend.",
+    "formIntro": "Deel je mening of meld een probleem met deze pagina.",
+    "messageLabel": "Bericht",
+    "messagePlaceholder": "Vertel ons wat goed ging of wat er misging…",
+    "optionalName": "Je naam (optioneel)",
+    "namePlaceholder": "Vul je naam in (optioneel)",
+    "optionalEmail": "Je e-mailadres (optioneel, niet openbaar)",
+    "emailPlaceholder": "Alleen voor opvolging; wordt nooit openbaar gedeeld.",
+    "submit": "Feedback verzenden",
+    "loading": "Feedback laden…",
+    "loginRequired": "Log in om feedback achter te laten.",
+    "loginCta": "Inloggen of account aanmaken",
+    "liveChatCta": "Naar de livechat",
+    "searchLabel": "Feedback zoeken",
+    "searchPlaceholder": "Typ om reacties op deze pagina te filteren…",
+    "anonymous": "Lid",
+    "submitting": "Verzenden…",
+    "defaultTitle": "Deel je feedback",
+    "storeReply": "Reactie van de winkel",
+    "required": "Vul je feedback in voordat je deze verzendt.",
+    "submitFailed": "Feedback verzenden is mislukt. Probeer het opnieuw.",
+    "pendingMessage": "Verzonden. Je feedback wordt na controle weergegeven.",
+    "checkingEligibility": "Aanmeldstatus controleren…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "Geavanceerde filters",
+    "priceRange": "Prijsbereik",
+    "stockStatus": "Voorraadstatus",
+    "sortBy": "Sorteer op",
+    "rating": "Beoordeling",
+    "inStock": "Op voorraad",
+    "preOrder": "Voorbestelling",
+    "andUp": "en hoger",
+    "reset": "Filters resetten",
+    "sort": {
+      "newest": "Nieuwste",
+      "priceLowToHigh": "Prijs: Laag naar Hoog",
+      "priceHighToLow": "Prijs: Hoog naar Laag",
+      "popular": "Meest populair",
+      "rating": "Beste beoordeling"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "Categorieën",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "Compatibiliteit controleren"
+    },
+    "dialog": {
+      "eyebrow": "Compatibiliteitscatalogus",
+      "title": "Zoek je frame of vork",
+      "close": "Sluiten",
+      "tabListLabel": "Onderdelen van de compatibiliteitscatalogus"
+    },
+    "tabs": {
+      "frame": "Framecompatibiliteit",
+      "fork": "Vorkcompatibiliteit",
+      "wheelset": "Wielsetmatch"
+    },
+    "search": {
+      "label": "Zoeken",
+      "placeholder": "Zoeken op merk of model",
+      "yearLabel": "Modeljaar",
+      "yearPlaceholder": "bijv. 2024",
+      "submit": "Zoeken",
+      "clear": "Wissen",
+      "searching": "Bezig met zoeken..."
+    },
+    "states": {
+      "initial": "Voer een merk, model of jaar in om de catalogus te doorzoeken.",
+      "empty": "Geen overeenkomende items gevonden.",
+      "unavailable": "Compatibiliteitsgegevens zijn tijdelijk niet beschikbaar. Probeer het opnieuw.",
+      "noAxleInterfaceStandards": "Er zijn geen asinterfacestandaarden geregistreerd."
+    },
+    "entry": {
+      "series": "Serie",
+      "generation": "Generatie",
+      "market": "Markt",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "Jaar niet opgegeven",
+      "allYears": "Alle jaren",
+      "axleInterfaceStandards": "Asinterfacestandaarden",
+      "wheelSize": "Wielmaat"
+    },
+    "pagination": {
+      "label": "Compatibiliteitsresultaten",
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "page": "Pagina {page} van {totalPages}"
+    },
+    "axleInterface": {
+      "position": "Positie",
+      "axleType": "Astype",
+      "millimetres": "mm",
+      "positions": {
+        "front": "Voor",
+        "rear": "Achter"
+      },
+      "axleTypes": {
+        "quickRelease": "Snelspanner",
+        "thruAxle": "Steekas",
+        "boltOn": "Boutbevestiging",
+        "other": "Andere"
+      },
+      "hubOverLocknutDimension": "Asafstand"
+    },
+    "wheelset": {
+      "refineSearch": "Er zijn te veel modellen gevonden. Voeg meer van de merk- of modelnaam toe.",
+      "noModelOptions": "Er is geen bijpassende combinatie van frame en vork gevonden.",
+      "missingBikeFrame": "Staat je fietsframe er niet bij?",
+      "modelLabel": "Fietsmodel en modeljaar",
+      "selectModel": "Selecteer een model",
+      "scopeNotice": "Resultaten vergelijken alleen de vastgelegde voor- en achterwielmaten en asinterfaces. Remmen, bandenspeling en andere compatibiliteitseisen worden niet gecontroleerd.",
+      "searchMinimumLength": "Voer minimaal twee tekens in om modellen te filteren.",
+      "incompleteModelOption": "De specificaties zijn onvolledig. Dit model kan wielsets nog niet filteren."
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "Technologie",
+      "products": "Producten",
+      "support": "Ondersteuning",
+      "company": "Bedrijf",
+      "resources": "Informatie",
+      "siteOverview": "Over deze website",
+      "policies": "Beleid"
+    },
+    "links": {
+      "shop": "Winkel",
+      "aboutTools": "Over de hulpmiddelen",
+      "tireSizeCharts": "Bandengids",
+      "blog": "Blog",
+      "technicalDocs": "Technische documentatie",
+      "wheelsetBuyersGuide": "Wielengids",
+      "about": "Over ons",
+      "aboutUs": "Over ons",
+      "contact": "Contact",
+      "contactUs": "Contact",
+      "ourStory": "Ons verhaal",
+      "globalPartners": "Internationale partners",
+      "oemOdm": "OEM- en ODM-productie",
+      "certificates": "Certificaten",
+      "membershipPoints": "Lidmaatschap en punten",
+      "pictureWarehouse": "Fotobibliotheek",
+      "meThisWebsite": "Ik en deze website",
+      "whyThisName": "Waarom deze naam",
+      "workbenchFeed": "Nieuws uit de werkplaats"
+    },
+    "brand": {
+      "line1": "Een merk van Top Sports Co., Limited.",
+      "line2": "Eenheid 1602, 16e verdieping, Lucky Centre,",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "Hongkong.",
+      "hkLabel": "Hongkong:",
+      "xmLabel": "Xiamen:"
+    },
+    "support": {
+      "allFaqs": "Veelgestelde vragen",
+      "payment": "Betaling",
+      "afterSales": "Service na aankoop",
+      "warranty": "Garantie",
+      "productFeedback": "Productfeedback",
+      "spokecalculator": "Spakencalculator"
+    },
+    "subscription": {
+      "label": "Ontvang nieuws over producten en blogartikelen",
+      "placeholder": "Voer je e-mailadres in",
+      "emailLabel": "E-mailadres",
+      "button": "Aanmelden",
+      "loading": "Bezig met aanmelden…",
+      "success": "Aanmelding geslaagd. Bevestig deze via je e-mail.",
+      "invalidEmail": "Voer een geldig e-mailadres in.",
+      "failed": "Aanmelden is mislukt. Probeer het later opnieuw.",
+      "verificationUnavailable": "Verificatie is niet beschikbaar. Probeer het later opnieuw.",
+      "verificationFailed": "Verificatie is mislukt. Probeer het opnieuw.",
+      "verificationExpired": "Verificatie is verlopen. Probeer het opnieuw."
+    },
+    "accessibility": {
+      "navigation": "Voettekstnavigatie",
+      "scrollLeft": "Voettekstnavigatie naar links schuiven",
+      "scrollRight": "Voettekstnavigatie naar rechts schuiven",
+      "paymentMethods": "Geaccepteerde betaalmethoden",
+      "sslSecure": "Beveiligde SSL-verbinding",
+      "cardPayment": "Kaartbetaling"
+    },
+    "categories": {
+      "wheelset": "Vlaggenschipproducten",
+      "wheelComponents": "Componenten en accessoires",
+      "tire": "Banden",
+      "spokeRepairKits": "Spaakreparatiesets",
+      "carbonRim": "Carbon velgen"
+    },
+    "securityNotice": "Alle pagina’s gebruiken HTTPS met SSL-versleuteling. Betalingen worden veilig verwerkt; kaartgegevens worden niet opgeslagen."
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "Menu wordt geladen…",
+      "loadFailed": "Het menu kon niet worden geladen. Probeer het opnieuw."
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "Mobiele hoofdnavigatie",
+      "previousCategories": "Vorige categorieën",
+      "nextCategories": "Volgende categorieën",
+      "sections": {
+        "products": "Winkel",
+        "technology": "Technologie",
+        "resources": "Informatie",
+        "support": "Ondersteuning",
+        "company": "Bedrijf",
+        "guides": "Gidsen"
+      }
+    },
+    "searchHint": {
+      "title": "Producten en FAQ zoeken",
+      "body": "Klik om producten, FAQ en meer te zoeken."
+    },
+    "languagePicker": {
+      "title": "Taal",
+      "trigger": "Taal wijzigen",
+      "close": "Taalkeuze sluiten",
+      "optionsLabel": "Kies een taal"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "Navigatie voor inhoud zoeken",
+      "optionsLabel": "Kies een bestemming",
+      "trigger": "Zoekopties openen",
+      "triggerBody": "Kies Producten, Veelgestelde vragen, Pagina’s of Blog.",
+      "afterSalesTitle": "After-salesondersteuning",
+      "afterSalesDescription": "Lees meer over retouren, garantie en after-saleservice.",
+      "afterSalesAction": "Bekijk details",
+      "contactSupportPrompt": "Vragen over een aankoop? Neem contact met ons op.",
+      "contactSupportAction": "Contact opnemen",
+      "quickLinks": {
+        "warrantyTitle": "Garantiebeleid",
+        "companyTitle": "Over ons",
+        "wheelBuildingTitle": "Wielbouw en kwaliteitscontrole",
+        "spokeCalculatorTitle": "Spaaklengtecalculator",
+        "viewAction": "Bekijk",
+        "calculateAction": "Bereken"
+      },
+      "options": {
+        "products": "Producten",
+        "faq": "Veelgestelde vragen",
+        "pages": "Pagina’s",
+        "blog": "Blog",
+        "productsDescription": "Bekijk categorieën of filter op wielmaat, rijstijl en compatibiliteit.",
+        "faqDescription": "Vind antwoorden op veelgestelde vragen.",
+        "pagesDescription": "Zoek pagina’s op titel, trefwoord of URL.",
+        "blogDescription": "Bekijk blogartikelen en onderwerpen."
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "Winkel",
+      "items": {
+        "0": {
+          "label": "Winkelcategorie A"
+        },
+        "1": {
+          "label": "Winkelcategorie B"
+        },
+        "2": {
+          "label": "Winkelcategorie C"
+        }
+      }
+    },
+    "support": {
+      "label": "Ondersteuning",
+      "items": {
+        "0": {
+          "label": "Veelgestelde vragen"
+        },
+        "1": {
+          "label": "Neem contact op"
+        },
+        "2": {
+          "label": "Garantie"
+        }
+      }
+    },
+    "about": {
+      "label": "Over ons",
+      "items": {
+        "0": {
+          "label": "Ons verhaal"
+        },
+        "1": {
+          "label": "Team"
+        },
+        "2": {
+          "label": "Carrière"
+        }
+      }
+    },
+    "member": {
+      "label": "Lid",
+      "items": {
+        "0": {
+          "label": "Lidmaatschapsplannen"
+        },
+        "1": {
+          "label": "Punten en beloningen"
+        },
+        "2": {
+          "label": "Exclusieve aanbiedingen"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Winkel",
+    "about": "Over ons",
+    "contact": "Contact",
+    "guideTabs": {
+      "tireFrameClearance": "Ruimte tussen band en frame",
+      "schwalbeCircumference": "Omtrek van Schwalbe-banden",
+      "tubeless": "Tubeless banden en montage",
+      "overview": "Koopoverzicht",
+      "safetyInstructions": "Veiligheidsinstructies",
+      "sampleAssembly": "Wielbouw en maatwerk",
+      "appearanceLogo": "Afwerking en logo’s"
+    }
+  },
+  "policyTabs": {
+    "cookie": "Cookiebeleid",
+    "privacy": "Privacybeleid",
+    "refundCancellation": "Terugbetalingen en annuleringen",
+    "terms": "Gebruiksvoorwaarden"
+  },
+  "privacy": {
+    "button": "Privacyverklaring",
+    "title": "Privacyverklaring"
+  },
+  "privateOrderAttachments": {
+    "attachment": "Bijlage",
+    "closePreview": "Voorbeeld sluiten",
+    "download": "Downloaden",
+    "downloadFailed": "Deze bijlage kon niet worden gedownload. Vernieuw de pagina en probeer het opnieuw.",
+    "downloadToView": "Download dit bestand om het te bekijken.",
+    "image": "Afbeelding",
+    "loading": "Laden…",
+    "readFailed": "Deze bijlage kon niet worden geopend. Vernieuw de pagina en probeer het opnieuw.",
+    "shipmentImage": "Afbeelding van de zending",
+    "video": "Video"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "Productinformatie",
+    "tabListLabel": "Secties met productinformatie",
+    "tabs": {
+      "details": "Details",
+      "afterSales": "Service na verkoop",
+      "packaging": "Verpakking",
+      "productShippingInfo": "Verzending"
+    },
+    "empty": {
+      "details": "Productdetails zijn nog niet toegevoegd.",
+      "afterSales": "Informatie over service na verkoop is nog niet toegevoegd.",
+      "packaging": "Verpakkingsinformatie is nog niet toegevoegd.",
+      "productShippingInfo": "Verzendinformatie is nog niet toegevoegd."
+    }
+  },
+  "productReviews": {
+    "eyebrow": "Klantfeedback",
+    "title": "Beoordelingen en reviews",
+    "summaryLabel": "{rating} van 5 uit {count} reviews",
+    "reviewCount": "{count} reviews",
+    "loading": "Reviews laden...",
+    "loadError": "Reviews konden niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "empty": "Nog geen reviews.",
+    "ratingLabel": "{rating} van 5 sterren",
+    "imageAlt": "Afbeelding uit klantreview",
+    "verifiedPurchase": "Geverifieerde aankoop",
+    "helpfulCount": "{count} vonden dit nuttig",
+    "storeReply": "Reactie van de winkel",
+    "loadingMore": "Meer laden...",
+    "loadMore": "Meer reviews laden"
+  },
+  "products": {
+    "searchResults": "Zoekresultaten",
+    "searchFor": "Zoeken naar",
+    "allProducts": "Alle producten",
+    "loading": "Laden...",
+    "noResults": "Geen producten gevonden",
+    "tryAdjustFilters": "Probeer filters aan te passen",
+    "loadMore": "Meer laden",
+    "items": "items",
+    "nav": {
+      "shop": "Winkel",
+      "aboutTools": "Over de hulpmiddelen",
+      "tireSizeCharts": "Bandengids",
+      "blog": "Blog",
+      "technicalDocs": "Technische documentatie",
+      "wheelsetBuyersGuide": "Wielengids",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "Verzendgewicht",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "Stappen voor snel kopen",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "Categorie",
+      "placeholder": "Producten zoeken... (Enter of pauze om te zoeken)"
+    },
+    "placeholder": {
+      "stepTitle": "Stap {step}",
+      "stepName": "Stap {step}"
+    },
+    "summary": {
+      "items": "Items",
+      "weight": "Gewicht",
+      "price": "Prijs"
+    },
+    "actions": {
+      "toCart": "Naar winkelwagen",
+      "payment": "Betaling",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "Freehubbody",
+      "frontAxle": "Inbouwbreedte voornaaf",
+      "rearAxle": "Inbouwbreedte achternaaf",
+      "spokeHoleCount": "Aantal spaakgaten",
+      "drillingPattern": "Boorpatroon",
+      "finish": "Afwerking"
+    },
+    "allStepsComplete": "Alle stappen zijn voltooid.",
+    "editLastStep": "Laatste stap bekijken"
+  },
+  "recommendations": {
+    "previous": "Vorige aanbevolen producten",
+    "next": "Volgende aanbevolen producten",
+    "title": "Aanbevolen producten",
+    "empty": "Nog geen aanbevelingen",
+    "shopTitle": "Aanbevolen producten",
+    "productDetailTitle": "Misschien vindt u dit ook leuk"
+  },
+  "search": {
+    "placeholder": "Zoeken...",
+    "button": "Zoeken",
+    "popularTitle": "Populaire zoekopdrachten",
+    "popularAriaLabel": "Populaire zoekopdrachten",
+    "recommendedProducts": "Aanbevolen producten",
+    "recommendedProductsTitle": "Begin met populaire keuzes",
+    "recommendedCategoriesTitle": "Bladeren op type"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "Winkelcategorieën",
+    "children": "Subcategorieën",
+    "loading": "Categorieën laden...",
+    "all": "Alles",
+    "productFilter": "Productfilter",
+    "empty": "No shop categories are available yet.",
+    "view": "Bekijken",
+    "item": "subcategorie",
+    "items": "subcategorieën"
+  },
+  "shopPage": {
+    "categoryRailLabel": "Navigatie voor winkelcategorieën",
+    "products": {
+      "loading": "Producten laden...",
+      "empty": {
+        "title": "Er zijn nog geen producten beschikbaar.",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "Toevoegen aan verlanglijst",
+      "view": "Bekijken"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "Filter & Meer",
+    "staticPages": "Pagina's",
+    "categories": "Productcategorieën",
+    "categoriesPlaceholder": "Productcategorieboom (te implementeren)",
+    "quickSearch": "Snel zoeken",
+    "productSearch": "Producten zoeken",
+    "searchProductPlaceholder": "Voer productnaam in...",
+    "searchProducts": "Zoek producten",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Wielsets, velgen en naven filteren",
+      "description": "Kies een categorie, wielmaat of rijstijl om passende producten te vinden.",
+      "loading": "Productfilters laden…",
+      "loadFailed": "De productfilters konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "reset": "Filters wissen",
+      "directSearch": "Direct zoeken",
+      "viewResults": "Overeenkomende producten zoeken",
+      "wheelSize": "Wielmaat",
+      "wheelSizeHint": "Kies dezelfde maat voor beide wielen of stel voor en achter apart in.",
+      "sameFrontRear": "Voor en achter dezelfde maat",
+      "frontWheelSize": "Voorwiel",
+      "rearWheelSize": "Achterwiel",
+      "ridingUse": "Rijstijl",
+      "compatibility": "Compatibiliteit",
+      "tubelessSupport": "Tubeless-compatibiliteit",
+      "tubelessSupported": "Geschikt voor tubeless",
+      "selected": "Geselecteerd",
+      "notSure": "Ik weet het niet zeker",
+      "fields": {
+        "frontAxle": "Vooras",
+        "rearAxle": "Achteras",
+        "brakeInterface": "Rembevestiging",
+        "freehubBody": "Freehubbody"
+      },
+      "empty": "Er zijn nog geen filters beschikbaar voor deze categorie.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain MTB",
+        "bmx": "BMX",
+        "crossCountry": "Crosscountry-MTB",
+        "cyclocross": "Cyclocross",
+        "dirtJump": "Dirtjump",
+        "downhill": "Downhill-MTB",
+        "enduro": "Enduro-MTB",
+        "fatBike": "Fatbike",
+        "foldingBike": "Vouwfiets",
+        "gravel": "Gravel",
+        "road": "Wielrennen op de weg",
+        "snow": "Fietsen op sneeuw",
+        "touringBikepacking": "Toertochten / bikepacking",
+        "trail": "Trail-MTB",
+        "track": "Baanwielrennen",
+        "triathlonTimeTrial": "Triatlon / tijdrit",
+        "trials": "Trial",
+        "urbanCommuting": "Stadsverkeer"
+      },
+      "addWheelSize": "Maat toevoegen",
+      "wheelsetsCategory": "Wielsets"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "Veelgestelde vragen",
+      "payment": "Betaling",
+      "shipping": "Verzending",
+      "afterSales": "Service na aankoop",
+      "warranty": "Garantie",
+      "warrantyCheck": "Garantie controleren",
+      "productFeedback": "Productfeedback",
+      "spokeCalculator": "Spakencalculator",
+      "testReport": "Testrapporten"
+    }
+  },
+  "toolsNavigation": {
+    "label": "Gereedschappen",
+    "overviewLabel": "Overzicht van gereedschappen",
+    "eyebrow": "Selectie van fietsonderdelen",
+    "description": "Zoek, filter en vergelijk onderdeelspecificaties. Elk gereedschap bevat uitleg om de resultaten te begrijpen.",
+    "openTool": "Gereedschap openen",
+    "schwalbeTireSelectorLabel": "Schwalbe-bandenkiezer",
+    "schwalbeTireSelectorDescription": "Doorzoek en filter de Schwalbe-bandencatalogus op model en maat, met uitleg over constructie en specificaties.",
+    "brandWheelsetSpokeSpecsLabel": "Specificaties van spaken en nippels voor wielen",
+    "brandWheelsetSpokeSpecsDescription": "Filter op merk of zoek een wielmodel om spaaklengtes, spaakpatronen en nippelspecificaties te vinden, met opmerkingen over reparatiesets.",
+    "spokeLengthCalculatorLabel": "Spaaklengtecalculator",
+    "spokeLengthCalculatorDescription": "Bereken de spaaklengtes voor het voor- en achterwiel met de volledige wizard voor velg, naaf, spaakpatroon, correcties en nippels, inclusief uitleg over metingen en resultaten.",
+    "spokeLacingTopologySimulatorLabel": "Simulator voor spaakpatronen",
+    "spokeLacingTopologySimulatorDescription": "Bekijk spaakgatposities, spaakpatronen, G3- en 2:1-indelingen en de geometrie van beide flenzen, met uitleg en beperkingen van de voorvertoning.",
+    "dynamicTirePressureCalculatorLabel": "Dynamische bandenspanningscalculator",
+    "dynamicTirePressureCalculatorDescription": "Ontdek hoe belasting, bandenspanning, snelheid en hellingshoek het geschatte contactoppervlak en de bochtkracht veranderen.",
+    "spokeStressReliefMechanicsLabel": "Mechanica van spanningsontlasting bij roestvrijstalen spaken",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "Ventiellengtecalculator voor binnenbanden",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "Compatibiliteitshulp voor freehubbody en cassette",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "Compatibiliteitscalculator voor band- en velgbreedte",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "Converter voor bandenmaten",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "memberCenter": "Ledencentrum",
+    "register": "Registreren",
+    "login": "Inloggen",
+    "logout": "Uitloggen",
+    "closeLogin": "Inloggen sluiten",
+    "points": "{count} punten"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Ik weet het niet"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "Er zijn nog geen wielsets die aan deze compatibiliteitsspecificaties voldoen.",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Zoekmethode",
+      "questionnaire": "Op vereisten",
+      "bikeModel": "Op fietsmodel"
+    },
+    "optionHelp": {
+      "trigger": "Details over {option} bekijken"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "Verlanglijst",
+    "subtitle": "Producten die je aan je verlanglijst toevoegt, verschijnen hier.",
+    "closeAriaLabel": "Verlanglijst sluiten",
+    "loading": "Verlanglijst laden...",
+    "productImageAlt": "Productafbeelding",
+    "productFallback": "Product",
+    "empty": {
+      "title": "Je verlanglijst is leeg",
+      "description": "Bewaar producten die je leuk vindt, zodat je ze later snel kunt vinden en delen."
+    },
+    "actions": {
+      "shareToChat": "Delen in chat",
+      "remove": "Verwijderen"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "NIEUWS UIT DE WERKPLAATS",
+      "title": "Werkplaatsnotities",
+      "description": "Praktische notities over montage, reparatie, metingen en passing, rechtstreeks uit de werkplaats.",
+      "metaTitle": "Werkplaatsfeed | Werkplaatsnotities",
+      "metaDescription": "Praktische notities over montage, reparatie, metingen en passing uit de werkplaats."
+    },
+    "states": {
+      "unavailable": "Werkplaatsnotities zijn tijdelijk niet beschikbaar.",
+      "loading": "Werkplaatsnotities laden...",
+      "empty": "Er zijn nog geen werkplaatsnotities gepubliceerd.",
+      "upToDate": "Je bent weer helemaal bij."
+    },
+    "actions": {
+      "retry": "Opnieuw proberen",
+      "loadMore": "Meer notities laden",
+      "loadingMore": "Laden..."
+    },
+    "accessibility": {
+      "feed": "Werkplaatsnotities",
+      "topics": "Onderwerpen van het bericht"
+    },
+    "entry": {
+      "mentionedOrUsed": "Vermeld / gebruikt",
+      "workshopPhoto": "Werkplaatsfoto"
+    },
+    "lightbox": {
+      "label": "Werkplaatsfoto",
+      "close": "Sluiten",
+      "previousPhoto": "Vorige foto",
+      "nextPhoto": "Volgende foto"
+    }
+  }
+}

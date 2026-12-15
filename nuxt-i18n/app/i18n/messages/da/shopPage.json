@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "Navigation for butikskategorier",
+  "products": {
+    "loading": "Indlæser produkter...",
+    "empty": {
+      "title": "Der er endnu ingen produkter tilgængelige.",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "Føj til ønskeliste",
+    "view": "Vis"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}

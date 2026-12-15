@@ -1,0 +1,129 @@
+package service
+
+import (
+	"commerce-platform/internal/domain/suggestionfeedback"
+	"commerce-platform/internal/repository"
+	"context"
+	"errors"
+	"strings"
+)
+
+const defaultSuggestionAttachmentLevel = "silver"
+
+var (
+	ErrSuggestionFeedbackMissingMessage        = errors.New("message is required")
+	ErrSuggestionFeedbackInvalidStatus         = errors.New("invalid suggestion feedback status")
+	ErrSuggestionFeedbackAttachmentEligibility = errors.New("your current membership level does not support image uploads")
+)
+
+type SuggestionFeedbackService struct {
+	suggestionRepo    *repository.SuggestionFeedbackRepository
+	attachmentUploads *SuggestionAndPayPalAttachmentUploadService
+}
+
+type SuggestionEligibility struct {
+	LoggedIn      bool    `json:"loggedIn"`
+	CanAttach     bool    `json:"canAttach"`
+	RequiredLevel string  `json:"requiredLevel"`
+	UserLevel     string  `json:"userLevel"`
+	Reason        *string `json:"reason"`
+}
+
+func NewSuggestionFeedbackService(suggestionRepo *repository.SuggestionFeedbackRepository) *SuggestionFeedbackService {
+	return &SuggestionFeedbackService{suggestionRepo: suggestionRepo}
+}
+
+func (s *SuggestionFeedbackService) GetEligibility(userID uint, loggedIn bool) (SuggestionEligibility, error) {
+	requiredLevel := defaultSuggestionAttachmentLevel
+	userLevel := ""
+	if loggedIn {
+		level, err := s.suggestionRepo.GetUserMemberLevelName(userID)
+		if err != nil {
+			return SuggestionEligibility{}, err
+		}
+		userLevel = strings.ToLower(strings.TrimSpace(level))
+	}
+
+	canAttach := loggedIn && memberLevelMeetsRequirement(userLevel, requiredLevel)
+	var reason *string
+	if !loggedIn {
+		message := "Please sign in."
+		reason = &message
+	} else if !canAttach {
+		message := "Your current membership level does not support image uploads."
+		reason = &message
+	}
+
+	return SuggestionEligibility{
+		LoggedIn:      loggedIn,
+		CanAttach:     canAttach,
+		RequiredLevel: requiredLevel,
+		UserLevel:     userLevel,
+		Reason:        reason,
+	}, nil
+}
+
+func (s *SuggestionFeedbackService) Create(item *suggestionfeedback.SuggestionFeedback, attachments []suggestionfeedback.Attachment) error {
+	return s.CreateWithAuthorizedSuggestionAttachmentReceipts(context.Background(), item, attachments)
+}
+
+func (s *SuggestionFeedbackService) CreateWithAuthorizedSuggestionAttachmentReceipts(ctx context.Context, item *suggestionfeedback.SuggestionFeedback, attachments []suggestionfeedback.Attachment) error {
+	item.FullName = strings.TrimSpace(item.FullName)
+	item.Email = strings.TrimSpace(item.Email)
+	item.Country = strings.TrimSpace(item.Country)
+	item.OrderNumber = strings.TrimSpace(item.OrderNumber)
+	item.ProductCategory = strings.TrimSpace(item.ProductCategory)
+	item.RequestType = strings.TrimSpace(item.RequestType)
+	item.Message = strings.TrimSpace(item.Message)
+
+	if item.Message == "" {
+		return ErrSuggestionFeedbackMissingMessage
+	}
+	if item.Status == "" {
+		item.Status = "new"
+	}
+	if !validSuggestionFeedbackStatus(item.Status) {
+		return ErrSuggestionFeedbackInvalidStatus
+	}
+	if item.MemberLevelRequired == "" {
+		item.MemberLevelRequired = defaultSuggestionAttachmentLevel
+	}
+	return s.createSuggestionWithExactUploaderReceiptsAndAtomicAttachmentBinding(ctx, item, attachments)
+}
+
+func memberLevelMeetsRequirement(userLevel, requiredLevel string) bool {
+	if requiredLevel == "" {
+		return true
+	}
+	if userLevel == "" {
+		return false
+	}
+
+	hierarchy := []string{"ordinary", "bronze", "silver", "gold", "platinum", "diamond"}
+	userIndex := -1
+	requiredIndex := -1
+	for index, level := range hierarchy {
+		if level == strings.ToLower(userLevel) {
+			userIndex = index
+		}
+		if level == strings.ToLower(requiredLevel) {
+			requiredIndex = index
+		}
+	}
+	if requiredIndex == -1 {
+		return true
+	}
+	if userIndex == -1 {
+		return false
+	}
+	return userIndex >= requiredIndex
+}
+
+func validSuggestionFeedbackStatus(status string) bool {
+	switch status {
+	case "new", "in_review", "resolved", "archived":
+		return true
+	default:
+		return false
+	}
+}

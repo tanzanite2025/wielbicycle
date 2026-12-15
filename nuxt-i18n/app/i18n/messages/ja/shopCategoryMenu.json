@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "ショップカテゴリ",
+  "children": "サブカテゴリ",
+  "loading": "カテゴリを読み込み中...",
+  "all": "すべて",
+  "productFilter": "商品フィルター",
+  "empty": "No shop categories are available yet.",
+  "view": "表示",
+  "item": "項目",
+  "items": "項目"
+}

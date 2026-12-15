@@ -1,0 +1,130 @@
+{
+  "actions": {
+    "close": "Tutup sembang",
+    "collapse": "Runtuhkan panel sembang",
+    "expand": "Kembangkan panel sembang",
+    "closeHistory": "Tutup sejarah penyemakan imbas",
+    "backToWelcome": "Kembali menyambut",
+    "switchToChat": "Tukar kepada sembang",
+    "contactViaWhatsApp": "Hubungi melalui WhatsApp",
+    "whatsapp": "WhatsApp",
+    "email": "E-mel"
+  },
+  "attachments": {
+    "title": "Tambahkan pada sembang",
+    "open": "Tambah lampiran atau rujukan",
+    "photoLibrary": "Hantar imej telefon",
+    "camera": "Ambil gambar",
+    "order": "Hantar pesanan",
+    "product": "Hantar produk"
+  },
+  "productPicker": {
+    "title": "Pilih produk",
+    "description": "Cari produk dan tambahkannya pada mesej anda.",
+    "placeholder": "Cari produk...",
+    "search": "Cari",
+    "searching": "Mencari...",
+    "clear": "Kosongkan carian",
+    "collapse": "Tutup pemilih produk",
+    "empty": "Masukkan nama produk, SKU atau kata kunci untuk mencari.",
+    "noResults": "Tiada produk ditemui.",
+    "error": "Carian produk gagal. Sila cuba lagi.",
+    "send": "Hantar produk",
+    "select": "Pilih produk"
+  },
+  "productDraft": {
+    "selected": "Produk terpilih",
+    "remove": "Alih keluar produk yang dipilih"
+  },
+  "fallback": {
+    "agent": "Petugas khidmat pelanggan",
+    "customer": "Pelanggan",
+    "unknown": "Tidak diketahui"
+  },
+  "history": {
+    "title": "Sejarah menyemak imbas"
+  },
+  "welcome": {
+    "logoAlt": "sembang sokongan pelanggan",
+    "title": "Hai!",
+    "description": "Sembang dengan pasukan kami, jejak pesanan anda atau cari jawapan dalam Soalan Lazim kami.",
+    "onlineTeam": "Pasukan sokongan dalam talian",
+    "onlineSummary": "{count} {agentLabel} dalam talian · Pasukan kami biasanya membalas dalam beberapa minit.",
+    "agentSingular": "petugas khidmat pelanggan",
+    "agentPlural": "petugas khidmat pelanggan",
+    "startCta": "Mula — Sembang, Pesanan & Soalan Lazim",
+    "continueCta": "Teruskan — Sembang, Pesanan & Soalan Lazim"
+  },
+  "agentSelector": {
+    "online": "dalam talian",
+    "descriptions": {
+      "tech": "Keserasian, spesifikasi, persediaan dan penyelesaian masalah",
+      "afterSales": "Penjejakan pesanan, jaminan, pemulangan dan bantuan selepas pembelian",
+      "sales": "Soalan pra-jualan, harga dan sebut harga",
+      "default": "Berbual dengan pasukan kami untuk mendapatkan bantuan dan bimbingan"
+    }
+  },
+  "agentPanel": {
+    "status": {
+      "online": "dalam talian",
+      "busy": "Sibuk",
+      "away": "Tiada",
+      "offline": "Luar talian"
+    },
+    "conversations": "Perbualan",
+    "emptyConversations": "Tiada perbualan lagi",
+    "noMessages": "Tiada mesej",
+    "refreshConversations": "Muat semula perbualan",
+    "backToList": "Kembali ke senarai perbualan",
+    "messagePlaceholder": "Taip mesej...",
+    "justNow": "tadi"
+  },
+  "tabs": {
+    "chat": "Sembang",
+    "products": "Produk",
+    "orders": "Pesanan",
+    "test": "Laporan ujian",
+    "tire": "tayar",
+    "faq": "Soalan lazim",
+    "warranty": "Waranti",
+    "member": "Ahli",
+    "calculator": "Kalkulator"
+  },
+  "orders": {
+    "madeToOrder": "Dibuat mengikut pesanan",
+    "stock": "Dalam stok",
+    "mixed": "Pemenuhan bercampur",
+    "production": "Pengeluaran",
+    "productionStatus": {
+      "notApplicable": "Tidak berkenaan",
+      "notStarted": "Menunggu pengeluaran",
+      "started": "Dalam pengeluaran",
+      "completed": "Pengeluaran selesai",
+      "cancelled": "Pengeluaran dibatalkan"
+    },
+    "productionStartedAt": "Pengeluaran bermula",
+    "productionCompletedAt": "Pengeluaran selesai",
+    "signatureRequired": "Tandatangan diperlukan semasa penghantaran",
+    "items": "barang",
+    "item": "barang",
+    "loading": "Memuatkan pesanan...",
+    "empty": "Tiada pesanan lagi",
+    "confirm": "Sahkan pesanan dengan sokongan"
+  },
+  "transfer": {
+    "title": "Pindahkan perbualan",
+    "targetAgentLabel": "Ejen sasaran *",
+    "targetAgentPlaceholder": "Pilih ejen",
+    "noteLabel": "Nota pemindahan (pilihan)",
+    "notePlaceholder": "Contohnya: pelanggan memerlukan sokongan teknikal...",
+    "cancel": "Batal",
+    "transferring": "Memindahkan...",
+    "confirm": "Sahkan pemindahan",
+    "alertSelectAgent": "Pilih ejen untuk memindahkan perbualan ini.",
+    "alertCurrentAgent": "Anda tidak boleh memindahkan perbualan kepada ejen semasa.",
+    "alertSuccess": "Perbualan dipindahkan ke {agent}.",
+    "alertFailed": "Pemindahan gagal.",
+    "alertRetry": "Pemindahan gagal. Sila cuba lagi kemudian.",
+    "requestFailed": "Permintaan pemindahan gagal"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Wheelset fit helper",
+  "eyebrow": "Wheelset guide",
+  "question": {
+    "back": "Back"
+  },
+  "axleQuestion": {
+    "unknown": "मुझे नहीं पता"
+  },
+  "support": {
+    "title": "Need help choosing?",
+    "description": "Contact support with your bike model or requirements.",
+    "action": "Contact support"
+  },
+  "states": {
+    "loading": "Loading fit questions...",
+    "retry": "Try again",
+    "empty": "No fit question is available yet.",
+    "unavailable": "The fit service is temporarily unavailable. Please try again."
+  },
+  "outcome": {
+    "eyebrow": "Fit profile",
+    "fallbackTitle": "Your fit profile is ready.",
+    "back": "Review previous answer",
+    "contact": "Copy and send to support"
+  },
+  "results": {
+    "title": "Wheelset products",
+    "loading": "Matching wheelsets...",
+    "empty": "इन संगतता विनिर्देशों से मेल खाने वाला कोई व्हीलसेट अभी उपलब्ध नहीं है।",
+    "unavailable": "Matching products are temporarily unavailable. Please try again.",
+    "pagination": "Wheelset product result pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
+  },
+  "questionPagination": {
+    "label": "Question cards",
+    "goToQuestion": "Show question"
+  },
+  "modes": {
+    "label": "मिलान का तरीका",
+    "questionnaire": "आवश्यकताओं के अनुसार",
+    "bikeModel": "बाइक मॉडल के अनुसार"
+  },
+  "optionHelp": {
+    "trigger": "{option} का विवरण देखें"
+  }
+}

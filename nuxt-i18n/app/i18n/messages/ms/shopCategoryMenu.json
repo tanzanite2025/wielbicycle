@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Kategori kedai",
+  "children": "Subkategori",
+  "loading": "Memuatkan kategori...",
+  "all": "Semua",
+  "productFilter": "Penapis produk",
+  "empty": "No shop categories are available yet.",
+  "view": "Lihat",
+  "item": "subkategori",
+  "items": "subkategori"
+}

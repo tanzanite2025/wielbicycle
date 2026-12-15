@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM-/ODM-Fertigung für Marken"
+    },
+    "dealerBuilder": {
+      "title": "Großhandel für Händler und Laufradbauer"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Rennteams und Markenbotschafter"
+    },
+    "inquiryForm": {
+      "eyebrow": "Globale Partnerschaften",
+      "title": "Erzählen Sie uns von Ihrem Projekt",
+      "description": "Teilen Sie uns kurz Ihre Kooperationswünsche mit.",
+      "partnershipType": "Partnerschaftskanal",
+      "businessType": "Ich bin ein",
+      "organization": "Unternehmen oder Organisation",
+      "name": "Kontaktname",
+      "email": "E-Mail-Adresse",
+      "whatsapp": "WhatsApp-Nummer (optional)",
+      "wechat": "WeChat-ID oder Telefon (optional)",
+      "message": "Projektdetails und Anforderungen",
+      "responseTime": "Wir antworten innerhalb von 48 Stunden.",
+      "cancel": "Abbrechen",
+      "submit": "Senden",
+      "sending": "Senden...",
+      "submitFailed": "Wir konnten Ihre Anfrage nicht senden. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "submitSuccess": "Vielen Dank für Ihre Anfrage. Wir antworten innerhalb von 48 Stunden.",
+      "businessTypes": {
+        "brand": "Fahrradmarke",
+        "bikeShop": "Fahrradladen oder Händler",
+        "wheelBuilder": "Unabhängiger Radbauer",
+        "team": "Team oder Radsportverein",
+        "rider": "Einzelfahrer",
+        "other": "Andere"
+      }
+    }
+  }
+}

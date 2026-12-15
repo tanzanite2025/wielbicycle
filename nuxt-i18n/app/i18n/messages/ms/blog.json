@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Semua",
+    "news": "Berita",
+    "wheelsbuild": "Pembinaan roda"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Kemas kini, pengumuman dan artikel berguna.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Berita",
+      "intro": "Kemas kini produk, pengumuman dan panduan ringkas.",
+      "metaTitle": "Blog · Berita"
+    },
+    "wheelsbuild": {
+      "title": "Pembinaan roda",
+      "intro": "Aliran kerja pembinaan roda, pemeriksaan dan petua praktikal.",
+      "metaTitle": "Blog · Pembinaan roda"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "Baca artikel terkini."
+    }
+  },
+  "actions": {
+    "readMore": "Baca lagi",
+    "openArticle": "Buka artikel"
+  },
+  "empty": "Belum ada artikel.",
+  "notFound": "Artikel tidak ditemui.",
+  "availableInOtherLanguages": "Tersedia dalam bahasa lain",
+  "categoryAriaLabel": "Kategori blog"
+}

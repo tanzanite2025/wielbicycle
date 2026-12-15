@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Tarkista yhteensopivuus"
+  },
+  "dialog": {
+    "eyebrow": "Yhteensopivuusluettelo",
+    "title": "Etsi runko tai haarukka",
+    "close": "Sulje",
+    "tabListLabel": "Yhteensopivuusluettelon osiot"
+  },
+  "tabs": {
+    "frame": "Rungon yhteensopivuus",
+    "fork": "Haarukan yhteensopivuus",
+    "wheelset": "Kiekkosovitus"
+  },
+  "search": {
+    "label": "Haku",
+    "placeholder": "Hae merkin tai mallin perusteella",
+    "yearLabel": "Mallivuosi",
+    "yearPlaceholder": "esim. 2024",
+    "submit": "Hae",
+    "clear": "Tyhjennä",
+    "searching": "Haetaan..."
+  },
+  "states": {
+    "initial": "Syötä merkki, malli tai vuosi etsiäksesi luettelosta.",
+    "empty": "Vastaavia tietueita ei löytynyt.",
+    "unavailable": "Yhteensopivuustiedot eivät ole tilapäisesti saatavilla. Yritä uudelleen.",
+    "noAxleInterfaceStandards": "Akselirajapintastandardeja ei ole tallennettu."
+  },
+  "entry": {
+    "series": "Sarja",
+    "generation": "Sukupolvi",
+    "market": "Markkina",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Vuotta ei määritetty",
+    "allYears": "Kaikki vuodet",
+    "axleInterfaceStandards": "Akselirajapintastandardit",
+    "wheelSize": "Kiekon koko"
+  },
+  "pagination": {
+    "label": "Yhteensopivuustulokset",
+    "previous": "Edellinen sivu",
+    "next": "Seuraava sivu",
+    "page": "Sivu {page}/{totalPages}"
+  },
+  "axleInterface": {
+    "position": "Sijainti",
+    "axleType": "Akselityyppi",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Etu",
+      "rear": "Taka"
+    },
+    "axleTypes": {
+      "quickRelease": "Pikalinkku",
+      "thruAxle": "Läpiakseli",
+      "boltOn": "Pulttikiinnitys",
+      "other": "Muu"
+    },
+    "hubOverLocknutDimension": "Akseliväli"
+  },
+  "wheelset": {
+    "refineSearch": "Liian monta mallia löytyi. Lisää merkki- tai mallinimen osa.",
+    "noModelOptions": "Yhteensopivaa runko- ja haarukkaparia ei löytynyt.",
+    "missingBikeFrame": "Eikö pyöräsi runkoa löydy?",
+    "modelLabel": "Pyörämalli ja mallivuosi",
+    "selectModel": "Valitse malli",
+    "scopeNotice": "Tulokset vertaavat vain tallennettuja etu- ja takakiekon kokomerkintöjä ja akselirajapintoja. Jarruja, rengastilaa tai muita yhteensopivuusvaatimuksia ei tarkisteta.",
+    "searchMinimumLength": "Suodata malleja kirjoittamalla vähintään kaksi merkkiä.",
+    "incompleteModelOption": "Tekniset tiedot ovat puutteelliset, joten tällä mallilla ei voi vielä suodattaa kiekkoja."
+  }
+}

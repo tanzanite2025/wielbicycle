@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Service area: mainland China only (excluding Hong Kong, Macao, and Taiwan)",
+    "body": "Professional wheel building is currently available only for addresses within mainland China. Components must be sent from a mainland China address to the confirmed workshop address, and finished wheels can only be returned to a mainland China address. Overseas, Hong Kong, Macao, Taiwan, and other cross-border shipments are not supported. Confirm the address, accepted parts, and shipping cost in chat before sending anything."
+  },
+  "professional": {
+    "title": "Professional Wheel Building Service",
+    "body": "We provide professional wheel building for customers who need compatible hubs, rims, and spokes built at the workshop. Our technicians check the incoming parts, then complete the build, truing, and basic inspection.",
+    "feeTitle": "Assembly fee",
+    "feeBody": "USD 30 per set for standard wheel building; return shipping, replacement parts, special work, and non-standard rework are not included. The confirmed quote is final.",
+    "bestForTitle": "Best for",
+    "bestForBody": "Customers who can provide complete specifications and a packing list while sending compatible hubs, rims, spokes, and related parts for a professional build.",
+    "button": "Get Wheel Building Quote via Chat"
+  },
+  "process": {
+    "title": "Service Process",
+    "shipping": {
+      "title": "Shipping",
+      "body": "Confirm the service area, addresses, compatibility, and shipping cost, then send the parts to the confirmed address with a packing list."
+    },
+    "confirmation": {
+      "title": "Confirmation",
+      "body": "We check the model, quantity, condition, and damage. If anything is missing or incompatible, we contact you before starting the build."
+    },
+    "assembly": {
+      "title": "Assembly & testing",
+      "body": "We build and true the wheels to the confirmed spoke length and lacing pattern, then perform spoke-tension and basic safety checks. Special requests must be confirmed in advance."
+    },
+    "delivery": {
+      "title": "Delivery",
+      "body": "Finished wheels are returned only to the confirmed mainland China address, or prepared for an agreed pickup. Return shipping and insurance follow the confirmed quote."
+    }
+  },
+  "scope": {
+    "title": "Scope & Notes",
+    "acceptedTitle": "Accepted items",
+    "acceptedBody": "Compatible rims, hubs, spokes, nipples, and related small parts. Confirm the hole count, axle standard, brake mount, freehub standard, and rim system before arranging shipment.",
+    "spareSpokesTitle": "Spare spokes",
+    "spareSpokesBody": "If the matching spoke is difficult to source during travel or racing, add spare spokes to the quote. Confirm quantity by front/rear wheel, drive/non-drive side, and length; the exact model, stock, and price follow the current quote.",
+    "importantTitle": "Important",
+    "items": [
+      "Components must be new or in good condition. Parts with cracks, deformation, impact damage, or severe wear may be refused.",
+      "Before shipping, provide the model, hole count, dimensions, freehub/brake interface, and a detailed packing list.",
+      "Typical turnaround is 3-7 business days after every part arrives and compatibility is confirmed; missing parts, rework, or special requests can extend it.",
+      "The customer covers round-trip shipping, packing, insurance, and any applicable charges; this service is limited to mainland China."
+    ]
+  },
+  "ownBuild": {
+    "title": "Building Your Own Wheels?",
+    "body": "If you prefer to assemble yourself using these parts, we support you. Access our technical guides and customization options below.",
+    "holeButton": "Open Rim Hole Pattern Options"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Mullet Wheelsets (Mixed Size)",
+      "body": "A practical setup for modern MTB builds: 29 inch front + 27.5 inch rear or 27.5 inch front + 26 inch rear. Use this when rollover, grip, and rear-end agility matter more than a matched wheel diameter.",
+      "frontTitle": "Front wheel",
+      "frontBody": "Prioritizes rollover capability, steering grip, and high-speed stability.",
+      "rearTitle": "Rear wheel",
+      "rearBody": "Improves acceleration, bike handling, and rear-frame clearance.",
+      "button": "Mullet QUICKBUY"
+    },
+    "singleWheel": {
+      "title": "Single Wheel Customization",
+      "body": "Use this path when you only need a front or rear replacement, want to reuse a compatible hub, or need one wheel matched to an existing build.",
+      "beforeTitle": "Before ordering",
+      "beforeBody": "Confirm axle standard, brake mount, spoke count, freehub body, rim depth, and tire clearance so the replacement wheel works with the current bike.",
+      "button": "Chat about one wheel"
+    },
+    "mixedRim": {
+      "title": "Mixed Rim Profiles",
+      "body": "Example riding scenarios where mixed rim profiles, with different front and rear specifications, provide a tactical advantage. This approach balances aerodynamics, handling, and durability.",
+      "builderButton": "Open Quick Custom Wheelset Builder",
+      "expertButton": "Consult a Wheelset Expert",
+      "differentModels": {
+        "title": "Different models",
+        "body": "Using completely different rim models, such as a lightweight front and heavy-duty rear, is common in custom builds to balance specific performance needs."
+      },
+      "differentHeights": {
+        "title": "Different heights",
+        "body": "For example, a 50mm front for handling plus a 60mm rear for aerodynamics and stiffness. This is a common mixed setup for crosswind stability and speed."
+      },
+      "cheatsheet": "Configuration Cheatsheet",
+      "climbing": {
+        "title": "Climbing",
+        "sizes": "Front: 30-40mm. Rear: 40-50mm.",
+        "body": "Front for handling and weight, rear for stiffness."
+      },
+      "aero": {
+        "title": "Aerodynamics",
+        "sizes": "Front: 50-60mm. Rear: 60-80mm.",
+        "body": "Front balances crosswinds, rear maximizes speed."
+      },
+      "training": {
+        "title": "Training / Durability",
+        "sizes": "Front: mid alloy/carbon. Rear: high/wide profile.",
+        "body": "Rear bears load, front preserves comfort."
+      },
+      "versatile": {
+        "title": "Mixed / Versatile",
+        "sizes": "Front: 40-50mm. Rear: 55-65mm.",
+        "body": "A balanced choice for racing and training."
+      }
+    }
+  }
+}

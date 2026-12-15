@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "Compatibiliteit controleren"
+  },
+  "dialog": {
+    "eyebrow": "Compatibiliteitscatalogus",
+    "title": "Zoek je frame of vork",
+    "close": "Sluiten",
+    "tabListLabel": "Onderdelen van de compatibiliteitscatalogus"
+  },
+  "tabs": {
+    "frame": "Framecompatibiliteit",
+    "fork": "Vorkcompatibiliteit",
+    "wheelset": "Wielsetmatch"
+  },
+  "search": {
+    "label": "Zoeken",
+    "placeholder": "Zoeken op merk of model",
+    "yearLabel": "Modeljaar",
+    "yearPlaceholder": "bijv. 2024",
+    "submit": "Zoeken",
+    "clear": "Wissen",
+    "searching": "Bezig met zoeken..."
+  },
+  "states": {
+    "initial": "Voer een merk, model of jaar in om de catalogus te doorzoeken.",
+    "empty": "Geen overeenkomende items gevonden.",
+    "unavailable": "Compatibiliteitsgegevens zijn tijdelijk niet beschikbaar. Probeer het opnieuw.",
+    "noAxleInterfaceStandards": "Er zijn geen asinterfacestandaarden geregistreerd."
+  },
+  "entry": {
+    "series": "Serie",
+    "generation": "Generatie",
+    "market": "Markt",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "Jaar niet opgegeven",
+    "allYears": "Alle jaren",
+    "axleInterfaceStandards": "Asinterfacestandaarden",
+    "wheelSize": "Wielmaat"
+  },
+  "pagination": {
+    "label": "Compatibiliteitsresultaten",
+    "previous": "Vorige pagina",
+    "next": "Volgende pagina",
+    "page": "Pagina {page} van {totalPages}"
+  },
+  "axleInterface": {
+    "position": "Positie",
+    "axleType": "Astype",
+    "millimetres": "mm",
+    "positions": {
+      "front": "Voor",
+      "rear": "Achter"
+    },
+    "axleTypes": {
+      "quickRelease": "Snelspanner",
+      "thruAxle": "Steekas",
+      "boltOn": "Boutbevestiging",
+      "other": "Andere"
+    },
+    "hubOverLocknutDimension": "Asafstand"
+  },
+  "wheelset": {
+    "refineSearch": "Er zijn te veel modellen gevonden. Voeg meer van de merk- of modelnaam toe.",
+    "noModelOptions": "Er is geen bijpassende combinatie van frame en vork gevonden.",
+    "missingBikeFrame": "Staat je fietsframe er niet bij?",
+    "modelLabel": "Fietsmodel en modeljaar",
+    "selectModel": "Selecteer een model",
+    "scopeNotice": "Resultaten vergelijken alleen de vastgelegde voor- en achterwielmaten en asinterfaces. Remmen, bandenspeling en andere compatibiliteitseisen worden niet gecontroleerd.",
+    "searchMinimumLength": "Voer minimaal twee tekens in om modellen te filteren.",
+    "incompleteModelOption": "De specificaties zijn onvolledig. Dit model kan wielsets nog niet filteren."
+  }
+}

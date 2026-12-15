@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "about": "Tentang kami",
+    "aboutPage": "Profil syarikat",
+    "ourStory": "Kisah kami",
+    "globalPartners": "Rakan kongsi global",
+    "oemOdm": "Pembuatan OEM dan ODM",
+    "certificates": "Sijil",
+    "membershipPoints": "Keahlian dan mata",
+    "pictureWarehouse": "Galeri gambar",
+    "contact": "Hubungi kami",
+    "aboutWebsite": "Saya dan laman ini"
+  },
+  "index": {
+    "title": "Company",
+    "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+    "cards": {
+      "about": {
+        "description": "Learn about our mission, values, and team.",
+        "cta": "About us"
+      },
+      "ourStory": {
+        "description": "Background on our product vision and the work behind it.",
+        "cta": "Read our story"
+      },
+      "globalPartners": {
+        "description": "Explore our global network of partners and collaborations.",
+        "cta": "View partners"
+      },
+      "oemOdm": {
+        "description": "Discover how we support OEM and ODM programs from design to delivery.",
+        "cta": "Learn about OEM & ODM"
+      },
+      "certificates": {
+        "description": "Review certifications and standards that support our quality commitments.",
+        "cta": "View certificates"
+      },
+      "contact": {
+        "description": "Get in touch with our team for enquiries and support.",
+        "cta": "Contact us"
+      }
+    }
+  },
+  "pages": {
+    "placeholder": "Content coming soon."
+  },
+  "aboutTabs": {
+    "ariaLabel": "About Us page navigation",
+    "factory": {
+      "label": "Factory",
+      "description": "Production scale, workshop flow, and factory context."
+    },
+    "appearance": {
+      "label": "Appearance",
+      "description": "Carbon rim finishes, logos, and surface customization."
+    },
+    "holePatterns": {
+      "label": "Hole Patterns",
+      "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+    }
+  }
+}

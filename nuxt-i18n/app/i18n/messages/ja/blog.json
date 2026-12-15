@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "すべて",
+    "news": "お知らせ",
+    "wheelsbuild": "ホイール組み立て"
+  },
+  "pages": {
+    "all": {
+      "title": "ブログ",
+      "intro": "最新情報、お知らせ、お役立ち記事をご紹介します。",
+      "metaTitle": "ブログ"
+    },
+    "news": {
+      "title": "お知らせ",
+      "intro": "製品の更新情報、お知らせ、簡単なガイドをご覧いただけます。",
+      "metaTitle": "ブログ · お知らせ"
+    },
+    "wheelsbuild": {
+      "title": "ホイール組み立て",
+      "intro": "ホイール組み立ての手順、確認事項、実用的なヒントをご紹介します。",
+      "metaTitle": "ブログ · ホイール組み立て"
+    },
+    "detail": {
+      "metaTitle": "ブログ",
+      "metaDescription": "最新の記事をお読みください。"
+    }
+  },
+  "actions": {
+    "readMore": "続きを読む",
+    "openArticle": "記事を読む"
+  },
+  "empty": "記事はまだありません。",
+  "notFound": "記事が見つかりません。",
+  "availableInOtherLanguages": "他の言語で読む",
+  "categoryAriaLabel": "ブログのカテゴリー"
+}

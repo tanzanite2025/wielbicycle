@@ -1,0 +1,29 @@
+{
+  "title": "Avancerade filter",
+  "priceRange": "Prisintervall",
+  "stockStatus": "Lagerstatus",
+  "sortBy": "Sortera efter",
+  "rating": "Betyg",
+  "inStock": "I lager",
+  "preOrder": "Förbeställning",
+  "andUp": "och uppåt",
+  "reset": "Återställ filter",
+  "sort": {
+    "newest": "Nyaste",
+    "priceLowToHigh": "Pris: Låg till Hög",
+    "priceHighToLow": "Pris: Hög till Låg",
+    "popular": "Mest populära",
+    "rating": "Bästa betyg"
+  },
+  "filters": "Filters",
+  "price": "Price",
+  "resetShort": "Reset",
+  "searchPlaceholder": "Search...",
+  "clearSearch": "Clear search",
+  "categories": "Kategorier",
+  "tags": "Tags",
+  "dateRange": "Date Range",
+  "from": "From",
+  "to": "To",
+  "currency": "Currency"
+}

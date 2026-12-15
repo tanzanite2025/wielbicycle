@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Butikskategorier",
+  "children": "Underkategorier",
+  "loading": "Indlæser kategorier...",
+  "all": "Alle",
+  "productFilter": "Produktfilter",
+  "empty": "No shop categories are available yet.",
+  "view": "Vis",
+  "item": "underkategori",
+  "items": "underkategorier"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "الأسئلة الشائعة",
+  "subtitle": "اعثر على إجابات للأسئلة الشائعة حول منتجاتنا وخدماتنا",
+  "ui": {
+    "quickAnswers": "إجابات سريعة عن الأسئلة الشائعة",
+    "all": "الكل",
+    "viewAll": "عرض كل FAQ",
+    "emptySection": "لا توجد FAQ متاحة لهذا القسم.",
+    "pageIntro": "تصفح الأسئلة الشائعة والإجابات السريعة حول الطلبات والمنتجات والخدمة.",
+    "searchPlaceholder": "ابحث في FAQ...",
+    "viewMoreContent": "عرض المزيد من المحتوى",
+    "noResults": "لم يتم العثور على FAQ تطابق \"{query}\"",
+    "loadingAnswers": "جار تحميل الإجابات",
+    "illustrationAlt": "صورة FAQ",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "عرض الصفحة المصدر",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "تعذر تحميل الإجابات. يرجى المحاولة مجددًا.",
+    "showingSavedAnswers": "تعذر تحديث الإجابات. يتم عرض آخر إجابات تم تحميلها."
+  }
+}

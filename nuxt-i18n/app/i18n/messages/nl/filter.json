@@ -1,0 +1,29 @@
+{
+  "title": "Geavanceerde filters",
+  "priceRange": "Prijsbereik",
+  "stockStatus": "Voorraadstatus",
+  "sortBy": "Sorteer op",
+  "rating": "Beoordeling",
+  "inStock": "Op voorraad",
+  "preOrder": "Voorbestelling",
+  "andUp": "en hoger",
+  "reset": "Filters resetten",
+  "sort": {
+    "newest": "Nieuwste",
+    "priceLowToHigh": "Prijs: Laag naar Hoog",
+    "priceHighToLow": "Prijs: Hoog naar Laag",
+    "popular": "Meest populair",
+    "rating": "Beste beoordeling"
+  },
+  "filters": "Filters",
+  "price": "Price",
+  "resetShort": "Reset",
+  "searchPlaceholder": "Search...",
+  "clearSearch": "Clear search",
+  "categories": "Categorieën",
+  "tags": "Tags",
+  "dateRange": "Date Range",
+  "from": "From",
+  "to": "To",
+  "currency": "Currency"
+}

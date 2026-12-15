@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "ブランド向けOEM/ODM製造"
+    },
+    "dealerBuilder": {
+      "title": "販売店・ホイール組み立て事業者向け卸売"
+    },
+    "teamsAndAmbassadors": {
+      "title": "レースチーム・ブランドアンバサダー"
+    },
+    "inquiryForm": {
+      "eyebrow": "グローバルパートナーシップ",
+      "title": "あなたのプロジェクトについて教えてください",
+      "description": "ご希望の協業内容を簡潔にお聞かせください。",
+      "partnershipType": "パートナーシップチャネル",
+      "businessType": "私は",
+      "organization": "会社または団体",
+      "name": "連絡先名",
+      "email": "メールアドレス",
+      "whatsapp": "WhatsApp番号（オプション）",
+      "wechat": "WeChat ID または電話番号 (オプション)",
+      "message": "プロジェクトの詳細と要件",
+      "responseTime": "48時間以内に返信します。",
+      "cancel": "キャンセル",
+      "submit": "送信",
+      "sending": "送信中...",
+      "submitFailed": "お問い合わせを送信できませんでした。接続を確認して、もう一度試してください。",
+      "submitSuccess": "お問い合わせありがとうございます。48時間以内にご返信します。",
+      "businessTypes": {
+        "brand": "自転車ブランド",
+        "bikeShop": "バイクショップまたはディーラー",
+        "wheelBuilder": "独立したホイールビルダー",
+        "team": "チームまたはサイクリングクラブ",
+        "rider": "個人ライダー",
+        "other": "その他"
+      }
+    }
+  }
+}

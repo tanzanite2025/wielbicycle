@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "查询适配"
+  },
+  "dialog": {
+    "eyebrow": "适配资料库",
+    "title": "查询车架或前叉适配",
+    "close": "关闭",
+    "tabListLabel": "适配资料库分类"
+  },
+  "tabs": {
+    "frame": "车架适配",
+    "fork": "前叉适配",
+    "wheelset": "轮组匹配"
+  },
+  "search": {
+    "label": "搜索",
+    "placeholder": "搜索品牌或型号",
+    "yearLabel": "车型年份",
+    "yearPlaceholder": "例如 2024",
+    "submit": "搜索",
+    "clear": "清除",
+    "searching": "搜索中..."
+  },
+  "states": {
+    "initial": "请输入品牌、型号或年份来搜索资料库。",
+    "empty": "没有找到匹配的记录。",
+    "unavailable": "适配数据暂时无法使用，请稍后再试。",
+    "noAxleInterfaceStandards": "尚未录入车轴接口标准。"
+  },
+  "entry": {
+    "series": "系列",
+    "generation": "代际",
+    "market": "市场",
+    "recordUpdatedAt": "资料更新时间",
+    "sourceVerifiedAt": "来源核验时间",
+    "dateUnavailable": "未提供",
+    "unknownYear": "未指定年份",
+    "allYears": "全部年份",
+    "axleInterfaceStandards": "车轴接口标准",
+    "wheelSize": "轮径"
+  },
+  "pagination": {
+    "label": "适配查询结果",
+    "previous": "上一页",
+    "next": "下一页",
+    "page": "第 {page} 页，共 {totalPages} 页"
+  },
+  "axleInterface": {
+    "position": "位置",
+    "axleType": "轴类型",
+    "millimetres": "毫米",
+    "positions": {
+      "front": "前",
+      "rear": "后"
+    },
+    "axleTypes": {
+      "quickRelease": "快拆",
+      "thruAxle": "桶轴",
+      "boltOn": "螺栓固定",
+      "other": "其他"
+    },
+    "hubOverLocknutDimension": "花鼓开档（OLD）"
+  },
+  "wheelset": {
+    "refineSearch": "匹配车型过多，请补充品牌或型号名称。",
+    "noModelOptions": "没有找到身份匹配的车架与前叉。",
+    "missingBikeFrame": "没有找到我的车架？",
+    "modelLabel": "车型与年份",
+    "selectModel": "选择车型",
+    "scopeNotice": "结果仅按已记录的前后轮径标称值和轴接口筛选；不包含刹车、轮胎间隙等其他兼容条件。",
+    "searchMinimumLength": "请输入至少两个字符以筛选车型。",
+    "incompleteModelOption": "规格资料尚未核实完整，暂不能用此车型筛选轮组。"
+  }
+}

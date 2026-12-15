@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM / ODM Brand Manufacturing"
+    },
+    "dealerBuilder": {
+      "title": "Dealer & Builder Wholesale"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Racing Teams & Ambassadors"
+    },
+    "inquiryForm": {
+      "eyebrow": "Global partnerships",
+      "title": "Tell us about your project",
+      "description": "Briefly tell us about your partnership needs.",
+      "partnershipType": "Partnership channel",
+      "businessType": "I am a",
+      "organization": "Company or organization",
+      "name": "Contact name",
+      "email": "Email address",
+      "whatsapp": "WhatsApp number (optional)",
+      "wechat": "WeChat ID or phone (optional)",
+      "message": "Project details and requirements",
+      "responseTime": "We'll reply within 48 hours.",
+      "cancel": "Cancel",
+      "submit": "Send",
+      "sending": "Sending...",
+      "submitFailed": "We could not send your enquiry. Please check your connection and try again.",
+      "submitSuccess": "Thank you for your enquiry. We will reply within 48 hours.",
+      "businessTypes": {
+        "brand": "Bicycle brand",
+        "bikeShop": "Bike shop or dealer",
+        "wheelBuilder": "Independent wheel builder",
+        "team": "Team or cycling club",
+        "rider": "Individual rider",
+        "other": "Other"
+      }
+    }
+  }
+}

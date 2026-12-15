@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "쇼핑 카테고리",
+  "children": "하위 카테고리",
+  "loading": "카테고리를 불러오는 중...",
+  "all": "전체",
+  "productFilter": "상품 필터",
+  "empty": "No shop categories are available yet.",
+  "view": "보기",
+  "item": "하위 항목",
+  "items": "하위 항목"
+}

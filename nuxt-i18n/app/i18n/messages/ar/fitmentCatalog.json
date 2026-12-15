@@ -1,0 +1,75 @@
+{
+  "trigger": {
+    "label": "تحقق من التوافق"
+  },
+  "dialog": {
+    "eyebrow": "كتالوج التوافق",
+    "title": "ابحث عن الإطار أو الشوكة",
+    "close": "إغلاق",
+    "tabListLabel": "أقسام كتالوج التوافق"
+  },
+  "tabs": {
+    "frame": "توافق الإطار",
+    "fork": "توافق الشوكة",
+    "wheelset": "مطابقة العجلات"
+  },
+  "search": {
+    "label": "بحث",
+    "placeholder": "ابحث حسب العلامة التجارية أو الطراز",
+    "yearLabel": "سنة الطراز",
+    "yearPlaceholder": "مثال: 2024",
+    "submit": "بحث",
+    "clear": "مسح",
+    "searching": "جارٍ البحث..."
+  },
+  "states": {
+    "initial": "أدخل علامة تجارية أو طرازًا أو سنة للبحث في الكتالوج.",
+    "empty": "لم يتم العثور على سجلات مطابقة.",
+    "unavailable": "بيانات التوافق غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى.",
+    "noAxleInterfaceStandards": "لم تُسجَّل معايير واجهة المحور."
+  },
+  "entry": {
+    "series": "السلسلة",
+    "generation": "الجيل",
+    "market": "السوق",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
+    "unknownYear": "السنة غير محددة",
+    "allYears": "كل السنوات",
+    "axleInterfaceStandards": "معايير واجهة المحور",
+    "wheelSize": "حجم العجلة"
+  },
+  "pagination": {
+    "label": "نتائج التوافق",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "page": "الصفحة {page} من {totalPages}"
+  },
+  "axleInterface": {
+    "position": "الموضع",
+    "axleType": "نوع المحور",
+    "millimetres": "مم",
+    "positions": {
+      "front": "أمامي",
+      "rear": "خلفي"
+    },
+    "axleTypes": {
+      "quickRelease": "قفل سريع",
+      "thruAxle": "محور عابر",
+      "boltOn": "تثبيت بالبراغي",
+      "other": "أخرى"
+    },
+    "hubOverLocknutDimension": "تباعد المحور"
+  },
+  "wheelset": {
+    "refineSearch": "تطابق عدد كبير من الطرز. أضف جزءًا من اسم العلامة أو الطراز.",
+    "noModelOptions": "لم يتم العثور على إطار وشوكة متطابقين لطراز الدراجة.",
+    "missingBikeFrame": "لم تجد إطار دراجتك؟",
+    "modelLabel": "طراز الدراجة وسنة الموديل",
+    "selectModel": "اختر طرازًا",
+    "scopeNotice": "تطابق النتائج تسميات حجم العجلة المسجلة وواجهات المحور الأمامية والخلفية فقط. لا يتم التحقق من الفرامل أو خلوص الإطار أو متطلبات التوافق الأخرى.",
+    "searchMinimumLength": "أدخل حرفين على الأقل لتصفية الطرز.",
+    "incompleteModelOption": "المواصفات غير مكتملة، ولا يمكن استخدام هذا الطراز لتصفية العجلات بعد."
+  }
+}

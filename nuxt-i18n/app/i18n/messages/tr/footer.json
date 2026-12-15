@@ -1,0 +1,77 @@
+{
+  "menus": {
+    "technology": "Teknoloji",
+    "products": "Ürünler",
+    "support": "Destek",
+    "company": "Şirket",
+    "resources": "Kaynaklar",
+    "siteOverview": "Site hakkında",
+    "policies": "Politikalar"
+  },
+  "links": {
+    "shop": "Mağaza",
+    "aboutTools": "Araçlar hakkında",
+    "tireSizeCharts": "Lastik rehberi",
+    "blog": "Blog",
+    "technicalDocs": "Teknik belgeler",
+    "wheelsetBuyersGuide": "Tekerlek seti rehberi",
+    "about": "Hakkımızda",
+    "aboutUs": "Hakkımızda",
+    "contact": "İletişim",
+    "contactUs": "İletişim",
+    "ourStory": "Hikâyemiz",
+    "globalPartners": "Küresel iş ortakları",
+    "oemOdm": "OEM ve ODM üretimi",
+    "certificates": "Sertifikalar",
+    "membershipPoints": "Üyelik ve puanlar",
+    "pictureWarehouse": "Fotoğraf arşivi",
+    "meThisWebsite": "Ben ve bu web sitesi",
+    "whyThisName": "Neden bu isim",
+    "workbenchFeed": "Atölyeden haberler"
+  },
+  "brand": {
+    "line1": "Top Sports Co., Limited. markasıdır.",
+    "line2": "Birim 1602, 16. kat, Lucky Centre,",
+    "line3": "165–171 Wan Chai Road, Wan Chai",
+    "line4": "Hong Kong.",
+    "hkLabel": "Hong Kong:",
+    "xmLabel": "Xiamen:"
+  },
+  "support": {
+    "allFaqs": "Sık sorulan sorular",
+    "payment": "Ödeme",
+    "afterSales": "Satış sonrası hizmet",
+    "warranty": "Garanti",
+    "productFeedback": "Ürün geri bildirimi",
+    "spokecalculator": "Jant teli hesaplayıcı"
+  },
+  "subscription": {
+    "label": "Yeni ürünler ve blog güncellemeleri için abone olun",
+    "placeholder": "E-posta adresinizi girin",
+    "emailLabel": "E-posta adresi",
+    "button": "Abone ol",
+    "loading": "Abone olunuyor…",
+    "success": "Abonelik başarılı. Lütfen e-postanızdan onaylayın.",
+    "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+    "failed": "Abonelik başarısız. Lütfen daha sonra tekrar deneyin.",
+    "verificationUnavailable": "Doğrulama kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "verificationFailed": "Doğrulama başarısız. Lütfen tekrar deneyin.",
+    "verificationExpired": "Doğrulamanın süresi doldu. Lütfen tekrar deneyin."
+  },
+  "accessibility": {
+    "navigation": "Alt bilgi gezinmesi",
+    "scrollLeft": "Alt bilgi menüsünü sola kaydır",
+    "scrollRight": "Alt bilgi menüsünü sağa kaydır",
+    "paymentMethods": "Kabul edilen ödeme yöntemleri",
+    "sslSecure": "Güvenli SSL bağlantısı",
+    "cardPayment": "Kartla ödeme"
+  },
+  "categories": {
+    "wheelset": "Amiral Ürünler",
+    "wheelComponents": "Bileşenler ve Aksesuarlar",
+    "tire": "Lastikler",
+    "spokeRepairKits": "Jant teli tamir kitleri",
+    "carbonRim": "Karbon jantlar"
+  },
+  "securityNotice": "Tüm sayfalar SSL şifrelemeli HTTPS kullanır. Ödemeler güvenli biçimde işlenir; kart bilgileri saklanmaz."
+}

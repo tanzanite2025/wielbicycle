@@ -1,0 +1,56 @@
+{
+  "searchResults": "搜索结果",
+  "searchFor": "搜索",
+  "allProducts": "所有商品",
+  "loading": "加载中...",
+  "noResults": "未找到商品",
+  "tryAdjustFilters": "请尝试调整筛选条件",
+  "loadMore": "加载更多",
+  "items": "件",
+  "nav": {
+    "technicalDocs": "技术资料",
+    "shop": "商城",
+    "aboutTools": "工具介绍",
+    "tireSizeCharts": "轮胎指南",
+    "blog": "博客",
+    "wheelsetBuyersGuide": "轮组指南",
+    "spokeGuides": "Spoke Guides"
+  },
+  "navShort": {
+    "tireSize": "Tire guides",
+    "calculator": "Calculator",
+    "points": "Points",
+    "picture": "Picture"
+  },
+  "detail": {
+    "viewDetails": "Product details",
+    "media": "Product media",
+    "viewVideo": "View product video",
+    "viewImage": "View product image",
+    "option": "Option",
+    "inStock": "In stock",
+    "outOfStock": "Out of stock",
+    "fulfillmentWeight": "配送重量",
+    "specifications": "Specifications",
+    "quantity": "Quantity",
+    "decreaseQuantity": "Decrease quantity",
+    "increaseQuantity": "Increase quantity",
+    "notFound": "Product not found",
+    "signatureNote": "订单总额达到 750 美元或以上时，配送需要收件人签名。",
+    "madeToOrder": {
+      "title": "定制生产",
+      "description": "该商品会在订单确认后开始生产，生产时间会叠加到物流时间，预计排期将随订单确认。",
+      "cancellation": "仅可在生产或材料下料开始前申请取消。生产开始后，取消可能受限，并可能产生定制处理费用。"
+    },
+    "spokeRepairKit": {
+      "coverageEyebrow": "覆盖轮组型号",
+      "coverageTitle": "该修补包覆盖的轮组型号",
+      "coverageDescription": "下单时可从已记录的轮组型号中选择。打开型号链接，可以核对精确的辐条长度和条帽规格。",
+      "current": "现售",
+      "legacy": "旧型号",
+      "viewSpecs": "查看辐条长度",
+      "viewSpecsAria": "查看 {model} 的精确辐条规格"
+    },
+    "rimAppearanceGuide": "了解碳圈外观工艺：纹理、光泽与 Logo"
+  }
+}

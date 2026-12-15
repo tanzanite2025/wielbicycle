@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "แถบด้านข้างบัญชี",
+    "addresses": {
+      "eyebrow": "รายละเอียดการจัดส่ง",
+      "title": "ที่อยู่",
+      "boundary": "การดำเนินการนี้จะแก้ไขที่อยู่สำหรับจัดส่งในการชำระเงินปัจจุบัน สมุดที่อยู่บัญชีถาวรควรเชื่อมต่อกับแหล่งแบ็กเอนด์แหล่งเดียวในภายหลัง",
+      "saveToCheckout": "ใช้สำหรับชำระเงิน",
+      "saved": "อัปเดตที่อยู่จัดส่งของการชำระเงินแล้ว",
+      "fields": {
+        "name": "ชื่อ",
+        "phone": "หมายเลขโทรศัพท์",
+        "address": "ที่อยู่",
+        "city": "เมือง",
+        "state": "รัฐ / จังหวัด",
+        "zip": "รหัสไปรษณีย์",
+        "country": "ประเทศ",
+        "selectStateProvince": "เลือกรัฐ / จังหวัด",
+        "selectCountryFirst": "โปรดเลือกประเทศก่อน",
+        "selectCountry": "เลือกประเทศ"
+      }
+    },
+    "cart": {
+      "eyebrow": "พร้อมจ่ายเงิน",
+      "title": "รถเข็น"
+    },
+    "actions": {
+      "goShop": "ไปที่ร้าน",
+      "refresh": "รีเฟรช",
+      "retry": "ลองอีกครั้ง"
+    },
+    "loginPrompt": {
+      "featuresLabel": "ฟีเจอร์บัญชี"
+    },
+    "features": {
+      "points": {
+        "title": "คะแนน",
+        "desc": "ระดับสมาชิกและคะแนนคงเหลือ"
+      },
+      "wishlist": {
+        "title": "สิ่งที่ปรารถนา",
+        "desc": "ผลิตภัณฑ์ที่บันทึกไว้และเพิ่มลงตะกร้าอย่างรวดเร็ว"
+      },
+      "cart": {
+        "title": "รถเข็น",
+        "desc": "ตรวจสอบผลิตภัณฑ์และชำระเงินเร็วขึ้น"
+      },
+      "addresses": {
+        "title": "ที่อยู่",
+        "desc": "เตรียมรายละเอียดการจัดส่งเพื่อชำระเงิน"
+      }
+    },
+    "points": {
+      "currentLevel": "ระดับปัจจุบัน",
+      "progress": "ความคืบหน้า",
+      "viewFull": "ศูนย์สมาชิกเต็มรูปแบบ",
+      "unit": "คะแนน",
+      "progressAriaLabel": "ความคืบหน้าระดับสมาชิก",
+      "discountRate": "อัตราส่วนลด"
+    },
+    "kicker": "ศูนย์บัญชี",
+    "guestTitle": "ลงชื่อเข้าใช้เพื่อดำเนินการต่อ",
+    "memberSubtitle": "คะแนน สิ่งที่อยากได้ ตะกร้าสินค้า และรายละเอียดการชำระเงินจะถูกจัดกลุ่มไว้ที่นี่",
+    "guestSubtitle": "ทางลัดนี้ใน Dock จะเปิดพื้นที่บัญชีส่วนตัวของคุณ",
+    "summary": {
+      "ariaLabel": "สรุปบัญชี",
+      "saved": "บันทึกแล้ว",
+      "cart": "รถเข็น"
+    },
+    "tabs": {
+      "ariaLabel": "ส่วนบัญชี",
+      "referral": "แนะนำเพื่อน"
+    },
+    "memberTitle": "บัญชีของฉัน",
+    "referral": {
+      "loading": "กำลังโหลดศูนย์อ้างอิงของคุณ...",
+      "kicker": "แนะนำเพื่อน",
+      "title": "แบ่งปันรหัสอ้างอิงของคุณ",
+      "description": "แบ่งปันรหัสเฉพาะของคุณกับเพื่อน ๆ คะแนนการลงทะเบียนจะถูกเพิ่มไปยังยอดคะแนนปกติของบัญชีใหม่",
+      "yourCode": "รหัสอ้างอิงของคุณ",
+      "codeGeneratedNote": "รหัสอ้างอิงเฉพาะของคุณถูกสร้างขึ้นโดยอัตโนมัติสำหรับบัญชีนี้ คะแนนการลงทะเบียนจะถูกเพิ่มเข้าไปในยอดคะแนนปกติของคุณและจะไม่ถูกติดตามแยกกัน",
+      "copy": "คัดลอกลิงก์อ้างอิง",
+      "share": "ชวนเพื่อน",
+      "invitationLink": "ลิงค์คำเชิญของคุณ",
+      "copyFailed": "เลือกและคัดลอกลิงก์คำเชิญด้านบนเพื่อส่งให้เพื่อน",
+      "copied": "คัดลอกลิงก์ผู้อ้างอิงแล้ว",
+      "invited": "เชิญ",
+      "successful": "ประสบความสำเร็จ",
+      "pendingPoints": "รางวัลผู้อ้างอิงที่รอดำเนินการ",
+      "settledPoints": "ตัดสินรางวัลผู้อ้างอิงแล้ว",
+      "registrationPointsRule": "คะแนน {points} จะถูกโอนเข้าบัญชีใหม่ทันทีที่ลงทะเบียน และยังคงเป็นคะแนนปกติ",
+      "ruleSummary": "รับ {points} คะแนนหลังจากจัดส่งคำสั่งซื้อและสิ้นสุดระยะเวลารอ {days} วัน",
+      "ruleFallback": "รางวัลเป็นไปตามกฎของโปรแกรมการอ้างอิงปัจจุบัน",
+      "historyKicker": "กิจกรรม",
+      "historyTitle": "ประวัติการอ้างอิง",
+      "empty": "ผู้อ้างอิงคนแรกของคุณจะปรากฏที่นี่",
+      "newCustomer": "ลูกค้าใหม่",
+      "disabledTitle": "ศูนย์อ้างอิงถูกหยุดชั่วคราว",
+      "disabledDescription": "โปรแกรมนี้ไม่สามารถใช้ได้ในขณะนี้ บัญชีและคะแนนของคุณยังคงไม่เปลี่ยนแปลง",
+      "signInTitle": "ลงชื่อเข้าใช้เพื่อดูรหัสอ้างอิงของคุณ",
+      "signInDescription": "รหัสอ้างอิงและลิงก์การแชร์ของคุณจะใช้งานได้หลังจากที่คุณลงชื่อเข้าใช้",
+      "signIn": "เข้าสู่ระบบ",
+      "loadFailed": "ไม่สามารถโหลดข้อมูลการอ้างอิงได้",
+      "awaitingOrder": "รอออเดอร์แรกอยู่ครับ",
+      "status": {
+        "pending": "รอดำเนินการ",
+        "ordered": "สั่งจ่ายแล้ว",
+        "vesting": "ระบายความร้อนออก",
+        "settled": "ตัดสินแล้ว",
+        "expired": "หมดอายุแล้ว",
+        "revoked": "เพิกถอนแล้ว",
+        "reversed": "ย้อนกลับ"
+      },
+      "summaryLabel": "สรุปการแนะนำเพื่อน"
+    },
+    "wishlist": {
+      "eyebrow": "สินค้าที่บันทึกไว้",
+      "title": "สิ่งที่ปรารถนา",
+      "addAll": "เพิ่มทั้งหมด",
+      "addToCart": "เพิ่มลงในรถเข็น",
+      "missingProduct": "ผลิตภัณฑ์ที่บันทึกไว้นี้ต้องมีข้อมูลผลิตภัณฑ์ก่อนที่จะเพิ่มลงตะกร้า",
+      "added": "เพิ่มลงในรถเข็นแล้ว",
+      "addedAll": "สินค้า Wishlist เพิ่มลงตะกร้าแล้ว"
+    },
+    "orders": {
+      "eyebrow": "ประวัติการซื้อ",
+      "title": "คำสั่งของฉัน",
+      "loading": "กำลังโหลดคำสั่งซื้อ...",
+      "emptyTitle": "ยังไม่มีคำสั่งซื้อ",
+      "emptyDescription": "การซื้อที่เสร็จสมบูรณ์จะปรากฏที่นี่พร้อมรายละเอียดการจัดส่ง",
+      "item": "รายการ",
+      "items": "รายการ",
+      "loadingDetail": "กำลังโหลดรายละเอียดคำสั่งซื้อ...",
+      "shippingAddress": "ที่อยู่จัดส่ง",
+      "delivery": "จัดส่ง",
+      "product": "สินค้า",
+      "tracking": "การติดตาม",
+      "loadingTracking": "กำลังโหลด...",
+      "viewTracking": "ดูการอัปเดต",
+      "trackingUpdate": "ติดตามการอัพเดต",
+      "afterSales": "การสนับสนุนหลังการขาย",
+      "loadingAfterSales": "กำลังโหลด...",
+      "refreshAfterSales": "รีเฟรช",
+      "resolution": "ความละเอียด",
+      "returnTracking": "การติดตามการกลับมา",
+      "afterSalesItem": "รายการ",
+      "quantity": "ปริมาณ",
+      "reason": "เหตุผล",
+      "description": "คำอธิบาย",
+      "submitting": "กำลังส่ง...",
+      "submitRequest": "ส่งคำขอ",
+      "cancelling": "กำลังยกเลิก...",
+      "cancel": "ยกเลิกคำสั่งซื้อ",
+      "previous": "หน้าก่อน",
+      "next": "หน้าถัดไป",
+      "loadFailed": "ไม่สามารถโหลดคำสั่งซื้อได้",
+      "detailFailed": "ไม่สามารถโหลดรายละเอียดการสั่งซื้อได้",
+      "afterSalesLoadFailed": "ไม่สามารถโหลดคำขอหลังการขายได้",
+      "afterSalesSubmitFailed": "ไม่สามารถส่งคำขอหลังการขายได้",
+      "trackingFailed": "การอัปเดตการติดตามยังไม่พร้อมใช้งาน",
+      "cancelConfirm": "ยกเลิกคำสั่งซื้อนี้ใช่ไหม",
+      "cancelFailed": "ไม่สามารถยกเลิกคำสั่งซื้อนี้ได้",
+      "status": {
+        "pending": "รอดำเนินการ"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "ลงทะเบียน",
+    "loginTitle": "เข้าสู่ระบบ",
+    "username": "ชื่อผู้ใช้",
+    "email": "อีเมล",
+    "password": "รหัสผ่าน",
+    "registering": "กำลังลงทะเบียน...",
+    "loggingIn": "กำลังเข้าสู่ระบบ...",
+    "alreadyHaveAccount": "มีบัญชีอยู่แล้ว?",
+    "dontHaveAccount": "ยังไม่มีบัญชี?",
+    "usernameOrEmail": "ชื่อผู้ใช้หรืออีเมล",
+    "rememberMe": "Remember me",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "เราให้ความสำคัญกับความเป็นส่วนตัวของคุณอย่างจริงจัง การเชื่อมต่อทั้งหมดได้รับการเข้ารหัส และข้อมูลของคุณยังคงเป็นของคุณ",
+    "intro": {
+      "login": "ยินดีต้อนรับกลับมา! เลือกวิธีการลงชื่อเข้าใช้:",
+      "register": "สร้างบัญชีในไม่กี่วินาที:"
+    },
+    "divider": {
+      "email": "หรือทางอีเมล์"
+    },
+    "fields": {
+      "username": "ชื่อผู้ใช้",
+      "email": "อีเมล",
+      "password": "รหัสผ่าน",
+      "referralCode": "รหัสอ้างอิง (ไม่บังคับ)",
+      "referralCodePlaceholder": "ป้อนรหัสอ้างอิงของเพื่อน",
+      "referralCodeHint": "รหัสจะถูกใช้เมื่อคุณลงชื่อเข้าใช้หลังจากการลงทะเบียน",
+      "rememberMe": "จำฉันไว้"
+    },
+    "actions": {
+      "close": "ปิดกล่องโต้ตอบการลงชื่อเข้าใช้",
+      "signIn": "เข้าสู่ระบบ",
+      "signUp": "ลงทะเบียน",
+      "signingIn": "กำลังลงชื่อเข้าใช้...",
+      "signingUp": "กำลังลงทะเบียน...",
+      "continueWithGoogle": "ดำเนินการต่อด้วย Google"
+    },
+    "switch": {
+      "noAccount": "ยังไม่มีบัญชี?",
+      "hasAccount": "มีบัญชีอยู่แล้ว?",
+      "signUpHere": "ลงทะเบียนที่นี่",
+      "signInHere": "เข้าสู่ระบบที่นี่"
+    },
+    "completion": {
+      "loginTitle": "ลงชื่อเข้าใช้แล้ว",
+      "loginMessage": "ข้อมูลบัญชีของคุณได้รับการซิงค์แล้ว คลิกด้านล่างเพื่อดำเนินการต่อ",
+      "googleLoginMessage": "ลงชื่อเข้าใช้บัญชี Google ของคุณแล้ว และข้อมูลของคุณได้รับการซิงค์แล้ว",
+      "loginCta": "ตกลง กลับมา",
+      "registerTitle": "สร้างบัญชีแล้ว",
+      "registerMessage": "บัญชีของคุณถูกสร้างขึ้นแล้ว คลิกด้านล่างเพื่อลงชื่อเข้าใช้และกลับมา",
+      "registerCta": "เข้าสู่ระบบตอนนี้"
+    },
+    "validation": {
+      "invalidEmail": "กรุณากรอกที่อยู่อีเมลที่ถูกต้อง",
+      "passwordMin": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
+      "passwordUppercase": "รหัสผ่านต้องมีอักษรตัวพิมพ์ใหญ่อย่างน้อยหนึ่งตัว"
+    },
+    "errors": {
+      "loginFailed": "การเข้าสู่ระบบล้มเหลว โปรดลองอีกครั้ง",
+      "registrationFailed": "การลงทะเบียนล้มเหลว โปรดลองอีกครั้ง",
+      "googleLoginFailed": "การลงชื่อเข้าใช้ Google ล้มเหลว โปรดลองอีกครั้ง",
+      "googleInitFailed": "ไม่สามารถเริ่มการลงชื่อเข้าใช้ Google ได้ โปรดลองอีกครั้ง"
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "ทั้งหมด",
+      "news": "ข่าวสาร",
+      "wheelsbuild": "การประกอบล้อ"
+    },
+    "pages": {
+      "all": {
+        "title": "บล็อก",
+        "intro": "อัปเดต ประกาศ และบทความที่เป็นประโยชน์",
+        "metaTitle": "บล็อก"
+      },
+      "news": {
+        "title": "ข่าวสาร",
+        "intro": "อัปเดตผลิตภัณฑ์ ประกาศ และคู่มือฉบับย่อ",
+        "metaTitle": "บล็อก · ข่าวสาร"
+      },
+      "wheelsbuild": {
+        "title": "การประกอบล้อ",
+        "intro": "ขั้นตอนการประกอบล้อ การตรวจสอบ และเคล็ดลับที่นำไปใช้ได้จริง",
+        "metaTitle": "บล็อก · การประกอบล้อ"
+      },
+      "detail": {
+        "metaTitle": "บล็อก",
+        "metaDescription": "อ่านบทความล่าสุด"
+      }
+    },
+    "actions": {
+      "readMore": "อ่านเพิ่มเติม",
+      "openArticle": "เปิดบทความ"
+    },
+    "empty": "ยังไม่มีบทความ",
+    "notFound": "ไม่พบบทความ",
+    "availableInOtherLanguages": "มีให้อ่านในภาษาอื่น",
+    "categoryAriaLabel": "หมวดหมู่บล็อก"
+  },
+  "breadcrumbs": {
+    "home": "หน้าแรก",
+    "guides": "คู่มือ",
+    "blog": "บล็อก",
+    "pageSections": "ส่วนต่าง ๆ ของหน้า",
+    "label": "เส้นทางนำทาง",
+    "siteSections": "ส่วนต่าง ๆ ของเว็บไซต์"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "ตะกร้าสินค้า",
+    "title": "ตะกร้า",
+    "closeAriaLabel": "ปิดตะกร้า",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "เพิ่มในรายการโปรด",
+      "remove": "ลบ",
+      "continueShopping": "เลือกซื้อสินค้าต่อ",
+      "checkout": "ดำเนินการชำระเงิน"
+    },
+    "empty": {
+      "title": "ตะกร้าของคุณว่างอยู่",
+      "description": "เพิ่มสินค้าบางรายการเพื่อเริ่มต้น!"
+    },
+    "summary": {
+      "subtotal": "ยอดรวมย่อย",
+      "shipping": "ค่าจัดส่ง",
+      "calculatedAtCheckout": "คำนวณตอนชำระเงิน",
+      "tax": "ภาษี",
+      "estimatedTotal": "ยอดรวมโดยประมาณ",
+      "finalShippingNote": "ค่าจัดส่งสุดท้ายจะใช้ใบเสนอราคาจาก backend หลังจากคุณเลือกปลายทาง"
+    },
+    "loading": "กำลังโหลดรถเข็น..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "ปิดแชท",
+      "collapse": "ยุบแผงแชท",
+      "expand": "ขยายแผงแชท",
+      "closeHistory": "ปิดประวัติการเข้าชม",
+      "backToWelcome": "กลับมาต้อนรับ.",
+      "switchToChat": "สลับไปที่การแชท",
+      "contactViaWhatsApp": "ติดต่อผ่านทาง WhatsApp",
+      "whatsapp": "วอทส์แอพพ์",
+      "email": "อีเมล"
+    },
+    "attachments": {
+      "title": "เพิ่มในการแชท",
+      "open": "เพิ่มไฟล์แนบหรือการอ้างอิง",
+      "photoLibrary": "ส่งภาพโทรศัพท์",
+      "camera": "ถ่ายรูป",
+      "order": "ส่งออเดอร์",
+      "product": "ส่งสินค้า"
+    },
+    "productPicker": {
+      "title": "เลือกผลิตภัณฑ์",
+      "description": "ค้นหาผลิตภัณฑ์และเพิ่มลงในข้อความของคุณ",
+      "placeholder": "ค้นหาผลิตภัณฑ์...",
+      "search": "ค้นหา",
+      "searching": "กำลังค้นหา...",
+      "clear": "ล้างการค้นหา",
+      "collapse": "ปิดตัวเลือกผลิตภัณฑ์",
+      "empty": "ป้อนชื่อผลิตภัณฑ์ SKU หรือคำสำคัญเพื่อค้นหา",
+      "noResults": "ไม่พบสินค้า.",
+      "error": "ค้นหาผลิตภัณฑ์ล้มเหลว โปรดลองอีกครั้ง",
+      "send": "ส่งสินค้า",
+      "select": "เลือกผลิตภัณฑ์"
+    },
+    "productDraft": {
+      "selected": "สินค้าที่เลือก",
+      "remove": "ลบผลิตภัณฑ์ที่เลือก"
+    },
+    "fallback": {
+      "agent": "ตัวแทน",
+      "customer": "ลูกค้า",
+      "unknown": "ไม่ทราบ"
+    },
+    "history": {
+      "title": "ประวัติการเรียกดู"
+    },
+    "welcome": {
+      "logoAlt": "แชทสนับสนุนลูกค้า",
+      "title": "สวัสดี!",
+      "description": "พูดคุยกับทีมงานของเรา ติดตามคำสั่งซื้อของคุณ หรือค้นหาคำตอบในคำถามที่พบบ่อยของเรา",
+      "onlineTeam": "ทีมสนับสนุนออนไลน์",
+      "onlineSummary": "{count} {agentLabel} ออนไลน์ · โดยทั่วไปทีมงานของเราจะตอบกลับภายในไม่กี่นาที",
+      "agentSingular": "ตัวแทน",
+      "agentPlural": "ตัวแทน",
+      "startCta": "เริ่ม — แชท คำสั่งซื้อ และคำถามที่พบบ่อย",
+      "continueCta": "ดำเนินการต่อ — แชท คำสั่งซื้อ และคำถามที่พบบ่อย"
+    },
+    "agentSelector": {
+      "online": "ออนไลน์",
+      "descriptions": {
+        "tech": "ความเข้ากันได้ ข้อมูลจำเพาะ การตั้งค่า และการแก้ไขปัญหา",
+        "afterSales": "การติดตามคำสั่งซื้อ การรับประกัน การคืนสินค้า และความช่วยเหลือหลังการซื้อ",
+        "sales": "คำถามก่อนการขาย ราคา และใบเสนอราคา",
+        "default": "พูดคุยกับทีมงานของเราเพื่อขอความช่วยเหลือและคำแนะนำ"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "ออนไลน์",
+        "busy": "ยุ่ง",
+        "away": "ไม่อยู่",
+        "offline": "ออฟไลน์"
+      },
+      "conversations": "บทสนทนา",
+      "emptyConversations": "ยังไม่มีการสนทนา",
+      "noMessages": "ไม่มีข้อความ",
+      "refreshConversations": "รีเฟรชการสนทนา",
+      "backToList": "กลับไปที่รายการสนทนา",
+      "messagePlaceholder": "พิมพ์ข้อความ...",
+      "justNow": "แค่ตอนนี้"
+    },
+    "tabs": {
+      "chat": "แชท",
+      "products": "สินค้า",
+      "orders": "คำสั่งซื้อ",
+      "test": "รายงานผลการทดสอบ",
+      "tire": "ยาง",
+      "faq": "คำถามที่พบบ่อย",
+      "warranty": "การรับประกัน",
+      "member": "สมาชิก",
+      "calculator": "เครื่องคิดเลข"
+    },
+    "orders": {
+      "madeToOrder": "สั่งทำ",
+      "stock": "ในสต็อก",
+      "mixed": "เติมเต็มแบบผสม",
+      "production": "การผลิต",
+      "productionStatus": {
+        "notApplicable": "ไม่สามารถใช้ได้",
+        "notStarted": "รอการผลิต",
+        "started": "ในการผลิต",
+        "completed": "การผลิตเสร็จสมบูรณ์",
+        "cancelled": "ยกเลิกการผลิตแล้ว"
+      },
+      "productionStartedAt": "เริ่มการผลิตแล้ว",
+      "productionCompletedAt": "การผลิตเสร็จสมบูรณ์",
+      "signatureRequired": "ต้องลงนามในการจัดส่ง",
+      "items": "รายการ",
+      "item": "รายการ",
+      "loading": "กำลังโหลดคำสั่งซื้อ...",
+      "empty": "ยังไม่มีคำสั่งซื้อ",
+      "confirm": "ยืนยันคำสั่งซื้อด้วยการสนับสนุน"
+    },
+    "transfer": {
+      "title": "โอนการสนทนา",
+      "targetAgentLabel": "ตัวแทนเป้าหมาย *",
+      "targetAgentPlaceholder": "เลือกตัวแทน",
+      "noteLabel": "ใบโอน (ไม่บังคับ)",
+      "notePlaceholder": "ตัวอย่างเช่น: ลูกค้าต้องการความช่วยเหลือด้านเทคนิค...",
+      "cancel": "ยกเลิก",
+      "transferring": "กำลังโอน...",
+      "confirm": "ยืนยันการโอนเงิน",
+      "alertSelectAgent": "เลือกตัวแทนที่จะโอนการสนทนานี้ไปให้",
+      "alertCurrentAgent": "คุณไม่สามารถโอนการสนทนาไปยังตัวแทนปัจจุบันได้",
+      "alertSuccess": "การสนทนาถูกถ่ายโอนไปยัง {agent}",
+      "alertFailed": "การโอนล้มเหลว",
+      "alertRetry": "การโอนล้มเหลว โปรดลองอีกครั้งในภายหลัง",
+      "requestFailed": "คำขอโอนล้มเหลว"
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "ขณะนี้ไม่สามารถคำนวณภาษีสำหรับที่อยู่นี้ได้ โปรดลองอีกครั้งภายหลังหรือติดต่อฝ่ายสนับสนุน"
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "เลือกรัฐหรือจังหวัด"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "เปิดในเบราว์เซอร์ของโทรศัพท์",
+      "description": "หากเข้าสู่ระบบหรือชำระเงินไม่สำเร็จ ให้ใช้เมนูของแอปเพื่อเปิดหน้านี้ในเบราว์เซอร์ของโทรศัพท์ หรือคัดลอกลิงก์ด้านล่าง",
+      "linkLabel": "ลิงก์ของหน้าปัจจุบัน",
+      "copyLink": "คัดลอกลิงก์",
+      "copied": "คัดลอกลิงก์แล้ว",
+      "copyFailed": "ไม่สามารถคัดลอกอัตโนมัติได้ โปรดเลือกลิงก์ด้านบนแล้วคัดลอกด้วยตนเอง",
+      "dismiss": "ปิดข้อความเบราว์เซอร์"
+    },
+    "close": "Close",
+    "share": "แชร์",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "กำลังโหลด...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "ลิงก์โซเชียลมีเดีย"
+  },
+  "company": {
+    "nav": {
+      "about": "เกี่ยวกับเรา",
+      "aboutPage": "ข้อมูลบริษัท",
+      "ourStory": "เรื่องราวของเรา",
+      "globalPartners": "พันธมิตรทั่วโลก",
+      "oemOdm": "การผลิตแบบ OEM และ ODM",
+      "certificates": "ใบรับรอง",
+      "membershipPoints": "สมาชิกและคะแนน",
+      "pictureWarehouse": "คลังภาพ",
+      "contact": "ติดต่อเรา",
+      "aboutWebsite": "ฉันกับเว็บไซต์นี้"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "ศูนย์ผู้ใช้",
+    "openSidebar": "เปิดแถบด้านข้าง",
+    "menu": "เมนู",
+    "chat": "แชท",
+    "quickBuy": "ซื้อด่วน",
+    "quick": "ด่วน",
+    "openCart": "เปิดตะกร้า",
+    "cart": "ตะกร้า",
+    "openWishlist": "เปิดรายการโปรด",
+    "saved": "บันทึก"
+  },
+  "faq": {
+    "title": "คำถามที่พบบ่อย",
+    "subtitle": "ค้นหาคำตอบสำหรับคำถามทั่วไปเกี่ยวกับสินค้าและบริการของเรา",
+    "ui": {
+      "quickAnswers": "คำตอบด่วนสำหรับคำถามทั่วไป",
+      "all": "ทั้งหมด",
+      "viewAll": "ดู FAQ ทั้งหมด",
+      "emptySection": "ยังไม่มี FAQ สำหรับส่วนนี้",
+      "pageIntro": "ดูคำถามทั่วไปและคำตอบด่วนเกี่ยวกับคำสั่งซื้อ สินค้า และบริการ",
+      "searchPlaceholder": "ค้นหา FAQ...",
+      "viewMoreContent": "ดูเนื้อหาเพิ่มเติม",
+      "noResults": "ไม่พบ FAQ ที่ตรงกับ \"{query}\"",
+      "loadingAnswers": "กำลังโหลดคำตอบ",
+      "illustrationAlt": "ภาพประกอบ FAQ",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "ดูหน้าต้นทาง",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "ไม่สามารถโหลดคำตอบได้ โปรดลองอีกครั้ง",
+      "showingSavedAnswers": "ไม่สามารถอัปเดตคำตอบได้ กำลังแสดงคำตอบที่โหลดครั้งล่าสุด"
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "ช่วยเราปรับปรุงหน้านี้และเครื่องมือที่คุณใช้ทุกวัน",
+    "empty": "ยังไม่มีการส่งความคิดเห็นสำหรับหน้านี้",
+    "formIntro": "แบ่งปันความคิดเห็นหรือแจ้งปัญหาเกี่ยวกับหน้านี้",
+    "messageLabel": "ข้อความ",
+    "messagePlaceholder": "บอกเราว่าส่วนใดใช้งานได้ดีหรือพบปัญหาอะไร…",
+    "optionalName": "ชื่อของคุณ (ไม่บังคับ)",
+    "namePlaceholder": "กรอกชื่อของคุณ (ไม่บังคับ)",
+    "optionalEmail": "อีเมลของคุณ (ไม่บังคับ และไม่เปิดเผยต่อสาธารณะ)",
+    "emailPlaceholder": "ใช้เพื่อติดต่อกลับเท่านั้น และจะไม่เปิดเผยต่อสาธารณะ",
+    "submit": "ส่งความคิดเห็น",
+    "loading": "กำลังโหลดความคิดเห็น…",
+    "loginRequired": "โปรดเข้าสู่ระบบเพื่อแสดงความคิดเห็น",
+    "loginCta": "เข้าสู่ระบบหรือสร้างบัญชี",
+    "liveChatCta": "เปิดแชตสด",
+    "searchLabel": "ค้นหาความคิดเห็น",
+    "searchPlaceholder": "พิมพ์เพื่อกรองความคิดเห็นในหน้านี้…",
+    "anonymous": "สมาชิก",
+    "submitting": "กำลังส่ง…",
+    "defaultTitle": "แบ่งปันความคิดเห็นของคุณ",
+    "storeReply": "คำตอบจากร้านค้า",
+    "required": "โปรดกรอกความคิดเห็นก่อนส่ง",
+    "submitFailed": "ส่งความคิดเห็นไม่สำเร็จ โปรดลองอีกครั้ง",
+    "pendingMessage": "ส่งแล้ว ความคิดเห็นจะแสดงหลังจากตรวจสอบเรียบร้อย",
+    "checkingEligibility": "กำลังตรวจสอบสถานะการเข้าสู่ระบบ…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "ตัวกรองขั้นสูง",
+    "priceRange": "ช่วงราคา",
+    "stockStatus": "สถานะสต็อก",
+    "sortBy": "เรียงตาม",
+    "rating": "คะแนน",
+    "inStock": "มีสินค้า",
+    "preOrder": "สั่งจองล่วงหน้า",
+    "andUp": "ขึ้นไป",
+    "reset": "รีเซ็ตตัวกรอง",
+    "sort": {
+      "newest": "ใหม่ล่าสุด",
+      "priceLowToHigh": "ราคา: ต่ำไปสูง",
+      "priceHighToLow": "ราคา: สูงไปต่ำ",
+      "popular": "ยอดนิยมสูงสุด",
+      "rating": "คะแนนดีที่สุด"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "หมวดหมู่",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "ตรวจสอบความเข้ากันได้"
+    },
+    "dialog": {
+      "eyebrow": "แคตตาล็อกความเข้ากันได้",
+      "title": "ค้นหาเฟรมหรือส้อมของคุณ",
+      "close": "ปิด",
+      "tabListLabel": "ส่วนต่าง ๆ ของแคตตาล็อกความเข้ากันได้"
+    },
+    "tabs": {
+      "frame": "ความเข้ากันได้ของเฟรม",
+      "fork": "ความเข้ากันได้ของส้อม",
+      "wheelset": "จับคู่ชุดล้อ"
+    },
+    "search": {
+      "label": "ค้นหา",
+      "placeholder": "ค้นหาตามแบรนด์หรือรุ่น",
+      "yearLabel": "ปีของรุ่น",
+      "yearPlaceholder": "เช่น 2024",
+      "submit": "ค้นหา",
+      "clear": "ล้าง",
+      "searching": "กำลังค้นหา..."
+    },
+    "states": {
+      "initial": "ป้อนแบรนด์ รุ่น หรือปีเพื่อค้นหาในแคตตาล็อก",
+      "empty": "ไม่พบรายการที่ตรงกัน",
+      "unavailable": "ไม่สามารถใช้ข้อมูลความเข้ากันได้ชั่วคราว โปรดลองอีกครั้ง",
+      "noAxleInterfaceStandards": "ยังไม่มีการบันทึกมาตรฐานส่วนต่อประสานเพลา"
+    },
+    "entry": {
+      "series": "ซีรีส์",
+      "generation": "เจเนอเรชัน",
+      "market": "ตลาด",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "ไม่ระบุปี",
+      "allYears": "ทุกปี",
+      "axleInterfaceStandards": "มาตรฐานส่วนต่อประสานเพลา",
+      "wheelSize": "ขนาดล้อ"
+    },
+    "pagination": {
+      "label": "ผลลัพธ์ความเข้ากันได้",
+      "previous": "หน้าก่อนหน้า",
+      "next": "หน้าถัดไป",
+      "page": "หน้า {page} จาก {totalPages}"
+    },
+    "axleInterface": {
+      "position": "ตำแหน่ง",
+      "axleType": "ประเภทแกน",
+      "millimetres": "มม.",
+      "positions": {
+        "front": "ด้านหน้า",
+        "rear": "ด้านหลัง"
+      },
+      "axleTypes": {
+        "quickRelease": "แกนปลดเร็ว",
+        "thruAxle": "แกนทะลุ",
+        "boltOn": "ยึดด้วยโบลต์",
+        "other": "อื่น ๆ"
+      },
+      "hubOverLocknutDimension": "ระยะห่างแกน"
+    },
+    "wheelset": {
+      "refineSearch": "พบรุ่นที่ตรงกันมากเกินไป โปรดเพิ่มชื่อแบรนด์หรือรุ่น",
+      "noModelOptions": "ไม่พบเฟรมและตะเกียบที่ตรงกับรุ่นจักรยาน",
+      "missingBikeFrame": "ไม่พบเฟรมจักรยานของคุณใช่ไหม?",
+      "modelLabel": "รุ่นจักรยานและปีรุ่น",
+      "selectModel": "เลือกรุ่น",
+      "scopeNotice": "ผลลัพธ์จับคู่เฉพาะป้ายขนาดล้อหน้าและหลังกับอินเทอร์เฟซเพลาที่บันทึกไว้เท่านั้น ไม่ได้ตรวจสอบเบรก ระยะห่างยาง หรือข้อกำหนดความเข้ากันได้อื่น",
+      "searchMinimumLength": "ป้อนอย่างน้อยสองตัวอักษรเพื่อกรองรุ่นจักรยาน",
+      "incompleteModelOption": "ข้อมูลจำเพาะยังไม่ครบ จึงยังใช้รุ่นนี้กรองชุดล้อไม่ได้"
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "เทคโนโลยี",
+      "products": "สินค้า",
+      "support": "ฝ่ายช่วยเหลือ",
+      "company": "บริษัท",
+      "resources": "แหล่งข้อมูล",
+      "siteOverview": "เกี่ยวกับเว็บไซต์",
+      "policies": "นโยบาย"
+    },
+    "links": {
+      "shop": "ร้านค้า",
+      "aboutTools": "เกี่ยวกับเครื่องมือ",
+      "tireSizeCharts": "คู่มือยาง",
+      "blog": "บล็อก",
+      "technicalDocs": "เอกสารทางเทคนิค",
+      "wheelsetBuyersGuide": "คู่มือชุดล้อ",
+      "about": "เกี่ยวกับเรา",
+      "aboutUs": "เกี่ยวกับเรา",
+      "contact": "ติดต่อเรา",
+      "contactUs": "ติดต่อเรา",
+      "ourStory": "เรื่องราวของเรา",
+      "globalPartners": "พันธมิตรทั่วโลก",
+      "oemOdm": "การผลิตแบบ OEM และ ODM",
+      "certificates": "ใบรับรอง",
+      "membershipPoints": "สมาชิกและคะแนน",
+      "pictureWarehouse": "คลังภาพ",
+      "meThisWebsite": "ฉันกับเว็บไซต์นี้",
+      "whyThisName": "ที่มาของชื่อ",
+      "workbenchFeed": "ข่าวสารจากเวิร์กช็อป"
+    },
+    "brand": {
+      "line1": "แบรนด์ของ Top Sports Co., Limited.",
+      "line2": "ห้อง 1602 ชั้น 16 อาคาร Lucky Centre",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "ฮ่องกง",
+      "hkLabel": "ฮ่องกง:",
+      "xmLabel": "เซี่ยเหมิน:"
+    },
+    "support": {
+      "allFaqs": "คำถามที่พบบ่อย",
+      "payment": "การชำระเงิน",
+      "afterSales": "บริการหลังการขาย",
+      "warranty": "การรับประกัน",
+      "productFeedback": "ความคิดเห็นเกี่ยวกับสินค้า",
+      "spokecalculator": "เครื่องคำนวณซี่ลวด"
+    },
+    "subscription": {
+      "label": "สมัครรับข่าวสินค้าใหม่และบทความบล็อก",
+      "placeholder": "กรอกอีเมลของคุณ",
+      "emailLabel": "ที่อยู่อีเมล",
+      "button": "สมัครรับข่าว",
+      "loading": "กำลังสมัคร…",
+      "success": "สมัครสำเร็จ โปรดยืนยันผ่านอีเมลของคุณ",
+      "invalidEmail": "โปรดกรอกที่อยู่อีเมลที่ถูกต้อง",
+      "failed": "สมัครไม่สำเร็จ โปรดลองอีกครั้งภายหลัง",
+      "verificationUnavailable": "ไม่สามารถยืนยันได้ในขณะนี้ โปรดลองอีกครั้งภายหลัง",
+      "verificationFailed": "ยืนยันไม่สำเร็จ โปรดลองอีกครั้ง",
+      "verificationExpired": "การยืนยันหมดอายุแล้ว โปรดลองอีกครั้ง"
+    },
+    "accessibility": {
+      "navigation": "เมนูส่วนท้ายเว็บไซต์",
+      "scrollLeft": "เลื่อนเมนูส่วนท้ายไปทางซ้าย",
+      "scrollRight": "เลื่อนเมนูส่วนท้ายไปทางขวา",
+      "paymentMethods": "วิธีชำระเงินที่รองรับ",
+      "sslSecure": "การเชื่อมต่อ SSL ที่ปลอดภัย",
+      "cardPayment": "ชำระเงินด้วยบัตร"
+    },
+    "categories": {
+      "wheelset": "ผลิตภัณฑ์เรือธง",
+      "wheelComponents": "ส่วนประกอบและอุปกรณ์เสริม",
+      "tire": "ยาง",
+      "spokeRepairKits": "ชุดซ่อมซี่ลวด",
+      "carbonRim": "ขอบล้อคาร์บอน"
+    },
+    "securityNotice": "ทุกหน้าใช้ HTTPS พร้อมการเข้ารหัส SSL การชำระเงินได้รับการประมวลผลอย่างปลอดภัย และไม่มีการจัดเก็บข้อมูลบัตร"
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "กำลังโหลดเมนู…",
+      "loadFailed": "ไม่สามารถโหลดเมนูได้ โปรดลองอีกครั้ง"
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "เมนูหลักบนมือถือ",
+      "previousCategories": "หมวดหมู่ก่อนหน้า",
+      "nextCategories": "หมวดหมู่ถัดไป",
+      "sections": {
+        "products": "ร้านค้า",
+        "technology": "เทคโนโลยี",
+        "resources": "แหล่งข้อมูล",
+        "support": "ช่วยเหลือ",
+        "company": "บริษัท",
+        "guides": "คู่มือ"
+      }
+    },
+    "searchHint": {
+      "title": "ค้นหาสินค้าและ FAQ",
+      "body": "คลิกเพื่อค้นหาสินค้า FAQ และอื่นๆ"
+    },
+    "languagePicker": {
+      "title": "ภาษา",
+      "trigger": "เปลี่ยนภาษา",
+      "close": "ปิดตัวเลือกภาษา",
+      "optionsLabel": "เลือกภาษา"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "เมนูค้นหาเนื้อหา",
+      "optionsLabel": "เลือกปลายทาง",
+      "trigger": "เปิดตัวเลือกการค้นหา",
+      "triggerBody": "เลือกสินค้า คำถามที่พบบ่อย หน้า หรือบล็อก",
+      "afterSalesTitle": "บริการหลังการขาย",
+      "afterSalesDescription": "อ่านข้อมูลเกี่ยวกับการคืนสินค้า การรับประกัน และบริการหลังการขาย",
+      "afterSalesAction": "ดูรายละเอียด",
+      "contactSupportPrompt": "มีข้อสงสัยเกี่ยวกับการซื้อหรือไม่ ติดต่อเราได้เลย",
+      "contactSupportAction": "ติดต่อฝ่ายสนับสนุน",
+      "quickLinks": {
+        "warrantyTitle": "นโยบายการรับประกัน",
+        "companyTitle": "เกี่ยวกับเรา",
+        "wheelBuildingTitle": "การประกอบล้อและตรวจสอบคุณภาพ",
+        "spokeCalculatorTitle": "เครื่องคำนวณความยาวซี่ลวด",
+        "viewAction": "ดู",
+        "calculateAction": "คำนวณ"
+      },
+      "options": {
+        "products": "สินค้า",
+        "faq": "คำถามที่พบบ่อย",
+        "pages": "หน้า",
+        "blog": "บล็อก",
+        "productsDescription": "เลือกดูหมวดหมู่หรือกรองตามขนาดล้อ รูปแบบการปั่น และความเข้ากันได้",
+        "faqDescription": "ค้นหาคำตอบสำหรับคำถามที่พบบ่อย",
+        "pagesDescription": "ค้นหาหน้าด้วยชื่อ คำค้น หรือ URL",
+        "blogDescription": "เลือกชมบทความและหัวข้อต่าง ๆ ในบล็อก"
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "ร้านค้า",
+      "items": {
+        "0": {
+          "label": "หมวดหมู่ A"
+        },
+        "1": {
+          "label": "หมวดหมู่ B"
+        },
+        "2": {
+          "label": "หมวดหมู่ C"
+        }
+      }
+    },
+    "support": {
+      "label": "สนับสนุน",
+      "items": {
+        "0": {
+          "label": "คำถามที่พบบ่อย"
+        },
+        "1": {
+          "label": "ติดต่อเรา"
+        },
+        "2": {
+          "label": "การรับประกัน"
+        }
+      }
+    },
+    "about": {
+      "label": "เกี่ยวกับเรา",
+      "items": {
+        "0": {
+          "label": "เรื่องราวของเรา"
+        },
+        "1": {
+          "label": "ทีมงาน"
+        },
+        "2": {
+          "label": "โอกาสการงาน"
+        }
+      }
+    },
+    "member": {
+      "label": "สมาชิก",
+      "items": {
+        "0": {
+          "label": "แผนสมาชิก"
+        },
+        "1": {
+          "label": "คะแนนและรางวัล"
+        },
+        "2": {
+          "label": "ข้อเสนอพิเศษ"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "guideTabs": {
+      "tireFrameClearance": "ช่องว่างระหว่างยางกับเฟรม",
+      "schwalbeCircumference": "เส้นรอบวงยาง Schwalbe",
+      "tubeless": "ยางแบบไม่มียางในและการติดตั้ง",
+      "overview": "ภาพรวมการเลือกซื้อ",
+      "safetyInstructions": "คำแนะนำด้านความปลอดภัย",
+      "sampleAssembly": "ประกอบล้อและสั่งทำตามต้องการ",
+      "appearanceLogo": "รูปลักษณ์และโลโก้"
+    }
+  },
+  "policyTabs": {
+    "cookie": "นโยบายคุกกี้",
+    "privacy": "นโยบายความเป็นส่วนตัว",
+    "refundCancellation": "นโยบายการคืนเงินและการยกเลิก",
+    "terms": "เงื่อนไขการใช้บริการ"
+  },
+  "privacy": {
+    "button": "คำแถลงความเป็นส่วนตัว",
+    "title": "คำแถลงความเป็นส่วนตัว"
+  },
+  "privateOrderAttachments": {
+    "attachment": "ไฟล์แนบ",
+    "closePreview": "ปิดตัวอย่าง",
+    "download": "ดาวน์โหลด",
+    "downloadFailed": "ไม่สามารถดาวน์โหลดไฟล์แนบนี้ได้ โปรดรีเฟรชหน้าแล้วลองอีกครั้ง",
+    "downloadToView": "ดาวน์โหลดไฟล์นี้เพื่อดูเนื้อหา",
+    "image": "รูปภาพ",
+    "loading": "กำลังโหลด…",
+    "readFailed": "ไม่สามารถเปิดไฟล์แนบนี้ได้ โปรดรีเฟรชหน้าแล้วลองอีกครั้ง",
+    "shipmentImage": "รูปภาพการจัดส่ง",
+    "video": "วิดีโอ"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "ข้อมูลสินค้า",
+    "tabListLabel": "ส่วนข้อมูลสินค้า",
+    "tabs": {
+      "details": "รายละเอียด",
+      "afterSales": "บริการหลังการขาย",
+      "packaging": "บรรจุภัณฑ์",
+      "productShippingInfo": "การจัดส่ง"
+    },
+    "empty": {
+      "details": "ยังไม่ได้เพิ่มรายละเอียดสินค้า",
+      "afterSales": "ยังไม่ได้เพิ่มข้อมูลบริการหลังการขาย",
+      "packaging": "ยังไม่ได้เพิ่มข้อมูลบรรจุภัณฑ์",
+      "productShippingInfo": "ยังไม่ได้เพิ่มข้อมูลการจัดส่ง"
+    }
+  },
+  "productReviews": {
+    "eyebrow": "ความคิดเห็นจากลูกค้า",
+    "title": "คะแนนและรีวิว",
+    "summaryLabel": "{rating} จาก 5 จากรีวิว {count} รายการ",
+    "reviewCount": "รีวิว {count} รายการ",
+    "loading": "กำลังโหลดรีวิว...",
+    "loadError": "ไม่สามารถโหลดรีวิวได้",
+    "retry": "ลองอีกครั้ง",
+    "empty": "ยังไม่มีรีวิว",
+    "ratingLabel": "{rating} จาก 5 ดาว",
+    "imageAlt": "รูปภาพรีวิวจากลูกค้า",
+    "verifiedPurchase": "ยืนยันการซื้อแล้ว",
+    "helpfulCount": "{count} คนพบว่ามีประโยชน์",
+    "storeReply": "คำตอบจากร้านค้า",
+    "loadingMore": "กำลังโหลดเพิ่มเติม...",
+    "loadMore": "โหลดรีวิวเพิ่มเติม"
+  },
+  "products": {
+    "searchResults": "ผลการค้นหา",
+    "searchFor": "ค้นหา",
+    "allProducts": "สินค้าทั้งหมด",
+    "loading": "กำลังโหลด...",
+    "noResults": "ไม่พบสินค้า",
+    "tryAdjustFilters": "ลองปรับตัวกรอง",
+    "loadMore": "โหลดเพิ่มเติม",
+    "items": "รายการ",
+    "nav": {
+      "shop": "ร้านค้า",
+      "aboutTools": "เกี่ยวกับเครื่องมือ",
+      "tireSizeCharts": "คู่มือยาง",
+      "blog": "บล็อก",
+      "technicalDocs": "เอกสารทางเทคนิค",
+      "wheelsetBuyersGuide": "คู่มือชุดล้อ",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "น้ำหนักจัดส่ง",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "ขั้นตอนซื้อด่วน",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "หมวดหมู่",
+      "placeholder": "ค้นหาสินค้า... (กด Enter หรือหยุดพิมพ์เพื่อค้นหา)"
+    },
+    "placeholder": {
+      "stepTitle": "ขั้นตอน {step}",
+      "stepName": "ขั้นตอน {step}"
+    },
+    "summary": {
+      "items": "รายการ",
+      "weight": "น้ำหนัก",
+      "price": "ราคา"
+    },
+    "actions": {
+      "toCart": "ไปที่ตะกร้า",
+      "payment": "ชำระเงิน",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "โม่",
+      "frontAxle": "ระยะดุมหน้า",
+      "rearAxle": "ระยะดุมหลัง",
+      "spokeHoleCount": "จำนวนรูซี่ลวด",
+      "drillingPattern": "รูปแบบการเจาะ",
+      "finish": "การตกแต่งผิว"
+    },
+    "allStepsComplete": "ทำครบทุกขั้นตอนแล้ว",
+    "editLastStep": "ตรวจสอบขั้นตอนสุดท้าย"
+  },
+  "recommendations": {
+    "previous": "สินค้าแนะนำก่อนหน้า",
+    "next": "สินค้าแนะนำถัดไป",
+    "title": "สินค้าแนะนำ",
+    "empty": "ยังไม่มีสินค้าแนะนำ",
+    "shopTitle": "สินค้าแนะนำ",
+    "productDetailTitle": "คุณอาจชอบสินค้านี้ด้วย"
+  },
+  "search": {
+    "placeholder": "ค้นหา...",
+    "button": "ค้นหา",
+    "popularTitle": "การค้นหายอดนิยม",
+    "popularAriaLabel": "การค้นหายอดนิยม",
+    "recommendedProducts": "สินค้าแนะนำ",
+    "recommendedProductsTitle": "เริ่มจากสินค้ายอดนิยม",
+    "recommendedCategoriesTitle": "เลือกดูตามประเภท"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "หมวดหมู่ร้านค้า",
+    "children": "หมวดหมู่ย่อย",
+    "loading": "กำลังโหลดหมวดหมู่...",
+    "all": "ทั้งหมด",
+    "productFilter": "ตัวกรองสินค้า",
+    "empty": "No shop categories are available yet.",
+    "view": "ดู",
+    "item": "หมวดหมู่ย่อย",
+    "items": "หมวดหมู่ย่อย"
+  },
+  "shopPage": {
+    "categoryRailLabel": "การนำทางหมวดหมู่ร้านค้า",
+    "products": {
+      "loading": "กำลังโหลดสินค้า...",
+      "empty": {
+        "title": "ยังไม่มีสินค้าพร้อมใช้งาน",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "เพิ่มในรายการที่อยากได้",
+      "view": "ดู"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "ตัวกรองและอื่นๆ",
+    "staticPages": "หน้า",
+    "categories": "หมวดหมู่สินค้า",
+    "categoriesPlaceholder": "ต้นไม้หมวดหมู่สินค้า (จะดำเนินการ)",
+    "quickSearch": "ค้นหาด่วน",
+    "productSearch": "ค้นหาสินค้า",
+    "searchProductPlaceholder": "ป้อนชื่อสินค้า...",
+    "searchProducts": "ค้นหาสินค้า",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "กรองชุดล้อ ขอบล้อ และดุมล้อ",
+      "description": "เลือกหมวดหมู่ ขนาดล้อ หรือรูปแบบการปั่นเพื่อค้นหาสินค้าที่ตรงกัน",
+      "loading": "กำลังโหลดตัวกรองสินค้า…",
+      "loadFailed": "โหลดตัวกรองสินค้าไม่สำเร็จ",
+      "retry": "ลองอีกครั้ง",
+      "reset": "ล้างตัวกรอง",
+      "directSearch": "ค้นหาโดยตรง",
+      "viewResults": "ค้นหาสินค้าที่ตรงกัน",
+      "wheelSize": "ขนาดล้อ",
+      "wheelSizeHint": "เลือกขนาดเดียวกันทั้งสองล้อ หรือกำหนดล้อหน้าและล้อหลังแยกกัน",
+      "sameFrontRear": "ขนาดล้อหน้าและหลังเท่ากัน",
+      "frontWheelSize": "ล้อหน้า",
+      "rearWheelSize": "ล้อหลัง",
+      "ridingUse": "รูปแบบการปั่น",
+      "compatibility": "ความเข้ากันได้",
+      "tubelessSupport": "ความเข้ากันได้กับยางไร้ยางใน",
+      "tubelessSupported": "รองรับการใช้งานแบบไร้ยางใน",
+      "selected": "เลือกแล้ว",
+      "notSure": "ไม่แน่ใจ",
+      "fields": {
+        "frontAxle": "แกนล้อหน้า",
+        "rearAxle": "แกนล้อหลัง",
+        "brakeInterface": "มาตรฐานเบรก",
+        "freehubBody": "ตัวฟรีฮับ"
+      },
+      "empty": "ยังไม่มีตัวกรองสำหรับหมวดหมู่นี้",
+      "ridingUseLabels": {
+        "allMountain": "MTB ออลเมาน์เทน",
+        "bmx": "BMX",
+        "crossCountry": "MTB ครอสคันทรี",
+        "cyclocross": "ไซโคลครอส",
+        "dirtJump": "กระโดดดิน",
+        "downhill": "MTB ดาวน์ฮิลล์",
+        "enduro": "MTB เอนดูโร",
+        "fatBike": "แฟตไบก์",
+        "foldingBike": "จักรยานพับ",
+        "gravel": "ปั่นทางกรวด",
+        "road": "ปั่นถนน",
+        "snow": "ปั่นบนหิมะ",
+        "touringBikepacking": "ทัวร์ริ่ง / ไบก์แพ็กกิง",
+        "trail": "MTB เทรล",
+        "track": "ปั่นลู่",
+        "triathlonTimeTrial": "ไตรกีฬา / ไทม์ไทรอัล",
+        "trials": "ไทรอัล",
+        "urbanCommuting": "ปั่นในเมือง"
+      },
+      "addWheelSize": "เพิ่มขนาด",
+      "wheelsetsCategory": "ชุดล้อ"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "คำถามที่พบบ่อย",
+      "payment": "การชำระเงิน",
+      "shipping": "การจัดส่ง",
+      "afterSales": "บริการหลังการขาย",
+      "warranty": "การรับประกัน",
+      "warrantyCheck": "ตรวจสอบการรับประกัน",
+      "productFeedback": "ความคิดเห็นเกี่ยวกับสินค้า",
+      "spokeCalculator": "เครื่องคำนวณซี่ลวด",
+      "testReport": "รายงานการทดสอบ"
+    }
+  },
+  "toolsNavigation": {
+    "label": "เครื่องมือ",
+    "overviewLabel": "ภาพรวมเครื่องมือ",
+    "eyebrow": "การเลือกชิ้นส่วนจักรยาน",
+    "description": "ค้นหา กรอง และเปรียบเทียบข้อมูลจำเพาะของชิ้นส่วน แต่ละเครื่องมือมีคำอธิบายเพื่อช่วยให้เข้าใจผลลัพธ์",
+    "openTool": "เปิดเครื่องมือ",
+    "schwalbeTireSelectorLabel": "เครื่องมือเลือกยาง Schwalbe",
+    "schwalbeTireSelectorDescription": "ค้นหาและกรองแคตตาล็อกยาง Schwalbe ตามรุ่นและขนาด พร้อมคำอธิบายโครงสร้างและข้อมูลจำเพาะ",
+    "brandWheelsetSpokeSpecsLabel": "ข้อมูลจำเพาะซี่ลวดและหัวซี่ลวดของชุดล้อ",
+    "brandWheelsetSpokeSpecsDescription": "กรองตามแบรนด์หรือค้นหารุ่นชุดล้อเพื่อดูความยาวซี่ลวด รูปแบบการขึ้นซี่ลวด และข้อมูลจำเพาะหัวซี่ลวด พร้อมคำอธิบายชุดซ่อม",
+    "spokeLengthCalculatorLabel": "เครื่องคำนวณความยาวซี่ลวด",
+    "spokeLengthCalculatorDescription": "คำนวณความยาวซี่ลวดล้อหน้าและล้อหลังด้วยขั้นตอนครบถ้วนสำหรับขอบล้อ ดุม รูปแบบการขึ้นซี่ การชดเชย และหัวซี่ พร้อมคำแนะนำการวัดและคำอธิบายผลลัพธ์",
+    "spokeLacingTopologySimulatorLabel": "เครื่องจำลองรูปแบบการขึ้นซี่ลวด",
+    "spokeLacingTopologySimulatorDescription": "ดูตัวอย่างตำแหน่งรูซี่ล้อ รูปแบบการขึ้นซี่ การจัดวาง G3 และ 2:1 และรูปทรงของหน้าแปลนทั้งสอง พร้อมคำอธิบายและข้อจำกัดของภาพตัวอย่าง",
+    "dynamicTirePressureCalculatorLabel": "เครื่องคำนวณแรงดันยางแบบไดนามิก",
+    "dynamicTirePressureCalculatorDescription": "ดูว่าภาระ แรงดัน ความเร็ว และมุมเอียงเปลี่ยนพื้นที่สัมผัสยางและแรงขณะเข้าโค้งที่ประเมินไว้อย่างไร",
+    "spokeStressReliefMechanicsLabel": "กลศาสตร์การคลายความเค้นของซี่ลวดสเตนเลส",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "เครื่องคำนวณความยาววาล์วยางใน",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "ตัวช่วยตรวจสอบความเข้ากันได้ของโม่และเฟืองหลัง",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "เครื่องคำนวณความเข้ากันได้ของความกว้างยางและขอบล้อ",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "เครื่องมือแปลงขนาดยาง",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "register": "ลงทะเบียน",
+    "login": "เข้าสู่ระบบ",
+    "logout": "ออกจากระบบ",
+    "points": "คะแนน: {count}",
+    "memberCenter": "Member Center",
+    "closeLogin": "Close Login"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "ไม่ทราบ"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "ยังไม่มีชุดล้อที่ตรงกับข้อกำหนดความเข้ากันได้นี้",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "วิธีจับคู่",
+      "questionnaire": "ตามข้อกำหนด",
+      "bikeModel": "ตามรุ่นจักรยาน"
+    },
+    "optionHelp": {
+      "trigger": "ดูรายละเอียดเกี่ยวกับ {option}"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "รายการที่อยากได้",
+    "subtitle": "สินค้าที่คุณเพิ่มในรายการโปรดจะแสดงที่นี่",
+    "closeAriaLabel": "ปิดรายการโปรด",
+    "loading": "กำลังโหลดรายการที่อยากได้...",
+    "productImageAlt": "รูปสินค้า",
+    "productFallback": "สินค้า",
+    "empty": {
+      "title": "รายการโปรดของคุณว่างอยู่",
+      "description": "บันทึกสินค้าที่คุณชอบเพื่อค้นหาและแชร์ได้อย่างรวดเร็วในภายหลัง"
+    },
+    "actions": {
+      "shareToChat": "แชร์ไปที่แชท",
+      "remove": "ลบ"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "ข่าวสารจากเวิร์กช็อป",
+      "title": "บันทึกจากเวิร์กช็อป",
+      "description": "บันทึกการประกอบ การซ่อม การวัด และความเข้ากันได้จากหน้างานจริงในเวิร์กช็อป",
+      "metaTitle": "ข่าวสารจากเวิร์กช็อป | บันทึกจากเวิร์กช็อป",
+      "metaDescription": "บันทึกการประกอบ การซ่อม การวัด และความเข้ากันได้จากหน้างานจริงในเวิร์กช็อป"
+    },
+    "states": {
+      "unavailable": "ไม่สามารถเปิดบันทึกจากเวิร์กช็อปได้ชั่วคราว",
+      "loading": "กำลังโหลดบันทึกจากเวิร์กช็อป...",
+      "empty": "ยังไม่มีการเผยแพร่บันทึกจากเวิร์กช็อป",
+      "upToDate": "คุณได้รับข้อมูลล่าสุดแล้ว"
+    },
+    "actions": {
+      "retry": "ลองอีกครั้ง",
+      "loadMore": "โหลดบันทึกเพิ่มเติม",
+      "loadingMore": "กำลังโหลด..."
+    },
+    "accessibility": {
+      "feed": "บันทึกจากเวิร์กช็อป",
+      "topics": "หัวข้อของรายการ"
+    },
+    "entry": {
+      "mentionedOrUsed": "สินค้าที่กล่าวถึงหรือใช้งาน",
+      "workshopPhoto": "ภาพจากเวิร์กช็อป"
+    },
+    "lightbox": {
+      "label": "ภาพจากเวิร์กช็อป",
+      "close": "ปิด",
+      "previousPhoto": "ภาพก่อนหน้า",
+      "nextPhoto": "ภาพถัดไป"
+    }
+  }
+}

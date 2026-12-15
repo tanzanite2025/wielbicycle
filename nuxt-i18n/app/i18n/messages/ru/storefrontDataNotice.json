@@ -1,0 +1,43 @@
+{
+
+  "hero": {
+    "loading": {
+      "title": "Loading the visual showcase",
+      "description": "Preparing the latest factory and product visuals."
+    },
+    "error": {
+      "title": "The visual showcase is unavailable",
+      "description": "The rest of the home page is still ready to explore."
+    },
+    "localeFallback": {
+      "title": "Using our standard visual showcase",
+      "description": "A localized visual selection is not available yet."
+    },
+    "builtInFallback": {
+      "title": "Using the built-in visual showcase",
+      "description": "The latest configured visual selection could not be loaded."
+    }
+  },
+  "productFamilies": {
+    "localeFallback": {
+      "title": "Using the standard product families",
+      "description": "A localized product-family selection is not available yet."
+    },
+    "loading": {
+      "title": "Loading product families",
+      "description": "Preparing the current product categories."
+    },
+    "error": {
+      "title": "Product families are unavailable",
+      "description": "Browse all products while the category selection is restored."
+    },
+    "emptyConfigured": {
+      "title": "Product families are being prepared",
+      "description": "Browse all products while the selected categories are being updated."
+    },
+    "emptyUnconfigured": {
+      "title": "Product families are not ready yet",
+      "description": "Browse all products while categories are being prepared."
+    }
+  }
+}

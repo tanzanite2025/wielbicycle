@@ -1,0 +1,40 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM-/ODM-produktion for cykelmærker"
+    },
+    "dealerBuilder": {
+      "title": "Engros til cykelbutikker og hjulbyggere"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Racerhold og ambassadører"
+    },
+    "inquiryForm": {
+      "eyebrow": "Globale partnerskaber",
+      "title": "Fortæl os om dit projekt",
+      "description": "Fortæl kort om dine samarbejdsbehov.",
+      "partnershipType": "Partnerskabskanal",
+      "businessType": "jeg er en",
+      "organization": "Virksomhed eller organisation",
+      "name": "Navn på kontaktperson",
+      "email": "E-mailadresse",
+      "whatsapp": "WhatsApp-nummer (valgfrit)",
+      "wechat": "WeChat ID eller telefon (valgfrit)",
+      "message": "Projektdetaljer og krav",
+      "responseTime": "Vi svarer inden for 48 timer.",
+      "cancel": "Annuller",
+      "submit": "Send",
+      "sending": "Sender...",
+      "submitFailed": "Vi kunne ikke sende din forespørgsel. Tjek venligst din forbindelse og prøv igen.",
+      "submitSuccess": "Tak for din henvendelse. Vi svarer inden for 48 timer.",
+      "businessTypes": {
+        "brand": "Cykelmærke",
+        "bikeShop": "Cykelbutik eller forhandler",
+        "wheelBuilder": "Uafhængig hjulbygger",
+        "team": "Hold eller cykelklub",
+        "rider": "Individuel rytter",
+        "other": "Andet"
+      }
+    }
+  }
+}

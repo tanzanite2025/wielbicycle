@@ -1,0 +1,1854 @@
+{
+  "accountSidebar": {
+    "ariaLabel": "계정 사이드바",
+    "addresses": {
+      "eyebrow": "배송 세부정보",
+      "title": "주소",
+      "boundary": "현재 결제 배송 주소가 편집됩니다. 영구 계정 주소록은 나중에 하나의 백엔드 소스에 연결되어야 합니다.",
+      "saveToCheckout": "결제에 사용",
+      "saved": "결제 배송 주소가 업데이트되었습니다.",
+      "fields": {
+        "name": "이름",
+        "phone": "전화번호",
+        "address": "주소",
+        "city": "도시",
+        "state": "주 / 도",
+        "zip": "우편번호",
+        "country": "국가",
+        "selectStateProvince": "주 / 도 선택",
+        "selectCountryFirst": "먼저 국가를 선택하세요",
+        "selectCountry": "국가 선택"
+      }
+    },
+    "cart": {
+      "eyebrow": "결제 준비 완료",
+      "title": "장바구니"
+    },
+    "actions": {
+      "goShop": "가게로 이동",
+      "refresh": "새로고침",
+      "retry": "재시도"
+    },
+    "loginPrompt": {
+      "featuresLabel": "계정 기능"
+    },
+    "features": {
+      "points": {
+        "title": "포인트",
+        "desc": "멤버십 등급 및 포인트 잔액"
+      },
+      "wishlist": {
+        "title": "위시리스트",
+        "desc": "저장된 제품 및 빠른 장바구니 추가"
+      },
+      "cart": {
+        "title": "장바구니",
+        "desc": "제품 검토 및 결제 속도 향상"
+      },
+      "addresses": {
+        "title": "주소",
+        "desc": "결제를 위한 배송 세부정보 준비"
+      }
+    },
+    "points": {
+      "currentLevel": "현재 레벨",
+      "progress": "진행상황",
+      "viewFull": "풀멤버십센터",
+      "unit": "포인트",
+      "progressAriaLabel": "멤버십 등급 진행 상황",
+      "discountRate": "할인율"
+    },
+    "kicker": "계정 허브",
+    "guestTitle": "계속하려면 로그인하세요.",
+    "memberSubtitle": "포인트, 위시리스트, 장바구니, 결제 세부정보가 여기에 그룹화되어 있습니다.",
+    "guestSubtitle": "이 Dock 메뉴에서 개인 계정 영역에 접근할 수 있습니다.",
+    "summary": {
+      "ariaLabel": "계정 요약",
+      "saved": "저장됨",
+      "cart": "장바구니"
+    },
+    "tabs": {
+      "ariaLabel": "계정 섹션",
+      "referral": "친구 추천"
+    },
+    "memberTitle": "내 계정",
+    "referral": {
+      "loading": "추천 센터 로드 중...",
+      "kicker": "친구 추천",
+      "title": "추천 코드를 공유하세요",
+      "description": "당신의 고유 코드를 친구들과 공유해보세요. 등록 포인트는 새 계정의 일반 포인트 잔액에 추가됩니다.",
+      "yourCode": "귀하의 추천 코드",
+      "codeGeneratedNote": "귀하의 고유 추천 코드는 이 계정에 대해 자동으로 생성됩니다. 등록 포인트는 일반 포인트 잔액에 추가되며 별도로 추적되지 않습니다.",
+      "copy": "추천 링크 복사",
+      "share": "친구 초대",
+      "invitationLink": "귀하의 초대 링크",
+      "copyFailed": "위의 초대 링크를 선택하고 복사하여 친구에게 보내세요.",
+      "copied": "추천 링크 복사됨",
+      "invited": "초대됨",
+      "successful": "성공",
+      "pendingPoints": "대기 중인 추천인 보상",
+      "settledPoints": "확정 추천인 보상",
+      "registrationPointsRule": "{points} 포인트는 등록 즉시 새 계정에 적립되며 일반 포인트로 유지됩니다.",
+      "ruleSummary": "주문이 배송되고 {days}일의 숙려 기간이 끝나면 {points} 포인트를 받을 수 있습니다.",
+      "ruleFallback": "보상은 현재 추천 프로그램 규칙을 따릅니다.",
+      "historyKicker": "활동",
+      "historyTitle": "추천 내역",
+      "empty": "첫 번째 추천이 여기에 표시됩니다.",
+      "newCustomer": "신규 고객",
+      "disabledTitle": "추천 센터가 일시중지되었습니다.",
+      "disabledDescription": "이 프로그램은 현재 사용할 수 없습니다. 귀하의 계정과 포인트는 변경되지 않습니다.",
+      "signInTitle": "추천 코드를 보려면 로그인하세요.",
+      "signInDescription": "추천 코드와 공유 링크는 로그인한 후에 사용할 수 있습니다.",
+      "signIn": "로그인",
+      "loadFailed": "추천 데이터를 로드할 수 없습니다.",
+      "awaitingOrder": "첫 주문을 기다리고 있어요",
+      "status": {
+        "pending": "보류 중",
+        "ordered": "주문 결제 완료",
+        "vesting": "냉각 중",
+        "settled": "정착됨",
+        "expired": "만료됨",
+        "revoked": "취소됨",
+        "reversed": "역방향"
+      },
+      "summaryLabel": "추천 요약"
+    },
+    "wishlist": {
+      "eyebrow": "저장된 제품",
+      "title": "위시리스트",
+      "addAll": "모두 추가",
+      "addToCart": "장바구니에 추가",
+      "missingProduct": "저장된 제품을 장바구니에 추가하려면 제품 데이터가 필요합니다.",
+      "added": "장바구니에 추가됨",
+      "addedAll": "장바구니에 추가된 위시리스트 제품"
+    },
+    "orders": {
+      "eyebrow": "구매 내역",
+      "title": "내 주문",
+      "loading": "주문 로드 중...",
+      "emptyTitle": "아직 주문이 없습니다",
+      "emptyDescription": "완료된 구매가 배송 세부정보와 함께 여기에 표시됩니다.",
+      "item": "아이템",
+      "items": "아이템",
+      "loadingDetail": "주문 세부정보 로드 중...",
+      "shippingAddress": "배송 주소",
+      "delivery": "배송",
+      "product": "제품",
+      "tracking": "추적",
+      "loadingTracking": "로드 중...",
+      "viewTracking": "업데이트 보기",
+      "trackingUpdate": "업데이트 추적",
+      "afterSales": "판매 후 지원",
+      "loadingAfterSales": "로드 중...",
+      "refreshAfterSales": "새로고침",
+      "resolution": "해상도",
+      "returnTracking": "반품 추적",
+      "afterSalesItem": "품목",
+      "quantity": "수량",
+      "reason": "이유",
+      "description": "설명",
+      "submitting": "제출 중...",
+      "submitRequest": "요청 제출",
+      "cancelling": "취소 중...",
+      "cancel": "주문 취소",
+      "previous": "이전 페이지",
+      "next": "다음 페이지",
+      "loadFailed": "주문을 로드할 수 없습니다.",
+      "detailFailed": "주문 세부정보를 로드할 수 없습니다.",
+      "afterSalesLoadFailed": "판매 후 요청을 로드할 수 없습니다.",
+      "afterSalesSubmitFailed": "판매 후 요청을 제출할 수 없습니다.",
+      "trackingFailed": "아직 추적 업데이트를 사용할 수 없습니다.",
+      "cancelConfirm": "이 주문을 취소하시겠습니까?",
+      "cancelFailed": "이 주문은 취소할 수 없습니다.",
+      "status": {
+        "pending": "보류 중"
+      }
+    }
+  },
+  "auth": {
+    "registerTitle": "등록",
+    "loginTitle": "로그인",
+    "username": "사용자 이름",
+    "email": "이메일",
+    "password": "비밀번호",
+    "registering": "등록 중...",
+    "loggingIn": "로그인 중...",
+    "alreadyHaveAccount": "이미 계정이 있으신가요?",
+    "dontHaveAccount": "계정이 없으신가요?",
+    "usernameOrEmail": "사용자 이름 또는 이메일",
+    "rememberMe": "Remember me",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "welcomeBack": "Welcome back! Choose a method to sign in:",
+    "joinToday": "Create an account in seconds:",
+    "orWithEmail": "or with email",
+    "signingIn": "Signing in...",
+    "signUpHere": "Sign up here",
+    "signingUp": "Signing up...",
+    "signInHere": "Sign in here",
+    "loginSuccessTitle": "登录成功",
+    "googleLoginSuccess": "Google 账户登录成功，数据已同步。",
+    "loginSuccessCta": "好的，返回",
+    "loginSuccessMessage": "Your account data has been synced, click below to continue.",
+    "registerSuccessTitle": "注册成功",
+    "registerSuccessMessage": "账户已创建，点击下方按钮一键登录并返回。",
+    "registerSuccessCta": "一键登录"
+  },
+  "authModal": {
+    "privacyNotice": "우리는 귀하의 개인 정보를 중요하게 생각합니다. 모든 연결은 암호화되며 귀하의 데이터는 귀하의 소유로 유지됩니다.",
+    "intro": {
+      "login": "돌아온 것을 환영합니다! 로그인 방법을 선택하세요.",
+      "register": "몇 초 안에 계정을 만드세요:"
+    },
+    "divider": {
+      "email": "아니면 이메일로"
+    },
+    "fields": {
+      "username": "사용자 이름",
+      "email": "이메일",
+      "password": "비밀번호",
+      "referralCode": "추천 코드(선택 사항)",
+      "referralCodePlaceholder": "친구의 추천 코드를 입력하세요",
+      "referralCodeHint": "해당 코드는 회원가입 후 로그인 시 적용됩니다.",
+      "rememberMe": "나를 기억해"
+    },
+    "actions": {
+      "close": "로그인 대화상자 닫기",
+      "signIn": "로그인",
+      "signUp": "가입",
+      "signingIn": "로그인 중...",
+      "signingUp": "가입 중...",
+      "continueWithGoogle": "Google로 계속하기"
+    },
+    "switch": {
+      "noAccount": "계정이 없나요?",
+      "hasAccount": "이미 계정이 있나요?",
+      "signUpHere": "여기에서 가입하세요",
+      "signInHere": "여기서 로그인하세요"
+    },
+    "completion": {
+      "loginTitle": "로그인됨",
+      "loginMessage": "귀하의 계정 데이터가 동기화되었습니다. 계속하려면 아래를 클릭하세요.",
+      "googleLoginMessage": "귀하의 Google 계정이 로그인되었으며 데이터가 동기화되었습니다.",
+      "loginCta": "알겠습니다. 돌아가세요",
+      "registerTitle": "계정이 생성되었습니다",
+      "registerMessage": "귀하의 계정이 생성되었습니다. 로그인하고 돌아가려면 아래를 클릭하세요.",
+      "registerCta": "지금 로그인하세요"
+    },
+    "validation": {
+      "invalidEmail": "유효한 이메일 주소를 입력하세요.",
+      "passwordMin": "비밀번호는 8자 이상이어야 합니다.",
+      "passwordUppercase": "비밀번호에는 대문자가 하나 이상 포함되어야 합니다."
+    },
+    "errors": {
+      "loginFailed": "로그인에 실패했습니다. 다시 시도해 주세요.",
+      "registrationFailed": "등록에 실패했습니다. 다시 시도해 주세요.",
+      "googleLoginFailed": "구글 로그인에 실패했습니다. 다시 시도해 주세요.",
+      "googleInitFailed": "Google 로그인을 시작할 수 없습니다. 다시 시도해 주세요."
+    }
+  },
+  "blog": {
+    "nav": {
+      "all": "전체",
+      "news": "소식",
+      "wheelsbuild": "휠 빌딩"
+    },
+    "pages": {
+      "all": {
+        "title": "블로그",
+        "intro": "새 소식, 공지사항과 유용한 글을 확인하세요.",
+        "metaTitle": "블로그"
+      },
+      "news": {
+        "title": "소식",
+        "intro": "제품 업데이트, 공지사항과 간단한 가이드를 확인하세요.",
+        "metaTitle": "블로그 · 소식"
+      },
+      "wheelsbuild": {
+        "title": "휠 빌딩",
+        "intro": "휠 빌딩 과정과 점검 사항, 실용적인 팁을 소개합니다.",
+        "metaTitle": "블로그 · 휠 빌딩"
+      },
+      "detail": {
+        "metaTitle": "블로그",
+        "metaDescription": "최신 글을 읽어 보세요."
+      }
+    },
+    "actions": {
+      "readMore": "더 읽기",
+      "openArticle": "글 읽기"
+    },
+    "empty": "아직 게시된 글이 없습니다.",
+    "notFound": "글을 찾을 수 없습니다.",
+    "availableInOtherLanguages": "다른 언어로 보기",
+    "categoryAriaLabel": "블로그 카테고리"
+  },
+  "breadcrumbs": {
+    "home": "홈",
+    "guides": "가이드",
+    "blog": "블로그",
+    "pageSections": "페이지 섹션",
+    "label": "탐색 경로",
+    "siteSections": "사이트 섹션"
+  },
+  "cart": {
+    "summary": {
+      "items": "Items",
+      "price": "Price",
+      "openCart": "View cart summary"
+    },
+    "added": "Added to cart"
+  },
+  "cartDrawer": {
+    "ariaLabel": "장바구니",
+    "title": "장바구니",
+    "closeAriaLabel": "장바구니 닫기",
+    "item": {
+      "sku": "SKU"
+    },
+    "actions": {
+      "addToWishlist": "위시리스트에 추가",
+      "remove": "삭제",
+      "continueShopping": "계속 쇼핑하기",
+      "checkout": "결제하기"
+    },
+    "empty": {
+      "title": "장바구니가 비어 있습니다",
+      "description": "시작하려면 상품을 추가해 보세요!"
+    },
+    "summary": {
+      "subtotal": "소계",
+      "shipping": "배송",
+      "calculatedAtCheckout": "결제 시 계산",
+      "tax": "세금",
+      "estimatedTotal": "예상 총액",
+      "finalShippingNote": "최종 배송비는 목적지를 선택한 뒤 백엔드 견적으로 계산됩니다."
+    },
+    "loading": "장바구니를 불러오는 중..."
+  },
+  "chatModal": {
+    "actions": {
+      "close": "채팅 닫기",
+      "collapse": "채팅 패널 접기",
+      "expand": "채팅 패널 확장",
+      "closeHistory": "검색 기록 닫기",
+      "backToWelcome": "환영으로 돌아가기",
+      "switchToChat": "채팅으로 전환",
+      "contactViaWhatsApp": "WhatsApp을 통해 연락하기",
+      "whatsapp": "왓츠앱",
+      "email": "이메일"
+    },
+    "attachments": {
+      "title": "채팅에 추가",
+      "open": "첨부 파일 또는 참조 추가",
+      "photoLibrary": "전화 이미지 보내기",
+      "camera": "사진 찍기",
+      "order": "주문 보내기",
+      "product": "제품 보내기"
+    },
+    "productPicker": {
+      "title": "제품을 선택하세요",
+      "description": "제품을 검색해 메시지에 추가하세요.",
+      "placeholder": "제품 검색...",
+      "search": "검색",
+      "searching": "검색 중...",
+      "clear": "검색 지우기",
+      "collapse": "제품 선택기 닫기",
+      "empty": "검색할 제품명, SKU, 키워드를 입력하세요.",
+      "noResults": "검색된 상품이 없습니다.",
+      "error": "상품 검색에 실패했습니다. 다시 시도해 주세요.",
+      "send": "제품 보내기",
+      "select": "제품 선택"
+    },
+    "productDraft": {
+      "selected": "선택된 제품",
+      "remove": "선택한 제품 삭제"
+    },
+    "fallback": {
+      "agent": "상담원",
+      "customer": "고객",
+      "unknown": "알 수 없음"
+    },
+    "history": {
+      "title": "검색 기록"
+    },
+    "welcome": {
+      "logoAlt": "고객 지원 채팅",
+      "title": "안녕하세요!",
+      "description": "우리 팀과 채팅하고, 주문을 추적하고, FAQ에서 답변을 찾아보세요.",
+      "onlineTeam": "온라인 지원팀",
+      "onlineSummary": "{count} {agentLabel} 온라인 · 우리 팀은 일반적으로 몇 분 안에 응답합니다.",
+      "agentSingular": "상담원",
+      "agentPlural": "상담원",
+      "startCta": "시작 — 채팅, 주문 및 FAQ",
+      "continueCta": "계속하기 — 채팅, 주문 및 FAQ"
+    },
+    "agentSelector": {
+      "online": "온라인",
+      "descriptions": {
+        "tech": "호환성, 사양, 설정 및 문제 해결",
+        "afterSales": "주문 추적, 보증, 반품 및 구매 후 지원",
+        "sales": "사전 판매 질문, 가격 및 견적",
+        "default": "우리 팀과 채팅하여 도움과 안내를 받으세요"
+      }
+    },
+    "agentPanel": {
+      "status": {
+        "online": "온라인",
+        "busy": "바쁨",
+        "away": "자리 비움",
+        "offline": "오프라인"
+      },
+      "conversations": "대화",
+      "emptyConversations": "아직 대화가 없습니다.",
+      "noMessages": "메시지 없음",
+      "refreshConversations": "대화 새로 고침",
+      "backToList": "대화 목록으로 돌아가기",
+      "messagePlaceholder": "메시지를 입력하세요...",
+      "justNow": "지금 막"
+    },
+    "tabs": {
+      "chat": "채팅",
+      "products": "제품",
+      "orders": "주문",
+      "test": "시험 보고서",
+      "tire": "타이어",
+      "faq": "자주 묻는 질문",
+      "warranty": "보증",
+      "member": "회원",
+      "calculator": "계산기"
+    },
+    "orders": {
+      "madeToOrder": "주문 제작",
+      "stock": "재고 있음",
+      "mixed": "혼합 이행",
+      "production": "생산",
+      "productionStatus": {
+        "notApplicable": "해당 없음",
+        "notStarted": "생산 대기 중",
+        "started": "생산 중",
+        "completed": "생산완료",
+        "cancelled": "생산 취소"
+      },
+      "productionStartedAt": "생산 시작",
+      "productionCompletedAt": "생산완료",
+      "signatureRequired": "배송 시 서명이 필요합니다.",
+      "items": "아이템",
+      "item": "아이템",
+      "loading": "주문 로드 중...",
+      "empty": "아직 주문이 없습니다",
+      "confirm": "지원팀에 주문 확인"
+    },
+    "transfer": {
+      "title": "대화 전송",
+      "targetAgentLabel": "대상 에이전트 *",
+      "targetAgentPlaceholder": "에이전트를 선택하세요",
+      "noteLabel": "메모 전송(선택사항)",
+      "notePlaceholder": "예: 고객에게 기술 지원이 필요합니다...",
+      "cancel": "취소",
+      "transferring": "전송 중...",
+      "confirm": "이체 확인",
+      "alertSelectAgent": "이 대화를 전달할 상담원을 선택하세요.",
+      "alertCurrentAgent": "현재 상담원에게 대화를 전달할 수 없습니다.",
+      "alertSuccess": "대화가 {agent}로 전송되었습니다.",
+      "alertFailed": "전송에 실패했습니다.",
+      "alertRetry": "전송에 실패했습니다. 나중에 다시 시도해 주세요.",
+      "requestFailed": "대화 전달 요청에 실패했습니다."
+    }
+  },
+  "checkout": {
+    "modal": {
+      "title": "Checkout",
+      "closeAriaLabel": "Close checkout",
+      "sslAlt": "Secure SSL",
+      "sslNote": "Pages use HTTPS with trusted SSL; we only store the result, not your card details.",
+      "pointsHint": "1 point = $0.01, max 50% of order",
+      "actions": {
+        "viewCart": "View cart",
+        "livechat": "Livechat",
+        "email": "Email",
+        "checkout": "Checkout"
+      },
+      "messages": {
+        "invalidQuote": "Invalid checkout quote response",
+        "unableRefreshQuote": "Unable to refresh checkout quote",
+        "cartSaved": "Your cart has been saved. We'll notify you when shipping becomes available to your region.",
+        "couponApplied": "Coupon applied successfully!",
+        "completeShipping": "Please complete your shipping address and contact details so we can confirm shipping to your region before continuing.",
+        "selectPaypalCountry": "Please select a country/region we can ship to before continuing to PayPal.",
+        "orderSuccess": "Order submitted successfully!",
+        "orderFailed": "Order submission failed, please try again",
+        "loginRequired": "Please sign in before checkout.",
+        "emptyCart": "Your cart is empty.",
+        "paymentUnavailable": "This payment method is temporarily unavailable.",
+        "paymentPending": "Payment is not complete yet. Please check your order status later.",
+        "emailRequired": "Add an email address to your account before checkout.",
+        "priceUpdated": "The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.",
+        "checkoutAlreadySubmitted": "This cart was already submitted as an order. Please check your order status before trying again.",
+        "taxRateUnavailable": "현재 이 주소의 세금을 계산할 수 없습니다. 나중에 다시 시도하거나 고객 지원팀에 문의해 주세요."
+      }
+    },
+    "order": {
+      "itemFallback": "Item"
+    },
+    "payment": {
+      "card": {
+        "title": "Credit / Debit cards",
+        "subtitle": "Secure card page",
+        "description": "Card details are entered on a secure payment page from our provider; we only store your order result.",
+        "stepperDescription": "Enter full shipping info and contact number here, then we redirect you to the PCI-compliant card page. We never store your card number or CVC.",
+        "cta": "Continue to secure payment",
+        "points": {
+          "shipping": "Required: full shipping info + contact number",
+          "immediate": "Use when you want to pay immediately with Visa / Mastercard."
+        }
+      },
+      "paypal": {
+        "title": "Pay with PayPal",
+        "optionTitle": "PayPal",
+        "subtitle": "Express checkout",
+        "description": "You will be redirected to PayPal. We never see or store your PayPal login or card information.",
+        "stepperDescription": "We rely on the shipping address saved in your PayPal account whenever possible. Choose a supported country first so we can confirm fulfillment.",
+        "cta": "Continue to PayPal",
+        "points": {
+          "country": "Required: select a shippable country before continuing."
+        }
+      },
+      "alipay": {
+        "title": "Alipay / WeChat / UnionPay",
+        "optionTitle": "Alipay / WeChat / UnionPay",
+        "subtitle": "Local wallets",
+        "description": "You approve the payment in your local wallet. We still collect shipping info here to prepare dispatch.",
+        "stepperDescription": "Approve payment inside your usual wallet. We still gather shipping details in this tab to prepare dispatch and confirm customs information.",
+        "cta": "Pay with local wallet",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "wallets": "Great for China-mainland wallets and UnionPay."
+        }
+      },
+      "stripe": {
+        "title": "Pay with Stripe",
+        "optionTitle": "Stripe",
+        "subtitle": "3D Secure ready",
+        "description": "Stripe handles your card details and any extra verification. We only store the payment status.",
+        "stepperDescription": "Stripe handles card input and any extra verification. We keep the form minimal here and let Stripe manage the sensitive fields.",
+        "cta": "Continue to Stripe",
+        "points": {
+          "sca": "Great for customers that require SCA/3DS."
+        },
+        "confirm": "Confirm payment",
+        "confirming": "Confirming..."
+      },
+      "bank": {
+        "title": "Bank transfer",
+        "subtitle": "Manual invoice",
+        "description": "Place the order first, then send a bank transfer using the reference we show you on the next step.",
+        "stepperDescription": "Place the order, then transfer the funds using the bank instructions shown on the next step. Remember to include your order number as reference.",
+        "cta": "Place order for bank transfer",
+        "points": {
+          "reference": "Include your order number as payment reference."
+        }
+      },
+      "worldfirst": {
+        "title": "WorldFirst",
+        "optionTitle": "WorldFirst",
+        "subtitle": "Cross-border",
+        "description": "Send funds to a local WorldFirst account in your currency. We never access your banking credentials.",
+        "stepperDescription": "Ideal for international or business orders. You pay into a regional WorldFirst account in your currency; they settle the converted funds to us.",
+        "cta": "Continue with WorldFirst",
+        "points": {
+          "b2b": "Recommended for B2B cross-border payments."
+        }
+      },
+      "wechat": {
+        "title": "Pay with WeChat Pay",
+        "optionTitle": "WeChat Pay",
+        "subtitle": "Scan to pay",
+        "description": "You scan a WeChat Pay QR code and we confirm the payment server-side before clearing your cart.",
+        "stepperDescription": "After the order is created, we show a WeChat Pay QR code and keep checking the verified payment status.",
+        "cta": "Continue to WeChat Pay",
+        "points": {
+          "recipient": "Required: recipient name + phone number",
+          "scan": "Use the QR code with WeChat Pay on your phone."
+        }
+      },
+      "gatewayFallback": {
+        "title": "This payment provider is having trouble",
+        "description": "The previous attempt may still be processing. Choose another available method only if you did not complete it.",
+        "error": "The selected payment provider is temporarily unavailable. Please choose another available payment method."
+      },
+      "temporarilyUnavailable": "Temporarily unavailable"
+    },
+    "stepper": {
+      "common": {
+        "optional": "Optional"
+      },
+      "steps": {
+        "payment": "Choose payment method",
+        "shipping": "Shipping info",
+        "review": "Review & pay"
+      },
+      "payment": {
+        "pickProvider": "Pick a provider",
+        "stepCount": "Step {current} of {total}",
+        "tapCardHint": "Tap a card to view details",
+        "iconAltSuffix": "icon",
+        "selected": "Selected",
+        "tapToView": "Tap to view",
+        "continueWithMethod": "Continue with this method"
+      },
+      "shipping": {
+        "changePaymentMethod": "Change payment method",
+        "addressTitle": "Shipping address",
+        "addressHelp": "If shipping to your area isn't available yet, it doesn't always mean we can't deliver. Contact us and we'll check options for you.",
+        "countryRegion": "Country / Region",
+        "searchCountryPlaceholder": "Search country or region",
+        "selectCountry": "Select a country",
+        "availableForShipping": "Available for shipping",
+        "otherCountries": "Other countries",
+        "recipient": "Recipient",
+        "recipientPlaceholder": "Enter recipient name",
+        "phone": "Phone",
+        "phonePlaceholder": "Enter phone number",
+        "address": "Address",
+        "addressPlaceholder": "Enter detailed address",
+        "unavailableFallback": "Shipping unavailable for this country.",
+        "optionsIntro": "Don’t worry, we have options for you:",
+        "contactSpecialShipping": "Contact us for special shipping arrangements",
+        "useFreightForwarder": "Use a freight forwarder service",
+        "saveCartLater": "Save cart and check back later",
+        "estimatedDelivery": "Estimated delivery: {estimatedDelivery}",
+        "city": "City",
+        "cityPlaceholder": "City",
+        "zipCode": "Zip code",
+        "zipPlaceholder": "Zip code",
+        "continueToReview": "Continue to review →",
+        "completeShippingFirst": "Complete shipping info first",
+        "notRequiredForMethod": "Shipping details are not required for this method.",
+        "state": {
+          "selectCountry": "Select country",
+          "unavailable": "Unavailable",
+          "calculating": "Calculating...",
+          "free": "Free",
+          "selectStateProvince": "주 또는 도를 선택하세요"
+        },
+        "zip": "Postal code",
+        "method": "Delivery method",
+        "stateLabel": "State / province"
+      },
+      "review": {
+        "backToShipping": "Back to shipping",
+        "coupon": "Coupon",
+        "couponPlaceholder": "Enter code",
+        "applyingCoupon": "Applying…",
+        "applyCoupon": "Apply",
+        "couponApplied": "Coupon applied: {coupon}",
+        "usePointsDiscount": "Use Points Discount",
+        "pointsAvailable": "Available: {points} pts",
+        "noPoints": "No points available yet",
+        "usePoints": "Use points",
+        "pointsUnavailable": "Points unavailable",
+        "pointsToUse": "Points to use",
+        "earnPointsHint": "Earn points on your next order and apply them here for instant discounts.",
+        "orderNotes": "Order notes",
+        "orderNotesPlaceholder": "Add any delivery instructions or special requests…",
+        "orderSummary": "Order summary",
+        "continueToCheckout": "Continue to checkout"
+      },
+      "summary": {
+        "qty": "Qty",
+        "empty": "Order details will appear here once items are in your cart.",
+        "subtotal": "Subtotal",
+        "shipping": "Shipping",
+        "tax": "Tax",
+        "pointsDiscount": "Points discount",
+        "couponDiscount": "Coupon discount",
+        "total": "Total",
+        "title": "Order summary",
+        "memberDiscount": "Member discount",
+        "discount": "Discount",
+        "adjustment": "Order adjustment"
+      },
+      "billing": {
+        "sameAsShipping": "Billing address is the same as shipping address",
+        "countryRegion": "Billing country / region",
+        "recipient": "Billing name",
+        "completeAddress": "Please complete your billing address before continuing."
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State",
+      "zip": "ZIP",
+      "country": "Country"
+    },
+    "paypalReturn": {
+      "title": {
+        "loading": "Confirming PayPal payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "capturing": "Please wait while we confirm the payment with PayPal.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "PayPal returned without the required order data.",
+        "incomplete": "PayPal payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this PayPal payment."
+      },
+      "actions": {
+        "continueShopping": "Continue shopping",
+        "retry": "Retry payment confirmation"
+      }
+    },
+    "paypalCancel": {
+      "title": "PayPal payment cancelled",
+      "message": "The order is still unpaid. You can try payment again or contact support.",
+      "actions": {
+        "tryAgain": "Try again"
+      }
+    },
+    "alipayReturn": {
+      "title": {
+        "loading": "Confirming Alipay payment",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "confirming": "Please wait while we confirm the payment with Alipay.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Alipay returned without the required order data.",
+        "incomplete": "Alipay payment is not complete yet.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Alipay payment."
+      }
+    },
+    "wechatPay": {
+      "title": {
+        "loading": "Preparing WeChat Pay",
+        "waiting": "Scan with WeChat Pay",
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed"
+      },
+      "messages": {
+        "loading": "Please wait while we prepare your WeChat Pay QR code.",
+        "scan": "Scan this QR code in WeChat to complete payment.",
+        "pending": "Waiting for payment confirmation.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "WeChat Pay opened without the required order data.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this WeChat Pay payment."
+      },
+      "actions": {
+        "checkNow": "Check payment",
+        "checking": "Checking..."
+      },
+      "qrAlt": "WeChat Pay QR code"
+    },
+    "steps": {
+      "payment": "Choose payment method"
+    },
+    "common": {
+      "processing": "Processing..."
+    },
+    "product": {
+      "buyNow": "Buy now"
+    },
+    "fulfillment": {
+      "title": "Fulfillment and delivery",
+      "madeToOrder": "This cart includes made-to-order items. Production begins after payment confirmation, and the production schedule is added to the shipping time.",
+      "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply.",
+      "signature": "Orders totaling $750 USD or more require a signature at delivery.",
+      "confirmation": "I understand the production, cancellation, delivery, and signature requirements for this order.",
+      "confirmRequired": "Please confirm the custom-order and delivery requirements before continuing."
+    },
+    "stripeReturn": {
+      "messages": {
+        "confirming": "Please wait while we confirm your Stripe payment.",
+        "loginRequired": "Please sign in with the account that placed this order.",
+        "missingData": "Stripe returned without the required payment data.",
+        "incomplete": "Stripe payment was not completed.",
+        "mismatch": "The returned payment does not match this order.",
+        "success": "Your payment has been confirmed. We are preparing your order.",
+        "failed": "Unable to confirm this Stripe payment."
+      },
+      "title": {
+        "success": "Payment confirmed",
+        "error": "Payment could not be confirmed",
+        "loading": "Confirming Stripe payment"
+      }
+    }
+  },
+  "common": {
+    "embeddedBrowserCompatibility": {
+      "title": "휴대폰 브라우저에서 열기",
+      "description": "로그인이나 결제가 되지 않으면 앱 메뉴에서 이 페이지를 휴대폰 브라우저로 열거나 아래 링크를 복사하세요.",
+      "linkLabel": "현재 페이지 링크",
+      "copyLink": "링크 복사",
+      "copied": "링크 복사됨",
+      "copyFailed": "자동으로 복사하지 못했습니다. 위 링크를 선택하여 직접 복사하세요.",
+      "dismiss": "브라우저 안내 닫기"
+    },
+    "close": "Close",
+    "share": "공유",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "불러오는 중...",
+    "backToHome": "Back to Home",
+    "viewAll": "View all",
+    "explore": "Explore",
+    "currentPage": "Current page",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "remove": "Remove",
+    "done": "Done",
+    "shop": "Shop",
+    "socialLinks": "SNS 링크"
+  },
+  "company": {
+    "nav": {
+      "about": "회사 소개",
+      "aboutPage": "회사 개요",
+      "ourStory": "우리의 이야기",
+      "globalPartners": "글로벌 파트너",
+      "oemOdm": "OEM 및 ODM 제작",
+      "certificates": "인증서",
+      "membershipPoints": "회원 및 포인트",
+      "pictureWarehouse": "사진 자료실",
+      "contact": "문의하기",
+      "aboutWebsite": "나와 이 웹사이트"
+    },
+    "index": {
+      "title": "Company",
+      "intro": "Learn more about our story, factory, and how to reach us. Choose a section below to explore.",
+      "cards": {
+        "about": {
+          "description": "Learn about our mission, values, and team.",
+          "cta": "About us"
+        },
+        "ourStory": {
+          "description": "Background on our product vision and the work behind it.",
+          "cta": "Read our story"
+        },
+        "globalPartners": {
+          "description": "Explore our global network of partners and collaborations.",
+          "cta": "View partners"
+        },
+        "oemOdm": {
+          "description": "Discover how we support OEM and ODM programs from design to delivery.",
+          "cta": "Learn about OEM & ODM"
+        },
+        "certificates": {
+          "description": "Review certifications and standards that support our quality commitments.",
+          "cta": "View certificates"
+        },
+        "contact": {
+          "description": "Get in touch with our team for enquiries and support.",
+          "cta": "Contact us"
+        }
+      }
+    },
+    "pages": {
+      "placeholder": "Content coming soon."
+    },
+    "aboutTabs": {
+      "ariaLabel": "About Us page navigation",
+      "factory": {
+        "label": "Factory",
+        "description": "Production scale, workshop flow, and factory context."
+      },
+      "appearance": {
+        "label": "Appearance",
+        "description": "Carbon rim finishes, logos, and surface customization."
+      },
+      "holePatterns": {
+        "label": "Hole Patterns",
+        "description": "Custom drilling angles matched to hub drawings and spoke lacing."
+      }
+    }
+  },
+  "dockMenu": {
+    "userCenter": "사용자 센터",
+    "openSidebar": "사이드바 열기",
+    "menu": "메뉴",
+    "chat": "채팅",
+    "quickBuy": "빠른 구매",
+    "quick": "빠른",
+    "openCart": "장바구니 열기",
+    "cart": "카트",
+    "openWishlist": "위시리스트 열기",
+    "saved": "저장"
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "subtitle": "제품과 서비스에 대한 일반적인 질문의 답변을 확인하세요",
+    "ui": {
+      "quickAnswers": "자주 묻는 질문에 대한 빠른 답변",
+      "all": "전체",
+      "viewAll": "모든 FAQ 보기",
+      "emptySection": "이 섹션에 표시할 FAQ가 없습니다.",
+      "pageIntro": "주문, 제품, 서비스에 대한 일반적인 질문과 빠른 답변을 확인하세요.",
+      "searchPlaceholder": "FAQ 검색...",
+      "viewMoreContent": "더 보기",
+      "noResults": "\"{query}\"와 일치하는 FAQ를 찾을 수 없습니다",
+      "loadingAnswers": "답변 불러오는 중",
+      "illustrationAlt": "FAQ 이미지",
+      "selectQuestion": "Select a question to view the answer.",
+      "viewSourcePage": "원본 페이지 보기",
+      "pagesAriaLabel": "FAQ pages",
+      "pagesLabel": "FAQ pages",
+      "loadFailed": "답변을 불러올 수 없습니다. 다시 시도해 주세요.",
+      "showingSavedAnswers": "답변을 업데이트할 수 없습니다. 마지막으로 불러온 답변을 표시합니다."
+    }
+  },
+  "feedback": {
+    "defaultSubtitle": "이 페이지와 매일 사용하는 도구를 개선할 수 있도록 의견을 들려주세요.",
+    "empty": "이 페이지에는 아직 등록된 의견이 없습니다.",
+    "formIntro": "의견을 공유하거나 이 페이지의 문제를 알려주세요.",
+    "messageLabel": "메시지",
+    "messagePlaceholder": "좋았던 점이나 문제가 발생한 부분을 알려주세요…",
+    "optionalName": "이름(선택 사항)",
+    "namePlaceholder": "이름을 입력하세요(선택 사항)",
+    "optionalEmail": "이메일(선택 사항, 공개되지 않음)",
+    "emailPlaceholder": "후속 연락에만 사용되며 공개되지 않습니다.",
+    "submit": "의견 보내기",
+    "loading": "의견 불러오는 중…",
+    "loginRequired": "의견을 남기려면 로그인해 주세요.",
+    "loginCta": "로그인 또는 계정 만들기",
+    "liveChatCta": "실시간 채팅 열기",
+    "searchLabel": "의견 검색",
+    "searchPlaceholder": "입력하여 이 페이지의 댓글을 필터링하세요…",
+    "anonymous": "회원",
+    "submitting": "보내는 중…",
+    "defaultTitle": "의견 공유",
+    "storeReply": "스토어 답변",
+    "required": "보내기 전에 의견을 입력해 주세요.",
+    "submitFailed": "의견을 보내지 못했습니다. 다시 시도해 주세요.",
+    "pendingMessage": "보냈습니다. 검토가 완료되면 의견이 표시됩니다.",
+    "checkingEligibility": "로그인 상태를 확인하는 중…"
+  },
+  "feedbackForm": {
+    "pageEyebrow": "Product feedback",
+    "pageTitle": "Help Us Build Better Wheels",
+    "pageIntro": "Share your riding experience, product ideas, and issues. Every submission is reviewed by our product and service teams.",
+    "eyebrow": "Feedback & Suggestions",
+    "title": "Tell us about your experience",
+    "subtitle": "Detailed context helps us reproduce your setup faster.",
+    "stat": {
+      "responses": "Avg. monthly responses",
+      "responsesValue": "240+",
+      "reviewTime": "Review window",
+      "reviewTimeValue": "< 48 hrs"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "email": "Email",
+      "country": "Country / Region",
+      "orderNumber": "Order number",
+      "productCategory": "Product category",
+      "requestType": "Feedback type",
+      "message": "Describe your feedback",
+      "attachments": "Attach photos",
+      "membersOnly": "Members only",
+      "consent": "I agree to share this information so our team can follow up."
+    },
+    "placeholders": {
+      "fullName": "e.g. Alex Chen",
+      "email": "alex\\u0040example.com",
+      "country": "Select a country",
+      "orderNumber": "e.g. TZ-45821",
+      "productCategory": "Select a category",
+      "message": "Describe what happened, which product you used, and what you’d like to improve."
+    },
+    "productCategories": {
+      "mtb": "MTB / Trail",
+      "road": "Road / All-road",
+      "gravel": "Gravel / CX",
+      "accessories": "Accessories",
+      "other": "Other / custom"
+    },
+    "requestTypes": {
+      "product": "Product suggestions",
+      "service": "Customer service",
+      "logistics": "Logistics / shipping",
+      "warranty": "Warranty / quality",
+      "other": "Other"
+    },
+    "upload": {
+      "prompt": "Drop images or click to upload (WEBP/JPG/PNG)",
+      "limit": "Max 3 files, 800×800 recommended."
+    },
+    "actions": {
+      "removeAttachment": "Remove",
+      "submit": "Send feedback",
+      "reset": "Start over",
+      "authCta": "Register / Login"
+    },
+    "messages": {
+      "submitting": "Sending your feedback…",
+      "submitted": "Thanks! Your submission is queued for review.",
+      "loginRequired": "Log in to attach files.",
+      "membersOnly": "Attachments are available for eligible members.",
+      "submitError": "We could not submit your feedback. Please try again."
+    },
+    "charactersLeft": "{count} characters left"
+  },
+  "filter": {
+    "title": "고급 필터",
+    "priceRange": "가격 범위",
+    "stockStatus": "재고 상태",
+    "sortBy": "정렬 기준",
+    "rating": "평점",
+    "inStock": "재고 있음",
+    "preOrder": "예약 주문",
+    "andUp": "이상",
+    "reset": "필터 초기화",
+    "sort": {
+      "newest": "최신순",
+      "priceLowToHigh": "가격: 낮은순",
+      "priceHighToLow": "가격: 높은순",
+      "popular": "인기순",
+      "rating": "평점순"
+    },
+    "filters": "Filters",
+    "price": "Price",
+    "resetShort": "Reset",
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "categories": "카테고리",
+    "tags": "Tags",
+    "dateRange": "Date Range",
+    "from": "From",
+    "to": "To",
+    "currency": "Currency"
+  },
+  "fitmentCatalog": {
+    "trigger": {
+      "label": "호환성 확인"
+    },
+    "dialog": {
+      "eyebrow": "호환성 카탈로그",
+      "title": "프레임 또는 포크 찾기",
+      "close": "닫기",
+      "tabListLabel": "호환성 카탈로그 섹션"
+    },
+    "tabs": {
+      "frame": "프레임 호환성",
+      "fork": "포크 호환성",
+      "wheelset": "휠셋 매칭"
+    },
+    "search": {
+      "label": "검색",
+      "placeholder": "브랜드 또는 모델로 검색",
+      "yearLabel": "모델 연식",
+      "yearPlaceholder": "예: 2024",
+      "submit": "검색",
+      "clear": "지우기",
+      "searching": "검색 중..."
+    },
+    "states": {
+      "initial": "브랜드, 모델 또는 연식을 입력하여 카탈로그를 검색하세요.",
+      "empty": "일치하는 항목을 찾지 못했습니다.",
+      "unavailable": "호환성 데이터를 일시적으로 사용할 수 없습니다. 다시 시도해 주세요.",
+      "noAxleInterfaceStandards": "등록된 액슬 인터페이스 표준이 없습니다."
+    },
+    "entry": {
+      "series": "시리즈",
+      "generation": "세대",
+      "market": "시장",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
+      "unknownYear": "연식 미지정",
+      "allYears": "전체 연식",
+      "axleInterfaceStandards": "액슬 인터페이스 표준",
+      "wheelSize": "휠 사이즈"
+    },
+    "pagination": {
+      "label": "호환성 검색 결과",
+      "previous": "이전 페이지",
+      "next": "다음 페이지",
+      "page": "{totalPages}페이지 중 {page}페이지"
+    },
+    "axleInterface": {
+      "position": "위치",
+      "axleType": "액슬 유형",
+      "millimetres": "mm",
+      "positions": {
+        "front": "앞",
+        "rear": "뒤"
+      },
+      "axleTypes": {
+        "quickRelease": "퀵 릴리스",
+        "thruAxle": "스루 액슬",
+        "boltOn": "볼트 고정",
+        "other": "기타"
+      },
+      "hubOverLocknutDimension": "액슬 간격"
+    },
+    "wheelset": {
+      "refineSearch": "일치하는 모델이 너무 많습니다. 브랜드명이나 모델명을 더 입력하세요.",
+      "noModelOptions": "일치하는 프레임과 포크 조합을 찾지 못했습니다.",
+      "missingBikeFrame": "내 자전거 프레임을 찾을 수 없나요?",
+      "modelLabel": "자전거 모델 및 연식",
+      "selectModel": "모델 선택",
+      "scopeNotice": "결과는 기록된 앞뒤 휠 사이즈 표기와 액슬 인터페이스만 비교합니다. 브레이크, 타이어 간격 및 기타 호환 조건은 확인하지 않습니다.",
+      "searchMinimumLength": "모델을 필터링하려면 두 글자 이상 입력하세요.",
+      "incompleteModelOption": "사양이 완성되지 않아 이 모델로는 아직 휠셋을 필터링할 수 없습니다."
+    }
+  },
+  "footer": {
+    "menus": {
+      "technology": "기술 정보",
+      "products": "제품",
+      "support": "고객 지원",
+      "company": "회사 소개",
+      "resources": "자료",
+      "siteOverview": "사이트 소개",
+      "policies": "정책"
+    },
+    "links": {
+      "shop": "쇼핑몰",
+      "aboutTools": "도구 소개",
+      "tireSizeCharts": "타이어 가이드",
+      "blog": "블로그",
+      "technicalDocs": "기술 자료",
+      "wheelsetBuyersGuide": "휠셋 가이드",
+      "about": "회사 소개",
+      "aboutUs": "회사 소개",
+      "contact": "문의하기",
+      "contactUs": "문의하기",
+      "ourStory": "우리의 이야기",
+      "globalPartners": "글로벌 파트너",
+      "oemOdm": "OEM 및 ODM 제작",
+      "certificates": "인증서",
+      "membershipPoints": "회원 및 포인트",
+      "pictureWarehouse": "사진 자료실",
+      "meThisWebsite": "나와 이 웹사이트",
+      "whyThisName": "이 이름을 지은 이유",
+      "workbenchFeed": "공방 소식"
+    },
+    "brand": {
+      "line1": "Top Sports Co., Limited.의 브랜드입니다.",
+      "line2": "Lucky Centre 16층 1602호",
+      "line3": "165–171 Wan Chai Road, Wan Chai",
+      "line4": "홍콩.",
+      "hkLabel": "홍콩:",
+      "xmLabel": "샤먼:"
+    },
+    "support": {
+      "allFaqs": "자주 묻는 질문",
+      "payment": "결제",
+      "afterSales": "구매 후 서비스",
+      "warranty": "보증",
+      "productFeedback": "제품 의견",
+      "spokecalculator": "스포크 계산기"
+    },
+    "subscription": {
+      "label": "신제품 및 블로그 소식 구독",
+      "placeholder": "이메일 주소를 입력하세요",
+      "emailLabel": "이메일 주소",
+      "button": "구독하기",
+      "loading": "구독 중…",
+      "success": "구독이 완료되었습니다. 이메일에서 확인해 주세요.",
+      "invalidEmail": "유효한 이메일 주소를 입력해 주세요.",
+      "failed": "구독에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+      "verificationUnavailable": "인증 서비스를 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+      "verificationFailed": "인증에 실패했습니다. 다시 시도해 주세요.",
+      "verificationExpired": "인증이 만료되었습니다. 다시 시도해 주세요."
+    },
+    "accessibility": {
+      "navigation": "푸터 탐색",
+      "scrollLeft": "푸터 탐색을 왼쪽으로 스크롤",
+      "scrollRight": "푸터 탐색을 오른쪽으로 스크롤",
+      "paymentMethods": "지원되는 결제 방법",
+      "sslSecure": "안전한 SSL 연결",
+      "cardPayment": "카드 결제"
+    },
+    "categories": {
+      "wheelset": "플래그십 제품",
+      "wheelComponents": "부품 및 액세서리",
+      "tire": "타이어",
+      "spokeRepairKits": "스포크 수리 키트",
+      "carbonRim": "카본 림"
+    },
+    "securityNotice": "모든 페이지는 HTTPS 및 SSL 암호화를 사용합니다. 결제는 안전하게 처리되며 카드 정보는 저장되지 않습니다."
+  },
+  "header": {
+    "primaryNavigation": {
+      "loading": "메뉴 로드 중…",
+      "loadFailed": "메뉴를 불러오지 못했습니다. 다시 시도해 주세요."
+    },
+    "mobilePrimaryNavigation": {
+      "ariaLabel": "모바일 기본 메뉴",
+      "previousCategories": "이전 카테고리",
+      "nextCategories": "이후 카테고리",
+      "sections": {
+        "products": "쇼핑몰",
+        "technology": "기술 정보",
+        "resources": "자료",
+        "support": "고객 지원",
+        "company": "회사 소개",
+        "guides": "가이드"
+      }
+    },
+    "searchHint": {
+      "title": "제품 및 FAQ 검색",
+      "body": "클릭하여 제품 검색, FAQ 검색 등을 엽니다."
+    },
+    "languagePicker": {
+      "title": "언어",
+      "trigger": "언어 변경",
+      "close": "언어 선택기 닫기",
+      "optionsLabel": "언어 선택"
+    },
+    "globalNavigationTransition": {
+      "ariaLabel": "콘텐츠 검색 메뉴",
+      "optionsLabel": "검색 항목 선택",
+      "trigger": "검색 옵션 열기",
+      "triggerBody": "상품, 자주 묻는 질문, 페이지 또는 블로그를 선택하세요.",
+      "afterSalesTitle": "애프터서비스",
+      "afterSalesDescription": "반품, 보증 및 애프터서비스 안내를 확인하세요.",
+      "afterSalesAction": "자세히 보기",
+      "contactSupportPrompt": "구매 관련 궁금한 점이 있나요? 문의해 주세요.",
+      "contactSupportAction": "고객센터 문의",
+      "quickLinks": {
+        "warrantyTitle": "보증 정책",
+        "companyTitle": "회사 소개",
+        "wheelBuildingTitle": "휠 빌딩 및 품질 검사",
+        "spokeCalculatorTitle": "스포크 길이 계산기",
+        "viewAction": "보기",
+        "calculateAction": "계산"
+      },
+      "options": {
+        "products": "상품",
+        "faq": "자주 묻는 질문",
+        "pages": "페이지",
+        "blog": "블로그",
+        "productsDescription": "카테고리를 둘러보거나 휠 크기, 라이딩 스타일, 호환 규격으로 필터링하세요.",
+        "faqDescription": "자주 묻는 질문과 답변을 찾아보세요.",
+        "pagesDescription": "제목, 키워드 또는 URL로 페이지를 찾아보세요.",
+        "blogDescription": "블로그 글과 주제를 둘러보세요."
+      }
+    }
+  },
+  "member": {
+    "tabs": {
+      "ariaLabel": "Membership sections",
+      "myInfo": "My info",
+      "levers": "Levers",
+      "exchange": "Exchange",
+      "referral": "Referral code"
+    },
+    "points": {
+      "unit": "pts"
+    },
+    "brief": {
+      "discountRate": "Discount Rate"
+    },
+    "coupons": "Coupons",
+    "pointCards": "Point Cards",
+    "viewAll": "View Full"
+  },
+  "menu": {
+    "shop": {
+      "label": "쇼핑",
+      "items": {
+        "0": {
+          "label": "카테고리 A"
+        },
+        "1": {
+          "label": "카테고리 B"
+        },
+        "2": {
+          "label": "카테고리 C"
+        }
+      }
+    },
+    "support": {
+      "label": "지원",
+      "items": {
+        "0": {
+          "label": "자주 묻는 질문"
+        },
+        "1": {
+          "label": "문의하기"
+        },
+        "2": {
+          "label": "보증"
+        }
+      }
+    },
+    "about": {
+      "label": "회사 소개",
+      "items": {
+        "0": {
+          "label": "우리의 이야기"
+        },
+        "1": {
+          "label": "팀"
+        },
+        "2": {
+          "label": "채용"
+        }
+      }
+    },
+    "member": {
+      "label": "회원",
+      "items": {
+        "0": {
+          "label": "회원 플랜"
+        },
+        "1": {
+          "label": "포인트 및 리워드"
+        },
+        "2": {
+          "label": "독점 혜택"
+        }
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "guideTabs": {
+      "tireFrameClearance": "타이어와 프레임 사이의 공간",
+      "schwalbeCircumference": "Schwalbe 타이어 둘레",
+      "tubeless": "튜블리스 타이어와 장착",
+      "overview": "구매 안내 개요",
+      "safetyInstructions": "안전 지침",
+      "sampleAssembly": "휠 조립 및 맞춤 제작",
+      "appearanceLogo": "외관 및 로고"
+    }
+  },
+  "policyTabs": {
+    "cookie": "쿠키 정책",
+    "privacy": "개인정보 처리방침",
+    "refundCancellation": "환불 및 취소 정책",
+    "terms": "이용약관"
+  },
+  "privacy": {
+    "button": "개인정보 처리 방침",
+    "title": "개인정보 처리 방침"
+  },
+  "privateOrderAttachments": {
+    "attachment": "첨부 파일",
+    "closePreview": "미리보기 닫기",
+    "download": "다운로드",
+    "downloadFailed": "첨부 파일을 다운로드할 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요.",
+    "downloadToView": "이 파일을 보려면 다운로드해 주세요.",
+    "image": "이미지",
+    "loading": "불러오는 중…",
+    "readFailed": "첨부 파일을 열 수 없습니다. 페이지를 새로고침한 후 다시 시도해 주세요.",
+    "shipmentImage": "배송 이미지",
+    "video": "동영상"
+  },
+  "productCategoryNavigationCards": {
+    "heading": "Product categories",
+    "all": "View spokes, tires, and more",
+    "loading": "Loading categories...",
+    "empty": "No categories available."
+  },
+  "productInformationTabs": {
+    "sectionLabel": "제품 정보",
+    "tabListLabel": "제품 정보 섹션",
+    "tabs": {
+      "details": "상세 정보",
+      "afterSales": "사후 서비스",
+      "packaging": "포장",
+      "productShippingInfo": "배송"
+    },
+    "empty": {
+      "details": "제품 상세 정보가 아직 추가되지 않았습니다.",
+      "afterSales": "사후 서비스 정보가 아직 추가되지 않았습니다.",
+      "packaging": "포장 정보가 아직 추가되지 않았습니다.",
+      "productShippingInfo": "배송 정보가 아직 추가되지 않았습니다."
+    }
+  },
+  "productReviews": {
+    "eyebrow": "고객 피드백",
+    "title": "평점 및 리뷰",
+    "summaryLabel": "{count}개 리뷰 기준 5점 만점에 {rating}점",
+    "reviewCount": "{count}개 리뷰",
+    "loading": "리뷰를 불러오는 중...",
+    "loadError": "리뷰를 불러올 수 없습니다.",
+    "retry": "다시 시도",
+    "empty": "아직 리뷰가 없습니다.",
+    "ratingLabel": "5점 만점에 {rating}점",
+    "imageAlt": "고객 리뷰 이미지",
+    "verifiedPurchase": "구매 확인됨",
+    "helpfulCount": "{count}명이 도움이 되었다고 평가",
+    "storeReply": "스토어 답변",
+    "loadingMore": "더 불러오는 중...",
+    "loadMore": "리뷰 더 보기"
+  },
+  "products": {
+    "searchResults": "검색 결과",
+    "searchFor": "검색",
+    "allProducts": "모든 제품",
+    "loading": "로딩 중...",
+    "noResults": "제품을 찾을 수 없습니다",
+    "tryAdjustFilters": "필터를 조정해 보세요",
+    "loadMore": "더 보기",
+    "items": "개",
+    "nav": {
+      "shop": "쇼핑몰",
+      "aboutTools": "도구 소개",
+      "tireSizeCharts": "타이어 가이드",
+      "blog": "블로그",
+      "technicalDocs": "기술 자료",
+      "wheelsetBuyersGuide": "휠셋 가이드",
+      "spokeGuides": "Spoke Guides"
+    },
+    "navShort": {
+      "tireSize": "Tire guides",
+      "calculator": "Calculator",
+      "points": "Points",
+      "picture": "Picture"
+    },
+    "detail": {
+      "viewDetails": "Product details",
+      "media": "Product media",
+      "viewVideo": "View product video",
+      "viewImage": "View product image",
+      "option": "Option",
+      "inStock": "In stock",
+      "outOfStock": "Out of stock",
+      "fulfillmentWeight": "배송 중량",
+      "specifications": "Specifications",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "notFound": "Product not found",
+      "signatureNote": "Orders totaling $750 USD or more require a signature at delivery.",
+      "madeToOrder": {
+        "title": "Made to order",
+        "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
+        "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
+      },
+      "spokeRepairKit": {
+        "coverageEyebrow": "WHEELSET COVERAGE",
+        "coverageTitle": "Wheelset models covered by this repair kit",
+        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
+        "current": "Current",
+        "legacy": "Legacy",
+        "viewSpecs": "View spoke lengths",
+        "viewSpecsAria": "View exact spoke specifications for {model}"
+      },
+      "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "fullName": "Full Name",
+    "company": "Company",
+    "country": "Country/Region",
+    "phone": "Phone"
+  },
+  "quickBuy": {
+    "stepsAriaLabel": "빠른 구매 단계",
+    "noPublishedFlow": "No published QUICK flow is available.",
+    "emptyStep": "No products are available for this step.",
+    "search": {
+      "categoryLabel": "카테고리",
+      "placeholder": "상품 검색... (Enter 또는 잠시 후 검색)"
+    },
+    "placeholder": {
+      "stepTitle": "{step}단계",
+      "stepName": "{step}단계"
+    },
+    "summary": {
+      "items": "상품",
+      "weight": "무게",
+      "price": "가격"
+    },
+    "actions": {
+      "toCart": "장바구니로",
+      "payment": "결제",
+      "addToCart": "Add to cart",
+      "directPayment": "Pay now"
+    },
+    "entry": {
+      "directSelect": {
+        "title": "I know my specs",
+        "description": "Choose configured items now.",
+        "action": "Start"
+      },
+      "readyMatch": {
+        "title": "Match ready wheelsets",
+        "description": "Coming next."
+      },
+      "eyebrow": "QUICKBUY",
+      "title": "Choose how to start",
+      "wheelsetSelectionAssistant": {
+        "title": "Find my bike specs",
+        "description": "Answer guided fit questions.",
+        "action": "Start",
+        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      },
+      "contactService": {
+        "modalTitle": "Email or chat with support",
+        "title": "Email support",
+        "description": "Send specs or questions by email.",
+        "action": "Start"
+      }
+    },
+    "help": {
+      "title": "QUICK instructions"
+    },
+    "filters": {
+      "label": "Filters",
+      "clear": "Clear",
+      "empty": "No values available"
+    },
+    "productRail": {
+      "label": "Available products",
+      "empty": "No products are available for this step."
+    },
+    "selection": {
+      "label": "Selected products",
+      "editHint": "Review and adjust your selections"
+    },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
+    "configuration": {
+      "freehubBody": "프리허브 바디",
+      "frontAxle": "앞 허브 간격",
+      "rearAxle": "뒤 허브 간격",
+      "spokeHoleCount": "스포크 구멍 수",
+      "drillingPattern": "드릴링 패턴",
+      "finish": "마감"
+    },
+    "allStepsComplete": "모든 단계를 완료했습니다.",
+    "editLastStep": "마지막 단계 검토"
+  },
+  "recommendations": {
+    "previous": "이전 추천 상품",
+    "next": "다음 추천 상품",
+    "title": "추천 상품",
+    "empty": "아직 추천 상품이 없습니다",
+    "shopTitle": "추천 상품",
+    "productDetailTitle": "이런 상품도 좋아하실 수 있어요"
+  },
+  "search": {
+    "placeholder": "검색...",
+    "button": "검색",
+    "popularTitle": "인기 검색",
+    "popularAriaLabel": "인기 검색",
+    "recommendedProducts": "추천 상품",
+    "recommendedProductsTitle": "인기 상품부터 살펴보세요",
+    "recommendedCategoriesTitle": "종류별로 둘러보기"
+  },
+  "shopCategoryMenu": {
+    "ariaLabel": "쇼핑 카테고리",
+    "children": "하위 카테고리",
+    "loading": "카테고리를 불러오는 중...",
+    "all": "전체",
+    "productFilter": "상품 필터",
+    "empty": "No shop categories are available yet.",
+    "view": "보기",
+    "item": "하위 항목",
+    "items": "하위 항목"
+  },
+  "shopPage": {
+    "categoryRailLabel": "쇼핑 카테고리 내비게이션",
+    "products": {
+      "loading": "제품을 불러오는 중...",
+      "empty": {
+        "title": "아직 사용할 수 있는 제품이 없습니다.",
+        "description": "Products will appear here automatically once they are published.",
+        "categoryTitle": "No products are available in {category} yet.",
+        "categoryDescription": "Try another category or clear the category filter to view all products."
+      }
+    },
+    "actions": {
+      "addToWishlist": "위시리스트에 추가",
+      "view": "보기"
+    },
+    "feedback": {
+      "title": "Share your feedback about the store"
+    }
+  },
+  "sidebar": {
+    "page1": "Category",
+    "page2": "필터 및 더보기",
+    "staticPages": "페이지",
+    "categories": "제품 카테고리",
+    "categoriesPlaceholder": "제품 카테고리 트리 (구현 예정)",
+    "quickSearch": "빠른 검색",
+    "productSearch": "제품 검색",
+    "searchProductPlaceholder": "제품명 입력...",
+    "searchProducts": "제품 검색",
+    "search": "Search",
+    "blog": {
+      "desc": "Articles & updates"
+    },
+    "tireGuides": {
+      "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "휠셋·림·허브 필터",
+      "description": "카테고리, 휠 크기 또는 라이딩 스타일을 선택해 제품을 찾아보세요.",
+      "loading": "필터를 불러오는 중…",
+      "loadFailed": "필터를 불러오지 못했습니다.",
+      "retry": "다시 시도",
+      "reset": "필터 지우기",
+      "directSearch": "바로 검색",
+      "viewResults": "조건에 맞는 제품 검색",
+      "wheelSize": "휠 크기",
+      "wheelSizeHint": "앞뒤 휠을 같은 크기로 선택하거나 각각 설정하세요.",
+      "sameFrontRear": "앞뒤 같은 크기",
+      "frontWheelSize": "앞바퀴",
+      "rearWheelSize": "뒷바퀴",
+      "ridingUse": "라이딩 스타일",
+      "compatibility": "호환 규격",
+      "tubelessSupport": "튜블리스 호환 여부",
+      "tubelessSupported": "튜블리스 호환",
+      "selected": "선택됨",
+      "notSure": "잘 모르겠어요",
+      "fields": {
+        "frontAxle": "앞축 규격",
+        "rearAxle": "뒤축 규격",
+        "brakeInterface": "브레이크 규격",
+        "freehubBody": "프리허브 바디"
+      },
+      "empty": "이 카테고리에는 현재 사용할 수 있는 필터가 없습니다.",
+      "ridingUseLabels": {
+        "allMountain": "올마운틴 MTB",
+        "bmx": "BMX",
+        "crossCountry": "크로스컨트리 MTB",
+        "cyclocross": "사이클로크로스",
+        "dirtJump": "더트 점프",
+        "downhill": "다운힐 MTB",
+        "enduro": "엔듀로 MTB",
+        "fatBike": "팻바이크",
+        "foldingBike": "접이식 자전거",
+        "gravel": "그래블",
+        "road": "로드 사이클링",
+        "snow": "스노 사이클링",
+        "touringBikepacking": "투어링 / 바이크패킹",
+        "trail": "트레일 MTB",
+        "track": "트랙 사이클링",
+        "triathlonTimeTrial": "트라이애슬론 / 타임 트라이얼",
+        "trials": "트라이얼",
+        "urbanCommuting": "도심 통근"
+      },
+      "addWheelSize": "크기 추가",
+      "wheelsetsCategory": "휠셋"
+    }
+  },
+  "spokeCalculator": {
+    "tabs": {
+      "calculator": "Calculator",
+      "parameter": "Parameter"
+    }
+  },
+  "storefrontDataNotice": {
+    "hero": {
+      "loading": {
+        "title": "Loading the visual showcase",
+        "description": "Preparing the latest factory and product visuals."
+      },
+      "error": {
+        "title": "The visual showcase is unavailable",
+        "description": "The rest of the home page is still ready to explore."
+      },
+      "localeFallback": {
+        "title": "Using our standard visual showcase",
+        "description": "A localized visual selection is not available yet."
+      },
+      "builtInFallback": {
+        "title": "Using the built-in visual showcase",
+        "description": "The latest configured visual selection could not be loaded."
+      }
+    },
+    "productFamilies": {
+      "localeFallback": {
+        "title": "Using the standard product families",
+        "description": "A localized product-family selection is not available yet."
+      },
+      "loading": {
+        "title": "Loading product families",
+        "description": "Preparing the current product categories."
+      },
+      "error": {
+        "title": "Product families are unavailable",
+        "description": "Browse all products while the category selection is restored."
+      },
+      "emptyConfigured": {
+        "title": "Product families are being prepared",
+        "description": "Browse all products while the selected categories are being updated."
+      },
+      "emptyUnconfigured": {
+        "title": "Product families are not ready yet",
+        "description": "Browse all products while categories are being prepared."
+      }
+    }
+  },
+  "support": {
+    "nav": {
+      "faqs": "자주 묻는 질문",
+      "payment": "결제",
+      "shipping": "배송",
+      "afterSales": "구매 후 서비스",
+      "warranty": "보증",
+      "warrantyCheck": "보증 조회",
+      "productFeedback": "제품 의견",
+      "spokeCalculator": "스포크 계산기",
+      "testReport": "시험 보고서"
+    }
+  },
+  "toolsNavigation": {
+    "label": "도구",
+    "overviewLabel": "도구 전체 보기",
+    "eyebrow": "자전거 부품 선택",
+    "description": "부품 사양을 검색, 필터링하고 비교하세요. 각 도구에는 결과를 이해하는 데 필요한 설명이 포함되어 있습니다.",
+    "openTool": "도구 열기",
+    "schwalbeTireSelectorLabel": "Schwalbe 타이어 선택 도구",
+    "schwalbeTireSelectorDescription": "모델과 크기로 Schwalbe 타이어 카탈로그를 검색하고 필터링하며 구조와 사양 설명을 확인하세요.",
+    "brandWheelsetSpokeSpecsLabel": "휠셋 스포크 및 니플 사양 조회",
+    "brandWheelsetSpokeSpecsDescription": "브랜드로 필터링하거나 휠셋 모델을 검색하여 스포크 길이, 조립 패턴, 니플 규격과 수리 키트 안내를 확인하세요.",
+    "spokeLengthCalculatorLabel": "스포크 길이 계산기",
+    "spokeLengthCalculatorDescription": "림, 허브, 조립 패턴, 보정 및 니플을 설정하는 전체 마법사로 앞뒤 휠의 스포크 길이를 계산하고 측정 방법과 결과 설명을 확인하세요.",
+    "spokeLacingTopologySimulatorLabel": "스포크 조립 패턴 시뮬레이터",
+    "spokeLacingTopologySimulatorDescription": "스포크 구멍 위치, 조립 패턴, G3 및 2:1 배열과 양쪽 플랜지 형상을 미리 확인할 수 있으며 설명과 미리보기 한계를 제공합니다.",
+    "dynamicTirePressureCalculatorLabel": "동적 타이어 공기압 계산기",
+    "dynamicTirePressureCalculatorDescription": "하중, 공기압, 속도와 기울기가 추정 접지 면적과 코너링 힘을 어떻게 바꾸는지 확인하세요.",
+    "spokeStressReliefMechanicsLabel": "스테인리스 스포크 응력 제거 역학",
+    "spokeStressReliefMechanicsDescription": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "valveLengthFitmentCalculatorLabel": "튜브 밸브 길이 적합성 계산기",
+    "valveLengthFitmentCalculatorDescription": "Complete inner-tube size, valve, material, and deep-rim valve-length guidance with an interactive fitment calculator.",
+    "freehubCassetteFitmentEngineLabel": "프리허브와 카세트 호환성 도우미",
+    "freehubCassetteFitmentEngineDescription": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "tireRimWidthCompatibilityEngineLabel": "타이어 및 림 너비 호환성 계산기",
+    "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
+    "tireSizeMarkingConverterLabel": "타이어 크기 표기 변환기",
+    "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "user": {
+    "register": "등록",
+    "login": "로그인",
+    "logout": "로그아웃",
+    "points": "포인트: {count}",
+    "memberCenter": "Member Center",
+    "closeLogin": "Close Login"
+  },
+  "warranty": {
+    "errors": {
+      "check_tips": {
+        "0": "Check that the order number was entered exactly as shown on your order.",
+        "1": "Contact support if the shipped order still cannot be found."
+      }
+    }
+  },
+  "wheelsetSelectionAssistant": {
+    "title": "Wheelset fit helper",
+    "eyebrow": "Wheelset guide",
+    "question": {
+      "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "모르겠습니다"
+    },
+    "support": {
+      "title": "Need help choosing?",
+      "description": "Contact support with your bike model or requirements.",
+      "action": "Contact support"
+    },
+    "states": {
+      "loading": "Loading fit questions...",
+      "retry": "Try again",
+      "empty": "No fit question is available yet.",
+      "unavailable": "The fit service is temporarily unavailable. Please try again."
+    },
+    "outcome": {
+      "eyebrow": "Fit profile",
+      "fallbackTitle": "Your fit profile is ready.",
+      "back": "Review previous answer",
+      "contact": "Copy and send to support"
+    },
+    "results": {
+      "title": "Wheelset products",
+      "loading": "Matching wheelsets...",
+      "empty": "이 호환 사양에 맞는 휠셋이 아직 없습니다.",
+      "unavailable": "Matching products are temporarily unavailable. Please try again.",
+      "pagination": "Wheelset product result pages",
+      "previousPage": "Previous page",
+      "nextPage": "Next page"
+    },
+    "questionPagination": {
+      "label": "Question cards",
+      "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "검색 방식",
+      "questionnaire": "조건으로 찾기",
+      "bikeModel": "자전거 모델로 찾기"
+    },
+    "optionHelp": {
+      "trigger": "{option} 세부 정보 보기"
+    }
+  },
+  "wishlistDrawer": {
+    "title": "위시리스트",
+    "subtitle": "위시리스트에 추가한 상품이 여기에 표시됩니다.",
+    "closeAriaLabel": "위시리스트 닫기",
+    "loading": "위시리스트를 불러오는 중...",
+    "productImageAlt": "상품 이미지",
+    "productFallback": "상품",
+    "empty": {
+      "title": "위시리스트가 비어 있습니다",
+      "description": "마음에 드는 상품을 저장해 나중에 빠르게 찾고 공유하세요."
+    },
+    "actions": {
+      "shareToChat": "채팅으로 공유",
+      "remove": "삭제"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "작업실 소식",
+      "title": "작업실 노트",
+      "description": "작업 현장에서 기록한 실제 조립, 수리, 측정 및 호환성 정보를 확인하세요.",
+      "metaTitle": "작업실 소식 | 작업실 노트",
+      "metaDescription": "작업 현장에서 기록한 실제 조립, 수리, 측정 및 호환성 정보입니다."
+    },
+    "states": {
+      "unavailable": "작업실 노트를 일시적으로 불러올 수 없습니다.",
+      "loading": "작업실 노트를 불러오는 중...",
+      "empty": "아직 게시된 작업실 노트가 없습니다.",
+      "upToDate": "최신 내용을 확인했습니다."
+    },
+    "actions": {
+      "retry": "다시 시도",
+      "loadMore": "노트 더 보기",
+      "loadingMore": "불러오는 중..."
+    },
+    "accessibility": {
+      "feed": "작업실 노트",
+      "topics": "게시물 주제"
+    },
+    "entry": {
+      "mentionedOrUsed": "언급 또는 사용 제품",
+      "workshopPhoto": "작업실 사진"
+    },
+    "lightbox": {
+      "label": "작업실 사진",
+      "close": "닫기",
+      "previousPhoto": "이전 사진",
+      "nextPhoto": "다음 사진"
+    }
+  }
+}

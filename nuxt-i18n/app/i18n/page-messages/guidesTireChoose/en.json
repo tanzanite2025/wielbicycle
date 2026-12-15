@@ -1,0 +1,309 @@
+{
+  "title": "How to Choose the Right Tire",
+  "tabs": {
+    "ariaLabel": "Tire and rim guide sections",
+    "calculation": "Calculation",
+    "simulation": "Simulation",
+    "reference": "DT Swiss reference",
+    "schwalbeReference": "Schwalbe reference"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe tire and inner rim width reference",
+    "source": "Published by Schwalbe · ETRTO 2024 · May 2024",
+    "description": "This table lists possible combinations of tire widths and inner rim widths for comparison. The listed sizes are possible width pairings, rather than equally suitable choices. See the calculation tab for the best size.",
+    "hooklessTitle": "Tire requirements for hookless / straight side rims",
+    "hooklessRestriction": "Hookless or straight side rims may only be combined with TLE / TLR tires (Tubeless Easy / Tubeless Ready), regardless of whether they are used tubeless or with a tube. This applies to MTB, gravel / cross, city / touring and road bikes.",
+    "tableCaption": "Schwalbe / ETRTO 2024 possible width combinations",
+    "tireWidthHeader": "Tire width (mm)",
+    "rimWidthHeader": "Possible inner rim width (mm)",
+    "manufacturerNote": "Original note: Always consider the maximum air pressure and tire type (Tubeless / Tube Type) specifications of the rim manufacturer.",
+    "originalPageTitle": "Original PDF chart",
+    "originalPageAlt": "Schwalbe's ETRTO 2024 possible tire and inner rim width combinations: 13 tire-width rows, 19 rim-width columns, hookless tire requirements and the 05/2024 publication date",
+    "originalPageCaption": "Original Schwalbe chart · ETRTO Standard 2024 · 05/2024",
+    "datasetName": "Schwalbe published ETRTO 2024 possible tire and inner rim width combinations",
+    "datasetDescription": "Thirteen possible-combination rows transcribed from Schwalbe's May 2024 PDF, covering 20–132 mm tire widths and 15–100 mm inner rim widths. This reference retains the original hookless TLE / TLR requirement and manufacturer note."
+  },
+  "engineering": {
+    "eyebrow": "Pairing preview",
+    "title": "Tire and rim fit simulation",
+    "description": "Choose a rim system, inner width and tire width to see the proportions and fit status of that pairing. Fitment rules are matched automatically, and the diagram keeps your selected dimensions.",
+    "sourceBadge": "Cross-section and fit status",
+    "board": {
+      "statusSource": "Width pairing: ISO 5775-1:2023 · Diagram shows your selected combination",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Model block · outside reference range",
+          "recommended": "[OK] OPTIMAL SWEET SPOT",
+          "reference": "[ALERT] ALERT · TOLERANCE RANGE"
+        },
+        "criticalBelow": "MODEL BLOCK: the {tireWidth} mm tire is below the model's {allowedMin} mm starting line for a {rimWidth} mm rim, so this result should not be used as installation approval. A hookless system also requires the exact rim and tire maker's TLE / hookless compatibility check.",
+        "criticalAbove": "MODEL BLOCK: the {tireWidth} mm tire exceeds the model's {allowedMax} mm limit for a {rimWidth} mm rim, so this result should not be used as installation approval. Check the exact rim, tire, and frame limits from their manufacturers.",
+        "recommended": "The {rimWidth} mm rim and {tireWidth}C tire sit inside the model's recommended window ({recommendedMin}–{recommendedMax} mm), giving the bead an even load and a more stable section transition.",
+        "reference": "The {rimWidth} mm rim and {tireWidth}C tire sit inside the engineering reference range ({allowedMin}–{allowedMax} mm), outside the preferred sweet spot. Respect the {maxBar} bar pressure limit and check the exact model documentation.",
+        "empty": "Enter a valid integer tire width to see the safety state."
+      },
+      "metrics": {
+        "pressureLabel": "Pressure reference",
+        "pressureNote": "Model reference only · not a rim or tire maker's limit",
+        "tubeLabel": "Recommended inner tube",
+        "certificationLabel": "Tire compatibility requirement",
+        "certification": {
+          "hookless": "Check TLE / hookless compatibility",
+          "hooked": "Check TC / clincher compatibility"
+        },
+        "certificationNote": {
+          "hookless": "Follow the exact rim and tire maker documentation",
+          "hooked": "Follow the exact rim and tire maker documentation"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (or Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (or Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (or Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Snow/fat-bike tube matched to the exact tire size"
+        }
+      },
+      "aero": {
+        "title": "Aero break-through: the 105% flush rule and tire-width calculation",
+        "source": "JOSH POERTNER / SILCA wind-tunnel principle",
+        "intro": "ISO 5775 and ETRTO provide the basis for normal dimensional fitment. The aero target helps select one best width. The 105% relationship applies only up to 30C, and the entered millimetre value is used directly as the tire width.",
+        "cards": {
+          "bulbTire": {
+            "title": "① The bulb-tire aero failure",
+            "formula": "Tire wider than the rim's maximum outer width",
+            "body": "The shoulder rolls outward, flow separates early, and the rim loses much of its aero benefit. Crosswind response can also become less stable."
+          },
+          "ruleOf105": {
+            "title": "② The 105% aero flush rule",
+            "formula": "Tire width ≈ maximum rim outer width × 1.05",
+            "body": "When the tire is about 5% wider than the rim's maximum outer width, the sidewall transition is closer to flush and flow can stay attached to a more complete teardrop section."
+          },
+          "modernSweetSpot": {
+            "title": "③ The modern hookless road sweet spot",
+            "formula": "23–25 mm inner width with a 28–32 mm tire",
+            "body": "Modern wider rims narrow the engineering window where bead support, rolling resistance, and aero transition work together. A broad chart cannot replace a model-specific limit."
+          }
+        },
+        "formulaLabel": "Tire width and rim outer-width relationship:",
+        "currentPairing": "Current rim: {rimWidth} mm inner width + about {wallThickness} mm per side = about {rimOuterWidth} mm outer width; 105% aero target tire width = {rimOuterWidth} × 1.05 ≈ {targetTireWidth} mm."
+      },
+      "traps": {
+        "title": "Frequent failure modes and workshop lessons",
+        "source": "Workshop and after-sales failure history",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · HIGH-RISK CONDITION",
+            "title": "Putting an ordinary clincher with a tube on a hookless rim → sudden unseating",
+            "body": "Adding a tube does not give an ordinary clincher the bead tensile strength it lacks. A straight hookless wall still has no mechanical hook to resist pressure and side load.",
+            "rule": "Rule: a hookless rim requires a tire with TLE / hookless approval."
+          },
+          "emptyTpuInflation": {
+            "number": "TRAP 02 · RUINED TUBE",
+            "title": "Inflating a TPU tube in the air → permanent bulges",
+            "body": "An unloaded TPU tube can develop irreversible thin spots and bulges when overinflated. Once installed, the uneven wall can fail on the first ride.",
+            "rule": "Rule: stay below 0.3 bar (4.3 PSI) before the tube is inside the tire; never test it with an empty CO₂ blast."
+          },
+          "oldSealantResidue": {
+            "number": "TRAP 03 · SLOW LEAK",
+            "title": "Leaving dried sealant in an emergency TPU conversion → abrasion wear",
+            "body": "Dried latex and grit act like sandpaper against a thin TPU wall as the tire rolls and flexes, often producing a leak within a short ride.",
+            "rule": "Rule: wipe all dried sealant and grit from the casing before inserting the tube."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · COLD FRACTURE",
+            "title": "Using a CO₂ cartridge aggressively → brittle TPU valve",
+            "body": "Rapid CO₂ expansion creates a severe temperature drop. The plastic valve base is more vulnerable to brittle fracture under the cold gas pulse.",
+            "rule": "Rule: use a hand pump when possible; use CO₂ with a regulator and a slow release."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · RUINED CARBON RIM",
+            "title": "Forcing a tight tire with a metal lever → damaged hookless wall",
+            "body": "A straight hookless lip has no hooked curve to spread a point load. A metal lever can crush or delaminate the carbon edge.",
+            "rule": "Rule: never use a metal lever; push both beads into the center well to release circumference."
+          },
+          "beadPinch": {
+            "number": "TRAP 06 · WOBBLE AND PINCH",
+            "title": "Pinching the bead seat → tire cannot lock into the safety step",
+            "body": "A trapped tube prevents the tire from seating evenly. It can wobble under pressure and develop a slow leak.",
+            "rule": "Rule: stop around 1.0 bar, then inspect the rim line all the way around before final inflation."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Rim system",
+    "rimSystems": {
+      "hookless": "Hookless TSS",
+      "hooked": "Hooked TC"
+    },
+    "rimInnerWidthLabel": "Rim inner width",
+    "rimWidthPickerDescription": "Choose the actual rim inner width to preview its cross-section and fit status with the selected tire.",
+    "tireWidthPresetsLabel": "Tire width",
+    "verdicts": {
+      "recommended": {
+        "badge": "Inside recommended window",
+        "title": "This pairing is inside the recommended window"
+      },
+      "reference": {
+        "badge": "Normal reference range",
+        "title": "This pairing is inside the normal reference range"
+      },
+      "critical": {
+        "badge": "Outside reference range",
+        "title": "This pairing is outside the normal reference range"
+      }
+    },
+    "reasons": {
+      "below_minimum": "The ISO width table starts at {allowedMin} mm tire width for a {rimWidth} mm rim. The selected {tireWidth} mm is below that limit.",
+      "above_maximum": "The ISO width table ends at {allowedMax} mm tire width for a {rimWidth} mm rim. The selected {tireWidth} mm exceeds that limit.",
+      "recommended_window": "This pairing is inside the {recommendedMin}–{recommendedMax} mm recommendation window and the ISO normal range of {allowedMin}–{allowedMax} mm.",
+      "reference_window": "This pairing is inside the ISO normal range of {allowedMin}–{allowedMax} mm; the recommendation window is {recommendedMin}–{recommendedMax} mm.",
+      "no_recommended_window": "This pairing is inside the ISO normal range of {allowedMin}–{allowedMax} mm. No recommended tire width is available for this use.",
+      "transitional_rim": "This pairing is inside the ISO normal range of {allowedMin}–{allowedMax} mm. Existing recommendation rules treat 19 mm TSS as a transition size and provide no best pairing."
+    },
+    "metrics": {
+      "allowedRange": "Normal fitment range (ISO)",
+      "recommendedRange": "Recommended window",
+      "tireWidth": "Tire width (input)",
+      "rimOuterWidthEstimate": "Estimated rim outer width (about {wallThickness} mm per side)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {wallThickness} mm ≈ {outerWidth} mm",
+      "aeroTargetOuterWidth": "105% aero target rim outer width (tire width ÷ 1.05)",
+      "aeroTargetTireWidth": "105% aero target tire width (rim outer width × 1.05)"
+    },
+    "resultNote": "Rim outer width is estimated by adding about 3 mm per side to inner width; actual profiles and widest points vary, so use the rim maker's stated width. This result comes from the engineering reference model. Check the exact rim, tire, wheelset, and frame documentation for model limits, pressure limits, and installation requirements.",
+    "emptyTitle": "Choose a pairing to preview",
+    "emptyDescription": "Choose a rim system, inner width and tire width to see the selected pairing’s fit status.",
+    "loadingTitle": "Calculating this combination",
+    "loadingDescription": "The result and section diagram will update when the engineering calculation completes.",
+    "diagramTitle": "Rim and tire cross-section schematic",
+    "diagramAlt": "Rim and tire cross-section schematic based on the current inner width and tire width",
+    "diagramNote": "The drawing explains the inner-width to tire-body proportion. It is not a measured cross-section or a substitute for a manufacturer drawing.",
+    "diagram": {
+      "badges": {
+        "aero": "105% aero target · project model",
+        "critical": "Entered pairing outside reference range",
+        "recommended": "Entered pairing inside recommended window",
+        "reference": "Entered pairing inside reference range"
+      },
+      "stress": {
+        "outward": "Unseating force"
+      },
+      "lip": {
+        "tssTitle": "TSS straight sidewall (no bead hook)",
+        "tssDescription": "Retention relies on bead-seat dimensions and bead fit",
+        "tcTitle": "TC mechanical bead hook",
+        "tcDescription": "Hook supports the bead · confirm model and pressure limits"
+      },
+      "beadCore": {
+        "title": "Bead core",
+        "description": "Maintains bead dimensions and supports bead-seat fit"
+      },
+      "tireLabels": {
+        "critical": "Tire: {tireWidth} mm (outside normal fitment range)",
+        "recommended": "Tire: {tireWidth} mm (inside this use’s recommended window)",
+        "reference": "Tire: {tireWidth} mm (normal reference range)"
+      },
+      "footer": {
+        "critical": "The selected {tireWidth} mm tire is outside the ISO normal range ({allowedMin}–{allowedMax} mm) for a {rimWidth} mm rim.",
+        "recommended": "Entered pairing: {rimWidth} mm rim inner width and {tireWidth} mm tire are inside the recommended window ({recommendedMin}–{recommendedMax} mm).",
+        "reference": "[ALERT] Compatibility note: {tireWidth} mm is inside the {rimWidth} mm reference range ({allowedMin}–{allowedMax} mm), outside the preferred window.",
+        "reverseRecommended": "Best-fit inner widths for this tire: {options}. The diagram shows the {rimWidth} mm option.",
+        "reverseReference": "No recommended window was found. Reference inner widths: {options}. The diagram shows the {rimWidth} mm option.",
+        "empty": "Enter a valid width to see the status."
+      }
+    },
+    "examples": {
+      "title": "Fixed combination examples",
+      "description": "These fixed combinations explain the status labels; the result above updates with your current selection.",
+      "critical": {
+        "title": "Hookless · 25 mm inner width × 28 mm tire",
+        "description": "The ISO table pairs a 25 mm rim with 29–71 mm tires; 28 mm is below that limit."
+      },
+      "reference": {
+        "title": "Hookless · 21 mm inner width × 31 mm tire",
+        "description": "The ISO table pairs a 21 mm rim with 25–65 mm tires. A 31 mm tire is in that normal range, outside the existing 28–30 mm recommendation window."
+      },
+      "recommended": {
+        "title": "Hookless · 25 mm inner width × 32 mm tire",
+        "description": "A 32 mm tire is inside both the ISO normal range of 29–71 mm and the existing recommendation window of 30–32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Separate TSS from TC first",
+        "body": "Both inputs use the same nominal-width table here. TSS and TC bead-seat and tire-type requirements must still be checked separately; a width pairing does not grant exact product installation approval."
+      },
+      "nominalWidth": {
+        "title": "Selected width is used directly",
+        "body": "The selected millimetre value is used directly as tire width; it is not widened again for rim inner width. Confirm actual measurements and product specifications for installation."
+      },
+      "aeroProjection": {
+        "title": "105% explains an aero target only",
+        "body": "The relationship here is tire width at about 105% of rim outer width; the derived rim outer width is a display reference for aero shape, not a model-specific result, pressure limit, or bead-retention safety boundary."
+      }
+    },
+    "checklist": {
+      "title": "Complete these checks before installation",
+      "items": {
+        "exactSpecifications": "Verify the rim model, tire model, ETRTO, BSD, and the manufacturer's compatibility notes.",
+        "pressureLimits": "Use the strictest limit from the rim, tire, wheelset, and bicycle; this model does not generate a pressure limit.",
+        "installationCheck": "After inflation, check the bead line for even seating, inspect for wobble, and confirm frame and fork clearance."
+      }
+    }
+  },
+  "seo": {
+    "title": "Tire & Rim Width Calculator: ETRTO 2024 Compatibility Chart",
+    "description": "Find the best tire or rim inner width, check ISO 5775 ranges and simulate hookless fit. Compare DT Swiss and Schwalbe's ETRTO 2024 chart.",
+    "articleSection": "Tire and rim size reference",
+    "articleBody": "Normal ranges are looked up in the ISO 5775-1:2023 source width matrix, while the project algorithm selects one best size separately. Users can simulate their selected pairing. DT Swiss TSS and TC tables and Schwalbe's ETRTO 2024 possible-combinations chart, published in May 2024, have separate reference tabs for comparison and source attribution, without a calculation role or exact product certification.",
+    "datasetName": "Tire and rim engineering reference model with DT Swiss comparison matrix",
+    "datasetDescription": "Normal widths are looked up in the ISO 5775-1:2023 source matrix. The project algorithm selects a best size separately. DT Swiss tables are static published reference data used for comparison and source attribution.",
+    "measurementTechnique": "Normal ranges directly use the nominal tire-width and rim-width matrix without interpolation. Best sizes use separate project rules. DT Swiss rows are displayed as published without fitment calculation or interpolation in that reference section.",
+    "tireWidthVariable": "Tire width",
+    "rimWidthVariable": "Rim internal width",
+    "sourceProperty": "Source",
+    "sourceDateProperty": "Source checked date"
+  },
+  "methodology": {
+    "title": "DT Swiss comparison note",
+    "unavailable": "The backend reference matrix is temporarily unavailable. The page keeps the method and safety limits visible and does not substitute example calculation values.",
+    "source": "Source: {source}; checked on {date}.",
+    "provenance": "Published basis: {provenance}",
+    "body": "The DT Swiss table shows broad combinations from the published material. Possible rows and interpolated values are comparison references only; they do not decide the engineering model above and are not certification for a specific rim, tire, or wheelset. Follow the exact model limits during installation.",
+    "version": "Model version: {modelVersion}. The limitations below come from the same backend contract.",
+    "limitations": {
+      "modelSpecificCertification": "This is a DT Swiss reference chart result, not certification for a specific tire, rim model, or wheelset.",
+      "possibleReferenceStatus": "Rows marked possible are reference anchors only; they are never relabeled as recommended.",
+      "interpolationProjection": "Interpolated widths are mathematical projections between chart rows and must be checked against the exact manufacturer specifications.",
+      "displayOnlyMetrics": "The input tire width and the 105%-derived target rim outer-width value are display references, not measured dimensions or safety limits."
+    }
+  },
+  "standards": {
+    "title": "Manufacturer Standards",
+    "description": "The following tables show DT Swiss tire and rim inner-width combinations for hookless (TSS) and hooked (TC) systems as a comparison reference. Their ranges are broad guidance and do not replace fitment information for a specific rim and tire model; follow the applicable manufacturers’ limits when installing.",
+    "recommended": "Recommended combination",
+    "possible": "Possible combination (reference)",
+    "legendDescription": "Recommended combinations are DT Swiss preferred pairings. Possible combinations remain chart references; they must not be relabeled as recommendations or treated as model-specific certification.",
+    "hooklessTitle": "Hookless / Tubeless Straight Side (TSS)",
+    "hookedTitle": "Hooked / Tubeless Crotchet (TC)",
+    "captionHookless": "DT Swiss hookless TSS recommended and possible tire width to rim inner width combinations",
+    "captionHooked": "DT Swiss hooked TC recommended and possible tire width to rim inner width combinations",
+    "headers": {
+      "tireWidthMm": "Tire width (mm)",
+      "tireWidthInch": "Tire width (inch)",
+      "recommendedRim": "Recommended rim inner width (mm)",
+      "possibleRim": "Possible reference rim inner width (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Source chart images",
+    "hooklessAlt": "DT Swiss hookless TSS rim inner width recommendation chart",
+    "hookedAlt": "DT Swiss hooked TC rim inner width recommendation chart",
+    "hooklessCaption": "HOOKLESS (TSS)",
+    "hookedCaption": "HOOKED (TC)"
+  },
+  "helper": {
+    "noneShown": "None"
+  }
+}

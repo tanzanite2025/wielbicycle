@@ -1,0 +1,53 @@
+{
+  "privacyNotice": "Otamme yksityisyytesi vakavasti. Kaikki yhteydet ovat salattuja ja tietosi pysyvät sinun.",
+  "intro": {
+    "login": "Tervetuloa takaisin! Valitse sisäänkirjautumistapa:",
+    "register": "Luo tili sekunneissa:"
+  },
+  "divider": {
+    "email": "tai sähköpostilla"
+  },
+  "fields": {
+    "username": "Käyttäjätunnus",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "referralCode": "Viittauskoodi (valinnainen)",
+    "referralCodePlaceholder": "Syötä ystävän viittauskoodi",
+    "referralCodeHint": "Koodi otetaan käyttöön, kun kirjaudut sisään rekisteröitymisen jälkeen.",
+    "rememberMe": "Muista minut"
+  },
+  "actions": {
+    "close": "Sulje kirjautumisikkuna",
+    "signIn": "Kirjaudu sisään",
+    "signUp": "Rekisteröidy",
+    "signingIn": "Kirjaudutaan sisään...",
+    "signingUp": "Ilmoittautuminen...",
+    "continueWithGoogle": "Jatka Googlella"
+  },
+  "switch": {
+    "noAccount": "Eikö sinulla ole tiliä?",
+    "hasAccount": "Onko sinulla jo tili?",
+    "signUpHere": "Rekisteröidy tästä",
+    "signInHere": "Kirjaudu sisään tästä"
+  },
+  "completion": {
+    "loginTitle": "Kirjautunut sisään",
+    "loginMessage": "Tilisi tiedot on synkronoitu. Napsauta alla jatkaaksesi.",
+    "googleLoginMessage": "Google-tilisi on kirjautunut sisään ja tietosi on synkronoitu.",
+    "loginCta": "OK, palaa",
+    "registerTitle": "Tili luotu",
+    "registerMessage": "Tilisi on luotu. Napsauta alla kirjautuaksesi sisään ja palataksesi takaisin.",
+    "registerCta": "Kirjaudu sisään nyt"
+  },
+  "validation": {
+    "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+    "passwordMin": "Salasanassa on oltava vähintään 8 merkkiä.",
+    "passwordUppercase": "Salasanassa on oltava vähintään yksi iso kirjain."
+  },
+  "errors": {
+    "loginFailed": "Kirjautuminen epäonnistui. Yritä uudelleen.",
+    "registrationFailed": "Rekisteröinti epäonnistui. Yritä uudelleen.",
+    "googleLoginFailed": "Google-sisäänkirjautuminen epäonnistui. Yritä uudelleen.",
+    "googleInitFailed": "Google-sisäänkirjautumista ei voitu aloittaa. Yritä uudelleen."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Gelişmiş Filtreler",
+  "priceRange": "Fiyat Aralığı",
+  "stockStatus": "Stok Durumu",
+  "sortBy": "Sırala",
+  "rating": "Değerlendirme",
+  "inStock": "Stokta",
+  "preOrder": "Ön Sipariş",
+  "andUp": "ve Üzeri",
+  "reset": "Filtreleri Sıfırla",
+  "sort": {
+    "newest": "En Yeni",
+    "priceLowToHigh": "Fiyat: Düşükten Yükseğe",
+    "priceHighToLow": "Fiyat: Yüksekten Düşüğe",
+    "popular": "En Popüler",
+    "rating": "En İyi Değerlendirme"
+  },
+  "filters": "Filters",
+  "price": "Price",
+  "resetShort": "Reset",
+  "searchPlaceholder": "Search...",
+  "clearSearch": "Clear search",
+  "categories": "Kategoriler",
+  "tags": "Tags",
+  "dateRange": "Date Range",
+  "from": "From",
+  "to": "To",
+  "currency": "Currency"
+}

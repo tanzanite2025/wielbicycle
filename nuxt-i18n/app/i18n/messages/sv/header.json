@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Läser in menyn…",
+    "loadFailed": "Menyn kunde inte läsas in. Försök igen."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Huvudnavigering på mobil",
+    "previousCategories": "Föregående kategorier",
+    "nextCategories": "Nästa kategorier",
+    "sections": {
+      "products": "Butik",
+      "technology": "Teknik",
+      "resources": "Resurser",
+      "support": "Kundsupport",
+      "company": "Företag",
+      "guides": "Guider"
+    }
+  },
+  "searchHint": {
+    "title": "Sök produkter och FAQ",
+    "body": "Klicka för att söka produkter, FAQ och mer."
+  },
+  "languagePicker": {
+    "title": "Språk",
+    "trigger": "Byt språk",
+    "close": "Stäng språkval",
+    "optionsLabel": "Välj ett språk"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Navigering för innehållssökning",
+    "optionsLabel": "Välj en destination",
+    "trigger": "Öppna sökalternativ",
+    "triggerBody": "Välj produkter, vanliga frågor, sidor eller blogg.",
+    "afterSalesTitle": "Support efter köp",
+    "afterSalesDescription": "Läs om returer, garanti och support efter köp.",
+    "afterSalesAction": "Visa information",
+    "contactSupportPrompt": "Frågor om ett köp? Kontakta oss.",
+    "contactSupportAction": "Kontakta supporten",
+    "quickLinks": {
+      "warrantyTitle": "Garantivillkor",
+      "companyTitle": "Om oss",
+      "wheelBuildingTitle": "Hjulbygge och kvalitetskontroll",
+      "spokeCalculatorTitle": "Ekerlängdskalkylator",
+      "viewAction": "Visa",
+      "calculateAction": "Beräkna"
+    },
+    "options": {
+      "products": "Produkter",
+      "faq": "Vanliga frågor",
+      "pages": "Sidor",
+      "blog": "Blogg",
+      "productsDescription": "Bläddra bland kategorier eller filtrera efter storlek, cykelstil och kompatibilitet.",
+      "faqDescription": "Hitta svar på vanliga frågor.",
+      "pagesDescription": "Hitta sidor efter titel, sökord eller URL.",
+      "blogDescription": "Bläddra bland bloggartiklar och ämnen."
+    }
+  }
+}

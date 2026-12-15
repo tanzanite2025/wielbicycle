@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "title": "Pelek dan wheelset karbon, dibuat dengan keahlian",
+    "description": "Penyusunan lapisan karbon dan kontrol kualitas internal—dirancang untuk kecepatan, kekakuan, dan keandalan."
+  },
+  "hero": {
+    "title": "Dibuat dengan keahlian",
+    "subtitle": "Penyusunan lapisan karbon dan kontrol kualitas internal—dirancang untuk kecepatan, kekakuan, dan keandalan.",
+    "stackAriaLabel": "Kartu gambar pahlawan",
+    "dotAriaLabel": "Buka kartu {index}",
+    "cards": {
+      "0": {
+        "alt": "Pelek dan set roda karbon langsung dari pabrik"
+      },
+      "1": {
+        "alt": "Lokakarya tata letak pra-cetakan karbon"
+      },
+      "2": {
+        "alt": "Inspeksi akhir dan pengepakan"
+      }
+    },
+    "cta": {
+      "shop": "Toko",
+      "about": "Tentang",
+      "pictureWarehouse": "Galeri",
+      "findWheelset": "Cari produk yang cocok untuk saya",
+      "shopBestSellers": "Lihat produk terlaris"
+    },
+    "welcome": "SELAMAT DATANG!"
+  },
+  "trust": {
+    "title": "Berbelanja dengan Percaya Diri"
+  },
+  "shopWithConfidence": {
+    "eyebrow": "Perlindungan pembayaran",
+    "subtitle": "Bayar melalui penyedia yang Anda kenal. Pilih pembayaran langsung atau penagihan bisnis dengan dukungan faktur bila diperlukan.",
+    "paymentMethodsLabel": "Metode pembayaran yang didukung",
+    "paymentAssurances": {
+      "0": "Detail pembayaran ditangani dengan aman oleh penyedia pembayaran.",
+      "1": "Kami tidak menyimpan nomor lengkap kartu, CVV, atau PIN Anda."
+    },
+    "cards": {
+      "securePayment": {
+        "title": "Pembayaran aman",
+        "description": "Pilih penyedia kartu atau dompet tepercaya saat checkout.",
+        "action": "Lihat keamanan pembayaran"
+      },
+      "paymentVerification": {
+        "title": "Metode pembayaran dan faktur",
+        "description": "Pembayaran langsung, penagihan bisnis, dan dukungan faktur tersedia untuk pembayaran ini.",
+        "action": "Lihat pembayaran dan faktur"
+      },
+      "deliverySupport": {
+        "title": "Dukungan pemesanan dan pengiriman",
+        "description": "Simpan nomor pesanan atau referensi penyedia Anda. Tim kami dapat membantu memeriksa pertanyaan pembayaran dan pengiriman dengan Anda.",
+        "action": "Lihat informasi pengiriman"
+      },
+      "afterSalesSupport": {
+        "title": "Garansi dan bantuan purna jual",
+        "description": "Untuk kerusakan saat transit, pertanyaan garansi, atau permintaan pengembalian, gunakan rute dukungan khusus.",
+        "action": "Lihat garansi dan dukungan"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "Mengapa Memilih Kami",
+    "subtitle": "Pelek karbon buatan pabrik dan rangkaian roda buatan tangan dengan proses terdokumentasi, kualitas konsisten, dan dukungan siap pakai OEM.",
+    "items": {
+      "0": {
+        "title": "Manufaktur Siap OEM",
+        "description": "Dibuat untuk merek dan pembangun yang membutuhkan keluaran stabil, komunikasi jelas, dan hasil yang berulang.",
+        "bullets": {
+          "0": "Dukungan OEM/ODM untuk pelek dan set roda",
+          "1": "Kontrol produksi dan revisi yang didorong oleh spesifikasi",
+          "2": "Hasil akhir yang konsisten di seluruh batch"
+        }
+      },
+      "1": {
+        "title": "Alur Kerja QC yang terdokumentasi",
+        "description": "Kualitas adalah sebuah proses. Kami menjalankan pos pemeriksaan yang membantu mendeteksi masalah sejak dini dan menjaga konsistensi tetap tinggi.",
+        "bullets": {
+          "0": "Pemeriksaan bahan masuk dan pemeriksaan dalam proses",
+          "1": "Inspeksi akhir sebelum pengepakan dan pengiriman",
+          "2": "Pencatatan dan ketertelusuran untuk langkah-langkah penting"
+        }
+      },
+      "2": {
+        "title": "Tata Letak & Penyelesaian Kustom",
+        "description": "Pilih target kekakuan, nuansa berkendara, dan tampilan merek—tanpa mengorbankan keandalan.",
+        "bullets": {
+          "0": "Penyetelan layup untuk kasus penggunaan jalan raya, kerikil, dan MTB",
+          "1": "Opsi penyelesaian: stiker, cat, dan perawatan permukaan",
+          "2": "Konfirmasi spek yang jelas sebelum produksi"
+        }
+      },
+      "3": {
+        "title": "Standar & Waktu Proses yang Teruji",
+        "description": "Kami memvalidasi kinerja dan memberikan rentang waktu tunggu di awal sehingga Anda dapat merencanakan pembangunan dan peluncuran.",
+        "bullets": {
+          "0": "Peralatan pengujian dan standar internal",
+          "1": "Kutipan yang jelas untuk pengambilan sampel dan jadwal produksi",
+          "2": "Praktik pengemasan dan pengiriman dibangun untuk keselamatan transit"
+        }
+      },
+      "4": {
+        "title": "Pembuatan Roda Presisi",
+        "description": "Rangkaian roda karbon dibuat oleh pembuat berpengalaman—berfokus pada keseimbangan, daya tahan, dan hasil akhir yang bersih.",
+        "bullets": {
+          "0": "Ucapkan langkah-langkah penyeimbangan ketegangan dan pereda stres",
+          "1": "Dukungan untuk hub populer dan berbagai pola tali pengikat",
+          "2": "Bangun konsistensi yang dirancang untuk kondisi berkendara nyata"
+        }
+      },
+      "5": {
+        "title": "Alat, Standar & Tolok Ukur",
+        "description": "Kami menggunakan peralatan modern dan pengetahuan praktis dari pembongkaran hub dan wheelset tingkat atas.",
+        "bullets": {
+          "0": "Alat ukur truing dan tegangan yang telah dikalibrasi",
+          "1": "Membangun standar berdasarkan pengalaman pembongkaran komponen premium",
+          "2": "Disiplin proses yang meningkatkan kemampuan pengulangan dalam skala besar"
+        }
+      }
+    }
+  },
+  "features": {
+    "title": "Kinerja, Dibangun Sendiri",
+    "subtitle": "Pola pikir pabrik pelek karbon—berfokus pada kualitas, konsistensi, dan kinerja dunia nyata.",
+    "items": {
+      "qc": {
+        "title": "QC Konsisten, Hasil Terpercaya",
+        "description": "Kontrol kualitas internal untuk pembuatan yang berulang, toleransi yang ketat, dan pengiriman yang dapat diandalkan."
+      },
+      "options": {
+        "title": "Opsi Jalan / Kerikil / MTB",
+        "description": "Pilih spesifikasi yang tepat untuk perjalanan Anda—dibuat agar sesuai dengan rute dan kondisi nyata."
+      },
+      "oem": {
+        "title": "OEM/ODM & Tata Letak Kustom",
+        "description": "Dukungan untuk proyek khusus—mulai dari penyesuaian tata letak hingga alur kerja produksi siap pakai."
+      },
+      "lightweight": {
+        "title": "Ringan Tanpa Kompromi",
+        "description": "Bobot, kekakuan, dan daya tahan yang seimbang—dirancang untuk bekerja tanpa kompromi."
+      }
+    }
+  },
+  "factoryStories": {
+    "title": "Cerita Pabrik",
+    "subtitle": "Tampilan di balik layar proses, material, pengujian, dan pembuatan yang meninggalkan bengkel kami.",
+    "readMore": "Baca selengkapnya",
+    "viewAll": "Lihat semuanya",
+    "items": {
+      "0": {
+        "title": "Aksi Penyebaran Karbon",
+        "description": "Bagaimana kami menyesuaikan jadwal layup untuk kekuatan, kekakuan, dan konsistensi."
+      },
+      "1": {
+        "title": "Daftar Periksa Kontrol Kualitas",
+        "description": "Pandangan praktis tentang langkah-langkah QC yang kami jalankan sebelum setiap pengiriman."
+      },
+      "2": {
+        "title": "Dari Cetakan hingga Selesai",
+        "description": "Tur proses kami—mulai dari pencetakan hingga detail penyelesaian."
+      },
+      "3": {
+        "title": "Dibangun untuk Berkendara Nyata",
+        "description": "Yang kami prioritaskan saat membangun untuk kondisi jalan, kerikil, dan MTB."
+      }
+    }
+  },
+  "innovationRd": {
+    "title": "Inovasi & Penelitian dan Pengembangan",
+    "subtitle": "Sekilas tentang apa yang kami bangun selanjutnya—konsep hub, karya desain yang dilindungi, dan platform roda karbon generasi berikutnya.",
+    "readMore": "Baca selengkapnya",
+    "items": {
+      "0": {
+        "title": "Karya Desain yang Dilindungi",
+        "description": "Kami mengembangkan solusi orisinal di berbagai program. Detailnya tidak bersifat publik, namun pekerjaan kami sadar akan IP dan didorong oleh dokumentasi.",
+        "bullets": {
+          "0": "Konsep orisinal dikembangkan dengan peta jalan produk jangka panjang",
+          "1": "Iterasi desain dilacak dengan revisi dan catatan validasi yang jelas",
+          "2": "Berbagi selektif—salinan publik tetap akurat dan tidak sensitif"
+        }
+      },
+      "1": {
+        "title": "Hub Keterlibatan Hampir Nol Senyap",
+        "description": "Arah hub berfokus pada interaksi yang senyap dan hampir seketika—diimbangi dengan bobot yang rendah dan daya tahan jangka panjang.",
+        "bullets": {
+          "0": "Konsep keterlibatan disetel untuk responsif tanpa suara yang keras",
+          "1": "Target keseimbangan: berat, daya tahan, dan kemudahan servis",
+          "2": "Pembandingan didasari oleh pekerjaan pembongkaran pada hub dan wheelset premium"
+        }
+      },
+      "2": {
+        "title": "Platform Roda Karbon Generasi Berikutnya",
+        "description": "Fokus kami selama 6–12 bulan: mendorong pelek yang lebih ringan, dan mengembangkan platform roda karbon terintegrasi yang lebih stabil.",
+        "bullets": {
+          "0": "Pengembangan pelek yang lebih ringan dengan tujuan stabilitas dan konsistensi yang ketat",
+          "1": "Arah wheelset karbon terintegrasi untuk meningkatkan stabilitas struktural",
+          "2": "Prototipe divalidasi melalui umpan balik build dan alur kerja pengujian internal"
+        }
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Siap Memilih Produk Favorit Anda?",
+    "subtitle": "Jelajahi produk kami sekarang, atau jelajahi galeri untuk melihat lebih banyak bentuk dan detail.",
+    "primary": "Toko",
+    "secondary": "Galeri",
+    "readyToRide": "Siap untuk bersepeda"
+  },
+  "wheelsetStandards": {
+    "eyebrow": "Standar pasangan roda",
+    "title": "Ketahui apa yang diperiksa sebelum dikirimkan",
+    "ariaLabel": "Standar pasangan roda",
+    "previous": "Tampilkan standar wheelset sebelumnya",
+    "next": "Tampilkan standar wheelset berikutnya",
+    "progress": "Kemajuan standar wheelset",
+    "showStep": "Tampilkan wheelset standar {step}",
+    "steps": {
+      "0": {
+        "step": "01 / Benar",
+        "title": "Presisi diperiksa",
+        "description": "Runout radial dan lateral diperiksa pada truing stand sebelum pemeriksaan akhir.",
+        "visualLabel": "Kehabisan",
+        "visualValue": "PERIKSA PANGGILAN"
+      },
+      "1": {
+        "step": "02 / Ketegangan",
+        "title": "Ketegangan bicara seimbang",
+        "description": "Ketegangan dinaikkan secara bertahap dan diperiksa di seluruh roda untuk jalur beban yang merata.",
+        "visualLabel": "Ketegangan",
+        "visualValue": "BAHKAN BEBAN"
+      },
+      "2": {
+        "step": "03 / Menghilangkan stres",
+        "title": "Menghilangkan stres sudah termasuk",
+        "description": "Roda dihilangkan tegangannya sebelum ketegangan terakhir dan pemeriksaan yang sebenarnya, membantu bangunan menjadi stabil.",
+        "visualLabel": "Menekankan",
+        "visualValue": "LEGA"
+      },
+      "3": {
+        "step": "04 / Penyelarasan",
+        "title": "Piringan dan keselarasan telah diverifikasi",
+        "description": "Posisi hub, pusat pelek, dan antena parabola diperiksa berdasarkan rangka yang dipilih dan pengaturan drivetrain.",
+        "visualLabel": "Penyelarasan",
+        "visualValue": "TERVERIFIKASI"
+      },
+      "4": {
+        "step": "05 / Pengaturan",
+        "title": "Pengaturan yang dipilih dihormati",
+        "description": "Pita pelek, katup, freehub, dan detail pembuatan lainnya mengikuti konfigurasi wheelset yang Anda pilih.",
+        "visualLabel": "Membangun",
+        "visualValue": "UNTUK SPESIFIKASI"
+      },
+      "5": {
+        "step": "06 / Penandatanganan",
+        "title": "Pemeriksaan kualitas akhir",
+        "description": "Wheelset yang telah selesai mendapat tinjauan akhir sebelum dikemas, dan pembuatannya disesuaikan dengan pesanan.",
+        "visualLabel": "Kualitas",
+        "visualValue": "DITANDATANGANI"
+      }
+    }
+  },
+  "brandPhotoCarousel": {
+    "eyebrow": "Galeri",
+    "title": "Foto Merek",
+    "ariaLabel": "Korsel foto merek",
+    "previous": "Tampilkan foto merek sebelumnya",
+    "next": "Tampilkan foto merek berikutnya",
+    "progress": "Kemajuan foto merek",
+    "showSlide": "Show brand photo {slide}",
+    "viewMore": "Lihat lebih banyak",
+    "lightboxClose": "Tutup galeri",
+    "lightboxPreviousImage": "Gambar sebelumnya",
+    "lightboxNextImage": "Gambar selanjutnya",
+    "lightboxImageThumbnails": "Thumbnail gambar galeri",
+    "lightboxLoadingDetails": "Memuat detail galeri...",
+    "lightboxNoImage": "Tidak ada gambar yang tersedia",
+    "lightboxRelatedProducts": "Produk terkait",
+    "lightboxNoRelatedProducts": "Tidak ada produk terkait yang dikonfigurasi."
+  },
+  "storePicksGuide": {
+    "heading": "Panduan pembelian dan dukungan",
+    "precisionMatching": {
+      "title": "Butuh pencocokan presisi?",
+      "description": "Lihat di bawah cara memilih.",
+      "action": "Lihat cara memilih"
+    },
+    "customProduction": {
+      "title": "Kustom massal atau kemitraan?",
+      "description": "Lihat pesanan khusus kami dan alur kerja produksi lengkap.",
+      "action": "Lihat alur kerja khusus"
+    },
+    "productGallery": {
+      "title": "Ingin menelusuri galeri produk terlebih dahulu?",
+      "description": "Lihat galeri produk kami sebelum memutuskan.",
+      "action": "Lihat galeri produk"
+    },
+    "paymentSafety": {
+      "title": "Keamanan pembayaran dan purna jual",
+      "description": "Tinjau pembayaran dan perlindungan purna jual di Berbelanja dengan Percaya Diri.",
+      "action": "Lihat detail keselamatan"
+    },
+    "quickbuyBuild": {
+      "title": "Ingin membuat wheelset dengan komponen Anda sendiri?",
+      "description": "Buka pemilih langkah QuickBuy untuk memilih komponen dan jalur pembuatan Anda sendiri.",
+      "action": "Buka QuickBuy"
+    }
+  },
+  "mainProductCategories": {
+    "eyebrow": "Pilihan toko",
+    "heading": "Pilihan unggulan dari toko kami",
+    "shopAll": "Belanja semuanya",
+    "cardAction": "Lihat selengkapnya",
+    "localeFallbackTitle": "Menggunakan pilihan toko default",
+    "localeFallbackDescription": "Pilihan pilihan toko yang dilokalkan belum tersedia.",
+    "loadingTitle": "Memuat pilihan toko",
+    "loadingDescription": "Mempersiapkan pilihan unggulan saat ini.",
+    "errorTitle": "Pilihan toko tidak tersedia",
+    "errorDescription": "Anda masih dapat menelusuri semua produk.",
+    "emptyConfiguredTitle": "Pilihan toko sedang dipersiapkan",
+    "emptyConfiguredDescription": "Telusuri semua produk selagi pilihan unggulan diperbarui.",
+    "emptyUnconfiguredTitle": "Pilihan toko belum ditetapkan",
+    "emptyUnconfiguredDescription": "Anda dapat menelusuri semua produk untuk saat ini."
+  },
+  "purchasePath": {
+    "eyebrow": "Panduan pembelian",
+    "title": "Bingung memilih wheelset yang cocok?",
+    "cards": {
+      "fitGuide": {
+        "title": "Perlu bantuan mengecek kecocokan?",
+        "description": "Gunakan panduan pembeli untuk menemukan pilihan yang lebih sesuai sebelum membeli.",
+        "action": "Buka panduan"
+      },
+      "contactSupport": {
+        "title": "Hubungi dukungan",
+        "description": "Buka opsi dukungan QuickBuy untuk mengirim email kepada kami atau melanjutkan obrolan dengan tim dukungan tentang konfigurasi wheelset Anda.",
+        "action": "Kirim email atau chat dengan dukungan"
+      },
+      "quickBuy": {
+        "title": "Pilih jalur QuickBuy",
+        "description": "Sudah tahu spesifikasi yang dibutuhkan atau perlu bantuan mencarinya? Pilih cara yang sesuai untuk Anda.",
+        "actions": {
+          "directSelect": "Saya tahu spesifikasi yang dibutuhkan",
+          "findBikeSpecs": "Cari spesifikasi sepeda saya"
+        }
+      }
+    }
+  }
+}

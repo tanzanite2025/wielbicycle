@@ -1,0 +1,130 @@
+{
+  "actions": {
+    "close": "Close chat",
+    "collapse": "Collapse chat panel",
+    "expand": "Expand chat panel",
+    "closeHistory": "Close browsing history",
+    "backToWelcome": "Back to welcome",
+    "switchToChat": "Switch to chat",
+    "contactViaWhatsApp": "Contact via WhatsApp",
+    "whatsapp": "WhatsApp",
+    "email": "Email"
+  },
+  "attachments": {
+    "title": "Add to chat",
+    "open": "Add attachment or reference",
+    "photoLibrary": "Send phone image",
+    "camera": "Take photo",
+    "order": "Send order",
+    "product": "Send product"
+  },
+  "productPicker": {
+    "title": "Select a product",
+    "description": "Search for a product and add it to the message composer.",
+    "placeholder": "Search products...",
+    "search": "Search",
+    "searching": "Searching...",
+    "clear": "Clear search",
+    "collapse": "Close product picker",
+    "empty": "Enter a product name, SKU, or keyword to search.",
+    "noResults": "No products found.",
+    "error": "Product search failed. Please try again.",
+    "send": "Send product",
+    "select": "Select product"
+  },
+  "productDraft": {
+    "selected": "Selected product",
+    "remove": "Remove selected product"
+  },
+  "fallback": {
+    "agent": "Agent",
+    "customer": "Customer",
+    "unknown": "Unknown"
+  },
+  "history": {
+    "title": "Browsing history"
+  },
+  "welcome": {
+    "logoAlt": "customer support chat",
+    "title": "Hi there!",
+    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
+    "onlineTeam": "Online support team",
+    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
+    "agentSingular": "agent",
+    "agentPlural": "agents",
+    "startCta": "Start — Chat, Orders & FAQ",
+    "continueCta": "Continue — Chat, Orders & FAQ"
+  },
+  "agentSelector": {
+    "online": "Online",
+    "descriptions": {
+      "tech": "Compatibility, specs, setup, and troubleshooting",
+      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
+      "sales": "Pre-sales questions, pricing, and quotes",
+      "default": "Chat with our team for help and guidance"
+    }
+  },
+  "agentPanel": {
+    "status": {
+      "online": "Online",
+      "busy": "Busy",
+      "away": "Away",
+      "offline": "Offline"
+    },
+    "conversations": "Conversations",
+    "emptyConversations": "No conversations yet",
+    "noMessages": "No messages",
+    "refreshConversations": "Refresh conversations",
+    "backToList": "Back to conversation list",
+    "messagePlaceholder": "Type a message...",
+    "justNow": "Just now"
+  },
+  "tabs": {
+    "chat": "Chat",
+    "products": "Products",
+    "orders": "Orders",
+    "test": "Test",
+    "tire": "Tire",
+    "faq": "FAQ",
+    "warranty": "Warranty",
+    "member": "Member",
+    "calculator": "Calculator"
+  },
+  "orders": {
+    "madeToOrder": "Made to order",
+    "stock": "In stock",
+    "mixed": "Mixed fulfillment",
+    "production": "Production",
+    "productionStatus": {
+      "notApplicable": "Not applicable",
+      "notStarted": "Awaiting production",
+      "started": "In production",
+      "completed": "Production completed",
+      "cancelled": "Production cancelled"
+    },
+    "productionStartedAt": "Production started",
+    "productionCompletedAt": "Production completed",
+    "signatureRequired": "Signature required at delivery",
+    "items": "items",
+    "item": "item",
+    "loading": "Loading orders...",
+    "empty": "No orders yet",
+    "confirm": "Confirm order with support"
+  },
+  "transfer": {
+    "title": "Transfer conversation",
+    "targetAgentLabel": "Target agent *",
+    "targetAgentPlaceholder": "Select an agent",
+    "noteLabel": "Transfer note (optional)",
+    "notePlaceholder": "For example: the customer needs technical support...",
+    "cancel": "Cancel",
+    "transferring": "Transferring...",
+    "confirm": "Confirm transfer",
+    "alertSelectAgent": "Select an agent to transfer this conversation to.",
+    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
+    "alertSuccess": "Conversation transferred to {agent}.",
+    "alertFailed": "Transfer failed.",
+    "alertRetry": "Transfer failed. Please try again later.",
+    "requestFailed": "Transfer request failed"
+  }
+}

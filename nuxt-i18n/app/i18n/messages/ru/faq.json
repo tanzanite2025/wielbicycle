@@ -1,0 +1,22 @@
+{
+  "title": "Часто задаваемые вопросы",
+  "subtitle": "Найдите ответы на распространенные вопросы о наших продуктах и сервисе",
+  "ui": {
+    "quickAnswers": "Краткие ответы на частые вопросы",
+    "all": "Все",
+    "viewAll": "Смотреть все FAQ",
+    "emptySection": "Для этого раздела FAQ пока нет.",
+    "pageIntro": "Просмотрите частые вопросы и краткие ответы о заказах, продуктах и сервисе.",
+    "searchPlaceholder": "Поиск по FAQ...",
+    "viewMoreContent": "Показать больше",
+    "noResults": "FAQ по запросу «{query}» не найдены",
+    "loadingAnswers": "Загрузка ответов",
+    "illustrationAlt": "Иллюстрация FAQ",
+    "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Открыть исходную страницу",
+    "pagesAriaLabel": "FAQ pages",
+    "pagesLabel": "FAQ pages",
+    "loadFailed": "Не удалось загрузить ответы. Попробуйте ещё раз.",
+    "showingSavedAnswers": "Не удалось обновить ответы. Показаны последние загруженные ответы."
+  }
+}

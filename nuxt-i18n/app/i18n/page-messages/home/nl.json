@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "title": "Carbonvelgen en wielsets, gemaakt met vakmanschap",
+    "description": "Eigen carbonlaminering en kwaliteitscontrole, ontworpen voor snelheid, stijfheid en betrouwbaarheid."
+  },
+  "hero": {
+    "title": "Gemaakt met vakmanschap",
+    "subtitle": "Eigen carbonlaminering en kwaliteitscontrole, ontworpen voor snelheid, stijfheid en betrouwbaarheid.",
+    "stackAriaLabel": "Kaarten met heldenafbeeldingen",
+    "dotAriaLabel": "Ga naar kaart {index}",
+    "cards": {
+      "0": {
+        "alt": "Fabrieksgerichte carbon velgen en wielstellen"
+      },
+      "1": {
+        "alt": "Workshop voor het leggen van koolstofpremolds"
+      },
+      "2": {
+        "alt": "Eindinspectie en verpakking"
+      }
+    },
+    "cta": {
+      "shop": "Winkel",
+      "about": "Over",
+      "pictureWarehouse": "Galerij",
+      "findWheelset": "Vind producten die bij mij passen",
+      "shopBestSellers": "Bekijk bestsellers"
+    },
+    "welcome": "WELKOM!"
+  },
+  "trust": {
+    "title": "Winkel met vertrouwen"
+  },
+  "shopWithConfidence": {
+    "eyebrow": "Betalingsbescherming",
+    "subtitle": "Betaal via aanbieders die u herkent. Kies voor directe betaling of zakelijke facturering met factuurondersteuning wanneer dat nodig is.",
+    "paymentMethodsLabel": "Ondersteunde betaalmethoden",
+    "paymentAssurances": {
+      "0": "Betaalgegevens worden veilig behandeld door de betalingsprovider.",
+      "1": "Wij slaan uw volledige kaartnummer, CVV of pincode niet op."
+    },
+    "cards": {
+      "securePayment": {
+        "title": "Veilige betaling",
+        "description": "Kies bij het afrekenen een vertrouwde kaart- of portefeuilleaanbieder.",
+        "action": "Bekijk betalingsbeveiliging"
+      },
+      "paymentVerification": {
+        "title": "Betaalmethoden en facturering",
+        "description": "Directe betaling, zakelijke facturering en factuurondersteuning zijn beschikbaar voor deze checkout.",
+        "action": "Bekijk betaling en facturatie"
+      },
+      "deliverySupport": {
+        "title": "Ondersteuning bij bestelling en levering",
+        "description": "Bewaar uw bestelnummer of providerreferentie. Ons team kan u helpen bij het controleren van betalings- en leveringsvragen.",
+        "action": "Bekijk verzendinformatie"
+      },
+      "afterSalesSupport": {
+        "title": "Garantie en after-sales hulp",
+        "description": "Voor transportschade, garantievragen of retouraanvragen kunt u gebruik maken van het speciale ondersteuningstraject.",
+        "action": "Bekijk garantie en ondersteuning"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "Waarom voor ons kiezen",
+    "subtitle": "In de fabriek gebouwde carbon velgen en handgemaakte wielstellen met gedocumenteerde processen, consistente kwaliteit en OEM-ready ondersteuning.",
+    "items": {
+      "0": {
+        "title": "OEM-ready productie",
+        "description": "Gebouwd voor merken en bouwers die stabiele output, duidelijke communicatie en herhaalbare resultaten nodig hebben.",
+        "bullets": {
+          "0": "OEM/ODM-ondersteuning voor velgen en wielstellen",
+          "1": "Spec-gedreven productie- en revisiecontrole",
+          "2": "Consistente afwerkingen over batches heen"
+        }
+      },
+      "1": {
+        "title": "Gedocumenteerde QC-workflow",
+        "description": "Kwaliteit is een proces. We voeren controlepunten uit die helpen problemen vroegtijdig op te sporen en de consistentie hoog te houden.",
+        "bullets": {
+          "0": "Inkomende materiaalcontroles en procesinspectie",
+          "1": "Laatste inspectie vóór verpakking en verzending",
+          "2": "Registratie en traceerbaarheid van belangrijke stappen"
+        }
+      },
+      "2": {
+        "title": "Aangepaste lay-out en afwerkingen",
+        "description": "Kies stijfheidsdoelen, rijgevoel en merkuitstraling, zonder dat dit ten koste gaat van de betrouwbaarheid.",
+        "bullets": {
+          "0": "Layup-tuning voor gebruik op de weg, grind en MTB",
+          "1": "Afwerkingsopties: sticker, verf en oppervlaktebehandelingen",
+          "2": "Duidelijke specificatiebevestiging vóór productie"
+        }
+      },
+      "3": {
+        "title": "Geteste normen en doorlooptijden",
+        "description": "We valideren de prestaties en bieden vooraf een doorlooptijd, zodat u builds en lanceringen kunt plannen.",
+        "bullets": {
+          "0": "Testapparatuur en interne normen",
+          "1": "Duidelijke offertes voor bemonsterings- en productieschema's",
+          "2": "Verpakkings- en verzendmethoden gebouwd voor transportveiligheid"
+        }
+      },
+      "4": {
+        "title": "Precisiewielbouw",
+        "description": "Carbon wielstellen gebouwd door ervaren bouwers, gericht op balans, duurzaamheid en een strakke eindafwerking.",
+        "bullets": {
+          "0": "Spaakspanningsbalancering en stappen voor stressverlichting",
+          "1": "Ondersteuning voor populaire hubs en meerdere veterpatronen",
+          "2": "Bouw consistentie ontworpen voor echte rijomstandigheden"
+        }
+      },
+      "5": {
+        "title": "Tools, standaarden en benchmarking",
+        "description": "We maken gebruik van moderne apparatuur en praktische kennis van hoogwaardige naaf- en wielsetdemontages.",
+        "bullets": {
+          "0": "Gekalibreerde instrumenten voor uitlijning en spanningsmeting",
+          "1": "Bouwstandaarden op basis van hoogwaardige ervaring met het demonteren van componenten",
+          "2": "Procesdiscipline die de herhaalbaarheid op schaal verbetert"
+        }
+      }
+    }
+  },
+  "features": {
+    "title": "Prestaties, intern gebouwd",
+    "subtitle": "Een fabrieksmentaliteit voor carbonvelgen, gericht op kwaliteit, consistentie en prestaties in de echte wereld.",
+    "items": {
+      "qc": {
+        "title": "Consistente kwaliteitscontrole, betrouwbare resultaten",
+        "description": "Interne kwaliteitscontrole voor herhaalbare builds, nauwe toleranties en betrouwbare levering."
+      },
+      "options": {
+        "title": "Weg-/grind-/MTB-opties",
+        "description": "Kies de juiste specificaties voor jouw rit, gebouwd om te passen bij echte routes en echte omstandigheden."
+      },
+      "oem": {
+        "title": "OEM/ODM en aangepaste lay-out",
+        "description": "Ondersteuning voor projecten op maat, van het afstemmen van de lay-out tot merkklare productieworkflows."
+      },
+      "lightweight": {
+        "title": "Lichtgewicht zonder compromissen",
+        "description": "Evenwichtig gewicht, stijfheid en duurzaamheid: ontworpen om te presteren zonder compromissen."
+      }
+    }
+  },
+  "factoryStories": {
+    "title": "Fabrieksverhalen",
+    "subtitle": "Een kijkje achter de schermen van ons proces, de materialen, het testen en de builds die onze werkplaats verlaten.",
+    "readMore": "Lees meer",
+    "viewAll": "Bekijk alles",
+    "items": {
+      "0": {
+        "title": "Koolstoflay-up in actie",
+        "description": "Hoe we lay-upschema's afstemmen op sterkte, stijfheid en consistentie."
+      },
+      "1": {
+        "title": "Controlelijst voor kwaliteitscontrole",
+        "description": "Een praktische blik op de QC-stappen die we vóór elke verzending uitvoeren."
+      },
+      "2": {
+        "title": "Van vorm tot afwerking",
+        "description": "Een rondleiding door ons proces, van het vormen tot de afwerkingsdetails."
+      },
+      "3": {
+        "title": "Gebouwd voor echt rijden",
+        "description": "Waar we prioriteit aan geven bij het bouwen voor weg-, grind- en MTB-omstandigheden."
+      }
+    }
+  },
+  "innovationRd": {
+    "title": "Innovatie & R&D",
+    "subtitle": "Een blik op wat we nu gaan bouwen: naafconcepten, beschermd ontwerpwerk en onze volgende generatie koolstofwielplatforms.",
+    "readMore": "Lees meer",
+    "items": {
+      "0": {
+        "title": "Beschermd ontwerpwerk",
+        "description": "We ontwikkelen originele oplossingen voor meerdere programma's. Details zijn niet openbaar, maar ons werk is IP-bewust en documentatiegestuurd.",
+        "bullets": {
+          "0": "Originele concepten ontwikkeld met productroadmaps voor de lange termijn",
+          "1": "Ontwerpiteraties bijgehouden met duidelijke revisies en validatienotities",
+          "2": "Selectief delen: openbare teksten blijven accuraat en niet-gevoelig"
+        }
+      },
+      "1": {
+        "title": "Stille bijna-nul betrokkenheidshub",
+        "description": "Een hubrichting gericht op stille, vrijwel onmiddellijke betrokkenheid, uitgebalanceerd met een laag gewicht en duurzaamheid op de lange termijn.",
+        "bullets": {
+          "0": "Engagement-concept afgestemd op reactievermogen zonder hard geluid",
+          "1": "Balansdoelen: gewicht, duurzaamheid en onderhoudsgemak",
+          "2": "Benchmarking op basis van demontagewerkzaamheden aan premium naven en wielstellen"
+        }
+      },
+      "2": {
+        "title": "Volgende generatie carbon wielplatforms",
+        "description": "Onze focus voor de periode van 6 tot 12 maanden: het verder brengen van lichtere velgen en het ontwikkelen van een stabieler geïntegreerd carbon wielsetplatform.",
+        "bullets": {
+          "0": "Lichtere velgontwikkeling met strikte stabiliteits- en consistentiedoelen",
+          "1": "Geïntegreerde carbon wielstelrichting voor verbeterde structurele stabiliteit",
+          "2": "Prototypes gevalideerd via build-feedback en interne testworkflows"
+        }
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Klaar om je favoriete producten te kiezen?",
+    "subtitle": "Blader nu door onze producten of verken de galerij om meer uitvoeringen en details te zien.",
+    "primary": "Winkel",
+    "secondary": "Galerij",
+    "readyToRide": "Klaar om te fietsen"
+  },
+  "wheelsetStandards": {
+    "eyebrow": "Normen voor wielsets",
+    "title": "Weet wat er wordt gecontroleerd voordat het wordt verzonden",
+    "ariaLabel": "Normen voor wielsets",
+    "previous": "Toon vorige wielset standaard",
+    "next": "Toon volgende wielset standaard",
+    "progress": "De normen voor wielsets gaan vooruit",
+    "showStep": "Toon wielset standaard {step}",
+    "steps": {
+      "0": {
+        "step": "01 / Uitlijnen",
+        "title": "Precisie wordt gecontroleerd",
+        "description": "De radiale en laterale slingering worden vóór de eindinspectie gecontroleerd op een richtstandaard.",
+        "visualLabel": "Uitloop",
+        "visualValue": "BEL CONTROLEER"
+      },
+      "1": {
+        "step": "02 / Spanning",
+        "title": "De spaakspanning is in balans",
+        "description": "De spanning wordt geleidelijk verhoogd en over het hele wiel gecontroleerd voor een gelijkmatig lastpad.",
+        "visualLabel": "Spanning",
+        "visualValue": "ZELFS LADEN"
+      },
+      "2": {
+        "step": "03 / Stressvermindering",
+        "title": "Stressverlichting is inbegrepen",
+        "description": "Het wiel wordt vóór de laatste spanning en echte controle spanningsvrij gemaakt, waardoor de constructie tot rust komt.",
+        "visualLabel": "Spanning",
+        "visualValue": "OPGELUCHT"
+      },
+      "3": {
+        "step": "04 / Uitlijning",
+        "title": "Schotel en uitlijning zijn geverifieerd",
+        "description": "De naafpositie, het midden van de velg en de schotel worden gecontroleerd aan de hand van het geselecteerde frame en de aandrijflijnopstelling.",
+        "visualLabel": "Uitlijning",
+        "visualValue": "GEVERIFIEERD"
+      },
+      "4": {
+        "step": "05 / Opstelling",
+        "title": "De gekozen opstelling wordt gerespecteerd",
+        "description": "Velglint, ventiel, freehub en andere constructiedetails volgen de wielsetconfiguratie die je kiest.",
+        "visualLabel": "Bouwen",
+        "visualValue": "NAAR SPEC"
+      },
+      "5": {
+        "step": "06 / Afmelden",
+        "title": "Laatste kwaliteitscontrole",
+        "description": "De voltooide wielset krijgt een laatste beoordeling voordat deze wordt verpakt, waarbij de constructie wordt afgestemd op de bestelling.",
+        "visualLabel": "Kwaliteit",
+        "visualValue": "AANGETEKEND"
+      }
+    }
+  },
+  "brandPhotoCarousel": {
+    "eyebrow": "Galerij",
+    "title": "Merk foto",
+    "ariaLabel": "Merk fotocarrousel",
+    "previous": "Toon vorige merkfoto",
+    "next": "Toon volgende merkfoto",
+    "progress": "Merkfoto vooruitgang",
+    "showSlide": "Show brand photo {slide}",
+    "viewMore": "Bekijk meer",
+    "lightboxClose": "Galerij sluiten",
+    "lightboxPreviousImage": "Vorige afbeelding",
+    "lightboxNextImage": "Volgende afbeelding",
+    "lightboxImageThumbnails": "Miniaturen van galerijafbeeldingen",
+    "lightboxLoadingDetails": "Galerijdetails laden...",
+    "lightboxNoImage": "Geen afbeelding beschikbaar",
+    "lightboxRelatedProducts": "Gerelateerde producten",
+    "lightboxNoRelatedProducts": "Geen gerelateerde producten geconfigureerd."
+  },
+  "storePicksGuide": {
+    "heading": "Koopadvies en ondersteuning",
+    "precisionMatching": {
+      "title": "Precisiematching nodig?",
+      "description": "Bekijk hieronder hoe u kunt kiezen.",
+      "action": "Bekijk hoe u kunt kiezen"
+    },
+    "customProduction": {
+      "title": "Bulkmaatwerk of partnerschap?",
+      "description": "Bekijk onze aangepaste bestelling en volledige productieworkflow.",
+      "action": "Bekijk aangepaste workflow"
+    },
+    "productGallery": {
+      "title": "Wilt u eerst door de productgalerij bladeren?",
+      "description": "Bekijk onze productgalerij voordat u beslist.",
+      "action": "Bekijk productgalerij"
+    },
+    "paymentSafety": {
+      "title": "Betaling en veiligheid na verkoop",
+      "description": "Bekijk de betaling en after-sales bescherming in Shop with Confidence.",
+      "action": "Bekijk veiligheidsdetails"
+    },
+    "quickbuyBuild": {
+      "title": "Wil je een wielset bouwen met je eigen componenten?",
+      "description": "Open de QuickBuy-stappenkiezer om uw eigen componenten en bouwpad te kiezen.",
+      "action": "Open SnelKoop"
+    }
+  },
+  "mainProductCategories": {
+    "eyebrow": "Winkelkeuzes",
+    "heading": "Uitgelichte keuzes uit onze winkel",
+    "shopAll": "Winkel alles",
+    "cardAction": "Bekijk meer",
+    "localeFallbackTitle": "De standaard winkelkeuzes gebruiken",
+    "localeFallbackDescription": "Een gelokaliseerde winkelselectie is nog niet beschikbaar.",
+    "loadingTitle": "Winkelkeuzes laden",
+    "loadingDescription": "De huidige uitgelichte selectie voorbereiden.",
+    "errorTitle": "Winkelkeuzes zijn niet beschikbaar",
+    "errorDescription": "U kunt nog steeds door alle producten bladeren.",
+    "emptyConfiguredTitle": "Er worden winkelkeuzes voorbereid",
+    "emptyConfiguredDescription": "Blader door alle producten terwijl de aanbevolen selectie wordt bijgewerkt.",
+    "emptyUnconfiguredTitle": "Winkelkeuzes zijn nog niet ingesteld",
+    "emptyUnconfiguredDescription": "U kunt voorlopig door alle producten bladeren."
+  },
+  "purchasePath": {
+    "eyebrow": "Koopgids",
+    "title": "Weet u niet zeker welke wielset bij uw fiets past?",
+    "cards": {
+      "fitGuide": {
+        "title": "Hulp nodig bij het controleren van de compatibiliteit?",
+        "description": "Bekijk de koopgids om vóór uw bestelling een wielset te vinden die bij uw fiets past.",
+        "action": "Open de koopgids"
+      },
+      "contactSupport": {
+        "title": "Neem contact op met support",
+        "description": "Open de QuickBuy-supportopties om ons te e-mailen of verder te praten met ons supportteam over de configuratie van uw wielset.",
+        "action": "E-mail of chat met support"
+      },
+      "quickBuy": {
+        "title": "Kies uw QuickBuy-route",
+        "description": "Weet u al welke specificaties u nodig hebt, of wilt u hulp bij het vinden ervan? Kies wat bij uw situatie past.",
+        "actions": {
+          "directSelect": "Ik weet welke specificaties ik nodig heb",
+          "findBikeSpecs": "Zoek de specificaties van mijn fiets"
+        }
+      }
+    }
+  }
+}

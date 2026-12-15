@@ -1,0 +1,11 @@
+{
+  "ariaLabel": "Kategori toko",
+  "children": "Subkategori",
+  "loading": "Memuat kategori...",
+  "all": "Semua",
+  "productFilter": "Filter produk",
+  "empty": "No shop categories are available yet.",
+  "view": "Lihat",
+  "item": "subkategori",
+  "items": "subkategori"
+}

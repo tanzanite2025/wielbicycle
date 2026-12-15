@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Tutti",
+    "news": "Novità",
+    "wheelsbuild": "Assemblaggio ruote"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Aggiornamenti, annunci e articoli utili.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Novità",
+      "intro": "Aggiornamenti sui prodotti, annunci e guide rapide.",
+      "metaTitle": "Blog · Novità"
+    },
+    "wheelsbuild": {
+      "title": "Assemblaggio ruote",
+      "intro": "Procedure, controlli e consigli pratici per assemblare le ruote.",
+      "metaTitle": "Blog · Assemblaggio ruote"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "Leggi l’ultimo articolo."
+    }
+  },
+  "actions": {
+    "readMore": "Leggi altro",
+    "openArticle": "Leggi l’articolo"
+  },
+  "empty": "Non ci sono ancora articoli.",
+  "notFound": "Articolo non trovato.",
+  "availableInOtherLanguages": "Disponibile in altre lingue",
+  "categoryAriaLabel": "Categorie del blog"
+}

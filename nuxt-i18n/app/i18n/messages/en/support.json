@@ -1,0 +1,13 @@
+{
+  "nav": {
+    "faqs": "All FAQs",
+    "payment": "Payment",
+    "shipping": "Shipping",
+    "afterSales": "After-sales service",
+    "warranty": "Warranty",
+    "warrantyCheck": "Warranty check",
+    "productFeedback": "Product feedback",
+    "spokeCalculator": "Spoke calculator",
+    "testReport": "Test reports"
+  }
+}

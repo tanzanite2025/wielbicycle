@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Menü wird geladen…",
+    "loadFailed": "Das Menü konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Hauptnavigation auf Mobilgeräten",
+    "previousCategories": "Vorherige Kategorien",
+    "nextCategories": "Nächste Kategorien",
+    "sections": {
+      "products": "Shop",
+      "technology": "Technologie",
+      "resources": "Ressourcen",
+      "support": "Kundenservice",
+      "company": "Unternehmen",
+      "guides": "Ratgeber"
+    }
+  },
+  "searchHint": {
+    "title": "Produkte und FAQ suchen",
+    "body": "Klicken Sie, um Produkte, FAQ und mehr zu suchen."
+  },
+  "languagePicker": {
+    "title": "Sprache",
+    "trigger": "Sprache wechseln",
+    "close": "Sprachmenü schließen",
+    "optionsLabel": "Sprache auswählen"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Navigation für die Inhaltssuche",
+    "optionsLabel": "Ziel auswählen",
+    "trigger": "Suchoptionen öffnen",
+    "triggerBody": "Wählen Sie Produkte, häufige Fragen, Seiten oder Blog aus.",
+    "afterSalesTitle": "Kundendienst nach dem Kauf",
+    "afterSalesDescription": "Informationen zu Rückgabe, Garantie und Kundendienst.",
+    "afterSalesAction": "Details ansehen",
+    "contactSupportPrompt": "Fragen zum Kauf? Kontaktieren Sie uns.",
+    "contactSupportAction": "Support kontaktieren",
+    "quickLinks": {
+      "warrantyTitle": "Garantiebestimmungen",
+      "companyTitle": "Über uns",
+      "wheelBuildingTitle": "Laufradbau und Qualitätsprüfung",
+      "spokeCalculatorTitle": "Speichenlängenrechner",
+      "viewAction": "Ansehen",
+      "calculateAction": "Berechnen"
+    },
+    "options": {
+      "products": "Produkte",
+      "faq": "Häufige Fragen",
+      "pages": "Seiten",
+      "blog": "Blog",
+      "productsDescription": "Durchsuche Kategorien oder filtere nach Größe, Einsatzbereich und Kompatibilität.",
+      "faqDescription": "Antworten auf häufige Fragen finden.",
+      "pagesDescription": "Seiten nach Titel, Stichwort oder URL finden.",
+      "blogDescription": "Blogartikel und Themen entdecken."
+    }
+  }
+}

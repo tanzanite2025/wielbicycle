@@ -1,0 +1,130 @@
+{
+  "actions": {
+    "close": "إغلاق الدردشة",
+    "collapse": "طي لوحة الدردشة",
+    "expand": "قم بتوسيع لوحة الدردشة",
+    "closeHistory": "إغلاق سجل التصفح",
+    "backToWelcome": "العودة للترحيب",
+    "switchToChat": "التبديل إلى الدردشة",
+    "contactViaWhatsApp": "التواصل عبر الواتس اب",
+    "whatsapp": "واتساب",
+    "email": "البريد الإلكتروني"
+  },
+  "attachments": {
+    "title": "أضف إلى الدردشة",
+    "open": "إضافة مرفق أو مرجع",
+    "photoLibrary": "إرسال صورة الهاتف",
+    "camera": "التقط صورة",
+    "order": "إرسال الطلب",
+    "product": "إرسال المنتج"
+  },
+  "productPicker": {
+    "title": "حدد منتجًا",
+    "description": "ابحث عن منتج وأضفه إلى رسالتك.",
+    "placeholder": "بحث عن المنتجات...",
+    "search": "بحث",
+    "searching": "جارٍ البحث...",
+    "clear": "مسح البحث",
+    "collapse": "إغلاق منتقي المنتج",
+    "empty": "أدخل اسم المنتج أو SKU أو الكلمة الرئيسية للبحث.",
+    "noResults": "لم يتم العثور على منتجات.",
+    "error": "فشل البحث عن المنتج. يرجى المحاولة مرة أخرى.",
+    "send": "إرسال المنتج",
+    "select": "حدد المنتج"
+  },
+  "productDraft": {
+    "selected": "المنتج المحدد",
+    "remove": "إزالة المنتج المحدد"
+  },
+  "fallback": {
+    "agent": "موظف دعم",
+    "customer": "العميل",
+    "unknown": "غير معروف"
+  },
+  "history": {
+    "title": "تاريخ التصفح"
+  },
+  "welcome": {
+    "logoAlt": "دردشة دعم العملاء",
+    "title": "مرحبًا!",
+    "description": "قم بالدردشة مع فريقنا، أو تتبع طلباتك، أو ابحث عن الإجابات في الأسئلة الشائعة.",
+    "onlineTeam": "فريق الدعم عبر الإنترنت",
+    "onlineSummary": "{count} {agentLabel} عبر الإنترنت · يقوم فريقنا عادةً بالرد خلال بضع دقائق.",
+    "agentSingular": "موظف دعم",
+    "agentPlural": "موظفو دعم",
+    "startCta": "ابدأ - الدردشة والطلبات والأسئلة الشائعة",
+    "continueCta": "متابعة - الدردشة والطلبات والأسئلة الشائعة"
+  },
+  "agentSelector": {
+    "online": "على الانترنت",
+    "descriptions": {
+      "tech": "التوافق والمواصفات والإعداد واستكشاف الأخطاء وإصلاحها",
+      "afterSales": "تتبع الطلب والضمان والمرتجعات والمساعدة بعد الشراء",
+      "sales": "أسئلة ما قبل البيع والتسعير وعروض الأسعار",
+      "default": "الدردشة مع فريقنا للحصول على المساعدة والتوجيه"
+    }
+  },
+  "agentPanel": {
+    "status": {
+      "online": "على الانترنت",
+      "busy": "مشغول",
+      "away": "غير متاح مؤقتًا",
+      "offline": "غير متصل"
+    },
+    "conversations": "المحادثات",
+    "emptyConversations": "لا توجد محادثات حتى الآن",
+    "noMessages": "لا توجد رسائل",
+    "refreshConversations": "تحديث المحادثات",
+    "backToList": "العودة إلى قائمة المحادثات",
+    "messagePlaceholder": "اكتب رسالة...",
+    "justNow": "الآن فقط"
+  },
+  "tabs": {
+    "chat": "الدردشة",
+    "products": "المنتجات",
+    "orders": "أوامر",
+    "test": "تقرير الاختبار",
+    "tire": "صور",
+    "faq": "الأسئلة الشائعة",
+    "warranty": "الضمان",
+    "member": "عضو",
+    "calculator": "آلة حاسبة"
+  },
+  "orders": {
+    "madeToOrder": "صنع حسب الطلب",
+    "stock": "في المخزون",
+    "mixed": "الوفاء المختلط",
+    "production": "الإنتاج",
+    "productionStatus": {
+      "notApplicable": "لا ينطبق",
+      "notStarted": "في انتظار الإنتاج",
+      "started": "في الإنتاج",
+      "completed": "اكتمل الإنتاج",
+      "cancelled": "تم إلغاء الإنتاج"
+    },
+    "productionStartedAt": "بدأ الإنتاج",
+    "productionCompletedAt": "اكتمل الإنتاج",
+    "signatureRequired": "التوقيع مطلوب عند التسليم",
+    "items": "العناصر",
+    "item": "البند",
+    "loading": "جارٍ تحميل الطلبات...",
+    "empty": "لا توجد أوامر حتى الآن",
+    "confirm": "تأكيد الطلب مع الدعم"
+  },
+  "transfer": {
+    "title": "نقل المحادثة",
+    "targetAgentLabel": "الوكيل المستهدف *",
+    "targetAgentPlaceholder": "حدد وكيلا",
+    "noteLabel": "مذكرة النقل (اختياري)",
+    "notePlaceholder": "على سبيل المثال: يحتاج العميل إلى الدعم الفني...",
+    "cancel": "إلغاء",
+    "transferring": "جارٍ النقل...",
+    "confirm": "تأكيد النقل",
+    "alertSelectAgent": "حدد وكيلًا لنقل هذه المحادثة إليه.",
+    "alertCurrentAgent": "لا يمكنك نقل المحادثة إلى الوكيل الحالي.",
+    "alertSuccess": "تم نقل المحادثة إلى {agent}.",
+    "alertFailed": "فشل النقل.",
+    "alertRetry": "فشل النقل. يرجى المحاولة مرة أخرى في وقت لاحق.",
+    "requestFailed": "فشل طلب النقل"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "all": "Tous",
+    "news": "Actualités",
+    "wheelsbuild": "Montage de roues"
+  },
+  "pages": {
+    "all": {
+      "title": "Blog",
+      "intro": "Actualités, annonces et articles pratiques.",
+      "metaTitle": "Blog"
+    },
+    "news": {
+      "title": "Actualités",
+      "intro": "Nouveautés produits, annonces et guides pratiques.",
+      "metaTitle": "Blog · Actualités"
+    },
+    "wheelsbuild": {
+      "title": "Montage de roues",
+      "intro": "Étapes de montage, vérifications et conseils pratiques.",
+      "metaTitle": "Blog · Montage de roues"
+    },
+    "detail": {
+      "metaTitle": "Blog",
+      "metaDescription": "Lisez notre dernier article."
+    }
+  },
+  "actions": {
+    "readMore": "Lire la suite",
+    "openArticle": "Lire l’article"
+  },
+  "empty": "Aucun article pour le moment.",
+  "notFound": "Article introuvable.",
+  "availableInOtherLanguages": "Disponible dans d’autres langues",
+  "categoryAriaLabel": "Catégories du blog"
+}

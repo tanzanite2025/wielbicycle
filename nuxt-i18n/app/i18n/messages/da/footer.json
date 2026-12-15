@@ -1,0 +1,77 @@
+{
+  "menus": {
+    "technology": "Teknologi",
+    "products": "Produkter",
+    "support": "Kundeservice",
+    "company": "Virksomhed",
+    "resources": "Ressourcer",
+    "siteOverview": "Om hjemmesiden",
+    "policies": "Politikker"
+  },
+  "links": {
+    "shop": "Butik",
+    "aboutTools": "Om værktøjerne",
+    "tireSizeCharts": "Dækguide",
+    "blog": "Blog",
+    "technicalDocs": "Teknisk dokumentation",
+    "wheelsetBuyersGuide": "Hjulguide",
+    "about": "Om os",
+    "aboutUs": "Om os",
+    "contact": "Kontakt os",
+    "contactUs": "Kontakt os",
+    "ourStory": "Vores historie",
+    "globalPartners": "Globale partnere",
+    "oemOdm": "OEM- og ODM-produktion",
+    "certificates": "Certifikater",
+    "membershipPoints": "Medlemskab og point",
+    "pictureWarehouse": "Billedbibliotek",
+    "meThisWebsite": "Mig og denne hjemmeside",
+    "whyThisName": "Hvorfor dette navn",
+    "workbenchFeed": "Nyt fra værkstedet"
+  },
+  "brand": {
+    "line1": "Et varemærke tilhørende Top Sports Co., Limited.",
+    "line2": "Enhed 1602, 16. etage, Lucky Centre,",
+    "line3": "165–171 Wan Chai Road, Wan Chai",
+    "line4": "Hongkong.",
+    "hkLabel": "Hongkong:",
+    "xmLabel": "Xiamen:"
+  },
+  "support": {
+    "allFaqs": "Ofte stillede spørgsmål",
+    "payment": "Betaling",
+    "afterSales": "Service efter køb",
+    "warranty": "Garanti",
+    "productFeedback": "Produktfeedback",
+    "spokecalculator": "Egerberegner"
+  },
+  "subscription": {
+    "label": "Tilmeld dig nyheder om produkter og bloggen",
+    "placeholder": "Indtast din e-mailadresse",
+    "emailLabel": "E-mailadresse",
+    "button": "Tilmeld",
+    "loading": "Tilmelder…",
+    "success": "Tilmeldingen er gennemført. Bekræft venligst via din e-mail.",
+    "invalidEmail": "Indtast en gyldig e-mailadresse.",
+    "failed": "Tilmeldingen mislykkedes. Prøv igen senere.",
+    "verificationUnavailable": "Bekræftelse er ikke tilgængelig. Prøv igen senere.",
+    "verificationFailed": "Bekræftelsen mislykkedes. Prøv igen.",
+    "verificationExpired": "Bekræftelsen er udløbet. Prøv igen."
+  },
+  "accessibility": {
+    "navigation": "Sidefodsnavigation",
+    "scrollLeft": "Rul sidefodsnavigationen til venstre",
+    "scrollRight": "Rul sidefodsnavigationen til højre",
+    "paymentMethods": "Accepterede betalingsmetoder",
+    "sslSecure": "Sikker SSL-forbindelse",
+    "cardPayment": "Kortbetaling"
+  },
+  "categories": {
+    "wheelset": "Flagskibsprodukter",
+    "wheelComponents": "Komponenter og tilbehør",
+    "tire": "Dæk",
+    "spokeRepairKits": "Egerreparationssæt",
+    "carbonRim": "Kulfiberfælge"
+  },
+  "securityNotice": "Alle sider bruger HTTPS med SSL-kryptering. Betalinger behandles sikkert; der gemmes ingen kortoplysninger."
+}

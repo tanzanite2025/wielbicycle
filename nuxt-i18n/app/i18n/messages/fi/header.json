@@ -1,0 +1,58 @@
+{
+  "primaryNavigation": {
+    "loading": "Ladataan valikkoa…",
+    "loadFailed": "Valikkoa ei voitu ladata. Yritä uudelleen."
+  },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Mobiilisivuston päävalikko",
+    "previousCategories": "Edelliset kategoriat",
+    "nextCategories": "Seuraavat kategoriat",
+    "sections": {
+      "products": "Kauppa",
+      "technology": "Teknologia",
+      "resources": "Aineistot",
+      "support": "Asiakastuki",
+      "company": "Yritys",
+      "guides": "Oppaat"
+    }
+  },
+  "searchHint": {
+    "title": "Hae tuotteita ja UKK:ta",
+    "body": "Napsauta hakeaksesi tuotteita, UKK:ta ja muuta."
+  },
+  "languagePicker": {
+    "title": "Kieli",
+    "trigger": "Vaihda kieltä",
+    "close": "Sulje kielivalitsin",
+    "optionsLabel": "Valitse kieli"
+  },
+  "globalNavigationTransition": {
+    "ariaLabel": "Sisältöhaun kohteet",
+    "optionsLabel": "Valitse kohde",
+    "trigger": "Avaa hakuvaihtoehdot",
+    "triggerBody": "Valitse tuotteet, usein kysytyt kysymykset, sivut tai blogi.",
+    "afterSalesTitle": "Tuki oston jälkeen",
+    "afterSalesDescription": "Lue palautuksista, takuusta ja oston jälkeisestä tuesta.",
+    "afterSalesAction": "Katso lisätiedot",
+    "contactSupportPrompt": "Kysyttävää ostamisesta? Ota yhteyttä.",
+    "contactSupportAction": "Ota yhteyttä tukeen",
+    "quickLinks": {
+      "warrantyTitle": "Takuuehdot",
+      "companyTitle": "Tietoa meistä",
+      "wheelBuildingTitle": "Kiekon rakentaminen ja laadunvalvonta",
+      "spokeCalculatorTitle": "Pinnamittalaskuri",
+      "viewAction": "Katso",
+      "calculateAction": "Laske"
+    },
+    "options": {
+      "products": "Tuotteet",
+      "faq": "Usein kysytyt kysymykset",
+      "pages": "Sivut",
+      "blog": "Blogi",
+      "productsDescription": "Selaa kategorioita tai suodata koon, ajotyylin ja yhteensopivuuden mukaan.",
+      "faqDescription": "Etsi vastauksia usein kysyttyihin kysymyksiin.",
+      "pagesDescription": "Etsi sivuja otsikon, hakusanan tai URL-osoitteen perusteella.",
+      "blogDescription": "Selaa blogiartikkeleita ja aiheita."
+    }
+  }
+}

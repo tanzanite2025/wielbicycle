@@ -1,0 +1,101 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Historical documentation examples only; keep all other findings blocking."
+condition = "AND"
+regexTarget = "match"
+paths = [
+  '''(^|/)API_TESTING_GUIDE\.md$''',
+  '''(^|/)API\.md$''',
+  '''(^|/)SUBSCRIPTION_QUICK_REFERENCE\.md$''',
+  '''(^|/)QUICK_START\.md$''',
+  '''(^|/)PROJECT_COMPLETE\.md$''',
+  '''(^|/)BUGFIX_P1_BROWSING_HISTORY\.md$''',
+]
+regexes = [
+  '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.\.\.''',
+  '''abc123def456\.\.\.''',
+  '''Authorization:\s*Bearer\s+YOUR_(?:TOKEN(?:_HERE)?|JWT_TOKEN)''',
+]
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+  description = "False positive WeChat Pay API v3 test key material."
+  condition = "AND"
+  regexTarget = "line"
+  paths = [
+    '''(^|/)go-backend/internal/api/v1/payment/wallet_order_handler_test\.go$''',
+    '''(^|/)go-backend/internal/pkg/payment/runtime_readiness_test\.go$''',
+    '''(^|/)go-backend/internal/pkg/payment/provider_webhook_verifier_test\.go$''',
+  ]
+  regexes = [
+    '''t\.Setenv\("WECHAT_API_V3_KEY",\s*"[0-9a-f]{32}"\)''',
+    '''WechatAPIv3Key:\s*"[0-9a-f]{32}"''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Synthetic idempotency value used only in a historical redemption unit test."
+  condition = "AND"
+  regexTarget = "line"
+  commits = [
+    '''f0a52e38d8b4d69c0b1a4c7aaad864f5f3b4f441''',
+  ]
+  paths = [
+    '''(^|/)go-backend/internal/service/marketing_redeem_service_test\.go$''',
+  ]
+  regexes = [
+    '''IdempotencyKey:\s*"test-redemption-42"''',
+  ]
+
+  [[rules.allowlists]]
+  description = "False positive object storage key prefix comparison."
+  condition = "AND"
+  regexTarget = "line"
+  paths = [
+    '''(^|/)go-backend/internal/service/showcase_image_storage_service\.go$''',
+  ]
+  regexes = [
+    '''strings\.HasPrefix\(normalizedKey,\s*normalizedPrefix\+"/"\)''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Literal warranty storage prefix comparison, not a credential."
+  condition = "AND"
+  regexTarget = "line"
+  paths = [
+    '''(^|/)go-backend/internal/service/private_order_business_attachment_authorized_record_selection_and_file_reading\.go$''',
+  ]
+  regexes = [
+    '''return !strings\.HasPrefix\(key, "warranty/shipment/"\)''',
+  ]
+
+[[rules]]
+id = "linkedin-client-id"
+
+  [[rules.allowlists]]
+  description = "False positive route identifier for the social media admin tab."
+  condition = "AND"
+  regexTarget = "line"
+  paths = [
+    '''(^|/)go-backend/web/admin/src/views/SocialMedia\.vue$''',
+  ]
+  regexes = [
+    '''linkedin:\s*['"]SocialLinkedIn['"]''',
+  ]
+
+[[rules]]
+id = "stripe-access-token"
+
+  [[rules.allowlists]]
+  description = "Fixed Stripe test token used by the settlement snapshot unit test."
+  condition = "AND"
+  regexTarget = "line"
+  paths = [
+    '''(^|/)go-backend/internal/api/v1/payment/wallet_order_handler_test\.go$''',
+  ]
+  regexes = [
+    '''t\.Setenv\("STRIPE_SECRET_KEY",\s*"sk_test_settlement"\)''',
+  ]

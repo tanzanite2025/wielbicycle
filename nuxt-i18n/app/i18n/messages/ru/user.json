@@ -1,0 +1,8 @@
+{
+  "register": "Регистрация",
+  "login": "Войти",
+  "logout": "Выйти",
+  "points": "Баллы: {count}",
+  "memberCenter": "Member Center",
+  "closeLogin": "Close Login"
+}

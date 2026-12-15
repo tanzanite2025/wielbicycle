@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "Navigering för butikskategorier",
+  "products": {
+    "loading": "Läser in produkter...",
+    "empty": {
+      "title": "Inga produkter finns tillgängliga ännu.",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "Lägg till i önskelistan",
+    "view": "Visa"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "categoryRailLabel": "दुकान श्रेणी नेविगेशन",
+  "products": {
+    "loading": "उत्पाद लोड हो रहे हैं...",
+    "empty": {
+      "title": "अभी कोई उत्पाद उपलब्ध नहीं है।",
+      "description": "Products will appear here automatically once they are published.",
+      "categoryTitle": "No products are available in {category} yet.",
+      "categoryDescription": "Try another category or clear the category filter to view all products."
+    }
+  },
+  "actions": {
+    "addToWishlist": "इच्छा सूची में जोड़ें",
+    "view": "देखें"
+  },
+  "feedback": {
+    "title": "Share your feedback about the store"
+  }
+}
