@@ -56,6 +56,7 @@ id = "generic-api-key"
   regexTarget = "line"
   paths = [
     '''(^|/)go-backend/internal/service/showcase_image_storage_service\.go$''',
+    '''(^|/)go-backend/internal/service/ugc_showcase_image_storage_service\.go$''',
   ]
   regexes = [
     '''strings\.HasPrefix\(normalizedKey,\s*normalizedPrefix\+"/"\)''',

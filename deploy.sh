@@ -144,13 +144,36 @@ if [[ "${trusted_proxies}" != "172.30.0.10/32" ]]; then
   exit 1
 fi
 
-for required_secret in JWT_SECRET PAYMENT_CONFIG_MASTER_KEY OPS_CONNECTOR_MASTER_KEY TURNSTILE_SECRET_KEY REQUEST_SIGNING_KEY NUXT_HTML_CACHE_PURGE_TOKEN; do
+for required_secret in JWT_SECRET PAYMENT_CONFIG_MASTER_KEY OPS_CONNECTOR_MASTER_KEY REQUEST_SIGNING_KEY NUXT_HTML_CACHE_PURGE_TOKEN; do
   secret_value="$(env_value "${required_secret}")"
   if (( ${#secret_value} < 32 )); then
     echo "ERR: ${required_secret} must be at least 32 characters." >&2
     exit 1
   fi
 done
+
+turnstile_required="$(env_value TURNSTILE_REQUIRED)"
+case "${turnstile_required}" in
+  true|false)
+    ;;
+  *)
+    echo "ERR: TURNSTILE_REQUIRED must be true or false." >&2
+    exit 1
+    ;;
+esac
+
+if [[ "${turnstile_required}" == "true" ]]; then
+  turnstile_secret="$(env_value TURNSTILE_SECRET_KEY)"
+  turnstile_site="$(env_value TURNSTILE_SITE_KEY)"
+  if (( ${#turnstile_secret} < 32 )); then
+    echo "ERR: TURNSTILE_SECRET_KEY must be at least 32 characters when Turnstile is required." >&2
+    exit 1
+  fi
+  if [[ -z "${turnstile_site}" ]]; then
+    echo "ERR: TURNSTILE_SITE_KEY is required when Turnstile is required." >&2
+    exit 1
+  fi
+fi
 
 html_cache_driver="$(env_value NUXT_HTML_CACHE_DRIVER)"
 if [[ "${html_cache_driver}" != "redis" ]]; then
