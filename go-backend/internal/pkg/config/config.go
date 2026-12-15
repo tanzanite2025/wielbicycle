@@ -1468,14 +1468,6 @@ func validateConfig(cfg *Config) error {
 		return fmt.Errorf("HONEYPOT_TIMING_SECRET must be at least 32 characters in release mode when configured")
 	}
 
-	if cfg.AntiAbuse.VerificationDailyLimit <= 0 ||
-		cfg.AntiAbuse.VerificationGlobalLimit <= 0 ||
-		cfg.AntiAbuse.VerificationIPWindowSeconds <= 0 ||
-		cfg.AntiAbuse.VerificationDestinationWindowSeconds <= 0 ||
-		cfg.AntiAbuse.VerificationGlobalWindowSeconds <= 0 ||
-		cfg.AntiAbuse.VerificationCircuitSeconds <= 0 {
-		return fmt.Errorf("anti-abuse verification limits must be positive")
-	}
 	if cfg.OrderAbuse.Enabled {
 		if cfg.OrderAbuse.OrderCreateWindowSeconds <= 0 {
 			return fmt.Errorf("order abuse order create window must be positive")

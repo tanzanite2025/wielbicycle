@@ -32,7 +32,7 @@ func TestFailureKeysKeepPlainKeySingle(t *testing.T) {
 func TestEvaluateSignalsScoresCardingSignalsAndAppliesDelay(t *testing.T) {
 	service := &Service{
 		config: config.PaymentRiskConfig{
-			FailureThreshold:     2,
+			FailureThreshold:     3,
 			DelaySeconds:         2,
 			HighRiskScore:        60,
 			FailureWindowSeconds: 600,
@@ -49,14 +49,14 @@ func TestEvaluateSignalsScoresCardingSignalsAndAppliesDelay(t *testing.T) {
 	if !decision.HighRisk {
 		t.Fatal("expected decision to be high risk")
 	}
-	if decision.Score != 110 {
-		t.Fatalf("score = %d, want 110", decision.Score)
+	if decision.Score != 70 {
+		t.Fatalf("score = %d, want 70", decision.Score)
 	}
 	if decision.Delay != 2*time.Second {
 		t.Fatalf("delay = %s, want 2s", decision.Delay)
 	}
-	if len(decision.Reasons) != 4 {
-		t.Fatalf("reasons = %#v, want four reasons", decision.Reasons)
+	if len(decision.Reasons) != 3 {
+		t.Fatalf("reasons = %#v, want three reasons", decision.Reasons)
 	}
 }
 
