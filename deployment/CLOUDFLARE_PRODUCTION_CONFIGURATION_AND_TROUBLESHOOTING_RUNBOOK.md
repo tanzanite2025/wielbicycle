@@ -193,7 +193,7 @@ flowchart TD
 下面的 PowerShell 检查只访问公开 CDN 域名。它适合在每次 Cloudflare 变更后保存输出，不替代浏览器 Network 和 Cloudflare Security Events。
 
 ```powershell
-$publicUrl = 'https://learn.gripe/'
+$publicUrl = 'https://wielbicycle.com/'
 $response = Invoke-WebRequest -Uri $publicUrl -UseBasicParsing
 
 [PSCustomObject]@{
@@ -254,3 +254,4 @@ GET /products/...     普通浏览器，无 Cookie
 - [Cloudflare Web Analytics 常见问题](https://developers.cloudflare.com/web-analytics/faq/)
 - [Cloudflare Cache-Control 说明](https://developers.cloudflare.com/cache/concepts/cache-control/)
 - [本项目 Edge Security Runbook](EDGE_SECURITY_RUNBOOK.md)
+
