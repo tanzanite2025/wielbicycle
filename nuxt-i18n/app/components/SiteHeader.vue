@@ -220,11 +220,9 @@
 								v-if="hasSiteLogo"
 								:src="siteLogo"
 								alt=""
-								width="48"
-								height="48"
 								class="site-header-brand__image"
 								preset="logo"
-								sizes="48px"
+								sizes="128px"
 								densities="1x 2x"
 								loading="eager"
 								decoding="async"
@@ -2381,7 +2379,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 }
 
 .site-header-brand--desktop {
-	width: 17.5rem;
+	width: min(100%, 13rem);
 	height: 3.4rem;
 	max-width: 100%;
 	--tz-image-loading-surface: transparent;
@@ -2393,18 +2391,22 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	max-width: 100%;
 	max-height: 100%;
 	background: transparent !important;
-	object-fit: contain;
-	object-position: left center;
+	object-fit: cover;
+	object-position: center 56%;
 }
 
 .site-header-brand--mobile {
-	width: 100%;
+	width: clamp(6rem, 34vw, 8.25rem);
 	max-width: 100%;
 	justify-content: center;
 }
 
 .site-header-brand--mobile .site-header-brand__image {
-	max-height: 2.9rem;
+	width: 100%;
+	height: 2.625rem;
+	max-height: 2.625rem;
+	object-fit: cover;
+	object-position: center 56%;
 }
 
 @media (min-width: 1280px) {
@@ -3426,12 +3428,13 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 
 	.site-header-brand--mobile :deep(.tz-storefront-image),
 	.site-header-brand--mobile .site-header-brand__image {
-		width: 48px;
-		height: 48px;
-		max-width: 48px;
-		max-height: 48px;
+		width: 100%;
+		height: 2.625rem;
+		max-width: 100%;
+		max-height: 2.625rem;
 		background: transparent !important;
-		object-fit: contain;
+		object-fit: cover;
+		object-position: center 56%;
 	}
 
 	.site-header-actions--mobile .site-header-action-button,

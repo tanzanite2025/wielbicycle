@@ -62,11 +62,10 @@ export const STOREFRONT_IMAGE_SPECS: Record<StorefrontImagePreset, StorefrontIma
     sizes: 'xs:160px sm:160px md:160px',
     densities: '1x 2x',
   },
-  // The current header renders the square SVG mark at roughly 48px on
-  // mobile and 55px on the desktop header. These are display slots, not
-  // upload dimensions.
+  // The admin stores a square source, while the header crops its centered
+  // horizontal wordmark into a wider display slot.
   logo: {
-    sizes: 'xs:48px sm:48px md:48px lg:48px xl:55px',
+    sizes: 'xs:128px sm:128px md:200px lg:208px xl:208px',
     densities: '1x 2x',
   },
   swatch: {
