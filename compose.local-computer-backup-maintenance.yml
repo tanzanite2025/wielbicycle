@@ -40,7 +40,7 @@ services:
         read_only: true
 
   local-backup-maintenance:
-    image: ${IMAGE_REGISTRY:?IMAGE_REGISTRY is required}/${IMAGE_NAMESPACE:?IMAGE_NAMESPACE is required}/${IMAGE_PREFIX:-commerce-platform}-local-backup-maintenance:${IMAGE_TAG:-master}
+    image: ${IMAGE_REGISTRY:?IMAGE_REGISTRY is required}/${IMAGE_NAMESPACE:?IMAGE_NAMESPACE is required}/${IMAGE_PREFIX:-wielbicycle-commerce-platform}-local-backup-maintenance:${IMAGE_TAG:-master}
     build:
       context: ./go-backend
       target: local-backup-maintenance

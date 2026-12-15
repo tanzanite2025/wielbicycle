@@ -31,6 +31,7 @@ function runSyntheticProductionComposeConfiguration(t, directory, enabled, senti
   let contents = fs.readFileSync(path.join(__dirname, 'production.env.example'), 'utf8')
     .replace(/^IMAGE_NAMESPACE=.*$/m, 'IMAGE_NAMESPACE=synthetic-backup-release-validation')
     .replace(/^IMAGE_TAG=.*$/m, 'IMAGE_TAG=' + syntheticImageTag)
+    .replace(/^REDIS_SENTINEL_PASSWORD=.*$/m, 'REDIS_SENTINEL_PASSWORD=synthetic-release-sentinel-password')
     .replace(/^REDIS_MODE=.*$/m, 'REDIS_MODE=' + (sentinel ? 'sentinel' : 'standalone'));
   const fields = {
     LOCAL_BACKUP_MAINTENANCE_ENABLED: String(enabled), LOCAL_BACKUP_SITE_ID: 'synthetic-release-store', LOCAL_BACKUP_ENVIRONMENT: 'test',
@@ -71,7 +72,7 @@ test('production Compose preserves optional backup boundaries for standalone and
         return;
       }
       const maintenance = services['local-backup-maintenance'];
-      assert.equal(maintenance.image, `ghcr.io/synthetic-backup-release-validation/commerce-platform-local-backup-maintenance:${syntheticImageTag}`);
+      assert.equal(maintenance.image, `ghcr.io/synthetic-backup-release-validation/wielbicycle-commerce-platform-local-backup-maintenance:${syntheticImageTag}`);
       assert.equal(maintenance.build.target, 'local-backup-maintenance');
       assert.equal(maintenance.pull_policy, 'always');
       assert.deepEqual(Object.keys(maintenance.networks).sort(), ['app', 'db']);
@@ -234,7 +235,7 @@ test('release overlay selection is explicit and keeps earlier Compose files', as
 
 test('published maintenance image uses its isolated Docker target and the shared scan-and-push gate', () => {
   const workflow = fs.readFileSync(path.join(repository, '.github/workflows/publish-images.yml'), 'utf8');
-  assert.match(workflow, /image: commerce-platform-local-backup-maintenance\s+context: \.\/go-backend\s+dockerfile: \.\/go-backend\/Dockerfile\s+target: local-backup-maintenance/);
+  assert.match(workflow, /image: wielbicycle-commerce-platform-local-backup-maintenance\s+context: \.\/go-backend\s+dockerfile: \.\/go-backend\/Dockerfile\s+target: local-backup-maintenance/);
   assert.match(workflow, /target: \$\{\{ matrix\.target \|\| '' \}\}/);
   assert.match(workflow, /local\/\$\{\{ matrix\.image \}\}:\$\{\{ github\.sha \}\}/);
   assert.match(workflow, /name: Block release on high or critical findings/);
