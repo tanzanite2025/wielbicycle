@@ -105,9 +105,6 @@ for required_env_key in \
   NUXT_PUBLIC_SITE_URL \
   CORS_ORIGINS \
   TRUSTED_PROXIES \
-  TURNSTILE_REQUIRED \
-  TURNSTILE_SECRET_KEY \
-  TURNSTILE_SITE_KEY \
   VERIFICATION_IP_WINDOW_SECONDS \
   VERIFICATION_DESTINATION_WINDOW_SECONDS \
   VERIFICATION_DAILY_LIMIT \
@@ -151,29 +148,6 @@ for required_secret in JWT_SECRET PAYMENT_CONFIG_MASTER_KEY OPS_CONNECTOR_MASTER
     exit 1
   fi
 done
-
-turnstile_required="$(env_value TURNSTILE_REQUIRED)"
-case "${turnstile_required}" in
-  true|false)
-    ;;
-  *)
-    echo "ERR: TURNSTILE_REQUIRED must be true or false." >&2
-    exit 1
-    ;;
-esac
-
-if [[ "${turnstile_required}" == "true" ]]; then
-  turnstile_secret="$(env_value TURNSTILE_SECRET_KEY)"
-  turnstile_site="$(env_value TURNSTILE_SITE_KEY)"
-  if (( ${#turnstile_secret} < 32 )); then
-    echo "ERR: TURNSTILE_SECRET_KEY must be at least 32 characters when Turnstile is required." >&2
-    exit 1
-  fi
-  if [[ -z "${turnstile_site}" ]]; then
-    echo "ERR: TURNSTILE_SITE_KEY is required when Turnstile is required." >&2
-    exit 1
-  fi
-fi
 
 html_cache_driver="$(env_value NUXT_HTML_CACHE_DRIVER)"
 if [[ "${html_cache_driver}" != "redis" ]]; then
