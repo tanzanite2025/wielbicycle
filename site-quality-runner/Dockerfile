@@ -1,4 +1,4 @@
-FROM node:24-trixie-slim
+FROM public.ecr.aws/docker/library/node:24-trixie-slim
 
 ENV NODE_ENV=production \
     PORT=8080 \

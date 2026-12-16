@@ -1,5 +1,5 @@
 # Multi-stage production build.
-FROM golang:1.26.11-alpine AS builder
+FROM public.ecr.aws/docker/library/golang:1.26.11-alpine AS builder
 
 ARG VERSION=dev
 ARG BUILD_TIME=unknown
@@ -36,7 +36,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
 # Runtime image is pinned to avoid an unreviewed latest tag.
 # The maintenance executor uses a separate image target with PostgreSQL 15
 # tools. The ordinary API image receives neither tools nor management sockets.
-FROM postgres:15-alpine3.24 AS local-backup-maintenance
+FROM public.ecr.aws/docker/library/postgres:15-alpine3.24 AS local-backup-maintenance
 ARG VERSION=dev
 RUN echo "$VERSION" >/dev/null && apk upgrade --no-cache
 RUN apk add --no-cache --upgrade libxml2
@@ -48,7 +48,7 @@ COPY --from=builder /app/local-backup-maintenance /app/local-backup-maintenance
 USER app
 ENTRYPOINT ["/app/local-backup-maintenance"]
 
-FROM alpine:3.22
+FROM public.ecr.aws/docker/library/alpine:3.22
 
 ARG VERSION=dev
 

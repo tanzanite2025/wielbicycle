@@ -1,4 +1,4 @@
-FROM node:24-alpine AS build
+FROM public.ecr.aws/docker/library/node:24-alpine AS build
 WORKDIR /app
 # The default IPX provider creates responsive derivatives at request time.
 # Source uploads are never rewritten.
@@ -28,7 +28,7 @@ ENV CDN_URL=${CDN_URL}
 ENV NUXT_IMAGE_PROVIDER=${NUXT_IMAGE_PROVIDER}
 RUN npm run build
 
-FROM node:24-alpine
+FROM public.ecr.aws/docker/library/node:24-alpine
 WORKDIR /app
 ARG VERSION=dev
 # Refresh Alpine packages on every release so runtime scans see patched OpenSSL libs.

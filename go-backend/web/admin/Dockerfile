@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM public.ecr.aws/docker/library/node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ ARG VITE_API_BASE_URL=
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 RUN ADMIN_FONT_POLICY_SOURCE_SCOPE=standalone-admin npm run build
 
-FROM nginx:1.30.7-alpine3.24
+FROM public.ecr.aws/docker/library/nginx:1.30.7-alpine3.24
 
 ARG VERSION=dev
 

@@ -1,4 +1,4 @@
-FROM nginx:1.30.7-alpine3.24
+FROM public.ecr.aws/docker/library/nginx:1.30.7-alpine3.24
 
 ARG VERSION=dev
 
