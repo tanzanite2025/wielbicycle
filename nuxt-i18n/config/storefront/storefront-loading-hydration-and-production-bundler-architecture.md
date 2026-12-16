@@ -228,7 +228,7 @@ Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 
 | 5 | `/guides/wheelset-buyers` 与塔基工具。入口、购买概览、安全说明、组装／定制服务、外观定制，以及塔基指南和共用选择器均已覆盖 20 种语言；塔基标准与购买指南共用统一术语。 | `guidesWheelsetBuyers`、`guidesWheelsetBuyersOverview`、`guidesWheelsetBuyersSafety`、`guidesWheelsetBuyersSample`、`guidesWheelsetBuyersAppearance`、`guidesWheelsetBuyersChooseFreehub`、`wheelsetFreehubHelper` |
 | 6 | `/guides/tireguides` 与轮胎相关工具。指南入口、现有子页、胎压计算器、胎宽兼容工具、规格标识转换器、内胎指南和 Schwalbe 外胎选择器完整页面字典均已覆盖 20 种语言。 | `guidesTireguides`、`guidesTireFrameClearance`、`guidesSchwalbeTireCircumference`、`guidesSchwalbeTireSelector`、`guidesTireTubeless`、`guidesTireInstallation`、`guidesTirePressure`、`guidesTireChoose`、`guidesTireRimHelper`、`guidesTireSize`、`guidesTireInnerTube` |
 | 7 | `/technology`。按轮圈、轮组、张力和组装报告验收，同时覆盖首页组装区和商品详情报告弹窗。弹窗的简中／英文专用加载分支需要随翻译改为读取当前语言。 | `supportTestReport`、`testReportRim`、`testReportWheelset`、`testReportTension`、`testReportAssembly`、`testReportDialog` |
-| 8 | `/tools` 的品牌轮组辐条规格页、辐条长度计算器和编法拓扑模拟器已完成 20 种语言；应力消除工具继续按工具交付，校对单位、公式说明、数据来源和适用范围。 | `brandWheelsetSpokeSpecs`、`resourcesSpokeCalculator`、`wheelsetLacingTopology`、`guidesSpokeDislocationMechanics` |
+| 8 | `/tools` 的辐条长度计算器和编法拓扑模拟器已完成 20 种语言；应力消除工具继续按工具交付，校对单位、公式说明、数据来源和适用范围。 | `resourcesSpokeCalculator`、`wheelsetLacingTopology`、`guidesSpokeDislocationMechanics` |
 编法拓扑模拟器的 `wheelsetLacingTopology` 字典包含 98 个界面、图示、状态和 SEO 文案键，现覆盖 20 种语言并加入完整翻译命名空间集合。已核对 16H–36H 孔数标签、18H／24H 均孔 2:1、21H G3 2:1、0X–4X 交叉、PCD 和 G3 七组直头辐条几何说明；插值变量及数字单位结构已核对。新增译文经机器翻译后修正了多种语言的辐条、编法术语和占位符。母语者最终审校仍待完成。
 
 

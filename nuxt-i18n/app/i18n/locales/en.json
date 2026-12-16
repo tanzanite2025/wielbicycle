@@ -1096,7 +1096,6 @@
     "wheelset": {
       "refineSearch": "Too many models match. Add more of the brand or model name.",
       "noModelOptions": "No matching frame and fork pair was found.",
-      "missingBikeFrame": "Can't find your bike frame?",
       "modelLabel": "Bike model and model year",
       "selectModel": "Select a model",
       "scopeNotice": "Results match only the recorded front and rear wheel-size labels and axle interfaces. Brake, tire-clearance, and other compatibility requirements are not checked.",
@@ -1173,7 +1172,6 @@
       "wheelset": "Flagship Products",
       "wheelComponents": "Components & Accessories",
       "tire": "Tires",
-      "spokeRepairKits": "Spoke repair kits",
       "carbonRim": "Carbon rims"
     },
     "securityNotice": "All pages use HTTPS with SSL encryption. Payments are processed securely; no card details are stored."
@@ -1185,6 +1183,9 @@
     },
     "mobilePrimaryNavigation": {
       "ariaLabel": "Mobile primary navigation",
+      "back": "Back to categories",
+      "backToSection": "Back to {section}",
+      "openSubmenu": "Open submenu",
       "previousCategories": "Previous categories",
       "nextCategories": "Next categories",
       "sections": {
@@ -1431,15 +1432,6 @@
         "title": "Made to order",
         "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
         "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
-      },
-      "spokeRepairKit": {
-        "coverageEyebrow": "WHEELSET COVERAGE",
-        "coverageTitle": "Wheelset models covered by this repair kit",
-        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
-        "current": "Current",
-        "legacy": "Legacy",
-        "viewSpecs": "View spoke lengths",
-        "viewSpecsAria": "View exact spoke specifications for {model}"
       },
       "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
     }
@@ -1715,8 +1707,6 @@
     "openTool": "Open tool",
     "schwalbeTireSelectorLabel": "Schwalbe tire selector",
     "schwalbeTireSelectorDescription": "Search and filter the Schwalbe tire catalog by model and size, with tire construction and specification explanations.",
-    "brandWheelsetSpokeSpecsLabel": "Wheelset spoke and nipple specifications",
-    "brandWheelsetSpokeSpecsDescription": "Filter by brand or search a wheelset model to find spoke lengths, lacing patterns, and nipple specifications, with repair-kit notes.",
     "spokeLengthCalculatorLabel": "Spoke length calculator",
     "spokeLengthCalculatorDescription": "Calculate front and rear spoke lengths with the full rim, hub, lacing, correction, and nipple wizard, including measurement and result guidance.",
     "spokeLacingTopologySimulatorLabel": "Spoke lacing topology simulator",
@@ -1791,11 +1781,6 @@
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
       "nextPage": "Next page"
-    },
-    "modes": {
-      "label": "Match method",
-      "questionnaire": "By requirements",
-      "bikeModel": "By bike model"
     }
   },
   "wishlistDrawer": {

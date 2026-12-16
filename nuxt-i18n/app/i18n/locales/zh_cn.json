@@ -1096,7 +1096,6 @@
     "wheelset": {
       "refineSearch": "匹配车型过多，请补充品牌或型号名称。",
       "noModelOptions": "没有找到身份匹配的车架与前叉。",
-      "missingBikeFrame": "没有找到我的车架？",
       "modelLabel": "车型与年份",
       "selectModel": "选择车型",
       "scopeNotice": "结果仅按已记录的前后轮径标称值和轴接口筛选；不包含刹车、轮胎间隙等其他兼容条件。",
@@ -1173,7 +1172,6 @@
       "wheelset": "旗舰产品",
       "wheelComponents": "组件与配件",
       "tire": "外胎",
-      "spokeRepairKits": "辐条修补件",
       "carbonRim": "碳纤维车圈"
     },
     "securityNotice": "所有页面均采用 HTTPS 与 SSL 加密。支付信息经安全处理，本站不存储银行卡资料。"
@@ -1185,6 +1183,9 @@
     },
     "mobilePrimaryNavigation": {
       "ariaLabel": "主导航",
+      "back": "返回大类",
+      "backToSection": "返回{section}",
+      "openSubmenu": "打开子菜单",
       "previousCategories": "上一组分类",
       "nextCategories": "下一组分类",
       "sections": {
@@ -1432,15 +1433,6 @@
         "description": "该商品会在订单确认后开始生产，生产时间会叠加到物流时间，预计排期将随订单确认。",
         "cancellation": "仅可在生产或材料下料开始前申请取消。生产开始后，取消可能受限，并可能产生定制处理费用。"
       },
-      "spokeRepairKit": {
-        "coverageEyebrow": "覆盖轮组型号",
-        "coverageTitle": "该修补包覆盖的轮组型号",
-        "coverageDescription": "下单时可从已记录的轮组型号中选择。打开型号链接，可以核对精确的辐条长度和条帽规格。",
-        "current": "现售",
-        "legacy": "旧型号",
-        "viewSpecs": "查看辐条长度",
-        "viewSpecsAria": "查看 {model} 的精确辐条规格"
-      },
       "rimAppearanceGuide": "了解碳圈外观工艺：纹理、光泽与 Logo"
     }
   },
@@ -1476,13 +1468,13 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "我知道自己的规格",
+        "description": "直接选择已配置好的商品。",
+        "action": "开始"
       },
       "readyMatch": {
-        "title": "Match ready wheelsets",
-        "description": "Coming next."
+        "title": "匹配现成轮组",
+        "description": "即将推出。"
       },
       "wheelsetSelectionAssistant": {
         "title": "查找我的车辆规格",
@@ -1491,12 +1483,12 @@
         "modalDescription": "先选择你已经知道的内容，我们只询问缺失的适配信息。"
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "选择开始方式",
       "contactService": {
-        "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "modalTitle": "通过邮件或在线聊天联系支持",
+        "title": "邮件联系支持",
+        "description": "通过电子邮件发送规格信息或问题。",
+        "action": "开始"
       }
     },
     "help": {
@@ -1715,8 +1707,6 @@
     "openTool": "打开工具",
     "schwalbeTireSelectorLabel": "Schwalbe 外胎选型查询",
     "schwalbeTireSelectorDescription": "按型号和尺寸搜索、筛选 Schwalbe 外胎目录，并查看胎体结构和规格说明。",
-    "brandWheelsetSpokeSpecsLabel": "品牌轮组辐条规格速查",
-    "brandWheelsetSpokeSpecsDescription": "按品牌筛选或搜索轮组型号，查询辐条长度、编法及条帽规格，并查看修补包说明。",
     "spokeLengthCalculatorLabel": "辐条长度计算器",
     "spokeLengthCalculatorDescription": "通过轮圈、花鼓、编法、修正和条帽的完整向导计算前后轮辐条长度，并查看测量说明及结果解释。",
     "spokeLacingTopologySimulatorLabel": "辐条编法拓扑模拟器",
@@ -1791,11 +1781,6 @@
       "pagination": "轮组商品结果分页",
       "previousPage": "上一页",
       "nextPage": "下一页"
-    },
-    "modes": {
-      "label": "匹配方式",
-      "questionnaire": "按需求筛选",
-      "bikeModel": "按车型筛选"
     }
   },
   "wishlistDrawer": {

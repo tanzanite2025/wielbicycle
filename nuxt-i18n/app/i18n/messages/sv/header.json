@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "Huvudnavigering på mobil",
+    "back": "Tillbaka till kategorier",
+    "backToSection": "Tillbaka till {section}",
+    "openSubmenu": "Öppna undermeny",
     "previousCategories": "Föregående kategorier",
     "nextCategories": "Nästa kategorier",
     "sections": {

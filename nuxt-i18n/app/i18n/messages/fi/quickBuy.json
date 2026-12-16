@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "Tiedän pyöräni tekniset tiedot",
+      "description": "Valitse valmiiksi määritetyt tuotteet nyt.",
+      "action": "Aloita"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "Etsi valmiit kiekkosarjat",
+      "description": "Tulossa pian."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "Valitse, miten haluat aloittaa",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "Selvitä pyöräni tekniset tiedot",
+      "description": "Vastaa muutamaan kysymykseen sopivan kokoonpanon löytämiseksi.",
+      "action": "Aloita",
+      "modalDescription": "Valitse, mitä jo tiedät. Kysymme vain puuttuvat yhteensopivuustiedot."
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "Ota yhteyttä tukeen sähköpostitse tai chatissa",
+      "title": "Sähköpostituki",
+      "description": "Lähetä tekniset tiedot tai kysymykset sähköpostitse.",
+      "action": "Aloita"
     }
   },
   "help": {

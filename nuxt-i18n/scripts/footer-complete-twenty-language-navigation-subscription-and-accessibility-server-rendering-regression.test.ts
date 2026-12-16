@@ -75,7 +75,6 @@ const compilationServer = await createServer({
                 { name: 'Flagship Products', slug: 'wheelset' },
                 { name: 'Components & Accessories', slug: 'wheel-components', children: [
                   { name: 'Tires', slug: 'tire' },
-                  { name: 'Spoke Repair Kits', slug: 'spoke-repair-kits' },
                   { name: 'Carbon Rim', slug: 'carbon-rim' },
                 ] },
               ]),
@@ -131,7 +130,7 @@ try {
     'footer.subscription.label', 'footer.subscription.placeholder', 'footer.subscription.emailLabel',
     'footer.subscription.button', 'footer.securityNotice', 'footer.accessibility.navigation',
     'footer.accessibility.paymentMethods', 'footer.accessibility.sslSecure',
-    ...['wheelset', 'wheelComponents', 'tire', 'spokeRepairKits', 'carbonRim'].map(key => `footer.categories.${key}`),
+    ...['wheelset', 'wheelComponents', 'tire', 'carbonRim'].map(key => `footer.categories.${key}`),
   ]
 
   for (const { code: locale } of storefrontLocales) {

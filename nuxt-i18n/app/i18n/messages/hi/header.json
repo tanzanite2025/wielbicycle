@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "मोबाइल का मुख्य मेनू",
+    "back": "श्रेणियों पर वापस जाएँ",
+    "backToSection": "{section} पर वापस जाएँ",
+    "openSubmenu": "उप-मेनू खोलें",
     "previousCategories": "पिछली श्रेणियाँ",
     "nextCategories": "अगली श्रेणियाँ",
     "sections": {

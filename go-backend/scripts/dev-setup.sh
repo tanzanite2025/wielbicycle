@@ -124,13 +124,13 @@ if [ ! -f ".env" ]; then
     cat > .env <<EOF
 # 应用配置
 APP_ENV=development
-SERVER_PORT=:20241
-SERVER_BASE_URL=http://localhost:20241
+SERVER_PORT=:23441
+SERVER_BASE_URL=http://localhost:23441
 SERVER_MODE=debug
 
 # 数据库配置
 DB_HOST=localhost
-DB_PORT=9410
+DB_PORT=23444
 DB_NAME=commerce_platform
 DB_USERNAME=commerce_platform
 DB_PASSWORD=commerce_platform_password
@@ -138,7 +138,7 @@ DB_SSLMODE=disable
 
 # Redis配置
 REDIS_HOST=localhost
-REDIS_PORT=10662
+REDIS_PORT=23445
 REDIS_PASSWORD=
 REDIS_DB=0
 
@@ -167,7 +167,7 @@ WECHAT_MCH_ID=your_mch_id_here
 WECHAT_API_KEY=your_api_key_here
 
 # CORS配置
-CORS_ORIGINS=http://localhost:20240,http://127.0.0.1:20240,http://localhost:20241,http://127.0.0.1:20241,http://localhost:20242,http://127.0.0.1:20242
+CORS_ORIGINS=http://localhost:23440,http://127.0.0.1:23440,http://localhost:23441,http://127.0.0.1:23441,http://localhost:23442,http://127.0.0.1:23442
 
 # 日志配置
 LOG_LEVEL=debug
@@ -318,10 +318,10 @@ echo "2. 启动生产模式："
 echo "   ${GREEN}make run${NC}"
 echo ""
 echo "3. 查看API文档："
-echo "   ${GREEN}http://localhost:20241/swagger/index.html${NC}"
+echo "   ${GREEN}http://localhost:23441/swagger/index.html${NC}"
 echo ""
 echo "4. 查看健康状态："
-echo "   ${GREEN}curl http://localhost:20241/health${NC}"
+echo "   ${GREEN}curl http://localhost:23441/health${NC}"
 echo ""
 echo "5. 运行测试："
 echo "   ${GREEN}make test${NC}"
@@ -330,13 +330,13 @@ echo "6. 查看可用命令："
 echo "   ${GREEN}make help${NC}"
 echo ""
 info "数据库连接信息："
-echo "  Host: localhost:9410"
+echo "  Host: localhost:23444"
 echo "  Database: commerce_platform"
 echo "  User: commerce_platform"
 echo "  Password: commerce_platform_password"
 echo ""
 info "Redis连接信息："
-echo "  Host: localhost:10662"
+echo "  Host: localhost:23445"
 echo "  Database: 0"
 echo ""
 echo "=========================================="

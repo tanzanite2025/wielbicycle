@@ -2,7 +2,7 @@ import { deviceFingerprintHeaderName, resolveDeviceFingerprint } from '@/utils/d
 
 const API_SETTINGS_GROUP = 'api'
 const API_SETTINGS_LOCALE = 'en'
-const CSRF_COOKIE_NAME = 'admin_csrf_token'
+const CSRF_COOKIE_NAME = `${import.meta.env.VITE_ADMIN_COOKIE_PREFIX || ''}admin_csrf_token`
 const CSRF_HEADER_NAME = 'X-CSRF-Token'
 const DEFAULT_SAVE_TIMEOUT_MS = 12000
 
@@ -69,7 +69,7 @@ const responseErrorMessage = (status: number, payload: ErrorPayload | null, labe
   if (serverMessage) return serverMessage
   if (status === 401) return '登录已过期，请重新登录后再保存'
   if (status === 403) return `当前账号没有 settings:edit 权限，无法保存${label}`
-  if (status === 404) return '保存接口不存在，请确认 DEV 后端 9200 已启动并加载 admin settings 路由'
+  if (status === 404) return '保存接口不存在，请确认 DEV 后端 23441 已启动并加载 admin settings 路由'
   if (status >= 500) return `后端保存${label}失败`
   return `${label}保存失败（HTTP ${status}）`
 }
@@ -100,7 +100,7 @@ export const postApiSettingsBatch = async (
     return payload
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') {
-      throw new Error(`${label}保存请求超时，请确认 DEV 后端 9200 正在运行且后台登录未过期`)
+      throw new Error(`${label}保存请求超时，请确认 DEV 后端 23441 正在运行且后台登录未过期`)
     }
     throw error
   } finally {

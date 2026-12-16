@@ -37,11 +37,6 @@
     "label": "Question cards",
     "goToQuestion": "Show question"
   },
-  "modes": {
-    "label": "Hakutapa",
-    "questionnaire": "Vaatimusten mukaan",
-    "bikeModel": "Pyörämallin mukaan"
-  },
   "optionHelp": {
     "trigger": "Näytä kohteen {option} tiedot"
   }

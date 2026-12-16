@@ -37,11 +37,6 @@
     "label": "Question cards",
     "goToQuestion": "Show question"
   },
-  "modes": {
-    "label": "Método de pesquisa",
-    "questionnaire": "Por requisitos",
-    "bikeModel": "Por modelo de bicicleta"
-  },
   "optionHelp": {
     "trigger": "Ver detalhes sobre {option}"
   }

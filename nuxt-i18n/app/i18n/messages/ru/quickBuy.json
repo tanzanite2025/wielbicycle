@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "Я знаю характеристики велосипеда",
+      "description": "Выберите готовые к настройке товары.",
+      "action": "Начать"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "Подобрать готовые колёса",
+      "description": "Скоро появится."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "Выберите способ начать",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "Узнать характеристики велосипеда",
+      "description": "Ответьте на несколько вопросов, чтобы подобрать подходящую комплектацию.",
+      "action": "Начать",
+      "modalDescription": "Укажите, что вам уже известно. Мы спросим только о недостающих параметрах совместимости."
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "Связаться с поддержкой по почте или в чате",
+      "title": "Поддержка по электронной почте",
+      "description": "Отправьте характеристики или вопросы по электронной почте.",
+      "action": "Начать"
     }
   },
   "help": {

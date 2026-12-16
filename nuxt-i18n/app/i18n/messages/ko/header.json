@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "모바일 기본 메뉴",
+    "back": "카테고리로 돌아가기",
+    "backToSection": "{section} 메뉴로 돌아가기",
+    "openSubmenu": "하위 메뉴 열기",
     "previousCategories": "이전 카테고리",
     "nextCategories": "이후 카테고리",
     "sections": {

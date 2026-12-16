@@ -28,6 +28,7 @@ export const useShopSearchNavigation = () => {
       query.product_specification_template = chipCategorySlug
     }
     if (options.useRouteQueryForResults) {
+      query.global_search = '1'
       const selectedCategorySlugs = payload.productCategorySlugs || []
       if (selectedCategorySlugs.length) {
         query[shopResultsCategoryFilterQueryKey] = selectedCategorySlugs.join(',')
@@ -53,6 +54,20 @@ export const useShopSearchNavigation = () => {
       query.attributes = JSON.stringify(attributes)
     }
 
+    if (options.useRouteQueryForResults) {
+      const priceRange = payload?.filters?.priceRange
+      if (Array.isArray(priceRange) && priceRange.length === 2) {
+        const min = Number(priceRange[0])
+        const max = Number(priceRange[1])
+        if (Number.isFinite(min) && Number.isFinite(max)) {
+          query.price_min = String(Math.max(0, Math.round(Math.min(min, max))))
+          query.price_max = String(Math.max(0, Math.round(Math.max(min, max))))
+        }
+      }
+      const currency = String(payload?.filters?.currency || '').trim().toUpperCase()
+      if (/^[A-Z]{3}$/.test(currency)) query.currency = currency
+    }
+
     const hasSameRouteQuery = [
       'product_category',
       shopResultsCategoryFilterQueryKey,
@@ -60,6 +75,10 @@ export const useShopSearchNavigation = () => {
       'keyword',
       'riding_use',
       'attributes',
+      'global_search',
+      'price_min',
+      'price_max',
+      'currency',
     ].every((key) => {
       const routeValue = Array.isArray(route.query[key]) ? route.query[key][0] : route.query[key]
       return String(routeValue || '') === String(query[key] || '')

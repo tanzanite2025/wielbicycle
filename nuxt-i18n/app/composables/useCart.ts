@@ -147,11 +147,10 @@ const normalizeBackendCartItem = (
   const thumbnail = resolveProductThumbnail(product, mediaContext)
   const itemCurrency = normalizeCurrencyCode(item.currency || variant.currency || product.currency) || normalizeCurrencyCode(fallbackCurrency) || 'USD'
   const fulfillmentMode = product.fulfillment_mode === 'made_to_order' ? 'made_to_order' : 'stock'
-  const configurationLabel = String(item.configuration_label || '').trim()
   const baseTitle = product.name || 'Unknown Product'
   const variantTitle = String(variant.title || '').trim()
   const variantLabel = variantTitle && variantTitle.toLowerCase() !== 'default' ? variantTitle : ''
-  const displayTitle = [baseTitle, variantLabel, configurationLabel].filter(Boolean).join(' - ')
+  const displayTitle = [baseTitle, variantLabel].filter(Boolean).join(' - ')
 
   return {
     id: cartItemKey(productId, variantId, item.configuration_hash, selectedOptions),

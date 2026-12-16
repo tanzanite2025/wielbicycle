@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "قائمة التنقل الرئيسية على الجوال",
+    "back": "العودة إلى الفئات",
+    "backToSection": "العودة إلى قسم {section}",
+    "openSubmenu": "فتح القائمة الفرعية",
     "previousCategories": "الفئات السابقة",
     "nextCategories": "الفئات التالية",
     "sections": {

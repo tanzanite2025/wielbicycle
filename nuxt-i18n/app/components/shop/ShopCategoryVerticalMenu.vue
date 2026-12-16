@@ -1,5 +1,15 @@
 <template>
   <nav class="shop-category-menu" :aria-label="t('shopCategoryMenu.ariaLabel')">
+    <button
+      v-if="showSearchButton"
+      type="button"
+      class="shop-category-menu__search-button"
+      @click="emit('open-search')"
+    >
+      <Icon name="lucide:search" aria-hidden="true" />
+      <span>{{ t('sidebar.productSearch', 'Find products') }}</span>
+    </button>
+
     <div v-if="loading" class="shop-category-menu__state">
       {{ t('shopCategoryMenu.loading') }}
     </div>
@@ -56,15 +66,19 @@ import ShopCategoryMenuBranch from './ShopCategoryMenuBranch.vue'
 
 const { t } = useI18n()
 
-defineProps<{
+withDefaults(defineProps<{
   categories: ProductCategory[]
   selected: ProductCategory | null
+  showSearchButton?: boolean
   loading?: boolean
   error?: string | null
-}>()
+}>(), {
+  showSearchButton: true,
+})
 
 const emit = defineEmits<{
   (event: 'select', category: ProductCategory | null): void
+  (event: 'open-search'): void
 }>()
 </script>
 
@@ -75,6 +89,42 @@ const emit = defineEmits<{
   width: 100%;
   min-width: 0;
   color: var(--tz-text-primary);
+}
+
+.shop-category-menu__search-button {
+  display: flex;
+  width: 100%;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 720;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.shop-category-menu__search-button:hover {
+  background: #292929;
+  transform: translateY(-1px);
+}
+
+.shop-category-menu__search-button:focus-visible {
+  outline: 2px solid var(--shop-category-accent);
+  outline-offset: 3px;
+}
+
+.shop-category-menu__search-button :deep(svg) {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
 }
 
 .shop-category-menu__content {

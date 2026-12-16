@@ -1096,7 +1096,6 @@
     "wheelset": {
       "refineSearch": "Troppi modelli corrispondono. Aggiungi parte del nome del marchio o del modello.",
       "noModelOptions": "Non è stata trovata una coppia corrispondente di telaio e forcella.",
-      "missingBikeFrame": "Non trovi il telaio della tua bici?",
       "modelLabel": "Modello e anno della bici",
       "selectModel": "Seleziona un modello",
       "scopeNotice": "I risultati confrontano solo le misure nominali delle ruote e le interfacce degli assi anteriore e posteriore registrate. Freni, spazio per gli pneumatici e altri requisiti non vengono verificati.",
@@ -1173,7 +1172,6 @@
       "wheelset": "Prodotti di punta",
       "wheelComponents": "Componenti e accessori",
       "tire": "Pneumatici",
-      "spokeRepairKits": "Kit di riparazione dei raggi",
       "carbonRim": "Cerchi in carbonio"
     },
     "securityNotice": "Tutte le pagine utilizzano HTTPS con crittografia SSL. I pagamenti vengono elaborati in sicurezza; nessun dato della carta viene memorizzato."
@@ -1185,6 +1183,9 @@
     },
     "mobilePrimaryNavigation": {
       "ariaLabel": "Navigazione principale su dispositivi mobili",
+      "back": "Torna alle categorie",
+      "backToSection": "Torna a {section}",
+      "openSubmenu": "Apri il sottomenu",
       "previousCategories": "Categorie precedenti",
       "nextCategories": "Categorie successive",
       "sections": {
@@ -1432,15 +1433,6 @@
         "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
         "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
       },
-      "spokeRepairKit": {
-        "coverageEyebrow": "WHEELSET COVERAGE",
-        "coverageTitle": "Wheelset models covered by this repair kit",
-        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
-        "current": "Current",
-        "legacy": "Legacy",
-        "viewSpecs": "View spoke lengths",
-        "viewSpecsAria": "View exact spoke specifications for {model}"
-      },
       "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
     }
   },
@@ -1476,27 +1468,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Conosco le specifiche della mia bici",
+        "description": "Scegli subito gli articoli configurati.",
+        "action": "Inizia"
       },
       "readyMatch": {
-        "title": "Match ready wheelsets",
-        "description": "Coming next."
+        "title": "Trova ruote complete pronte all’uso",
+        "description": "Prossimamente."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Scegli da dove iniziare",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
-        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+        "title": "Trova le specifiche della mia bici",
+        "description": "Rispondi ad alcune domande per trovare la configurazione adatta.",
+        "action": "Inizia",
+        "modalDescription": "Seleziona ciò che già conosci. Ti chiederemo solo le informazioni di compatibilità mancanti."
       },
       "contactService": {
-        "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "modalTitle": "Contatta l’assistenza via e-mail o chat",
+        "title": "Assistenza via e-mail",
+        "description": "Invia le specifiche o le tue domande via e-mail.",
+        "action": "Inizia"
       }
     },
     "help": {
@@ -1715,8 +1707,6 @@
     "openTool": "Apri strumento",
     "schwalbeTireSelectorLabel": "Selettore di pneumatici Schwalbe",
     "schwalbeTireSelectorDescription": "Cerca e filtra il catalogo pneumatici Schwalbe per modello e misura, con spiegazioni su costruzione e specifiche.",
-    "brandWheelsetSpokeSpecsLabel": "Specifiche di raggi e nippli delle ruote",
-    "brandWheelsetSpokeSpecsDescription": "Filtra per marca o cerca un modello di ruota per consultare lunghezze dei raggi, incroci e specifiche dei nippli, con note sui kit di riparazione.",
     "spokeLengthCalculatorLabel": "Calcolatore della lunghezza dei raggi",
     "spokeLengthCalculatorDescription": "Calcola la lunghezza dei raggi anteriori e posteriori con la procedura completa per cerchio, mozzo, incroci, correzioni e nippli, con indicazioni sulle misure e sui risultati.",
     "spokeLacingTopologySimulatorLabel": "Simulatore degli schemi di raggiatura",
@@ -1788,11 +1778,6 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
-    },
-    "modes": {
-      "label": "Metodo di ricerca",
-      "questionnaire": "Per requisiti",
-      "bikeModel": "Per modello bici"
     },
     "optionHelp": {
       "trigger": "Visualizza i dettagli di {option}"

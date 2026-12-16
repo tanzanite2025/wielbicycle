@@ -39,10 +39,5 @@
     "pagination": "Wheelset product result pages",
     "previousPage": "Previous page",
     "nextPage": "Next page"
-  },
-  "modes": {
-    "label": "Match method",
-    "questionnaire": "By requirements",
-    "bikeModel": "By bike model"
   }
 }

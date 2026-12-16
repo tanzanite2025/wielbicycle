@@ -13,6 +13,13 @@ for (const portName of requiredPortNames) {
   assert.ok(Number.isInteger(port) && port > 0 && port <= 65535, `Invalid local development port: ${portName}`)
 }
 
+for (const portName of requiredPortNames) {
+  assert.ok(
+    portConfiguration[portName] >= 23440 && portConfiguration[portName] <= 23447,
+    `Local development service port ${portName} must use the project port range 23440-23447`,
+  )
+}
+
 assert.equal(
   new Set(requiredPortNames.map(portName => portConfiguration[portName])).size,
   requiredPortNames.length,
@@ -100,12 +107,25 @@ for (const [relativePath, contents] of [
 }
 
 for (const composeOverride of [
-  'SERVER_BASE_URL=http://localhost:9200',
-  'STOREFRONT_BASE_URL=http://localhost:9100',
-  'CORS_ORIGINS=http://localhost:9100,http://127.0.0.1:9100,http://localhost:9200,http://127.0.0.1:9200',
+  'name: wielbicycle-dev',
+  'SERVER_BASE_URL=http://localhost:23441',
+  'STOREFRONT_BASE_URL=http://localhost:23440',
+  'CORS_ORIGINS=http://localhost:23440,http://127.0.0.1:23440,http://localhost:23441,http://127.0.0.1:23441',
+  '"${POSTGRES_HOST_PORT:-23444}:5432"',
+  '"${REDIS_HOST_PORT:-23445}:6379"',
+  '"${SITE_QUALITY_RUNNER_HOST_PORT:-23443}:8080"',
+  '"23441:9000"',
+  '"23440:3000"',
+  '"${ADMINER_HOST_PORT:-23446}:8080"',
+  '"${REDIS_COMMANDER_HOST_PORT:-23447}:8081"',
 ]) {
-  assert.ok(composeConfiguration.includes(composeOverride), `Docker Compose is missing its own port override ${composeOverride}`)
+  assert.ok(composeConfiguration.includes(composeOverride), `Docker Compose is missing expected development configuration ${composeOverride}`)
 }
+
+assert.ok(
+  !/^\s+container_name:/m.test(composeConfiguration),
+  'Local Docker Compose containers must use project-scoped names to allow copied projects to run side by side',
+)
 
 assert.ok(
   adminViteConfiguration.includes(`: { admin: ${portConfiguration.admin}, api: ${portConfiguration.api} }`),
@@ -124,6 +144,12 @@ assert.ok(
   readRepositoryFile('go-backend/scripts/dev-setup.sh').includes(`SERVER_PORT=:${portConfiguration.api}`),
   'Go development setup script has a stale API port',
 )
+for (const fragment of [
+  `DB_PORT=${portConfiguration.postgres}`,
+  `REDIS_PORT=${portConfiguration.redis}`,
+]) {
+  assert.ok(readRepositoryFile('go-backend/scripts/dev-setup.sh').includes(fragment), `Go development setup script is missing ${fragment}`)
+}
 assert.ok(
   readRepositoryFile('go-backend/scripts/dev-setup.sh').includes(
     `CORS_ORIGINS=http://localhost:${portConfiguration.storefront},http://127.0.0.1:${portConfiguration.storefront}`,
@@ -131,4 +157,4 @@ assert.ok(
   'Go development setup script has stale CORS origins or uses an unsupported environment key',
 )
 
-console.log('Local development port configuration is consistent across launchers and Go defaults.')
+console.log('Local development port configuration is consistent across launchers, Docker Compose, Go defaults, and API smoke checks.')

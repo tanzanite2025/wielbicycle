@@ -6,8 +6,6 @@
   "openTool": "Öppna verktyg",
   "schwalbeTireSelectorLabel": "Schwalbe-däckväljare",
   "schwalbeTireSelectorDescription": "Sök och filtrera Schwalbes däckkatalog efter modell och storlek, med förklaringar av konstruktion och specifikationer.",
-  "brandWheelsetSpokeSpecsLabel": "Specifikationer för ekrar och nipplar i hjulset",
-  "brandWheelsetSpokeSpecsDescription": "Filtrera efter märke eller sök efter hjulmodell för att hitta ekerlängder, ekermönster och nippelspecifikationer med information om reparationssatser.",
   "spokeLengthCalculatorLabel": "Ekerlängdskalkylator",
   "spokeLengthCalculatorDescription": "Beräkna ekerlängder för fram- och bakhjul med hela guiden för fälg, nav, ekermönster, korrigeringar och nipplar, inklusive mätningsråd och resultatförklaringar.",
   "spokeLacingTopologySimulatorLabel": "Simulator för ekringsmönster",

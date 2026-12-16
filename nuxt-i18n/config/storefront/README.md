@@ -131,7 +131,6 @@ Nuxt SSR 页面在高流量时会消耗 Node.js CPU。指南页、政策页等�
 - `/resources/membershipandpoints/**`
 - `/resources/workbench`
 - `/tools/schwalbe-tire-selector`
-- `/tools/brand-wheelset-spoke-specs`
 - `/tools/spoke-length-calculator`
 - `/tools/dynamic-tire-pressure-calculator`
 - `/tools/freehub-cassette-fitment-engine`

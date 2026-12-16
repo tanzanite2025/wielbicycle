@@ -14,7 +14,7 @@ func (s *ProductService) validateDedicatedCarbonSpokeCreation(input ProductCreat
 	if err := product.ValidateCarbonSpokeProductSpecification(input.CarbonSpokeSpecification); err != nil {
 		return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 	}
-	if input.ParentID != nil || input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 {
+	if input.ParentID != nil || input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 {
 		return fmt.Errorf("%w: carbon spoke products use dedicated specifications and the product translation workflow", ErrProductSpecInvalid)
 	}
 	return nil
@@ -24,7 +24,7 @@ func (s *ProductService) validateDedicatedCarbonSpokeUpdate(existing *product.Pr
 	if existing.ProductType != product.ProductTypeCarbonSpoke {
 		return nil
 	}
-	if input.UpdateParentID || (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 {
+	if input.UpdateParentID || (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 {
 		return fmt.Errorf("%w: carbon spoke products use dedicated specifications and the product translation workflow", ErrProductSpecInvalid)
 	}
 	if !input.UpdateCarbonSpokeSpecification {

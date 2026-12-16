@@ -55,10 +55,14 @@ func StorefrontCookieNames() CookieNames {
 }
 
 func AdminCookieNames() CookieNames {
+	return AdminCookieNamesWithPrefix("")
+}
+
+func AdminCookieNamesWithPrefix(prefix string) CookieNames {
 	return CookieNames{
-		AuthToken:    AdminAuthTokenCookie,
-		RefreshToken: AdminRefreshTokenCookie,
-		CSRFToken:    AdminCSRFTokenCookie,
+		AuthToken:    prefix + AdminAuthTokenCookie,
+		RefreshToken: prefix + AdminRefreshTokenCookie,
+		CSRFToken:    prefix + AdminCSRFTokenCookie,
 	}
 }
 

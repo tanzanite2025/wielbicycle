@@ -4,7 +4,6 @@ export const defaultStorefrontProductCategoryImageBySlug: Readonly<Record<string
   'carbon-spokes': '/images/shop/product-categories/flagship-products/carbon-fiber-spokes.webp',
   tire: '/images/shop/product-categories/wheel-components/tires.webp',
   hub: '/images/shop/product-categories/wheel-components/hubs.webp',
-  'spoke-repair-kits': '/images/shop/product-categories/wheel-components/spoke-repair-kits.webp',
   spokes: '/images/shop/product-categories/wheel-components/stainless-steel-spokes.webp',
   'spoke-nipples': '/images/shop/product-categories/wheel-components/spoke-nipples.webp',
 }

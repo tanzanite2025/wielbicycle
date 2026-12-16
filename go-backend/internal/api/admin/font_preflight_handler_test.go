@@ -143,7 +143,7 @@ func TestFontPreflightStorefrontOriginUsesDevHostFallback(t *testing.T) {
 		},
 	})
 
-	require.Equal(t, "http://localhost:20240", origin)
+	require.Equal(t, "http://localhost:23440", origin)
 }
 
 func TestFontPreflightStorefrontOriginDoesNotUsePublicServerBaseInProduction(t *testing.T) {

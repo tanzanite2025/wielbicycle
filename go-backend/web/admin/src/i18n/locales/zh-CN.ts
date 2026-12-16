@@ -140,8 +140,6 @@ const zhCN = {
     'catalog-quick-buy': 'QUICK 选配流程',
     selection: '选型配置',
     'selection-quick-buy': 'QUICK 选配流程',
-    'selection-configuration-keys': 'Key 管理',
-    'selection-wheelset-fit-questionnaire': '轮组选型问卷',
     google: 'GOOGLE',
     'google-merchant': 'Google Merchant',
     seo: 'SEO',

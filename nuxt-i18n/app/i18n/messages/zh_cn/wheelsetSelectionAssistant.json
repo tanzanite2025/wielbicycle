@@ -39,10 +39,5 @@
     "pagination": "轮组商品结果分页",
     "previousPage": "上一页",
     "nextPage": "下一页"
-  },
-  "modes": {
-    "label": "匹配方式",
-    "questionnaire": "按需求筛选",
-    "bikeModel": "按车型筛选"
   }
 }

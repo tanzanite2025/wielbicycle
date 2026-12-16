@@ -6,7 +6,7 @@ import localeManifest from '../app/i18n/locales.manifest.ts'
 import { createHomePurchasePathSection } from '../app/utils/homePurchasePath.ts'
 
 const storefrontOrigin = process.env.HOMEPAGE_TRANSLATION_SSR_ORIGIN
-  || 'http://127.0.0.1:20240'
+  || 'http://127.0.0.1:23440'
 const homepageMessagesDirectory = path.resolve(process.cwd(), 'app/i18n/page-messages/home')
 const englishMessages = readHomepageMessages('en')
 

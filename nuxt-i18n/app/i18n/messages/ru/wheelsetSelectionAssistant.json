@@ -37,11 +37,6 @@
     "label": "Question cards",
     "goToQuestion": "Show question"
   },
-  "modes": {
-    "label": "Способ подбора",
-    "questionnaire": "По требованиям",
-    "bikeModel": "По модели велосипеда"
-  },
   "optionHelp": {
     "trigger": "Показать подробности о варианте «{option}»"
   }

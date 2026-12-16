@@ -1096,7 +1096,6 @@
     "wheelset": {
       "refineSearch": "Er zijn te veel modellen gevonden. Voeg meer van de merk- of modelnaam toe.",
       "noModelOptions": "Er is geen bijpassende combinatie van frame en vork gevonden.",
-      "missingBikeFrame": "Staat je fietsframe er niet bij?",
       "modelLabel": "Fietsmodel en modeljaar",
       "selectModel": "Selecteer een model",
       "scopeNotice": "Resultaten vergelijken alleen de vastgelegde voor- en achterwielmaten en asinterfaces. Remmen, bandenspeling en andere compatibiliteitseisen worden niet gecontroleerd.",
@@ -1173,7 +1172,6 @@
       "wheelset": "Vlaggenschipproducten",
       "wheelComponents": "Componenten en accessoires",
       "tire": "Banden",
-      "spokeRepairKits": "Spaakreparatiesets",
       "carbonRim": "Carbon velgen"
     },
     "securityNotice": "Alle pagina’s gebruiken HTTPS met SSL-versleuteling. Betalingen worden veilig verwerkt; kaartgegevens worden niet opgeslagen."
@@ -1185,6 +1183,9 @@
     },
     "mobilePrimaryNavigation": {
       "ariaLabel": "Mobiele hoofdnavigatie",
+      "back": "Terug naar categorieën",
+      "backToSection": "Terug naar {section}",
+      "openSubmenu": "Submenu openen",
       "previousCategories": "Vorige categorieën",
       "nextCategories": "Volgende categorieën",
       "sections": {
@@ -1432,15 +1433,6 @@
         "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
         "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
       },
-      "spokeRepairKit": {
-        "coverageEyebrow": "WHEELSET COVERAGE",
-        "coverageTitle": "Wheelset models covered by this repair kit",
-        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
-        "current": "Current",
-        "legacy": "Legacy",
-        "viewSpecs": "View spoke lengths",
-        "viewSpecsAria": "View exact spoke specifications for {model}"
-      },
       "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
     }
   },
@@ -1476,27 +1468,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Ik ken de specificaties van mijn fiets",
+        "description": "Kies nu de samengestelde artikelen.",
+        "action": "Starten"
       },
       "readyMatch": {
-        "title": "Match ready wheelsets",
-        "description": "Coming next."
+        "title": "Direct beschikbare wielsets vinden",
+        "description": "Binnenkort beschikbaar."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Kies hoe je wilt beginnen",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
-        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+        "title": "De specificaties van mijn fiets vinden",
+        "description": "Beantwoord enkele vragen om de juiste pasvorm te vinden.",
+        "action": "Starten",
+        "modalDescription": "Geef aan wat je al weet. We vragen alleen naar ontbrekende gegevens voor de juiste pasvorm."
       },
       "contactService": {
-        "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "modalTitle": "Neem via e-mail of chat contact op met support",
+        "title": "Support via e-mail",
+        "description": "Stuur je specificaties of vragen per e-mail.",
+        "action": "Starten"
       }
     },
     "help": {
@@ -1715,8 +1707,6 @@
     "openTool": "Gereedschap openen",
     "schwalbeTireSelectorLabel": "Schwalbe-bandenkiezer",
     "schwalbeTireSelectorDescription": "Doorzoek en filter de Schwalbe-bandencatalogus op model en maat, met uitleg over constructie en specificaties.",
-    "brandWheelsetSpokeSpecsLabel": "Specificaties van spaken en nippels voor wielen",
-    "brandWheelsetSpokeSpecsDescription": "Filter op merk of zoek een wielmodel om spaaklengtes, spaakpatronen en nippelspecificaties te vinden, met opmerkingen over reparatiesets.",
     "spokeLengthCalculatorLabel": "Spaaklengtecalculator",
     "spokeLengthCalculatorDescription": "Bereken de spaaklengtes voor het voor- en achterwiel met de volledige wizard voor velg, naaf, spaakpatroon, correcties en nippels, inclusief uitleg over metingen en resultaten.",
     "spokeLacingTopologySimulatorLabel": "Simulator voor spaakpatronen",
@@ -1788,11 +1778,6 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
-    },
-    "modes": {
-      "label": "Zoekmethode",
-      "questionnaire": "Op vereisten",
-      "bikeModel": "Op fietsmodel"
     },
     "optionHelp": {
       "trigger": "Details over {option} bekijken"

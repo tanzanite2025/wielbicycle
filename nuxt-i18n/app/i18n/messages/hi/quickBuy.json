@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "मुझे अपनी साइकिल के स्पेसिफ़िकेशन पता हैं",
+      "description": "अभी कॉन्फ़िगर किए गए सामान चुनें।",
+      "action": "शुरू करें"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "तैयार व्हीलसेट खोजें",
+      "description": "जल्द आ रहा है।"
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "शुरुआत करने का तरीका चुनें",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "अपनी साइकिल के स्पेसिफ़िकेशन जानें",
+      "description": "सही फिट के लिए कुछ सवालों के जवाब दें।",
+      "action": "शुरू करें",
+      "modalDescription": "जो जानकारी आपको पता है उसे चुनें। हम केवल फिट से जुड़ी छूटी हुई जानकारी पूछेंगे।"
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "ईमेल या चैट से सहायता टीम से संपर्क करें",
+      "title": "ईमेल सहायता",
+      "description": "अपने स्पेसिफ़िकेशन या सवाल ईमेल से भेजें।",
+      "action": "शुरू करें"
     }
   },
   "help": {

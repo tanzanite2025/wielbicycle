@@ -31,14 +31,6 @@
                   <h2 :id="modalTitleId" class="wheelset-selection-assistant-modal__title">
                     {{ titleLabel }}
                   </h2>
-                  <QuickBuyLocalizedHelpQuestionMarkDialog
-                    v-if="assistantHelp.content.value"
-                    :key="assistantHelp.content.value"
-                    :title="assistantHelp.title.value || t('quickBuy.help.title', 'Help')"
-                    :content="assistantHelp.content.value"
-                    :trigger-aria-label="assistantHelp.title.value || t('quickBuy.help.title', 'Help')"
-                    :close-label="t('common.close', 'Close')"
-                  />
                 </div>
                 <p v-if="descriptionLabel" class="wheelset-selection-assistant-modal__description">
                   {{ descriptionLabel }}
@@ -81,12 +73,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, useSlots, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useSlots, watch } from 'vue'
 import { useI18n } from '#imports'
-import QuickBuyLocalizedHelpQuestionMarkDialog from '~/components/quick-buy/QuickBuyLocalizedHelpQuestionMarkDialog.vue'
 import { createDialogStackId, useDialogStack } from '~/composables/useDialogStack'
-import { provideWheelsetSelectionAssistantHelp } from '~/composables/useWheelsetSelectionAssistantHelp'
-import { wheelsetSelectionAssistantQuestionPaginationKey } from '~/composables/useWheelsetSelectionAssistantQuestionPagination'
 import { useWheelsetSelectionAssistantModalState } from '~/composables/useWheelsetSelectionAssistantModalState'
 import type {
   WheelsetSelectionAssistantSource,
@@ -114,13 +103,9 @@ const slots = useSlots()
 const modalElement = ref<HTMLElement | null>(null)
 const modalTitleId = 'wheelset-selection-assistant-modal-title'
 const hasFooterSlot = computed(() => Boolean(slots.footer))
-const assistantHelp = provideWheelsetSelectionAssistantHelp()
 const assistantModalState = useWheelsetSelectionAssistantModalState()
 const dialogStack = useDialogStack()
 const dialogStackId = createDialogStackId('wheelset-selection-assistant-modal')
-const questionPaginationTotal = ref(0)
-const questionPaginationActiveIndex = ref(0)
-const questionPaginationReachableIndex = ref(0)
 let registeredOpenState = false
 let unregisterDialogStack: (() => void) | null = null
 
@@ -145,12 +130,6 @@ const descriptionLabel = computed(() => {
       : 'wheelsetSelectionAssistant.description',
     'Choose what you know now. We only ask for missing fit details.',
   )
-})
-
-provide(wheelsetSelectionAssistantQuestionPaginationKey, {
-  total: questionPaginationTotal,
-  activeIndex: questionPaginationActiveIndex,
-  reachableIndex: questionPaginationReachableIndex,
 })
 
 const handleClose = () => {

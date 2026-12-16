@@ -62,7 +62,6 @@ export const storefrontNoStorePagePaths = [
   // Catalog results depend on URL filters and API data. Do not reuse HTML
   // across searches or pagination while a query-aware cache is unavailable.
   '/tools/schwalbe-tire-selector',
-  '/tools/brand-wheelset-spoke-specs',
   '/resources/membershipandpoints/**',
   '/tools/spoke-length-calculator',
   '/tools/dynamic-tire-pressure-calculator',

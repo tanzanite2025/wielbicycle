@@ -24,7 +24,7 @@ assert.ok(!innerTubeGuideSource.includes("localePath('/guides/tireguides/tire-si
 
 const localeCodes = storefrontLocales.map(locale => locale.code)
 const routeRules = buildStorefrontRouteRules({
-  internalApiOrigin: 'http://localhost:9200',
+  internalApiOrigin: 'http://localhost:23441',
   localeCodes,
   defaultLocale: 'en',
 })

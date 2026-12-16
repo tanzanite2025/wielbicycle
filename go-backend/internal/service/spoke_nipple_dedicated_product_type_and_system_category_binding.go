@@ -23,8 +23,8 @@ func (s *ProductService) validateDedicatedSpokeNippleCreation(input ProductCreat
 	if err := product.ValidateSpokeNippleProductSpecification(input.SpokeNippleSpecification); err != nil {
 		return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 	}
-	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
-		return fmt.Errorf("%w: spoke nipples use their product-level specification, not templates, generic options, repair-kit models or manual translation parents", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || input.ParentID != nil {
+		return fmt.Errorf("%w: spoke nipples use their product-level specification, not templates, generic options or manual translation parents", ErrProductSpecInvalid)
 	}
 	if len(input.Variants) == 0 && strings.TrimSpace(input.Status) != "inactive" {
 		return fmt.Errorf("%w: a spoke nipple without sales variants must remain an inactive draft", ErrProductSpecInvalid)
@@ -43,8 +43,8 @@ func (s *ProductService) validateDedicatedSpokeNippleUpdate(existing *product.Pr
 		return nil
 	}
 
-	if (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateParentID {
-		return fmt.Errorf("%w: spoke nipple products cannot use templates, generic options, repair-kit models or manual translation parents", ErrProductSpecInvalid)
+	if (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || input.UpdateParentID {
+		return fmt.Errorf("%w: spoke nipple products cannot use templates, generic options or manual translation parents", ErrProductSpecInvalid)
 	}
 	if input.SpokeNippleSpecification != nil && !input.UpdateSpokeNippleSpecification {
 		return fmt.Errorf("%w: spoke nipple specification update marker is required", ErrProductSpecInvalid)

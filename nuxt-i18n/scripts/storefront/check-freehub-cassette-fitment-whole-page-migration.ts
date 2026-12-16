@@ -13,7 +13,7 @@ const migratedToolPath = '/tools/freehub-cassette-fitment-engine'
 const retiredGuidePath = '/guides/wheelset-buyers/choose-freehub'
 const localeCodes = storefrontLocales.map(locale => locale.code)
 const routeRules = buildStorefrontRouteRules({
-  internalApiOrigin: 'http://localhost:9200',
+  internalApiOrigin: 'http://localhost:23441',
   localeCodes,
   defaultLocale: 'en',
 })

@@ -15,8 +15,8 @@ func (s *ProductService) validateDedicatedWheelsetCreation(input ProductCreateIn
 	if err := product.ValidateWheelsetSpecification(input.WheelsetSpecification); err != nil {
 		return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 	}
-	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
-		return fmt.Errorf("%w: wheelset products use their dedicated product specification, not a generic template, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || input.ParentID != nil {
+		return fmt.Errorf("%w: wheelset products use their dedicated product specification, not a generic template or a manual translation parent", ErrProductSpecInvalid)
 	}
 	if err := s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeWheelset, input.Variants, nil); err != nil {
 		return err
@@ -29,8 +29,8 @@ func (s *ProductService) validateDedicatedWheelsetUpdate(existing *product.Produ
 		return nil
 	}
 
-	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateParentID {
-		return fmt.Errorf("%w: wheelset products use their dedicated product specification, not a generic template, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || input.UpdateParentID {
+		return fmt.Errorf("%w: wheelset products use their dedicated product specification, not a generic template or a manual translation parent", ErrProductSpecInvalid)
 	}
 	if input.WheelsetSpecification != nil && !input.UpdateWheelsetSpecification {
 		return fmt.Errorf("%w: wheelset specification update marker is required", ErrProductSpecInvalid)

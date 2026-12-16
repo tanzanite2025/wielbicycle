@@ -4,29 +4,45 @@
       {{ t('shopRootCollectionPageSeo.heading') }}
     </h1>
 
-    <section class="shop-page-search-panel rounded-xl tz-surface-card p-4 text-sm tz-text-secondary shadow-[8px_8px_22px_rgb(15_23_42_/_0.08)]">
-      <ShopProductQuickSearchForm
-        density="page"
-        show-filter-button
-        :initial-query="currentSearch?.query || ''"
-        :initial-price-range="currentSearch?.filters?.priceRange || defaultSearchPriceRange"
-        @submit="handleSearch"
-        @filter-click="openCategorySidebar"
-      />
+    <section class="shop-mobile-category-panel">
+      <div class="shop-mobile-category-panel__actions">
+        <button
+          type="button"
+          class="shop-mobile-category-panel__toggle"
+          :aria-expanded="mobileCategoryMenuOpen"
+          @click="mobileCategoryMenuOpen = !mobileCategoryMenuOpen"
+        >
+          <span class="shop-mobile-category-panel__toggle-label">
+            <Icon name="lucide:list-tree" aria-hidden="true" />
+            {{ t('sidebar.categories', 'Product Categories') }}
+          </span>
+          <Icon
+            name="lucide:chevron-down"
+            class="shop-mobile-category-panel__toggle-chevron"
+            :class="{ 'shop-mobile-category-panel__toggle-chevron--open': mobileCategoryMenuOpen }"
+            aria-hidden="true"
+          />
+        </button>
+        <button
+          type="button"
+          class="shop-mobile-category-panel__search-button"
+          @click="openGlobalProductSearch"
+        >
+          <Icon name="lucide:search" aria-hidden="true" />
+          <span>{{ t('sidebar.productSearch', 'Find products') }}</span>
+        </button>
+      </div>
+      <div v-if="mobileCategoryMenuOpen" class="shop-mobile-category-panel__menu">
+        <ShopCategoryVerticalMenu
+          :categories="categories"
+          :selected="selectedCategory"
+          :show-search-button="false"
+          :loading="categoriesLoading"
+          :error="categoriesError"
+          @select="handleMobileCategorySelect"
+        />
+      </div>
     </section>
-
-    <ShopCatalogFilterDrawer
-      :open="categorySidebarOpen"
-      :categories="categories"
-      :selected="selectedCategory"
-      :loading="categoriesLoading"
-      :error="categoriesError"
-      :initial-query="currentSearch?.query || ''"
-      :initial-price-range="currentSearch?.filters?.priceRange || defaultSearchPriceRange"
-      @close="closeCategorySidebar"
-      @search-submit="handleMobileSearch"
-      @category-select="onMobileCategorySelect"
-    />
 
     <section class="shop-catalog-layout">
       <!-- Desktop category rail: local component, no external dependency. -->
@@ -37,6 +53,7 @@
           :loading="categoriesLoading"
           :error="categoriesError"
           @select="onCategorySelect"
+          @open-search="openGlobalProductSearch"
         />
       </aside>
 
@@ -112,11 +129,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch, computed } from 'vue'
+import { ref, onMounted, watch, computed } from 'vue'
 import { useRoute, useRouter, useAsyncData, useHead, useI18n, useLocalePath } from '#imports'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
-import ShopProductQuickSearchForm from '~/components/shop/ShopProductQuickSearchForm.vue'
-import ShopCatalogFilterDrawer from '~/components/shop/ShopCatalogFilterDrawer.vue'
 import ShopCategoryVerticalMenu from '~/components/shop/ShopCategoryVerticalMenu.vue'
 import ShopProductDisplayCard from '~/components/shop/ShopProductDisplayCard.vue'
 import ShopCatalogProductRecommendations from '~/components/shop/ShopCatalogProductRecommendations.vue'
@@ -128,7 +143,6 @@ import { shopResultsCategoryFilterQueryKey } from '~/composables/useShopSearchNa
 import { useShopProducts } from '~/composables/useShopProducts'
 import { useStorefrontContext } from '~/composables/useStorefrontContext'
 import { defaultPriceRangeForCurrency, majorToMinor } from '~/utils/money'
-import { useOverlayBackStack } from '~/composables/useOverlayBackStack'
 import type { ShopProduct } from '~/composables/useShopProducts'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
@@ -155,9 +169,8 @@ const SHOP_PRODUCTS_PAGE_SIZE = 24
 const defaultSearchPriceRange = computed<[number, number]>(() => (
   defaultPriceRangeForCurrency(displayCurrency.value)
 ))
-const categorySidebarOpen = ref(false)
 const currentProductPage = ref(1)
-const overlayBackStack = useOverlayBackStack()
+const mobileCategoryMenuOpen = ref(false)
 
 // 商品心愿单
 const { addToWishlist } = useWishlist()
@@ -228,20 +241,10 @@ const replaceProductCategoryRoute = async (category: ProductCategory | null) => 
   return true
 }
 
-const openCategorySidebar = () => {
-  categorySidebarOpen.value = true
-  overlayBackStack.open('shop-category-sidebar', () => {
-    categorySidebarOpen.value = false
-  })
-}
-
-const closeCategorySidebar = () => {
-  void overlayBackStack.close('shop-category-sidebar')
-  categorySidebarOpen.value = false
-}
-
-const handleExternalCategorySidebarOpen = () => {
-  openCategorySidebar()
+const openGlobalProductSearch = () => {
+  if (typeof window === 'undefined') return
+  mobileCategoryMenuOpen.value = false
+  window.dispatchEvent(new CustomEvent('ui:open-global-product-search'))
 }
 
 const joinUniqueSearchParts = (parts: Array<string | null | undefined>) => {
@@ -301,6 +304,26 @@ const buildProductQueryParams = (payload?: ShopSearchPayload) => {
   return params
 }
 
+const firstRouteQueryValue = (value: unknown): string => (
+  Array.isArray(value) ? String(value[0] || '') : String(value || '')
+)
+
+const applyGlobalSearchPriceQuery = (params: Record<string, any>, routeQuery: Record<string, any>) => {
+  if (firstRouteQueryValue(routeQuery.global_search) !== '1') return
+
+  const currency = firstRouteQueryValue(routeQuery.currency).trim().toUpperCase()
+  const rawMinimum = Number(firstRouteQueryValue(routeQuery.price_min))
+  const rawMaximum = Number(firstRouteQueryValue(routeQuery.price_max))
+  if (/^[A-Z]{3}$/.test(currency) && Number.isFinite(rawMinimum) && Number.isFinite(rawMaximum)) {
+    const minimum = Math.max(0, Math.round(Math.min(rawMinimum, rawMaximum)))
+    const maximum = Math.max(0, Math.round(Math.max(rawMinimum, rawMaximum)))
+    params.price_min_minor = majorToMinor(minimum, currency)
+    params.price_max_minor = majorToMinor(maximum, currency)
+    params.price_currency = currency
+    params.currency = currency
+  }
+}
+
 const [{ data: asyncData, pending, error: asyncError, refresh }] = await Promise.all([
   useAsyncData(
     'shop-products',
@@ -309,6 +332,10 @@ const [{ data: asyncData, pending, error: asyncError, refresh }] = await Promise
       const routeQuery = { ...route.query }
       const categoryFilter = routeQuery[shopResultsCategoryFilterQueryKey]
       delete routeQuery[shopResultsCategoryFilterQueryKey]
+      applyGlobalSearchPriceQuery(params, routeQuery)
+      delete routeQuery.global_search
+      delete routeQuery.price_min
+      delete routeQuery.price_max
       delete routeQuery.currency
       Object.assign(params, routeQuery)
       if (!params.product_category && categoryFilter) {
@@ -432,11 +459,6 @@ const handleSearch = (payload: ShopSearchPayload) => {
   loadProducts(next)
 }
 
-const handleMobileSearch = (payload: ShopSearchPayload) => {
-  handleSearch(payload)
-  closeCategorySidebar()
-}
-
 const onCategorySelect = async (category: ProductCategory | null) => {
   const base: ShopSearchPayload =
     currentSearch.value || ({
@@ -457,6 +479,11 @@ const onCategorySelect = async (category: ProductCategory | null) => {
   }
 }
 
+const handleMobileCategorySelect = async (category: ProductCategory | null) => {
+  mobileCategoryMenuOpen.value = false
+  await onCategorySelect(category)
+}
+
 const goToProductPage = (page: number) => {
   const nextPage = Math.max(1, page)
   if (nextPage === productPagination.value.page && nextPage === currentProductPage.value) return
@@ -465,19 +492,7 @@ const goToProductPage = (page: number) => {
   loadProducts(currentSearch.value || undefined)
 }
 
-const onMobileCategorySelect = async (category: ProductCategory | null) => {
-  await onCategorySelect(category)
-  closeCategorySidebar()
-}
-
 onMounted(() => {
-  if (typeof window !== 'undefined') {
-    window.addEventListener(
-      'ui:product-category-sidebar-open',
-      handleExternalCategorySidebarOpen,
-    )
-  }
-
   const bootstrap = async () => {
     syncSelectedCategoryFromRoute()
     await loadCategories()
@@ -505,15 +520,6 @@ onMounted(() => {
   }
 
   void bootstrap()
-})
-
-onBeforeUnmount(() => {
-  if (typeof window !== 'undefined') {
-    window.removeEventListener(
-      'ui:product-category-sidebar-open',
-      handleExternalCategorySidebarOpen,
-    )
-  }
 })
 
 watch(pendingSearch, (payload) => {
@@ -544,6 +550,82 @@ const handleAddToWishlist = async (product: ShopProduct) => {
 
 .shop-page-product-collection-display-card {
   background-color: var(--tz-card-surface);
+}
+
+.shop-mobile-category-panel {
+  display: none;
+}
+
+.shop-mobile-category-panel__actions {
+  display: flex;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.shop-mobile-category-panel__toggle,
+.shop-mobile-category-panel__search-button {
+  display: flex;
+  min-width: 0;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex: 1 1 50%;
+  padding: 0.25rem 0.75rem;
+  font: inherit;
+  font-weight: 760;
+  cursor: pointer;
+}
+
+.shop-mobile-category-panel__toggle {
+  justify-content: space-between;
+  border: 1px solid var(--tz-border-strong, #cbd5e1);
+  border-radius: 0.75rem;
+  background: var(--tz-card-surface, #fff);
+  color: var(--tz-text-primary);
+  text-align: left;
+}
+
+.shop-mobile-category-panel__search-button {
+  border: 0;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+}
+
+.shop-mobile-category-panel__search-button :deep(svg) {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.shop-mobile-category-panel__toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shop-mobile-category-panel__toggle-label :deep(svg),
+.shop-mobile-category-panel__toggle-chevron {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.shop-mobile-category-panel__toggle-chevron {
+  transition: transform 160ms ease;
+}
+
+.shop-mobile-category-panel__toggle-chevron--open {
+  transform: rotate(180deg);
+}
+
+.shop-mobile-category-panel__menu {
+  margin-top: 0.55rem;
+  padding: 0.85rem;
+  border: 1px solid var(--tz-border-subtle, #e2e8f0);
+  border-radius: 0.85rem;
+  background: var(--tz-card-surface, #fff);
 }
 
 .shop-catalog-layout {
@@ -638,8 +720,8 @@ const handleAddToWishlist = async (product: ShopProduct) => {
     padding-inline: 0;
   }
 
-  .shop-page-search-panel :deep(.shop-price-range) {
-    display: none;
+  .shop-mobile-category-panel {
+    display: block;
   }
 
   .shop-catalog-layout {

@@ -37,11 +37,6 @@
     "label": "Question cards",
     "goToQuestion": "Show question"
   },
-  "modes": {
-    "label": "Abgleichmethode",
-    "questionnaire": "Nach Anforderungen",
-    "bikeModel": "Nach Fahrradmodell"
-  },
   "optionHelp": {
     "trigger": "Details zu {option} anzeigen"
   }

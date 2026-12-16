@@ -11,10 +11,10 @@ import (
 	"github.com/lib/pq"
 )
 
-// Version 13 includes the dedicated carbon spoke category and binding.
-const productCatalogStandardWriteGuardVersion = 13
+// Version 14 retires the spoke repair-kit category from the protected set.
+const productCatalogStandardWriteGuardVersion = 14
 
-// These exact bodies come from migrations 432, 439, 440, 442, 444, 445, 465, 466, 475 and 478. Only surrounding
+// These exact bodies come from migrations 432, 439, 440, 442, 444, 445, 465, 466, 475, 478, and 513. Only surrounding
 // whitespace and CRLF line endings are normalized; names alone never approve a function body.
 const productCatalogSystemCategoryIdentityProtectionFunctionBody = `DECLARE
     protected_system_category_slugs CONSTANT TEXT[] := ARRAY[
@@ -22,7 +22,6 @@ const productCatalogSystemCategoryIdentityProtectionFunctionBody = `DECLARE
         'wheel-components',
         'carbon-rim',
         'tire',
-        'spoke-repair-kits',
         'spokes',
         'spoke-nipples',
         'carbon-spokes',
@@ -42,8 +41,8 @@ BEGIN
         RETURN OLD;
     END IF;
 
-    IF NEW.slug = ANY(protected_system_category_slugs) AND NOT NEW.is_enabled THEN
-        RAISE EXCEPTION 'System product category % must remain enabled', NEW.slug USING ERRCODE = '23514';
+    IF LOWER(BTRIM(NEW.slug)) = 'spoke-repair-kits' THEN
+        RAISE EXCEPTION 'Product category % has been removed', NEW.slug USING ERRCODE = '23514';
     END IF;
 
     RETURN NEW;
@@ -55,7 +54,6 @@ const productCatalogSystemCategoryPathValidationFunctionBody = `DECLARE
         'wheel-components',
         'carbon-rim',
         'tire',
-        'spoke-repair-kits',
         'spokes',
         'spoke-nipples',
         'carbon-spokes',
@@ -69,7 +67,6 @@ BEGIN
             category.id AS ancestor_id,
             category.parent_id AS ancestor_parent_id,
             category.depth AS ancestor_depth,
-            category.is_enabled AS ancestor_enabled,
             ARRAY[category.id] AS ancestor_ids,
             1 AS path_length,
             TRUE AS edges_valid
@@ -83,7 +80,6 @@ BEGIN
             parent.id,
             parent.parent_id,
             parent.depth,
-            parent.is_enabled,
             path.ancestor_ids || parent.id,
             path.path_length + 1,
             path.edges_valid AND path.ancestor_depth = parent.depth + 1
@@ -95,8 +91,7 @@ BEGIN
         SELECT category_id
         FROM system_category_paths
         GROUP BY category_id
-        HAVING BOOL_AND(ancestor_enabled)
-           AND BOOL_AND(edges_valid)
+        HAVING BOOL_AND(edges_valid)
            AND BOOL_OR(ancestor_parent_id IS NULL AND ancestor_depth = 1 AND path_length BETWEEN 1 AND 5)
     )
     SELECT category.slug INTO invalid_system_category_slug
@@ -107,7 +102,7 @@ BEGIN
     LIMIT 1;
 
     IF invalid_system_category_slug IS NOT NULL THEN
-        RAISE EXCEPTION 'System product category % must remain on a complete enabled category path no deeper than five levels', invalid_system_category_slug USING ERRCODE = '23514';
+        RAISE EXCEPTION 'System product category % must remain on a complete category path no deeper than five levels', invalid_system_category_slug USING ERRCODE = '23514';
     END IF;
 
     RETURN NULL;
@@ -480,7 +475,7 @@ func inspectProductCatalogRequiredDedicatedSystemCategoriesAndBindings(ctx conte
 	var identities productCatalogProtectedDedicatedSystemCategoryIdentities
 	if err := tx.QueryRowContext(ctx, `
 	WITH RECURSIVE required_system_categories(slug) AS (
-	    VALUES ('wheelset'), ('wheel-components'), ('carbon-rim'), ('tire'), ('spoke-repair-kits'),
+	    VALUES ('wheelset'), ('wheel-components'), ('carbon-rim'), ('tire'),
 	           ('spokes'), ('spoke-nipples'), ('carbon-spokes'), ('hub')
 	), system_category_paths AS (
 	    SELECT

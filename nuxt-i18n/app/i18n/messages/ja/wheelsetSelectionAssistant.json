@@ -37,11 +37,6 @@
     "label": "Question cards",
     "goToQuestion": "Show question"
   },
-  "modes": {
-    "label": "照合方法",
-    "questionnaire": "条件から探す",
-    "bikeModel": "自転車モデルから探す"
-  },
   "optionHelp": {
     "trigger": "{option}の詳細を表示"
   }

@@ -46,7 +46,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		Domain:   cfg.Cookie.Domain,
 		Path:     "/api/admin",
 		CSRFPath: "/",
-		Names:    securecookie.AdminCookieNames(),
+		Names:    securecookie.AdminCookieNamesWithPrefix(os.Getenv("ADMIN_COOKIE_NAME_PREFIX")),
 	}
 	authHandler := NewAuthHandler(authService, cookieOptions)
 	adminAccountHandler := NewAdminAccountHandler(services.AdminAccountMaintenance)
@@ -75,8 +75,6 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	spokeCatalogHandler := NewSpokeCatalogHandler(services.Spoke)
 	quickBuyHandler := NewQuickBuyHandler(services.QuickBuy)
 	selectionAssistantHandler := NewSelectionAssistantHandler(services.SelectionAssistant)
-	selectionConfigurationKeyHandler := NewSelectionConfigurationKeyHandler(services.SelectionConfigurationKey)
-	wheelsetFitQuestionnaireHandler := NewWheelsetFitQuestionnaireHandler(services.WheelsetFitQuestionnaire, services.Product)
 	mediaHandler := NewMediaHandler(services.Media)
 	mediaHandler.ConfigureAuditService(services.Audit)
 	mediaImageDimensionsHandler := NewMediaImageDimensionsHandler(service.NewMediaImageDimensionEngine(services.Media))
@@ -233,12 +231,12 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 
 	// 管理后台 API 路由组
 	admin := r.Group("/api/admin")
-	admin.Use(middleware.CSRFProtection(cfg.CORS.AllowedOrigins))
+	admin.Use(middleware.CSRFProtection(cfg.CORS.AllowedOrigins, cookieOptions.Names))
 	registerPublicAdminRoutes(admin, authHandler, googleMerchantHandler, opsConnectorHandler, socialOAuthHandler)
 
 	// 需要认证的路由
 	authenticated := admin.Group("")
-	authenticated.Use(middleware.AuthMiddleware(authService), middleware.RequireBackofficeAccess())
+	authenticated.Use(middleware.AuthMiddleware(authService, cookieOptions.Names), middleware.RequireBackofficeAccess())
 
 	storefrontGroup := authenticated.Group("/storefront")
 	storefrontGroup.Use(middleware.RequirePermission(auth.PermSettingsView))
@@ -273,8 +271,6 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		spokeCatalogHandler,
 		quickBuyHandler,
 		selectionAssistantHandler,
-		selectionConfigurationKeyHandler,
-		wheelsetFitQuestionnaireHandler,
 	)
 	registerProductRidingUseCatalogRoutes(authenticated, productRidingUseCatalogHandler)
 	registerBicycleAxleInterfaceStandardRoutes(authenticated, bicycleAxleInterfaceStandardHandler)
@@ -386,13 +382,13 @@ func fontPreflightStorefrontOrigin(cfg *config.Config) string {
 		return origin
 	}
 
-	// Local development may run the API on the host while Nuxt listens on 20240.
+	// Local development may run the API on the host while Nuxt listens on 23440.
 	// Containerized development supplies the service origin explicitly.
 	if cfg == nil || !strings.EqualFold(strings.TrimSpace(cfg.Server.Mode), gin.ReleaseMode) {
 		if origin := strings.TrimRight(strings.TrimSpace(os.Getenv("STOREFRONT_BASE_URL")), "/"); origin != "" {
 			return origin
 		}
-		return "http://localhost:20240"
+		return "http://localhost:23440"
 	}
 
 	// Production must use an internal storefront origin. The public edge

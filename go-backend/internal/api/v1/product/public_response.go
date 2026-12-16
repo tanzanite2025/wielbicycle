@@ -59,21 +59,8 @@ type PublicProduct struct {
 	Media                    []PublicProductMedia                           `json:"media,omitempty"`
 	SpecValues               []PublicProductSpecValue                       `json:"spec_values,omitempty"`
 	Variants                 []PublicProductVariant                         `json:"variants,omitempty"`
-	SpokeRepairKitModels     []PublicSpokeRepairKitModel                    `json:"spoke_repair_kit_models,omitempty"`
 	ReviewSummary            *PublicProductReviewSummary                    `json:"review_summary,omitempty"`
 	ShippingDetails          *PublicProductShippingDetails                  `json:"shipping_details,omitempty"`
-}
-
-// PublicSpokeRepairKitModel is the small product option contract exposed to
-// buyers. Catalog verification and source timestamps remain backend data.
-type PublicSpokeRepairKitModel struct {
-	ID                uint   `json:"id"`
-	BrandSlug         string `json:"brand_slug"`
-	BrandName         string `json:"brand_name"`
-	WheelsetModelSlug string `json:"wheelset_model_slug"`
-	WheelsetModelName string `json:"wheelset_model_name"`
-	LifecycleStatus   string `json:"lifecycle_status"`
-	SortOrder         int    `json:"sort_order"`
 }
 
 type PublicProductReviewSummary struct {
@@ -307,18 +294,6 @@ func PublicProductFromDomainWithLocaleAndRoutesAndRidingUseLabels(
 		specValues = publicCarbonRimSpecificationValuesWithRidingUseLabels(item.CarbonRimSpecification, locale, ridingUseLabels)
 	}
 
-	spokeRepairKitModels := make([]PublicSpokeRepairKitModel, 0, len(item.SpokeRepairKitModels))
-	for _, model := range item.SpokeRepairKitModels {
-		spokeRepairKitModels = append(spokeRepairKitModels, PublicSpokeRepairKitModel{
-			ID:                model.ID,
-			BrandSlug:         model.BrandSlug,
-			BrandName:         model.BrandName,
-			WheelsetModelSlug: model.WheelsetModelSlug,
-			WheelsetModelName: model.WheelsetModelName,
-			LifecycleStatus:   model.LifecycleStatus,
-			SortOrder:         model.SortOrder,
-		})
-	}
 	mpn, gtin := wheelsetStructuredDataProductIdentifiers(item)
 	var wheelsetSpecification *productdomain.WheelsetSpecification
 	var hubSpecification *productdomain.HubSpecification
@@ -378,7 +353,6 @@ func PublicProductFromDomainWithLocaleAndRoutesAndRidingUseLabels(
 		Media:                    media,
 		SpecValues:               specValues,
 		Variants:                 variants,
-		SpokeRepairKitModels:     spokeRepairKitModels,
 	}
 }
 

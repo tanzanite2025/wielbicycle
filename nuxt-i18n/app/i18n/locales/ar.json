@@ -1096,7 +1096,6 @@
     "wheelset": {
       "refineSearch": "تطابق عدد كبير من الطرز. أضف جزءًا من اسم العلامة أو الطراز.",
       "noModelOptions": "لم يتم العثور على إطار وشوكة متطابقين لطراز الدراجة.",
-      "missingBikeFrame": "لم تجد إطار دراجتك؟",
       "modelLabel": "طراز الدراجة وسنة الموديل",
       "selectModel": "اختر طرازًا",
       "scopeNotice": "تطابق النتائج تسميات حجم العجلة المسجلة وواجهات المحور الأمامية والخلفية فقط. لا يتم التحقق من الفرامل أو خلوص الإطار أو متطلبات التوافق الأخرى.",
@@ -1173,7 +1172,6 @@
       "wheelset": "المنتجات الرائدة",
       "wheelComponents": "المكونات والملحقات",
       "tire": "الإطارات",
-      "spokeRepairKits": "أطقم إصلاح أسلاك العجلات",
       "carbonRim": "جنوط الكربون"
     },
     "securityNotice": "تستخدم جميع الصفحات HTTPS مع تشفير SSL. تُعالج المدفوعات بأمان، ولا تُخزَّن بيانات البطاقات."
@@ -1185,6 +1183,9 @@
     },
     "mobilePrimaryNavigation": {
       "ariaLabel": "قائمة التنقل الرئيسية على الجوال",
+      "back": "العودة إلى الفئات",
+      "backToSection": "العودة إلى قسم {section}",
+      "openSubmenu": "فتح القائمة الفرعية",
       "previousCategories": "الفئات السابقة",
       "nextCategories": "الفئات التالية",
       "sections": {
@@ -1432,15 +1433,6 @@
         "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
         "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
       },
-      "spokeRepairKit": {
-        "coverageEyebrow": "WHEELSET COVERAGE",
-        "coverageTitle": "Wheelset models covered by this repair kit",
-        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
-        "current": "Current",
-        "legacy": "Legacy",
-        "viewSpecs": "View spoke lengths",
-        "viewSpecsAria": "View exact spoke specifications for {model}"
-      },
       "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
     }
   },
@@ -1476,27 +1468,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "أعرف مواصفات دراجتي",
+        "description": "اختر المنتجات المُعدّة الآن.",
+        "action": "ابدأ"
       },
       "readyMatch": {
-        "title": "Match ready wheelsets",
-        "description": "Coming next."
+        "title": "اعثر على عجلات جاهزة",
+        "description": "قريبًا."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "اختر طريقة البدء",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
-        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+        "title": "اعثر على مواصفات دراجتي",
+        "description": "أجب عن بعض أسئلة الملاءمة للعثور على المواصفات المناسبة.",
+        "action": "ابدأ",
+        "modalDescription": "اختر ما تعرفه الآن. سنسألك فقط عن معلومات الملاءمة الناقصة."
       },
       "contactService": {
-        "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "modalTitle": "تواصل مع الدعم عبر البريد الإلكتروني أو الدردشة",
+        "title": "الدعم عبر البريد الإلكتروني",
+        "description": "أرسل المواصفات أو أسئلتك عبر البريد الإلكتروني.",
+        "action": "ابدأ"
       }
     },
     "help": {
@@ -1715,8 +1707,6 @@
     "openTool": "فتح الأداة",
     "schwalbeTireSelectorLabel": "أداة اختيار إطارات Schwalbe",
     "schwalbeTireSelectorDescription": "ابحث في كتالوج إطارات Schwalbe وصفّه حسب الطراز والمقاس، مع شرح البنية والمواصفات.",
-    "brandWheelsetSpokeSpecsLabel": "مواصفات أسلاك العجلات وحلماتها",
-    "brandWheelsetSpokeSpecsDescription": "صفّ حسب العلامة التجارية أو ابحث عن طراز العجلة لمعرفة أطوال الأسلاك وأنماط التشبيك ومواصفات الحلمات، مع ملاحظات أطقم الإصلاح.",
     "spokeLengthCalculatorLabel": "حاسبة طول أسلاك العجلات",
     "spokeLengthCalculatorDescription": "احسب أطوال أسلاك العجلتين الأمامية والخلفية باستخدام خطوات كاملة للطوق والمحور ونمط التشبيك والتصحيحات والحلمات، مع إرشادات القياس وتفسير النتائج.",
     "spokeLacingTopologySimulatorLabel": "محاكي أنماط تشبيك أسلاك العجلات",
@@ -1788,11 +1778,6 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
-    },
-    "modes": {
-      "label": "طريقة المطابقة",
-      "questionnaire": "حسب المتطلبات",
-      "bikeModel": "حسب طراز الدراجة"
     },
     "optionHelp": {
       "trigger": "عرض تفاصيل {option}"

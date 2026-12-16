@@ -5,7 +5,6 @@ import ProductRatingCompact from '~/components/shop/ProductRatingCompact.vue'
 import ProductSharePopover from '~/components/shop/ProductSharePopover.vue'
 import { useCart } from '~/composables/useCart'
 import {
-  isSpokeRepairKitShopProduct,
   resolveShopProductImage,
   type ShopProduct,
   useShopProducts,
@@ -100,8 +99,7 @@ const handleShareDialogClose = () => {
 }
 
 const canAddToCart = computed(() => props.product.availability !== 'out_of_stock')
-const isSpokeRepairKit = computed(() => isSpokeRepairKitShopProduct(props.product))
-const showDirectAddToCartAction = computed(() => props.density === 'catalog' && !isSpokeRepairKit.value)
+const showDirectAddToCartAction = computed(() => props.density === 'catalog')
 
 const handleAddToCart = () => {
   if (!canAddToCart.value) return

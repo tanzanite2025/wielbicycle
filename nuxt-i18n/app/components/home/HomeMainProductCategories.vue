@@ -1,8 +1,8 @@
 <template>
   <section :id="sectionAnchorId" class="bg-transparent py-6 tz-text-primary lg:py-8">
     <div class="page-content-shell px-0 md:px-6">
-      <div class="home-main-product-categories__header">
-        <div class="home-main-product-categories__heading">
+      <div v-if="showEyebrow || showShopAllLink" class="home-main-product-categories__header">
+        <div v-if="showEyebrow" class="home-main-product-categories__heading">
           <span class="home-main-product-categories__eyebrow">
             <Icon name="lucide:star" class="h-3.5 w-3.5" aria-hidden="true" />
             {{ mainProductsCopy.eyebrow }}
@@ -18,6 +18,7 @@
         </div>
 
         <NuxtLink
+          v-if="showShopAllLink"
           :to="localePath('/shop')"
           class="home-main-product-categories__shop-all premium-button premium-button--active w-full justify-center sm:w-auto"
         >
@@ -189,13 +190,19 @@ const props = withDefaults(defineProps<{
   paginateCards?: boolean
   desktopFeaturedCardsPerPage?: number
   showHeading?: boolean
+  showEyebrow?: boolean
+  showShopAllLink?: boolean
 }>(), {
   sectionAnchorId: 'home-main-product-categories',
   desktopFeaturedCardsPerPage: 6,
   showHeading: true,
+  showEyebrow: true,
+  showShopAllLink: true,
 })
 
 const showHeading = computed(() => props.showHeading)
+const showEyebrow = computed(() => props.showEyebrow)
+const showShopAllLink = computed(() => props.showShopAllLink)
 
 const { t } = useI18n()
 const localePath = useLocalePath()

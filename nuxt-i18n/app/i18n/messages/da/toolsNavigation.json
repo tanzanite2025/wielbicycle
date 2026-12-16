@@ -6,8 +6,6 @@
   "openTool": "Åbn værktøj",
   "schwalbeTireSelectorLabel": "Schwalbe-dækvælger",
   "schwalbeTireSelectorDescription": "Søg og filtrer Schwalbes dækkatalog efter model og størrelse med forklaringer om konstruktion og specifikationer.",
-  "brandWheelsetSpokeSpecsLabel": "Specifikationer for eger og nipler i hjulsæt",
-  "brandWheelsetSpokeSpecsDescription": "Filtrer efter mærke eller søg efter hjulmodel for at finde egerlængder, opspændingsmønstre og nippelspecifikationer med noter om reparationssæt.",
   "spokeLengthCalculatorLabel": "Egerlængdeberegner",
   "spokeLengthCalculatorDescription": "Beregn egerlængder til for- og baghjul med hele guiden til fælg, nav, egermønster, korrektioner og nipler samt vejledning om målinger og resultater.",
   "spokeLacingTopologySimulatorLabel": "Simulator til egeropspændingsmønstre",

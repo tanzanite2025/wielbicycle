@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const storefrontUrl = process.env.STOREFRONT_URL || 'http://127.0.0.1:9100'
+const storefrontUrl = process.env.STOREFRONT_URL || 'http://127.0.0.1:23440'
 
 test('server-rendered topology options survive a failed duplicate hydration request', async ({ page }) => {
   const interceptedTopologyRequests: string[] = []

@@ -101,67 +101,6 @@ func TestProductServiceCreatesMultipleManualSKURowsWithoutSpecifications(t *test
 	}
 }
 
-func TestProductServiceKeepsSpokeRepairKitProductTypeOnDedicatedChain(t *testing.T) {
-	t.Skip("legacy test requires retired template input; dedicated spoke chain is covered by dedicated product tests")
-	db, productService := newTestProductService(t)
-	require.NoError(t, db.AutoMigrate(&product.SpokeRepairKitModel{}))
-
-	parent := seedProductCategoryForProductServiceTest(t, db, "Wheel Components", "wheel-components", nil)
-	repairKitCategory := seedProductCategoryForProductServiceTest(t, db, "Spoke Repair Kits", product.SpokeRepairKitProductCategorySlug, &parent.ID)
-	otherCategory := seedProductCategoryForProductServiceTest(t, db, "Other Components", "other-components", &parent.ID)
-
-	productRecord, err := productService.CreateAdminProduct(ProductCreateInput{
-		MerchantProductIdentifier:     "TEST-MERCHANT-PRODUCT",
-		ManufacturerProductIdentifier: "TEST-MANUFACTURER-PRODUCT",
-		ProductCategoryID:             &repairKitCategory.ID,
-		Name:                          "DT Swiss spoke repair kit",
-		Slug:                          "dt-swiss-spoke-repair-kit",
-		Status:                        "active",
-		Locale:                        "en",
-		SpokeRepairKitModelKeys:       []string{"dt-swiss:arc-1100-dicut-db-38"},
-		Variants: []ProductVariantInput{{
-			SKU:        "DT-REPAIR-KIT-001",
-			PriceMinor: 2500,
-			Stock:      4,
-			IsDefault:  true,
-			IsActive:   boolPtr(true),
-		}},
-	})
-	require.NoError(t, err)
-	require.NotNil(t, productRecord)
-
-	_, err = productService.UpdateAdminProduct(productRecord.ID, ProductUpdateInput{
-		ProductCategoryID:       &otherCategory.ID,
-		UpdateProductCategoryID: true,
-	})
-	require.ErrorIs(t, err, ErrSpokeRepairKitProductTypeImmutable)
-
-	template := seedGenericTemplateForProductSpecificationAndVariantRegression(t, db)
-	_, err = productService.UpdateAdminProduct(productRecord.ID, ProductUpdateInput{
-		ProductSpecificationTemplateID:       &template.ID,
-		UpdateProductSpecificationTemplateID: true,
-	})
-	require.ErrorIs(t, err, ErrSpokeRepairKitProductTypeImmutable)
-
-	_, err = productService.CreateAdminProduct(ProductCreateInput{
-		MerchantProductIdentifier:      "TEST-MERCHANT-PRODUCT",
-		ManufacturerProductIdentifier:  "TEST-MANUFACTURER-PRODUCT",
-		ProductSpecificationTemplateID: &template.ID,
-		ProductCategoryID:              &repairKitCategory.ID,
-		Name:                           "Invalid generic repair kit",
-		Slug:                           "invalid-generic-repair-kit",
-		Status:                         "active",
-		Locale:                         "en",
-		Variants: []ProductVariantInput{{
-			SKU:        "DT-REPAIR-KIT-INVALID",
-			PriceMinor: 2500,
-			IsDefault:  true,
-			IsActive:   boolPtr(true),
-		}},
-	})
-	require.ErrorIs(t, err, ErrSpokeRepairKitProductTypeImmutable)
-}
-
 func TestProductServiceCreatesIndependentSpokeProductFactsOnlyInSpokesCategory(t *testing.T) {
 	db, productService := newTestProductService(t)
 	parent := seedProductCategoryForProductServiceTest(t, db, "Wheel Components", SystemProductCategoryWheelComponentsSlug, nil)

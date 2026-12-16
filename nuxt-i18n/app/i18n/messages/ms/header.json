@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "Navigasi utama mudah alih",
+    "back": "Kembali ke kategori",
+    "backToSection": "Kembali ke {section}",
+    "openSubmenu": "Buka submenu",
     "previousCategories": "Kategori sebelumnya",
     "nextCategories": "Kategori seterusnya",
     "sections": {

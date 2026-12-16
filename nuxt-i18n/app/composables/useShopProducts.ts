@@ -53,7 +53,6 @@ export interface ShopProduct {
   productCategoryId?: number
   productCategorySlug?: string
   wheelsetSpecification?: import('~/types/productDetail').WheelsetProductSpecification
-  spokeRepairKitModelCount?: number
   brand?: ShopProductBrand | null
   productSpecificationTemplate?: ShopProductSpecificationTemplate | null
   reviewSummary?: ShopProductReviewSummary | null
@@ -538,9 +537,6 @@ export const normalizeShopProduct = (
   const productCategorySlug = String(
     item?.product_category?.slug || item?.category?.slug || item?.product_category_slug || '',
   ).trim().toLowerCase() || undefined
-  const spokeRepairKitModelCount = Array.isArray(item?.spoke_repair_kit_models)
-    ? item.spoke_repair_kit_models.length
-    : 0
   return {
     id,
     productId: id,
@@ -571,7 +567,6 @@ export const normalizeShopProduct = (
     ...(item?.wheelset_specification && typeof item.wheelset_specification === 'object'
       ? { wheelsetSpecification: item.wheelset_specification }
       : {}),
-    ...(spokeRepairKitModelCount > 0 ? { spokeRepairKitModelCount } : {}),
     brand: item?.brand?.name
       ? {
           id: toOptionalPositiveNumber(item.brand.id) || undefined,
@@ -585,14 +580,6 @@ export const normalizeShopProduct = (
     reviewSummary: normalizeReviewSummary(item?.review_summary, id),
     variants: variantsWithMedia,
   }
-}
-
-export const isSpokeRepairKitShopProduct = (
-  product: Pick<ShopProduct, 'productCategorySlug' | 'spokeRepairKitModelCount'> | null | undefined,
-): boolean => {
-  if (!product) return false
-  return product.productCategorySlug === 'spoke-repair-kits'
-    || Number(product.spokeRepairKitModelCount || 0) > 0
 }
 
 const extractProductItems = (response: any): any[] => {

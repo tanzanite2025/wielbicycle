@@ -1,5 +1,30 @@
 <template>
-  <nav v-if="sections.length" class="footer-menus" :aria-label="$t('footer.accessibility.navigation')">
+  <nav
+    v-if="sections.length"
+    class="footer-menus"
+    :class="{ 'footer-menus--mobile-navigation-drilldown': props.mobileNavigationDrilldown }"
+    :aria-label="$t('footer.accessibility.navigation')"
+  >
+    <template v-if="props.mobileNavigationDrilldown">
+      <template v-for="section in sections" :key="section.id">
+        <ul
+          v-if="section.links.length"
+          class="footer-menus__list footer-menus__mobile-navigation-links"
+        >
+          <FooterMenuNavigationItem
+            v-for="(item, itemIndex) in section.links"
+            :key="getFooterMenuNavigationItemKey(item, itemIndex)"
+            :item="item"
+            mobile-navigation-drilldown
+            :navigation-id="`${props.idPrefix || 'footer-menu'}-${section.id}-item-${itemIndex}`"
+            @navigate="emit('navigate')"
+            @open-submenu="emit('open-submenu', $event)"
+          />
+        </ul>
+      </template>
+    </template>
+
+    <template v-else>
     <div v-if="firstRowSections.length" class="footer-menus__first-row">
       <div class="footer-menus__grid">
         <section
@@ -109,6 +134,7 @@
         </ul>
       </section>
     </div>
+    </template>
   </nav>
 </template>
 
@@ -126,9 +152,11 @@ const props = defineProps<{
   waitForTranslations?: boolean
   idPrefix?: string
   hideSectionTitles?: boolean
+  mobileNavigationDrilldown?: boolean
 }>()
 const emit = defineEmits<{
   navigate: []
+  'open-submenu': [item: FooterNavigationItem]
 }>()
 
 const router = useRouter()
@@ -212,6 +240,19 @@ const sectionLinksId = (sectionId: string) => (
 <style scoped>
 .footer-menus {
   width: 100%;
+}
+
+.footer-menus--mobile-navigation-drilldown {
+  width: 100%;
+}
+
+.footer-menus__mobile-navigation-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 0.25rem 1rem;
+  list-style: none;
 }
 
 .footer-menus__first-row {

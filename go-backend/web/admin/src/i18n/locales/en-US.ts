@@ -150,8 +150,6 @@ const enUS = {
     'catalog-quick-buy': 'QUICK Configuration Flow',
     selection: 'Selection Configuration',
     'selection-quick-buy': 'QUICK Configuration Flow',
-    'selection-configuration-keys': 'Key Management',
-    'selection-wheelset-fit-questionnaire': 'Wheelset Fit Questionnaire',
     google: 'GOOGLE',
     'google-merchant': 'Google Merchant',
     analytics: 'Analytics',

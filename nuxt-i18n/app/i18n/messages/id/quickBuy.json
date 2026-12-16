@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "Saya tahu spesifikasi sepeda saya",
+      "description": "Pilih komponen yang sudah dikonfigurasi sekarang.",
+      "action": "Mulai"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "Temukan wheelset siap pakai",
+      "description": "Segera hadir."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "Pilih cara untuk memulai",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "Cari tahu spesifikasi sepeda saya",
+      "description": "Jawab beberapa pertanyaan untuk menemukan ukuran yang sesuai.",
+      "action": "Mulai",
+      "modalDescription": "Pilih informasi yang sudah Anda ketahui. Kami hanya akan menanyakan detail kecocokan yang belum ada."
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "Hubungi dukungan melalui email atau chat",
+      "title": "Dukungan melalui email",
+      "description": "Kirim spesifikasi atau pertanyaan melalui email.",
+      "action": "Mulai"
     }
   },
   "help": {

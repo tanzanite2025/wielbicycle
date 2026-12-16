@@ -75,7 +75,6 @@ export const storefrontRetiredPagePaths: readonly string[] = [
   '/technology/test-report/wheelset-assembly',
   '/technology/test-report/tension',
   '/guides/tireguides/schwalbe-tire-selector',
-  '/guides/spokeguides/brand-wheelset-spoke-specs',
   '/guides/spokeguides/spoke-length-calculator',
   '/guides/wheelset-buyers/wheelset-spoke-lacing-topology-and-geometry-reference',
   '/guides/wheelset-spoke-lacing-topology-and-geometry-reference',

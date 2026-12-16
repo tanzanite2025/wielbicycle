@@ -57,7 +57,7 @@ const isolatedShopRootRuntimeModules: Record<string, string> = {
 
 // Keep the real page, category loader/normalizer, category navigation, lazy
 // translations, canonical helper, and head manager. Supply only external APIs
-// and unrelated product, filter, recommendation, and feedback UI dependencies.
+// and unrelated product, recommendation, and feedback UI dependencies.
 const compilationServer = await createServer({
   root: frontendDirectory,
   configFile: false,
@@ -73,7 +73,7 @@ const compilationServer = await createServer({
             return `\0shop-root-test-${name}`
           }
         }
-        if (/\/(?:UserFeedbackThread|ShopProductQuickSearchForm|ShopCatalogFilterDrawer|ShopProductDisplayCard|ProductRecommendations)\.vue$/.test(normalizedSource)) {
+        if (/\/(?:UserFeedbackThread|ShopProductQuickSearchForm|ShopProductDisplayCard|ProductRecommendations)\.vue$/.test(normalizedSource)) {
           return '\0shop-root-test-unrelated-ui-component'
         }
       },
@@ -88,6 +88,7 @@ const compilationServer = await createServer({
         const additionalImport = normalizedModuleId.endsWith('/app/pages/shop/index.vue')
           ? "import { definePageMeta } from '#imports'"
           : normalizedModuleId.endsWith('/app/components/shop/ShopCategoryVerticalMenu.vue')
+            || normalizedModuleId.endsWith('/app/components/shop/ShopCategoryMenuBranch.vue')
             ? "import { useI18n } from '#imports'"
             : ''
         if (additionalImport) return source.replace('<script setup lang="ts">', `<script setup lang="ts">\n${additionalImport}`)

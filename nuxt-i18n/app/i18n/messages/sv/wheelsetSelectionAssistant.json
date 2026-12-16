@@ -37,11 +37,6 @@
     "label": "Question cards",
     "goToQuestion": "Show question"
   },
-  "modes": {
-    "label": "Sökmetod",
-    "questionnaire": "Efter krav",
-    "bikeModel": "Efter cykelmodell"
-  },
   "optionHelp": {
     "trigger": "Visa information om {option}"
   }

@@ -5,11 +5,6 @@ import (
 	"time"
 )
 
-// SpokeRepairKitProductCategorySlug is the durable product type marker used
-// by the repair-kit workflow. Keep this value in the product domain so the
-// admin, storefront, Quick Buy, and category services cannot drift apart.
-const SpokeRepairKitProductCategorySlug = "spoke-repair-kits"
-
 // CarbonRimProductCategorySlug identifies the system category owned by the
 // dedicated carbon rim workflow. Database IDs and translated labels may vary.
 const CarbonRimProductCategorySlug = "carbon-rim"

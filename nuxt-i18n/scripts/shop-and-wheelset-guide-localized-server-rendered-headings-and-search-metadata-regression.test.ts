@@ -4,8 +4,8 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5'
 import localeManifest from '../app/i18n/locales.manifest.ts'
 import { wheelsetBuyerTabs } from '../app/utils/pageSubNavigationData.ts'
 
-const storefrontOrigin = process.env.SHOP_AND_WHEELSET_GUIDE_SSR_ORIGIN || 'http://127.0.0.1:20240'
-const backendOrigin = process.env.SHOP_AND_WHEELSET_GUIDE_BACKEND_ORIGIN || 'http://127.0.0.1:20241'
+const storefrontOrigin = process.env.SHOP_AND_WHEELSET_GUIDE_SSR_ORIGIN || 'http://127.0.0.1:23440'
+const backendOrigin = process.env.SHOP_AND_WHEELSET_GUIDE_BACKEND_ORIGIN || 'http://127.0.0.1:23441'
 type ServerRenderedNode = DefaultTreeAdapterMap['node']
 type ServerRenderedElement = DefaultTreeAdapterMap['element']
 

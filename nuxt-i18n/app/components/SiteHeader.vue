@@ -501,7 +501,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, defineAsyncComponent, onBeforeUnmount, onServerPrefetch, nextTick, unref, watch, type ComponentPublicInstance } from 'vue'
+import { ref, computed, defineAsyncComponent, onMounted, onBeforeUnmount, onServerPrefetch, nextTick, unref, watch, type ComponentPublicInstance } from 'vue'
 import { useThrottleFn } from '@vueuse/core'
 import { useHead, useI18n, useLocalePath, useRequestHeaders, useRoute, useRouter, useState } from '#imports'
 import { useSiteSettings } from '~/composables/usePublicSettings'
@@ -865,6 +865,14 @@ const openHeaderWheelsetRimAndHubFilterDialog = () => {
 		closeHeaderWheelsetRimAndHubFilterState,
 	)
 }
+
+const handleOpenGlobalProductSearchEvent = () => {
+  openHeaderWheelsetRimAndHubFilterDialog()
+}
+
+onMounted(() => {
+  window.addEventListener('ui:open-global-product-search', handleOpenGlobalProductSearchEvent)
+})
 
 const handleHeaderWheelsetRimAndHubFilterSubmit = async (payload: ShopSearchPayload) => {
 	closeHeaderWheelsetRimAndHubFilterDialog('navigate')
@@ -2287,6 +2295,7 @@ onBeforeUnmount(() => {
 
   if (typeof window !== 'undefined') {
     window.removeEventListener('resize', syncHeaderViewportMode)
+    window.removeEventListener('ui:open-global-product-search', handleOpenGlobalProductSearchEvent)
     window.removeEventListener('resize', handleLanguageDropdownViewportChange)
     window.removeEventListener('scroll', handleLanguageDropdownViewportChange, true)
     window.removeEventListener('resize', throttledUpdateHeaderOffset)

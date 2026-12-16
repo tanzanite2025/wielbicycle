@@ -12,7 +12,6 @@ const requiredHomepageProductCategorySlugs = [
   'carbon-spokes',
   'tire',
   'hub',
-  'spoke-repair-kits',
   'spokes',
   'spoke-nipples',
 ].sort()

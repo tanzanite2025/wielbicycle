@@ -1,4 +1,4 @@
-name: commerce-platform-dev
+name: wielbicycle-dev
 
 networks:
   commerce-platform-network:
@@ -11,14 +11,13 @@ volumes:
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: commerce-platform-postgres
     environment:
       POSTGRES_USER: commerce_platform
       POSTGRES_PASSWORD: commerce_platform_password
       POSTGRES_DB: commerce_platform
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - "${POSTGRES_HOST_PORT:-9410}:5432"
+      - "${POSTGRES_HOST_PORT:-23444}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
@@ -32,9 +31,8 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: commerce-platform-redis
     ports:
-      - "${REDIS_HOST_PORT:-10662}:6379"
+      - "${REDIS_HOST_PORT:-23445}:6379"
     volumes:
       - redis-data:/data
     networks:
@@ -51,11 +49,10 @@ services:
     build:
       context: ./site-quality-runner
       dockerfile: Dockerfile
-    container_name: commerce-platform-site-quality-runner
     ports:
-      - "${SITE_QUALITY_RUNNER_HOST_PORT:-20243}:8080"
+      - "${SITE_QUALITY_RUNNER_HOST_PORT:-23443}:8080"
     environment:
-      - SITE_QUALITY_ALLOWED_ORIGIN=${SITE_QUALITY_ALLOWED_ORIGIN:-http://host.docker.internal:9199}
+      - SITE_QUALITY_ALLOWED_ORIGIN=${SITE_QUALITY_ALLOWED_ORIGIN:-http://host.docker.internal:23440}
       - SITE_QUALITY_RUNNER_TOKEN=dev-site-quality-runner-token-0123456789
       - SITE_QUALITY_RUNNER_ALLOW_PRIVATE_TARGETS=true
       - SITE_QUALITY_RUNNER_TIMEOUT_SECONDS=90
@@ -91,15 +88,15 @@ services:
     build:
       context: ./go-backend
       dockerfile: Dockerfile
-    container_name: commerce-platform-api
     ports:
-      - "9200:9000"
+      - "23441:9000"
     environment:
       - SERVER_MODE=debug
       - SERVER_PORT=:9000
-      - SERVER_BASE_URL=http://localhost:9200
-      - STOREFRONT_BASE_URL=http://localhost:9100
-      - CORS_ORIGINS=http://localhost:9100,http://127.0.0.1:9100,http://localhost:9200,http://127.0.0.1:9200
+      - SERVER_BASE_URL=http://localhost:23441
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - STOREFRONT_BASE_URL=http://localhost:23440
+      - CORS_ORIGINS=http://localhost:23440,http://127.0.0.1:23440,http://localhost:23441,http://127.0.0.1:23441
       - DB_HOST=postgres
       - DB_PORT=5432
       - DB_USERNAME=commerce_platform
@@ -113,10 +110,10 @@ services:
       - LOG_LEVEL=debug
       - STORAGE_TYPE=local
       - STORAGE_LOCAL_PATH=/app/uploads
-      - STORAGE_BASE_URL=http://localhost:9200
+      - STORAGE_BASE_URL=http://localhost:23441
       - SITE_LOGO_STORAGE_TYPE=local
       - SITE_LOGO_STORAGE_LOCAL_PATH=/app/site-logo-uploads
-      - SITE_LOGO_STORAGE_BASE_URL=http://localhost:9200
+      - SITE_LOGO_STORAGE_BASE_URL=http://localhost:23441
       - STOREFRONT_HTML_CACHE_PURGE_URL=http://frontend:3000/_internal/html-cache/purge
       - STOREFRONT_INTERNAL_ORIGIN=http://frontend:3000
       - STOREFRONT_HTML_CACHE_PURGE_TOKEN=dev-html-cache-purge-token
@@ -144,12 +141,12 @@ services:
       context: ./nuxt-i18n
       args:
         API_INTERNAL_ORIGIN: http://backend:9000
-    container_name: commerce-platform-frontend
     ports:
-      - "9100:3000"
+      - "23440:3000"
     environment:
       - API_BASE_URL=http://backend:9000
-      - NUXT_PUBLIC_API_BASE=http://localhost:9200
+      - NUXT_PUBLIC_API_BASE=http://localhost:23441
+      - NUXT_PUBLIC_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
       - NUXT_HTML_CACHE_DRIVER=redis
       - NUXT_HTML_CACHE_PREFIX=commerce-platform:storefront:html-cache:dev
       - NUXT_HTML_CACHE_REDIS_HOST=redis
@@ -170,9 +167,8 @@ services:
   # 可选: Adminer (数据库管理工具)
   adminer:
     image: adminer:latest
-    container_name: commerce-platform-adminer
     ports:
-      - "${ADMINER_HOST_PORT:-9600}:8080"
+      - "${ADMINER_HOST_PORT:-23446}:8080"
     environment:
       - ADMINER_DEFAULT_SERVER=postgres
     networks:
@@ -184,9 +180,8 @@ services:
   # 可选: Redis Commander (Redis管理工具)
   redis-commander:
     image: rediscommander/redis-commander:latest
-    container_name: commerce-platform-redis-commander
     ports:
-      - "${REDIS_COMMANDER_HOST_PORT:-9700}:8081"
+      - "${REDIS_COMMANDER_HOST_PORT:-23447}:8081"
     environment:
       - REDIS_HOSTS=local:redis:6379
     networks:

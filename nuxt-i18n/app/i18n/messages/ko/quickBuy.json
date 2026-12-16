@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "자전거 사양을 알고 있어요",
+      "description": "구성이 완료된 상품을 바로 선택하세요.",
+      "action": "시작"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "바로 구매 가능한 휠셋 찾기",
+      "description": "곧 제공됩니다."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "시작 방법 선택",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "내 자전거 사양 찾기",
+      "description": "몇 가지 질문에 답하고 적합한 사양을 확인하세요.",
+      "action": "시작",
+      "modalDescription": "알고 있는 항목을 선택하세요. 맞춤에 필요한 정보 중 누락된 항목만 질문합니다."
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "이메일 또는 채팅으로 고객 지원 문의",
+      "title": "이메일 고객 지원",
+      "description": "사양이나 궁금한 점을 이메일로 보내주세요.",
+      "action": "시작"
     }
   },
   "help": {

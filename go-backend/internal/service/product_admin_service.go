@@ -102,7 +102,6 @@ type ProductCreateInput struct {
 	VariantOptionValues            []ProductVariantOptionValueInput
 	Media                          []ProductMediaInput
 	OptionValueRelations           []ProductOptionValueRelationInput
-	SpokeRepairKitModelKeys        []string
 }
 
 type ProductUpdateInput struct {
@@ -173,8 +172,6 @@ type ProductUpdateInput struct {
 	UpdateMedia                          bool
 	OptionValueRelations                 []ProductOptionValueRelationInput
 	UpdateOptionValueRelations           bool
-	SpokeRepairKitModelKeys              []string
-	UpdateSpokeRepairKitModelKeys        bool
 }
 
 func (s *ProductService) ListAdmin(page, pageSize int, status, locale, search, featured, customsStatus, categoryID string) ([]product.Product, int64, error) {
@@ -277,18 +274,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 		return nil, err
 	}
 
-	// Resolve the product type before building generic specification values.
-	// A spoke repair-kit product has no generic specification template, so the
-	// dedicated type error must win even when the supplied template is missing
-	// required fields.
 	if err := s.validateAdminProductCategoryBinding(dedicatedProductTypeValue(input.ProductType), input.ProductCategoryID, nil); err != nil {
-		return nil, err
-	}
-	if err := s.validateSpokeRepairKitProductCreationType(input.ProductCategoryID, input.ProductSpecificationTemplateID); err != nil {
-		return nil, err
-	}
-	spokeRepairKitModels, err := s.buildSpokeRepairKitModels(input.ProductCategoryID, input.SpokeRepairKitModelKeys)
-	if err != nil {
 		return nil, err
 	}
 
@@ -413,9 +399,6 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 					return err
 				}
 			}
-			if err := tx.Product.ReplaceSpokeRepairKitModels(newProduct.ID, spokeRepairKitModels); err != nil {
-				return err
-			}
 			var err error
 			createdProduct, err = tx.Product.FindByID(newProduct.ID)
 			if err != nil {
@@ -446,7 +429,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 				return err
 			}
 		}
-		return txProduct.ReplaceSpokeRepairKitModels(newProduct.ID, spokeRepairKitModels)
+		return nil
 	}); err != nil {
 		return nil, err
 	}
@@ -472,9 +455,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		productRidingUseCodesFromUpdateInput(input),
 		productRidingUseCodesFromProduct(existingProduct),
 	); err != nil {
-		return nil, err
-	}
-	if err := s.validateSpokeRepairKitProductUpdateType(existingProduct, input); err != nil {
 		return nil, err
 	}
 	if err := s.rejectRetiredProductSpecificationTemplateUse(input.ProductSpecificationTemplateID, existingProduct.ProductSpecificationTemplateID); err != nil {
@@ -578,8 +558,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	previousProduct := *existingProduct
 	previousAfterSalesTemplateID := existingProduct.AfterSalesTemplateID
 	previousPackagingTemplateID := existingProduct.PackagingTemplateID
-	previousCategoryID := existingProduct.ProductCategoryID
-
 	if input.UpdateProductSpecificationTemplateID {
 		existingProduct.ProductSpecificationTemplateID = input.ProductSpecificationTemplateID
 	}
@@ -786,19 +764,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		}
 	}
 
-	updateSpokeRepairKitModels := input.UpdateSpokeRepairKitModelKeys || input.UpdateProductCategoryID
-	var spokeRepairKitModels []product.SpokeRepairKitModel
-	if updateSpokeRepairKitModels {
-		keys := input.SpokeRepairKitModelKeys
-		if !input.UpdateSpokeRepairKitModelKeys && input.UpdateProductCategoryID && previousCategoryID != nil && existingProduct.ProductCategoryID != nil && *previousCategoryID == *existingProduct.ProductCategoryID {
-			keys = spokeRepairKitModelKeys(existingProduct.SpokeRepairKitModels)
-		}
-		spokeRepairKitModels, err = s.buildSpokeRepairKitModels(existingProduct.ProductCategoryID, keys)
-		if err != nil {
-			return nil, err
-		}
-	}
-
 	if input.UpdateMerchantProductIdentifier {
 		existingProduct.MerchantProductIdentifier = ""
 		if input.MerchantProductIdentifier != nil {
@@ -847,11 +812,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 					if err := tx.Product.ReplaceSkuShippingTemplateBindings(existingProduct.ID, variants[index].ID, variants[index].ShippingTemplateIDs); err != nil {
 						return err
 					}
-				}
-			}
-			if updateSpokeRepairKitModels {
-				if err := tx.Product.ReplaceSpokeRepairKitModels(existingProduct.ID, spokeRepairKitModels); err != nil {
-					return err
 				}
 			}
 			var err error
@@ -916,11 +876,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 				if err := txProduct.ReplaceSkuShippingTemplateBindings(existingProduct.ID, variants[index].ID, variants[index].ShippingTemplateIDs); err != nil {
 					return err
 				}
-			}
-		}
-		if updateSpokeRepairKitModels {
-			if err := txProduct.ReplaceSpokeRepairKitModels(existingProduct.ID, spokeRepairKitModels); err != nil {
-				return err
 			}
 		}
 		if updatesSharedTranslationFacts {

@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "主导航",
+    "back": "返回大类",
+    "backToSection": "返回{section}",
+    "openSubmenu": "打开子菜单",
     "previousCategories": "上一组分类",
     "nextCategories": "下一组分类",
     "sections": {

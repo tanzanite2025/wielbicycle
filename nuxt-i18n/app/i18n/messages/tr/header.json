@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "Mobil ana gezinme menüsü",
+    "back": "Kategorilere dön",
+    "backToSection": "{section} bölümüne dön",
+    "openSubmenu": "Alt menüyü aç",
     "previousCategories": "Önceki kategoriler",
     "nextCategories": "Sonraki kategoriler",
     "sections": {

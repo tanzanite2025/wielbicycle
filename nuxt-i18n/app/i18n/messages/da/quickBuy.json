@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "Jeg kender cyklens specifikationer",
+      "description": "Vælg konfigurerede varer nu.",
+      "action": "Begynd"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "Find færdige hjulsæt",
+      "description": "Kommer snart."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "Vælg, hvordan du vil starte",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "Find specifikationerne for min cykel",
+      "description": "Besvar nogle spørgsmål for at finde den rette pasform.",
+      "action": "Begynd",
+      "modalDescription": "Vælg det, du allerede ved. Vi spørger kun efter manglende oplysninger om pasformen."
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "Kontakt support via e-mail eller chat",
+      "title": "Support via e-mail",
+      "description": "Send specifikationer eller spørgsmål via e-mail.",
+      "action": "Begynd"
     }
   },
   "help": {

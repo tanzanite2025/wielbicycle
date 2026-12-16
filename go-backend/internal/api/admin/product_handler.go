@@ -246,7 +246,6 @@ func (h *ProductHandler) CreateProduct(c *gin.Context) {
 		Featured:                       req.Featured,
 		Variants:                       normalizeVariantRequests(req.Variants),
 		Media:                          normalizeMediaRequests(req.Media),
-		SpokeRepairKitModelKeys:        normalizeSpokeRepairKitModelKeys(req.SpokeRepairKitModelKeys),
 	})
 	if err != nil {
 		respondProductServiceError(c, err, "Failed to create product")
@@ -317,7 +316,6 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 	_, updateFulfillmentMode := raw["fulfillment_mode"]
 	_, updateVariants := raw["variants"]
 	_, updateMedia := raw["media"]
-	_, updateSpokeRepairKitModelKeys := raw["spoke_repair_kit_model_keys"]
 
 	updatedProduct, err := h.productService.UpdateAdminProduct(uint(id), service.ProductUpdateInput{
 		MerchantProductIdentifier:           req.MerchantProductIdentifier,
@@ -379,8 +377,6 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 		UpdateVariants:                       updateVariants,
 		Media:                                normalizeMediaRequests(req.Media),
 		UpdateMedia:                          updateMedia,
-		SpokeRepairKitModelKeys:              normalizeSpokeRepairKitModelKeys(req.SpokeRepairKitModelKeys),
-		UpdateSpokeRepairKitModelKeys:        updateSpokeRepairKitModelKeys,
 	})
 	if err != nil {
 		respondProductServiceError(c, err, "Failed to update product")

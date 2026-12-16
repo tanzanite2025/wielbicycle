@@ -280,62 +280,6 @@ func seedDedicatedWheelsetFilterProduct(t *testing.T, db *gorm.DB, name, slug, r
 	return item
 }
 
-func TestListQuickBuyCandidatesExcludesSpokeRepairKitProducts(t *testing.T) {
-	db := newProductQueryTestDB(t)
-	repo := NewProductRepository(db)
-	require.NoError(t, db.AutoMigrate(&product.ProductCategory{}))
-
-	category := product.ProductCategory{
-		Name:      "Spoke Repair Kits",
-		Slug:      product.SpokeRepairKitProductCategorySlug,
-		Depth:     2,
-		IsEnabled: true,
-	}
-	require.NoError(t, db.Create(&category).Error)
-
-	repairKit := product.Product{
-		Name:              "Repair Kit",
-		Slug:              "repair-kit",
-		Status:            "active",
-		Locale:            "en",
-		ProductCategoryID: &category.ID,
-	}
-	require.NoError(t, db.Create(&repairKit).Error)
-	require.NoError(t, db.Create(&product.ProductVariant{
-		ProductID:  repairKit.ID,
-		SKU:        "REPAIR-KIT-VAR",
-		IsActive:   true,
-		IsDefault:  true,
-		Stock:      10,
-		PriceMinor: 1000,
-	}).Error)
-
-	regular := product.Product{
-		Name:   "Regular Product",
-		Slug:   "regular-product",
-		Status: "active",
-		Locale: "en",
-	}
-	require.NoError(t, db.Create(&regular).Error)
-	require.NoError(t, db.Create(&product.ProductVariant{
-		ProductID:  regular.ID,
-		SKU:        "REGULAR-VAR",
-		IsActive:   true,
-		IsDefault:  true,
-		Stock:      10,
-		PriceMinor: 1000,
-	}).Error)
-
-	results, total, err := repo.ListQuickBuyCandidates(ProductQuickBuyCandidateQuery{
-		Locale: "en",
-		Offset: 0,
-		Limit:  10,
-	})
-	require.NoError(t, err)
-	require.Equal(t, int64(1), total)
-	requireProductIDs(t, results, regular.ID)
-}
-
 func newProductQueryTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
 

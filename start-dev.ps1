@@ -425,6 +425,35 @@ if ($StopOnly) {
   exit 0
 }
 
+function Get-RootGoogleOAuthWebClientIdentifier {
+  $credentialFiles = @(Get-ChildItem -LiteralPath $Root -Filter 'client_secret_*.apps.googleusercontent.com.json' -File)
+  if ($credentialFiles.Count -eq 0) {
+    return $null
+  }
+  if ($credentialFiles.Count -gt 1) {
+    throw 'Place only one Google OAuth web-client JSON file in the repository root.'
+  }
+
+  try {
+    $credential = Get-Content -LiteralPath $credentialFiles[0].FullName -Raw | ConvertFrom-Json
+  } catch {
+    throw 'The Google OAuth web-client JSON file in the repository root is invalid.'
+  }
+
+  $clientIdentifier = [string]$credential.web.client_id
+  if ([string]::IsNullOrWhiteSpace($clientIdentifier)) {
+    throw 'The Google OAuth web-client JSON file must contain web.client_id.'
+  }
+
+  return $clientIdentifier
+}
+
+$googleOAuthWebClientIdentifier = Get-RootGoogleOAuthWebClientIdentifier
+if (-not [string]::IsNullOrWhiteSpace($googleOAuthWebClientIdentifier)) {
+  $env:GOOGLE_CLIENT_ID = $googleOAuthWebClientIdentifier
+  $env:NUXT_PUBLIC_GOOGLE_CLIENT_ID = $googleOAuthWebClientIdentifier
+}
+
 $localDevelopmentMediaAccessEnvironment = Get-ValidatedLocalDevelopmentHistoricalAttachmentAccessEnvironment $LocalMediaAccessConfigurationPath
 if ($ValidateLocalMediaAccessConfiguration) {
   [ordered]@{
@@ -464,6 +493,28 @@ Write-Section 'Cleaning app ports'
 foreach ($port in $AppPorts) {
   Stop-ListenersOnPort $port
 }
+
+$configuredMaintenancePort = [Environment]::GetEnvironmentVariable('LOCAL_BACKUP_MAINTENANCE_PORT', 'Process')
+if (![string]::IsNullOrWhiteSpace($configuredMaintenancePort)) {
+  $backupMaintenancePort = 0
+  if (![int]::TryParse($configuredMaintenancePort, [ref]$backupMaintenancePort) -or $backupMaintenancePort -lt 1 -or $backupMaintenancePort -gt 65535) {
+    throw 'LOCAL_BACKUP_MAINTENANCE_PORT must be a valid TCP port between 1 and 65535.'
+  }
+  if (Get-NetTCPConnection -LocalPort $backupMaintenancePort -State Listen -ErrorAction SilentlyContinue) {
+    throw "Port $backupMaintenancePort is already in use; choose an available LOCAL_BACKUP_MAINTENANCE_PORT."
+  }
+} else {
+  $backupMaintenancePort = 19090
+  while ((Get-NetTCPConnection -LocalPort $backupMaintenancePort -State Listen -ErrorAction SilentlyContinue) -and $backupMaintenancePort -lt 19190) {
+    $backupMaintenancePort++
+  }
+  if (Get-NetTCPConnection -LocalPort $backupMaintenancePort -State Listen -ErrorAction SilentlyContinue) {
+    throw 'No available local module backup port was found between 19090 and 19190.'
+  }
+}
+$env:LOCAL_BACKUP_MAINTENANCE_PORT = [string]$backupMaintenancePort
+$env:VITE_LOCAL_BACKUP_MAINTENANCE_ORIGIN = "http://127.0.0.1:$backupMaintenancePort"
+Write-Host "  Backup Console  : http://127.0.0.1:$backupMaintenancePort/local-backup-maintenance/" -ForegroundColor White
 
 Write-Section 'Starting PostgreSQL / Redis / Site Quality runner'
 $env:SITE_QUALITY_ALLOWED_ORIGIN = "http://host.docker.internal:$($Ports.Storefront)"
@@ -510,6 +561,7 @@ $corsOrigins = @(
 $backendCommand = @"
 `$env:SERVER_PORT=':$($Ports.Api)'
 `$env:SERVER_BASE_URL='http://localhost:$($Ports.Api)'
+`$env:ADMIN_COOKIE_NAME_PREFIX='wielbicycle_'
 `$env:DB_HOST='localhost'
 `$env:DB_PORT='$($Ports.Postgres)'
 `$env:DB_USERNAME='commerce_platform'
@@ -572,6 +624,7 @@ $adminCommand = @"
 `$env:VITE_API_BASE_URL=''
 `$env:VITE_API_ORIGIN='http://localhost:$($Ports.Api)'
 `$env:VITE_PORT='$($Ports.Admin)'
+`$env:VITE_ADMIN_COOKIE_PREFIX='wielbicycle_'
 npm run dev
 "@
 $adminProcess = Start-DevProcess -Name 'Admin Console' -WorkingDirectory (Join-Path $Root 'go-backend/web/admin') -Command $adminCommand -LogName 'admin'

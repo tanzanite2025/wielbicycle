@@ -639,6 +639,9 @@ func normalizeProductCategoryInput(input ProductCategoryInput) (*product.Product
 	if len(name) > 120 || len(slug) > 120 || !productCategorySlugPattern.MatchString(slug) {
 		return nil, fmt.Errorf("%w: slug must use lowercase letters, numbers, dashes, or underscores", ErrProductCategoryInvalid)
 	}
+	if slug == "spoke-repair-kits" {
+		return nil, fmt.Errorf("%w: %s", ErrProductCategorySystemProtected, slug)
+	}
 	if input.ParentID != nil && *input.ParentID == 0 {
 		input.ParentID = nil
 	}

@@ -112,6 +112,61 @@
                   {{ t('sidebar.productFinder.directSearch', 'Search directly') }}
                 </button>
               </form>
+              <div
+                class="header-wheelset-rim-and-hub-filter-price-row"
+                :aria-label="`${t('filter.price', 'Price')} (${displayCurrency})`"
+              >
+                <span class="header-wheelset-rim-and-hub-filter-price-label">
+                  <span>{{ t('filter.price', 'Price') }}</span>
+                  <strong>{{ displayCurrency }}</strong>
+                </span>
+                <label class="header-wheelset-rim-and-hub-filter-price-input">
+                  <span class="sr-only">{{ t('filter.from', 'From') }}</span>
+                  <input
+                    v-model.number="priceMinimumInput"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    aria-label="Minimum price"
+                    @change="normalizePriceInputs"
+                  >
+                </label>
+                <div class="header-wheelset-rim-and-hub-filter-price-slider" :style="globalPriceTrackStyle">
+                  <input
+                    class="header-wheelset-rim-and-hub-filter-price-slider-input"
+                    type="range"
+                    min="0"
+                    :max="priceSliderMaximum"
+                    :step="priceRangeStep"
+                    :value="priceMinimumSlider"
+                    aria-label="Minimum price slider"
+                    @input="updateMinimumPriceFromSliderEvent"
+                  >
+                  <input
+                    class="header-wheelset-rim-and-hub-filter-price-slider-input"
+                    type="range"
+                    min="0"
+                    :max="priceSliderMaximum"
+                    :step="priceRangeStep"
+                    :value="priceMaximumSlider"
+                    aria-label="Maximum price slider"
+                    @input="updateMaximumPriceFromSliderEvent"
+                  >
+                </div>
+                <label class="header-wheelset-rim-and-hub-filter-price-input">
+                  <span class="sr-only">{{ t('filter.to', 'To') }}</span>
+                  <input
+                    v-model.number="priceMaximumInput"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    aria-label="Maximum price"
+                    @change="normalizePriceInputs"
+                  >
+                </label>
+              </div>
               <div class="header-wheelset-rim-and-hub-filter-keywords" role="group" :aria-label="t('sidebar.quickSearch', 'Quick Search')">
                 <button
                   v-for="keyword in popularProductSearchKeywords"
@@ -245,13 +300,14 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { navigateTo, useI18n, useLocalePath, useRoute } from '#imports'
+import { navigateTo, useI18n, useLocalePath } from '#imports'
 import { onClickOutside, useScrollLock } from '@vueuse/core'
 import ProductSpecificationFilterPanel from '~/components/product-filters/ProductSpecificationFilterPanel.vue'
 import StorefrontProductFilterCategoryTreeBranch from '~/components/product-filters/StorefrontProductFilterCategoryTreeBranch.vue'
 import { useProductCategories } from '~/composables/useProductCategories'
 import { useShopProducts, type ShopProduct } from '~/composables/useShopProducts'
-import { shopResultsCategoryFilterQueryKey } from '~/composables/useShopSearchNavigation'
+import { useStorefrontContext } from '~/composables/useStorefrontContext'
+import { defaultPriceRangeForCurrency, majorToMinor } from '~/utils/money'
 import {
   getSelectableWheelSizeSpecificationGroups,
   isWheelSizeSpecificationFilterSlug,
@@ -278,9 +334,9 @@ interface ProductSpecificationFilterSelection {
 const categoriesWithProductFilterDefinitions = new Set(['wheelset', 'carbon-rim', 'hub', 'tire'])
 
 const { t, locale } = useI18n()
-const route = useRoute()
 const localePath = useLocalePath()
-const { fetchPublicShopProducts } = useShopProducts()
+const { displayCurrency } = useStorefrontContext()
+const { fetchShopProducts } = useShopProducts()
 const { tree: productCategoryTree, categories, loading: categoriesLoading, error: categoryLoadError, loadCategories } = useProductCategories()
 const selectedCategoryFilterSlug = ref('')
 const selectedCategoryName = computed(() => categories.value.find(category => category.slug === selectedCategoryFilterSlug.value)?.name ?? '')
@@ -295,6 +351,12 @@ const keywordSuggestionsLoading = ref(false)
 const keywordSuggestionsError = ref(false)
 const keywordSuggestionsSearchCompleted = ref(false)
 const keywordSuggestionsDismissed = ref(false)
+const defaultPriceRange = computed<[number, number]>(() => defaultPriceRangeForCurrency(displayCurrency.value))
+const priceMinimumInput = ref(0)
+const priceMaximumInput = ref(defaultPriceRange.value[1])
+const priceMinimumSlider = ref(0)
+const priceMaximumSlider = ref(defaultPriceRange.value[1])
+const priceRangeStep = 10
 const keywordSearchAreaRef = ref<HTMLElement | null>(null)
 const showKeywordSuggestions = computed(() => (
   keywordQuery.value.trim().length >= 2
@@ -316,6 +378,73 @@ let categorySelectionTransitionTimer: ReturnType<typeof setTimeout> | null = nul
 const ridingUseOptions = computed(() => selectedCategoryFilterSlug.value === 'hub' ? [] : options.value?.ridingUses || [])
 const wheelSizeSpecificationGroups = computed(() => getSelectableWheelSizeSpecificationGroups(options.value))
 
+const normalizeGlobalPriceRange = (minimum: unknown, maximum: unknown): [number, number] => {
+  const defaultMaximum = defaultPriceRange.value[1]
+  const rawMinimum = Number(minimum)
+  const rawMaximum = Number(maximum)
+  const normalizedMinimum = Number.isFinite(rawMinimum) ? Math.max(0, Math.round(rawMinimum)) : 0
+  const normalizedMaximum = Number.isFinite(rawMaximum) ? Math.max(0, Math.round(rawMaximum)) : defaultMaximum
+  return normalizedMinimum <= normalizedMaximum
+    ? [normalizedMinimum, normalizedMaximum]
+    : [normalizedMaximum, normalizedMinimum]
+}
+
+const setGlobalPriceRange = (minimum: unknown, maximum: unknown) => {
+  const [normalizedMinimum, normalizedMaximum] = normalizeGlobalPriceRange(minimum, maximum)
+  priceMinimumInput.value = normalizedMinimum
+  priceMaximumInput.value = normalizedMaximum
+  priceMinimumSlider.value = normalizedMinimum
+  priceMaximumSlider.value = normalizedMaximum
+}
+
+const globalPriceTrackStyle = computed(() => {
+  const maximum = priceSliderMaximum.value
+  const start = Math.min(100, Math.max(0, (priceMinimumSlider.value / maximum) * 100))
+  const end = Math.min(100, Math.max(start, (priceMaximumSlider.value / maximum) * 100))
+  return {
+    background: `linear-gradient(to right, var(--tz-border-subtle, #d8e0e5) ${start}%, #059669 ${start}%, #059669 ${end}%, var(--tz-border-subtle, #d8e0e5) ${end}%)`,
+  }
+})
+
+const priceSliderMaximum = computed(() => Math.max(
+  defaultPriceRange.value[1],
+  priceMinimumInput.value,
+  priceMaximumInput.value,
+  priceMinimumSlider.value,
+  priceMaximumSlider.value,
+  priceRangeStep,
+))
+
+const updateMinimumPriceFromSlider = (value: number) => {
+  const maximum = Math.max(priceMaximumSlider.value, 0)
+  priceMinimumSlider.value = Math.min(Math.max(0, value), maximum)
+  priceMinimumInput.value = priceMinimumSlider.value
+}
+
+const updateMinimumPriceFromSliderEvent = (event: Event) => {
+  updateMinimumPriceFromSlider(Number((event.target as HTMLInputElement).value))
+}
+
+const updateMaximumPriceFromSlider = (value: number) => {
+  const minimum = Math.max(priceMinimumSlider.value, 0)
+  priceMaximumSlider.value = Math.max(minimum, value)
+  priceMaximumInput.value = priceMaximumSlider.value
+}
+
+const updateMaximumPriceFromSliderEvent = (event: Event) => {
+  updateMaximumPriceFromSlider(Number((event.target as HTMLInputElement).value))
+}
+
+const normalizePriceInputs = () => {
+  setGlobalPriceRange(priceMinimumInput.value, priceMaximumInput.value)
+}
+
+watch(defaultPriceRange, (range, previousRange) => {
+  const isUsingPreviousDefault = priceMinimumInput.value === (previousRange?.[0] ?? 0)
+    && priceMaximumInput.value === (previousRange?.[1] ?? range[1])
+  if (isUsingPreviousDefault) setGlobalPriceRange(range[0], range[1])
+})
+
 onClickOutside(keywordSearchAreaRef, () => {
   keywordSuggestionsDismissed.value = true
 })
@@ -335,11 +464,18 @@ watch(keywordQuery, (rawQuery, _previousQuery, onCleanup) => {
   keywordSuggestionsLoading.value = true
   const requestController = new AbortController()
   const debounceTimer = setTimeout(() => {
-    void fetchPublicShopProducts({
+    const [priceMinimum, priceMaximum] = normalizeGlobalPriceRange(
+      priceMinimumInput.value,
+      priceMaximumInput.value,
+    )
+    void fetchShopProducts({
       keyword: query,
       page: 1,
       page_size: 5,
       status: 'active',
+      price_min_minor: majorToMinor(priceMinimum, displayCurrency.value),
+      price_max_minor: majorToMinor(priceMaximum, displayCurrency.value),
+      price_currency: displayCurrency.value,
     }, { signal: requestController.signal })
       .then((result) => {
         if (!requestController.signal.aborted) {
@@ -403,56 +539,12 @@ const focusCurrentFilterStageHeading = () => {
   heading?.focus({ preventScroll: true })
 }
 
-const firstRouteQueryValue = (value: unknown): string => (
-  Array.isArray(value) ? String(value[0] || '') : String(value || '')
-)
-
-const readCurrentRouteFilterSelection = (loadedOptions = options.value): ProductSpecificationFilterSelection => {
-  const allowedFilterSlugs = new Set(loadedOptions?.specifications
-    .filter(specification => !isWheelSizeSpecificationFilterSlug(specification.slug) || loadedOptions.wheelSizeOptions.length)
-    .map(specification => specification.slug))
-  const rawAttributes = firstRouteQueryValue(route.query.attributes)
-  let attributes: Record<string, string[]> = {}
-  if (rawAttributes) {
-    try {
-      const parsed = JSON.parse(rawAttributes)
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-        attributes = Object.fromEntries(Object.entries(parsed).flatMap(([slug, rawValues]) => {
-          if (!allowedFilterSlugs.has(slug)) return []
-          const values = Array.isArray(rawValues)
-            ? rawValues.map(value => String(value || '').trim()).filter(Boolean)
-            : typeof rawValues === 'string' && rawValues.trim()
-              ? [rawValues.trim()]
-              : []
-          return values.length ? [[slug, values]] : []
-        }))
-      }
-    } catch {
-      attributes = {}
-    }
-  }
-
-  const rawRidingUses = Array.isArray(route.query.riding_use)
-    ? route.query.riding_use
-    : [route.query.riding_use]
-  const availableRidingUseCodes = new Set(
-    ridingUseOptions.value.map(option => option.code),
-  )
-  const selectedRidingUses = Array.from(new Set(rawRidingUses
-    .flatMap(value => String(value || '').split(','))
-    .map(value => value.trim())
-    .filter(code => code && availableRidingUseCodes.has(code))))
-  return {
-    attributes: normalizeWheelSizeFilterAttributes(attributes, loadedOptions?.wheelSizeOptions || []),
-    ...(selectedRidingUses.length ? { ridingUses: selectedRidingUses } : {}),
-  }
-}
-
 const resetFilters = () => {
   cancelCategorySelectionTransition()
   keywordQuery.value = ''
   selectedCategoryFilterSlug.value = ''
   filterSelection.value = { attributes: {}, unknownAxlePositions: [] }
+  setGlobalPriceRange(0, defaultPriceRange.value[1])
   isSelectingCategory.value = true
 }
 
@@ -481,10 +573,16 @@ const closeDialog = () => {
 const submitKeywordSearch = (rawKeyword = keywordQuery.value) => {
   const query = rawKeyword.trim()
   if (!query) return
+  const priceRange = normalizeGlobalPriceRange(priceMinimumInput.value, priceMaximumInput.value)
+  setGlobalPriceRange(...priceRange)
 
   emit('submit', {
     query,
-    filters: { attributes: {} },
+    filters: {
+      attributes: {},
+      priceRange,
+      currency: displayCurrency.value,
+    },
   })
 }
 
@@ -498,11 +596,15 @@ const selectKeywordProductSuggestion = async (product: ShopProduct) => {
 
 const submitProductFilter = () => {
   if (isSelectingCategory.value || !selectedCategoryFilterSlug.value || isInitializing.value) return
+  const priceRange = normalizeGlobalPriceRange(priceMinimumInput.value, priceMaximumInput.value)
+  setGlobalPriceRange(...priceRange)
   const attributes = normalizeWheelSizeFilterAttributes(
     filterSelection.value.attributes,
     options.value?.wheelSizeOptions || [],
   )
   const filters: ShopSearchFiltersPayload = {
+    priceRange,
+    currency: displayCurrency.value,
     attributes: Object.fromEntries(Object.entries(attributes)
       .filter(([, values]) => values.length)
       .map(([slug, values]) => [slug, [...values]])),
@@ -537,22 +639,10 @@ watch(
       if (initializationSequence !== dialogInitializationSequence) return
       closeButtonRef.value?.focus()
 
-      const categories = await loadCategories()
+      await loadCategories()
       if (initializationSequence !== dialogInitializationSequence) return
 
-      if (route.path === localePath('/shop') && !route.query.product_category) {
-        if (selectedCategoryFilterSlug.value) return
-        const categorySlug = route.query[shopResultsCategoryFilterQueryKey]
-        if (typeof categorySlug !== 'string' || !categoriesWithProductFilterDefinitions.has(categorySlug)) return
-        if (!categories.some(category => category.slug === categorySlug)) return
-
-        selectedCategoryFilterSlug.value = categorySlug
-        isSelectingCategory.value = false
-        const loadedOptions = await load()
-        if (loadedOptions && initializationSequence === dialogInitializationSequence && selectedCategoryFilterSlug.value === categorySlug) {
-          filterSelection.value = readCurrentRouteFilterSelection(loadedOptions)
-        }
-      }
+      // Global search always starts with an explicit category choice from the user.
     } finally {
       if (initializationSequence === dialogInitializationSequence) {
         isInitializing.value = false
@@ -687,6 +777,94 @@ watch(
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.65rem;
   margin-top: 0.8rem;
+}
+
+.header-wheelset-rim-and-hub-filter-price-row {
+  display: grid;
+  grid-template-columns: auto minmax(4rem, 6rem) minmax(8rem, 1fr) minmax(4rem, 6rem);
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.header-wheelset-rim-and-hub-filter-price-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--tz-text-primary, #18212b);
+  font-size: 0.78rem;
+  font-weight: 760;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header-wheelset-rim-and-hub-filter-price-label strong {
+  color: #047857;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+}
+
+.header-wheelset-rim-and-hub-filter-price-input {
+  min-width: 0;
+}
+
+.header-wheelset-rim-and-hub-filter-price-input input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid rgba(20, 32, 43, 0.16);
+  border-radius: 0.55rem;
+  background: var(--tz-surface-subtle, #f8fafb);
+  color: var(--tz-text-primary, #18212b);
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider {
+  position: relative;
+  display: flex;
+  height: 1.5rem;
+  min-width: 0;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--tz-border-subtle, #d8e0e5);
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  appearance: none;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #059669;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #059669;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 .header-wheelset-rim-and-hub-filter-keyword-search-area {
@@ -1150,6 +1328,26 @@ watch(
 
   .header-wheelset-rim-and-hub-filter-keyword-form {
     gap: 0.45rem;
+  }
+
+  .header-wheelset-rim-and-hub-filter-price-row {
+    grid-template-columns: auto minmax(3.5rem, 4rem) minmax(5rem, 1fr) minmax(3.5rem, 4rem);
+    gap: 0.3rem;
+  }
+
+  .header-wheelset-rim-and-hub-filter-price-label {
+    gap: 0.2rem;
+    font-size: 0.7rem;
+  }
+
+  .header-wheelset-rim-and-hub-filter-price-label strong {
+    font-size: 0.66rem;
+  }
+
+  .header-wheelset-rim-and-hub-filter-price-input input {
+    min-height: 2.1rem;
+    padding-inline: 0.25rem;
+    font-size: 0.76rem;
   }
 
   .header-wheelset-rim-and-hub-filter-keyword-suggestions {

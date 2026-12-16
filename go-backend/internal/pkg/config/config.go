@@ -549,9 +549,9 @@ func Load(configFiles ...string) (*Config, error) {
 }
 
 func setDefaults() {
-	viper.SetDefault("server.port", ":20241")
+	viper.SetDefault("server.port", ":23441")
 	viper.SetDefault("server.mode", "debug")
-	viper.SetDefault("server.base_url", "http://localhost:20241")
+	viper.SetDefault("server.base_url", "http://localhost:23441")
 	viper.SetDefault("server.read_timeout", 60)
 	viper.SetDefault("server.read_header_timeout", 10)
 	viper.SetDefault("server.write_timeout", 60)
@@ -561,7 +561,7 @@ func setDefaults() {
 
 	viper.SetDefault("database.driver", "postgres")
 	viper.SetDefault("database.host", "localhost")
-	viper.SetDefault("database.port", 9410)
+	viper.SetDefault("database.port", 23444)
 	viper.SetDefault("database.username", "commerce_platform")
 	viper.SetDefault("database.password", "commerce_platform_password")
 	viper.SetDefault("database.database", "commerce_platform")
@@ -573,7 +573,7 @@ func setDefaults() {
 
 	viper.SetDefault("redis.mode", "standalone")
 	viper.SetDefault("redis.host", "localhost")
-	viper.SetDefault("redis.port", 10662)
+	viper.SetDefault("redis.port", 23445)
 	viper.SetDefault("redis.addrs", []string{})
 	viper.SetDefault("redis.username", "")
 	viper.SetDefault("redis.password", "")
@@ -591,7 +591,7 @@ func setDefaults() {
 	viper.SetDefault("google_merchant.client_id", "")
 	viper.SetDefault("google_merchant.client_secret", "")
 	viper.SetDefault("google_merchant.redirect_url", "")
-	viper.SetDefault("google_merchant.post_connect_url", "http://localhost:20242/google-merchant")
+	viper.SetDefault("google_merchant.post_connect_url", "http://localhost:23442/google-merchant")
 	viper.SetDefault("google_merchant.token_encryption_key", "")
 	viper.SetDefault("google_merchant.state_ttl_seconds", 600)
 
@@ -616,7 +616,7 @@ func setDefaults() {
 	viper.SetDefault("social_oauth.reddit.client_secret", "")
 	viper.SetDefault("social_oauth.reddit.redirect_url", "")
 	viper.SetDefault("social_oauth.reddit.scopes", "")
-	viper.SetDefault("social_oauth.post_connect_url", "http://localhost:20242/social")
+	viper.SetDefault("social_oauth.post_connect_url", "http://localhost:23442/social")
 	viper.SetDefault("social_oauth.token_encryption_key", "")
 	viper.SetDefault("social_oauth.state_ttl_seconds", 600)
 	viper.SetDefault("social_oauth.meta_graph_api_version", "v23.0")
@@ -625,10 +625,10 @@ func setDefaults() {
 	viper.SetDefault("i18n.supported_locales", locales.SupportedLocaleCodes())
 
 	viper.SetDefault("cors.allowed_origins", []string{
-		"http://localhost:20240",
-		"http://127.0.0.1:20240",
-		"http://localhost:20242",
-		"http://127.0.0.1:20242",
+		"http://localhost:23440",
+		"http://127.0.0.1:23440",
+		"http://localhost:23442",
+		"http://127.0.0.1:23442",
 	})
 	viper.SetDefault("cors.allowed_methods", []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"})
 	viper.SetDefault("cors.allowed_headers", []string{

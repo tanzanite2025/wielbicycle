@@ -1,9 +1,9 @@
 # Storefront Go Backend Configuration
 
 server:
-  port: ":20241"
+  port: ":23441"
   mode: "debug"  # debug, release, test
-  base_url: "http://localhost:20241"  # 用于生成 Sitemap 和 URL
+  base_url: "http://localhost:23441"  # 用于生成 Sitemap 和 URL
   read_timeout: 60
   read_header_timeout: 10
   write_timeout: 60
@@ -14,7 +14,7 @@ server:
 database:
   driver: "postgres"  # postgres or mysql
   host: "localhost"
-  port: 9410
+  port: 23444
   username: "commerce_platform"
   password: "commerce_platform_password"
   database: "commerce_platform"
@@ -27,7 +27,7 @@ database:
 redis:
   mode: "standalone"  # standalone or sentinel; cluster is rejected until all multi-key scripts are hash-tagged
   host: "localhost"
-  port: 10662
+  port: 23445
   addrs: []  # sentinel example: ["redis-sentinel-1:26379", "redis-sentinel-2:26379", "redis-sentinel-3:26379"]
   username: ""
   password: ""
@@ -48,8 +48,8 @@ oauth:
 google_merchant:
   client_id: ""  # GOOGLE_MERCHANT_CLIENT_ID
   client_secret: ""  # GOOGLE_MERCHANT_CLIENT_SECRET
-  redirect_url: "http://localhost:20241/api/admin/google-merchant/oauth/callback"
-  post_connect_url: "http://localhost:20242/google-merchant"
+  redirect_url: "http://localhost:23441/api/admin/google-merchant/oauth/callback"
+  post_connect_url: "http://localhost:23442/google-merchant"
   token_encryption_key: ""  # Set via GOOGLE_MERCHANT_TOKEN_ENCRYPTION_KEY
   state_ttl_seconds: 600
 
@@ -66,24 +66,24 @@ social_oauth:
   meta:
     client_id: ""
     client_secret: ""
-    redirect_url: "http://localhost:20241/api/admin/social/oauth/callback"
+    redirect_url: "http://localhost:23441/api/admin/social/oauth/callback"
     scopes: ""
   x:
     client_id: ""
     client_secret: ""
-    redirect_url: "http://localhost:20241/api/admin/social/oauth/callback"
+    redirect_url: "http://localhost:23441/api/admin/social/oauth/callback"
     scopes: ""
   youtube:
     client_id: ""
     client_secret: ""
-    redirect_url: "http://localhost:20241/api/admin/social/oauth/callback"
+    redirect_url: "http://localhost:23441/api/admin/social/oauth/callback"
     scopes: ""
   reddit:
     client_id: ""
     client_secret: ""
-    redirect_url: "http://localhost:20241/api/admin/social/oauth/callback"
+    redirect_url: "http://localhost:23441/api/admin/social/oauth/callback"
     scopes: ""
-  post_connect_url: "http://localhost:20242/social"
+  post_connect_url: "http://localhost:23442/social"
   token_encryption_key: ""
   state_ttl_seconds: 600
   meta_graph_api_version: "v23.0"
@@ -114,12 +114,12 @@ i18n:
 
 cors:
   allowed_origins:
-    - "http://localhost:20240"
-    - "http://127.0.0.1:20240"
-    - "http://localhost:20241"
-    - "http://127.0.0.1:20241"
-    - "http://localhost:20242"
-    - "http://127.0.0.1:20242"
+    - "http://localhost:23440"
+    - "http://127.0.0.1:23440"
+    - "http://localhost:23441"
+    - "http://127.0.0.1:23441"
+    - "http://localhost:23442"
+    - "http://127.0.0.1:23442"
   allowed_methods:
     - "GET"
     - "POST"

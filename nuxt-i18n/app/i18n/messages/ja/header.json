@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "メインナビゲーション",
+    "back": "カテゴリに戻る",
+    "backToSection": "「{section}」に戻る",
+    "openSubmenu": "サブメニューを開く",
     "previousCategories": "前のカテゴリ",
     "nextCategories": "次のカテゴリ",
     "sections": {

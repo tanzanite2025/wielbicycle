@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const selectorBaseURL = process.env.SCHWALBE_SELECTOR_BASE_URL ?? 'http://localhost:9100'
+const selectorBaseURL = process.env.SCHWALBE_SELECTOR_BASE_URL ?? 'http://localhost:23440'
 const selectorPath = '/tools/schwalbe-tire-selector'
 
 const selectorURL = (query = '') => `${selectorBaseURL}${selectorPath}${query}`

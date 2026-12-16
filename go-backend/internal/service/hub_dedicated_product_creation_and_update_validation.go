@@ -16,8 +16,8 @@ func (s *ProductService) validateDedicatedHubCreation(input ProductCreateInput) 
 	if err := product.ValidateHubSpecification(input.HubSpecification); err != nil {
 		return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 	}
-	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
-		return fmt.Errorf("%w: hub products use their dedicated product and SKU specifications, not generic templates, options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || input.ParentID != nil {
+		return fmt.Errorf("%w: hub products use their dedicated product and SKU specifications, not generic templates, options or a manual translation parent", ErrProductSpecInvalid)
 	}
 	if err := s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeHub, input.Variants, nil); err != nil {
 		return err
@@ -38,8 +38,8 @@ func (s *ProductService) validateDedicatedHubUpdate(existing *product.Product, i
 		return nil
 	}
 
-	if input.ProductSpecificationTemplateID != nil || input.UpdateProductSpecificationTemplateID || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateSpokeRepairKitModelKeys || input.UpdateParentID {
-		return fmt.Errorf("%w: hub products use their dedicated product and SKU specifications, not generic templates, options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || input.UpdateProductSpecificationTemplateID || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || input.UpdateParentID {
+		return fmt.Errorf("%w: hub products use their dedicated product and SKU specifications, not generic templates, options or a manual translation parent", ErrProductSpecInvalid)
 	}
 	if input.HubSpecification != nil && !input.UpdateHubSpecification {
 		return fmt.Errorf("%w: hub specification update marker is required", ErrProductSpecInvalid)

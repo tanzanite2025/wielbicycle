@@ -35,7 +35,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
-export type ProductCreationType = 'standard' | 'spoke' | 'spoke-nipple' | 'spoke-repair-kit' | 'carbon-rim' | 'carbon-spoke' | 'bicycle-tire' | 'wheelset' | 'hub'
+export type ProductCreationType = 'standard' | 'spoke' | 'spoke-nipple' | 'carbon-rim' | 'carbon-spoke' | 'bicycle-tire' | 'wheelset' | 'hub'
 
 const props = withDefaults(defineProps<{
   open?: boolean
@@ -62,11 +62,6 @@ const options: Array<{ value: ProductCreationType; title: string; description: s
     value: 'standard',
     title: '普通商品',
     description: '打开现有的商品编辑窗口，按现有商品流程填写。',
-  },
-  {
-    value: 'spoke-repair-kit',
-    title: '辐条修补件',
-    description: '打开专用修补件窗口，只维护商品资料、SKU、价格、库存和适配轮组型号。',
   },
 ]
 

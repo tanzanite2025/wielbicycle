@@ -23,8 +23,8 @@ func (s *ProductService) validateDedicatedSpokeCreation(input ProductCreateInput
 	if err := product.ValidateSpokesProductSpecification(input.SpokeSpecification); err != nil {
 		return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 	}
-	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
-		return fmt.Errorf("%w: spokes use their product-level specification, not templates, generic options, repair-kit models or manual translation parents", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || input.ParentID != nil {
+		return fmt.Errorf("%w: spokes use their product-level specification, not templates, generic options or manual translation parents", ErrProductSpecInvalid)
 	}
 	if len(input.Variants) == 0 && strings.TrimSpace(input.Status) != "inactive" {
 		return fmt.Errorf("%w: a spoke without sales variants must remain an inactive draft", ErrProductSpecInvalid)
@@ -43,8 +43,8 @@ func (s *ProductService) validateDedicatedSpokeUpdate(existing *product.Product,
 		return nil
 	}
 
-	if (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateParentID {
-		return fmt.Errorf("%w: spoke products cannot use templates, generic options, repair-kit models or manual translation parents", ErrProductSpecInvalid)
+	if (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || input.UpdateParentID {
+		return fmt.Errorf("%w: spoke products cannot use templates, generic options or manual translation parents", ErrProductSpecInvalid)
 	}
 	if input.SpokeSpecification != nil && !input.UpdateSpokeSpecification {
 		return fmt.Errorf("%w: spoke specification update marker is required", ErrProductSpecInvalid)

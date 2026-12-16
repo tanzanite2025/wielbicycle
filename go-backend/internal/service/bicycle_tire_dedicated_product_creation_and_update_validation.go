@@ -19,8 +19,8 @@ func (s *ProductService) validateDedicatedBicycleTireCreation(input ProductCreat
 	if err := product.ValidateBicycleTireSpecification(input.BicycleTireSpecification); err != nil {
 		return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 	}
-	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
-		return fmt.Errorf("%w: bicycle tires use their dedicated product specification, not a template, generic options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || input.ParentID != nil {
+		return fmt.Errorf("%w: bicycle tires use their dedicated product specification, not a template, generic options or a manual translation parent", ErrProductSpecInvalid)
 	}
 	if err := s.validateBicycleTireBrandAndArticleNumber(input.BrandID, input.BicycleTireSpecification, 0); err != nil {
 		return err
@@ -33,8 +33,8 @@ func (s *ProductService) validateDedicatedBicycleTireUpdate(existing *product.Pr
 		return nil
 	}
 
-	if (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateParentID {
-		return fmt.Errorf("%w: bicycle tires use their dedicated product specification, not a template, generic options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
+	if (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || input.UpdateParentID {
+		return fmt.Errorf("%w: bicycle tires use their dedicated product specification, not a template, generic options or a manual translation parent", ErrProductSpecInvalid)
 	}
 	if input.BicycleTireSpecification != nil && !input.UpdateBicycleTireSpecification {
 		return fmt.Errorf("%w: bicycle tire specification update marker is required", ErrProductSpecInvalid)

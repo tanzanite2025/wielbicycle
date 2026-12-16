@@ -349,25 +349,6 @@
       @retry-supplier-cost="retrySupplierCost"
     />
 
-    <SpokeRepairKitProductEditorDialog
-      v-model:open="spokeRepairKitDialogVisible"
-      :mode="spokeRepairKitDialogMode"
-      :product="spokeRepairKitEditingProduct"
-      :category-id="spokeRepairKitCategory?.id"
-      :category-display-path="spokeRepairKitCategoryDisplayPath"
-      :brands="brands"
-      :default-locale="supportedLanguages.defaultLocale.value"
-      :currency="productForm.currency || 'USD'"
-      :language-options="languageOptions"
-      :shipping-templates="shippingTemplates"
-      :after-sales-templates="afterSalesTemplates"
-      :packaging-templates="packagingTemplates"
-      :customs-classifications="customsClassifications"
-      :supplier-cost-visible="canViewSupplierCost"
-      :supplier-cost-can-edit="canEditSupplierCost"
-      @saved="handleSpokeRepairKitSaved"
-    />
-
     <AdminConfirmDialog
       v-model:open="confirmation.open"
       :title="confirmation.title"
@@ -405,7 +386,6 @@ import SpokeNippleDedicatedProductEditorDialog from '@/components/admin/product/
 import ProductFilterPanel from '@/components/admin/product/ProductFilterPanel.vue'
 import ProductTablePanel from '@/components/admin/product/ProductTablePanel.vue'
 import ProductTranslationGroupDialog from '@/components/admin/product/ProductTranslationGroupDialog.vue'
-import SpokeRepairKitProductEditorDialog from '@/components/admin/product/SpokeRepairKitProductEditorDialog.vue'
 import productApi, { productBrandApi, productInformationTemplateApi } from '@/api/products'
 import { customsClassificationApi } from '@/api/customsClassifications'
 import productCategoryApi, { type ProductCategoryRecord } from '@/api/productCategories'
@@ -421,7 +401,6 @@ import {
 } from '@/lib/productSupplierCostLegacyPermissionCodes'
 import { useAuthStore } from '@/stores/auth'
 import type { ProductTranslation, ProductTranslationGroup } from '@/modules/product/productEditorTypes'
-import { resolveEnabledSystemProductCategoryPath } from '@/modules/product/requiredSystemProductCategorySelection'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -576,72 +555,18 @@ const {
 
 const creationTypeDialogVisible = ref(false)
 const activeProductEditorKind = ref<'generic' | 'bicycle-tire' | 'wheelset' | 'hub' | 'spoke' | 'spoke-nipple'>('generic')
-const spokeRepairKitDialogVisible = ref(false)
-const spokeRepairKitDialogMode = ref<'create' | 'edit'>('create')
-const spokeRepairKitEditingProduct = ref<AdminProductRecord | null>(null)
-
-const spokeRepairKitCategorySlug = 'spoke-repair-kits'
-const spokeRepairKitCategory = ref<ProductCategoryRecord | null>(null)
-const spokeRepairKitCategoryDisplayPath = ref('')
 const standardProductCategories = computed(() => productCategories.value.filter((item) => {
-  if (item.slug === spokeRepairKitCategorySlug) return false
   if (item.slug === 'spokes') return false
   if (item.slug === 'hub') return false
   if (item.slug !== 'wheelset') return true
   return String(item.id) === String(productForm.product_category_id)
 }))
 
-const isSpokeRepairKitProduct = (product: AdminProductRecord): boolean => {
-  const categorySlug = String(product.product_category?.slug || product.product_category_slug || '').trim().toLowerCase()
-  if (categorySlug === spokeRepairKitCategorySlug) return true
-
-  // Keep the admin route aligned with backend compatibility fallback for
-  // older rows whose relation exists but category assignment is missing.
-  return Array.isArray(product.spoke_repair_kit_models) && product.spoke_repair_kit_models.length > 0
-}
-
-const loadRequiredSpokeRepairKitSystemCategory = async (): Promise<boolean> => {
-  try {
-    const { flat } = await productCategoryApi.list({ include_disabled: true })
-    const { category, path } = resolveEnabledSystemProductCategoryPath(flat, spokeRepairKitCategorySlug, '辐条修补件')
-    spokeRepairKitCategory.value = category
-    spokeRepairKitCategoryDisplayPath.value = path.map(item => item.name).join(' → ')
-    return true
-  } catch (error) {
-    toast.error(error instanceof Error ? error.message : '读取辐条修补件分类失败，请重试')
-    return false
-  }
-}
-
-const openSpokeRepairKitCreateDialog = async (): Promise<void> => {
-  if (!await loadRequiredSpokeRepairKitSystemCategory()) return
-  spokeRepairKitDialogMode.value = 'create'
-  spokeRepairKitEditingProduct.value = null
-  spokeRepairKitDialogVisible.value = true
-}
-
-const openSpokeRepairKitEditDialog = async (product: AdminProductRecord): Promise<void> => {
-  if (!await loadRequiredSpokeRepairKitSystemCategory()) return
-  try {
-    const detail = await productApi.get(product.id)
-    spokeRepairKitDialogMode.value = 'edit'
-    spokeRepairKitEditingProduct.value = detail
-    spokeRepairKitDialogVisible.value = true
-  } catch (error) {
-    console.error('Failed to fetch spoke repair-kit product:', error)
-    toast.error('获取辐条修补件详情失败')
-  }
-}
-
 const openProductCreationTypeDialog = (): void => {
   creationTypeDialogVisible.value = true
 }
 
 const handleCreationTypeContinue = async (type: ProductCreationType): Promise<void> => {
-  if (type === 'spoke-repair-kit') {
-    await openSpokeRepairKitCreateDialog()
-    return
-  }
   if (type === 'bicycle-tire') {
     activeProductEditorKind.value = 'bicycle-tire'
     await showGenericCreateDialog('bicycle_tire')
@@ -676,10 +601,6 @@ const handleCreationTypeContinue = async (type: ProductCreationType): Promise<vo
 }
 
 const openProductEditDialog = async (product: AdminProductRecord): Promise<void> => {
-  if (isSpokeRepairKitProduct(product)) {
-    await openSpokeRepairKitEditDialog(product)
-    return
-  }
   activeProductEditorKind.value = product.product_type === 'bicycle_tire'
     ? 'bicycle-tire'
     : product.product_type === 'wheelset'
@@ -692,10 +613,6 @@ const openProductEditDialog = async (product: AdminProductRecord): Promise<void>
             ? 'spoke-nipple'
             : 'generic'
   await showGenericEditDialog(product)
-}
-
-const handleSpokeRepairKitSaved = async (): Promise<void> => {
-  await refreshProducts()
 }
 
 const supplierCostDraftRows = computed(() => supplierCostRowsForVariants(

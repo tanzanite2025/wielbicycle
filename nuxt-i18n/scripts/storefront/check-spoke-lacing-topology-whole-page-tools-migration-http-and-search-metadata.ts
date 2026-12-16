@@ -6,7 +6,7 @@ import locales from '../../app/i18n/locales.manifest.js'
 import { buildStorefrontRouteRules, storefrontRetiredPagePaths } from '../../config/storefront/route-rules.js'
 import { findPrimaryMegaNavSectionByPath, primaryMegaNavSections } from '../../app/utils/primaryMegaNav.js'
 
-const storefrontOrigin = process.env.SPOKE_LACING_TOPOLOGY_BASE_URL || 'http://localhost:9100'
+const storefrontOrigin = process.env.SPOKE_LACING_TOPOLOGY_BASE_URL || 'http://localhost:23440'
 const baselineDirectory = process.env.SPOKE_LACING_TOPOLOGY_MIGRATION_BASELINE_DIRECTORY
 const migratedToolPath = '/tools/spoke-lacing-topology-simulator'
 const retiredGuidePath = '/guides/wheelset-buyers/wheelset-spoke-lacing-topology-and-geometry-reference'
@@ -18,7 +18,7 @@ const retiredTopologyPaths = [
 const publishedLocaleCodes = new Set(['en', 'zh_cn'])
 const localeCodes = locales.map(locale => locale.code)
 const routeRules = buildStorefrontRouteRules({
-  internalApiOrigin: 'http://localhost:9200', localeCodes, defaultLocale: 'en',
+  internalApiOrigin: 'http://localhost:23441', localeCodes, defaultLocale: 'en',
 })
 
 type ParsedHtmlElement = {

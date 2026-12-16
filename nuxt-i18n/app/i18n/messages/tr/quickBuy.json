@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "Bisikletimin teknik özelliklerini biliyorum",
+      "description": "Hazır yapılandırılmış ürünleri şimdi seçin.",
+      "action": "Başla"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "Hazır jant setlerini bul",
+      "description": "Yakında."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "Nasıl başlayacağınızı seçin",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "Bisikletimin özelliklerini bul",
+      "description": "Uygun ölçüleri bulmak için birkaç soruyu yanıtlayın.",
+      "action": "Başla",
+      "modalDescription": "Bildiğiniz bilgileri seçin. Yalnızca eksik uyumluluk bilgilerini soracağız."
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "E-posta veya sohbet yoluyla destek alın",
+      "title": "E-posta desteği",
+      "description": "Teknik özelliklerinizi veya sorularınızı e-postayla gönderin.",
+      "action": "Başla"
     }
   },
   "help": {

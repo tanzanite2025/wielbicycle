@@ -459,20 +459,9 @@ export interface GoProduct {
   variants?: ProductVariant[]
   variant_option_values?: ProductVariantOptionValue[]
   option_value_relations?: ProductOptionValueRelation[]
-  spoke_repair_kit_models?: SpokeRepairKitModel[]
   review_summary?: ProductReviewSummary | null
   shipping_details?: ProductShippingDetails | null
   breadcrumb?: ProductBreadcrumb | null
-}
-
-export interface SpokeRepairKitModel {
-  id: number
-  brand_slug: string
-  brand_name: string
-  wheelset_model_slug: string
-  wheelset_model_name: string
-  lifecycle_status?: string
-  sort_order?: number
 }
 
 export type ProductPreviewMedia =

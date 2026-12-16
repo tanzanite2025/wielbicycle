@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "Mobiilisivuston päävalikko",
+    "back": "Takaisin kategorioihin",
+    "backToSection": "Takaisin osioon {section}",
+    "openSubmenu": "Avaa alavalikko",
     "previousCategories": "Edelliset kategoriat",
     "nextCategories": "Seuraavat kategoriat",
     "sections": {

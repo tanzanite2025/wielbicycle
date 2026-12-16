@@ -13,7 +13,6 @@ import (
 const SystemProductCategoryWheelsetSlug = "wheelset"
 const SystemProductCategoryWheelComponentsSlug = "wheel-components"
 const SystemProductCategoryTireSlug = "tire"
-const SystemProductCategorySpokeRepairKitsSlug = product.SpokeRepairKitProductCategorySlug
 const SystemProductCategoryCarbonRimSlug = product.CarbonRimProductCategorySlug
 const SystemProductCategorySpokesSlug = "spokes"
 const SystemProductCategorySpokeNipplesSlug = product.SpokeNippleProductCategorySlug
@@ -24,7 +23,6 @@ var systemProductCategorySlugs = map[string]struct{}{
 	SystemProductCategoryWheelsetSlug:        {},
 	SystemProductCategoryWheelComponentsSlug: {},
 	SystemProductCategoryTireSlug:            {},
-	SystemProductCategorySpokeRepairKitsSlug: {},
 	SystemProductCategoryCarbonRimSlug:       {},
 	SystemProductCategorySpokesSlug:          {},
 	SystemProductCategorySpokeNipplesSlug:    {},

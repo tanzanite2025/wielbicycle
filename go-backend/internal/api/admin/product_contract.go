@@ -5,7 +5,6 @@ import (
 	"commerce-platform/internal/service"
 	"errors"
 	"net/http"
-	"strings"
 
 	"github.com/gin-gonic/gin"
 )
@@ -45,7 +44,6 @@ type productCreateRequest struct {
 	Featured                       bool                                           `json:"featured"`
 	Variants                       []productVariantRequest                        `json:"variants"`
 	Media                          []productMediaRequest                          `json:"media"`
-	SpokeRepairKitModelKeys        []string                                       `json:"spoke_repair_kit_model_keys"`
 }
 
 type productUpdateRequest struct {
@@ -83,7 +81,6 @@ type productUpdateRequest struct {
 	Featured                       *bool                                          `json:"featured"`
 	Variants                       []productVariantRequest                        `json:"variants"`
 	Media                          []productMediaRequest                          `json:"media"`
-	SpokeRepairKitModelKeys        []string                                       `json:"spoke_repair_kit_model_keys"`
 }
 
 type productVariantRequest struct {
@@ -148,10 +145,6 @@ func respondProductServiceError(c *gin.Context, err error, fallbackMessage strin
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrProductVariantInvalid):
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-	case errors.Is(err, service.ErrSpokeRepairKitModelsInvalid):
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-	case errors.Is(err, service.ErrSpokeRepairKitProductTypeImmutable):
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrProductOptionRelationInvalid):
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrProductMediaInvalid):
@@ -172,23 +165,6 @@ func respondProductServiceError(c *gin.Context, err error, fallbackMessage strin
 	default:
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fallbackMessage})
 	}
-}
-
-func normalizeSpokeRepairKitModelKeys(raw []string) []string {
-	result := make([]string, 0, len(raw))
-	seen := make(map[string]struct{}, len(raw))
-	for _, value := range raw {
-		key := strings.ToLower(strings.TrimSpace(value))
-		if key == "" {
-			continue
-		}
-		if _, exists := seen[key]; exists {
-			continue
-		}
-		seen[key] = struct{}{}
-		result = append(result, key)
-	}
-	return result
 }
 
 func normalizeShippingTemplateIDs(raw []uint) []uint {

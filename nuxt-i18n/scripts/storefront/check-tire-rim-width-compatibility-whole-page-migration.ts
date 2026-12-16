@@ -22,7 +22,7 @@ assert.ok(!tubelessGuideSource.includes("changeTab', 'tire-rim-width-compatibili
 assert.ok(!tireGuidesPageSource.includes('@change-tab="setActiveTab"'), 'tire guides page must not wire the retired guide tab event')
 const localeCodes = storefrontLocales.map(locale => locale.code)
 const routeRules = buildStorefrontRouteRules({
-  internalApiOrigin: 'http://localhost:9200',
+  internalApiOrigin: 'http://localhost:23441',
   localeCodes,
   defaultLocale: 'en',
 })

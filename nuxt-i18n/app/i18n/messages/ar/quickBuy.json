@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "أعرف مواصفات دراجتي",
+      "description": "اختر المنتجات المُعدّة الآن.",
+      "action": "ابدأ"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "اعثر على عجلات جاهزة",
+      "description": "قريبًا."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "اختر طريقة البدء",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "اعثر على مواصفات دراجتي",
+      "description": "أجب عن بعض أسئلة الملاءمة للعثور على المواصفات المناسبة.",
+      "action": "ابدأ",
+      "modalDescription": "اختر ما تعرفه الآن. سنسألك فقط عن معلومات الملاءمة الناقصة."
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "تواصل مع الدعم عبر البريد الإلكتروني أو الدردشة",
+      "title": "الدعم عبر البريد الإلكتروني",
+      "description": "أرسل المواصفات أو أسئلتك عبر البريد الإلكتروني.",
+      "action": "ابدأ"
     }
   },
   "help": {

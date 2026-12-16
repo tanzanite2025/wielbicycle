@@ -54,10 +54,6 @@ const sections = createFooterMenusFromRoutes([
     footerLabelKey: 'toolsNavigation.schwalbeTireSelectorLabel',
     footerLabelFallback: 'Schwalbe tire selector',
   }),
-  createNormalizedFooterTestRoute('/tools/brand-wheelset-spoke-specs', 'tools-brand-wheelset-spoke-specs', {
-    footerLabelKey: 'toolsNavigation.brandWheelsetSpokeSpecsLabel',
-    footerLabelFallback: 'Wheelset spoke and nipple specifications',
-  }),
   createNormalizedFooterTestRoute('/tools/spoke-length-calculator', 'tools-spoke-length-calculator', {
     footerLabelKey: 'toolsNavigation.spokeLengthCalculatorLabel',
     footerLabelFallback: 'Spoke length calculator',
@@ -124,7 +120,6 @@ assert.ok(toolsSection, 'TOOLS must discover the hub and migrated selector')
 assert.equal(toolsSection.titleLinkTo, '/tools', 'TOOLS title must link to the hub')
 assert.deepEqual(flattenFooterNavigationItems(toolsSection.links).map(link => link.to), [
   '/tools/schwalbe-tire-selector',
-  '/tools/brand-wheelset-spoke-specs',
   '/tools/spoke-length-calculator',
   '/tools/spoke-lacing-topology-simulator',
   '/tools/dynamic-tire-pressure-calculator',

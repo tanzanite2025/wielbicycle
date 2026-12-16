@@ -37,11 +37,6 @@
     "label": "Question cards",
     "goToQuestion": "Show question"
   },
-  "modes": {
-    "label": "Eşleştirme yöntemi",
-    "questionnaire": "Gereksinimlere göre",
-    "bikeModel": "Bisiklet modeline göre"
-  },
   "optionHelp": {
     "trigger": "{option} ayrıntılarını görüntüle"
   }

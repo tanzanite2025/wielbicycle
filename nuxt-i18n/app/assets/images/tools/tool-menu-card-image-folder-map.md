@@ -8,7 +8,6 @@
 | --- | --- |
 | `/tools` | `overview/overview.webp` |
 | `/tools/schwalbe-tire-selector` | `schwalbe-tire-selector/schwalbe-tire-selector.webp` |
-| `/tools/brand-wheelset-spoke-specs` | `brand-wheelset-spoke-specs/brand-wheelset-spoke-specs.webp` |
 | `/tools/spoke-length-calculator` | `spoke-length-calculator/spoke-length-calculator.webp` |
 | `/tools/spoke-lacing-topology-simulator` | `spoke-lacing-topology-simulator/spoke-lacing-topology-simulator.webp` |
 | `/tools/dynamic-tire-pressure-calculator` | `dynamic-tire-pressure-calculator/dynamic-tire-pressure-calculator.webp` |

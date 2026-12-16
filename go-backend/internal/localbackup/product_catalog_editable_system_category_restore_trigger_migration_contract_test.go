@@ -19,7 +19,13 @@ func TestEditableSystemCategoryRestoreTriggerBodiesMatchActiveMigrations(t *test
 	if err != nil {
 		t.Fatalf("read migration 478: %v", err)
 	}
-	activeMigrationSQL := migrationSQL + "\n" + strings.ReplaceAll(string(carbonSpokeMigrationBytes), "\r\n", "\n")
+	retirementMigrationPath := filepath.Join("..", "..", "migrations", "513_retire_spoke_repair_kit_category_and_brand_specs_page.up.sql")
+	retirementMigrationBytes, err := os.ReadFile(retirementMigrationPath)
+	if err != nil {
+		t.Fatalf("read migration 513: %v", err)
+	}
+	activeMigrationSQL := migrationSQL + "\n" + strings.ReplaceAll(string(carbonSpokeMigrationBytes), "\r\n", "\n") +
+		"\n" + strings.ReplaceAll(string(retirementMigrationBytes), "\r\n", "\n")
 	for functionName, expectedBody := range map[string]string{
 		"serialize_product_category_hierarchy_writes":                   productCatalogSystemCategoryHierarchyWriteSerializationFunctionBody,
 		"protect_system_product_category_identity_and_enabled_state":    productCatalogSystemCategoryIdentityProtectionFunctionBody,

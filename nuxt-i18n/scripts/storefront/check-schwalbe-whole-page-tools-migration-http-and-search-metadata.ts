@@ -5,12 +5,12 @@ import locales from '../../app/i18n/locales.manifest.js'
 import { buildStorefrontRouteRules } from '../../config/storefront/route-rules.js'
 import { findPrimaryMegaNavSectionByPath, primaryMegaNavSections } from '../../app/utils/primaryMegaNav.js'
 
-const storefrontOrigin = process.env.SCHWALBE_SELECTOR_BASE_URL || 'http://localhost:9100'
+const storefrontOrigin = process.env.SCHWALBE_SELECTOR_BASE_URL || 'http://localhost:23440'
 const migratedSelectorPath = '/tools/schwalbe-tire-selector'
 const previousSelectorPath = '/guides/tireguides/schwalbe-tire-selector'
 const localeCodes = locales.map(locale => locale.code)
 const routeRules = buildStorefrontRouteRules({
-  internalApiOrigin: 'http://localhost:9200', localeCodes, defaultLocale: 'en',
+  internalApiOrigin: 'http://localhost:23441', localeCodes, defaultLocale: 'en',
 })
 
 type ParsedHtmlElement = {

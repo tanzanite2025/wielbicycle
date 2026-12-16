@@ -53,7 +53,7 @@
 
               <div class="category-strip__actions">
                 <button
-                  v-if="showAddToCart && !isSpokeRepairKitShopProduct(product)"
+                  v-if="showAddToCart"
                   type="button"
                   class="category-strip__button category-strip__button--primary"
                   @click="handleAddToCart(product)"
@@ -81,7 +81,6 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useLocalePath } from '#imports'
 import { useCart } from '~/composables/useCart'
 import {
-  isSpokeRepairKitShopProduct,
   resolveShopProductImage,
   useShopProducts,
 } from '~/composables/useShopProducts'
@@ -151,7 +150,7 @@ const loadProducts = async () => {
 }
 
 const handleAddToCart = (product: ShopProduct) => {
-  if (!product || !product.id || isSpokeRepairKitShopProduct(product)) return
+  if (!product || !product.id) return
 
   const result = addToCart(toCartItem(product))
 

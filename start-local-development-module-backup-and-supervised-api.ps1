@@ -12,6 +12,12 @@ $privateDirectory = Join-Path $runtimeDirectory 'private-local-development-backu
 $configurationPath = Join-Path $privateDirectory 'local-development-backup-configuration.json'
 $stopMarker = Join-Path $privateDirectory 'stop-local-api-supervisor'
 $buildIdentityPath = Join-Path $privateDirectory 'local-application-source-and-build-identity.json'
+$maintenanceHostPort = 19090
+if (![string]::IsNullOrWhiteSpace($env:LOCAL_BACKUP_MAINTENANCE_PORT)) {
+  if (![int]::TryParse($env:LOCAL_BACKUP_MAINTENANCE_PORT, [ref]$maintenanceHostPort) -or $maintenanceHostPort -lt 1 -or $maintenanceHostPort -gt 65535) {
+    throw 'LOCAL_BACKUP_MAINTENANCE_PORT must be a valid TCP port between 1 and 65535.'
+  }
+}
 
 function Get-LocalDevelopmentBackupApplicationSourceBuildIdentity {
   Push-Location $backendDirectory
@@ -102,7 +108,7 @@ try { $supervisorLease = [IO.File]::Open($supervisorLeasePath, 'OpenOrCreate', '
 catch { throw 'A local API backup supervisor is already starting or running. Stop it before starting another.' }
 try {
 if (!$PrepareOnly) {
-  if (Get-NetTCPConnection -LocalPort 19090 -State Listen -ErrorAction SilentlyContinue) { throw 'Port 19090 is already in use; stop the existing backup service before rebuilding.' }
+  if (Get-NetTCPConnection -LocalPort $maintenanceHostPort -State Listen -ErrorAction SilentlyContinue) { throw "Port $maintenanceHostPort is already in use; select an available LOCAL_BACKUP_MAINTENANCE_PORT before rebuilding." }
   $apiPort = 0
   if ($env:SERVER_PORT -match ':?(\d+)$') { $apiPort = [int]$Matches[1] }
   if ($apiPort -and (Get-NetTCPConnection -LocalPort $apiPort -State Listen -ErrorAction SilentlyContinue)) { throw 'The configured local API port is already in use; no existing process was replaced.' }
@@ -182,12 +188,12 @@ $companyReleaseMarker = Join-Path $env:LOCAL_DEVELOPMENT_BACKUP_STATIC_ASSETS_DI
 if ($LASTEXITCODE -ne 0) { throw 'Independent backup configuration validation failed.' }
 if ($PrepareOnly) { return }
 
-if (Get-NetTCPConnection -LocalPort 19090 -State Listen -ErrorAction SilentlyContinue) { throw 'Port 19090 is already in use; no existing process was replaced.' }
+if (Get-NetTCPConnection -LocalPort $maintenanceHostPort -State Listen -ErrorAction SilentlyContinue) { throw "Port $maintenanceHostPort is already in use; no existing process was replaced." }
 Remove-Item -LiteralPath $stopMarker -Force -ErrorAction SilentlyContinue
-$maintenanceProcess = Start-Process -FilePath $maintenanceExecutable -ArgumentList @('-config', ('"' + $configurationPath + '"'), '-listen', '127.0.0.1:19090') -WorkingDirectory $backendDirectory -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDirectory 'local-backup-maintenance.out.log') -RedirectStandardError (Join-Path $runtimeDirectory 'local-backup-maintenance.err.log')
+$maintenanceProcess = Start-Process -FilePath $maintenanceExecutable -ArgumentList @('-config', ('"' + $configurationPath + '"'), '-listen', "127.0.0.1:$maintenanceHostPort") -WorkingDirectory $backendDirectory -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDirectory 'local-backup-maintenance.out.log') -RedirectStandardError (Join-Path $runtimeDirectory 'local-backup-maintenance.err.log')
 $supervisorStartTime = (Get-CimInstance Win32_Process -Filter "ProcessId = $PID").CreationDate.ToUniversalTime().ToString('o')
 @{ repository_directory=$repositoryDirectory; supervisor_process_id=$PID; supervisor_start_time_utc=$supervisorStartTime; maintenance_process_id=$maintenanceProcess.Id; private_configuration_directory=$privateDirectory } | ConvertTo-Json | Set-Content -LiteralPath $statePath -Encoding UTF8
-Write-Host 'Local module backup service: http://127.0.0.1:19090/local-backup-maintenance/'
+Write-Host "Local module backup service: http://127.0.0.1:$maintenanceHostPort/local-backup-maintenance/"
 Write-Host "Local recovery credentials (private): $privateDirectory"
 Push-Location $backendDirectory
 try {

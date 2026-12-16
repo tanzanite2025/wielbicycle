@@ -478,7 +478,6 @@ const footerSystemProductCategoryTranslations: Readonly<Record<string, {
   wheelset: { labelKey: 'footer.categories.wheelset', defaultNames: ['Flagship Products', '旗舰产品'] },
   'wheel-components': { labelKey: 'footer.categories.wheelComponents', defaultNames: ['Components & Accessories', '组件与配件'] },
   tire: { labelKey: 'footer.categories.tire', defaultNames: ['Tires', '外胎'] },
-  'spoke-repair-kits': { labelKey: 'footer.categories.spokeRepairKits', defaultNames: ['Spoke Repair Kits', '辐条修补件'] },
   'carbon-rim': { labelKey: 'footer.categories.carbonRim', defaultNames: ['Carbon Rim', 'Carbon Rims', '碳纤维车圈'] },
 }
 

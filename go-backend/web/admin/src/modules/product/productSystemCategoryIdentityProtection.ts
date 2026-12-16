@@ -9,7 +9,6 @@ export const isProtectedSystemProductCategory = (slug: string): boolean => (
     'spokes',
     'spoke-nipples',
     carbonSpokesSystemCategorySlug,
-    'spoke-repair-kits',
     'hub',
     carbonRimSystemCategorySlug,
   ].includes(slug)

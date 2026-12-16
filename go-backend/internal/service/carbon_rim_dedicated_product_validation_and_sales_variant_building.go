@@ -38,8 +38,8 @@ func (s *ProductService) validateDedicatedCarbonRimCreation(input ProductCreateI
 			return fmt.Errorf("%w: %v", ErrProductVariantInvalid, err)
 		}
 	}
-	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
-		return fmt.Errorf("%w: carbon rims cannot bind a specification template, generic options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || input.ParentID != nil {
+		return fmt.Errorf("%w: carbon rims cannot bind a specification template, generic options or a manual translation parent", ErrProductSpecInvalid)
 	}
 	return nil
 }
@@ -48,8 +48,8 @@ func (s *ProductService) validateDedicatedCarbonRimUpdate(existing *product.Prod
 	if existing.ProductType != product.ProductTypeCarbonRim {
 		return nil
 	}
-	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateParentID {
-		return fmt.Errorf("%w: carbon rim specifications cannot be replaced by a template, generic options, repair-kit models or another translation parent", ErrProductSpecInvalid)
+	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || input.UpdateParentID {
+		return fmt.Errorf("%w: carbon rim specifications cannot be replaced by a template, generic options or another translation parent", ErrProductSpecInvalid)
 	}
 	if input.UpdateCarbonRimSpecification {
 		status := existing.Status

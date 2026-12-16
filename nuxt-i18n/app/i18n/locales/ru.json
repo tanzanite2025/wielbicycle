@@ -1096,7 +1096,6 @@
     "wheelset": {
       "refineSearch": "Найдено слишком много моделей. Уточните марку или модель.",
       "noModelOptions": "Подходящая пара рамы и вилки не найдена.",
-      "missingBikeFrame": "Не нашли раму своего велосипеда?",
       "modelLabel": "Модель велосипеда и модельный год",
       "selectModel": "Выберите модель",
       "scopeNotice": "Результаты сравнивают только записанные обозначения размеров переднего и заднего колеса и интерфейсы осей. Тормоза, зазор для покрышки и другие условия совместимости не проверяются.",
@@ -1173,7 +1172,6 @@
       "wheelset": "Флагманские продукты",
       "wheelComponents": "Компоненты и аксессуары",
       "tire": "Покрышки",
-      "spokeRepairKits": "Ремкомплекты спиц",
       "carbonRim": "Карбоновые обода"
     },
     "securityNotice": "Все страницы используют HTTPS с шифрованием SSL. Платежи обрабатываются безопасно; данные карт не сохраняются."
@@ -1185,6 +1183,9 @@
     },
     "mobilePrimaryNavigation": {
       "ariaLabel": "Основная навигация на мобильных устройствах",
+      "back": "Вернуться к категориям",
+      "backToSection": "Вернуться в раздел «{section}»",
+      "openSubmenu": "Открыть подменю",
       "previousCategories": "Предыдущие категории",
       "nextCategories": "Следующие категории",
       "sections": {
@@ -1432,15 +1433,6 @@
         "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
         "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
       },
-      "spokeRepairKit": {
-        "coverageEyebrow": "WHEELSET COVERAGE",
-        "coverageTitle": "Wheelset models covered by this repair kit",
-        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
-        "current": "Current",
-        "legacy": "Legacy",
-        "viewSpecs": "View spoke lengths",
-        "viewSpecsAria": "View exact spoke specifications for {model}"
-      },
       "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
     }
   },
@@ -1476,27 +1468,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Я знаю характеристики велосипеда",
+        "description": "Выберите готовые к настройке товары.",
+        "action": "Начать"
       },
       "readyMatch": {
-        "title": "Match ready wheelsets",
-        "description": "Coming next."
+        "title": "Подобрать готовые колёса",
+        "description": "Скоро появится."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Выберите способ начать",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
-        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+        "title": "Узнать характеристики велосипеда",
+        "description": "Ответьте на несколько вопросов, чтобы подобрать подходящую комплектацию.",
+        "action": "Начать",
+        "modalDescription": "Укажите, что вам уже известно. Мы спросим только о недостающих параметрах совместимости."
       },
       "contactService": {
-        "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "modalTitle": "Связаться с поддержкой по почте или в чате",
+        "title": "Поддержка по электронной почте",
+        "description": "Отправьте характеристики или вопросы по электронной почте.",
+        "action": "Начать"
       }
     },
     "help": {
@@ -1715,8 +1707,6 @@
     "openTool": "Открыть инструмент",
     "schwalbeTireSelectorLabel": "Подбор покрышек Schwalbe",
     "schwalbeTireSelectorDescription": "Поиск и фильтрация каталога шин Schwalbe по модели и размеру с пояснениями по конструкции и характеристикам.",
-    "brandWheelsetSpokeSpecsLabel": "Характеристики спиц и ниппелей колёс",
-    "brandWheelsetSpokeSpecsDescription": "Выберите бренд или найдите модель колеса, чтобы узнать длины спиц, схему спицовки и характеристики ниппелей с примечаниями о ремонтных комплектах.",
     "spokeLengthCalculatorLabel": "Калькулятор длины спиц",
     "spokeLengthCalculatorDescription": "Рассчитайте длину спиц переднего и заднего колеса с полным мастером настройки обода, втулки, схемы спицовки, поправок и ниппелей, включая пояснения к измерениям и результатам.",
     "spokeLacingTopologySimulatorLabel": "Симулятор схем спицовки",
@@ -1788,11 +1778,6 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
-    },
-    "modes": {
-      "label": "Способ подбора",
-      "questionnaire": "По требованиям",
-      "bikeModel": "По модели велосипеда"
     },
     "optionHelp": {
       "trigger": "Показать подробности о варианте «{option}»"

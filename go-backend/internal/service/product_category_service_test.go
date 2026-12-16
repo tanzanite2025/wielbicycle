@@ -136,51 +136,6 @@ func TestProductCategoryListIncludesTranslationSummary(t *testing.T) {
 	}
 }
 
-func TestSpokeRepairKitCategoryAllowsDisablingAndProtectsIdentity(t *testing.T) {
-	db := newProductCategoryServiceTestDatabase(t)
-
-	parent := product.ProductCategory{
-		Name:      "Wheel Components",
-		Slug:      SystemProductCategoryWheelComponentsSlug,
-		Depth:     1,
-		IsEnabled: true,
-	}
-	if err := db.Create(&parent).Error; err != nil {
-		t.Fatalf("create parent category: %v", err)
-	}
-	category := product.ProductCategory{
-		ParentID:  &parent.ID,
-		Name:      "Spoke Repair Kits",
-		Slug:      product.SpokeRepairKitProductCategorySlug,
-		Depth:     2,
-		IsEnabled: true,
-	}
-	if err := db.Create(&category).Error; err != nil {
-		t.Fatalf("create spoke repair-kit category: %v", err)
-	}
-
-	service := NewProductCategoryService(repository.NewProductCategoryRepository(db))
-	_, err := service.Update(category.ID, ProductCategoryInput{
-		ParentID:  &parent.ID,
-		Name:      category.Name,
-		Slug:      "spoke-repair-kits-renamed",
-		IsEnabled: true,
-	})
-	if !errors.Is(err, ErrProductCategorySystemProtected) {
-		t.Fatalf("rename error = %v, want system protection", err)
-	}
-
-	updated, err := service.Update(category.ID, ProductCategoryInput{
-		ParentID:  &parent.ID,
-		Name:      category.Name,
-		Slug:      category.Slug,
-		IsEnabled: false,
-	})
-	if err != nil || updated.IsEnabled {
-		t.Fatalf("expected system category to be disabled, result=%+v err=%v", updated, err)
-	}
-}
-
 func TestSpokesSystemCategoryAllowsDisablingAndProtectsIdentity(t *testing.T) {
 	db := newProductCategoryServiceTestDatabase(t)
 

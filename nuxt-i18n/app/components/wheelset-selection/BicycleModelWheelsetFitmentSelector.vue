@@ -4,7 +4,7 @@
       <section class="bicycle-model-wheelset-fitment-selector">
         <nav
           class="flex flex-none justify-center pt-[0.1rem]"
-          :aria-label="t('wheelsetSelectionAssistant.questionPagination.label')"
+          :aria-label="t('fitmentCatalog.wheelset.modelLabel')"
         >
           <div class="tz-carousel-pagination">
             <button
@@ -79,17 +79,6 @@
             </div>
           </section>
         </div>
-
-        <aside
-          v-if="activeStep === 'selection'"
-          class="bicycle-model-wheelset-fitment-selector__missing-frame"
-        >
-          <p>{{ t('fitmentCatalog.wheelset.missingBikeFrame') }}</p>
-          <button type="button" @click="emit('switch-to-questionnaire')">
-            {{ t('wheelsetSelectionAssistant.modes.questionnaire') }}
-            <Icon name="lucide:arrow-right" aria-hidden="true" />
-          </button>
-        </aside>
 
         <template v-if="selectedOption && activeStep === 'results'">
           <h3 class="bicycle-model-wheelset-fitment-selector__selected-model">
@@ -202,7 +191,6 @@ const props = withDefaults(defineProps<{
 })
 const { t, locale } = useI18n()
 const emit = defineEmits<{
-  'switch-to-questionnaire': []
   'contact-support': [draft: WheelsetSelectionRequestDraft]
 }>()
 const { fetchBicycleWheelsetOptions } = useFitmentCatalogApi()
@@ -381,44 +369,6 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__brand-groups {
   display: grid;
   gap: 1rem;
-}
-
-.bicycle-model-wheelset-fitment-selector__missing-frame {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border: 1px solid var(--tz-border-subtle);
-  border-radius: 0.75rem;
-  background: var(--tz-surface-muted);
-  padding: 0.8rem 0.9rem;
-}
-
-.bicycle-model-wheelset-fitment-selector__missing-frame p {
-  margin: 0;
-  color: var(--tz-text-secondary);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.bicycle-model-wheelset-fitment-selector__missing-frame button {
-  display: inline-flex;
-  min-height: 2.25rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  border-radius: 9999px;
-  background: var(--tz-action-primary);
-  padding: 0.4rem 0.85rem;
-  color: var(--tz-action-primary-foreground, #fff);
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.bicycle-model-wheelset-fitment-selector__missing-frame button:focus-visible {
-  outline: 2px solid var(--tz-action-primary);
-  outline-offset: 2px;
 }
 
 .bicycle-model-wheelset-fitment-selector__brand-group {

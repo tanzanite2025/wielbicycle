@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "ฉันทราบสเปกจักรยานของฉัน",
+      "description": "เลือกสินค้าที่จัดชุดไว้แล้วตอนนี้",
+      "action": "เริ่มต้น"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "ค้นหาชุดล้อพร้อมใช้งาน",
+      "description": "เร็ว ๆ นี้"
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "เลือกวิธีเริ่มต้น",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "ค้นหาสเปกจักรยานของฉัน",
+      "description": "ตอบคำถามเกี่ยวกับการติดตั้งเพื่อค้นหาสเปกที่เหมาะสม",
+      "action": "เริ่มต้น",
+      "modalDescription": "เลือกข้อมูลที่คุณทราบแล้ว เราจะถามเฉพาะข้อมูลการติดตั้งที่ยังขาดอยู่"
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "ติดต่อฝ่ายสนับสนุนทางอีเมลหรือแชต",
+      "title": "ฝ่ายสนับสนุนทางอีเมล",
+      "description": "ส่งสเปกหรือคำถามทางอีเมล",
+      "action": "เริ่มต้น"
     }
   },
   "help": {

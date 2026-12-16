@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "Mobiele hoofdnavigatie",
+    "back": "Terug naar categorieën",
+    "backToSection": "Terug naar {section}",
+    "openSubmenu": "Submenu openen",
     "previousCategories": "Vorige categorieën",
     "nextCategories": "Volgende categorieën",
     "sections": {

@@ -63,19 +63,21 @@ npm run dev
 
 The root development command starts local infrastructure and the three app servers:
 
-- Storefront Nuxt: `http://localhost:20240`
-- Go API: `http://localhost:20241`
-- Admin console: `http://localhost:20242`
-- Site Quality runner: `http://localhost:20243/healthz` (override with `SITE_QUALITY_RUNNER_HOST_PORT`)
-- PostgreSQL host port: `localhost:9410` (override with `POSTGRES_HOST_PORT`)
-- Redis host port: `localhost:10662` (override with `REDIS_HOST_PORT`)
+- Storefront Nuxt: `http://localhost:23440`
+- Go API: `http://localhost:23441`
+- Admin console: `http://localhost:23442`
+- Site Quality runner: `http://localhost:23443/healthz` (override with `SITE_QUALITY_RUNNER_HOST_PORT`)
+- PostgreSQL host port: `localhost:23444` (override with `POSTGRES_HOST_PORT`)
+- Redis host port: `localhost:23445` (override with `REDIS_HOST_PORT`)
 
-These native DEV ports come from `nuxt-i18n/config/local-development-port-configuration.json`.
+All services use the dedicated DEV port range `23440–23447`. Port assignments come from `nuxt-i18n/config/local-development-port-configuration.json`.
 Run `npm run check:local-development-port-configuration` to verify that the
-launchers and Go backend defaults still match it. Docker Compose keeps its own
-host mappings (`9100` for storefront and `9200` for API).
+launchers, Docker Compose mappings, and Go backend defaults still match.
 
 The launcher also clears the app ports before starting and writes logs under `output/dev/`.
+When a Google OAuth web-client JSON file is present in the repository root, the launcher reads only `web.client_id` and passes it to the storefront and API. The client secret stays in the local credential file and is ignored by Git. Docker Compose reads the same public client ID from the root `.env` file.
+
+For local Google sign-in, add `http://localhost:23440` to the OAuth client's authorized JavaScript origins in Google Auth Platform. Keep the production origins already configured for the live site.
 
 Useful root commands:
 
@@ -128,8 +130,8 @@ go run ./cmd/server
 
 Default backend address:
 
-- `http://localhost:20241`
-- Health check: `http://localhost:20241/health`
+- `http://localhost:23441`
+- Health check: `http://localhost:23441/health`
 
 ### Start storefront manually
 
@@ -141,8 +143,8 @@ npm run dev
 
 Default storefront address:
 
-- `http://localhost:20240`
-- API: `http://localhost:20241`
+- `http://localhost:23440`
+- API: `http://localhost:23441`
 
 ### Start admin manually
 
@@ -154,9 +156,9 @@ npm run dev
 
 Default admin address:
 
-- `http://localhost:20242`
+- `http://localhost:23442`
 - Backend API base: `/api/admin`
-- API proxy target: `http://localhost:20241`
+- API proxy target: `http://localhost:23441`
 
 ## Docker Compose
 
@@ -168,11 +170,11 @@ docker compose up -d
 
 Compose ports:
 
-- Storefront: `http://localhost:9100`
-- API: `http://localhost:9200`
-- Site Quality runner: `http://localhost:20243/healthz` (override with `SITE_QUALITY_RUNNER_HOST_PORT`)
-- PostgreSQL: `localhost:9410` (override with `POSTGRES_HOST_PORT`)
-- Redis: `localhost:10662` (override with `REDIS_HOST_PORT`)
+- Storefront: `http://localhost:23440`
+- API: `http://localhost:23441`
+- Site Quality runner: `http://localhost:23443/healthz` (override with `SITE_QUALITY_RUNNER_HOST_PORT`)
+- PostgreSQL: `localhost:23444` (override with `POSTGRES_HOST_PORT`)
+- Redis: `localhost:23445` (override with `REDIS_HOST_PORT`)
 
 The admin console is not a service in the root Compose file; run it manually from `go-backend/web/admin/`.
 
@@ -184,8 +186,8 @@ docker compose --profile tools up -d adminer redis-commander
 
 Optional tools:
 
-- Adminer: `http://localhost:9600`
-- Redis Commander: `http://localhost:9700`
+- Adminer: `http://localhost:23446` (override with `ADMINER_HOST_PORT`)
+- Redis Commander: `http://localhost:23447` (override with `REDIS_COMMANDER_HOST_PORT`)
 
 The root Compose file is for local development only.
 The backend directory does not contain a second Compose file; backend-only commands use this root file with `-f ../docker-compose.yml` when run from `go-backend/`.

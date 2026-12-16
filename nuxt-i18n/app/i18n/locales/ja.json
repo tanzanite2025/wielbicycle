@@ -1096,7 +1096,6 @@
     "wheelset": {
       "refineSearch": "該当モデルが多すぎます。ブランド名またはモデル名を追加してください。",
       "noModelOptions": "一致するフレームとフォークの組み合わせが見つかりません。",
-      "missingBikeFrame": "自分の自転車のフレームが見つかりませんか？",
       "modelLabel": "自転車モデルと年式",
       "selectModel": "モデルを選択",
       "scopeNotice": "結果は登録済みの前後ホイールサイズ表記とアクスル規格のみを照合します。ブレーキ、タイヤクリアランスなど他の適合条件は確認しません。",
@@ -1173,7 +1172,6 @@
       "wheelset": "フラッグシップ製品",
       "wheelComponents": "コンポーネント＆アクセサリー",
       "tire": "タイヤ",
-      "spokeRepairKits": "スポーク修理キット",
       "carbonRim": "カーボンリム"
     },
     "securityNotice": "すべてのページで HTTPS と SSL 暗号化を使用しています。お支払いは安全に処理され、カード情報は保存されません。"
@@ -1185,6 +1183,9 @@
     },
     "mobilePrimaryNavigation": {
       "ariaLabel": "メインナビゲーション",
+      "back": "カテゴリに戻る",
+      "backToSection": "「{section}」に戻る",
+      "openSubmenu": "サブメニューを開く",
       "previousCategories": "前のカテゴリ",
       "nextCategories": "次のカテゴリ",
       "sections": {
@@ -1432,15 +1433,6 @@
         "description": "This item is produced after your order is confirmed. Production time is added to the shipping time and the expected schedule will be confirmed with your order.",
         "cancellation": "Cancellation is available only before production or material cutting begins. After production starts, cancellation may be restricted and a custom handling fee may apply."
       },
-      "spokeRepairKit": {
-        "coverageEyebrow": "WHEELSET COVERAGE",
-        "coverageTitle": "Wheelset models covered by this repair kit",
-        "coverageDescription": "Choose one of these recorded wheelset models when ordering. Open a model to review its exact spoke lengths and nipple specification.",
-        "current": "Current",
-        "legacy": "Legacy",
-        "viewSpecs": "View spoke lengths",
-        "viewSpecsAria": "View exact spoke specifications for {model}"
-      },
       "rimAppearanceGuide": "Compare carbon rim finishes, weave patterns & logos"
     }
   },
@@ -1476,27 +1468,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "自転車の仕様がわかる",
+        "description": "構成済みの商品を選択します。",
+        "action": "開始"
       },
       "readyMatch": {
-        "title": "Match ready wheelsets",
-        "description": "Coming next."
+        "title": "すぐに購入できるホイールを探す",
+        "description": "近日公開予定です。"
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "購入方法を選択",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
-        "modalDescription": "Choose what you know now. We only ask for missing fit details."
+        "title": "自転車の仕様を調べる",
+        "description": "いくつかの質問に答えて適合する仕様を確認します。",
+        "action": "開始",
+        "modalDescription": "わかる項目を選択してください。不足している適合情報だけをお尋ねします。"
       },
       "contactService": {
-        "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "modalTitle": "メールまたはチャットでサポートに問い合わせる",
+        "title": "メールでサポートに問い合わせる",
+        "description": "仕様や質問をメールでお送りください。",
+        "action": "開始"
       }
     },
     "help": {
@@ -1715,8 +1707,6 @@
     "openTool": "ツールを開く",
     "schwalbeTireSelectorLabel": "Schwalbe タイヤ選択ツール",
     "schwalbeTireSelectorDescription": "モデルとサイズで Schwalbe タイヤカタログを検索・絞り込みし、構造と仕様の説明を確認できます。",
-    "brandWheelsetSpokeSpecsLabel": "ホイールのスポーク・ニップル仕様検索",
-    "brandWheelsetSpokeSpecsDescription": "ブランドで絞り込むかホイールモデルを検索し、スポーク長、組み方、ニップル仕様と補修キットの説明を確認できます。",
     "spokeLengthCalculatorLabel": "スポーク長計算ツール",
     "spokeLengthCalculatorDescription": "リム、ハブ、組み方、補正、ニップルを設定する完全なウィザードで前後輪のスポーク長を計算し、測定方法と結果の説明を確認できます。",
     "spokeLacingTopologySimulatorLabel": "スポーク組みシミュレーター",
@@ -1788,11 +1778,6 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
-    },
-    "modes": {
-      "label": "照合方法",
-      "questionnaire": "条件から探す",
-      "bikeModel": "自転車モデルから探す"
     },
     "optionHelp": {
       "trigger": "{option}の詳細を表示"

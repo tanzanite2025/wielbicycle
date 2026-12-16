@@ -31,8 +31,7 @@ func (r *ProductRepository) WithTx(tx *gorm.DB) *ProductRepository {
 
 // WithinTransaction executes a product mutation against one database
 // transaction. It is used by service fallback paths that do not have the
-// application-wide TxManager but still need product-owned relations, such as
-// spoke repair-kit compatibility rows, to commit atomically with the product.
+// application-wide TxManager but still need related catalog records to commit atomically.
 func (r *ProductRepository) WithinTransaction(fn func(*ProductRepository) error) error {
 	if r == nil || r.db == nil {
 		return gorm.ErrInvalidData
@@ -92,15 +91,6 @@ func (r *ProductRepository) preloadProductVariantOptionValues(db *gorm.DB) *gorm
 		return query
 	}
 	return db
-}
-
-func (r *ProductRepository) preloadSpokeRepairKitModels(db *gorm.DB) *gorm.DB {
-	if !r.db.Migrator().HasTable(&product.SpokeRepairKitModel{}) {
-		return db
-	}
-	return db.Preload("SpokeRepairKitModels", func(db *gorm.DB) *gorm.DB {
-		return db.Order("product_spoke_repair_kit_models.sort_order ASC, product_spoke_repair_kit_models.id ASC")
-	})
 }
 
 func (r *ProductRepository) preloadProductOptionValueRelations(db *gorm.DB) *gorm.DB {
@@ -237,7 +227,6 @@ func (r *ProductRepository) FindByIDContext(ctx context.Context, id uint) (*prod
 	}).Preload("Variants", func(db *gorm.DB) *gorm.DB {
 		return orderProductVariants(db)
 	})
-	query = r.preloadSpokeRepairKitModels(query)
 	err := query.Preload("AfterSalesTemplate").Preload("PackagingTemplate").Preload("CustomsClassificationProfile").First(&p, id).Error
 	if err != nil {
 		return nil, err
@@ -358,26 +347,6 @@ func (r *ProductRepository) populateProductShippingTemplateBindingProjections(it
 	return nil
 }
 
-// ReplaceSpokeRepairKitModels replaces the product-owned compatibility choices.
-// The caller may invoke it inside the product mutation transaction.
-func (r *ProductRepository) ReplaceSpokeRepairKitModels(productID uint, models []product.SpokeRepairKitModel) error {
-	if !r.db.Migrator().HasTable(&product.SpokeRepairKitModel{}) {
-		return nil
-	}
-	if err := r.db.Where("product_id = ?", productID).Delete(&product.SpokeRepairKitModel{}).Error; err != nil {
-		return err
-	}
-	if len(models) == 0 {
-		return nil
-	}
-	for index := range models {
-		models[index].ID = 0
-		models[index].ProductID = productID
-		models[index].SortOrder = index * 10
-	}
-	return r.db.Create(&models).Error
-}
-
 // FindBySlug finds a product by slug. When locale is empty, it treats products
 // as a unified storefront catalog item instead of a translated content row.
 func (r *ProductRepository) FindBySlug(slug, locale string) (*product.Product, error) {
@@ -391,7 +360,6 @@ func (r *ProductRepository) FindBySlugContext(ctx context.Context, slug, locale 
 	}).Preload("Variants", func(db *gorm.DB) *gorm.DB {
 		return orderProductVariants(db)
 	}).Preload("AfterSalesTemplate").Preload("PackagingTemplate").Preload("CustomsClassificationProfile").Where("slug = ?", slug)
-	query = r.preloadSpokeRepairKitModels(query)
 
 	if locale != "" {
 		query = query.Where("locale = ?", locale)
@@ -412,7 +380,6 @@ func (r *ProductRepository) FindBySKU(sku string) (*product.Product, error) {
 	var p product.Product
 	query := r.preloadProductCategory(r.db.Preload("Brand")).Preload("Media", orderProductMedia).
 		Preload("Variants", func(db *gorm.DB) *gorm.DB { return orderProductVariants(db) })
-	query = r.preloadSpokeRepairKitModels(query)
 	err := query.Preload("AfterSalesTemplate").Preload("PackagingTemplate").Preload("CustomsClassificationProfile").
 		Joins("JOIN product_variants product_sku_lookup ON product_sku_lookup.product_id = products.id AND product_sku_lookup.deleted_at IS NULL AND product_sku_lookup.sku = ?", sku).
 		First(&p).Error

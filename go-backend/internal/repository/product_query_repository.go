@@ -151,7 +151,7 @@ func (r *ProductRepository) List(locale, status string, featured bool, offset, l
 		Preload("Brand").
 		Preload("Media", orderProductMedia).
 		Preload("Variants", orderProductVariants))
-	query = r.preloadSpokeRepairKitModels(query).
+	query = query.
 		Preload("AfterSalesTemplate").
 		Preload("PackagingTemplate").
 		Where(activeVariantExistsSQL("pv_list"))
@@ -224,7 +224,7 @@ func (r *ProductRepository) ListPublicAvailable(locale string, offset, limit int
 		Preload("Variants", func(db *gorm.DB) *gorm.DB {
 			return orderProductVariants(db)
 		}))
-	query = r.preloadSpokeRepairKitModels(query).
+	query = query.
 		Preload("AfterSalesTemplate").
 		Preload("PackagingTemplate").
 		Where("products.status = ?", "active").
@@ -266,7 +266,7 @@ func (r *ProductRepository) ListRecommendationCandidates(input ProductRecommenda
 		Preload("Brand").
 		Preload("Media", orderProductMedia).
 		Preload("Variants", orderProductVariants))
-	query = r.preloadSpokeRepairKitModels(query).
+	query = query.
 		Preload("AfterSalesTemplate").
 		Preload("PackagingTemplate").
 		Where("products.status = ?", "active").
@@ -341,12 +341,11 @@ func (r *ProductRepository) ListQuickBuyCandidates(input ProductQuickBuyCandidat
 		Preload("Brand").
 		Preload("Media", orderProductMedia).
 		Preload("Variants", orderProductVariants)
-	query = r.preloadSpokeRepairKitModels(query).
+	query = query.
 		Preload("AfterSalesTemplate").
 		Preload("PackagingTemplate")
 
 	query = applyQuickBuyCandidateScope(query, input)
-	query = r.excludeSpokeRepairKitProductsFromQuickBuy(query)
 	var err error
 	query, err = applyProductSpecFilters(query, input.SpecFilters, r.db.Name())
 	query = preloadSalesVariantsMatchingAxleInterfaceCatalogFilters(query, input.SpecFilters, r.db.Name(), true)
@@ -374,33 +373,6 @@ func (r *ProductRepository) ListQuickBuyCandidates(input ProductQuickBuyCandidat
 		return nil, 0, err
 	}
 	return products, total, nil
-}
-
-// excludeSpokeRepairKitProductsFromQuickBuy keeps the repair-kit purchase
-// contract on the product detail page, where the buyer must choose one
-// compatible wheelset model. The table-existence guard keeps lightweight
-// repository tests and pre-migration read paths compatible with older schemas.
-func (r *ProductRepository) excludeSpokeRepairKitProductsFromQuickBuy(query *gorm.DB) *gorm.DB {
-	if r == nil || r.db == nil || query == nil || !r.db.Migrator().HasTable(&product.ProductCategory{}) {
-		return query
-	}
-	return query.Where(`(
-		products.product_category_id IS NULL
-		OR products.product_category_id NOT IN (
-		WITH RECURSIVE spoke_repair_kit_category_tree(id) AS (
-			SELECT id
-			FROM product_categories
-			WHERE slug = ?
-
-			UNION ALL
-
-			SELECT child.id
-			FROM product_categories child
-			JOIN spoke_repair_kit_category_tree parent ON child.parent_id = parent.id
-		)
-		SELECT id FROM spoke_repair_kit_category_tree
-		)
-	)`, product.SpokeRepairKitProductCategorySlug)
 }
 
 func (r *ProductRepository) ListQuickBuyFilterValues(input ProductQuickBuyCandidateQuery, slugs []string) (map[string][]string, error) {
@@ -453,7 +425,6 @@ func (r *ProductRepository) ListQuickBuyFilterValues(input ProductQuickBuyCandid
 
 func (r *ProductRepository) quickBuyCandidateProductIDs(input ProductQuickBuyCandidateQuery) ([]uint, error) {
 	query := applyQuickBuyCandidateScope(r.db.Model(&product.Product{}), input)
-	query = r.excludeSpokeRepairKitProductsFromQuickBuy(query)
 	filteredQuery, err := applyProductSpecFilters(query, input.SpecFilters, r.db.Name())
 	if err != nil {
 		return nil, err
@@ -522,7 +493,7 @@ func (r *ProductRepository) SearchPublic(input ProductSearchQuery) ([]product.Pr
 		Preload("CustomsClassificationProfile").
 		Preload("Media", orderProductMedia).
 		Preload("Variants", orderProductVariants))
-	query = r.preloadSpokeRepairKitModels(query).
+	query = query.
 		Preload("AfterSalesTemplate").
 		Preload("PackagingTemplate").
 		Where(activeVariantExistsSQL("pv_public"))
@@ -565,7 +536,6 @@ func (r *ProductRepository) SearchPublicCompact(input ProductSearchQuery) ([]pro
 		}).
 		Where(activeVariantExistsSQL("pv_public_compact"))
 	query = r.preloadProductCategory(query)
-	query = r.preloadSpokeRepairKitModels(query)
 
 	var err error
 	query, err = applyPublicProductSearchFilters(query, input, r.db.Name())
@@ -665,7 +635,6 @@ func (r *ProductRepository) FindAllWithFilters(page, pageSize int, status, local
 	var total int64
 
 	query := r.preloadProductCategory(r.db.Model(&product.Product{}).Preload("Brand").Preload("CustomsClassificationProfile").Preload("Media", orderProductMedia).Preload("Variants", orderProductVariants).Preload("AfterSalesTemplate").Preload("PackagingTemplate"))
-	query = r.preloadSpokeRepairKitModels(query)
 
 	if status != "" {
 		query = query.Where("status = ?", status)

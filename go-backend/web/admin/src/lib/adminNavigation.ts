@@ -144,8 +144,6 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     permission: 'product:view',
     children: [
       { id: 'selection-quick-buy', path: '/selection/quick-buy', routeName: 'SelectionQuickBuy', label: 'QUICK 选配流程' },
-      { id: 'selection-configuration-keys', path: '/selection/configuration-keys', routeName: 'SelectionConfigurationKeys', label: 'Key 管理' },
-      { id: 'selection-wheelset-fit-questionnaire', path: '/selection/wheelset-fit-questionnaire', routeName: 'SelectionWheelsetFitQuestionnaire', label: '轮组选型问卷' },
     ],
   },
   {

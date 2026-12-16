@@ -7,7 +7,7 @@ import { fullyTranslatedStorefrontPageMessageNamespaces } from '../app/i18n/full
 import localeManifest from '../app/i18n/locales.manifest.ts'
 
 const storefrontOrigin = process.env.PAGE_MESSAGE_NAMESPACE_LOCALE_LOADER_SSR_ORIGIN
-  || 'http://127.0.0.1:20240'
+  || 'http://127.0.0.1:23440'
 const supportedLocales = ['en', 'zh_cn', 'fr'] as const
 const manifestLocaleCodes = localeManifest.map(locale => normalizePageMessageLocale(locale.code)).sort()
 const pageMessageNamespacesDirectory = path.resolve(process.cwd(), 'app/i18n/page-messages')

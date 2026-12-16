@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "Je connais les caractéristiques de mon vélo",
+      "description": "Choisissez maintenant les articles configurés.",
+      "action": "Commencer"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "Trouver des roues complètes prêtes à rouler",
+      "description": "Bientôt disponible."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "Choisissez par où commencer",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
-      "modalDescription": "Choose what you know now. We only ask for missing fit details."
+      "title": "Trouver les caractéristiques de mon vélo",
+      "description": "Répondez à quelques questions pour trouver les caractéristiques adaptées.",
+      "action": "Commencer",
+      "modalDescription": "Indiquez ce que vous savez déjà. Nous demanderons uniquement les informations de compatibilité manquantes."
     },
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "Contacter l’assistance par e-mail ou par chat",
+      "title": "Assistance par e-mail",
+      "description": "Envoyez vos caractéristiques ou vos questions par e-mail.",
+      "action": "Commencer"
     }
   },
   "help": {

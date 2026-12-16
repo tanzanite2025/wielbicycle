@@ -32,7 +32,6 @@ export const fullyTranslatedStorefrontPageMessageNamespaces: ReadonlySet<string>
   'resourcesPictureWarehouseShared',
   'resourcesPictureWarehouseBrand',
   'resourcesPictureWarehouseRiders',
-  'brandWheelsetSpokeSpecs',
   'resourcesSpokeCalculator',
   'guidesTireguides',
   'guidesTireSelectionGuide',

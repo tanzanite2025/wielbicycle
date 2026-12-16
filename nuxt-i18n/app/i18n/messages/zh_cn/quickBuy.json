@@ -23,13 +23,13 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "我知道自己的规格",
+      "description": "直接选择已配置好的商品。",
+      "action": "开始"
     },
     "readyMatch": {
-      "title": "Match ready wheelsets",
-      "description": "Coming next."
+      "title": "匹配现成轮组",
+      "description": "即将推出。"
     },
     "wheelsetSelectionAssistant": {
       "title": "查找我的车辆规格",
@@ -38,12 +38,12 @@
       "modalDescription": "先选择你已经知道的内容，我们只询问缺失的适配信息。"
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "选择开始方式",
     "contactService": {
-      "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "modalTitle": "通过邮件或在线聊天联系支持",
+      "title": "邮件联系支持",
+      "description": "通过电子邮件发送规格信息或问题。",
+      "action": "开始"
     }
   },
   "help": {

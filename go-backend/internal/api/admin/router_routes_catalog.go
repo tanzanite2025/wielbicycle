@@ -29,8 +29,6 @@ func registerProductRoutes(
 	spokeCatalogHandler *SpokeCatalogHandler,
 	quickBuyHandler *QuickBuyHandler,
 	selectionAssistantHandler *SelectionAssistantHandler,
-	selectionConfigurationKeyHandler *SelectionConfigurationKeyHandler,
-	wheelsetFitQuestionnaireHandler *WheelsetFitQuestionnaireHandler,
 ) {
 	// 商品成本与供应商资料是独立附加域，只读写自身 SKU/名称快照。
 	// The /procurement path and permission values are legacy compatibility
@@ -184,29 +182,6 @@ func registerProductRoutes(
 		selectionAssistantGroup.PUT("/flows/:id/configuration", middleware.RequirePermission(auth.PermProductEdit), selectionAssistantHandler.SaveFlowConfiguration)
 		selectionAssistantGroup.POST("/flow-versions/:version_id/validate", selectionAssistantHandler.ValidateVersion)
 		selectionAssistantGroup.POST("/flow-versions/:version_id/publish", middleware.RequirePermission(auth.PermProductEdit), selectionAssistantHandler.PublishVersion)
-	}
-
-	selectionConfigurationKeyGroup := authenticated.Group("/selection-configuration")
-	selectionConfigurationKeyGroup.Use(middleware.RequirePermission(auth.PermProductView))
-	{
-		selectionConfigurationKeyGroup.GET("/keys", selectionConfigurationKeyHandler.List)
-		selectionConfigurationKeyGroup.GET("/keys/options", selectionConfigurationKeyHandler.ListOptions)
-		selectionConfigurationKeyGroup.POST("/keys", middleware.RequirePermission(auth.PermProductEdit), selectionConfigurationKeyHandler.Create)
-		selectionConfigurationKeyGroup.PUT("/keys/:id", middleware.RequirePermission(auth.PermProductEdit), selectionConfigurationKeyHandler.Update)
-	}
-
-	wheelsetFitQuestionnaireGroup := authenticated.Group("/wheelset-fit-questionnaire")
-	wheelsetFitQuestionnaireGroup.Use(middleware.RequirePermission(auth.PermProductView))
-	{
-		wheelsetFitQuestionnaireGroup.GET("/current", wheelsetFitQuestionnaireHandler.GetCurrentVersion)
-		wheelsetFitQuestionnaireGroup.GET("/product-filter-options", wheelsetFitQuestionnaireHandler.GetProductFilterOptions)
-		wheelsetFitQuestionnaireGroup.POST("/draft", middleware.RequirePermission(auth.PermProductEdit), wheelsetFitQuestionnaireHandler.CreateDraft)
-		wheelsetFitQuestionnaireGroup.POST("/questions", middleware.RequirePermission(auth.PermProductEdit), wheelsetFitQuestionnaireHandler.CreateQuestion)
-		wheelsetFitQuestionnaireGroup.PUT("/questions/order", middleware.RequirePermission(auth.PermProductEdit), wheelsetFitQuestionnaireHandler.ReorderQuestions)
-		wheelsetFitQuestionnaireGroup.PUT("/questions/:id", middleware.RequirePermission(auth.PermProductEdit), wheelsetFitQuestionnaireHandler.UpdateQuestion)
-		wheelsetFitQuestionnaireGroup.DELETE("/questions/:id", middleware.RequirePermission(auth.PermProductEdit), wheelsetFitQuestionnaireHandler.DeleteQuestion)
-		wheelsetFitQuestionnaireGroup.POST("/versions/:version_id/validate", wheelsetFitQuestionnaireHandler.ValidateVersion)
-		wheelsetFitQuestionnaireGroup.POST("/versions/:version_id/publish", middleware.RequirePermission(auth.PermProductEdit), wheelsetFitQuestionnaireHandler.PublishVersion)
 	}
 
 	attributesGroup := authenticated.Group("/attributes")

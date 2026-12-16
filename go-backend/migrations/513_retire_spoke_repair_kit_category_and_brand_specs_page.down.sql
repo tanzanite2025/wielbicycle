@@ -1,0 +1,2 @@
+-- This migration permanently deletes repair-kit products and page history.
+-- No data is recreated when rolling back application migrations.

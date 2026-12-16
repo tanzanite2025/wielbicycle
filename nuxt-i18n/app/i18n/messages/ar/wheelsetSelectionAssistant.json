@@ -37,11 +37,6 @@
     "label": "Question cards",
     "goToQuestion": "Show question"
   },
-  "modes": {
-    "label": "طريقة المطابقة",
-    "questionnaire": "حسب المتطلبات",
-    "bikeModel": "حسب طراز الدراجة"
-  },
   "optionHelp": {
     "trigger": "عرض تفاصيل {option}"
   }

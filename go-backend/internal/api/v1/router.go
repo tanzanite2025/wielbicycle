@@ -9,7 +9,6 @@ import (
 	analyticsapi "commerce-platform/internal/api/v1/analytics"
 	"commerce-platform/internal/api/v1/auth"
 	"commerce-platform/internal/api/v1/behavior"
-	brandwheelsetspokeapi "commerce-platform/internal/api/v1/brandwheelsetspoke"
 	"commerce-platform/internal/api/v1/cart"
 	"commerce-platform/internal/api/v1/checkout"
 	"commerce-platform/internal/api/v1/content"
@@ -217,7 +216,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 	suggestionFeedbackHandler.ConfigureHoneypot(honeypot.NewPolicy(cfg.AntiAbuse.HoneypotMode))
 	spokeHandler := spoke.NewHandler(services.Spoke)
 	wheelsetLacingHandler := wheelsetlacingapi.NewWheelsetLacingEngineeringHTTPHandler(services.WheelsetLacing)
-	brandWheelsetSpokeHandler := brandwheelsetspokeapi.NewHandler()
 	behaviorEventHandler := behavior.NewHandler(services.BehaviorEvents)
 	recommendationHandler := recommendation.NewHandler(services.Recommendations)
 	attributionSigner, attributionErr := attributionpkg.NewSigner(cfg.JWT.Secret)
@@ -472,20 +470,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 		wheelsetLacingGroup.Use(middleware.RateLimit(30))
 		{
 			wheelsetLacingHandler.RegisterWheelsetLacingEngineeringRoutes(wheelsetLacingGroup)
-		}
-
-		// The repair-kit directory exposes published model and exact
-		// specification data publicly. Keep optional auth so signed-in requests
-		// can be keyed by user while the shared limiter protects anonymous traffic.
-		// Optional auth runs before the shared limiter so authenticated requests
-		// are keyed by user while anonymous probing remains keyed by IP/fingerprint.
-		wheelsetSpokeGroup := v1.Group("/wheelset-spoke-specs")
-		wheelsetSpokeGroup.Use(
-			middleware.OptionalAuthMiddleware(authService),
-			middleware.SpokeRateLimit(deps.RedisClient),
-		)
-		{
-			brandWheelsetSpokeHandler.RegisterRoutes(wheelsetSpokeGroup)
 		}
 
 		checkoutGroup := v1.Group("/checkout")

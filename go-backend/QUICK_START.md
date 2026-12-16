@@ -18,8 +18,8 @@ docker compose up -d postgres redis
 
 This starts:
 
-- PostgreSQL: `localhost:9410` (override with `POSTGRES_HOST_PORT`)
-- Redis: `localhost:10662` (override with `REDIS_HOST_PORT`)
+- PostgreSQL: `localhost:23444` (override with `POSTGRES_HOST_PORT`)
+- Redis: `localhost:23445` (override with `REDIS_HOST_PORT`)
 
 ## Initialize or Migrate the Database
 
@@ -48,14 +48,14 @@ go run ./cmd/server
 
 Default native DEV address:
 
-- API: `http://localhost:20241`
-- Health: `http://localhost:20241/health`
-- Ready: `http://localhost:20241/ready`
+- API: `http://localhost:23441`
+- Health: `http://localhost:23441/health`
+- Ready: `http://localhost:23441/ready`
 
 ## Smoke Test
 
 ```powershell
-Invoke-RestMethod http://localhost:20241/health
+Invoke-RestMethod http://localhost:23441/health
 ```
 
 Expected shape:

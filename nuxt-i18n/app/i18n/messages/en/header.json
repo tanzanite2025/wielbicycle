@@ -5,6 +5,9 @@
   },
   "mobilePrimaryNavigation": {
     "ariaLabel": "Mobile primary navigation",
+    "back": "Back to categories",
+    "backToSection": "Back to {section}",
+    "openSubmenu": "Open submenu",
     "previousCategories": "Previous categories",
     "nextCategories": "Next categories",
     "sections": {

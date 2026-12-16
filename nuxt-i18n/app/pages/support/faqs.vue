@@ -25,23 +25,68 @@
         :placeholder="t('supportFaqs.ui.searchPlaceholder')"
         class="faqs-search__input"
       />
-      <span v-if="searchQuery" class="faqs-search__clear" @click="searchQuery = ''">✕</span>
+      <button
+        v-if="searchQuery"
+        type="button"
+        class="faqs-search__clear"
+        :aria-label="t('filter.clearSearch', 'Clear search')"
+        @click="searchQuery = ''"
+      >
+        ✕
+      </button>
     </div>
 
     <div v-if="allPages.length > 0" class="faqs-layout">
       <!-- FAQ page filters -->
       <aside class="faqs-sidebar" :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')">
         <div class="faqs-sidebar__label">{{ t('supportFaqs.ui.pagesLabel', 'FAQ pages') }}</div>
-        <select
-          v-model="activePageId"
-          class="faqs-mobile-page-select"
-          :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')"
+        <div
+          ref="mobileFaqPageFilter"
+          class="faqs-mobile-page-filter"
+          @focusout="handleMobileFaqPageFilterFocusOut"
         >
-          <option value="all">{{ t('supportFaqs.ui.all') }}</option>
-          <option v-for="page in allPages" :key="page.pageId" :value="page.pageId">
-            {{ page.title || page.pageId }}
-          </option>
-        </select>
+          <button
+            ref="mobileFaqPageFilterTrigger"
+            type="button"
+            class="faqs-mobile-page-select"
+            :aria-label="`${t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')}: ${selectedFaqPageLabel}`"
+            aria-haspopup="listbox"
+            :aria-controls="isMobileFaqPageFilterOpen ? 'support-faq-page-options' : undefined"
+            :aria-expanded="isMobileFaqPageFilterOpen"
+            @click="toggleMobileFaqPageFilter"
+            @keydown.down.prevent="handleMobileFaqPageTriggerArrowKey"
+            @keydown.up.prevent="handleMobileFaqPageTriggerArrowKey"
+          >
+            <span class="faqs-mobile-page-select__label">{{ selectedFaqPageLabel }}</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div
+            v-if="isMobileFaqPageFilterOpen"
+            id="support-faq-page-options"
+            class="faqs-mobile-page-options"
+            :class="{ 'faqs-mobile-page-options--above': isMobileFaqPageFilterAboveTrigger }"
+            role="listbox"
+            :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')"
+            :style="{ maxHeight: mobileFaqPageOptionsMaxHeight }"
+            @keydown="handleMobileFaqPageOptionsKeydown"
+          >
+            <button
+              v-for="(option, index) in faqPageOptions"
+              :id="`support-faq-page-option-${index}`"
+              :key="option.id"
+              type="button"
+              class="faqs-mobile-page-option"
+              role="option"
+              :aria-selected="activePageId === option.id"
+              tabindex="-1"
+              @click="selectFaqPage(option.id)"
+            >
+              {{ option.label }}
+            </button>
+          </div>
+        </div>
         <div class="faqs-tabs">
           <button
             type="button"
@@ -121,7 +166,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useHead, useI18n } from '#imports'
 import GlobalAllFaqsDesktopGroupedSearchResultsPanel from '~/components/faq/GlobalAllFaqsDesktopGroupedSearchResultsPanel.vue'
 import GlobalAllFaqsMobileGroupedSearchResultsPanel from '~/components/faq/GlobalAllFaqsMobileGroupedSearchResultsPanel.vue'
@@ -179,6 +224,155 @@ useHead(() => ({
 }))
 
 const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
+
+const isMobileFaqPageFilterOpen = ref(false)
+const isMobileFaqPageFilterAboveTrigger = ref(false)
+const mobileFaqPageOptionsMaxHeight = ref('352px')
+const mobileFaqPageFilter = ref<HTMLDivElement | null>(null)
+const mobileFaqPageFilterTrigger = ref<HTMLButtonElement | null>(null)
+
+const faqPageOptions = computed(() => [
+  { id: 'all', label: t('supportFaqs.ui.all') },
+  ...allPages.value.map(page => ({
+    id: page.pageId,
+    label: page.title || page.pageId,
+  })),
+])
+
+const selectedFaqPageLabel = computed(() => {
+  return faqPageOptions.value.find(option => option.id === activePageId.value)?.label
+    || t('supportFaqs.ui.all')
+})
+
+function focusSelectedMobileFaqPageOption() {
+  const selectedOption = mobileFaqPageFilter.value?.querySelector<HTMLButtonElement>(
+    '.faqs-mobile-page-option[aria-selected="true"]',
+  )
+
+  if (!selectedOption) return
+
+  selectedOption.scrollIntoView({ block: 'nearest' })
+  selectedOption.focus()
+}
+
+function updateMobileFaqPageOptionsPosition() {
+  const trigger = mobileFaqPageFilterTrigger.value
+  if (!trigger) return
+
+  const bounds = trigger.getBoundingClientRect()
+  const desiredHeight = Math.min(faqPageOptions.value.length * 44, window.innerHeight * 0.55, 352)
+  const spaceBelow = window.innerHeight - bounds.bottom - 12
+  const spaceAbove = bounds.top - 12
+
+  isMobileFaqPageFilterAboveTrigger.value = spaceBelow < desiredHeight && spaceAbove > spaceBelow
+  mobileFaqPageOptionsMaxHeight.value = `${Math.max(0, Math.min(desiredHeight, isMobileFaqPageFilterAboveTrigger.value ? spaceAbove : spaceBelow))}px`
+}
+
+function openMobileFaqPageFilter() {
+  if (isMobileFaqPageFilterOpen.value) return
+
+  isMobileFaqPageFilterOpen.value = true
+  nextTick(() => {
+    updateMobileFaqPageOptionsPosition()
+    focusSelectedMobileFaqPageOption()
+  })
+}
+
+function toggleMobileFaqPageFilter() {
+  if (isMobileFaqPageFilterOpen.value) {
+    closeMobileFaqPageFilter()
+    return
+  }
+
+  openMobileFaqPageFilter()
+}
+
+function handleMobileFaqPageTriggerArrowKey() {
+  if (isMobileFaqPageFilterOpen.value) {
+    focusSelectedMobileFaqPageOption()
+    return
+  }
+
+  openMobileFaqPageFilter()
+}
+
+function closeMobileFaqPageFilter(restoreFocus = false) {
+  isMobileFaqPageFilterOpen.value = false
+
+  if (restoreFocus) {
+    nextTick(() => mobileFaqPageFilterTrigger.value?.focus())
+  }
+}
+
+function selectFaqPage(pageId: string) {
+  activePageId.value = pageId
+  closeMobileFaqPageFilter(true)
+}
+
+function handleMobileFaqPageOptionsKeydown(event: KeyboardEvent) {
+  const options = mobileFaqPageFilter.value?.querySelectorAll<HTMLButtonElement>('.faqs-mobile-page-option')
+  if (!options?.length) return
+
+  const currentIndex = Array.from(options).indexOf(document.activeElement as HTMLButtonElement)
+  let nextIndex = currentIndex
+
+  if (event.key === 'ArrowDown') nextIndex = Math.min(currentIndex + 1, faqPageOptions.value.length - 1)
+  else if (event.key === 'ArrowUp') nextIndex = Math.max(currentIndex - 1, 0)
+  else if (event.key === 'Home') nextIndex = 0
+  else if (event.key === 'End') nextIndex = faqPageOptions.value.length - 1
+  else if (event.key === 'Escape') {
+    event.preventDefault()
+    closeMobileFaqPageFilter(true)
+    return
+  } else {
+    return
+  }
+
+  event.preventDefault()
+  options[nextIndex]?.focus()
+}
+
+function handleMobileFaqPageFilterPointerDown(event: PointerEvent) {
+  if (!mobileFaqPageFilter.value?.contains(event.target as Node)) {
+    closeMobileFaqPageFilter()
+  }
+}
+
+function handleMobileFaqPageFilterFocusOut(event: FocusEvent) {
+  const nextTarget = event.relatedTarget
+
+  if (!(nextTarget instanceof Node) || !mobileFaqPageFilter.value?.contains(nextTarget)) {
+    closeMobileFaqPageFilter()
+  }
+}
+
+function handleMobileFaqPageFilterResize() {
+  if (window.innerWidth >= 768) {
+    closeMobileFaqPageFilter()
+    return
+  }
+
+  updateMobileFaqPageOptionsPosition()
+}
+
+watch(isMobileFaqPageFilterOpen, (isOpen) => {
+  if (!import.meta.client) return
+
+  if (isOpen) {
+    document.addEventListener('pointerdown', handleMobileFaqPageFilterPointerDown)
+    window.addEventListener('resize', handleMobileFaqPageFilterResize)
+  } else {
+    document.removeEventListener('pointerdown', handleMobileFaqPageFilterPointerDown)
+    window.removeEventListener('resize', handleMobileFaqPageFilterResize)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (import.meta.client) {
+    document.removeEventListener('pointerdown', handleMobileFaqPageFilterPointerDown)
+    window.removeEventListener('resize', handleMobileFaqPageFilterResize)
+  }
+})
 </script>
 
 <style scoped>
@@ -221,7 +415,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 
 .faqs-search {
   position: relative;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
@@ -229,12 +423,15 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 
 .faqs-search__input {
   width: 100%;
-  padding: 0.8rem 2.5rem 0.8rem 1.25rem;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0.5rem 2.5rem 0.5rem 1.25rem;
   border-radius: 9999px;
   border: 1px solid rgba(148, 163, 184, 0.1);
   background: var(--tz-input-surface);
   color: var(--tz-text-primary);
-  font-size: 0.95rem;
+  font-size: max(16px, 0.95rem);
+  line-height: 1.3;
   transition: all 0.2s;
 }
 
@@ -256,6 +453,10 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   transform: translateY(-50%);
   color: var(--tz-text-muted);
   cursor: pointer;
+  border: 0;
+  padding: 0.25rem;
+  background: transparent;
+  line-height: 1;
   font-size: 14px;
 }
 
@@ -344,11 +545,12 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 
   .faqs-search {
     max-width: none;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
   }
 
   .faqs-search__input {
-    padding: 0.78rem 2.5rem 0.78rem 1rem;
+    height: 48px;
+    padding: 0.5rem 2.5rem 0.5rem 1rem;
     border-radius: 0.9rem;
     border-color: rgba(20, 32, 43, 0.14);
     background: var(--tz-card-surface);
@@ -501,16 +703,95 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   }
 
   .faqs-mobile-page-select {
-    display: block;
+    display: flex;
     width: 100%;
-    min-height: 3.5rem;
-    padding: 0.75rem 1rem;
+    height: 48px;
+    min-height: 48px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
     border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 9999px;
     background: var(--tz-card-surface);
     color: var(--tz-text-primary);
-    font-size: 1rem;
-    font-weight: 700;
+    font-size: max(16px, 1rem);
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faqs-mobile-page-filter {
+    position: relative;
+  }
+
+  .faqs-mobile-page-select__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .faqs-mobile-page-select > svg {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+  }
+
+  .faqs-mobile-page-select:focus-visible {
+    outline: 2px solid var(--tz-form-control-focus-border);
+    outline-offset: 2px;
+  }
+
+  .faqs-mobile-page-options {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    left: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.25rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 0.9rem;
+    background: var(--tz-card-surface);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+    scrollbar-gutter: stable;
+  }
+
+  .faqs-mobile-page-options--above {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+  }
+
+  .faqs-mobile-page-option {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: 0.55rem;
+    background: transparent;
+    color: var(--tz-text-primary);
+    font-size: max(14px, 0.9rem);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faqs-mobile-page-option:hover,
+  .faqs-mobile-page-option:focus-visible {
+    outline: none;
+    background: var(--tz-site-accent-selected-surface);
+  }
+
+  .faqs-mobile-page-option[aria-selected='true'] {
+    background: var(--tz-site-accent);
+    color: #fff;
   }
 
   .faqs-tabs {
