@@ -1,5 +1,5 @@
 # Multi-stage production build.
-FROM public.ecr.aws/docker/library/golang:1.26.11-alpine AS builder
+FROM public.ecr.aws/docker/library/golang:1.26.12-alpine AS builder
 
 ARG VERSION=dev
 ARG BUILD_TIME=unknown
