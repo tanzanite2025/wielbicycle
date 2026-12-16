@@ -45,6 +45,10 @@ BEGIN
         RAISE EXCEPTION 'Product category % has been removed', NEW.slug USING ERRCODE = '23514';
     END IF;
 
+    IF NEW.slug = ANY(protected_system_category_slugs) AND NOT NEW.is_enabled THEN
+        RAISE EXCEPTION 'System product category % must remain enabled', NEW.slug USING ERRCODE = '23514';
+    END IF;
+
     RETURN NEW;
 END`
 
