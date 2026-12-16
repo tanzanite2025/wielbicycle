@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:15
+        image: mirror.gcr.io/library/postgres:15
         env:
           POSTGRES_USER: commerce_platform
           POSTGRES_PASSWORD: commerce_platform_test
@@ -59,7 +59,7 @@ jobs:
           - 5432:5432
       
       redis:
-        image: redis:7-alpine
+        image: mirror.gcr.io/library/redis:7-alpine
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 10s
@@ -86,8 +86,9 @@ jobs:
         run: |
           production_nginx_image="$(awk '$1 == "FROM" { print $2; exit }' deployment/docker/web.Dockerfile)"
           test -n "$production_nginx_image"
-          docker pull "$production_nginx_image"
-          echo "PRODUCTION_NGINX_UPLOAD_CACHE_BOUNDARY_TEST_IMAGE=$production_nginx_image" >> "$GITHUB_ENV"
+          production_nginx_test_image="mirror.gcr.io/library/$production_nginx_image"
+          docker pull "$production_nginx_test_image"
+          echo "PRODUCTION_NGINX_UPLOAD_CACHE_BOUNDARY_TEST_IMAGE=$production_nginx_test_image" >> "$GITHUB_ENV"
 
       - name: Run tests
         working-directory: go-backend
@@ -156,7 +157,7 @@ jobs:
           docker run --rm \
             -v "${GITHUB_WORKSPACE}:/repo" \
             -w /repo \
-            zricethezav/gitleaks:v8.24.2 \
+            mirror.gcr.io/zricethezav/gitleaks:v8.24.2 \
             git \
             /repo \
             --config=/repo/.gitleaks.toml \
