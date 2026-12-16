@@ -44,7 +44,7 @@ jobs:
       - name: Install pinned Caddy for edge integration tests
         run: |
           caddy_version="2.11.4"
-          curl --fail --silent --show-error --location \
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
             "https://github.com/caddyserver/caddy/releases/download/v${caddy_version}/caddy_${caddy_version}_linux_amd64.tar.gz" \
             --output /tmp/caddy-linux-amd64.tar.gz
           tar -xzf /tmp/caddy-linux-amd64.tar.gz -C /tmp caddy
