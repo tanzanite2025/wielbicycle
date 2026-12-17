@@ -74,7 +74,7 @@ func TestEvaluateHashesSensitiveIdentityValues(t *testing.T) {
 
 	joined := strings.Join(store.keys, "|")
 	for _, raw := range []string{
-		"commerce_platform:order-abuse:create:user:42",
+		"wielbicycle:order-abuse:create:user:42",
 		"session-secret",
 		"203.0.113.10",
 	} {

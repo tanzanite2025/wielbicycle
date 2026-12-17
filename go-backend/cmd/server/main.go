@@ -633,7 +633,7 @@ func setupRouter(db *gorm.DB, redisCache *cache.RedisCache, cfg *config.Config, 
 
 	router.GET("/", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
-			"service": "commerce-platform-api",
+			"service": "wielbicycle-api",
 			"version": Version,
 		})
 	})

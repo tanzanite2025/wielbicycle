@@ -9,6 +9,8 @@ import (
 // dedicated carbon rim workflow. Database IDs and translated labels may vary.
 const CarbonRimProductCategorySlug = "carbon-rim"
 
+const SpokeRepairKitProductCategorySlug = "spoke-repair-kits"
+
 type ProductCategory struct {
 	ID                uint                         `gorm:"primarykey" json:"id"`
 	ParentID          *uint                        `gorm:"index" json:"parent_id"`

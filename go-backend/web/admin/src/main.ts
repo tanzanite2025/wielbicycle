@@ -7,6 +7,21 @@ import App from './App.vue'
 import router from './router'
 import { installMobileModalPageScrollLock } from './lib/installMobileModalPageScrollLock'
 
+const adminVitePreloadRecoverySessionKey = 'wielbicycle-admin-vite-preload-recovery-attempted'
+
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault()
+
+  if (window.sessionStorage.getItem(adminVitePreloadRecoverySessionKey)) return
+
+  window.sessionStorage.setItem(adminVitePreloadRecoverySessionKey, 'true')
+  window.location.reload()
+})
+
+router.afterEach(() => {
+  window.sessionStorage.removeItem(adminVitePreloadRecoverySessionKey)
+})
+
 const app = createApp(App)
 const pinia = createPinia()
 

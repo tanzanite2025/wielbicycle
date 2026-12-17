@@ -62,7 +62,7 @@ go mod tidy
 # Start Docker services (PostgreSQL + Redis)
 if command -v docker &> /dev/null && docker compose version &> /dev/null; then
     echo "🐳 Starting Docker services..."
-    docker compose -f "${COMPOSE_FILE}" up -d postgres redis
+    docker compose --project-name wielbicycle-dev -f "${COMPOSE_FILE}" up -d postgres redis
     echo "⏳ Waiting for services to be ready..."
     sleep 5
 fi

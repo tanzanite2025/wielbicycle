@@ -1,8 +1,8 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: commerce-platform-api-ingress
-  namespace: default
+  name: wielbicycle-api-ingress
+  namespace: wielbicycle-production
   annotations:
     # Nginx Ingress配置
     nginx.ingress.kubernetes.io/rewrite-target: /
@@ -34,7 +34,7 @@ spec:
   tls:
   - hosts:
     - api.example.com
-    secretName: commerce-platform-api-tls
+    secretName: wielbicycle-api-tls
   rules:
   - host: api.example.com
     http:
@@ -43,6 +43,6 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: commerce-platform-api
+            name: wielbicycle-api
             port:
               number: 80

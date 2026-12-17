@@ -59,6 +59,7 @@ services:
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
       REDIS_SENTINEL_PASSWORD: ${REDIS_SENTINEL_PASSWORD:?REDIS_SENTINEL_PASSWORD is required}
+      REDIS_MASTER_NAME: ${REDIS_MASTER_NAME:-wielbicycle-commerce-redis-primary}
     command:
       - sh
       - -c
@@ -68,11 +69,11 @@ services:
           cat > /data/sentinel.conf <<EOF
         port 26379
         dir /data
-        sentinel monitor mymaster redis 6379 2
-        sentinel auth-pass mymaster $${REDIS_PASSWORD}
-        sentinel down-after-milliseconds mymaster 5000
-        sentinel failover-timeout mymaster 60000
-        sentinel parallel-syncs mymaster 1
+        sentinel monitor $${REDIS_MASTER_NAME} redis 6379 2
+        sentinel auth-pass $${REDIS_MASTER_NAME} $${REDIS_PASSWORD}
+        sentinel down-after-milliseconds $${REDIS_MASTER_NAME} 5000
+        sentinel failover-timeout $${REDIS_MASTER_NAME} 60000
+        sentinel parallel-syncs $${REDIS_MASTER_NAME} 1
         requirepass $${REDIS_SENTINEL_PASSWORD}
         EOF
         fi
@@ -98,6 +99,7 @@ services:
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
       REDIS_SENTINEL_PASSWORD: ${REDIS_SENTINEL_PASSWORD:?REDIS_SENTINEL_PASSWORD is required}
+      REDIS_MASTER_NAME: ${REDIS_MASTER_NAME:-wielbicycle-commerce-redis-primary}
     command:
       - sh
       - -c
@@ -107,11 +109,11 @@ services:
           cat > /data/sentinel.conf <<EOF
         port 26379
         dir /data
-        sentinel monitor mymaster redis 6379 2
-        sentinel auth-pass mymaster $${REDIS_PASSWORD}
-        sentinel down-after-milliseconds mymaster 5000
-        sentinel failover-timeout mymaster 60000
-        sentinel parallel-syncs mymaster 1
+        sentinel monitor $${REDIS_MASTER_NAME} redis 6379 2
+        sentinel auth-pass $${REDIS_MASTER_NAME} $${REDIS_PASSWORD}
+        sentinel down-after-milliseconds $${REDIS_MASTER_NAME} 5000
+        sentinel failover-timeout $${REDIS_MASTER_NAME} 60000
+        sentinel parallel-syncs $${REDIS_MASTER_NAME} 1
         requirepass $${REDIS_SENTINEL_PASSWORD}
         EOF
         fi
@@ -124,7 +126,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_SENTINEL_PASSWORD redis-cli -p 26379 sentinel get-master-addr-by-name mymaster | grep -q '^redis$'"]
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_SENTINEL_PASSWORD redis-cli -p 26379 sentinel get-master-addr-by-name $${REDIS_MASTER_NAME} | grep -q '^redis$'"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -137,6 +139,7 @@ services:
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
       REDIS_SENTINEL_PASSWORD: ${REDIS_SENTINEL_PASSWORD:?REDIS_SENTINEL_PASSWORD is required}
+      REDIS_MASTER_NAME: ${REDIS_MASTER_NAME:-wielbicycle-commerce-redis-primary}
     command:
       - sh
       - -c
@@ -146,11 +149,11 @@ services:
           cat > /data/sentinel.conf <<EOF
         port 26379
         dir /data
-        sentinel monitor mymaster redis 6379 2
-        sentinel auth-pass mymaster $${REDIS_PASSWORD}
-        sentinel down-after-milliseconds mymaster 5000
-        sentinel failover-timeout mymaster 60000
-        sentinel parallel-syncs mymaster 1
+        sentinel monitor $${REDIS_MASTER_NAME} redis 6379 2
+        sentinel auth-pass $${REDIS_MASTER_NAME} $${REDIS_PASSWORD}
+        sentinel down-after-milliseconds $${REDIS_MASTER_NAME} 5000
+        sentinel failover-timeout $${REDIS_MASTER_NAME} 60000
+        sentinel parallel-syncs $${REDIS_MASTER_NAME} 1
         requirepass $${REDIS_SENTINEL_PASSWORD}
         EOF
         fi
@@ -163,7 +166,7 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_SENTINEL_PASSWORD redis-cli -p 26379 sentinel get-master-addr-by-name mymaster | grep -q '^redis$'"]
+      test: ["CMD-SHELL", "REDISCLI_AUTH=$$REDIS_SENTINEL_PASSWORD redis-cli -p 26379 sentinel get-master-addr-by-name $${REDIS_MASTER_NAME} | grep -q '^redis$'"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -172,12 +175,12 @@ services:
 
 volumes:
   redis_replica_1_data:
-    name: ${REDIS_REPLICA_1_DATA_VOLUME_NAME:-commerce-platform-redis-replica-1-data}
+    name: ${REDIS_REPLICA_1_DATA_VOLUME_NAME:-wielbicycle-commerce-redis-replica-1-data}
   redis_replica_2_data:
-    name: ${REDIS_REPLICA_2_DATA_VOLUME_NAME:-commerce-platform-redis-replica-2-data}
+    name: ${REDIS_REPLICA_2_DATA_VOLUME_NAME:-wielbicycle-commerce-redis-replica-2-data}
   redis_sentinel_1_data:
-    name: ${REDIS_SENTINEL_1_DATA_VOLUME_NAME:-commerce-platform-redis-sentinel-1-data}
+    name: ${REDIS_SENTINEL_1_DATA_VOLUME_NAME:-wielbicycle-commerce-redis-sentinel-1-data}
   redis_sentinel_2_data:
-    name: ${REDIS_SENTINEL_2_DATA_VOLUME_NAME:-commerce-platform-redis-sentinel-2-data}
+    name: ${REDIS_SENTINEL_2_DATA_VOLUME_NAME:-wielbicycle-commerce-redis-sentinel-2-data}
   redis_sentinel_3_data:
-    name: ${REDIS_SENTINEL_3_DATA_VOLUME_NAME:-commerce-platform-redis-sentinel-3-data}
+    name: ${REDIS_SENTINEL_3_DATA_VOLUME_NAME:-wielbicycle-commerce-redis-sentinel-3-data}

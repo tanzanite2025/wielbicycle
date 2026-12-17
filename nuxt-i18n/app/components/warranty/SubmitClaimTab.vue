@@ -278,7 +278,7 @@ const claimStatusLoading = ref(false)
 const claimStatusError = ref('')
 const route = useRoute()
 
-const claimAccessStorageKey = 'tanzanite:warranty-claim-access'
+const claimAccessStorageKey = 'wielbicycle:warranty-claim-access'
 
 const MAX_IMAGE_FILES = 10
 const MAX_VIDEO_SIZE = 50 * 1024 * 1024

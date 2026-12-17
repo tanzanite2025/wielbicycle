@@ -13,7 +13,7 @@ const toInteger = (value: string | undefined, fallback: number) => {
 }
 
 const cleanRedisBase = (value: string | undefined) => {
-  return String(value || 'commerce-platform:storefront:html-cache:v2').replace(/:+$/, '')
+  return String(value || 'wielbicycle:storefront:html-cache:v2').replace(/:+$/, '')
 }
 
 const parseRedisAddress = (value: string, fallbackPort: number) => {

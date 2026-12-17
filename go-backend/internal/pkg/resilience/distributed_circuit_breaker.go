@@ -36,7 +36,7 @@ func DefaultDistributedCircuitBreakerConfig() DistributedCircuitBreakerConfig {
 		FailureWindow:    60 * time.Second,
 		OpenDuration:     30 * time.Second,
 		ProbeTimeout:     30 * time.Second,
-		KeyPrefix:        "commerce-platform:outbound-circuit",
+		KeyPrefix:        "wielbicycle:outbound-circuit",
 	}
 }
 

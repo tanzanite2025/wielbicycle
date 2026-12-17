@@ -252,7 +252,7 @@ func redisScriptString(value interface{}) string {
 }
 
 func showcaseUploadProtectionCounterKey(scope, value string) string {
-	return "commerce_platform:showcase-upload:" + strings.TrimSpace(scope) + ":" + digestShowcaseUploadProtectionValue(value)
+	return "wielbicycle:showcase-upload:" + strings.TrimSpace(scope) + ":" + digestShowcaseUploadProtectionValue(value)
 }
 
 func showcaseUploadProtectionUserKey(userID uint) string {

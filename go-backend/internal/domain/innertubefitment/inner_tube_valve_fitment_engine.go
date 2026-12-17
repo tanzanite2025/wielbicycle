@@ -202,7 +202,7 @@ var innerTubeFitmentLimitations = []string{
 }
 
 var innerTubeFitmentModelSource = ModelSource{
-	Name:       "Tanzanite inner-tube valve fitment reference model",
+	Name:       "Wielbicycle inner-tube valve fitment reference model",
 	Provenance: "Provided board formula and engineering assumptions; not a manufacturer certification",
 }
 

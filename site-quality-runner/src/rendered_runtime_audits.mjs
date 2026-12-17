@@ -4,7 +4,7 @@ import { settleRenderedDocument } from './headings.mjs'
 
 export const resourceBudgetAuditID = 'site-resource-budget'
 
-const linkProbeUserAgent = 'TANZANITE-SiteQualityLinks/1.0'
+const linkProbeUserAgent = 'WIELBICYCLE-SiteQualityLinks/1.0'
 const maxRenderedLinks = 250
 const maxInteractionProbes = 8
 const maxSoftNavigationTargets = 8

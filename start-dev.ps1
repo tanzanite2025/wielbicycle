@@ -403,7 +403,7 @@ function Stop-Dev {
   if (Test-CommandExists 'docker') {
     Push-Location $Root
     try {
-      docker compose stop postgres redis site-quality-runner | Out-Host
+      docker compose --project-name wielbicycle-dev stop postgres redis site-quality-runner | Out-Host
     } catch {
       Write-Warn "Docker infra was not stopped: $($_.Exception.Message)"
     } finally {
@@ -521,8 +521,8 @@ $env:SITE_QUALITY_ALLOWED_ORIGIN = "http://host.docker.internal:$($Ports.Storefr
 $env:SITE_QUALITY_RUNNER_HOST_PORT = [string]$Ports.SiteQualityRunner
 Push-Location $Root
 try {
-  docker compose up -d postgres redis | Out-Host
-  docker compose up -d --force-recreate site-quality-runner | Out-Host
+  docker compose --project-name wielbicycle-dev up -d postgres redis | Out-Host
+  docker compose --project-name wielbicycle-dev up -d --force-recreate site-quality-runner | Out-Host
 } finally {
   Pop-Location
 }

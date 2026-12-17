@@ -1,14 +1,14 @@
 .PHONY: help build run test clean docker-build docker-run lint fmt migrate dev docker-compose-up docker-compose-down docker-compose-logs dev-reset dev-db-reset
 
 # 变量定义
-APP_NAME=commerce-platform-api
+APP_NAME=wielbicycle-api
 VERSION?=$(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 BUILD_TIME=$(shell date -u +"%Y-%m-%dT%H:%M:%SZ")
 LDFLAGS=-ldflags "-w -s -X main.Version=$(VERSION) -X main.BuildTime=$(BUILD_TIME)"
 DOCKER_IMAGE=$(APP_NAME):$(VERSION)
 DOCKER_REGISTRY?=ghcr.io/your-org
 COMPOSE_FILE=../docker-compose.yml
-COMPOSE=docker compose -f $(COMPOSE_FILE)
+COMPOSE=docker compose --project-name wielbicycle-dev -f $(COMPOSE_FILE)
 
 # Go相关变量
 GO=go
@@ -147,6 +147,7 @@ docker-compose-logs: ## 查看根目录 Compose 日志
 
 k8s-deploy: ## 部署到Kubernetes
 	@echo "Deploying to Kubernetes..."
+	kubectl create namespace wielbicycle-production --dry-run=client -o yaml | kubectl apply -f -
 	kubectl apply -f k8s/deployment.yaml
 	kubectl apply -f k8s/hpa.yaml
 	kubectl apply -f k8s/ingress.yaml
@@ -159,17 +160,17 @@ k8s-delete: ## 从Kubernetes删除
 
 k8s-status: ## 查看Kubernetes部署状态
 	@echo "Kubernetes status..."
-	kubectl get pods -l app=$(APP_NAME)
-	kubectl get svc $(APP_NAME)
-	kubectl get hpa $(APP_NAME)-hpa
+	kubectl -n wielbicycle-production get pods -l app=$(APP_NAME)
+	kubectl -n wielbicycle-production get svc $(APP_NAME)
+	kubectl -n wielbicycle-production get hpa $(APP_NAME)-hpa
 
 k8s-logs: ## 查看Kubernetes日志
 	@echo "Fetching logs..."
-	kubectl logs -f deployment/$(APP_NAME) --tail=100
+	kubectl -n wielbicycle-production logs -f deployment/$(APP_NAME) --tail=100
 
 k8s-describe: ## 查看Pod详情
 	@echo "Describing pods..."
-	kubectl describe pods -l app=$(APP_NAME)
+	kubectl -n wielbicycle-production describe pods -l app=$(APP_NAME)
 
 ##@ 清理命令
 
@@ -177,7 +178,7 @@ clean: ## 清理构建产物
 	@echo "Cleaning..."
 	rm -rf $(BIN_DIR)
 	rm -rf $(COVERAGE_DIR)
-	rm -f server server.exe commerce-platform-api commerce-platform-api.exe
+	rm -f server server.exe wielbicycle-api wielbicycle-api.exe
 	$(GO) clean -cache -testcache
 
 clean-docker: ## 清理Docker镜像
@@ -300,7 +301,7 @@ log-analysis: ## 分析日志
 
 monitoring-deploy: ## 部署监控系统
 	@echo "Deploying monitoring stack..."
-	kubectl create namespace monitoring || true
+	kubectl create namespace wielbicycle-monitoring || true
 	kubectl apply -f k8s/monitoring/prometheus-config.yaml
 	kubectl apply -f k8s/monitoring/alertmanager-config.yaml
 	kubectl apply -f k8s/monitoring/grafana-config.yaml
@@ -308,8 +309,8 @@ monitoring-deploy: ## 部署监控系统
 
 monitoring-status: ## 查看监控系统状态
 	@echo "Monitoring stack status..."
-	kubectl get pods -n monitoring
-	kubectl get svc -n monitoring
+	kubectl -n wielbicycle-monitoring get pods
+	kubectl -n wielbicycle-monitoring get svc
 
 ##@ 开发环境管理
 

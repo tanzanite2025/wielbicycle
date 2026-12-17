@@ -1,8 +1,8 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: grafana-datasources
-  namespace: monitoring
+  name: wielbicycle-grafana-datasources
+  namespace: wielbicycle-monitoring
 data:
   datasources.yaml: |
     apiVersion: 1
@@ -10,7 +10,7 @@ data:
     - name: Prometheus
       type: prometheus
       access: proxy
-      url: http://prometheus:9090
+      url: http://wielbicycle-prometheus:9090
       isDefault: true
       editable: true
 
@@ -18,8 +18,8 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: grafana-dashboards-config
-  namespace: monitoring
+  name: wielbicycle-grafana-dashboards-config
+  namespace: wielbicycle-monitoring
 data:
   dashboards.yaml: |
     apiVersion: 1
@@ -37,8 +37,8 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: grafana-dashboard-api
-  namespace: monitoring
+  name: wielbicycle-grafana-dashboard-api
+  namespace: wielbicycle-monitoring
 data:
   api-dashboard.json: |
     {
@@ -53,7 +53,7 @@ data:
             "type": "graph",
             "targets": [
               {
-                "expr": "sum(rate(http_requests_total{job=\"commerce-platform-api\"}[5m])) by (method, path)",
+                "expr": "sum(rate(wielbicycle_http_requests_total{job=\"wielbicycle-api\"}[5m])) by (method, path)",
                 "legendFormat": "{{method}} {{path}}"
               }
             ]
@@ -64,7 +64,7 @@ data:
             "type": "graph",
             "targets": [
               {
-                "expr": "sum(rate(http_requests_total{job=\"commerce-platform-api\",status=~\"5..\"}[5m]))",
+                "expr": "sum(rate(wielbicycle_http_requests_total{job=\"wielbicycle-api\",status=~\"5..\"}[5m]))",
                 "legendFormat": "5xx errors"
               }
             ]
@@ -75,7 +75,7 @@ data:
             "type": "graph",
             "targets": [
               {
-                "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job=\"commerce-platform-api\"}[5m])) by (le))",
+                "expr": "histogram_quantile(0.95, sum(rate(wielbicycle_http_request_duration_seconds_bucket{job=\"wielbicycle-api\"}[5m])) by (le))",
                 "legendFormat": "P95"
               }
             ]
@@ -86,7 +86,7 @@ data:
             "type": "graph",
             "targets": [
               {
-                "expr": "db_connections_in_use{job=\"commerce-platform-api\"}",
+                "expr": "db_connections_in_use{job=\"wielbicycle-api\"}",
                 "legendFormat": "DB Connections"
               }
             ]
@@ -97,7 +97,7 @@ data:
             "type": "graph",
             "targets": [
               {
-                "expr": "sum(rate(commerce_platform_commercial_intelligence_actions_total[5m])) by (seed_id, outcome)",
+                "expr": "sum(rate(wielbicycle_commercial_intelligence_actions_total[5m])) by (seed_id, outcome)",
                 "legendFormat": "{{seed_id}} {{outcome}}"
               }
             ]
@@ -108,7 +108,7 @@ data:
             "type": "graph",
             "targets": [
               {
-                "expr": "sum(rate(commerce_platform_honeypot_timing_evaluations_total{job=\"commerce-platform-api\"}[5m])) by (form, result)",
+                "expr": "sum(rate(wielbicycle_honeypot_timing_evaluations_total{job=\"wielbicycle-api\"}[5m])) by (form, result)",
                 "legendFormat": "{{form}} {{result}}"
               }
             ]
@@ -119,11 +119,11 @@ data:
             "type": "graph",
             "targets": [
               {
-                "expr": "histogram_quantile(0.50, sum(rate(commerce_platform_honeypot_timing_seconds_bucket{job=\"commerce-platform-api\"}[5m])) by (le, form))",
+                "expr": "histogram_quantile(0.50, sum(rate(wielbicycle_honeypot_timing_seconds_bucket{job=\"wielbicycle-api\"}[5m])) by (le, form))",
                 "legendFormat": "{{form}} P50"
               },
               {
-                "expr": "histogram_quantile(0.95, sum(rate(commerce_platform_honeypot_timing_seconds_bucket{job=\"commerce-platform-api\"}[5m])) by (le, form))",
+                "expr": "histogram_quantile(0.95, sum(rate(wielbicycle_honeypot_timing_seconds_bucket{job=\"wielbicycle-api\"}[5m])) by (le, form))",
                 "legendFormat": "{{form}} P95"
               }
             ]
@@ -134,11 +134,11 @@ data:
             "type": "graph",
             "targets": [
               {
-                "expr": "sum(rate(commerce_platform_honeypot_timing_replays_total{job=\"commerce-platform-api\",result=\"reused\"}[5m])) by (form)",
+                "expr": "sum(rate(wielbicycle_honeypot_timing_replays_total{job=\"wielbicycle-api\",result=\"reused\"}[5m])) by (form)",
                 "legendFormat": "{{form}} reused"
               },
               {
-                "expr": "sum(rate(commerce_platform_honeypot_timing_replays_total{job=\"commerce-platform-api\",result=\"error\"}[5m])) by (form)",
+                "expr": "sum(rate(wielbicycle_honeypot_timing_replays_total{job=\"wielbicycle-api\",result=\"error\"}[5m])) by (form)",
                 "legendFormat": "{{form}} Redis errors"
               }
             ]
@@ -151,20 +151,20 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: grafana
-  namespace: monitoring
+  name: wielbicycle-grafana
+  namespace: wielbicycle-monitoring
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: grafana
+      app: wielbicycle-grafana
   template:
     metadata:
       labels:
-        app: grafana
+        app: wielbicycle-grafana
     spec:
       containers:
-      - name: grafana
+      - name: wielbicycle-grafana
         image: grafana/grafana:10.0.0
         ports:
         - containerPort: 3000
@@ -173,23 +173,23 @@ spec:
         - name: GF_SECURITY_ADMIN_USER
           valueFrom:
             secretKeyRef:
-              name: grafana-secrets
+              name: wielbicycle-grafana-secrets
               key: admin-user
         - name: GF_SECURITY_ADMIN_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: grafana-secrets
+              name: wielbicycle-grafana-secrets
               key: admin-password
         - name: GF_INSTALL_PLUGINS
           value: "grafana-piechart-panel,grafana-clock-panel"
         volumeMounts:
-        - name: grafana-storage
+        - name: wielbicycle-grafana-storage
           mountPath: /var/lib/grafana
-        - name: grafana-datasources
+        - name: wielbicycle-grafana-datasources
           mountPath: /etc/grafana/provisioning/datasources
-        - name: grafana-dashboards-config
+        - name: wielbicycle-grafana-dashboards-config
           mountPath: /etc/grafana/provisioning/dashboards
-        - name: grafana-dashboards
+        - name: wielbicycle-grafana-dashboards
           mountPath: /var/lib/grafana/dashboards
         resources:
           requests:
@@ -211,24 +211,24 @@ spec:
           initialDelaySeconds: 10
           periodSeconds: 5
       volumes:
-      - name: grafana-storage
+      - name: wielbicycle-grafana-storage
         emptyDir: {}
-      - name: grafana-datasources
+      - name: wielbicycle-grafana-datasources
         configMap:
-          name: grafana-datasources
-      - name: grafana-dashboards-config
+          name: wielbicycle-grafana-datasources
+      - name: wielbicycle-grafana-dashboards-config
         configMap:
-          name: grafana-dashboards-config
-      - name: grafana-dashboards
+          name: wielbicycle-grafana-dashboards-config
+      - name: wielbicycle-grafana-dashboards
         configMap:
-          name: grafana-dashboard-api
+          name: wielbicycle-grafana-dashboard-api
 
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: grafana
-  namespace: monitoring
+  name: wielbicycle-grafana
+  namespace: wielbicycle-monitoring
 spec:
   type: ClusterIP
   ports:
@@ -237,14 +237,14 @@ spec:
     protocol: TCP
     name: http
   selector:
-    app: grafana
+    app: wielbicycle-grafana
 
 ---
 apiVersion: v1
 kind: Secret
 metadata:
-  name: grafana-secrets
-  namespace: monitoring
+  name: wielbicycle-grafana-secrets
+  namespace: wielbicycle-monitoring
 type: Opaque
 stringData:
   admin-user: admin
@@ -254,8 +254,8 @@ stringData:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: grafana-ingress
-  namespace: monitoring
+  name: wielbicycle-grafana-ingress
+  namespace: wielbicycle-monitoring
   annotations:
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
@@ -264,7 +264,7 @@ spec:
   tls:
   - hosts:
     - grafana.example.com
-    secretName: grafana-tls
+    secretName: wielbicycle-grafana-tls
   rules:
   - host: grafana.example.com
     http:
@@ -273,6 +273,6 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: grafana
+            name: wielbicycle-grafana
             port:
               number: 3000

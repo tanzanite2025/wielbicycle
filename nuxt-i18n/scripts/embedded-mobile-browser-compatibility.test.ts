@@ -73,7 +73,7 @@ for (const userAgent of ordinaryBrowserCases) {
 }
 
 for (const hostname of [
-  'learn.gripe',
+  'wielbicycle.com',
   'replacement-domain.example',
   'shop.new-brand.example',
 ]) {

@@ -45,18 +45,18 @@ func TestHostingerProjectHealthUsesStatusFallbacks(t *testing.T) {
 
 func TestHostingerIPAddressAcceptsStringAndObjectShapes(t *testing.T) {
 	var stringAddress hostingerIPAddress
-	if err := stringAddress.UnmarshalJSON([]byte(`"2.25.85.201"`)); err != nil {
+	if err := stringAddress.UnmarshalJSON([]byte(`"192.0.2.10"`)); err != nil {
 		t.Fatalf("string address decode failed: %v", err)
 	}
-	if stringAddress.Address != "2.25.85.201" {
+	if stringAddress.Address != "192.0.2.10" {
 		t.Fatalf("string address = %q, want IPv4", stringAddress.Address)
 	}
 
 	var objectAddress hostingerIPAddress
-	if err := objectAddress.UnmarshalJSON([]byte(`{"ip":"2.25.85.201"}`)); err != nil {
+	if err := objectAddress.UnmarshalJSON([]byte(`{"ip":"192.0.2.10"}`)); err != nil {
 		t.Fatalf("object address decode failed: %v", err)
 	}
-	if objectAddress.Address != "2.25.85.201" {
+	if objectAddress.Address != "192.0.2.10" {
 		t.Fatalf("object address = %q, want IPv4", objectAddress.Address)
 	}
 }

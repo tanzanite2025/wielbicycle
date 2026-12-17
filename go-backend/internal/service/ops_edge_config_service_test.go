@@ -200,7 +200,7 @@ func createOpsEdgeConfigProject(
 		Name:                    name,
 		VPSBindingID:            vps.ID,
 		Environment:             ops.ProjectEnvironmentProduction,
-		GatewayNetwork:          "shared-edge",
+		GatewayNetwork:          "wielbicycle-commerce-edge",
 		GatewayAlias:            "theme-web",
 		Status:                  status,
 		HealthStatus:            ops.ProjectHealthUnknown,

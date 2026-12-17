@@ -212,7 +212,7 @@ func TestProductCategorySEOUpdateDoesNotPersistDescriptionAsIntro(t *testing.T) 
 		t.Fatalf("create category: %v", err)
 	}
 
-	metaTitle := "Road Wheels | Tanzanite"
+	metaTitle := "Road Wheels | Wielbicycle"
 	view, err := NewProductCategoryService(repository.NewProductCategoryRepository(db)).
 		UpdateSEO(category.ID, "en", &metaTitle, nil, nil)
 	if err != nil {

@@ -77,7 +77,7 @@ func (adapter *vatcomplyTaxRateSourceAdapter) FetchVATComplyTaxRateEntries(
 		return nil, 0, nil, fmt.Errorf("create VATcomply request: %w", err)
 	}
 	request.Header.Set("Accept", "application/json")
-	request.Header.Set("User-Agent", "TanzaniteCommerce-TaxRateSnapshot/1.0")
+	request.Header.Set("User-Agent", "WielbicycleCommerce-TaxRateSnapshot/1.0")
 	response, err := adapter.httpClient.Do(request)
 	if err != nil {
 		return nil, 0, nil, fmt.Errorf("request VATcomply tax rates: %w", err)

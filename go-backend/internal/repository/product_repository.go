@@ -142,8 +142,17 @@ func (r *ProductRepository) CreateWithSpecValuesVariantsOptionValuesAndMedia(
 		if err := r.validateAndCanonicalizeCombinedProductMediaBindings(tx, p, &product.Product{}, mediaItems, true, optionValues, true); err != nil {
 			return err
 		}
-		if err := tx.Omit("Media", "VariantOptionValues").Create(p).Error; err != nil {
+		if err := tx.Omit("Media", "VariantOptionValues", "SpokeRepairKitModels").Create(p).Error; err != nil {
 			return err
+		}
+
+		if len(p.SpokeRepairKitModels) > 0 {
+			for index := range p.SpokeRepairKitModels {
+				p.SpokeRepairKitModels[index].ProductID = p.ID
+			}
+			if err := tx.Create(&p.SpokeRepairKitModels).Error; err != nil {
+				return err
+			}
 		}
 
 		if len(specValues) > 0 {
@@ -227,7 +236,11 @@ func (r *ProductRepository) FindByIDContext(ctx context.Context, id uint) (*prod
 	}).Preload("Variants", func(db *gorm.DB) *gorm.DB {
 		return orderProductVariants(db)
 	})
-	err := query.Preload("AfterSalesTemplate").Preload("PackagingTemplate").Preload("CustomsClassificationProfile").First(&p, id).Error
+	query = query.Preload("AfterSalesTemplate").Preload("PackagingTemplate").Preload("CustomsClassificationProfile")
+	if r.db.Migrator().HasTable(&product.SpokeRepairKitModel{}) {
+		query = query.Preload("SpokeRepairKitModels")
+	}
+	err := query.First(&p, id).Error
 	if err != nil {
 		return nil, err
 	}
@@ -657,6 +670,19 @@ func (r *ProductRepository) Update(p *product.Product) error {
 		}
 		if err := tx.Model(&product.Product{}).Where("id = ?", p.ID).Updates(productUpdateColumns(p)).Error; err != nil {
 			return err
+		}
+		if p.SpokeRepairKitModels != nil {
+			if err := tx.Where("product_id = ?", p.ID).Delete(&product.SpokeRepairKitModel{}).Error; err != nil {
+				return err
+			}
+			for index := range p.SpokeRepairKitModels {
+				p.SpokeRepairKitModels[index].ProductID = p.ID
+			}
+			if len(p.SpokeRepairKitModels) > 0 {
+				if err := tx.Create(&p.SpokeRepairKitModels).Error; err != nil {
+					return err
+				}
+			}
 		}
 		if err := synchronizeTranslatedSpokesProductSpecificationsInTransaction(tx, p); err != nil {
 			return err

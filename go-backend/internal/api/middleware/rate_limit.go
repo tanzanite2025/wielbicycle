@@ -297,7 +297,7 @@ func newRedisBackedAnonymousTokenBucketRateLimit(redisClient redis.UniversalClie
 		}
 		identity := identityForRequest(c)
 		digest := sha256.Sum256([]byte(identity))
-		key := "commerce_platform:" + keyNamespace + ":" + fmt.Sprintf("%x", digest[:])
+		key := "wielbicycle:" + keyNamespace + ":" + fmt.Sprintf("%x", digest[:])
 		operationContext, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)
 		defer cancel()
 		values, err := spokeRateLimitScript.Run(operationContext, redisClient, []string{key}, time.Now().UnixMilli(), refillTokensPerMillisecond, burst, 120).Slice()
@@ -335,7 +335,7 @@ func RateLimitByUserPerMinuteRedis(redisClient redis.UniversalClient) gin.Handle
 		if userID, exists := c.Get("user_id"); exists {
 			identity = fmt.Sprintf("user:%v", userID)
 		}
-		key := "commerce_platform:rate_limit:google_indexing:" + identity
+		key := "wielbicycle:rate_limit:google_indexing:" + identity
 
 		ctx := context.Background()
 		if c.Request != nil {

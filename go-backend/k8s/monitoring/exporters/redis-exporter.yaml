@@ -1,37 +1,37 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: redis-exporter
-  namespace: monitoring
+  name: wielbicycle-redis-exporter
+  namespace: wielbicycle-monitoring
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: redis-exporter
+      app: wielbicycle-redis-exporter
   template:
     metadata:
       labels:
-        app: redis-exporter
+        app: wielbicycle-redis-exporter
     spec:
       containers:
-      - name: redis-exporter
+      - name: wielbicycle-redis-exporter
         image: oliver006/redis_exporter:v1.55.0
         ports:
         - containerPort: 9121
           name: metrics
         env:
         - name: REDIS_ADDR
-          value: "redis.production:6379"
+          value: "wielbicycle-redis.wielbicycle-production:6379"
         - name: REDIS_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: redis-exporter-secret
+              name: wielbicycle-redis-exporter-secret
               key: redis-password
               optional: true
         - name: REDIS_EXPORTER_CHECK_KEYS
-          value: "commerce_platform:*"
+          value: "wielbicycle:*"
         - name: REDIS_EXPORTER_CHECK_SINGLE_KEYS
-          value: "commerce_platform:sessions:count,commerce_platform:cache:hit_rate"
+          value: "wielbicycle:sessions:count,wielbicycle:cache:hit_rate"
         resources:
           requests:
             cpu: 100m
@@ -56,10 +56,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: redis-exporter
-  namespace: monitoring
+  name: wielbicycle-redis-exporter
+  namespace: wielbicycle-monitoring
   labels:
-    app: redis-exporter
+    app: wielbicycle-redis-exporter
 spec:
   type: ClusterIP
   ports:
@@ -68,14 +68,14 @@ spec:
     protocol: TCP
     name: metrics
   selector:
-    app: redis-exporter
+    app: wielbicycle-redis-exporter
 
 ---
 apiVersion: v1
 kind: Secret
 metadata:
-  name: redis-exporter-secret
-  namespace: monitoring
+  name: wielbicycle-redis-exporter-secret
+  namespace: wielbicycle-monitoring
 type: Opaque
 stringData:
   # Redis密码（如果没有密码认证可以留空）

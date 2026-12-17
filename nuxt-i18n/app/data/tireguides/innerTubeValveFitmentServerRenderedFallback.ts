@@ -193,7 +193,7 @@ export const createServerRenderedInnerTubeValveFitmentMatrixFallback = (): Inner
   }),
   calculation_method: 'Static server-rendered fallback mirrors the Go fitment reference model. passage_depth = rim_depth - 6.5 mm; effective_exposure = total_assembly_length - passage_depth; minimum_required_length = rim_depth + pump_head_grip_depth; status is optimal at grip depth + 3 mm, marginal at grip depth, and unsafe below grip depth.',
   source: {
-    name: 'Tanzanite inner-tube valve fitment reference model',
+    name: 'Wielbicycle inner-tube valve fitment reference model',
     provenance: 'Provided board formula and engineering assumptions; not a manufacturer certification',
   },
   limitations: [

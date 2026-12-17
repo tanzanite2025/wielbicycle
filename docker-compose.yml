@@ -1,7 +1,7 @@
 name: wielbicycle-dev
 
 networks:
-  commerce-platform-network:
+  wielbicycle-development-network:
     driver: bridge
 
 volumes:
@@ -21,7 +21,7 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
-      - commerce-platform-network
+      - wielbicycle-development-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U commerce_platform"]
       interval: 10s
@@ -36,7 +36,7 @@ services:
     volumes:
       - redis-data:/data
     networks:
-      - commerce-platform-network
+      - wielbicycle-development-network
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -65,7 +65,7 @@ services:
       - SITE_QUALITY_HEADING_SETTLE_MS=1500
       - SITE_QUALITY_STRUCTURED_DATA_SETTLE_MS=1500
     networks:
-      - commerce-platform-network
+      - wielbicycle-development-network
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=1024m
@@ -124,7 +124,7 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - commerce-platform-network
+      - wielbicycle-development-network
     volumes:
       - ./go-backend/uploads:/app/uploads
       - ./go-backend/site-logo-uploads:/app/site-logo-uploads
@@ -148,7 +148,7 @@ services:
       - NUXT_PUBLIC_API_BASE=http://localhost:23441
       - NUXT_PUBLIC_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
       - NUXT_HTML_CACHE_DRIVER=redis
-      - NUXT_HTML_CACHE_PREFIX=commerce-platform:storefront:html-cache:dev
+      - NUXT_HTML_CACHE_PREFIX=wielbicycle-dev:storefront:html-cache:dev
       - NUXT_HTML_CACHE_REDIS_HOST=redis
       - NUXT_HTML_CACHE_REDIS_PORT=6379
       - NUXT_HTML_CACHE_REDIS_DB=1
@@ -161,7 +161,7 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - commerce-platform-network
+      - wielbicycle-development-network
     restart: unless-stopped
 
   # 可选: Adminer (数据库管理工具)
@@ -172,7 +172,7 @@ services:
     environment:
       - ADMINER_DEFAULT_SERVER=postgres
     networks:
-      - commerce-platform-network
+      - wielbicycle-development-network
     restart: unless-stopped
     profiles:
       - tools
@@ -185,7 +185,7 @@ services:
     environment:
       - REDIS_HOSTS=local:redis:6379
     networks:
-      - commerce-platform-network
+      - wielbicycle-development-network
     restart: unless-stopped
     profiles:
       - tools

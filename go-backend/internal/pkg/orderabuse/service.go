@@ -133,7 +133,7 @@ func (s *Service) subjects(identity Identity) []subject {
 }
 
 func orderCreateKey(dimension, value string) string {
-	return "commerce_platform:order-abuse:create:" + strings.TrimSpace(dimension) + ":" + digest(value)
+	return "wielbicycle:order-abuse:create:" + strings.TrimSpace(dimension) + ":" + digest(value)
 }
 
 func digest(value string) string {

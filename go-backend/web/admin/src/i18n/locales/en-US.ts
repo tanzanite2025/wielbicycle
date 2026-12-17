@@ -120,6 +120,7 @@ const enUS = {
     googleLogin: 'Sign in with Google',
     connecting: 'Connecting',
     loginSuccess: 'Signed in successfully',
+    loginNavigationFailed: 'Signed in, but the admin page could not load. Refresh the page and try again.',
     loginFailed: 'Sign-in failed',
     loginInvalidCredentials: 'Email, password, or account status does not match. Confirm this is a production admin account and that the production password reset completed.',
     loginForbidden: 'This account does not have back-office access.',

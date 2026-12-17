@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: commerce-platform-api
-  namespace: default
+  name: wielbicycle-api
+  namespace: wielbicycle-production
   labels:
-    app: commerce-platform-api
+    app: wielbicycle-api
     version: v1
 spec:
   replicas: 3
@@ -15,16 +15,16 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: commerce-platform-api
+      app: wielbicycle-api
   template:
     metadata:
       labels:
-        app: commerce-platform-api
+        app: wielbicycle-api
         version: v1
     spec:
       containers:
-      - name: api
-        image: commerce-platform-api:latest
+      - name: wielbicycle-api
+        image: wielbicycle-api:latest
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
@@ -40,47 +40,47 @@ spec:
         - name: JWT_SECRET
           valueFrom:
             secretKeyRef:
-              name: commerce_platform-secrets
+              name: wielbicycle-secrets
               key: jwt-secret
         - name: DB_HOST
           valueFrom:
             configMapKeyRef:
-              name: commerce_platform-config
+              name: wielbicycle-config
               key: db-host
         - name: DB_PORT
           valueFrom:
             configMapKeyRef:
-              name: commerce_platform-config
+              name: wielbicycle-config
               key: db-port
         - name: DB_NAME
           valueFrom:
             configMapKeyRef:
-              name: commerce_platform-config
+              name: wielbicycle-config
               key: db-name
         - name: DB_USERNAME
           valueFrom:
             secretKeyRef:
-              name: commerce_platform-secrets
+              name: wielbicycle-secrets
               key: db-username
         - name: DB_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: commerce_platform-secrets
+              name: wielbicycle-secrets
               key: db-password
         - name: REDIS_HOST
           valueFrom:
             configMapKeyRef:
-              name: commerce_platform-config
+              name: wielbicycle-config
               key: redis-host
         - name: REDIS_PORT
           valueFrom:
             configMapKeyRef:
-              name: commerce_platform-config
+              name: wielbicycle-config
               key: redis-port
         - name: REDIS_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: commerce_platform-secrets
+              name: wielbicycle-secrets
               key: redis-password
         
         # 资源限制
@@ -148,17 +148,17 @@ spec:
                 - key: app
                   operator: In
                   values:
-                  - commerce-platform-api
+                  - wielbicycle-api
               topologyKey: kubernetes.io/hostname
 
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: commerce-platform-api
-  namespace: default
+  name: wielbicycle-api
+  namespace: wielbicycle-production
   labels:
-    app: commerce-platform-api
+    app: wielbicycle-api
 spec:
   type: ClusterIP
   ports:
@@ -167,30 +167,30 @@ spec:
     protocol: TCP
     name: http
   selector:
-    app: commerce-platform-api
+    app: wielbicycle-api
 
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: commerce_platform-config
-  namespace: default
+  name: wielbicycle-config
+  namespace: wielbicycle-production
 data:
-  db-host: "postgres-service"
+  db-host: "wielbicycle-postgres.wielbicycle-production"
   db-port: "5432"
-  db-name: "commerce_platform"
-  redis-host: "redis-service"
+  db-name: "wielbicycle"
+  redis-host: "wielbicycle-redis.wielbicycle-production"
   redis-port: "6379"
 
 ---
 apiVersion: v1
 kind: Secret
 metadata:
-  name: commerce_platform-secrets
-  namespace: default
+  name: wielbicycle-secrets
+  namespace: wielbicycle-production
 type: Opaque
 stringData:
   jwt-secret: "your-jwt-secret-here-change-in-production"
-  db-username: "commerce_platform"
+  db-username: "wielbicycle"
   db-password: "your-db-password-here"
   redis-password: ""

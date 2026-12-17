@@ -10,7 +10,7 @@ import (
 	"commerce-platform/internal/domain/shipping"
 )
 
-const defaultYanwenOrderSource = "tanzanite-theme"
+const defaultYanwenOrderSource = "wielbicycle"
 
 // YanwenCustomsDeclarationInput contains the optional tax identifiers that
 // Yanwen documents on express.order.create. These values stay inside the

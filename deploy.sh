@@ -5,7 +5,7 @@ TARGET_REMOTE="origin"
 TARGET_BRANCH="master"
 COMPOSE_FILE="compose.prod.yml"
 ENV_FILE="deployment/production.env"
-EDGE_NETWORK="shared-edge"
+EDGE_NETWORK="wielbicycle-commerce-edge"
 PULL_ATTEMPTS="${PULL_ATTEMPTS:-60}"
 PULL_DELAY_SECONDS="${PULL_DELAY_SECONDS:-15}"
 
@@ -283,14 +283,29 @@ if [[ "$(basename "${edge_gateway_route_file}")" != "wielbicycle-commerce.caddy"
   exit 1
 fi
 
+verify_wielbicycle_edge_gateway_compose_project_ownership() {
+  if ! docker inspect --format '{{.State.Running}}' "${edge_gateway_container}" 2>/dev/null | grep -qx true; then
+    echo "ERR: Wielbicycle edge gateway container is not running: ${edge_gateway_container}" >&2
+    return 1
+  fi
+
+  local gateway_compose_identity
+  gateway_compose_identity="$(docker inspect --format '{{index .Config.Labels "com.docker.compose.project"}}/{{index .Config.Labels "com.docker.compose.service"}}' "${edge_gateway_container}")"
+  if [[ "${gateway_compose_identity}" != "wielbicycle-edge-gateway/gateway" ]]; then
+    echo "ERR: EDGE_GATEWAY_CONTAINER must belong to Compose project wielbicycle-edge-gateway and service gateway." >&2
+    return 1
+  fi
+}
+
+verify_wielbicycle_edge_gateway_compose_project_ownership
 if [[ ! "${PULL_ATTEMPTS}" =~ ^[1-9][0-9]*$ ]] || [[ ! "${PULL_DELAY_SECONDS}" =~ ^[1-9][0-9]*$ ]]; then
   echo "ERR: PULL_ATTEMPTS and PULL_DELAY_SECONDS must be positive integers." >&2
   exit 1
 fi
 
 if ! docker network inspect "${EDGE_NETWORK}" >/dev/null 2>&1; then
-  echo "ERR: shared edge network ${EDGE_NETWORK} does not exist." >&2
-  echo "Deploy the shared-edge gateway before this project." >&2
+  echo "ERR: Wielbicycle edge network ${EDGE_NETWORK} does not exist." >&2
+  echo "Prepare the wielbicycle-edge-gateway project and wielbicycle-commerce-edge network before deployment." >&2
   exit 1
 fi
 
@@ -320,7 +335,7 @@ echo "Deploying ${IMAGE_TAG} from ${deploy_ref}."
 source deployment/local-computer-backup-release-overlay-selection-and-existing-maintenance-gate-protection.sh
 local_backup_maintenance_enabled="$(env_value LOCAL_BACKUP_MAINTENANCE_ENABLED)"
 local_backup_maintenance_enabled="${local_backup_maintenance_enabled:-false}"
-compose=(docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}")
+compose=(docker compose --project-name wielbicycle-commerce --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}")
 append_redis_sentinel_overlay_for_explicit_release_mode "$PWD" "${redis_mode}" compose
 append_local_computer_backup_overlay_for_explicit_release_setting "$PWD" "${local_backup_maintenance_enabled}" compose
 "${compose[@]}" config --quiet
@@ -665,10 +680,7 @@ publish_edge_route() {
   local backup_route
   local had_previous_route=false
 
-  if ! docker inspect --format '{{.State.Running}}' "${edge_gateway_container}" 2>/dev/null | grep -qx true; then
-    echo "ERR: shared edge gateway container is not running: ${edge_gateway_container}" >&2
-    return 1
-  fi
+  verify_wielbicycle_edge_gateway_compose_project_ownership || return 1
 
   route_dir="$(dirname "${route_file}")"
   mkdir -p "${route_dir}"
@@ -699,14 +711,14 @@ publish_edge_route() {
     fi
   }
 
-  echo "Validating shared edge Caddyfile with the new route..."
+  echo "Validating Wielbicycle edge Caddyfile with the new route..."
   if ! docker exec "${edge_gateway_container}" caddy validate --config "${edge_gateway_caddyfile}" --adapter caddyfile; then
     restore_previous_edge_route
-    echo "ERR: shared edge Caddyfile rejected the generated route; existing gateway route was restored." >&2
+    echo "ERR: Wielbicycle edge Caddyfile rejected the generated route; existing gateway route was restored." >&2
     return 1
   fi
 
-  echo "Reloading shared edge gateway..."
+  echo "Reloading Wielbicycle edge gateway..."
   if ! docker exec "${edge_gateway_container}" caddy reload --config "${edge_gateway_caddyfile}" --adapter caddyfile; then
     restore_previous_edge_route
     if ! docker exec "${edge_gateway_container}" caddy reload --config "${edge_gateway_caddyfile}" --adapter caddyfile >/dev/null 2>&1; then
@@ -718,7 +730,7 @@ publish_edge_route() {
   fi
 
   rm -f -- "${backup_route}"
-  echo "Shared edge route published and reloaded."
+  echo "Wielbicycle edge route published and reloaded."
 }
 
 publish_edge_route

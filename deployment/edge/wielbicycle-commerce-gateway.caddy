@@ -9,4 +9,4 @@
 
 # Domain routes are generated from ops_domain_bindings during deployment.
 # Keep this fragment limited to shared edge security and generated site routes.
-import /etc/caddy/generated/*.caddy
+import /etc/caddy/generated/wielbicycle-commerce.caddy

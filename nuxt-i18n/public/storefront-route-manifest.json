@@ -195,7 +195,10 @@
       "path": "/tools/tire-rim-width-compatibility-engine",
       "label": "Tire and rim width compatibility engine",
       "description": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
-      "sitemap_locales": ["en", "zh_cn"],
+      "sitemap_locales": [
+        "en",
+        "zh_cn"
+      ],
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true
@@ -232,7 +235,10 @@
       "path": "/tools/valve-length-fitment-calculator",
       "label": "Inner tube valve-length fitment calculator",
       "description": "Choose inner-tube size, valve type, material, and deep-rim valve length with the complete guide and calculator",
-      "sitemap_locales": ["en", "zh_cn"],
+      "sitemap_locales": [
+        "en",
+        "zh_cn"
+      ],
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true
@@ -319,11 +325,31 @@
       "is_indexable": true
     },
     {
+      "key": "guides-spokeguides-brand-wheelset-spoke-specs",
+      "path": "/tools/brand-wheelset-spoke-specs",
+      "label": "Brand wheelset spoke specifications",
+      "description": "Brand and wheelset spoke compatibility specifications",
+      "sitemap_locales": [
+        "en",
+        "zh_cn"
+      ],
+      "faq_locales": [
+        "en",
+        "zh_cn"
+      ],
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
       "key": "guides-spokeguides-spoke-length-calculator",
       "path": "/tools/spoke-length-calculator",
       "label": "Spoke Calculator",
       "description": "Spoke length calculator",
-      "sitemap_locales": ["en", "zh_cn"],
+      "sitemap_locales": [
+        "en",
+        "zh_cn"
+      ],
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true
@@ -333,8 +359,32 @@
       "path": "/tools/spoke-lacing-topology-simulator",
       "label": "Wheelset spoke lacing topology",
       "description": "Interactive rim-hole mapping and geometric reference for wheelset spoke lacing",
-      "sitemap_locales": ["en", "zh_cn"],
-      "faq_locales": ["en", "zh_cn", "fr", "de", "es", "ja", "ko", "it", "pt", "ru", "ar", "nl", "tr", "id", "th", "sv", "da", "fi", "hi", "ms"],
+      "sitemap_locales": [
+        "en",
+        "zh_cn"
+      ],
+      "faq_locales": [
+        "en",
+        "zh_cn",
+        "fr",
+        "de",
+        "es",
+        "ja",
+        "ko",
+        "it",
+        "pt",
+        "ru",
+        "ar",
+        "nl",
+        "tr",
+        "id",
+        "th",
+        "sv",
+        "da",
+        "fi",
+        "hi",
+        "ms"
+      ],
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true
@@ -389,7 +439,10 @@
       "path": "/technology/wheel-building-quality-checks",
       "label": "Wheel Building & Quality Checks",
       "description": "Wheel building, spoke tension standards, and final quality checks",
-      "sitemap_locales": ["en", "zh_cn"],
+      "sitemap_locales": [
+        "en",
+        "zh_cn"
+      ],
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true

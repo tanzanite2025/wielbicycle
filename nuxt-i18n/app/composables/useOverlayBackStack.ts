@@ -20,7 +20,7 @@ interface OverlayOpenOptions {
   resume?: () => void
 }
 
-const OVERLAY_HISTORY_KEY = '__tanzanite_overlay_history__'
+const OVERLAY_HISTORY_KEY = '__wielbicycle_overlay_history__'
 const activeLayers = shallowRef<OverlayLayer[]>([])
 
 let browserListenerInstalled = false

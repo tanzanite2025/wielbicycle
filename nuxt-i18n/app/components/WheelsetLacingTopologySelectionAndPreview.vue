@@ -1329,7 +1329,7 @@ onBeforeUnmount(() => {
       --border-focus: #0f172a;
 
       /* 语义色 */
-      --accent-primary: #059669;     /* Tanzanite 翡翠绿 (驱动侧牵引条) */
+      --accent-primary: #059669;     /* Wielbicycle 翡翠绿 (驱动侧牵引条) */
       --accent-amber: #d97706;       /* 琥珀金 (驱动侧推力条) */
       --accent-sky: #0284c7;         /* 天蓝 (非驱动侧直拉/交叉) */
       --accent-steel: #475569;       /* 机械冷钢 (基准尺寸) */

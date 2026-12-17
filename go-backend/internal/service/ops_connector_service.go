@@ -210,7 +210,7 @@ func (s *OpsConnectorService) Test(ctx context.Context, id uint) (*ops.Connector
 		return s.saveTestResult(result, record, false)
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "tanzanite-ops-connector/1.0")
+	req.Header.Set("User-Agent", "wielbicycle-ops-connector/1.0")
 	applyConnectorAuth(req, record.AuthType, credentials)
 
 	client := s.httpClient
@@ -291,7 +291,7 @@ func (s *OpsConnectorService) CloudflareRead(ctx context.Context, id uint, path 
 		return 0, fmt.Errorf("build Cloudflare request: %w", err)
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "tanzanite-ops-cloudflare-read/1.0")
+	req.Header.Set("User-Agent", "wielbicycle-ops-cloudflare-read/1.0")
 	applyConnectorAuth(req, record.AuthType, credentials)
 
 	if err := ensureConnectorEndpointSafe(ctx, req.URL, record.Environment); err != nil {
@@ -378,7 +378,7 @@ func (s *OpsConnectorService) HostingerRead(ctx context.Context, id uint, path s
 		return 0, fmt.Errorf("build Hostinger request: %w", err)
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "tanzanite-ops-hostinger-read/1.0")
+	req.Header.Set("User-Agent", "wielbicycle-ops-hostinger-read/1.0")
 	applyConnectorAuth(req, record.AuthType, credentials)
 
 	if err := ensureConnectorEndpointSafe(ctx, req.URL, record.Environment); err != nil {
@@ -527,7 +527,7 @@ func (s *OpsConnectorService) githubReadRequest(
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
 	req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
-	req.Header.Set("User-Agent", "tanzanite-ops-github-read/1.0")
+	req.Header.Set("User-Agent", "wielbicycle-ops-github-read/1.0")
 	applyConnectorAuth(req, record.AuthType, credentials)
 
 	if err := ensureConnectorEndpointSafe(ctx, req.URL, record.Environment); err != nil {
@@ -608,7 +608,7 @@ func (s *OpsConnectorService) CloudflareWrite(
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "tanzanite-ops-cloudflare-write/1.0")
+	req.Header.Set("User-Agent", "wielbicycle-ops-cloudflare-write/1.0")
 	applyConnectorAuth(req, record.AuthType, credentials)
 	if err := ensureConnectorEndpointSafe(ctx, req.URL, record.Environment); err != nil {
 		return 0, err

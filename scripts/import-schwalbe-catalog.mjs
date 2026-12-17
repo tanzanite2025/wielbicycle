@@ -151,7 +151,7 @@ function extractRow(html, item) {
 async function fetchText(url) {
   const response = await fetch(url, {
     headers: {
-      'user-agent': 'Tanzanite-Schwalbe-Catalog-Importer/1.0 (+official-source-import)',
+      'user-agent': 'Wielbicycle-Schwalbe-Catalog-Importer/1.0 (+official-source-import)',
       accept: 'text/html,application/xhtml+xml',
     },
     signal: AbortSignal.timeout(60000),
@@ -163,7 +163,7 @@ async function fetchText(url) {
 
 async function fetchSitemapXml(url) {
   const response = await fetch(url, {
-    headers: { 'user-agent': 'Tanzanite-Schwalbe-Catalog-Importer/1.0 (+official-source-import)' },
+    headers: { 'user-agent': 'Wielbicycle-Schwalbe-Catalog-Importer/1.0 (+official-source-import)' },
     signal: AbortSignal.timeout(60000),
   })
   if (!response.ok) throw new Error(`Sitemap ${url} returned HTTP ${response.status}`)

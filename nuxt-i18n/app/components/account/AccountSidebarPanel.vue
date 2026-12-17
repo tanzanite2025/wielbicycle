@@ -8,7 +8,7 @@
         <h2>
           {{ isAuthenticated ? displayName : t('accountSidebar.guestTitle', 'Sign in to continue') }}
         </h2>
-        <p>
+        <p class="account-sidebar__subtitle">
           {{ isAuthenticated
             ? t('accountSidebar.memberSubtitle', 'Points, wishlist, cart and checkout details are grouped here.')
             : t('accountSidebar.guestSubtitle', 'This Dock entry is now reserved for your personal account area.') }}
@@ -399,7 +399,26 @@ watch(
   }
 
   .account-sidebar__tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    grid-template-columns: none;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .account-sidebar__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .account-sidebar__tab {
+    min-width: 7rem;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .account-sidebar__subtitle {
+    display: none;
   }
 }
 </style>

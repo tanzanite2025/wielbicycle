@@ -72,7 +72,7 @@ func TestStorefrontRouteCatalogCheckUsesInternalOrigin(t *testing.T) {
 			t.Errorf("unexpected route path: %s", request.URL.Path)
 		}
 		writer.Header().Set("Content-Type", "text/html")
-		_, _ = writer.Write([]byte(`<html><head><link rel="canonical" href="https://learn.gripe/products/example"></head><body>ok</body></html>`))
+		_, _ = writer.Write([]byte(`<html><head><link rel="canonical" href="https://wielbicycle.com/products/example"></head><body>ok</body></html>`))
 	}))
 	defer internalServer.Close()
 

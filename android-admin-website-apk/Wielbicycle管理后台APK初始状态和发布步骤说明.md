@@ -11,4 +11,4 @@ APK 通过 Android Trusted Web Activity 打开现有 Vue 管理后台 `https://a
 - `ANDROID_RELEASE_KEY_ALIAS`
 - `ANDROID_RELEASE_KEY_PASSWORD`
 
-启用全屏 Trusted Web Activity 前，`https://admin.wielbicycle.com/.well-known/assetlinks.json` 必须返回 `com.wielbicycle.admin` 和对应正式签名证书 SHA-256 指纹。Learn.gripe 的 APK 包名与签名密钥由其独立仓库管理。
+启用全屏 Trusted Web Activity 前，`https://admin.wielbicycle.com/.well-known/assetlinks.json` 必须返回 `com.wielbicycle.admin` 和对应正式签名证书 SHA-256 指纹。Learn.gripe 的 APK 包名与签名密钥由其独立仓库管理。本地 assetlinks.json 当前为空关联列表，正式发布时需填入 Wielbicycle 的包名与正式签名证书指纹。

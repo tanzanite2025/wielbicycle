@@ -11,7 +11,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd -- "${SCRIPT_DIR}/../.." && pwd)"
 BACKEND_DIR="${ROOT_DIR}/go-backend"
 COMPOSE_FILE="${ROOT_DIR}/docker-compose.yml"
-COMPOSE=(docker compose -f "${COMPOSE_FILE}")
+COMPOSE=(docker compose --project-name wielbicycle-dev -f "${COMPOSE_FILE}")
 cd "${BACKEND_DIR}"
 
 # 颜色输出

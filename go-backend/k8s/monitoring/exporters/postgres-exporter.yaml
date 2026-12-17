@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: postgres-exporter
-  namespace: monitoring
+  name: wielbicycle-postgres-exporter
+  namespace: wielbicycle-monitoring
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: postgres-exporter
+      app: wielbicycle-postgres-exporter
   template:
     metadata:
       labels:
-        app: postgres-exporter
+        app: wielbicycle-postgres-exporter
     spec:
       containers:
-      - name: postgres-exporter
+      - name: wielbicycle-postgres-exporter
         image: prometheuscommunity/postgres-exporter:v0.15.0
         ports:
         - containerPort: 9187
@@ -23,7 +23,7 @@ spec:
         - name: DATA_SOURCE_NAME
           valueFrom:
             secretKeyRef:
-              name: postgres-exporter-secret
+              name: wielbicycle-postgres-exporter-secret
               key: data-source-name
         - name: PG_EXPORTER_EXTEND_QUERY_PATH
           value: "/etc/postgres-exporter/queries.yaml"
@@ -52,16 +52,16 @@ spec:
       volumes:
       - name: queries
         configMap:
-          name: postgres-exporter-queries
+          name: wielbicycle-postgres-exporter-queries
 
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: postgres-exporter
-  namespace: monitoring
+  name: wielbicycle-postgres-exporter
+  namespace: wielbicycle-monitoring
   labels:
-    app: postgres-exporter
+    app: wielbicycle-postgres-exporter
 spec:
   type: ClusterIP
   ports:
@@ -70,25 +70,25 @@ spec:
     protocol: TCP
     name: metrics
   selector:
-    app: postgres-exporter
+    app: wielbicycle-postgres-exporter
 
 ---
 apiVersion: v1
 kind: Secret
 metadata:
-  name: postgres-exporter-secret
-  namespace: monitoring
+  name: wielbicycle-postgres-exporter-secret
+  namespace: wielbicycle-monitoring
 type: Opaque
 stringData:
   # 格式: postgresql://username:password@hostname:port/database?sslmode=disable
-  data-source-name: "postgresql://commerce_platform:password@postgres.production:5432/commerce_platform?sslmode=disable"
+  data-source-name: "postgresql://wielbicycle:password@wielbicycle-postgres.wielbicycle-production:5432/wielbicycle?sslmode=disable"
 
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: postgres-exporter-queries
-  namespace: monitoring
+  name: wielbicycle-postgres-exporter-queries
+  namespace: wielbicycle-monitoring
 data:
   queries.yaml: |
     # 数据库大小

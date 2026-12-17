@@ -48,7 +48,7 @@ func (o *TimingReplayObserver) Observe(ctx context.Context, form string, claims 
 	}
 
 	keyDigest := sha256.Sum256([]byte(normalizeTimingForm(form) + "\x00" + claims.Nonce))
-	key := "commerce_platform:honeypot-timing:nonce:" + hex.EncodeToString(keyDigest[:])
+	key := "wielbicycle:honeypot-timing:nonce:" + hex.EncodeToString(keyDigest[:])
 	if ctx == nil {
 		ctx = context.Background()
 	}

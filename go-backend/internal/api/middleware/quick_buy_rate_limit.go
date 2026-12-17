@@ -20,7 +20,7 @@ import (
 	"go.uber.org/zap"
 )
 
-const quickBuyRateLimitRedisPrefix = "commerce_platform:quick-buy-rate-limit:v1"
+const quickBuyRateLimitRedisPrefix = "wielbicycle:quick-buy-rate-limit:v1"
 
 var quickBuyRateLimitScript = redis.NewScript(`
 local now_ms = tonumber(ARGV[1])

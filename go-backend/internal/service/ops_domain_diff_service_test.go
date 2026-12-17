@@ -11,14 +11,14 @@ func TestBuildOpsDomainDiffReportsMatchedState(t *testing.T) {
 	observedAt := time.Date(2026, 8, 13, 10, 0, 0, 0, time.UTC)
 	diff := BuildOpsDomainDiff(ops.DomainBinding{
 		ID:             9,
-		Domain:         "learn.gripe",
+		Domain:         "wielbicycle.com",
 		Environment:    ops.DomainEnvironmentProduction,
-		Zone:           "learn.gripe",
-		Target:         "2.25.85.201",
+		Zone:           "wielbicycle.com",
+		Target:         "192.0.2.10",
 		ProxyMode:      ops.DomainProxyProxied,
 		TLSMode:        ops.DomainTLSFullStrict,
 		ObservedStatus: ops.DomainObservedMatched,
-		ObservedTarget: "2.25.85.201",
+		ObservedTarget: "192.0.2.10",
 		ObservedProxy:  ops.DomainProxyProxied,
 		ObservedTLS:    ops.DomainTLSFullStrict,
 		ObservedSource: "cloudflare:prod",
@@ -40,14 +40,14 @@ func TestBuildOpsDomainDiffReportsMatchedState(t *testing.T) {
 
 func TestBuildOpsDomainDiffAcceptsExpectedTargetAmongMultipleObservedRecords(t *testing.T) {
 	diff := BuildOpsDomainDiff(ops.DomainBinding{
-		Domain:         "learn.gripe",
+		Domain:         "wielbicycle.com",
 		Environment:    ops.DomainEnvironmentProduction,
-		Zone:           "learn.gripe",
-		Target:         "2.25.85.201",
+		Zone:           "wielbicycle.com",
+		Target:         "192.0.2.10",
 		ProxyMode:      ops.DomainProxyDNSOnly,
 		TLSMode:        ops.DomainTLSFull,
 		ObservedStatus: ops.DomainObservedDrifted,
-		ObservedTarget: "198.51.100.1, 2.25.85.201",
+		ObservedTarget: "198.51.100.1, 192.0.2.10",
 		ObservedProxy:  ops.DomainProxyProxied,
 		ObservedTLS:    ops.DomainTLSFull,
 	})
@@ -67,10 +67,10 @@ func TestBuildOpsDomainDiffAcceptsExpectedTargetAmongMultipleObservedRecords(t *
 
 func TestBuildOpsDomainDiffReportsUnknownWhenNotSynced(t *testing.T) {
 	diff := BuildOpsDomainDiff(ops.DomainBinding{
-		Domain:         "admin.learn.gripe",
+		Domain:         "admin.wielbicycle.com",
 		Environment:    ops.DomainEnvironmentProduction,
-		Zone:           "learn.gripe",
-		Target:         "2.25.85.201",
+		Zone:           "wielbicycle.com",
+		Target:         "192.0.2.10",
 		ProxyMode:      ops.DomainProxyProxied,
 		TLSMode:        ops.DomainTLSFullStrict,
 		ObservedStatus: ops.DomainObservedUnknown,

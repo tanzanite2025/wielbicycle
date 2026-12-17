@@ -67,7 +67,7 @@ async function verifyIndependentTestReportNetworkRecoveryAndDialogLifecycle(page
     return page.evaluate(() => ({
       dialogs: document.querySelectorAll('dialog[open]').length,
       overflow: document.body.style.overflow,
-      layers: history.state.__tanzanite_overlay_history__?.stack || [],
+      layers: history.state.__wielbicycle_overlay_history__?.stack || [],
       path: location.pathname,
     }))
   }
@@ -75,7 +75,7 @@ async function verifyIndependentTestReportNetworkRecoveryAndDialogLifecycle(page
   async function assertTestReportOverlayResourcesReleased(description) {
     currentScenario = description
     await page.waitForFunction(() => !document.querySelector('dialog[open]')
-      && !(history.state.__tanzanite_overlay_history__?.stack?.length))
+      && !(history.state.__wielbicycle_overlay_history__?.stack?.length))
     const state = await readTestReportOverlayState()
     assertTestReportRegressionCondition(!state.dialogs && !state.overflow && !state.layers.length, description, state)
   }
@@ -156,7 +156,7 @@ async function verifyIndependentTestReportNetworkRecoveryAndDialogLifecycle(page
         await historyTraversalFinished
         return {
           dialogs: document.querySelectorAll('dialog[open]').length,
-          layers: history.state.__tanzanite_overlay_history__?.stack || [],
+          layers: history.state.__wielbicycle_overlay_history__?.stack || [],
           overflow: document.body.style.overflow,
         }
       })

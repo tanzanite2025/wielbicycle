@@ -1238,13 +1238,13 @@ func TestRenderedStructuredDataAuditUsesTargetSourceTypeForProductIntent(t *test
 						{
 							Types:     []string{"Organization"},
 							Type:      "Organization",
-							Name:      "TANZANITE",
+							Name:      "WIELBICYCLE",
 							URL:       "https://example.com/",
 							GraphPath: "script[0]",
 							Data: json.RawMessage(`{
 								"@context": "https://schema.org",
 								"@type": "Organization",
-								"name": "TANZANITE",
+								"name": "WIELBICYCLE",
 								"url": "https://example.com/"
 							}`),
 						},
@@ -1331,8 +1331,8 @@ func TestRenderedStructuredDataAuditAcceptsCompleteArticleSchema(t *testing.T) {
 								"headline": "Rim Testing",
 								"image": ["https://example.com/uploads/rim-testing.webp"],
 								"datePublished": "2026-08-10",
-								"author": {"@type": "Person", "name": "TANZANITE Lab"},
-								"publisher": {"@type": "Organization", "name": "TANZANITE"},
+								"author": {"@type": "Person", "name": "WIELBICYCLE Lab"},
+								"publisher": {"@type": "Organization", "name": "WIELBICYCLE"},
 								"url": "https://example.com/resources/blog/rim-testing"
 							}`),
 						},
@@ -1469,13 +1469,13 @@ func TestRenderedStructuredDataAuditRequiresOrganizationLogoOnHome(t *testing.T)
 						{
 							Types:     []string{"Organization"},
 							Type:      "Organization",
-							Name:      "TANZANITE",
+							Name:      "WIELBICYCLE",
 							URL:       "https://example.com/",
 							GraphPath: "script[0]",
 							Data: json.RawMessage(`{
 								"@context": "https://schema.org",
 								"@type": "Organization",
-								"name": "TANZANITE",
+								"name": "WIELBICYCLE",
 								"url": "https://example.com/"
 							}`),
 						},
@@ -2096,7 +2096,7 @@ func siteQualityRunnerTestResponseWithCleanHeadings(t *testing.T, raw string) st
 	if _, exists := lighthouseResult["renderedStructuredData"]; !exists {
 		finalURL, _ := lighthouseResult["finalUrl"].(string)
 		structuredDataType := "Organization"
-		structuredDataName := "TANZANITE"
+		structuredDataName := "WIELBICYCLE"
 		structuredDataURL := "https://example.com/"
 		structuredData := map[string]interface{}{
 			"@context": "https://schema.org",

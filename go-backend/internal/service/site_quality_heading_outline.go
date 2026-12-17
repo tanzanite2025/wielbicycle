@@ -61,7 +61,7 @@ func fetchSiteQualityHeadingOutline(
 		return nil, err
 	}
 	request.Header.Set("Accept", "text/html,application/xhtml+xml")
-	request.Header.Set("User-Agent", "TANZANITE-SiteQualityHeadings/1.0")
+	request.Header.Set("User-Agent", "WIELBICYCLE-SiteQualityHeadings/1.0")
 
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {

@@ -36,4 +36,4 @@ The backend exposes metrics at:
 /metrics
 ```
 
-Honeypot timing observation is exposed as `commerce_platform_honeypot_timing_evaluations_total`, `commerce_platform_honeypot_timing_seconds`, and `commerce_platform_honeypot_timing_replays_total`. These signals are for calibration only; do not turn them into blocking alerts without a measured false-positive baseline.
+Honeypot timing observation is exposed as `wielbicycle_honeypot_timing_evaluations_total`, `wielbicycle_honeypot_timing_seconds`, and `wielbicycle_honeypot_timing_replays_total`. These signals are for calibration only; do not turn them into blocking alerts without a measured false-positive baseline.

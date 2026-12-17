@@ -127,7 +127,7 @@ const hashes = collectInlineContentHashes(securedHtml.body)
 const resourceOrigins = collectResourceOrigins(html)
 
 assert(policy.includes("require-trusted-types-for 'script'"), 'Trusted Types enforcement is missing')
-assert(policy.includes('trusted-types default vue tanzanite-script-url'), 'Trusted Types policy allowlist is missing')
+assert(policy.includes('trusted-types default vue wielbicycle-script-url'), 'Trusted Types policy allowlist is missing')
 assert(policy.includes("script-src-attr 'none'"), 'Inline event handlers are not blocked')
 assert(!policy.includes("script-src 'self' 'unsafe-inline'"), 'Inline scripts must not be allowed')
 assert(!policy.includes("'unsafe-inline' 'strict-dynamic'"), 'Script policy must not use unsafe-inline for strict-dynamic fallback')

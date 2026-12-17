@@ -102,6 +102,7 @@ type ProductCreateInput struct {
 	VariantOptionValues            []ProductVariantOptionValueInput
 	Media                          []ProductMediaInput
 	OptionValueRelations           []ProductOptionValueRelationInput
+	SpokeRepairKitModelKeys        []string
 }
 
 type ProductUpdateInput struct {
@@ -172,6 +173,8 @@ type ProductUpdateInput struct {
 	UpdateMedia                          bool
 	OptionValueRelations                 []ProductOptionValueRelationInput
 	UpdateOptionValueRelations           bool
+	SpokeRepairKitModelKeys              []string
+	UpdateSpokeRepairKitModelKeys        bool
 }
 
 func (s *ProductService) ListAdmin(page, pageSize int, status, locale, search, featured, customsStatus, categoryID string) ([]product.Product, int64, error) {
@@ -277,6 +280,10 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	if err := s.validateAdminProductCategoryBinding(dedicatedProductTypeValue(input.ProductType), input.ProductCategoryID, nil); err != nil {
 		return nil, err
 	}
+	spokeRepairKitModels, err := s.buildSpokeRepairKitModels(input.ProductCategoryID, input.SpokeRepairKitModelKeys)
+	if err != nil {
+		return nil, err
+	}
 
 	if err := s.rejectRetiredProductSpecificationTemplateUse(input.ProductSpecificationTemplateID, nil); err != nil {
 		return nil, err
@@ -379,6 +386,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 		Locale:                         locale,
 		ParentID:                       input.ParentID,
 		Featured:                       input.Featured,
+		SpokeRepairKitModels:           spokeRepairKitModels,
 	}
 
 	if err := normalizeAndValidateRequiredProductIdentifiers(newProduct); err != nil {
@@ -489,6 +497,12 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	categoryID := existingProduct.ProductCategoryID
 	if input.UpdateProductCategoryID {
 		categoryID = input.ProductCategoryID
+	}
+	if input.UpdateProductCategoryID && input.ProductCategoryID != nil && existingProduct.ProductCategoryID == nil && s.productCategoryRepo != nil {
+		category, categoryErr := s.productCategoryRepo.FindByID(*input.ProductCategoryID)
+		if categoryErr == nil && category.Slug == product.SpokeRepairKitProductCategorySlug {
+			return nil, ErrSpokeRepairKitProductTypeImmutable
+		}
 	}
 	if err := s.validateAdminProductCategoryBinding(existingProduct.ProductType, categoryID, existingProduct.ProductCategoryID); err != nil {
 		return nil, err
@@ -725,6 +739,14 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		if err != nil {
 			return nil, err
 		}
+	}
+
+	if input.UpdateSpokeRepairKitModelKeys {
+		spokeRepairKitModels, modelErr := s.buildSpokeRepairKitModels(categoryID, input.SpokeRepairKitModelKeys)
+		if modelErr != nil {
+			return nil, modelErr
+		}
+		existingProduct.SpokeRepairKitModels = spokeRepairKitModels
 	}
 
 	var optionValues []product.ProductVariantOptionValue

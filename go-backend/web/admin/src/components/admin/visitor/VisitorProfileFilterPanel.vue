@@ -2,23 +2,23 @@
   <AdminFilterPanel>
     <form class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(240px,1.5fr)_112px_112px_112px_112px_112px_112px_112px_112px_auto]" @submit.prevent="emit('apply')">
       <label class="space-y-1 block md:col-span-2 xl:col-span-1">
-        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">SEARCH / 搜索</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">搜索</span>
         <div class="relative">
           <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
-          <Input v-model="filters.search" class="h-9 pl-9" placeholder="邮箱、用户 ID、visitor hash、cart session、地区" />
+          <Input v-model="filters.search" class="h-9 pl-9" placeholder="邮箱、用户编号、访客标识、购物车会话、地区" />
         </div>
       </label>
 
-      <AdminFilterSelect v-model="filters.identity" label="IDENTITY / 身份" :options="identityOptions" />
-      <AdminFilterSelect v-model="filters.email" label="EMAIL / 邮箱" :options="emailOptions" />
-      <AdminFilterSelect v-model="filters.cartSession" label="CART / 购物车" :options="cartOptions" />
-      <AdminFilterSelect v-model="filters.customerServiceVisitor" label="CHAT / 聊天" :options="chatOptions" />
-      <AdminFilterSelect v-model="filters.lastSeen" label="LAST SEEN / 活跃" :options="lastSeenOptions" />
-      <AdminFilterSelect v-model="filters.lastMeaningful" label="MEANING / 有效" :options="lastSeenOptions" />
-      <AdminFilterSelect v-model="filters.status" label="STATUS / 状态" :options="statusOptions" />
+      <AdminFilterSelect v-model="filters.identity" label="身份类型" :options="identityOptions" />
+      <AdminFilterSelect v-model="filters.email" label="邮箱" :options="emailOptions" />
+      <AdminFilterSelect v-model="filters.cartSession" label="购物车" :options="cartOptions" />
+      <AdminFilterSelect v-model="filters.customerServiceVisitor" label="聊天" :options="chatOptions" />
+      <AdminFilterSelect v-model="filters.lastSeen" label="最近活跃" :options="lastSeenOptions" />
+      <AdminFilterSelect v-model="filters.lastMeaningful" label="最近有效" :options="lastSeenOptions" />
+      <AdminFilterSelect v-model="filters.status" label="状态" :options="statusOptions" />
 
       <label class="space-y-1 block">
-        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">COUNTRY / 国家</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">国家/地区</span>
         <Input v-model="filters.countryCode" class="h-9 font-mono uppercase" placeholder="US" maxlength="8" />
       </label>
 

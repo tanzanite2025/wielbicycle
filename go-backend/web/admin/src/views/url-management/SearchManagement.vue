@@ -5,6 +5,9 @@
       description="先按语言、配置状态和关键词缩小范围，再维护每条 URL 的搜索词、权重和展示文案"
     >
       <template #actions>
+        <p v-if="!canEdit" class="text-[14px] text-muted-foreground">
+          当前账号缺少 URL 编辑权限（url:edit），请联系管理员授权后配置。
+        </p>
         <Button variant="outline" :disabled="loading || profilesLoading" @click="reloadAll">
           <RefreshCw :class="['size-4', loading || profilesLoading ? 'animate-spin' : '']" />
           刷新
@@ -41,12 +44,11 @@
             <TableHead class="w-[260px]">关键词</TableHead>
             <TableHead>展示文案</TableHead>
             <TableHead class="w-36">更新时间</TableHead>
-            <TableHead class="w-24 text-right">操作</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow v-if="items.length === 0">
-            <TableCell colspan="7" class="h-40 text-center text-sm text-muted-foreground">
+            <TableCell colspan="6" class="h-40 text-center text-sm text-muted-foreground">
               {{ loading ? '正在加载 URL 台账' : '当前筛选下没有 URL' }}
             </TableCell>
           </TableRow>
@@ -55,15 +57,9 @@
             <TableCell>
               <div class="min-w-0">
                 <p class="truncate font-bold">{{ item.title || '(未命名页面)' }}</p>
-                <a
-                  :href="storefrontHref(item.path)"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="mt-1 block truncate font-mono text-[14px] text-primary hover:underline"
-                  @click.stop
-                >
+                <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">
                   {{ item.path }}
-                </a>
+                </p>
                 <p v-if="item.source_key" class="mt-1 truncate text-[14px] text-muted-foreground">
                   KEY / {{ item.source_key }}
                 </p>
@@ -78,7 +74,24 @@
             </TableCell>
 
             <TableCell>
-              <AdminStatusBadge :tone="searchStatusTone(item)">
+              <Button
+                v-if="canEdit"
+                type="button"
+                variant="ghost"
+                size="sm"
+                class="h-auto justify-start gap-2 rounded-md px-1 py-1"
+                :aria-label="`${item.path}，${profileFor(item) ? '编辑' : '配置'}搜索配置`"
+                :disabled="editingRouteID === item.id"
+                @click="openEditor(item)"
+              >
+                <AdminStatusBadge :tone="searchStatusTone(item)">
+                  {{ searchStatusLabel(item) }}
+                </AdminStatusBadge>
+                <span class="text-[14px] font-bold text-primary">
+                  {{ profileFor(item) ? '编辑配置' : '配置' }}
+                </span>
+              </Button>
+              <AdminStatusBadge v-else :tone="searchStatusTone(item)">
                 {{ searchStatusLabel(item) }}
               </AdminStatusBadge>
               <p class="mt-1 text-[14px] text-muted-foreground">
@@ -114,18 +127,6 @@
               {{ formatRouteCatalogDate(profileFor(item)?.updated_at || profileFor(item)?.created_at || null) }}
             </TableCell>
 
-            <TableCell class="text-right">
-              <Button
-                variant="ghost"
-                size="icon"
-                title="编辑搜索配置"
-                aria-label="编辑搜索配置"
-                :disabled="!canEdit || editingRouteID === item.id"
-                @click="openEditor(item)"
-              >
-                <PencilLine class="size-4" />
-              </Button>
-            </TableCell>
           </TableRow>
         </TableBody>
       </Table>
@@ -233,7 +234,6 @@ import { Textarea } from '@/components/ui/textarea'
 import { formatRouteCatalogDate } from '@/modules/url-management/routeCatalogPresentation'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import { useStorefrontRouteCatalog } from '@/composables/url-management/useStorefrontRouteCatalog'
-import { storefrontHref } from '@/modules/seo/routes'
 import type { StorefrontRouteCatalogEntry } from '@/modules/url-management/routeCatalogTypes'
 import {
   storefrontURLSearchProfilesApi,
@@ -403,7 +403,7 @@ const syncCatalogAndReload = async (): Promise<void> => {
 
 const applyFilters = async (): Promise<void> => {
   pagination.page = 1
-  await refreshCatalogList()
+  await Promise.all([refreshCatalogList(), loadProfiles(), loadSearchStats()])
 }
 
 const resetFilters = async (): Promise<void> => {

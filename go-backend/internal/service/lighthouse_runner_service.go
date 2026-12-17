@@ -811,7 +811,7 @@ func (s *LighthouseRunnerService) request(
 	request.Header.Set("Accept", "application/json")
 	request.Header.Set("Content-Type", "application/json")
 	request.Header.Set("Authorization", "Bearer "+s.runnerToken)
-	request.Header.Set("User-Agent", "tanzanite-site-quality/1.0")
+	request.Header.Set("User-Agent", "wielbicycle-site-quality/1.0")
 	client := s.httpClient
 	if client == nil {
 		client = &http.Client{Timeout: requestTimeout + defaultSiteQualityRunnerHTTPOverhead}

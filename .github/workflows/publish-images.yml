@@ -1,4 +1,4 @@
-name: Publish Production Images
+name: Publish Wielbicycle Production Images
 
 on:
   push:
@@ -17,7 +17,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: production-images-${{ github.ref }}
+  group: wielbicycle-production-images-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -114,7 +114,7 @@ jobs:
           bash deployment/verify-vps-release-boundary.sh
 
       - name: Validate local computer backup release boundaries without starting services
-        run: node --test deployment/validate-local-computer-backup-release-overlay-gate-preservation-and-maintenance-image-publication.cjs
+        run: node --test deployment/validate-local-computer-backup-release-overlay-gate-preservation-and-maintenance-image-publication.cjs deployment/validate-wielbicycle-project-resource-names-and-edge-gateway-container-ownership.cjs
 
       - name: Scan full Git history for secrets
         id: gitleaks

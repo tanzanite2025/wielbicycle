@@ -16,7 +16,7 @@ import (
 	"commerce-platform/internal/domain/setting"
 )
 
-const SettingsConfigurationBackupFormat = "tanzanite-site-configuration"
+const SettingsConfigurationBackupFormat = "wielbicycle-site-configuration"
 const SettingsConfigurationBackupVersion = 1
 const MaximumSettingsConfigurationFileBytes = 8 << 20
 const maximumSettingsConfigurationEntries = 10000
@@ -139,7 +139,7 @@ func validateAndSortPortableSettingsConfigurationFile(file SettingsConfiguration
 	invalid := func(message string) ([]setting.UpdateSettingRequest, error) {
 		return nil, fmt.Errorf("%w: %s", ErrSettingInvalid, message)
 	}
-	if file.Format != SettingsConfigurationBackupFormat || file.Version != SettingsConfigurationBackupVersion {
+	if (file.Format != SettingsConfigurationBackupFormat && file.Format != "tanzanite-site-configuration") || file.Version != SettingsConfigurationBackupVersion {
 		return invalid("配置文件格式或版本不兼容")
 	}
 	if len(file.Settings) == 0 || len(file.Settings) > maximumSettingsConfigurationEntries {

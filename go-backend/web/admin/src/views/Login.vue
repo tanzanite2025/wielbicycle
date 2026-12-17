@@ -236,10 +236,18 @@ const onSubmit = handleSubmit(async (values) => {
   loginError.value = ''
   try {
     await authStore.login(values.email, values.password)
-    toast.success(t('auth.loginSuccess'))
-    await router.push(resolveRedirectTarget())
   } catch (error) {
     loginError.value = loginErrorMessage(error)
+    loading.value = false
+    return
+  }
+
+  toast.success(t('auth.loginSuccess'))
+  try {
+    await router.push(resolveRedirectTarget())
+  } catch (error) {
+    console.error('Admin page navigation failed after login:', error)
+    loginError.value = t('auth.loginNavigationFailed')
   } finally {
     loading.value = false
   }
@@ -254,10 +262,18 @@ const onGoogleCredential = async (response: unknown): Promise<void> => {
 
   try {
     await authStore.loginWithGoogle(response.credential)
-    toast.success(t('auth.loginSuccess'))
-    await router.push(resolveRedirectTarget())
   } catch (error) {
     googleError.value = googleLoginErrorMessage(error)
+    googleLoading.value = false
+    return
+  }
+
+  toast.success(t('auth.loginSuccess'))
+  try {
+    await router.push(resolveRedirectTarget())
+  } catch (error) {
+    console.error('Admin page navigation failed after Google login:', error)
+    googleError.value = t('auth.loginNavigationFailed')
   } finally {
     googleLoading.value = false
   }

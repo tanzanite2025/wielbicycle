@@ -1,8 +1,8 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: alertmanager-config
-  namespace: monitoring
+  name: wielbicycle-alertmanager-config
+  namespace: wielbicycle-monitoring
 data:
   alertmanager.yml: |
     global:
@@ -156,20 +156,20 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: alertmanager
-  namespace: monitoring
+  name: wielbicycle-alertmanager
+  namespace: wielbicycle-monitoring
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: alertmanager
+      app: wielbicycle-alertmanager
   template:
     metadata:
       labels:
-        app: alertmanager
+        app: wielbicycle-alertmanager
     spec:
       containers:
-      - name: alertmanager
+      - name: wielbicycle-alertmanager
         image: prom/alertmanager:v0.26.0
         args:
           - '--config.file=/etc/alertmanager/alertmanager.yml'
@@ -179,9 +179,9 @@ spec:
         - containerPort: 9093
           name: http
         volumeMounts:
-        - name: alertmanager-config
+        - name: wielbicycle-alertmanager-config
           mountPath: /etc/alertmanager
-        - name: alertmanager-storage
+        - name: wielbicycle-alertmanager-storage
           mountPath: /alertmanager
         resources:
           requests:
@@ -203,18 +203,18 @@ spec:
           initialDelaySeconds: 10
           periodSeconds: 5
       volumes:
-      - name: alertmanager-config
+      - name: wielbicycle-alertmanager-config
         configMap:
-          name: alertmanager-config
-      - name: alertmanager-storage
+          name: wielbicycle-alertmanager-config
+      - name: wielbicycle-alertmanager-storage
         emptyDir: {}
 
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: alertmanager
-  namespace: monitoring
+  name: wielbicycle-alertmanager
+  namespace: wielbicycle-monitoring
 spec:
   type: ClusterIP
   ports:
@@ -223,26 +223,26 @@ spec:
     protocol: TCP
     name: http
   selector:
-    app: alertmanager
+    app: wielbicycle-alertmanager
 
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: alertmanager-ingress
-  namespace: monitoring
+  name: wielbicycle-alertmanager-ingress
+  namespace: wielbicycle-monitoring
   annotations:
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
     nginx.ingress.kubernetes.io/auth-type: basic
-    nginx.ingress.kubernetes.io/auth-secret: alertmanager-basic-auth
+    nginx.ingress.kubernetes.io/auth-secret: wielbicycle-alertmanager-basic-auth
     nginx.ingress.kubernetes.io/auth-realm: 'Authentication Required'
 spec:
   ingressClassName: nginx
   tls:
   - hosts:
     - alertmanager.example.com
-    secretName: alertmanager-tls
+    secretName: wielbicycle-alertmanager-tls
   rules:
   - host: alertmanager.example.com
     http:
@@ -251,19 +251,19 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: alertmanager
+            name: wielbicycle-alertmanager
             port:
               number: 9093
 
 ---
 # 创建Basic Auth密码
 # htpasswd -c auth admin
-# kubectl create secret generic alertmanager-basic-auth --from-file=auth -n monitoring
+# kubectl create secret generic wielbicycle-alertmanager-basic-auth --from-file=auth -n wielbicycle-monitoring
 apiVersion: v1
 kind: Secret
 metadata:
-  name: alertmanager-basic-auth
-  namespace: monitoring
+  name: wielbicycle-alertmanager-basic-auth
+  namespace: wielbicycle-monitoring
 type: Opaque
 stringData:
   auth: |

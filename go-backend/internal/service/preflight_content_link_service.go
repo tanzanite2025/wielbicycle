@@ -521,7 +521,7 @@ func (s *PreflightContentLinkService) fetchHTML(ctx context.Context, targetURL s
 		return "", "", err
 	}
 	req.Header.Set("Accept", "text/html,application/xhtml+xml")
-	req.Header.Set("User-Agent", "Tanzanite-Preflight-ContentLinks/1.0")
+	req.Header.Set("User-Agent", "Wielbicycle-Preflight-ContentLinks/1.0")
 
 	resp, err := s.httpClient.Do(req)
 	if err != nil {

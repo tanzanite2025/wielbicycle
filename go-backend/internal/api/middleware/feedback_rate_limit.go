@@ -20,7 +20,7 @@ import (
 	"go.uber.org/zap"
 )
 
-const feedbackRateLimitRedisPrefix = "commerce_platform:feedback-rate-limit:v1"
+const feedbackRateLimitRedisPrefix = "wielbicycle:feedback-rate-limit:v1"
 
 var feedbackRateLimitScript = redis.NewScript(`
 local now_ms = tonumber(ARGV[1])

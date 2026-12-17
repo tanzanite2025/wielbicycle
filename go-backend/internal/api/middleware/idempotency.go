@@ -24,7 +24,7 @@ import (
 const (
 	idempotencyKeyHeader = "Idempotency-Key"
 
-	idempotencyNamespace       = "commerce_platform:idempotency"
+	idempotencyNamespace       = "wielbicycle:idempotency"
 	idempotencyStatePending    = "pending"
 	idempotencyStateCompleted  = "completed"
 	idempotencyReplayHeader    = "Idempotency-Replayed"

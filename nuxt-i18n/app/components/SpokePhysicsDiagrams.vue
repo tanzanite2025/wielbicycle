@@ -1112,7 +1112,7 @@ const activeDiagram = ref('erd')
       --border-focus: #0f172a;
 
       /* 严谨工程语义配色 (Strict ERP UDS Semantics - 浅色高对比版) */
-      --accent-primary: #059669;     /* Tanzanite 翡翠精工绿 Emerald-600 */
+      --accent-primary: #059669;     /* Wielbicycle 翡翠精工绿 Emerald-600 */
       --accent-amber: #d97706;       /* 尺寸标注 / PCD 琥珀金 Amber-600 */
       --accent-rose: #e11d48;        /* 临界 / 负向扣减工程红 Rose-600 */
       --accent-emerald: #059669;     /* 正向补偿 / 健康状态绿 */

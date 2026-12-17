@@ -643,12 +643,19 @@ func (s *CheckoutService) calculateMemberDiscountMoney(
 	if loyaltyRepo == nil {
 		return zero, nil
 	}
-
-	userLoyalty, err := loyaltyRepo.FindUserLoyaltyByUserID(userID)
-	if err != nil || userLoyalty == nil {
+	if userID == 0 {
 		return zero, nil
 	}
-	level, err := loyaltyRepo.FindMemberLevelByPoints(userLoyalty.TotalPoints)
+
+	userLoyalty, err := loyaltyRepo.FindUserLoyaltyByUserID(userID)
+	if err != nil && !repository.IsRecordNotFound(err) {
+		return zero, nil
+	}
+	points := 0
+	if userLoyalty != nil {
+		points = userLoyalty.TotalPoints
+	}
+	level, err := loyaltyRepo.FindMemberLevelByPoints(points)
 	if err != nil || level == nil || strings.TrimSpace(level.DiscountRateDecimal) == "" || level.DiscountRateDecimal == "0" {
 		return zero, nil
 	}

@@ -1,15 +1,15 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: prometheus-config
-  namespace: monitoring
+  name: wielbicycle-prometheus-config
+  namespace: wielbicycle-monitoring
 data:
   prometheus.yml: |
     global:
       scrape_interval: 15s
       evaluation_interval: 15s
       external_labels:
-        cluster: 'commerce_platform-prod'
+        cluster: 'wielbicycle-prod'
         environment: 'production'
 
     # Alertmanager配置
@@ -17,7 +17,7 @@ data:
       alertmanagers:
       - static_configs:
         - targets:
-          - alertmanager:9093
+          - wielbicycle-alertmanager:9093
 
     # 规则文件
     rule_files:
@@ -82,16 +82,16 @@ data:
           target_label: kubernetes_pod_name
 
       # Storefront API
-      - job_name: 'commerce-platform-api'
+      - job_name: 'wielbicycle-api'
         kubernetes_sd_configs:
         - role: pod
           namespaces:
             names:
-            - production
+            - wielbicycle-production
         relabel_configs:
         - source_labels: [__meta_kubernetes_pod_label_app]
           action: keep
-          regex: commerce-platform-api
+          regex: wielbicycle-api
         - source_labels: [__meta_kubernetes_pod_ip]
           action: replace
           target_label: __address__
@@ -106,14 +106,14 @@ data:
       # PostgreSQL Exporter
       - job_name: 'postgresql'
         static_configs:
-        - targets: ['postgres-exporter:9187']
+        - targets: ['wielbicycle-postgres-exporter:9187']
           labels:
             service: 'postgresql'
 
       # Redis Exporter
       - job_name: 'redis'
         static_configs:
-        - targets: ['redis-exporter:9121']
+        - targets: ['wielbicycle-redis-exporter:9121']
           labels:
             service: 'redis'
 
@@ -121,17 +121,17 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: prometheus-rules
-  namespace: monitoring
+  name: wielbicycle-prometheus-rules
+  namespace: wielbicycle-monitoring
 data:
   alerts.yml: |
     groups:
-    - name: commerce-platform-api-alerts
+    - name: wielbicycle-api-alerts
       interval: 30s
       rules:
       # API可用性告警
       - alert: APIDown
-        expr: up{job="commerce-platform-api"} == 0
+        expr: up{job="wielbicycle-api"} == 0
         for: 1m
         labels:
           severity: critical
@@ -143,9 +143,9 @@ data:
       - alert: HighErrorRate
         expr: |
           (
-            sum(rate(http_requests_total{job="commerce-platform-api",status=~"5.."}[5m]))
+            sum(rate(wielbicycle_http_requests_total{job="wielbicycle-api",status=~"5.."}[5m]))
             /
-            sum(rate(http_requests_total{job="commerce-platform-api"}[5m]))
+            sum(rate(wielbicycle_http_requests_total{job="wielbicycle-api"}[5m]))
           ) > 0.05
         for: 5m
         labels:
@@ -158,7 +158,7 @@ data:
       - alert: HighResponseTime
         expr: |
           histogram_quantile(0.95,
-            sum(rate(http_request_duration_seconds_bucket{job="commerce-platform-api"}[5m])) by (le)
+            sum(rate(wielbicycle_http_request_duration_seconds_bucket{job="wielbicycle-api"}[5m])) by (le)
           ) > 1
         for: 5m
         labels:
@@ -171,9 +171,9 @@ data:
       - alert: HighCPUUsage
         expr: |
           (
-            sum(rate(container_cpu_usage_seconds_total{pod=~"commerce-platform-api.*"}[5m])) by (pod)
+            sum(rate(container_cpu_usage_seconds_total{pod=~"wielbicycle-api.*"}[5m])) by (pod)
             /
-            sum(container_spec_cpu_quota{pod=~"commerce-platform-api.*"}) by (pod)
+            sum(container_spec_cpu_quota{pod=~"wielbicycle-api.*"}) by (pod)
             * 100000
           ) > 80
         for: 10m
@@ -187,9 +187,9 @@ data:
       - alert: HighMemoryUsage
         expr: |
           (
-            sum(container_memory_working_set_bytes{pod=~"commerce-platform-api.*"}) by (pod)
+            sum(container_memory_working_set_bytes{pod=~"wielbicycle-api.*"}) by (pod)
             /
-            sum(container_spec_memory_limit_bytes{pod=~"commerce-platform-api.*"}) by (pod)
+            sum(container_spec_memory_limit_bytes{pod=~"wielbicycle-api.*"}) by (pod)
             * 100
           ) > 80
         for: 10m
@@ -201,7 +201,7 @@ data:
 
       # Pod重启频繁
       - alert: PodRestartingTooOften
-        expr: rate(kube_pod_container_status_restarts_total{pod=~"commerce-platform-api.*"}[15m]) > 0
+        expr: rate(kube_pod_container_status_restarts_total{pod=~"wielbicycle-api.*"}[15m]) > 0
         for: 5m
         labels:
           severity: warning
@@ -213,9 +213,9 @@ data:
       - alert: DatabaseConnectionPoolExhausted
         expr: |
           (
-            db_connections_in_use{job="commerce-platform-api"}
+            db_connections_in_use{job="wielbicycle-api"}
             /
-            db_connections_max{job="commerce-platform-api"}
+            db_connections_max{job="wielbicycle-api"}
           ) > 0.9
         for: 5m
         labels:
@@ -238,12 +238,12 @@ data:
       - alert: PaymentFailureRateHigh
         expr: |
           (
-            sum(rate(commerce_platform_payment_attempts_total{result="failed"}[5m]))
+            sum(rate(wielbicycle_payment_attempts_total{result="failed"}[5m]))
             /
-            clamp_min(sum(rate(commerce_platform_payment_attempts_total{result=~"success|failed"}[5m])), 0.001)
+            clamp_min(sum(rate(wielbicycle_payment_attempts_total{result=~"success|failed"}[5m])), 0.001)
           ) > 0.20
           and
-          sum(rate(commerce_platform_payment_attempts_total{result="failed"}[5m])) > 0.05
+          sum(rate(wielbicycle_payment_attempts_total{result="failed"}[5m])) > 0.05
         for: 5m
         labels:
           severity: critical
@@ -253,7 +253,7 @@ data:
 
       # 延迟响应不是支付授权边界，只是提高自动化测卡成本。
       - alert: PaymentRiskDelaySpike
-        expr: rate(commerce_platform_payment_risk_delayed_total[5m]) > 0.10
+        expr: rate(wielbicycle_payment_risk_delayed_total[5m]) > 0.10
         for: 5m
         labels:
           severity: warning
@@ -265,7 +265,7 @@ data:
       - alert: CommercialIntelligenceProtectionSpike
         expr: |
           sum by (seed_id, outcome) (
-            rate(commerce_platform_commercial_intelligence_actions_total[5m])
+            rate(wielbicycle_commercial_intelligence_actions_total[5m])
           ) > 0.05
         for: 5m
         labels:
@@ -276,7 +276,7 @@ data:
 
       # 验证码/邮件发送量异常时，先确认全局预算和供应商账单状态。
       - alert: VerificationDeliveryVolumeHigh
-        expr: sum(increase(commerce_platform_verification_send_attempts_total{result="accepted"}[5m])) > 300
+        expr: sum(increase(wielbicycle_verification_send_attempts_total{result="accepted"}[5m])) > 300
         for: 5m
         labels:
           severity: critical
@@ -285,7 +285,7 @@ data:
           description: "More than 300 verification deliveries were accepted in 5 minutes. Check abuse traffic and provider spend."
 
       - alert: VerificationGlobalBudgetRejected
-        expr: increase(commerce_platform_verification_budget_rejections_total{reason="global"}[5m]) > 0
+        expr: increase(wielbicycle_verification_budget_rejections_total{reason="global"}[5m]) > 0
         for: 1m
         labels:
           severity: critical
@@ -297,21 +297,21 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: prometheus
-  namespace: monitoring
+  name: wielbicycle-prometheus
+  namespace: wielbicycle-monitoring
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: prometheus
+      app: wielbicycle-prometheus
   template:
     metadata:
       labels:
-        app: prometheus
+        app: wielbicycle-prometheus
     spec:
-      serviceAccountName: prometheus
+      serviceAccountName: wielbicycle-prometheus
       containers:
-      - name: prometheus
+      - name: wielbicycle-prometheus
         image: prom/prometheus:v2.45.0
         args:
           - '--config.file=/etc/prometheus/prometheus.yml'
@@ -323,11 +323,11 @@ spec:
         - containerPort: 9090
           name: http
         volumeMounts:
-        - name: prometheus-config
+        - name: wielbicycle-prometheus-config
           mountPath: /etc/prometheus
-        - name: prometheus-rules
+        - name: wielbicycle-prometheus-rules
           mountPath: /etc/prometheus/rules
-        - name: prometheus-storage
+        - name: wielbicycle-prometheus-storage
           mountPath: /prometheus
         resources:
           requests:
@@ -337,21 +337,21 @@ spec:
             cpu: 1000m
             memory: 2Gi
       volumes:
-      - name: prometheus-config
+      - name: wielbicycle-prometheus-config
         configMap:
-          name: prometheus-config
-      - name: prometheus-rules
+          name: wielbicycle-prometheus-config
+      - name: wielbicycle-prometheus-rules
         configMap:
-          name: prometheus-rules
-      - name: prometheus-storage
+          name: wielbicycle-prometheus-rules
+      - name: wielbicycle-prometheus-storage
         emptyDir: {}
 
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: prometheus
-  namespace: monitoring
+  name: wielbicycle-prometheus
+  namespace: wielbicycle-monitoring
 spec:
   type: ClusterIP
   ports:
@@ -360,20 +360,20 @@ spec:
     protocol: TCP
     name: http
   selector:
-    app: prometheus
+    app: wielbicycle-prometheus
 
 ---
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: prometheus
-  namespace: monitoring
+  name: wielbicycle-prometheus
+  namespace: wielbicycle-monitoring
 
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: prometheus
+  name: wielbicycle-prometheus
 rules:
 - apiGroups: [""]
   resources:
@@ -393,12 +393,12 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: prometheus
+  name: wielbicycle-prometheus
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: prometheus
+  name: wielbicycle-prometheus
 subjects:
 - kind: ServiceAccount
-  name: prometheus
-  namespace: monitoring
+  name: wielbicycle-prometheus
+  namespace: wielbicycle-monitoring

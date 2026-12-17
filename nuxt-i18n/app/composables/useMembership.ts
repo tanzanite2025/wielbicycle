@@ -8,6 +8,7 @@ import { isExpectedOptionalConfigMiss, logUnexpectedApiError } from '~/utils/sto
 
 // 等级配置类型
 interface TierConfig {
+  id?: number
   key: string
   name: string
   min: number
@@ -76,8 +77,10 @@ const normalizeTierConfigFromBackend = (tier: any): TierConfig => {
   const name = String(tier?.name ?? tier?.label ?? tier?.key ?? '')
   const keySource = String(tier?.key ?? (name || tier?.id || ''))
   const maxPoints = tier?.max_points ?? tier?.max
+  const parsedID = Number(tier?.id)
 
   return {
+    id: Number.isFinite(parsedID) && parsedID > 0 ? parsedID : undefined,
     key: keySource.toLowerCase().replace(/\s+/g, '-'),
     name: name || keySource.toUpperCase(),
     min: toFiniteNumber(tier?.min_points ?? tier?.min),
@@ -105,23 +108,66 @@ export function useMembership() {
 
   // ========== 用户数据 ==========
   const userData = computed(() => auth.user.value)
+  const fetchedLoyalty = ref<{ userID: number; value: LoyaltyRecord | null } | null>(null)
   const loyalty = computed<LoyaltyRecord | null>(() => {
+    const currentUserID = Number(userData.value?.id)
+    if (fetchedLoyalty.value?.userID === currentUserID && fetchedLoyalty.value.value) {
+      return fetchedLoyalty.value.value
+    }
     const value = userData.value?.loyalty
     return value && typeof value === 'object' ? value as LoyaltyRecord : null
   })
   const isLogged = computed(() => !!userData.value)
-  const levelName = computed<string>(() => String(loyalty.value?.level || '—'))
-  const topTierImage = computed<string>(() => String(loyalty.value?.top_tier_image || ''))
-  const points = computed<number>(() => toFiniteNumber(loyalty.value?.points))
+  const points = computed<number>(() => toFiniteNumber(
+    loyalty.value?.available_points
+      ?? loyalty.value?.current_points
+      ?? loyalty.value?.points,
+  ))
+  const membershipPoints = computed<number>(() => toFiniteNumber(
+    loyalty.value?.total_points ?? points.value,
+  ))
   const profileInfo = computed(() => userData.value?.profile || null)
-  const tiers = computed<LoyaltyTierRecord[]>(() => {
-    const tierList = loyalty.value?.tiers
-    return Array.isArray(tierList) ? tierList as LoyaltyTierRecord[] : []
-  })
 
   // ========== 等级进度 ==========
+  const tierConfigs = ref<TierConfig[]>(defaultTierConfigs())
+  const tierConfigsLoading = ref(false)
+
+  const configuredTierForCurrentUser = computed<TierConfig | null>(() => {
+    const currentPoints = membershipPoints.value
+    const levelByPoints = tierConfigs.value.find((tier) => {
+      const max = tier.max === null ? Number.POSITIVE_INFINITY : tier.max
+      return currentPoints >= tier.min && currentPoints <= max
+    })
+    if (levelByPoints) return levelByPoints
+
+    const levelID = toFiniteNumber(loyalty.value?.member_level_id ?? loyalty.value?.level_id)
+    return tierConfigs.value.find(tier => tier.id === levelID) || null
+  })
+
+  const levelName = computed<string>(() => {
+    const configuredName = configuredTierForCurrentUser.value?.name
+    if (configuredName) return configuredName
+    return String(loyalty.value?.level || '—')
+  })
+  const topTierImage = computed<string>(() => String(loyalty.value?.top_tier_image || ''))
+
+  const tiers = computed<LoyaltyTierRecord[]>(() => {
+    const tierList = loyalty.value?.tiers
+    if (Array.isArray(tierList) && tierList.length > 0) {
+      return tierList as LoyaltyTierRecord[]
+    }
+    return tierConfigs.value.map(tier => ({
+      id: tier.id,
+      key: tier.key,
+      name: tier.name,
+      min: tier.min,
+      max: tier.max === null ? -1 : tier.max,
+      discount_rate_decimal: String(tier.discount),
+    }))
+  })
+
   const tierInfo = computed(() => {
-    const pts = points.value
+    const pts = membershipPoints.value
     const tierList = tiers.value
     if (!tierList.length) return emptyTierInfo()
 
@@ -165,10 +211,6 @@ export function useMembership() {
     return { current, next, pct }
   })
 
-  // ========== 等级配置 ==========
-  const tierConfigs = ref<TierConfig[]>(defaultTierConfigs())
-  const tierConfigsLoading = ref(false)
-
   const loadTierConfigs = async () => {
     tierConfigsLoading.value = true
     try {
@@ -191,18 +233,38 @@ export function useMembership() {
 
   // ========== 等级权益 ==========
   const levelDiscounts = computed(() => {
-    const lvl = (levelName.value || '').toString().toLowerCase()
-    if (!lvl || lvl === '—') return { discountRate: 0 }
-
-    const config = tierConfigs.value.find(t => t.key === lvl)
+    const lvl = (levelName.value || '').toString().toLowerCase().trim().replace(/\s+/g, '-')
+    const config = configuredTierForCurrentUser.value || tierConfigs.value.find(t => t.key === lvl)
     if (config) {
       return {
         discountRate: config.discount,
       }
     }
 
-    return { discountRate: 0 }
+    return { discountRate: toFiniteNumber(loyalty.value?.discount_rate_decimal) }
   })
+
+  const fetchLoyaltyInfo = async () => {
+    const currentUserID = Number(userData.value?.id)
+    if (!currentUserID) {
+      fetchedLoyalty.value = null
+      return
+    }
+
+    try {
+      const response = await auth.request<any>('/marketing/loyalty/info')
+      const rawLoyalty = response?.data && typeof response.data === 'object'
+        ? response.data
+        : response
+      fetchedLoyalty.value = {
+        userID: currentUserID,
+        value: rawLoyalty && typeof rawLoyalty === 'object' ? rawLoyalty as LoyaltyRecord : null,
+      }
+    } catch (error) {
+      logUnexpectedApiError('Failed to fetch loyalty info:', error, isExpectedOptionalConfigMiss)
+      fetchedLoyalty.value = { userID: currentUserID, value: null }
+    }
+  }
 
   const loyaltyRules = ref<LoyaltyRules | null>(null)
   const fetchLoyaltyRules = async () => {
@@ -241,6 +303,7 @@ export function useMembership() {
     if (shouldLoadPublicConfig) {
       tasks.push(
         loadTierConfigs(),
+        fetchLoyaltyInfo(),
         fetchLoyaltyRules(),
       )
     }
@@ -260,6 +323,8 @@ export function useMembership() {
 
     if (auth.isAuthenticated.value) {
       tasks.push(
+        loadTierConfigs(),
+        fetchLoyaltyInfo(),
         fetchLoyaltyRules(),
       )
     }
@@ -286,6 +351,7 @@ export function useMembership() {
 
     loyaltyRules,
     fetchLoyaltyRules,
+    fetchLoyaltyInfo,
 
     // 操作
     doLogout,

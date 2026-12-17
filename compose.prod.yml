@@ -1,4 +1,4 @@
-name: ${COMPOSE_PROJECT_NAME:-wielbicycle-commerce}
+name: wielbicycle-commerce
 
 x-logging: &default-logging
   driver: json-file
@@ -30,7 +30,7 @@ x-api-environment: &api-environment
   REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
   REDIS_DB: ${REDIS_DB:-0}
   REDIS_POOL_SIZE: ${REDIS_POOL_SIZE:-20}
-  REDIS_MASTER_NAME: ${REDIS_MASTER_NAME:-}
+  REDIS_MASTER_NAME: ${REDIS_MASTER_NAME:-wielbicycle-commerce-redis-primary}
   REDIS_SENTINEL_USERNAME: ${REDIS_SENTINEL_USERNAME:-}
   REDIS_SENTINEL_PASSWORD: ${REDIS_SENTINEL_PASSWORD:-}
   OUTBOUND_HTTP_RESILIENCE_ENABLED: ${OUTBOUND_HTTP_RESILIENCE_ENABLED:-true}
@@ -469,7 +469,7 @@ services:
       NUXT_HTML_CACHE_REDIS_PORT: ${REDIS_PORT:-6379}
       NUXT_HTML_CACHE_REDIS_USERNAME: ${REDIS_USERNAME:-}
       NUXT_HTML_CACHE_REDIS_SENTINEL_ADDRS: ${REDIS_ADDRS:-}
-      NUXT_HTML_CACHE_REDIS_MASTER_NAME: ${REDIS_MASTER_NAME:-}
+      NUXT_HTML_CACHE_REDIS_MASTER_NAME: ${REDIS_MASTER_NAME:-wielbicycle-commerce-redis-primary}
       NUXT_HTML_CACHE_REDIS_SENTINEL_USERNAME: ${REDIS_SENTINEL_USERNAME:-}
       NUXT_HTML_CACHE_REDIS_SENTINEL_PASSWORD: ${REDIS_SENTINEL_PASSWORD:-}
       NUXT_HTML_CACHE_REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
@@ -593,7 +593,7 @@ networks:
         - subnet: 172.30.0.0/24
   edge:
     external: true
-    name: shared-edge
+    name: wielbicycle-commerce-edge
 
 volumes:
   postgres_data:

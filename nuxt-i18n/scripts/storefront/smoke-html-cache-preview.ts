@@ -28,7 +28,7 @@ const port = Number.parseInt(process.env.HTML_CACHE_SMOKE_PORT || '4020', 10)
 const token = process.env.NUXT_HTML_CACHE_PURGE_TOKEN || 'codex-html-cache-smoke-token'
 const targetPath = process.env.HTML_CACHE_SMOKE_PATH || '/support/shipping'
 const driver = String(process.env.HTML_CACHE_SMOKE_DRIVER || process.env.NUXT_HTML_CACHE_DRIVER || 'memory').toLowerCase()
-const redisPrefix = process.env.HTML_CACHE_SMOKE_REDIS_PREFIX || process.env.NUXT_HTML_CACHE_PREFIX || 'commerce-platform:storefront:html-cache:smoke'
+const redisPrefix = process.env.HTML_CACHE_SMOKE_REDIS_PREFIX || process.env.NUXT_HTML_CACHE_PREFIX || 'wielbicycle:storefront:html-cache:smoke'
 const origin = `http://127.0.0.1:${port}`
 
 interface CachedPageResponse {
@@ -64,7 +64,7 @@ const assertContentSecurityPolicy = (contentSecurityPolicy: string, body: string
   if (!contentSecurityPolicy.includes("require-trusted-types-for 'script'")) {
     throw new Error('Content-Security-Policy does not require Trusted Types for script sinks')
   }
-  if (!contentSecurityPolicy.includes('trusted-types default vue tanzanite-script-url')) {
+  if (!contentSecurityPolicy.includes('trusted-types default vue wielbicycle-script-url')) {
     throw new Error('Content-Security-Policy does not restrict Trusted Types policy names')
   }
   if (contentSecurityPolicy.includes("script-src 'self' 'unsafe-inline'")) {

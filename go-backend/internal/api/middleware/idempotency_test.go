@@ -540,7 +540,7 @@ func TestIdempotencyRejectsTooLargeBody(t *testing.T) {
 
 func TestIdempotencyRenewLeaseExtendsPendingOwnerTTL(t *testing.T) {
 	server, client := newTestIdempotencyRedisServerAndClient(t)
-	key := "commerce_platform:idempotency:test-renew"
+	key := "wielbicycle:idempotency:test-renew"
 	ownerKey := idempotencyOwnerRedisKey(key)
 	ownerToken := "owner-token"
 	requestHash := "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
@@ -562,7 +562,7 @@ func TestIdempotencyRenewLeaseExtendsPendingOwnerTTL(t *testing.T) {
 
 func TestCompleteIdempotencyReturnsFalseWhenOwnerLeaseWasLost(t *testing.T) {
 	server, client := newTestIdempotencyRedisServerAndClient(t)
-	key := "commerce_platform:idempotency:test-complete-owner-lost"
+	key := "wielbicycle:idempotency:test-complete-owner-lost"
 	ownerKey := idempotencyOwnerRedisKey(key)
 	ownerToken := "owner-token"
 	requestHash := "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"

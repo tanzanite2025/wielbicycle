@@ -7,7 +7,7 @@ import (
 var (
 	HTTPRequests = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "http_requests_total",
 			Help:      "Total HTTP requests handled by the API.",
 		},
@@ -15,7 +15,7 @@ var (
 	)
 	HTTPDuration = prometheus.NewHistogramVec(
 		prometheus.HistogramOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "http_request_duration_seconds",
 			Help:      "HTTP request duration in seconds.",
 			Buckets:   prometheus.DefBuckets,
@@ -24,7 +24,7 @@ var (
 	)
 	VerificationSendAttempts = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "verification_send_attempts_total",
 			Help:      "Verification message send attempts by channel and result.",
 		},
@@ -32,7 +32,7 @@ var (
 	)
 	VerificationBudgetRejections = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "verification_budget_rejections_total",
 			Help:      "Verification sends rejected by per-identity limits or the global budget.",
 		},
@@ -40,7 +40,7 @@ var (
 	)
 	HoneypotBlocked = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "honeypot_blocked_total",
 			Help:      "Form submissions silently dropped after a honeypot decoy was filled.",
 		},
@@ -48,7 +48,7 @@ var (
 	)
 	HoneypotTimingEvaluations = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "honeypot_timing_evaluations_total",
 			Help:      "Server-signed form timing token evaluations by bounded result.",
 		},
@@ -56,7 +56,7 @@ var (
 	)
 	HoneypotTimingSeconds = prometheus.NewHistogramVec(
 		prometheus.HistogramOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "honeypot_timing_seconds",
 			Help:      "Observed time from server timing token issuance to form submission.",
 			Buckets:   []float64{0.05, 0.1, 0.25, 0.5, 1, 1.5, 2, 3, 5, 10, 30, 60, 300, 600},
@@ -65,7 +65,7 @@ var (
 	)
 	HoneypotTimingReplays = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "honeypot_timing_replays_total",
 			Help:      "Redis-backed shadow checks for repeated server-signed timing tokens.",
 		},
@@ -73,7 +73,7 @@ var (
 	)
 	PaymentAttempts = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "payment_attempts_total",
 			Help:      "Payment or checkout attempts by result.",
 		},
@@ -81,14 +81,14 @@ var (
 	)
 	PaymentRiskDelayed = prometheus.NewCounter(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "payment_risk_delayed_total",
 			Help:      "Payment or checkout attempts delayed by the carding risk policy.",
 		},
 	)
 	CommercialIntelligenceActions = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "commercial_intelligence_actions_total",
 			Help:      "Commercial intelligence behavior protection actions by seed and outcome.",
 		},
@@ -96,7 +96,7 @@ var (
 	)
 	GlobalIPBlockChecks = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "global_ip_block_checks_total",
 			Help:      "Application-wide IP block checks by outcome.",
 		},
@@ -104,7 +104,7 @@ var (
 	)
 	GlobalIPBlockCacheRefreshes = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "global_ip_block_cache_refreshes_total",
 			Help:      "Application-wide IP block cache refresh attempts by result.",
 		},
@@ -112,7 +112,7 @@ var (
 	)
 	GlobalIPBlockCacheInvalidations = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "global_ip_block_cache_invalidations_total",
 			Help:      "Application-wide IP block cache invalidation notifications by direction and result.",
 		},
@@ -120,7 +120,7 @@ var (
 	)
 	ProductCacheInvalidations = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "product_cache_invalidations_total",
 			Help:      "Product detail cache invalidation attempts by source and result.",
 		},
@@ -128,7 +128,7 @@ var (
 	)
 	ProductCacheInvalidationKeys = prometheus.NewHistogramVec(
 		prometheus.HistogramOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "product_cache_invalidation_keys",
 			Help:      "Number of Redis keys deleted per product detail cache invalidation.",
 			Buckets:   []float64{0, 1, 2, 5, 10, 25, 50, 100, 250, 500},
@@ -137,14 +137,14 @@ var (
 	)
 	CustomerServiceRealtimeWebSocketConnections = prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_websocket_connections",
 			Help:      "Active customer-service WebSocket connections on this API instance.",
 		},
 	)
 	CustomerServiceRealtimeWebSocketConnectionAttempts = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_websocket_connection_attempts_total",
 			Help:      "Customer-service WebSocket connection attempts by result.",
 		},
@@ -152,14 +152,14 @@ var (
 	)
 	CustomerServiceRealtimeWebSocketOutboundOverflows = prometheus.NewCounter(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_websocket_outbound_overflows_total",
 			Help:      "Customer-service WebSocket connections closed because their outbound queue filled.",
 		},
 	)
 	CustomerServiceRealtimeHubDeliveries = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_hub_deliveries_total",
 			Help:      "In-process customer-service realtime fanout attempts by subscription scope and result.",
 		},
@@ -167,7 +167,7 @@ var (
 	)
 	CustomerServiceRealtimeRelayPublishes = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_relay_publishes_total",
 			Help:      "Customer-service Redis Stream publish attempts by result.",
 		},
@@ -175,7 +175,7 @@ var (
 	)
 	CustomerServiceRealtimeRelayReads = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_relay_reads_total",
 			Help:      "Customer-service Redis Stream reads by result.",
 		},
@@ -183,7 +183,7 @@ var (
 	)
 	CustomerServiceRealtimeRelayEvents = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_relay_events_total",
 			Help:      "Customer-service Redis Stream events handled by delivery path and result.",
 		},
@@ -191,7 +191,7 @@ var (
 	)
 	CustomerServiceRealtimeReplayRequests = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_replay_requests_total",
 			Help:      "Customer-service Redis Stream replay requests by result.",
 		},
@@ -199,7 +199,7 @@ var (
 	)
 	CustomerServiceRealtimeOutboxDeliveries = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_outbox_deliveries_total",
 			Help:      "Customer-service realtime Outbox handler deliveries by result.",
 		},
@@ -207,7 +207,7 @@ var (
 	)
 	CustomerServiceRealtimeOutboxEvents = prometheus.NewGaugeVec(
 		prometheus.GaugeOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_realtime_outbox_events",
 			Help:      "Customer-service realtime Outbox events by durable status.",
 		},
@@ -215,35 +215,35 @@ var (
 	)
 	CustomerServiceArchivedConversations = prometheus.NewCounter(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_archived_conversations_total",
 			Help:      "Customer-service conversation inbox archive transitions.",
 		},
 	)
 	CustomerServiceReopenedConversations = prometheus.NewCounter(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_reopened_conversations_total",
 			Help:      "Customer-service conversation transitions back to open/inbox.",
 		},
 	)
 	CustomerServiceRetentionSoftDeleted = prometheus.NewCounter(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_soft_deleted_conversations_total",
 			Help:      "Customer-service conversations soft-deleted by retention operations.",
 		},
 	)
 	CustomerServiceRetentionPurged = prometheus.NewCounter(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_purged_conversations_total",
 			Help:      "Customer-service conversations physically purged after retention checks.",
 		},
 	)
 	CustomerServiceRetentionEligibility = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_retention_eligibility_total",
 			Help:      "Customer-service retention worker eligibility outcomes.",
 		},
@@ -251,7 +251,7 @@ var (
 	)
 	CustomerServiceRetentionAttachmentReferenceSkips = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_retention_attachment_reference_skips_total",
 			Help:      "Customer-service retention attachment references skipped by bounded reason.",
 		},
@@ -259,7 +259,7 @@ var (
 	)
 	CustomerServiceRetentionSearchIndexDeletes = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_retention_search_index_deletes_total",
 			Help:      "Customer-service retention search-index deletion outcomes.",
 		},
@@ -267,7 +267,7 @@ var (
 	)
 	CustomerServiceRetentionCleanupOutboxEvents = prometheus.NewGaugeVec(
 		prometheus.GaugeOpts{
-			Namespace: "commerce_platform",
+			Namespace: "wielbicycle",
 			Name:      "customer_service_retention_cleanup_outbox_events",
 			Help:      "Customer-service retention cleanup Outbox events by durable status.",
 		},

@@ -81,7 +81,7 @@ func RequestSignature(cfg config.RequestSigningConfig, redisClient redis.Univers
 			c.Abort()
 			return
 		}
-		replayKey := "commerce_platform:request-signature:nonce:" + requestsign.BodyDigest([]byte(nonce))
+		replayKey := "wielbicycle:request-signature:nonce:" + requestsign.BodyDigest([]byte(nonce))
 		accepted, err := redisClient.SetNX(c.Request.Context(), replayKey, "1", time.Duration(cfg.MaxSkewSeconds+15)*time.Second).Result()
 		if err != nil {
 			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "request signature service unavailable"})

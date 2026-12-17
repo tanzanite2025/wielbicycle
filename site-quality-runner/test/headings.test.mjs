@@ -11,7 +11,7 @@ test('uses aria-label text for image-only headings', () => {
   setDocument([
     createElement({
       tagName: 'h1',
-      attrs: { 'aria-label': 'Tanzanite' },
+      attrs: { 'aria-label': 'Wielbicycle' },
       children: [
         createElement({ tagName: 'svg' }),
       ],
@@ -22,7 +22,7 @@ test('uses aria-label text for image-only headings', () => {
 
   assert.equal(headings.length, 1)
   assert.equal(headings[0].level, 1)
-  assert.equal(headings[0].text, 'Tanzanite')
+  assert.equal(headings[0].text, 'Wielbicycle')
 })
 
 test('uses nested image alt text for logo headings', () => {
@@ -30,7 +30,7 @@ test('uses nested image alt text for logo headings', () => {
     createElement({
       tagName: 'h1',
       children: [
-        createElement({ tagName: 'img', attrs: { alt: 'Tanzanite Wheels' } }),
+        createElement({ tagName: 'img', attrs: { alt: 'Wielbicycle Wheels' } }),
       ],
     }),
   ])
@@ -39,7 +39,7 @@ test('uses nested image alt text for logo headings', () => {
 
   assert.equal(headings.length, 1)
   assert.equal(headings[0].level, 1)
-  assert.equal(headings[0].text, 'Tanzanite Wheels')
+  assert.equal(headings[0].text, 'Wielbicycle Wheels')
 })
 
 function setDocument(children) {

@@ -25,7 +25,7 @@ import (
 
 const (
 	defaultGlobalIPBlockRefreshInterval          = 5 * time.Second
-	globalIPBlockCacheInvalidationChannel        = "commerce-platform:security:global-ip-block:invalidate:v1"
+	globalIPBlockCacheInvalidationChannel        = "wielbicycle:security:global-ip-block:invalidate:v1"
 	globalIPBlockCacheInvalidationRetryDelay     = time.Second
 	globalIPBlockCacheInvalidationPublishTimeout = 2 * time.Second
 )

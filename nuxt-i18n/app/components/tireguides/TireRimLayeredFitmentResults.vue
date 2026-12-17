@@ -15,8 +15,7 @@
       <h4>{{ t(`guidesTireRimHelper.layered.${isKnownRim ? 'bestTireTitle' : 'bestRimTitle'}`) }}</h4>
       <template v-if="suggestion.bestFitment">
         <strong class="tire-rim-layered-results__value">
-          {{ isKnownRim ? suggestion.bestFitment.tireWidthMm : suggestion.bestFitment.rimInnerWidthMm }}<small>mm</small>
-          <span v-if="isKnownRim" class="tire-rim-layered-results__c-marking">
+          {{ isKnownRim ? suggestion.bestFitment.tireWidthMm : suggestion.bestFitment.rimInnerWidthMm }}<small>mm</small> <span v-if="isKnownRim" class="tire-rim-layered-results__c-marking">
             {{ formatTireWidthCMarkingEquivalent(suggestion.bestFitment.tireWidthMm) }}
           </span>
         </strong>
@@ -39,8 +38,7 @@
       </div>
       <template v-if="suggestion.bestFitment">
         <strong class="tire-rim-layered-results__value">
-          {{ isKnownRim ? suggestion.bestFitment.tireWidthMm : suggestion.bestFitment.rimInnerWidthMm }}<small>mm</small>
-          <span v-if="isKnownRim" class="tire-rim-layered-results__c-marking">
+          {{ isKnownRim ? suggestion.bestFitment.tireWidthMm : suggestion.bestFitment.rimInnerWidthMm }}<small>mm</small> <span v-if="isKnownRim" class="tire-rim-layered-results__c-marking">
             {{ formatTireWidthCMarkingEquivalent(suggestion.bestFitment.tireWidthMm) }}
           </span>
         </strong>

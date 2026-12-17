@@ -343,7 +343,14 @@ func programConfigID(config *loyalty.ProgramConfig) *uint {
 
 // GetUserLoyalty 获取用户会员信息
 func (s *MarketingService) GetUserLoyalty(userID uint) (*loyalty.UserLoyalty, error) {
-	return s.loyaltyRepo.FindUserLoyaltyByUserID(userID)
+	userLoyalty, err := s.loyaltyRepo.FindUserLoyaltyByUserID(userID)
+	if repository.IsRecordNotFound(err) {
+		// A newly registered account has no points ledger row yet. Treat it as
+		// an ordinary member so the storefront can resolve the configured
+		// zero-point tier immediately.
+		return &loyalty.UserLoyalty{UserID: userID}, nil
+	}
+	return userLoyalty, err
 }
 
 // 辅助方法

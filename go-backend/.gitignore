@@ -5,7 +5,7 @@ bin/
 *.dll
 *.so
 *.dylib
-commerce-platform-api
+wielbicycle-api
 /server
 
 # Test binary

@@ -8,7 +8,7 @@ import (
 
 func TestRelevantDNSRecordsFiltersNonRoutingRecords(t *testing.T) {
 	records := relevantDNSRecords([]cloudflareDNSRecord{
-		{Type: "A", Content: "2.25.85.201"},
+		{Type: "A", Content: "192.0.2.10"},
 		{Type: "TXT", Content: "verification-token"},
 		{Type: "cname", Content: "proxy.example.com"},
 	})
@@ -23,28 +23,28 @@ func TestRelevantDNSRecordsFiltersNonRoutingRecords(t *testing.T) {
 
 func TestObservedTargetSortsAndDeduplicatesRecords(t *testing.T) {
 	target := observedTarget([]cloudflareDNSRecord{
-		{Type: "A", Content: "2.25.85.201"},
+		{Type: "A", Content: "192.0.2.10"},
 		{Type: "CNAME", Content: "edge.example.com"},
 		{Type: "AAAA", Content: "2001:db8::1"},
-		{Type: "A", Content: "2.25.85.201"},
+		{Type: "A", Content: "192.0.2.10"},
 		{Type: "TXT", Content: "ignored"},
 	})
 
-	if target != "2.25.85.201, 2001:db8::1, edge.example.com" {
+	if target != "192.0.2.10, 2001:db8::1, edge.example.com" {
 		t.Fatalf("observedTarget() = %q, want sorted unique targets", target)
 	}
 }
 
 func TestObservedProxyModeIgnoresNonRoutingRecords(t *testing.T) {
 	if got := observedProxyMode([]cloudflareDNSRecord{
-		{Type: "A", Content: "2.25.85.201", Proxied: true},
+		{Type: "A", Content: "192.0.2.10", Proxied: true},
 		{Type: "TXT", Content: "ignored", Proxied: false},
 	}); got != ops.DomainProxyProxied {
 		t.Fatalf("observedProxyMode() = %q, want %q", got, ops.DomainProxyProxied)
 	}
 
 	if got := observedProxyMode([]cloudflareDNSRecord{
-		{Type: "A", Content: "2.25.85.201", Proxied: true},
+		{Type: "A", Content: "192.0.2.10", Proxied: true},
 		{Type: "CNAME", Content: "edge.example.com", Proxied: false},
 	}); got != ops.DomainProxyUnknown {
 		t.Fatalf("observedProxyMode() = %q, want %q", got, ops.DomainProxyUnknown)
@@ -70,13 +70,13 @@ func TestNormalizeObservedTLSMode(t *testing.T) {
 
 func TestCompareDomainObservedState(t *testing.T) {
 	baseDomain := ops.DomainBinding{
-		Target:    "2.25.85.201",
+		Target:    "192.0.2.10",
 		ProxyMode: ops.DomainProxyProxied,
 		TLSMode:   ops.DomainTLSFullStrict,
 	}
 	baseResult := ops.DomainSyncResult{
 		DNSRecordCount:    1,
-		ObservedTarget:    "2.25.85.201",
+		ObservedTarget:    "192.0.2.10",
 		ObservedProxyMode: ops.DomainProxyProxied,
 		ObservedTLSMode:   ops.DomainTLSFullStrict,
 	}

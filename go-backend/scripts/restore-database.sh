@@ -10,7 +10,7 @@ fi
 BACKUP_FILE="$1"
 RESTORE_VALIDATION_DATABASE="${RESTORE_VALIDATION_DATABASE:?explicit NEW isolated database name required}"
 [[ "$RESTORE_VALIDATION_DATABASE" =~ ^local_backup_legacy_validation_[a-z0-9_]{1,24}$ ]] || { echo 'Unsafe isolated database name' >&2; exit 1; }
-DB_HOST="${DB_HOST:-postgres.production}"
+DB_HOST="${DB_HOST:-wielbicycle-postgres.wielbicycle-production}"
 DB_PORT="${DB_PORT:-5432}"
 DB_USERNAME="${DB_USERNAME:-commerce_platform}"
 export PGPASSWORD="${DB_PASSWORD:?DB_PASSWORD is required}"

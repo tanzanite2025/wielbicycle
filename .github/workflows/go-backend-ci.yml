@@ -1,4 +1,4 @@
-name: Go Backend CI
+name: Wielbicycle Go Backend CI
 
 on:
   push:
@@ -136,7 +136,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: commerce-platform-api-binary
+          name: wielbicycle-api-binary
           path: go-backend/server
           retention-days: 7
 

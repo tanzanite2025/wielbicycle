@@ -148,12 +148,12 @@ func TestFontPreflightStorefrontOriginUsesDevHostFallback(t *testing.T) {
 
 func TestFontPreflightStorefrontOriginDoesNotUsePublicServerBaseInProduction(t *testing.T) {
 	t.Setenv("STOREFRONT_INTERNAL_ORIGIN", "")
-	t.Setenv("STOREFRONT_BASE_URL", "https://learn.gripe")
+	t.Setenv("STOREFRONT_BASE_URL", "https://wielbicycle.com")
 
 	origin := fontPreflightStorefrontOrigin(&config.Config{
 		Server: config.ServerConfig{
 			Mode:    "release",
-			BaseURL: "https://learn.gripe",
+			BaseURL: "https://wielbicycle.com",
 		},
 	})
 
@@ -206,7 +206,7 @@ func TestFontPreflightHandlerRejectsOversizedAndBaselineBreakingManifest(t *test
 
 const validFontPreflightManifest = `{
   "schema_version": 1,
-  "project": "tanzanite-theme storefront",
+  "project": "wielbicycle storefront",
   "generated_at": "2026-08-17T00:00:00.000Z",
   "overall_status": "pass",
   "baseline": {

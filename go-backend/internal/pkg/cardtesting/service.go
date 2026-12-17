@@ -287,11 +287,11 @@ func (s *Service) RecordPaymentIntentSuccess(ctx context.Context, paymentIntentI
 }
 
 func failureKey(bin string) string {
-	return "commerce_platform:payment-risk:bin:" + binLength(bin) + ":" + digest(bin) + ":failures"
+	return "wielbicycle:payment-risk:bin:" + binLength(bin) + ":" + digest(bin) + ":failures"
 }
 
 func blockKey(bin string) string {
-	return "commerce_platform:payment-risk:bin:" + binLength(bin) + ":" + digest(bin) + ":blocked"
+	return "wielbicycle:payment-risk:bin:" + binLength(bin) + ":" + digest(bin) + ":blocked"
 }
 
 func blockKeyFromFailureKey(key string) string {
@@ -299,7 +299,7 @@ func blockKeyFromFailureKey(key string) string {
 }
 
 func paymentIntentBindingKey(paymentIntentID string) string {
-	return "commerce_platform:payment-risk:bin-payment-intent:" + digest(paymentIntentID)
+	return "wielbicycle:payment-risk:bin-payment-intent:" + digest(paymentIntentID)
 }
 
 func digest(value string) string {

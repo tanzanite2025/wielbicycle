@@ -785,7 +785,7 @@ func paymentGatewayCircuitProbeKey(provider string) string {
 }
 
 func paymentGatewayHealthKeyPrefix(provider string) string {
-	return "commerce-platform:payment-gateway-health:{" + strings.TrimSpace(provider) + "}"
+	return "wielbicycle:payment-gateway-health:{" + strings.TrimSpace(provider) + "}"
 }
 
 func boolToRedisFlag(value bool) string {

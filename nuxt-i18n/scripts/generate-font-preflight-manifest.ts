@@ -467,7 +467,7 @@ const main = (): void => {
 
   const manifest = {
     schema_version: 1,
-    project: 'tanzanite-theme storefront',
+    project: 'wielbicycle storefront',
     generated_at: new Date().toISOString(),
     overall_status: overallStatus,
     baseline: {

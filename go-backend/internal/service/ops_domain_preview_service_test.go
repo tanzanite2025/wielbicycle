@@ -10,18 +10,18 @@ import (
 func TestBuildOpsDomainPreviewGeneratesIPv4DNSAndGatewayDrafts(t *testing.T) {
 	preview := BuildOpsDomainPreview(ops.DomainBinding{
 		ID:          7,
-		Domain:      "learn.gripe",
+		Domain:      "wielbicycle.com",
 		Role:        ops.DomainRoleCanonical,
 		Environment: ops.DomainEnvironmentProduction,
 		Provider:    ops.DomainProviderCloudflare,
-		Zone:        "learn.gripe",
-		Target:      "2.25.85.201",
+		Zone:        "wielbicycle.com",
+		Target:      "192.0.2.10",
 		ProxyMode:   ops.DomainProxyProxied,
 		TLSMode:     ops.DomainTLSFullStrict,
 	})
 
-	if preview.DomainID != 7 || preview.Domain != "learn.gripe" {
-		t.Fatalf("preview domain identity = (%d, %q), want (7, learn.gripe)", preview.DomainID, preview.Domain)
+	if preview.DomainID != 7 || preview.Domain != "wielbicycle.com" {
+		t.Fatalf("preview domain identity = (%d, %q), want (7, wielbicycle.com)", preview.DomainID, preview.Domain)
 	}
 	if preview.GeneratedAt.IsZero() {
 		t.Fatal("preview generated_at is zero")
@@ -29,55 +29,55 @@ func TestBuildOpsDomainPreviewGeneratesIPv4DNSAndGatewayDrafts(t *testing.T) {
 	if len(preview.Warnings) != 0 {
 		t.Fatalf("preview warnings = %#v, want none", preview.Warnings)
 	}
-	if preview.DNS.RecordType != "A" || preview.DNS.Content != "2.25.85.201" {
-		t.Fatalf("preview DNS = (%q, %q), want A 2.25.85.201", preview.DNS.RecordType, preview.DNS.Content)
+	if preview.DNS.RecordType != "A" || preview.DNS.Content != "192.0.2.10" {
+		t.Fatalf("preview DNS = (%q, %q), want A 192.0.2.10", preview.DNS.RecordType, preview.DNS.Content)
 	}
-	if !strings.Contains(preview.Caddy.Content, "reverse_proxy 2.25.85.201") {
+	if !strings.Contains(preview.Caddy.Content, "reverse_proxy 192.0.2.10") {
 		t.Fatalf("Caddy preview missing reverse proxy target: %s", preview.Caddy.Content)
 	}
-	if !strings.Contains(preview.Nginx.Content, "proxy_pass http://2.25.85.201;") {
+	if !strings.Contains(preview.Nginx.Content, "proxy_pass http://192.0.2.10;") {
 		t.Fatalf("Nginx preview missing proxy target: %s", preview.Nginx.Content)
 	}
 }
 
 func TestBuildOpsDomainPreviewGeneratesRedirectDrafts(t *testing.T) {
 	preview := BuildOpsDomainPreview(ops.DomainBinding{
-		Domain:         "www.learn.gripe",
+		Domain:         "www.wielbicycle.com",
 		Role:           ops.DomainRoleRedirect,
 		Environment:    ops.DomainEnvironmentProduction,
 		Provider:       ops.DomainProviderCloudflare,
-		Zone:           "learn.gripe",
-		Target:         "2.25.85.201",
+		Zone:           "wielbicycle.com",
+		Target:         "192.0.2.10",
 		ProxyMode:      ops.DomainProxyProxied,
 		TLSMode:        ops.DomainTLSFullStrict,
-		RedirectTarget: "https://learn.gripe",
+		RedirectTarget: "https://wielbicycle.com",
 	})
 
-	if !preview.DNS.Redirect || preview.DNS.RedirectTarget != "https://learn.gripe" {
+	if !preview.DNS.Redirect || preview.DNS.RedirectTarget != "https://wielbicycle.com" {
 		t.Fatalf("preview redirect DNS metadata = (%v, %q), want true target", preview.DNS.Redirect, preview.DNS.RedirectTarget)
 	}
-	if !strings.Contains(preview.Caddy.Content, "redir @pageNavigation https://learn.gripe{uri} 301") ||
-		!strings.Contains(preview.Caddy.Content, "redir https://learn.gripe{uri} 308") {
+	if !strings.Contains(preview.Caddy.Content, "redir @pageNavigation https://wielbicycle.com{uri} 301") ||
+		!strings.Contains(preview.Caddy.Content, "redir https://wielbicycle.com{uri} 308") {
 		t.Fatalf("Caddy preview missing method-aware redirect: %s", preview.Caddy.Content)
 	}
-	if !strings.Contains(preview.Caddy.Content, "http://www.learn.gripe {") ||
-		!strings.Contains(preview.Caddy.Content, "redir @pageNavigation https://www.learn.gripe{uri} 301") {
+	if !strings.Contains(preview.Caddy.Content, "http://www.wielbicycle.com {") ||
+		!strings.Contains(preview.Caddy.Content, "redir @pageNavigation https://www.wielbicycle.com{uri} 301") {
 		t.Fatalf("Caddy preview missing HTTP to HTTPS redirect: %s", preview.Caddy.Content)
 	}
 	if !strings.Contains(preview.Nginx.Content, "if ($request_method ~ ^(GET|HEAD)$) {") ||
-		!strings.Contains(preview.Nginx.Content, "return 301 https://learn.gripe$request_uri;") ||
-		!strings.Contains(preview.Nginx.Content, "return 308 https://learn.gripe$request_uri;") {
+		!strings.Contains(preview.Nginx.Content, "return 301 https://wielbicycle.com$request_uri;") ||
+		!strings.Contains(preview.Nginx.Content, "return 308 https://wielbicycle.com$request_uri;") {
 		t.Fatalf("Nginx preview missing method-aware redirect: %s", preview.Nginx.Content)
 	}
 }
 
 func TestBuildOpsDomainPreviewWarnsWhenDNSTargetIsFullURL(t *testing.T) {
 	preview := BuildOpsDomainPreview(ops.DomainBinding{
-		Domain:      "admin.learn.gripe",
+		Domain:      "admin.wielbicycle.com",
 		Role:        ops.DomainRoleAdmin,
 		Environment: ops.DomainEnvironmentProduction,
 		Provider:    ops.DomainProviderCloudflare,
-		Zone:        "learn.gripe",
+		Zone:        "wielbicycle.com",
 		Target:      "https://theme-admin.example.com",
 		ProxyMode:   ops.DomainProxyDNSOnly,
 		TLSMode:     ops.DomainTLSFullStrict,
@@ -93,11 +93,11 @@ func TestBuildOpsDomainPreviewWarnsWhenDNSTargetIsFullURL(t *testing.T) {
 
 func TestBuildOpsDomainPreviewUsesPlaceholderForMissingUpstream(t *testing.T) {
 	preview := BuildOpsDomainPreview(ops.DomainBinding{
-		Domain:      "api.learn.gripe",
+		Domain:      "api.wielbicycle.com",
 		Role:        ops.DomainRoleAlias,
 		Environment: ops.DomainEnvironmentProduction,
 		Provider:    ops.DomainProviderCloudflare,
-		Zone:        "learn.gripe",
+		Zone:        "wielbicycle.com",
 		ProxyMode:   ops.DomainProxyProxied,
 		TLSMode:     ops.DomainTLSFullStrict,
 	})

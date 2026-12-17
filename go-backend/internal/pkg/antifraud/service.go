@@ -337,11 +337,11 @@ func failureKey(key string) string {
 	if key == "" {
 		key = "anonymous"
 	}
-	return "commerce_platform:payment-risk:failures:" + key
+	return "wielbicycle:payment-risk:failures:" + key
 }
 
 func paymentIntentBindingKey(paymentIntentID string) string {
-	return "commerce_platform:payment-risk:payment-intent:" + digestKey(paymentIntentID)
+	return "wielbicycle:payment-risk:payment-intent:" + digestKey(paymentIntentID)
 
 }
 

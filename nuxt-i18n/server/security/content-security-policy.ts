@@ -404,7 +404,7 @@ export const createContentSecurityPolicy = (
     directive('frame-src', frameSources),
     directive('worker-src', ["'self'", 'blob:']),
     directive('manifest-src', ["'self'"]),
-    directive('trusted-types', ['default', 'vue', 'tanzanite-script-url']),
+    directive('trusted-types', ['default', 'vue', 'wielbicycle-script-url']),
     directive('require-trusted-types-for', ["'script'"]),
   ]
 

@@ -518,7 +518,7 @@ func (s *OpsConnectorOAuthService) hostingerClientID(ctx context.Context, connec
 		}
 	}
 	body, err := json.Marshal(map[string]interface{}{
-		"client_name":   "tanzanite-ops",
+		"client_name":   "wielbicycle-ops",
 		"redirect_uris": []string{redirectURI},
 	})
 	if err != nil {
@@ -574,7 +574,7 @@ func (s *OpsConnectorOAuthService) exchangeCode(
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	if provider == ops.ConnectorProviderGitHub {
 		req.Header.Set("Accept", "application/json")
-		req.Header.Set("User-Agent", "tanzanite-ops-github-oauth/1.0")
+		req.Header.Set("User-Agent", "wielbicycle-ops-github-oauth/1.0")
 	}
 	if provider == ops.ConnectorProviderCloudflare {
 		if secret := strings.TrimSpace(os.Getenv("OPS_CLOUDFLARE_OAUTH_CLIENT_SECRET")); secret != "" {
@@ -653,7 +653,7 @@ func refreshConnectorOAuthToken(ctx context.Context, provider string, credential
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	if provider == ops.ConnectorProviderGitHub {
 		req.Header.Set("Accept", "application/json")
-		req.Header.Set("User-Agent", "tanzanite-ops-github-oauth-refresh/1.0")
+		req.Header.Set("User-Agent", "wielbicycle-ops-github-oauth-refresh/1.0")
 	}
 	if provider == ops.ConnectorProviderCloudflare {
 		if secret := strings.TrimSpace(os.Getenv("OPS_CLOUDFLARE_OAUTH_CLIENT_SECRET")); secret != "" {

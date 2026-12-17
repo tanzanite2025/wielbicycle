@@ -186,7 +186,7 @@ func customerServiceWebSocketIPKey(clientIP string) string {
 	// The IP is already resolved by Gin using its trusted-proxy configuration.
 	// Hashing keeps the Redis key bounded and avoids exposing it in key dumps.
 	sum := sha256.Sum256([]byte(clientIP))
-	return "commerce_platform:customer_service:websocket:ip:" + hex.EncodeToString(sum[:])
+	return "wielbicycle:customer_service:websocket:ip:" + hex.EncodeToString(sum[:])
 }
 
 var errCustomerServiceWebSocketIPLimit = errors.New("customer-service websocket IP connection limit reached")

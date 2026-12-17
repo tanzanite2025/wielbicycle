@@ -63,11 +63,11 @@ func (s *Service) acquireDeliveryBudget(ctx context.Context, channel, destinatio
 	ipKey := digestKey(ip)
 	now := time.Now().Unix()
 	keys := []string{
-		"commerce_platform:verification:ip:" + channel + ":" + ipKey,
-		"commerce_platform:verification:destination:" + channel + ":" + destinationKey,
-		"commerce_platform:verification:daily:" + channel + ":" + time.Now().UTC().Format("20060102") + ":" + destinationKey,
-		"commerce_platform:verification:global:" + channel,
-		"commerce_platform:verification:circuit:" + channel,
+		"wielbicycle:verification:ip:" + channel + ":" + ipKey,
+		"wielbicycle:verification:destination:" + channel + ":" + destinationKey,
+		"wielbicycle:verification:daily:" + channel + ":" + time.Now().UTC().Format("20060102") + ":" + destinationKey,
+		"wielbicycle:verification:global:" + channel,
+		"wielbicycle:verification:circuit:" + channel,
 	}
 
 	result, err := s.redis.Eval(ctx, deliveryBudgetScript, keys, []interface{}{

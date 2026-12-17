@@ -468,7 +468,7 @@ test('the deployed font preflight manifest enforces the built-in font shard rele
   const report = await response.json()
   expect(report).toMatchObject({
     schema_version: 1,
-    project: 'tanzanite-theme storefront',
+    project: 'wielbicycle storefront',
     overall_status: 'pass',
     baseline: {
       id: 'storefront-built-in-font-shards-v1',

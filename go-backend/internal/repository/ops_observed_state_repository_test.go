@@ -21,9 +21,9 @@ func TestOpsVPSBindingUpdateDoesNotOverwriteObservedState(t *testing.T) {
 		Name:               "Hostinger Production VPS",
 		Provider:           ops.VPSProviderHostinger,
 		Environment:        ops.VPSEnvironmentProduction,
-		ProviderResourceID: "1834903",
-		Hostname:           "srv1834903.hstgr.cloud",
-		IPv4:               "2.25.85.201",
+		ProviderResourceID: "900001",
+		Hostname:           "wielbicycle-test-vps.example",
+		IPv4:               "192.0.2.10",
 		Status:             ops.VPSStatusActive,
 		ObservedStatus:     ops.VPSObservedUnknown,
 		Enabled:            true,
@@ -34,8 +34,8 @@ func TestOpsVPSBindingUpdateDoesNotOverwriteObservedState(t *testing.T) {
 		ops.VPSObservedHealthy,
 		"running",
 		"hostinger:Production",
-		"srv1834903.hstgr.cloud",
-		"2.25.85.201",
+		"wielbicycle-test-vps.example",
+		"192.0.2.10",
 		"Ubuntu 24.04 LTS",
 		"KVM 2",
 		"data_center:12",
@@ -61,8 +61,8 @@ func TestOpsVPSBindingUpdateDoesNotOverwriteObservedState(t *testing.T) {
 	require.Equal(t, ops.VPSObservedHealthy, refreshed.ObservedStatus)
 	require.Equal(t, "running", refreshed.ObservedState)
 	require.Equal(t, "hostinger:Production", refreshed.ObservedSource)
-	require.Equal(t, "srv1834903.hstgr.cloud", refreshed.ObservedHostname)
-	require.Equal(t, "2.25.85.201", refreshed.ObservedIPv4)
+	require.Equal(t, "wielbicycle-test-vps.example", refreshed.ObservedHostname)
+	require.Equal(t, "192.0.2.10", refreshed.ObservedIPv4)
 	require.Equal(t, "Ubuntu 24.04 LTS", refreshed.ObservedOS)
 	require.Equal(t, "KVM 2", refreshed.ObservedPlan)
 	require.Equal(t, "data_center:12", refreshed.ObservedRegion)
@@ -80,7 +80,7 @@ func TestOpsProjectBindingUpdateDoesNotOverwriteObservedState(t *testing.T) {
 		Name:               "Hostinger Production VPS",
 		Provider:           ops.VPSProviderHostinger,
 		Environment:        ops.VPSEnvironmentProduction,
-		ProviderResourceID: "1834903",
+		ProviderResourceID: "900001",
 		Status:             ops.VPSStatusActive,
 		ObservedStatus:     ops.VPSObservedUnknown,
 		Enabled:            true,

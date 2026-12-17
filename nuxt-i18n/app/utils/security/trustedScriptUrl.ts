@@ -1,4 +1,4 @@
-const POLICY_NAME = 'tanzanite-script-url'
+const POLICY_NAME = 'wielbicycle-script-url'
 const DEFAULT_POLICY_NAME = 'default'
 
 interface TrustedScriptURLPolicy {
@@ -27,8 +27,8 @@ interface TrustedExternalScriptOptions {
 declare global {
   interface Window {
     trustedTypes?: TrustedTypesFactory
-    __tanzaniteTrustedScriptUrlPolicy?: TrustedScriptURLPolicy
-    __tanzaniteDefaultTrustedTypesPolicyInitialized?: boolean
+    __wielbicycleTrustedScriptUrlPolicy?: TrustedScriptURLPolicy
+    __wielbicycleDefaultTrustedTypesPolicyInitialized?: boolean
   }
 }
 
@@ -108,8 +108,8 @@ export const validateSchemaOrgJsonLdContentForTrustedScriptAssignment = (value: 
 
 const initializeDefaultTrustedTypesPolicy = (): void => {
   if (!import.meta.client || !window.trustedTypes) return
-  if (window.__tanzaniteDefaultTrustedTypesPolicyInitialized || window.trustedTypes.defaultPolicy) {
-    window.__tanzaniteDefaultTrustedTypesPolicyInitialized = true
+  if (window.__wielbicycleDefaultTrustedTypesPolicyInitialized || window.trustedTypes.defaultPolicy) {
+    window.__wielbicycleDefaultTrustedTypesPolicyInitialized = true
     return
   }
 
@@ -118,11 +118,11 @@ const initializeDefaultTrustedTypesPolicy = (): void => {
       createScriptURL: allowedScriptUrl,
       createScript: validateSchemaOrgJsonLdContentForTrustedScriptAssignment,
     })
-    window.__tanzaniteDefaultTrustedTypesPolicyInitialized = true
+    window.__wielbicycleDefaultTrustedTypesPolicyInitialized = true
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
     if (/already exists/i.test(message)) {
-      window.__tanzaniteDefaultTrustedTypesPolicyInitialized = true
+      window.__wielbicycleDefaultTrustedTypesPolicyInitialized = true
       return
     }
     throw error
@@ -132,12 +132,12 @@ const initializeDefaultTrustedTypesPolicy = (): void => {
 const policy = (): TrustedScriptURLPolicy | null => {
   if (!import.meta.client || !window.trustedTypes) return null
   initializeDefaultTrustedTypesPolicy()
-  if (window.__tanzaniteTrustedScriptUrlPolicy) return window.__tanzaniteTrustedScriptUrlPolicy
+  if (window.__wielbicycleTrustedScriptUrlPolicy) return window.__wielbicycleTrustedScriptUrlPolicy
 
   const trustedTypesPolicy = window.trustedTypes.createPolicy(POLICY_NAME, {
     createScriptURL: allowedScriptUrl,
   })
-  window.__tanzaniteTrustedScriptUrlPolicy = trustedTypesPolicy
+  window.__wielbicycleTrustedScriptUrlPolicy = trustedTypesPolicy
   return trustedTypesPolicy
 }
 
@@ -152,15 +152,15 @@ const assignTrustedScriptUrl = (script: HTMLScriptElement, url: string): void =>
 }
 
 const waitForScript = (script: HTMLScriptElement): Promise<HTMLScriptElement> => {
-  if (script.dataset.tanzaniteScriptState === 'loaded') return Promise.resolve(script)
+  if (script.dataset.wielbicycleScriptState === 'loaded') return Promise.resolve(script)
 
   return new Promise((resolve, reject) => {
     script.addEventListener('load', () => {
-      script.dataset.tanzaniteScriptState = 'loaded'
+      script.dataset.wielbicycleScriptState = 'loaded'
       resolve(script)
     }, { once: true })
     script.addEventListener('error', () => {
-      script.dataset.tanzaniteScriptState = 'failed'
+      script.dataset.wielbicycleScriptState = 'failed'
       reject(new Error(`Failed to load ${script.src}`))
     }, { once: true })
   })
@@ -197,7 +197,7 @@ export const loadTrustedExternalScript = (
 
 export const loadGoogleIdentityScript = (): Promise<HTMLScriptElement> => (
   loadTrustedExternalScript({
-    id: 'commerce-platform-google-identity',
+    id: 'wielbicycle-google-identity',
     url: 'https://accounts.google.com/gsi/client',
     defer: true,
   })
@@ -205,21 +205,21 @@ export const loadGoogleIdentityScript = (): Promise<HTMLScriptElement> => (
 
 export const loadStripeScript = (): Promise<HTMLScriptElement> => (
   loadTrustedExternalScript({
-    id: 'commerce-platform-stripe-js',
+    id: 'wielbicycle-stripe-js',
     url: 'https://js.stripe.com/dahlia/stripe.js',
   })
 )
 
 export const loadGoogleAnalyticsScript = (measurementId: string): Promise<HTMLScriptElement> => (
   loadTrustedExternalScript({
-    id: 'commerce-platform-google-analytics',
+    id: 'wielbicycle-google-analytics',
     url: `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`,
   })
 )
 
 export const loadGoogleTagManagerScript = (containerId: string): Promise<HTMLScriptElement> => (
   loadTrustedExternalScript({
-    id: 'commerce-platform-google-tag-manager',
+    id: 'wielbicycle-google-tag-manager',
     url: `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(containerId)}`,
   })
 )

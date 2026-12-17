@@ -274,7 +274,7 @@ try {
       'The standards and normal-range sources must belong to the normal-range card')
     assert.doesNotMatch(readSingleRenderedSectionText(fragment, 'tire-rim-layered-results__best'), /ISO 5775|ETRTO/)
     const renderedText = readRenderedElementText(fragment)
-    assert.doesNotMatch(renderedText, /DT Swiss|dt_swiss|wangguangen|王关根|TANZANITE/)
+    assert.doesNotMatch(renderedText, /DT Swiss|dt_swiss|wangguangen|王关根|TANZANITE|WIELBICYCLE/)
     assert.doesNotMatch(renderedText, /pending_profile_calibration|recommended_window_center|tire-rim-engineering-reference-v11|user_provided_standard_width_matrix_image/)
     const clearanceLinks = findRenderedElementsWithClass(fragment, 'tire-rim-layered-results__clearance-link')
     assert.equal(clearanceLinks.length, 1, 'Each result should link to the existing frame-clearance guide')

@@ -34,7 +34,7 @@ definePageMeta({
 const { t } = useI18n()
 
 useHead(() => ({
-  title: `${t('toolsNavigation.label')} | Tanzanite`,
+  title: `${t('toolsNavigation.label')} | Wielbicycle`,
   meta: [{ name: 'description', content: t('toolsNavigation.description') }],
 }))
 

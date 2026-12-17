@@ -112,6 +112,7 @@ const zhCN = {
     googleLogin: '使用 Google 登录',
     connecting: '正在连接',
     loginSuccess: '登录成功',
+    loginNavigationFailed: '登录已成功，但后台页面加载失败，请刷新页面重试。',
     loginFailed: '登录失败',
     loginInvalidCredentials: '邮箱、密码或账号状态不匹配。请确认这是生产后台管理员账号，并且已完成生产环境密码重置。',
     loginForbidden: '这个账号没有后台管理权限，不能进入 ADMIN 后台。',

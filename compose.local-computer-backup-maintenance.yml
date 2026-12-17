@@ -94,4 +94,4 @@ services:
 
 volumes:
   storefront_company_static_assets:
-    name: ${COMPOSE_PROJECT_NAME:-commerce-platform}-storefront-company-static-${IMAGE_TAG:?explicit immutable release tag required for storefront static files}
+    name: wielbicycle-commerce-storefront-company-static-${IMAGE_TAG:?explicit immutable release tag required for storefront static files}

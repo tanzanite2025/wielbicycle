@@ -1,11 +1,11 @@
 # Legacy DATABASE-ONLY example, deliberately suspended. Independent of Hostinger.
 # Supply the actual script before explicitly enabling:
-# kubectl -n production create configmap postgres-database-backup-script --from-file=backup-database.sh=go-backend/scripts/backup-database.sh
+# kubectl -n wielbicycle-production create configmap wielbicycle-postgres-database-backup-script --from-file=backup-database.sh=go-backend/scripts/backup-database.sh
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: postgres-backup
-  namespace: production
+  name: wielbicycle-postgres-backup
+  namespace: wielbicycle-production
 spec:
   suspend: true
   schedule: "0 2 * * *"
@@ -18,23 +18,23 @@ spec:
         spec:
           restartPolicy: Never
           containers:
-            - name: database-only-backup
+            - name: wielbicycle-database-only-backup
               image: postgres:15-alpine
               command: ["/bin/bash", "/maintenance-scripts/backup-database.sh"]
               env:
                 - name: DB_HOST
-                  value: postgres.production
+                  value: wielbicycle-postgres.wielbicycle-production
                 - name: DB_NAME
-                  value: commerce_platform
+                  value: wielbicycle
                 - name: DB_USERNAME
                   valueFrom:
                     secretKeyRef:
-                      name: postgres-credentials
+                      name: wielbicycle-postgres-credentials
                       key: username
                 - name: DB_PASSWORD
                   valueFrom:
                     secretKeyRef:
-                      name: postgres-credentials
+                      name: wielbicycle-postgres-credentials
                       key: password
                 - name: BACKUP_DIR
                   value: /backups
@@ -47,8 +47,8 @@ spec:
           volumes:
             - name: script
               configMap:
-                name: postgres-database-backup-script
+                name: wielbicycle-postgres-database-backup-script
                 defaultMode: 0550
             - name: database-backup-storage
               persistentVolumeClaim:
-                claimName: postgres-backup-pvc
+                claimName: wielbicycle-postgres-backup-pvc

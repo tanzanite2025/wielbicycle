@@ -45,7 +45,7 @@ func TestYanwenGatewayCreatesOrderWithSignedOfficialPayload(t *testing.T) {
 		apiToken:    apiToken,
 	}, YanwenCreateOrderRequest{
 		ChannelID:   "481",
-		OrderSource: "tanzanite-theme",
+		OrderSource: "wielbicycle",
 		OrderNumber: "ORDER-1",
 		CompanyCode: "WH01",
 		ReceiverInfo: YanwenReceiverInfo{
@@ -998,7 +998,7 @@ func TestBuildYanwenCreateOrderRequestUsesCustomsDescriptionForEnglishDeclaratio
 		OrderNumber: "ORDER-CUSTOMS-DESCRIPTION", Currency: "USD",
 		ShippingAddress: order.Address{FirstName: "Rider", LastName: "Example", Address1: "1 Main Street"},
 		Items: []order.OrderItem{{
-			ProductName:            "Tanzanite 极光 45mm 碟刹碳纤维公路轮组 前轮",
+			ProductName:            "Wielbicycle 极光 45mm 碟刹碳纤维公路轮组 前轮",
 			CustomsDescription:     "  Bicycle wheelset  ",
 			Quantity:               1,
 			WeightGrams:            100,
@@ -1052,13 +1052,13 @@ func TestBuildYanwenCreateOrderRequestMapsYanwenCustomsIdentifiersToOfficialFiel
 	require.NoError(t, err)
 	require.JSONEq(t, `{
 		"channelId":"481",
-		"orderSource":"tanzanite-theme",
+		"orderSource":"wielbicycle",
 		"orderNumber":"ORDER-YANWEN-CUSTOMS-FIELDS",
 		"companyCode":"WH01",
 		"receiverInfo":{"name":"Rider Example","country":"DE","address":"1 Main Street","taxNumber":"DE123456789"},
 		"parcelInfo":{"hasBattery":0,"currency":"EUR","totalQuantity":1,"totalWeight":100,"ioss":"IM1234567890","productList":[{"mpid":"SHOP-SPOKE","nspid":"FACTORY-SPOKE","goodsNameCh":"车轮辐条","goodsNameEn":"Bicycle spoke","price":45.00,"priceExport":45.00,"quantity":1,"weight":100}]},
 		"importCustomsInfo":{"eori":"DE987654321000"},
-		"salesPlatform":"tanzanite-theme"
+		"salesPlatform":"wielbicycle"
 	}`, string(encodedRequest))
 }
 
@@ -1085,7 +1085,7 @@ func TestBuildYanwenCreateOrderRequestRejectsMissingCustomsDescription(t *testin
 		OrderNumber: "ORDER-CUSTOMS-REQUIRED", Currency: "USD",
 		ShippingAddress: order.Address{FirstName: "Rider", LastName: "Example", Address1: "1 Main Street"},
 		Items: []order.OrderItem{{
-			ProductName:            "Tanzanite 营销商品名",
+			ProductName:            "Wielbicycle 营销商品名",
 			CustomsDescription:     "   ",
 			Quantity:               1,
 			WeightGrams:            100,

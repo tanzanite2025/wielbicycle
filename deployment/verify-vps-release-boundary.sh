@@ -75,13 +75,13 @@ if ! grep -Fq '"${compose[@]}" up --no-deps --force-recreate --abort-on-containe
   exit 1
 fi
 
-legacy_public_patterns='tanzanite\.site|www\.tanzanite\.site|admin\.tanzanite\.site|tanzanite-edge'
+legacy_public_patterns='tanzanite\.site|www\.tanzanite\.site|admin\.tanzanite\.site|tanzanite-edge|lear[n]?\.gripe|shared-edge|EDGE_GATEWAY_CONTAINER=edge-gateway-gateway-1([[:space:]]|$)'
 legacy_public_files=(
   "${ROOT_DIR}/compose.prod.yml"
   "${ROOT_DIR}/deploy.sh"
   "${ROOT_DIR}/deployment/production.env.example"
   "${ROOT_DIR}/deployment/nginx/theme-web.conf"
-  "${ROOT_DIR}/deployment/edge/commerce-platform.caddy"
+  "${ROOT_DIR}/deployment/edge/wielbicycle-commerce-gateway.caddy"
   "${ROOT_DIR}/go-backend/config/config.production.yaml"
   "${ROOT_DIR}/go-backend/config/config.example.yaml"
   "${ROOT_DIR}/go-backend/.env.example"
@@ -110,7 +110,7 @@ local_backup_maintenance_enabled="${local_backup_maintenance_enabled%$'\r'}"
 local_backup_maintenance_enabled="${local_backup_maintenance_enabled:-false}"
 redis_mode="$(sed -n 's/^[[:space:]]*REDIS_MODE=//p' "${ENV_FILE}" | tail -n 1)"
 redis_mode="${redis_mode%$'\r'}"
-compose=(docker compose --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}")
+compose=(docker compose --project-name wielbicycle-commerce --env-file "${ENV_FILE}" -f "${COMPOSE_FILE}")
 append_redis_sentinel_overlay_for_explicit_release_mode "${ROOT_DIR}" "${redis_mode}" compose
 append_local_computer_backup_overlay_for_explicit_release_setting "${ROOT_DIR}" "${local_backup_maintenance_enabled}" compose
 
@@ -386,8 +386,8 @@ if not edge.get("name"):
     errors.append("edge network must have a resolved name")
 if edge.get("external") is not True:
     errors.append("edge network must be external")
-if edge.get("name") != "shared-edge":
-    errors.append("edge network must be named shared-edge")
+if edge.get("name") != "wielbicycle-commerce-edge":
+    errors.append("edge network must be named wielbicycle-commerce-edge")
 
 edge_members = [
     name

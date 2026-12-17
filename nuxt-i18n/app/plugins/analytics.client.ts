@@ -70,7 +70,7 @@ const ensureGoogleTagManager = (containerId: string) => {
 	const analyticsWindow = window as AnalyticsWindow
 	analyticsWindow.dataLayer = analyticsWindow.dataLayer || []
 
-  if (document.getElementById('commerce-platform-google-tag-manager')) return
+  if (document.getElementById('wielbicycle-google-tag-manager')) return
 
   analyticsWindow.dataLayer.push({
     'gtm.start': new Date().getTime(),

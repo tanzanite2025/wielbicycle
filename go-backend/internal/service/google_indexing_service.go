@@ -37,7 +37,7 @@ const (
 
 	googleIndexingCooldownTTL     = 15 * time.Minute
 	googleIndexingRedisOpTimeout  = 2 * time.Second
-	googleIndexingCooldownKeyBase = "commerce_platform:google_indexing:cooldown:"
+	googleIndexingCooldownKeyBase = "wielbicycle:google_indexing:cooldown:"
 )
 
 var (

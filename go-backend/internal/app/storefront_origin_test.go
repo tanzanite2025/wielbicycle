@@ -94,7 +94,7 @@ func TestValidateStorefrontInternalOriginAllowsStorefrontOrigin(t *testing.T) {
 func TestValidateStorefrontInternalOriginRejectsAPIHostnameOnAPIPort(t *testing.T) {
 	err := validateStorefrontInternalOrigin(&config.Config{
 		Server: config.ServerConfig{
-			BaseURL: "https://learn.gripe",
+			BaseURL: "https://wielbicycle.com",
 			Port:    ":9200",
 		},
 	}, "http://backend:9200")
