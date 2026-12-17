@@ -8,11 +8,6 @@
         <h2>
           {{ isAuthenticated ? displayName : t('accountSidebar.guestTitle', 'Sign in to continue') }}
         </h2>
-        <p class="account-sidebar__subtitle">
-          {{ isAuthenticated
-            ? t('accountSidebar.memberSubtitle', 'Points, wishlist, cart and checkout details are grouped here.')
-            : t('accountSidebar.guestSubtitle', 'This Dock entry is now reserved for your personal account area.') }}
-        </p>
       </div>
 
       <button v-if="isAuthenticated" type="button" class="account-sidebar__logout" @click="logout">
@@ -68,7 +63,11 @@
           :tier-info="tierInfo"
           :level-discounts="levelDiscounts"
           :loading="membershipLoading"
+          :check-in-loading="checkInLoading"
+          :check-in-status="checkInStatus"
+          :check-in-reward="checkInReward"
           @refresh="refreshData"
+          @check-in="handleCurrentUserDailyCheckIn"
           @close="closeSidebar"
         />
 
@@ -92,17 +91,6 @@
           @close="closeSidebar"
         />
 
-        <LazyAccountAddressesTab
-          v-if="openedAccountTabIds.has('addresses')"
-          v-show="activeTab === 'addresses'"
-          @close="closeSidebar"
-        />
-
-        <LazyAccountReferralTab
-          v-if="openedAccountTabIds.has('referral')"
-          v-show="activeTab === 'referral'"
-          :active="activeTab === 'referral'"
-        />
       </div>
     </template>
 
@@ -123,10 +111,11 @@ import { useI18n } from '#imports'
 import AccountLoginPrompt from '~/components/account/AccountLoginPrompt.vue'
 import { useAuth } from '~/composables/useAuth'
 import { useCart } from '~/composables/useCart'
+import { ApiRequestError } from '~/composables/useApiRequest'
 import { useMembership } from '~/composables/useMembership'
 import { useWishlist } from '~/composables/useWishlist'
 
-type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart' | 'addresses' | 'referral'
+type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart'
 
 const { t } = useI18n()
 const auth = useAuth()
@@ -140,6 +129,7 @@ const {
   tierConfigsLoading,
   initMembership,
   refreshData,
+  checkInCurrentUserForDailyPoints,
   doLogout,
 } = useMembership()
 
@@ -148,6 +138,10 @@ const showAuthModal = ref(false)
 const authMode = ref<'login' | 'register'>('login')
 const activeTab = ref<AccountTabId>('points')
 const openedAccountTabIds = ref(new Set<AccountTabId>(['points']))
+type CheckInStatus = 'idle' | 'success' | 'already' | 'error'
+const checkInLoading = ref(false)
+const checkInStatus = ref<CheckInStatus>('idle')
+const checkInReward = ref(0)
 
 watch(activeTab, (activeAccountTabId) => {
   openedAccountTabIds.value.add(activeAccountTabId)
@@ -158,8 +152,6 @@ const tabs: Array<{ id: AccountTabId; icon: string; labelKey: string; label: str
   { id: 'orders', icon: 'lucide:receipt-text', labelKey: 'accountSidebar.tabs.orders', label: 'Orders' },
   { id: 'wishlist', icon: 'lucide:heart', labelKey: 'accountSidebar.tabs.wishlist', label: 'Wishlist' },
   { id: 'cart', icon: 'lucide:shopping-cart', labelKey: 'accountSidebar.tabs.cart', label: 'Cart' },
-  { id: 'addresses', icon: 'lucide:map-pin', labelKey: 'accountSidebar.tabs.addresses', label: 'Address' },
-  { id: 'referral', icon: 'lucide:users-round', labelKey: 'accountSidebar.tabs.referral', label: 'Refer a friend' },
 ]
 
 const isAuthenticated = computed(() => auth.isAuthenticated.value)
@@ -188,9 +180,33 @@ const handleAuthSuccess = async () => {
   await loadWishlist()
 }
 
+const handleCurrentUserDailyCheckIn = async () => {
+  if (checkInLoading.value) return
+
+  checkInLoading.value = true
+  checkInStatus.value = 'idle'
+  checkInReward.value = 0
+
+  try {
+    checkInReward.value = await checkInCurrentUserForDailyPoints()
+    checkInStatus.value = 'success'
+    await refreshData()
+  } catch (error) {
+    const payloadError = error instanceof ApiRequestError && error.payload && typeof error.payload !== 'string'
+      ? String(error.payload.error || '')
+      : ''
+    const message = `${payloadError} ${error instanceof Error ? error.message : error}`.toLowerCase()
+    checkInStatus.value = message.includes('already checked in') ? 'already' : 'error'
+  } finally {
+    checkInLoading.value = false
+  }
+}
+
 const logout = async () => {
   await doLogout()
   activeTab.value = 'points'
+  checkInStatus.value = 'idle'
+  checkInReward.value = 0
 }
 
 const initialiseAccountPanel = async () => {
@@ -327,7 +343,7 @@ watch(
 .account-sidebar__tabs {
   display: grid;
   flex: 0 0 auto;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.42rem;
   border-radius: 1.25rem;
   border: 1px solid var(--tz-border-subtle);
@@ -413,12 +429,6 @@ watch(
   .account-sidebar__tab {
     min-width: 7rem;
     flex: 0 0 auto;
-  }
-}
-
-@media (max-width: 767px) {
-  .account-sidebar__subtitle {
-    display: none;
   }
 }
 </style>

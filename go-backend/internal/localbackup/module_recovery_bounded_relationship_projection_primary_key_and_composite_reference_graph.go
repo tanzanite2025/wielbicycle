@@ -213,7 +213,6 @@ func moduleRecoveryDependencyProjectionColumns(observation *moduleRecoveryDataba
 		"email_delivery_records":            "outbox_event_id event_key event_type template_code template_locale template_version reference_type reference_number status attempt_count provider_code first_attempt_at last_attempt_at sent_at",
 		"loyalty_transactions":              "source source_id user_id",
 		"coupon_usage":                      "order_id user_id coupon_id",
-		"referrals":                         "completed_order_id",
 		"tickets":                           "category ticket_number conversation_id visitor_session_hash user_id customer_user_id assigned_to group_id status_version customer_last_read_message_id",
 		"ticket_messages":                   "ticket_id user_id attachments attachment_reference_format is_staff is_internal",
 		"ticket_auto_replies":               "attachments",

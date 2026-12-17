@@ -61,9 +61,6 @@ func (s *MarketingService) ValidateCoupon(code string, userID uint, amountMinor 
 	if !c.Enabled {
 		return nil, 0, errors.New("coupon is disabled")
 	}
-	if err := validateCouponRecipient(c, userID); err != nil {
-		return nil, 0, err
-	}
 	couponCurrency, err := parseCouponCurrency(c.Currency)
 	if err != nil {
 		return nil, 0, err
@@ -108,16 +105,6 @@ func (s *MarketingService) ValidateCoupon(code string, userID uint, amountMinor 
 	return c, discountMoney.AmountMinor(), nil
 }
 
-func validateCouponRecipient(c *coupon.Coupon, userID uint) error {
-	if c == nil || c.ReferralRecipientUserID == nil {
-		return nil
-	}
-	if userID == 0 || *c.ReferralRecipientUserID != userID {
-		return errors.New("coupon is not available for this customer")
-	}
-	return nil
-}
-
 func (s *MarketingService) UseCoupon(couponID, userID, orderID uint, discountAmountMinor int64, emails ...string) error {
 	return s.txManager.WithinTx(func(repos repository.TxRepositories) error {
 		c, err := repos.Coupon.FindCouponByIDForUpdate(couponID)
@@ -125,9 +112,6 @@ func (s *MarketingService) UseCoupon(couponID, userID, orderID uint, discountAmo
 			return err
 		}
 		if err := validateCouponUsageLimit(c); err != nil {
-			return err
-		}
-		if err := validateCouponRecipient(c, userID); err != nil {
 			return err
 		}
 		if _, err := parseCouponCurrency(c.Currency); err != nil {

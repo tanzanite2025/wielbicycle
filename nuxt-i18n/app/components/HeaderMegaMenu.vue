@@ -65,7 +65,6 @@
             </div>
             <template v-else>
               <div
-                v-if="isMobileViewport"
                 :id="mobileProductsTabIds.tabList"
                 class="header-mega__products-tabs"
                 role="tablist"
@@ -102,17 +101,17 @@
               <div
                 :id="mobileProductsTabIds.storePicksPanel"
                 class="header-mega__products-column header-mega__products-column--main-products"
-                :hidden="isMobileViewport && activeMobileProductsTab !== 'storePicks'"
-                :role="isMobileViewport ? 'tabpanel' : undefined"
-                :aria-labelledby="isMobileViewport ? mobileProductsTabIds.storePicks : undefined"
-                :tabindex="isMobileViewport ? 0 : undefined"
+                :hidden="activeMobileProductsTab !== 'storePicks'"
+                role="tabpanel"
+                :aria-labelledby="mobileProductsTabIds.storePicks"
+                tabindex="0"
               >
-                <Suspense v-if="!isMobileViewport || activeMobileProductsTab === 'storePicks'">
+                <Suspense v-if="activeMobileProductsTab === 'storePicks'">
                   <component
                     :is="shopComponents.homeMainProductCategories"
                     section-anchor-id="header-mega-main-product-categories"
                     :show-heading="false"
-                    :paginate-cards="!isMobileViewport"
+                    :paginate-cards="true"
                     :desktop-featured-cards-per-page="3"
                     class="header-mega__products-main-categories"
                   />
@@ -125,17 +124,17 @@
               <div
                 :id="mobileProductsTabIds.categoriesPanel"
                 class="header-mega__products-column header-mega__products-column--categories"
-                :hidden="isMobileViewport && activeMobileProductsTab !== 'categories'"
-                :role="isMobileViewport ? 'tabpanel' : undefined"
-                :aria-labelledby="isMobileViewport ? mobileProductsTabIds.categories : undefined"
-                :tabindex="isMobileViewport ? 0 : undefined"
+                :hidden="activeMobileProductsTab !== 'categories'"
+                role="tabpanel"
+                :aria-labelledby="mobileProductsTabIds.categories"
+                tabindex="0"
               >
                 <component
-                  v-if="!isMobileViewport || activeMobileProductsTab === 'categories'"
+                  v-if="activeMobileProductsTab === 'categories'"
                   :is="shopComponents.homeRideCategoryStrip"
                   class="header-mega__products-category-groups"
                   section-anchor-id="header-mega-product-category-groups"
-                  :category-group-columns="1"
+                  :category-group-columns="2"
                   category-group-id-prefix="header-mega-product-category"
                   :all-categories-label="t('shopCategoryMenu.all', 'All categories')"
                   show-category-data-states
@@ -146,7 +145,7 @@
 
               <component
                 :is="shopComponents.productRecommendations"
-                v-show="!isMobileViewport || activeMobileProductsTab === 'storePicks'"
+                v-show="activeMobileProductsTab === 'storePicks'"
                 class="header-mega__products-recommendations"
                 surface="header_mega_products"
                 :title="t('recommendations.shopTitle', 'Recommended products')"
@@ -653,31 +652,97 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   display: grid;
   height: auto;
   min-height: 0;
-  grid-template-areas: 'featured browsing' 'recommendations browsing';
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'tabs' 'featured' 'recommendations';
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   align-content: start;
   column-count: initial;
   column-gap: normal;
-  gap: 14px;
+  row-gap: 0;
 }
 
 .header-mega__products-column {
   min-width: 0;
 }
 
+.header-mega__products-tabs {
+  grid-area: tabs;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 0;
+  padding: 4px;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 14px;
+  background: var(--tz-surface-subtle);
+}
+
+.header-mega__products-tabs [role='tab'] {
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  padding: 8px 10px;
+  color: var(--tz-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.header-mega__products-tabs [role='tab'][aria-selected='true'] {
+  border-color: var(--tz-border-subtle);
+  background: var(--tz-card-surface);
+  color: var(--tz-text-primary);
+  box-shadow: 0 2px 8px -4px rgba(20, 32, 43, 0.28);
+}
+
+.header-mega__products-tabs [role='tab']:focus-visible {
+  outline: 2px solid var(--tz-form-control-focus-border);
+  outline-offset: 2px;
+}
+
 .header-mega__products-column--main-products {
   grid-area: featured;
+  margin-top: 14px;
 }
 
 .header-mega__products-column--categories {
-  grid-area: browsing;
+  grid-area: featured;
+  margin-top: 14px;
+  padding-top: 0;
+}
+
+.header-mega__products-column--categories :deep(.home-ride-category-strip) {
+  padding-top: 0;
+}
+
+.header-mega__products-category-groups :deep(.home-ride-category-strip__navigation) {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0 0 14px auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  outline: 0;
+}
+
+.header-mega__products-category-groups :deep(.home-ride-category-strip__all-categories),
+.header-mega__products-category-groups :deep(.home-ride-category-strip__product-filter) {
+  flex: 0 0 auto;
+  width: auto;
 }
 
 .header-mega__products-recommendations {
   grid-area: recommendations;
   min-width: 0;
-  margin-top: 2px;
+  margin-top: 14px;
 }
 
 .header-mega__products-recommendations :deep(.product-recommendations__grid) {
@@ -840,6 +905,15 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   padding-bottom: 0;
 }
 
+.header-mega__grid--resources .header-mega-card--has-children .header-mega-card__children {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.header-mega__grid--company .header-mega-card--has-children .header-mega-card__children,
+.header-mega__grid--guides .header-mega-card--has-children .header-mega-card__children {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .header-mega__grid--separated-columns .header-mega-card__child-label {
   white-space: nowrap;
   overflow-wrap: normal;
@@ -858,8 +932,16 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   padding: 0;
 }
 
-.header-mega__products-category-groups :deep(.home-ride-category-strip__groups) {
-  grid-template-columns: minmax(0, 1fr);
+@media (min-width: 768px) {
+  .header-mega__products-category-groups :deep(.home-ride-category-strip__groups) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header-mega__products-category-groups :deep(.home-ride-category-strip__group),
+  .header-mega__products-category-groups :deep(.home-ride-category-strip__cards-viewport) {
+    min-width: 0;
+    width: 100%;
+  }
 }
 
 .header-mega-card {
@@ -1149,7 +1231,7 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   --mega-accent-shadow: rgba(5, 150, 105, 0.36);
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 768px) {
   .header-mega__products-category-groups :deep(.home-ride-category-strip__cards) {
     --home-category-visible-cards: 5;
   }
@@ -1165,7 +1247,9 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   .header-mega__products-category-groups :deep(.home-ride-category-strip__item:nth-child(5n + 1)) {
     scroll-snap-align: start;
   }
+}
 
+@media (min-width: 1280px) {
   .header-mega__grid--flat-columns {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1280,6 +1364,11 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     align-items: start;
     align-content: start;
     gap: 12px clamp(16px, 2.8vw, 36px);
+  }
+
+  .header-mega__grid--company .header-mega-card--has-children .header-mega-card__children,
+  .header-mega__grid--guides .header-mega-card--has-children .header-mega-card__children {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1509,41 +1598,7 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   }
 
   .header-mega__products-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-    margin-bottom: 14px;
-    padding: 4px;
-    border: 1px solid var(--tz-border-subtle);
-    border-radius: 14px;
-    background: var(--tz-surface-subtle);
-  }
-
-  .header-mega__products-tabs [role='tab'] {
-    min-width: 0;
-    min-height: 44px;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: transparent;
-    padding: 8px 10px;
-    color: var(--tz-text-secondary);
-    font-size: 0.875rem;
-    font-weight: 700;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-    text-align: center;
-  }
-
-  .header-mega__products-tabs [role='tab'][aria-selected='true'] {
-    border-color: var(--tz-border-subtle);
-    background: var(--tz-card-surface);
-    color: var(--tz-text-primary);
-    box-shadow: 0 2px 8px -4px rgba(20, 32, 43, 0.28);
-  }
-
-  .header-mega__products-tabs [role='tab']:focus-visible {
-    outline: 2px solid var(--tz-form-control-focus-border);
-    outline-offset: 2px;
+    margin-bottom: 0;
   }
 
   .header-mega__products-column--main-products {

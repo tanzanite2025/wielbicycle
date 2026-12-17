@@ -37,8 +37,6 @@
     "checkinMaxRule": "sehingga {max}",
     "checkinStreakRule": "+{bonus} setiap {interval} hari berturut-turut",
     "checkinDisabled": "Titik daftar masuk harian tidak didayakan",
-    "referralDisplayRule": "Penjemput mendapat {referrer}; jemputan mendapat {referee}",
-    "referralDisabled": "Mata rujukan tidak didayakan",
     "redeem": "Kadar penebusan"
   }
 }

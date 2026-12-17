@@ -63,7 +63,7 @@ func TestPostgreSQLCustomerProfileModuleFormalRestoreOriginalLoginClosedRewardsA
 	if connectionURL == "" || migrationsDirectory == "" || os.Getenv("LOCAL_BACKUP_DISPOSABLE_TEST_SERVER") != "true" {
 		t.Skip("requires disposable PostgreSQL and complete application migrations")
 	}
-	for _, scenario := range []string{"authenticated_restore", "restore_intent_persisted", "rows_and_sequences_before_commit", "rows_committed_before_acknowledgement", "verified_before_fence_removal", "fence_removed_before_acknowledgement", "stale_database_after_preview", "existing_account_missing_balance_blocked", "missing_account_current_loyalty_blocked", "missing_account_current_order_blocked", "case_insensitive_email_identity_conflict", "visitor_identity_collision", "subscription_email_collision", "source_missing_balance_summary", "unfinished_legacy_referral_blocked"} {
+	for _, scenario := range []string{"authenticated_restore", "restore_intent_persisted", "rows_and_sequences_before_commit", "rows_committed_before_acknowledgement", "verified_before_fence_removal", "fence_removed_before_acknowledgement", "stale_database_after_preview", "existing_account_missing_balance_blocked", "missing_account_current_loyalty_blocked", "missing_account_current_order_blocked", "case_insensitive_email_identity_conflict", "visitor_identity_collision", "subscription_email_collision", "source_missing_balance_summary"} {
 		t.Run(scenario, func(t *testing.T) {
 			ctx := context.Background()
 			cfg := createIndependentRecoveryTestConfiguration(t)
@@ -107,7 +107,7 @@ func TestPostgreSQLCustomerProfileModuleFormalRestoreOriginalLoginClosedRewardsA
 			require.NoError(t, maintenancegate.RegisterApplicationBoundary(cfg.MaintenanceDirectory, cfg.DatabaseName, cfg.ApplicationVersion, cfg.StorageRoots, cfg.RecoverySecrets))
 			passwordHash, err := bcrypt.GenerateFromPassword([]byte("synthetic-original-customer-password"), bcrypt.MinCost)
 			require.NoError(t, err)
-			_, err = database.ExecContext(ctx, `INSERT INTO users(id,email,username,password,role,first_name) VALUES(900001,'preserved-customer@example.invalid','preserved-customer','synthetic-old-password','user','Original profile'),(900002,'preserved-admin@example.invalid','preserved-admin','synthetic-admin-password','admin','Preserved staff'),(900010,'missing-customer@example.invalid','missing-customer',$1,'user','Original missing customer'),(900011,'missing-referee@example.invalid','missing-referee',$1,'user','Original missing referee')`, string(passwordHash))
+			_, err = database.ExecContext(ctx, `INSERT INTO users(id,email,username,password,role,first_name) VALUES(900001,'preserved-customer@example.invalid','preserved-customer','synthetic-old-password','user','Original profile'),(900002,'preserved-admin@example.invalid','preserved-admin','synthetic-admin-password','admin','Preserved staff'),(900010,'missing-customer@example.invalid','missing-customer',$1,'user','Original missing customer')`, string(passwordHash))
 			require.NoError(t, err)
 			_, err = database.ExecContext(ctx, `
 INSERT INTO products(id,name,slug,price_minor,currency) VALUES(900001,'Preserved product','customer-restore-preserved-product',123,'USD');
@@ -115,11 +115,9 @@ INSERT INTO product_variants(id,product_id,sku,price_minor,currency,stock) VALUE
 INSERT INTO orders(id,order_number,user_id,status,currency,payment_currency,payment_amount_minor,subtotal_amount_minor,total_amount_minor,shipping_fee_minor,tax_amount_minor,discount_amount_minor,points_value_minor) VALUES(900001,'preserved-customer-order',900001,'pending','USD','USD',123,123,123,0,0,0,0);
 INSERT INTO tickets(id,ticket_number,conversation_id,user_id,customer_user_id,assigned_to,subject,category) VALUES(900001,'preserved-customer-chat','preserved-customer-chat',900001,900001,900002,'Preserved customer conversation','customer_service');
 INSERT INTO ticket_messages(id,ticket_id,user_id,content,attachments,attachment_reference_format) VALUES(900001,900001,900001,'Current chat must survive customer restore','[]','media_asset_bindings');
-INSERT INTO user_loyalty(id,user_id,total_points,available_points) VALUES(900001,900001,5,5),(900010,900010,6,6),(900011,900011,5,5);
-INSERT INTO loyalty_transactions(id,user_id,type,source,source_id,points,balance,description) VALUES(900010,900010,'earn','referral',900010,5,5,'Original registration reward'),(900011,900011,'earn','referral',900010,5,5,'Original referred registration reward'),(900012,900010,'earn','checkin',900010,1,6,'Original checkin');
+INSERT INTO user_loyalty(id,user_id,total_points,available_points) VALUES(900001,900001,5,5),(900010,900010,6,6);
+INSERT INTO loyalty_transactions(id,user_id,type,source,source_id,points,balance,description) VALUES(900010,900010,'earn','referral',900010,5,5,'Original registration reward'),(900011,900010,'earn','referral',900010,5,5,'Original referred registration reward'),(900012,900010,'earn','checkin',900010,1,6,'Original checkin');
 INSERT INTO check_ins(id,user_id,check_in_date,points_earned) VALUES(900010,900010,'2026-10-01',1);
-INSERT INTO referrals(id,referrer_id,referred_id,referral_code,status,points_earned,completed_at) VALUES(900010,900010,900011,'SYNTHETICCUSTOMER','completed',5,now());
-INSERT INTO user_referral_identities(id,user_id,referral_code) VALUES(900010,900010,'ABCD23');
 INSERT INTO visitor_profiles(id,user_id,customer_service_visitor_hash,email) VALUES(900010,900010,'synthetic-customer-visitor','missing-customer@example.invalid');
 INSERT INTO wishlist_items(id,user_id,product_id) VALUES(900010,900010,900001);
 INSERT INTO subscriptions(id,email,status) VALUES(900001,'preserved-customer@example.invalid','subscribed');
@@ -129,10 +127,6 @@ INSERT INTO subscriptions(id,email,status) VALUES(900001,'preserved-customer@exa
 				_, err = database.ExecContext(ctx, `DELETE FROM user_loyalty WHERE user_id=900010`)
 				require.NoError(t, err)
 			}
-			if scenario == "unfinished_legacy_referral_blocked" {
-				_, err = database.ExecContext(ctx, `UPDATE referrals SET status='pending' WHERE id=900010`)
-				require.NoError(t, err)
-			}
 			manager, err = NewManager(cfg)
 			require.NoError(t, err)
 			task := downloadEncryptedCustomerProfileModulePackageThroughScopedHTTPAndUploadForFormalRestoreTest(t, manager)
@@ -140,14 +134,12 @@ INSERT INTO subscriptions(id,email,status) VALUES(900001,'preserved-customer@exa
 UPDATE users SET password='synthetic-current-password',status='suspended',first_name='Current preserved profile' WHERE id=900001;
 UPDATE user_loyalty SET total_points=99,available_points=99 WHERE user_id=900001;
 UPDATE subscriptions SET status='unsubscribed',unsubscribed_at=now() WHERE id=900001;
-DELETE FROM user_referral_identities WHERE user_id IN (900010,900011);
-DELETE FROM loyalty_transactions WHERE user_id IN (900010,900011);
-DELETE FROM user_loyalty WHERE user_id IN (900010,900011);
-DELETE FROM check_ins WHERE user_id IN (900010,900011);
-DELETE FROM referrals WHERE id=900010;
+DELETE FROM loyalty_transactions WHERE user_id=900010;
+DELETE FROM user_loyalty WHERE user_id=900010;
+DELETE FROM check_ins WHERE user_id=900010;
 DELETE FROM visitor_profiles WHERE id=900010;
 DELETE FROM wishlist_items WHERE id=900010;
-DELETE FROM users WHERE id IN (900010,900011);
+DELETE FROM users WHERE id=900010;
 INSERT INTO users(id,email,username,password,role) VALUES(900020,'current-additional@example.invalid','current-additional','synthetic-current-additional-password','user');
 `)
 			require.NoError(t, err)
@@ -169,7 +161,7 @@ INSERT INTO users(id,email,username,password,role) VALUES(900020,'current-additi
 			_, err = manager.StartSelectedBusinessModuleIsolatedRestorePreview(task.ID, "VERIFY MODULE RESTORE "+cfg.SiteID+"/"+cfg.Environment+"/"+task.ID)
 			require.NoError(t, err)
 			task = waitForIndependentRecoveryTask(t, manager, task.ID)
-			if invalidQueries[scenario] != "" || scenario == "unfinished_legacy_referral_blocked" || scenario == "source_missing_balance_summary" {
+			if invalidQueries[scenario] != "" || scenario == "source_missing_balance_summary" {
 				require.Equal(t, "module_restore_conflicts_found", task.State, task.Error)
 				require.False(t, task.SelectedModuleRestorePreview.CustomerProfileRestoreEligibility.Eligible)
 				require.Error(t, validateCustomerProfileModuleFormalRestorePreview(task, task.SelectedModuleRestorePreview.SHA256))
@@ -185,7 +177,7 @@ INSERT INTO users(id,email,username,password,role) VALUES(900020,'current-additi
 			require.NoError(t, err)
 			require.Equal(t, "module_isolated_restore_verified", task.State, "%s %s", task.Error, string(previewSummary))
 			require.True(t, task.SelectedModuleRestorePreview.CustomerProfileRestoreEligibility.Eligible)
-			require.Equal(t, 12, task.SelectedModuleRestorePreview.RestoredRows)
+			require.Equal(t, 8, task.SelectedModuleRestorePreview.RestoredRows)
 			request := CustomerProfileModuleFormalRestoreRequest{Confirmation: "RESTORE CUSTOMER PROFILES " + cfg.SiteID + "/" + cfg.Environment + "/" + task.ID, ExpectedPreviewSHA256: task.SelectedModuleRestorePreview.SHA256}
 			invokeCustomerProfileRestoreHTTP := func(action, token string, body any, expectedStatus int) {
 				t.Helper()
@@ -275,7 +267,7 @@ INSERT INTO users(id,email,username,password,role) VALUES(900020,'current-additi
 				require.Equal(t, originalFingerprint, actual)
 				return
 			}
-			require.Equal(t, 12, task.CustomerProfileModuleRestore.RestoredRows)
+			require.Equal(t, 8, task.CustomerProfileModuleRestore.RestoredRows)
 			orm, err := gorm.Open(postgres.New(postgres.Config{Conn: database}), &gorm.Config{Logger: logger.Default.LogMode(logger.Silent)})
 			require.NoError(t, err)
 			users := repository.NewUserRepository(orm)

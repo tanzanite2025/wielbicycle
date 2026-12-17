@@ -4,8 +4,9 @@
  <div class="min-w-0">
  <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Route Catalog Control</p>
  <h2 class="mt-1 text-sm font-black">URL 来源、索引与可用性筛选</h2>
- <p class="mt-1 text-[14px] text-muted-foreground">
-          当前语言 {{ localeLabel }} 显示 {{ paginationTotal }} 条。同步并检查会更新当前语言全部 URL 的状态，不受下方筛选影响。每个 URL 只保留最近一次结果，移出清单的路径自动清理。
+        <p class="mt-1 text-[14px] text-muted-foreground">
+          <template v-if="mode !== 'canonical'">当前语言 {{ localeLabel }} 显示 {{ paginationTotal }} 条。点击上方“未检查”可筛出待检查 URL，勾选后执行检查。每个 URL 只保留最近一次结果，移出清单的路径自动清理。</template>
+          <template v-else>当前语言 {{ localeLabel }} 显示 {{ paginationTotal }} 条。点击“未检查”筛出待检查的冲突路由，勾选后执行检查。</template>
         </p>
       </div>
  <div class="shrink-0 text-left text-[14px] font-mono text-muted-foreground xl:text-right">

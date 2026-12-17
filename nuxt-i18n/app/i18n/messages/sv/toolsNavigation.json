@@ -4,6 +4,7 @@
   "eyebrow": "Val av cykelkomponenter",
   "description": "Sök, filtrera och jämför komponentspecifikationer. Varje verktyg innehåller förklaringar för att tolka resultaten.",
   "openTool": "Öppna verktyg",
+  "brandWheelsetSpokeSpecsLabel": "Wheelset eker och nippelspecifikationer",
   "schwalbeTireSelectorLabel": "Schwalbe-däckväljare",
   "schwalbeTireSelectorDescription": "Sök och filtrera Schwalbes däckkatalog efter modell och storlek, med förklaringar av konstruktion och specifikationer.",
   "spokeLengthCalculatorLabel": "Ekerlängdskalkylator",

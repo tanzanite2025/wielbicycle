@@ -37,8 +37,6 @@
     "checkinMaxRule": "최대 {max}",
     "checkinStreakRule": "+{bonus} 매 {interval} 연속일",
     "checkinDisabled": "일일 체크인 포인트가 활성화되지 않았습니다",
-    "referralDisplayRule": "초대자는 {referrer}을 얻습니다. 초대받은 사람이 {referee}",
-    "referralDisabled": "추천 포인트가 활성화되지 않았습니다",
     "redeem": "환매율"
   }
 }

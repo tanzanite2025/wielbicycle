@@ -11,21 +11,50 @@
       </div>
     </div>
 
-    <div class="points-progress" :aria-label="t('accountSidebar.points.progressAriaLabel', 'Membership progress')">
-      <div class="points-progress__bar">
-        <span :style="{ width: progressPct + '%' }"></span>
+    <div class="points-summary">
+      <div class="points-progress" :aria-label="t('accountSidebar.points.progressAriaLabel', 'Membership progress')">
+        <div class="points-progress__bar">
+          <span :style="{ width: progressPct + '%' }"></span>
+        </div>
+        <div class="points-progress__meta">
+          <span>{{ t('accountSidebar.points.progress', 'Progress') }}</span>
+          <strong>{{ progressPct }}%</strong>
+        </div>
       </div>
-      <div class="points-progress__meta">
-        <span>{{ t('accountSidebar.points.progress', 'Progress') }}</span>
-        <strong>{{ progressPct }}%</strong>
-      </div>
-    </div>
 
-    <div class="points-grid">
       <div class="points-card">
         <span>{{ t('accountSidebar.points.discountRate', 'Discount rate') }}</span>
         <strong>{{ discountText }}</strong>
       </div>
+    </div>
+
+    <div class="points-check-in" aria-live="polite">
+      <div class="points-check-in__copy">
+        <span>{{ t('accountSidebar.points.checkIn.title', 'Daily check-in') }}</span>
+        <p v-if="checkInStatus === 'success'">
+          {{ t('accountSidebar.points.checkIn.success', 'You earned {points} points', { points: checkInReward }) }}
+        </p>
+        <p v-else-if="checkInStatus === 'already'">
+          {{ t('accountSidebar.points.checkIn.alreadyCheckedIn', 'You have already checked in today.') }}
+        </p>
+        <p v-else-if="checkInStatus === 'error'">
+          {{ t('accountSidebar.points.checkIn.failed', 'Check-in failed. Please try again.') }}
+        </p>
+        <p v-else>
+          {{ t('accountSidebar.points.checkIn.description', 'Check in once a day to earn points.') }}
+        </p>
+      </div>
+      <button
+        type="button"
+        class="points-check-in__button"
+        :disabled="checkInLoading || checkInStatus === 'success' || checkInStatus === 'already'"
+        @click="$emit('check-in')"
+      >
+        <Icon v-if="checkInLoading" name="lucide:loader-circle" class="points-actions__spin" />
+        <Icon v-else-if="checkInStatus === 'success' || checkInStatus === 'already'" name="lucide:check" />
+        <Icon v-else name="lucide:calendar-check-2" />
+        {{ checkInButtonLabel }}
+      </button>
     </div>
 
     <div class="points-actions">
@@ -52,14 +81,21 @@ const props = withDefaults(defineProps<{
     discountRate?: number
   }
   loading?: boolean
+  checkInLoading?: boolean
+  checkInStatus?: 'idle' | 'success' | 'already' | 'error'
+  checkInReward?: number
 }>(), {
   levelName: '—',
   points: 0,
   loading: false,
+  checkInLoading: false,
+  checkInStatus: 'idle',
+  checkInReward: 0,
 })
 
 defineEmits<{
   (event: 'refresh'): void
+  (event: 'check-in'): void
   (event: 'close'): void
 }>()
 
@@ -68,6 +104,13 @@ const localePath = useLocalePath()
 
 const pointsNumber = computed(() => Number(props.points || 0))
 const progressPct = computed(() => Math.max(0, Math.min(100, Number(props.tierInfo?.pct ?? 0))))
+const checkInButtonLabel = computed(() => {
+  if (props.checkInLoading) return t('accountSidebar.points.checkIn.checking', 'Checking in...')
+  if (props.checkInStatus === 'success' || props.checkInStatus === 'already') {
+    return t('accountSidebar.points.checkIn.completed', 'Checked in today')
+  }
+  return t('accountSidebar.points.checkIn.button', 'Check in today')
+})
 const formatBenefitNumber = (value: number) => {
   const numericValue = Number(value)
   if (!Number.isFinite(numericValue)) return '0'
@@ -165,10 +208,70 @@ const discountText = computed(() => `${formatBenefitNumber(Number(props.levelDis
   color: var(--tz-text-primary);
 }
 
-.points-grid {
+.points-summary {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.7rem;
+}
+
+.points-check-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--tz-site-accent) 28%, var(--tz-border-subtle));
+  background: color-mix(in srgb, var(--tz-site-accent) 8%, var(--tz-input-surface));
+  padding: 0.85rem;
+}
+
+.points-check-in__copy {
+  min-width: 0;
+}
+
+.points-check-in__copy span,
+.points-check-in__copy p {
+  display: block;
+}
+
+.points-check-in__copy span {
+  color: var(--tz-text-primary);
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.points-check-in__copy p {
+  margin: 0.28rem 0 0;
+  color: var(--tz-text-secondary);
+  font-size: var(--tz-type-micro-label);
+  line-height: 1.35;
+}
+
+.points-check-in__button {
+  display: inline-flex;
+  min-height: var(--tz-pill-button-min-height);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tz-site-accent);
+  color: #ffffff;
+  padding: var(--tz-pill-button-padding-block) 0.9rem;
+  font-size: var(--tz-type-micro-label);
+  font-weight: 850;
+  line-height: var(--tz-pill-button-line-height);
+}
+
+.points-check-in__button:disabled {
+  cursor: default;
+  opacity: 0.68;
+}
+
+.points-check-in__button :deep(svg) {
+  width: 1rem;
+  height: 1rem;
 }
 
 .points-card {
@@ -245,6 +348,17 @@ const discountText = computed(() => `${formatBenefitNumber(Number(props.levelDis
 @keyframes points-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 430px) {
+  .points-check-in {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .points-check-in__button {
+    width: 100%;
   }
 }
 </style>

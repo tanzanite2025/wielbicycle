@@ -4,6 +4,7 @@
   "eyebrow": "Valg af cykelkomponenter",
   "description": "Søg, filtrer og sammenlign komponentspecifikationer. Hvert værktøj indeholder forklaringer til at forstå resultaterne.",
   "openTool": "Åbn værktøj",
+  "brandWheelsetSpokeSpecsLabel": "Specifikationer for hjulsæt-eger og nippel",
   "schwalbeTireSelectorLabel": "Schwalbe-dækvælger",
   "schwalbeTireSelectorDescription": "Søg og filtrer Schwalbes dækkatalog efter model og størrelse med forklaringer om konstruktion og specifikationer.",
   "spokeLengthCalculatorLabel": "Egerlængdeberegner",

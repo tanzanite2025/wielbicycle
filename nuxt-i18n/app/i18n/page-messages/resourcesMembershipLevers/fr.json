@@ -37,8 +37,6 @@
     "checkinMaxRule": "jusqu'à {max}",
     "checkinStreakRule": "+{bonus} tous les {interval} jours consécutifs",
     "checkinDisabled": "Les points d'enregistrement quotidiens ne sont pas activés",
-    "referralDisplayRule": "L'invité obtient {referrer} ; l'invité reçoit {referee}",
-    "referralDisabled": "Les points de parrainage ne sont pas activés",
     "redeem": "Taux de remboursement"
   }
 }

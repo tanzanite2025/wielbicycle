@@ -4,6 +4,7 @@
   "eyebrow": "Selección de componentes de bicicleta",
   "description": "Busca, filtra y compara las especificaciones de los componentes. Cada herramienta incluye explicaciones para interpretar sus resultados.",
   "openTool": "Abrir herramienta",
+  "brandWheelsetSpokeSpecsLabel": "Especificaciones de radios y boquillas del juego de ruedas",
   "schwalbeTireSelectorLabel": "Selector de neumáticos Schwalbe",
   "schwalbeTireSelectorDescription": "Busca y filtra el catálogo de neumáticos Schwalbe por modelo y tamaño, con explicaciones sobre su construcción y especificaciones.",
   "spokeLengthCalculatorLabel": "Calculadora de longitud de radios",

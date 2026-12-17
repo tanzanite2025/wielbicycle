@@ -37,8 +37,6 @@
     "checkinMaxRule": "最大{max}",
     "checkinStreakRule": "+{bonus} {interval} 連続日ごと",
     "checkinDisabled": "デイリーチェックインポイントが有効になっていません",
-    "referralDisplayRule": "招待者は{referrer}、招待された人は{referee}を獲得します",
-    "referralDisabled": "紹介ポイントが有効になっていません",
     "redeem": "還元率"
   }
 }

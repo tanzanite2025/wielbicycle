@@ -37,8 +37,6 @@
     "checkinMaxRule": "สูงถึง {max}",
     "checkinStreakRule": "+{bonus} ทุก {interval} วันติดต่อกัน",
     "checkinDisabled": "ไม่ได้เปิดใช้งานจุดเช็คอินรายวัน",
-    "referralDisplayRule": "ผู้เชิญได้รับ {referrer}; ผู้ได้รับเชิญได้รับ {referee}",
-    "referralDisabled": "ไม่ได้เปิดใช้งานคะแนนอ้างอิง",
     "redeem": "อัตราการไถ่ถอน"
   }
 }

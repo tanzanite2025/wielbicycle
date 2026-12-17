@@ -189,6 +189,7 @@ func storefrontRouteCatalogCheckFilterCoversFullLocale(
 	filter repository.StorefrontRouteCatalogListFilter,
 ) bool {
 	return filter.Locale != "" && filter.Locale != "all" &&
+		len(filter.RouteEntryIDs) == 0 &&
 		filter.SourceType == "" &&
 		filter.EntryStatus == "" &&
 		filter.CheckStatus == "" &&

@@ -178,7 +178,7 @@ func (r *LoyaltyRepository) AdjustUserPointsInCurrentTxWithConfig(
 		return nil, err
 	}
 
-	allowDebt := source == "referral_reversal" || source == "refund_loyalty_cash_recovery_debt"
+	allowDebt := source == "refund_loyalty_cash_recovery_debt"
 	if points < 0 && userLoyalty.AvailablePoints+points < 0 && !allowDebt {
 		return nil, ErrInsufficientPoints
 	}
@@ -252,7 +252,7 @@ func applyPointsDelta(userLoyalty *loyalty.UserLoyalty, points int, transactionT
 		return
 	}
 
-	if source == "referral_reversal" || source == "refund_loyalty_cash_recovery_debt" {
+	if source == "refund_loyalty_cash_recovery_debt" {
 		pointsToRecover := -points
 		recoveredFromAvailable := min(pointsToRecover, userLoyalty.AvailablePoints)
 		userLoyalty.AvailablePoints -= recoveredFromAvailable

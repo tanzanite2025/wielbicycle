@@ -37,8 +37,6 @@
     "checkinMaxRule": "–{max}",
     "checkinStreakRule": "+{bonus} joka {interval} peräkkäinen päivä",
     "checkinDisabled": "Päivittäiset lähtöselvityspisteet eivät ole käytössä",
-    "referralDisplayRule": "Kutsuja saa {referrer}; kutsutu saa {referee}",
-    "referralDisabled": "Viitepisteet eivät ole käytössä",
     "redeem": "Lunastusprosentti"
   }
 }

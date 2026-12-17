@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "Accountzijbalk",
-    "addresses": {
-      "eyebrow": "Verzendgegevens",
-      "title": "Adres",
-      "boundary": "Hiermee wordt het huidige afrekenadres bewerkt. Een persistent accountadresboek zou later verbinding moeten maken met één backend-bron.",
-      "saveToCheckout": "Gebruik voor het afrekenen",
-      "saved": "Verzendadres voor afrekenen bijgewerkt",
-      "fields": {
-        "name": "Naam",
-        "phone": "Telefoon",
-        "address": "Adres",
-        "city": "Plaats",
-        "state": "Provincie",
-        "zip": "Postcode",
-        "country": "Land",
-        "selectStateProvince": "Selecteer provincie",
-        "selectCountryFirst": "Selecteer eerst een land",
-        "selectCountry": "Selecteer een land"
-      }
-    },
     "cart": {
       "eyebrow": "Klaar om te betalen",
       "title": "Winkelwagen"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "Winkelwagen",
         "desc": "Beoordeel producten en reken sneller af"
-      },
-      "addresses": {
-        "title": "Adressen",
-        "desc": "Verzendgegevens voorbereiden voor het afrekenen"
       }
     },
     "points": {
@@ -56,7 +33,17 @@
       "viewFull": "Volledig lidmaatschapscentrum",
       "unit": "punten",
       "progressAriaLabel": "Voortgang van lidmaatschapsniveau",
-      "discountRate": "Kortingspercentage"
+      "discountRate": "Kortingspercentage",
+      "checkIn": {
+        "title": "Dagelijks inchecken",
+        "description": "Check één keer per dag in om punten te verdienen.",
+        "button": "Vandaag inchecken",
+        "checking": "Bezig met inchecken...",
+        "completed": "Vandaag ingecheckt",
+        "success": "Je hebt {points} punten verdiend",
+        "alreadyCheckedIn": "Je hebt vandaag al ingecheckt.",
+        "failed": "Inchecken mislukt. Probeer het opnieuw."
+      }
     },
     "kicker": "Accounthub",
     "guestTitle": "Meld u aan om door te gaan",
@@ -68,51 +55,9 @@
       "cart": "Winkelwagen"
     },
     "tabs": {
-      "ariaLabel": "Accountsecties",
-      "referral": "Verwijs een vriend"
+      "ariaLabel": "Accountsecties"
     },
     "memberTitle": "Mijn rekening",
-    "referral": {
-      "loading": "Uw verwijzingscentrum laden...",
-      "kicker": "Verwijs een vriend",
-      "title": "Deel uw verwijzingscode",
-      "description": "Deel uw unieke code met vrienden. Registratiepunten worden toegevoegd aan het reguliere puntensaldo van het nieuwe account.",
-      "yourCode": "Uw verwijzingscode",
-      "codeGeneratedNote": "Uw unieke verwijzingscode wordt automatisch gegenereerd voor dit account. Registratiepunten worden toegevoegd aan uw reguliere puntensaldo en worden niet afzonderlijk bijgehouden.",
-      "copy": "Kopieer de verwijzingslink",
-      "share": "Nodig een vriend uit",
-      "invitationLink": "Uw uitnodigingslink",
-      "copyFailed": "Selecteer en kopieer de bovenstaande uitnodigingslink om deze naar een vriend te sturen.",
-      "copied": "Verwijzingslink gekopieerd",
-      "invited": "Uitgenodigd",
-      "successful": "Succesvol",
-      "pendingPoints": "In afwachting van verwijzerbeloning",
-      "settledPoints": "Verrekende verwijzerbeloning",
-      "registrationPointsRule": "{points}-punten worden onmiddellijk bij registratie op een nieuw account bijgeschreven en blijven reguliere punten.",
-      "ruleSummary": "Ontvang {points} punten nadat de bestelling is bezorgd en de bedenktijd van {days} dagen is afgelopen.",
-      "ruleFallback": "Beloningen volgen de huidige regels van het verwijzingsprogramma.",
-      "historyKicker": "Activiteit",
-      "historyTitle": "Verwijzingsgeschiedenis",
-      "empty": "Hier verschijnt uw eerste verwijzing.",
-      "newCustomer": "Nieuwe klant",
-      "disabledTitle": "Het verwijzingscentrum is onderbroken",
-      "disabledDescription": "Dit programma is momenteel niet beschikbaar. Uw account en punten blijven ongewijzigd.",
-      "signInTitle": "Meld u aan om uw verwijzingscode te bekijken",
-      "signInDescription": "Uw verwijzingscode en deellink zijn beschikbaar nadat u zich heeft aangemeld.",
-      "signIn": "Log in",
-      "loadFailed": "Verwijzingsgegevens konden niet worden geladen.",
-      "awaitingOrder": "In afwachting van de eerste bestelling",
-      "status": {
-        "pending": "In behandeling",
-        "ordered": "Bestelling betaald",
-        "vesting": "Afkoelen",
-        "settled": "Gevestigd",
-        "expired": "Verlopen",
-        "revoked": "Ingetrokken",
-        "reversed": "Omgekeerd"
-      },
-      "summaryLabel": "Overzicht van uitnodigingen"
-    },
     "wishlist": {
       "eyebrow": "Opgeslagen producten",
       "title": "Verlanglijst",
@@ -208,9 +153,6 @@
       "username": "Gebruikersnaam",
       "email": "E-mail",
       "password": "Wachtwoord",
-      "referralCode": "Verwijzingscode (optioneel)",
-      "referralCodePlaceholder": "Voer de verwijzingscode van een vriend in",
-      "referralCodeHint": "De code wordt toegepast wanneer u zich na registratie aanmeldt.",
       "rememberMe": "Onthoud mij"
     },
     "actions": {
@@ -1242,8 +1184,7 @@
       "ariaLabel": "Membership sections",
       "myInfo": "My info",
       "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "exchange": "Exchange"
     },
     "points": {
       "unit": "pts"

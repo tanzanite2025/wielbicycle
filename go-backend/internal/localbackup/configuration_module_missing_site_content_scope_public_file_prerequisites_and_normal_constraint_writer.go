@@ -33,7 +33,7 @@ func configurationModuleMissingBusinessConfigurationWritableTableNames() []strin
 	tables = append(tables, configurationModuleMissingSelectionFlowAndQuestionnaireWritableTableNames()...)
 	tables = append(tables, configurationModuleMissingMarketCurrencyAndTaxWritableTableNames()...)
 	tables = append(tables, configurationModuleMissingEmailTemplateAndMemberLevelWritableTableNames()...)
-	tables = append(tables, configurationModuleMissingLoyaltyAndReferralProgramVersionWritableTableNames()...)
+	tables = append(tables, configurationModuleMissingLoyaltyProgramVersionWritableTableNames()...)
 	tables = append(tables, configurationModuleMissingCouponWritableTableNames()...)
 	tables = append(tables, configurationModuleMissingShippingReferencePackagingAndCustomsWritableTableNames()...)
 	tables = append(tables, configurationModuleMissingShippingCarrierServicesPublishedChannelsAndYanwenReferenceCatalogWritableTableNames()...)
@@ -110,7 +110,7 @@ func (cfg Configuration) inspectConfigurationModuleMissingSiteContentRestoreElig
 	}
 	for table, rows := range missing {
 		if len(rows) > 0 && !configurationModuleHasMissingSiteContentWriteContract(snapshot, table) {
-			record("本期只补回网站内容、目录、选购问卷、市场/汇率/税率、邮件模板/会员等级、物流基础资料/包装/报关、运费模板/规则/线路聚合及承运服务/发布渠道/燕文参考目录、积分计划/推荐计划原版本及优惠券原规则/使用次数、追踪服务商/承运映射及税率采集配置、4PX/燕文物流账号及邮件发送方配置，其他配置或媒体登记缺失须另行恢复（" + table + "）")
+			record("本期只补回网站内容、目录、选购问卷、市场/汇率/税率、邮件模板/会员等级、物流基础资料/包装/报关、运费模板/规则/线路聚合及承运服务/发布渠道/燕文参考目录、积分计划原版本及优惠券原规则/使用次数、追踪服务商/承运映射及税率采集配置、4PX/燕文物流账号及邮件发送方配置，其他配置或媒体登记缺失须另行恢复（" + table + "）")
 		}
 	}
 	if err := cfg.verifyConfigurationModuleReferencedFilesAlreadyMatchPackage(manifest); err != nil {
@@ -137,7 +137,7 @@ func (cfg Configuration) inspectConfigurationModuleMissingSiteContentRestoreElig
 	if err := validateConfigurationModuleMissingShippingCarrierServicesPublishedChannelsAndYanwenReferenceCatalogDomainRows(missing); err != nil {
 		record(err.Error())
 	}
-	if err := validateConfigurationModuleMissingLoyaltyAndReferralProgramVersionDomainRows(missing); err != nil {
+	if err := validateConfigurationModuleMissingLoyaltyProgramVersionDomainRows(missing); err != nil {
 		record(err.Error())
 	}
 	if err := validateConfigurationModuleMissingCouponDomainRows(missing); err != nil {
@@ -326,7 +326,7 @@ func restoreConfigurationModuleMissingBusinessConfigurationRowsWithNormalConstra
 	if err := validateConfigurationModuleRestoredShippingServicesPublishedChannelsAndOfficialProductReferences(ctx, tx, missing); err != nil {
 		return 0, err
 	}
-	if err := validateConfigurationModuleRestoredLoyaltyAndReferralProgramVersionRelationships(ctx, tx, missing); err != nil {
+	if err := validateConfigurationModuleRestoredLoyaltyProgramVersionRelationships(ctx, tx, missing); err != nil {
 		return 0, err
 	}
 	if err := validateConfigurationModuleRestoredCouponsAgainstOriginalScopeAndRetainedUsage(ctx, tx, snapshot, missing); err != nil {

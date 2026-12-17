@@ -13,7 +13,6 @@
     "scripts:typecheck": "tsc --project tsconfig.scripts.json",
     "test:primary-navigation-resource-warmup": "tsx scripts/storefront-primary-navigation-resource-warmup-scheduling.test.ts && tsx scripts/storefront-primary-navigation-message-warmup-stalled-request-and-locale-generation-regression.test.ts",
     "test:checkout-state-province-catalog": "tsx scripts/checkout-state-province-catalog-contract.test.ts",
-    "test:referral-invitation-share": "tsx scripts/referral-invitation-share.test.ts",
     "test:embedded-mobile-browser-compatibility": "tsx scripts/embedded-mobile-browser-compatibility.test.ts",
     "test:storefront-publish-domain-guard": "node --test scripts/storefront/validate-storefront-publish-domain-against-live-canonical.test.mjs",
     "check:storefront-publish-domain": "node scripts/storefront/validate-storefront-publish-domain-against-live-canonical.mjs",

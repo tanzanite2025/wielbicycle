@@ -66,6 +66,9 @@ func AutoMigrate(db *gorm.DB, serverMode string) error {
 	if serverMode == "release" {
 		logger.Warn("GORM AutoMigrate is running in release mode. It is recommended to use SQL migrations for production. Proceeding with caution.")
 	}
+	if err := removeLegacyReferralSchemaBeforeAutoMigrate(db); err != nil {
+		return fmt.Errorf("remove legacy referral schema: %w", err)
+	}
 
 	err := db.AutoMigrate(
 		&user.User{},
@@ -185,12 +188,6 @@ func AutoMigrate(db *gorm.DB, serverMode string) error {
 		&loyalty.LoyaltyTransaction{},
 		&loyalty.ProgramConfig{},
 		&loyalty.CheckIn{},
-		&loyalty.Referral{},
-		&loyalty.ReferralProgramConfig{},
-		&loyalty.ReferralIdentity{},
-		&loyalty.ReferralRecord{},
-		&loyalty.ReferralReward{},
-		&loyalty.ReferralTransition{},
 		&loyalty.MemberLevel{},
 		&loyalty.UserLoyalty{},
 		&faq.FAQPage{},

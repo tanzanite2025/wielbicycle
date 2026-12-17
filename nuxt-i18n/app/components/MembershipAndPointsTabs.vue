@@ -41,12 +41,6 @@
         :loyalty-rules="loyaltyRules"
       />
 
-      <AccountReferralTab
-        v-else-if="activeTab === 'referral'"
-        :active="true"
-        :show-login-prompt="true"
-        @open-auth="openAuthForm"
-      />
     </div>
 
     <LazyAuthModal
@@ -66,7 +60,6 @@ import { useI18n } from '#imports'
 import { useMembership } from '~/composables/useMembership'
 import MembershipMyInfoPanel from '~/components/membership/MembershipMyInfoPanel.vue'
 import MembershipLeversPanel from '~/components/membership/MembershipLeversPanel.vue'
-import AccountReferralTab from '~/components/account/AccountReferralTab.vue'
 import { usePageSubNavigationTab } from '~/composables/usePageSubNavigationTab'
 import {
   membershipAndPointsTabs,
@@ -99,7 +92,6 @@ const { locale, t } = useI18n()
 const pageMessagesByTab = {
   myinfo: usePageMessages('resourcesMembershipMyInfo'),
   levers: usePageMessages('resourcesMembershipLevers'),
-  referral: usePageMessages('resourcesMembershipReferral'),
 } as const
 
 const getPageMessageTab = (tabId: string): MembershipTabId =>

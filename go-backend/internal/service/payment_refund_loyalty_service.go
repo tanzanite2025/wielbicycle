@@ -107,10 +107,9 @@ func prepareRefundLoyaltySettlementInTx(
 		earnedPoints = 0
 	}
 	// Only points earned by this order participate in the optional cash
-	// recovery calculation. Referral credits (source=referral_referee),
-	// referral reversals, and other account adjustments are intentionally
-	// excluded: they are settled in their own ledger flow and must never
-	// change the cash amount returned by the payment provider.
+	// recovery calculation. Historical bonus credits and other account
+	// adjustments are excluded because they must not change the cash amount
+	// returned by the payment provider.
 
 	previousSettledPoints, err := repos.Payment.SumRefundLoyaltyPointsSettledByOrderID(orderRecord.ID, "pending", "completed")
 	if err != nil {

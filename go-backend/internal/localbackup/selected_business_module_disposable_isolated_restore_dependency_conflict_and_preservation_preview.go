@@ -96,8 +96,7 @@ func selectedBusinessModuleTableRequiresDedicatedMissingRowRecovery(table string
 			return true
 		}
 	}
-	return strings.HasPrefix(table, "referral") || strings.HasPrefix(table, "user_referral") ||
-		strings.HasPrefix(table, "loyalty") || table == "user_loyalty" || table == "check_ins" ||
+	return strings.HasPrefix(table, "loyalty") || table == "user_loyalty" || table == "check_ins" ||
 		strings.Contains(table, "outbox") || strings.Contains(table, "delivery") ||
 		strings.Contains(table, "jobs") || strings.Contains(table, "receipt") ||
 		table == "media_upload_sessions" || table == "payment_risk_alert_states"
@@ -626,7 +625,7 @@ func (manager *Manager) previewSelectedBusinessModuleRestoreOrSavedChatChoiceInD
 			return err
 		}
 		blocked = blocked || !report.CustomerProfileRestoreEligibility.Eligible
-		report.Limitations = []string{"本次只在一次性副本演练；通过后可另行确认补回缺失客户资料。", "保留当前账号、密码、限制、积分与订阅状态；缺失积分及推荐事实只支持没有当前金融足迹的完整缺失账号组。", "订单和聊天保持；身份冲突、进行中奖励、共享元数据缺失或无法核验的积分缺口仍阻断。"}
+		report.Limitations = []string{"本次只在一次性副本演练；通过后可另行确认补回缺失客户资料。", "保留当前账号、密码、限制、积分与订阅状态；缺失积分事实只支持没有当前金融足迹的完整缺失账号组。", "订单和聊天保持；身份冲突、共享元数据缺失或无法核验的积分缺口仍阻断。"}
 	}
 	if reflect.DeepEqual(snapshot.Modules, []string{"configuration"}) {
 		report.ConfigurationSiteContentRestoreEligibility, err = cfg.inspectConfigurationModuleMissingSiteContentRestoreEligibility(ctx, tx, snapshot, missing, task.Manifest, report)

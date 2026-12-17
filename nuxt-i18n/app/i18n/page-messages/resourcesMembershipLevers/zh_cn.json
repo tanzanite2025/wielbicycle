@@ -37,8 +37,6 @@
     "checkinMaxRule": "最高 {max}",
     "checkinStreakRule": "连续签到每 {interval} 天额外 +{bonus}",
     "checkinDisabled": "每日签到积分未开启",
-    "referralDisplayRule": "邀请人获得 {referrer}；被邀请人获得 {referee}",
-    "referralDisabled": "邀请奖励未开启",
     "redeem": "兑换比例"
   }
 }

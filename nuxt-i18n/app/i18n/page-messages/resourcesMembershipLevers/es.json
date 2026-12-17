@@ -37,8 +37,6 @@
     "checkinMaxRule": "hasta {max}",
     "checkinStreakRule": "+{bonus} cada {interval} días consecutivos",
     "checkinDisabled": "Los puntos de check-in diario no están habilitados",
-    "referralDisplayRule": "El invitador obtiene {referrer}; el invitado obtiene {referee}",
-    "referralDisabled": "Los puntos de referencia no están habilitados",
     "redeem": "Tasa de reembolso"
   }
 }

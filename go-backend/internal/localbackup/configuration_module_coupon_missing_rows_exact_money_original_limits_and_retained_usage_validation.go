@@ -62,9 +62,6 @@ func validateConfigurationModuleMissingCouponDomainRows(missing map[string][]jso
 		if string(object["enabled"]) != "true" && string(object["enabled"]) != "false" {
 			return errors.New("优惠券原启停状态缺失")
 		}
-		if recipient := readText("referral_recipient_user_id"); recipient != "" && !canonicalModuleRecoveryDurableEventPositiveID(recipient) {
-			return errors.New("优惠券原私人接收人无效")
-		}
 		if _, err := readConfigurationCouponProductAndCategoryScopeReferences(row); err != nil {
 			return fmt.Errorf("优惠券原商品或商品分类范围无效：%w", err)
 		}
@@ -123,9 +120,6 @@ func validateConfigurationModuleRestoredCouponsAgainstOriginalScopeAndRetainedUs
 			email = strings.ToLower(strings.TrimSpace(email))
 			userCounts[user]++
 			emailCounts[email]++
-			if recipient := text("referral_recipient_user_id"); recipient != "" && recipient != user {
-				return errors.New("优惠券原使用记录与私人接收人不符")
-			}
 		}
 		used, _ := strconv.ParseInt(text("used_count"), 10, 64)
 		if total != used {

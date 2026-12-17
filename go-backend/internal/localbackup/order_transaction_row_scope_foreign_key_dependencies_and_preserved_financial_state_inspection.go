@@ -52,7 +52,7 @@ func registeredOrderTransactionBusinessReferences() []ModuleRecoveryDependencyRe
 		{"order_evidence_items", "package_id", "order_evidence_packages"}, {"order_evidence_items", "order_item_id", "order_items"},
 		{"order_evidence_items", "snapshot_id", "order_evidence_snapshots"}, {"order_evidence_packages", "snapshot_id", "order_evidence_snapshots"},
 		{"coupon_usage", "order_id", "orders"}, {"coupon_usage", "coupon_id", "coupons"}, {"coupon_usage", "user_id", "users"},
-		{"referrals", "completed_order_id", "orders"}, {"loyalty_transactions", "source_id", "orders"},
+		{"loyalty_transactions", "source_id", "orders"},
 	} {
 		appendReference(entry[0], entry[1], entry[2])
 	}
@@ -115,23 +115,15 @@ func (graph *moduleRecoveryRowDependencyGraph) selectOrderTransactionScopeAndRel
 	}
 	for _, seed := range []struct{ table, predicate string }{
 		{"coupon_usage", "record.order_id IS NOT NULL"},
-		{"referral_records", "record.order_id IS NOT NULL"},
-		{"referrals", "record.completed_order_id IS NOT NULL AND record.completed_order_id<>0"},
 		{"loyalty_transactions", "record.source='order'"},
-		{"referral_reward_logs", "EXISTS(SELECT 1 FROM referral_records parent WHERE parent.id=record.referral_record_id AND parent.order_id IS NOT NULL)"},
-		{"referral_transitions", "EXISTS(SELECT 1 FROM referral_records parent WHERE parent.id=record.referral_record_id AND parent.order_id IS NOT NULL)"},
 	} {
 		if _, exists := graph.Observation.Tables[seed.table]; !exists {
-			graph.markIncomplete("order_shared_fact_table_missing", seed.table, "缺少订单关联的优惠、积分或推荐事实表。")
+			graph.markIncomplete("order_shared_fact_table_missing", seed.table, "缺少订单关联的优惠或积分流水表。")
 			continue
 		}
-		column := map[string]string{"coupon_usage": "order_id", "referral_records": "order_id", "referrals": "completed_order_id", "loyalty_transactions": "source", "referral_reward_logs": "referral_record_id", "referral_transitions": "referral_record_id"}[seed.table]
+		column := map[string]string{"coupon_usage": "order_id", "loyalty_transactions": "source"}[seed.table]
 		if !graph.Observation.Columns[seed.table][column] {
 			graph.markIncomplete("order_shared_fact_reference_missing", seed.table, "缺少共享事实的订单关联字段。")
-			continue
-		}
-		if strings.HasPrefix(seed.table, "referral_") && seed.table != "referral_records" && !graph.Observation.Columns["referral_records"]["order_id"] {
-			graph.markIncomplete("order_shared_fact_reference_missing", seed.table, "缺少推荐奖励所需的订单关联字段。")
 			continue
 		}
 		rows, err := graph.readBoundedRelationshipRows(ctx, seed.table, seed.predicate, nil, graph.Limits.Rows)
@@ -211,14 +203,14 @@ func (cfg Configuration) inspectOrderTransactionRows(ctx context.Context, source
 		for index := range report.Tables {
 			comparison := &report.Tables[index]
 			switch comparison.Table {
-			case "coupon_usage", "loyalty_transactions", "referral_records", "referrals", "referral_reward_logs", "referral_transitions":
+			case "coupon_usage", "loyalty_transactions":
 			default:
 				continue
 			}
 			for identity, row := range graphs[1].Rows[comparison.Table] {
 				if graphs[0].Rows[comparison.Table][identity] == nil {
 					comparison.TargetOnlyShared++
-					report.recordIssue("target_only_shared_order_fact", "blocking", "target", comparison.Table, moduleRecoveryDependencyRowPublicIdentity(row, graphs[1].Observation.PrimaryKeys[comparison.Table]), "目标新增的优惠、积分或推荐流水不在恢复点，须保留并对账，不能随旧订单恢复回退。")
+					report.recordIssue("target_only_shared_order_fact", "blocking", "target", comparison.Table, moduleRecoveryDependencyRowPublicIdentity(row, graphs[1].Observation.PrimaryKeys[comparison.Table]), "目标新增的优惠或积分流水不在恢复点，须保留并对账，不能随旧订单恢复回退。")
 				}
 			}
 		}

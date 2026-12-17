@@ -115,7 +115,7 @@ export const useURLOperationStore = defineStore('url-operation', () => {
     endedAt.value = null
   }
 
-  const run = async (params: StartCheckParams, requestedLocale = ''): Promise<boolean> => {
+  const run = async (params: StartCheckParams, requestedLocale = '', routeEntryIds: number[] = []): Promise<boolean> => {
     if (running.value) return false
 
     const token = ++runToken
@@ -133,7 +133,7 @@ export const useURLOperationStore = defineStore('url-operation', () => {
     updatedAt.value = null
     endedAt.value = null
     try {
-      const task = await storefrontRouteCatalogApi.startCheck(params)
+      const task = await storefrontRouteCatalogApi.startCheck(params, routeEntryIds)
       if (token !== runToken) return false
       applyTask(task)
 

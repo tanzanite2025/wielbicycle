@@ -37,8 +37,6 @@
     "checkinMaxRule": "upp till {max}",
     "checkinStreakRule": "+{bonus} var {interval} dagar i rad",
     "checkinDisabled": "Dagliga incheckningspunkter är inte aktiverade",
-    "referralDisplayRule": "Inbjudare får {referrer}; inbjuden får {referee}",
-    "referralDisabled": "Referenspunkter är inte aktiverade",
     "redeem": "Inlösengrad"
   }
 }

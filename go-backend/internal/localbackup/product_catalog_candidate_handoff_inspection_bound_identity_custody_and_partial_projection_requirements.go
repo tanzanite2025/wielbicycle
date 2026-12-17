@@ -225,7 +225,7 @@ func productCatalogPartialProjectionReconciliationRequirements(viewAction, viewD
 		{Projection: "product_sql_search_and_visibility", Action: "verify_final_sql_product_search_translations_visibility_and_stock", Description: "切换后按最终 SQL 核对 ID/slug 查询、类目、翻译、搜索、可见性和当前库存；整站或旧候选报告不可代用。"},
 		{Projection: "product_detail_cache_and_read_leases", Action: "prove_redis_ownership_then_invalidate_old_and_final_id_slug_cache_with_readers_stopped", Description: "先证明 Redis 归属，再按当前与最终 ID/slug/locale 的并集失效商品详情缓存，核对读租约和进程缓存；禁止按 product:* 清理，以免删掉浏览增量，也不允许 FLUSHDB/FLUSHALL。"},
 		{Projection: "product_view_count_deltas", Action: viewAction, Description: viewDescription},
-		{Projection: "preserved_events_jobs_and_customer_service", Action: "preserve_current_events_idempotencies_jobs_and_customer_service_streams_without_replay", Description: "保留当前已处理/待处理事件、任务、租约、幂等和通知凭据；商品恢复不清客服 Stream/去重键，不重放订单、退款、物流或注册推荐奖励。"},
+		{Projection: "preserved_events_jobs_and_customer_service", Action: "preserve_current_events_idempotencies_jobs_and_customer_service_streams_without_replay", Description: "保留当前已处理/待处理事件、任务、租约、幂等和通知凭据；商品恢复不清客服 Stream/去重键，不重放订单、退款、物流或奖励。"},
 		{Projection: "storefront_http_media_and_edge_cache", Action: "verify_final_product_http_and_scoped_media_edge_browser_refresh", Description: "切换后独立核对商城商品页、旧/新地址、媒体字节与公开/私有权限、静态资源和本商城边缘/浏览器缓存；本检查不访问 CDN 或浏览器，不代表已核对。"},
 	}
 }

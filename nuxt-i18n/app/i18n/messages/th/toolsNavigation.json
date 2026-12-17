@@ -4,6 +4,7 @@
   "eyebrow": "การเลือกชิ้นส่วนจักรยาน",
   "description": "ค้นหา กรอง และเปรียบเทียบข้อมูลจำเพาะของชิ้นส่วน แต่ละเครื่องมือมีคำอธิบายเพื่อช่วยให้เข้าใจผลลัพธ์",
   "openTool": "เปิดเครื่องมือ",
+  "brandWheelsetSpokeSpecsLabel": "ข้อมูลจำเพาะของซี่ล้อและจุกนม",
   "schwalbeTireSelectorLabel": "เครื่องมือเลือกยาง Schwalbe",
   "schwalbeTireSelectorDescription": "ค้นหาและกรองแคตตาล็อกยาง Schwalbe ตามรุ่นและขนาด พร้อมคำอธิบายโครงสร้างและข้อมูลจำเพาะ",
   "spokeLengthCalculatorLabel": "เครื่องคำนวณความยาวซี่ลวด",

@@ -37,8 +37,6 @@
     "checkinMaxRule": "до {max}",
     "checkinStreakRule": "+{bonus} каждые {interval} дней подряд",
     "checkinDisabled": "Точки ежедневной регистрации не включены",
-    "referralDisplayRule": "Пригласивший получает {referrer}; приглашенный получает {referee}",
-    "referralDisabled": "Реферальные баллы не включены",
     "redeem": "Ставка погашения"
   }
 }

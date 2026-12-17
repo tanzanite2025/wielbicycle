@@ -23,8 +23,6 @@ type CheckoutService struct {
 	couponRepo          *repository.CouponRepository
 	taxRateService      *TaxRateService
 	loyaltyRepo         *repository.LoyaltyRepository
-	referralRepo        *repository.ReferralRepository
-	referralProgramRepo *repository.ReferralProgramRepository
 	shippingService     *ShippingService
 	currencyPolicy      *CurrencyPolicyService
 	exchangeRates       *repository.ExchangeRateRepository
@@ -65,8 +63,6 @@ type checkoutRepositories struct {
 	couponRepo          *repository.CouponRepository
 	taxRateRepository   *repository.TaxRateRepository
 	loyaltyRepo         *repository.LoyaltyRepository
-	referralRepo        *repository.ReferralRepository
-	referralProgramRepo *repository.ReferralProgramRepository
 	shippingService     *ShippingService
 	currencyPolicy      *CurrencyPolicyService
 	exchangeRates       *repository.ExchangeRateRepository
@@ -104,14 +100,6 @@ func (s *CheckoutService) ConfigureExchangeRateRepository(repo *repository.Excha
 	}
 }
 
-func (s *CheckoutService) ConfigureReferralRepositories(referralRepo *repository.ReferralRepository, programRepo *repository.ReferralProgramRepository) {
-	if s == nil {
-		return
-	}
-	s.referralRepo = referralRepo
-	s.referralProgramRepo = programRepo
-}
-
 func (s *CheckoutService) Quote(input CheckoutQuoteInput) (*CheckoutQuote, error) {
 	return s.quote(input, checkoutRepositories{
 		productRepo:         s.productRepo,
@@ -120,8 +108,6 @@ func (s *CheckoutService) Quote(input CheckoutQuoteInput) (*CheckoutQuote, error
 		shippingService:     s.shippingService,
 		currencyPolicy:      s.currencyPolicy,
 		exchangeRates:       s.exchangeRates,
-		referralRepo:        s.referralRepo,
-		referralProgramRepo: s.referralProgramRepo,
 	})
 }
 
@@ -145,8 +131,6 @@ func (s *CheckoutService) QuoteWithRepositories(input CheckoutQuoteInput, repos 
 		shippingService:     shippingService,
 		currencyPolicy:      NewCurrencyPolicyService(repos.Setting),
 		exchangeRates:       repos.ExchangeRate,
-		referralRepo:        repos.Referral,
-		referralProgramRepo: repos.ReferralProgram,
 		lockCoupon:          true,
 	})
 }
@@ -696,10 +680,6 @@ func (s *CheckoutService) validateCouponWithFXMoney(
 	if !c.Enabled {
 		return nil, domainmoney.Money{}, errors.New("coupon is disabled")
 	}
-	if err := validateCouponRecipient(c, userID); err != nil {
-		return nil, domainmoney.Money{}, err
-	}
-
 	now := time.Now()
 	if now.Before(c.StartDate) || now.After(c.EndDate) {
 		return nil, domainmoney.Money{}, errors.New("coupon is expired")

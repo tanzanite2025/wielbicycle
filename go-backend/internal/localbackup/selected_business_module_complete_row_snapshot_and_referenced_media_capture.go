@@ -350,8 +350,8 @@ func captureSelectedBusinessModuleExternalReferenceFingerprintsWithObservedSchem
 	selectedReferenceKeys := map[string]map[string]bool{}
 	for _, reference := range references {
 		for _, row := range snapshot.Tables[reference.SourceTable].Rows {
-			// source_id is polymorphic: registration referrals and check-ins
-			// never identify an order. Match the existing row graph discriminator.
+			// source_id is polymorphic. Only loyalty rows with source=order
+			// identify an order in the shared transaction history.
 			if reference.SourceTable == "loyalty_transactions" && len(reference.SourceColumns) == 1 && reference.SourceColumns[0] == "source_id" && reference.TargetTable == "orders" {
 				source, _ := readBusinessModuleSnapshotRowColumnText(row, "source")
 				if source != "order" {

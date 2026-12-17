@@ -37,8 +37,6 @@
     "checkinMaxRule": "tot {max}",
     "checkinStreakRule": "+{bonus} elke {interval} opeenvolgende dagen",
     "checkinDisabled": "Dagelijkse incheckpunten zijn niet ingeschakeld",
-    "referralDisplayRule": "Uitnodiger krijgt {referrer}; genodigde krijgt {referee}",
-    "referralDisabled": "Verwijzingspunten zijn niet ingeschakeld",
     "redeem": "Inwisselingspercentage"
   }
 }

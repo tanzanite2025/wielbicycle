@@ -142,7 +142,6 @@ func (r *CouponRepository) FindActiveCoupons() ([]coupon.Coupon, error) {
 	now := time.Now()
 
 	err := r.db.Where("enabled = ? AND start_date <= ? AND end_date >= ?", true, now, now).
-		Where("referral_recipient_user_id IS NULL").
 		Where("used_count < usage_limit OR usage_limit = 0").
 		Find(&coupons).Error
 

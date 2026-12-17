@@ -97,9 +97,7 @@
 
           <AdminFormSection v-if="activeStepId === 'sales-variants'" id="wheelset-sales-variants" tabindex="-1" title="销售选项" description="产品级技术规格保存在上方独立字段；本区维护实际销售编码、价格、履约重量、物流模板和库存。">
             <div class="min-w-0 rounded-md border">
-              <ProductVariantEditor
-                dedicated-wheelset
-                :engineering-facts-locked="Boolean(form.parent_id)"
+              <WheelsetDedicatedProductVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
                 :shipping-templates="shippingTemplates"
@@ -175,7 +173,7 @@ import ProductCustomsSection from '@/components/admin/product/ProductCustomsSect
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
 import ProductMediaSection from '@/components/admin/product/ProductMediaSection.vue'
 import ProductPublishingSection from '@/components/admin/product/ProductPublishingSection.vue'
-import ProductVariantEditor from '@/components/admin/product/ProductVariantEditor.vue'
+import WheelsetDedicatedProductVariantEditor from '@/components/admin/product/WheelsetDedicatedProductVariantEditor.vue'
 import WheelsetDedicatedProductSpecificationFields from '@/components/admin/product/WheelsetDedicatedProductSpecificationFields.vue'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'

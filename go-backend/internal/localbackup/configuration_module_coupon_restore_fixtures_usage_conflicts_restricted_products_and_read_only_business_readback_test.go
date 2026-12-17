@@ -16,7 +16,7 @@ import (
 )
 
 func TestConfigurationCouponRecoveryPreservesExactMoneyOriginalDatesLimitsAndProductCategoryScope(t *testing.T) {
-	original := `{"id":1,"code":"ORIGINAL","type":"fixed","value_rate_decimal":7.123456789012345,"value_minor":9007199254740993,"currency":"USD","min_amount_minor":0,"max_discount_minor":0,"usage_limit":3,"usage_limit_per_user":1,"used_count":1,"start_date":"2025-01-02T03:04:05Z","end_date":"2025-02-02T03:04:05Z","enabled":false,"referral_recipient_user_id":null,"applicable_products":"[9007199254740993]","excluded_products":"[]","applicable_categories":"[7,\" Original-Slug \"]"}`
+	original := `{"id":1,"code":"ORIGINAL","type":"fixed","value_rate_decimal":7.123456789012345,"value_minor":9007199254740993,"currency":"USD","min_amount_minor":0,"max_discount_minor":0,"usage_limit":3,"usage_limit_per_user":1,"used_count":1,"start_date":"2025-01-02T03:04:05Z","end_date":"2025-02-02T03:04:05Z","enabled":false,"applicable_products":"[9007199254740993]","excluded_products":"[]","applicable_categories":"[7,\" Original-Slug \"]"}`
 	for _, sample := range []struct {
 		name, column, replacement string
 		valid                     bool
@@ -37,7 +37,6 @@ func TestConfigurationCouponRecoveryPreservesExactMoneyOriginalDatesLimitsAndPro
 		{"count_exceeds_limit", "used_count", "4", false},
 		{"missing_original_enabled", "enabled", "null", false},
 		{"inverted_dates", "end_date", `"2024-01-01T00:00:00Z"`, false},
-		{"invalid_recipient", "referral_recipient_user_id", "0", false},
 		{"product_json_object", "applicable_products", `"{}"`, false},
 		{"product_json_null", "applicable_products", `"null"`, false},
 		{"product_string_identity", "applicable_products", `"[\"1\"]"`, false},
@@ -72,7 +71,7 @@ func TestConfigurationCouponRecoveryPreservesExactMoneyOriginalDatesLimitsAndPro
 		require.NoError(t, err)
 		require.Error(t, validateConfigurationModuleMissingCouponDomainRows(map[string][]json.RawMessage{"coupons": {row}}))
 	}
-	for _, table := range strings.Fields("coupon_usage orders order_items user_loyalty loyalty_transactions referral_reward_logs outbox_events") {
+	for _, table := range strings.Fields("coupon_usage orders order_items user_loyalty loyalty_transactions outbox_events") {
 		require.False(t, configurationModuleHasMissingSiteContentWriteContract(selectedBusinessModuleCompleteSnapshot{Modules: []string{"configuration"}}, table))
 	}
 }
@@ -138,7 +137,7 @@ func configurationCouponRestoreIntegrationScenarios() []string {
 	return []string{
 		"coupon_partial_percentage_restore", "coupon_partial_expired_restore", "coupon_partial_deleted_restore", "coupon_partial_guest_restore",
 		"coupon_invalid_type", "coupon_invalid_currency", "coupon_invalid_dates", "coupon_invalid_scope_json", "coupon_invalid_category_precision",
-		"coupon_count_receipt_mismatch", "coupon_user_limit_exceeded", "coupon_guest_email_limit_exceeded", "coupon_guest_identity_missing", "coupon_private_recipient_mismatch",
+		"coupon_count_receipt_mismatch", "coupon_user_limit_exceeded", "coupon_guest_email_limit_exceeded", "coupon_guest_identity_missing",
 		"coupon_changed_retained_usage", "coupon_missing_retained_usage", "coupon_changed_read_only_product", "coupon_missing_scope_product", "coupon_changed_product_category", "coupon_disabled_product_category",
 		"coupon_changed_usage_order", "coupon_code_identity_conflict", "coupon_changed_existing_row", "legacy_v9_policy_requires_rehearsal",
 	}
@@ -152,15 +151,14 @@ UPDATE products SET product_category_id=900180 WHERE id=900001;
 INSERT INTO products(id,name,slug,price_minor,currency) VALUES(900180,'Coupon excluded product','restore-coupon-excluded',123,'USD');
 INSERT INTO orders(id,order_number,status,currency,payment_currency,payment_amount_minor,subtotal_amount_minor,total_amount_minor,shipping_fee_minor,tax_amount_minor,discount_amount_minor,points_value_minor)
 VALUES(900180,'coupon-reversed-order','cancelled','USD','USD',1000,1000,1000,0,0,0,0),(900181,'coupon-guest-fx-order','completed','EUR','EUR',1000,1000,1000,0,0,0,0);
-INSERT INTO coupons(id,code,type,value_minor,value_rate_decimal,currency,min_amount_minor,max_discount_minor,usage_limit,usage_limit_per_user,used_count,start_date,end_date,enabled,applicable_products,excluded_products,applicable_categories,referral_recipient_user_id,deleted_at)
+INSERT INTO coupons(id,code,type,value_minor,value_rate_decimal,currency,min_amount_minor,max_discount_minor,usage_limit,usage_limit_per_user,used_count,start_date,end_date,enabled,applicable_products,excluded_products,applicable_categories,deleted_at)
 VALUES
-(900180,'RESTORE-FIXED','fixed',123,7,'USD',100,200,3,1,1,'2025-01-01','2099-01-01',true,'[900001]','[900180]','[900180," RESTORE-COUPON-SCOPE "]',null,null),
-(900181,'RESTORE-PERCENT','percentage',0,12.123456789012345,'USD',0,9007199254740993,0,0,0,'2025-01-01','2099-01-01',true,'','','',null,null),
-(900182,'RESTORE-EXPIRED','fixed',9007199254740993,0,'USD',0,0,0,0,0,'2024-01-01','2025-01-01',true,'','','',null,null),
-(900183,'RESTORE-DISABLED','fixed',123,0,'USD',0,0,0,0,0,'2025-01-01','2099-01-01',false,'','','',null,null),
-(900184,'RESTORE-DELETED','fixed',123,0,'USD',0,0,0,0,0,'2025-01-01','2099-01-01',true,'','','',null,'2025-06-01'),
-(900185,'RESTORE-PRIVATE','fixed',123,0,'USD',0,0,0,0,0,'2025-01-01','2099-01-01',true,'','','',900170,null),
-(900186,'RESTORE-GUEST','fixed',123,0,'USD',0,0,3,1,1,'2025-01-01','2099-01-01',true,'','','',null,null);
+(900180,'RESTORE-FIXED','fixed',123,7,'USD',100,200,3,1,1,'2025-01-01','2099-01-01',true,'[900001]','[900180]','[900180," RESTORE-COUPON-SCOPE "]',null),
+(900181,'RESTORE-PERCENT','percentage',0,12.123456789012345,'USD',0,9007199254740993,0,0,0,'2025-01-01','2099-01-01',true,'','','',null),
+(900182,'RESTORE-EXPIRED','fixed',9007199254740993,0,'USD',0,0,0,0,0,'2024-01-01','2025-01-01',true,'','','',null),
+(900183,'RESTORE-DISABLED','fixed',123,0,'USD',0,0,0,0,0,'2025-01-01','2099-01-01',false,'','','',null),
+(900184,'RESTORE-DELETED','fixed',123,0,'USD',0,0,0,0,0,'2025-01-01','2099-01-01',true,'','','','2025-06-01'),
+(900186,'RESTORE-GUEST','fixed',123,0,'USD',0,0,3,1,1,'2025-01-01','2099-01-01',true,'','','',null);
 INSERT INTO coupon_usage(id,coupon_id,user_id,email,order_id,discount_minor,currency,status,reversed_at,reversal_reason)
 VALUES(900180,900180,900001,'original-user@example.invalid',900001,123,'USD','applied',null,null),
 (900181,900180,900001,'original-user@example.invalid',900180,123,'USD','reversed','2025-06-01','original reversal'),
@@ -177,7 +175,6 @@ VALUES(900180,900180,900001,'original-user@example.invalid',900001,123,'USD','ap
 		"coupon_user_limit_exceeded":        `UPDATE coupons SET usage_limit_per_user=0 WHERE id=900180;INSERT INTO coupon_usage(coupon_id,user_id,email,order_id,discount_minor,currency) VALUES(900180,900001,'original-user@example.invalid',900180,123,'USD');UPDATE coupons SET usage_limit_per_user=1,used_count=2 WHERE id=900180`,
 		"coupon_guest_email_limit_exceeded": `UPDATE coupons SET usage_limit_per_user=0 WHERE id=900186;INSERT INTO coupon_usage(coupon_id,user_id,email,order_id,discount_minor,currency) VALUES(900186,900001,' GUEST@example.invalid ',900180,123,'USD');UPDATE coupons SET usage_limit_per_user=1,used_count=2 WHERE id=900186`,
 		"coupon_guest_identity_missing":     `UPDATE coupons SET usage_limit_per_user=0 WHERE id=900186;UPDATE coupon_usage SET email='' WHERE id=900182;UPDATE coupons SET usage_limit_per_user=1 WHERE id=900186`,
-		"coupon_private_recipient_mismatch": `UPDATE coupons SET referral_recipient_user_id=900170 WHERE id=900180`,
 		"coupon_disabled_product_category":  `UPDATE product_categories SET is_enabled=false WHERE id=900180`,
 	}[scenario]
 	if mutation != "" {
@@ -188,7 +185,7 @@ VALUES(900180,900180,900001,'original-user@example.invalid',900001,123,'USD','ap
 
 func deleteConfigurationCouponFixtureRowsAndPreserveCurrentUsageAndTargetOnlyCoupons(t *testing.T, database *sql.DB, scenario string) int {
 	t.Helper()
-	statement, count := `DELETE FROM coupons WHERE id BETWEEN 900180 AND 900186;`, 7
+	statement, count := `DELETE FROM coupons WHERE id BETWEEN 900180 AND 900186;`, 6
 	partialID := map[string]string{"coupon_partial_percentage_restore": "900181", "coupon_partial_expired_restore": "900182", "coupon_partial_deleted_restore": "900184", "coupon_partial_guest_restore": "900186", "coupon_changed_existing_row": "900181"}[scenario]
 	if partialID != "" {
 		statement, count = `DELETE FROM coupons WHERE id=`+partialID+`;`, 1

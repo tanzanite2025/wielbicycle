@@ -26,7 +26,7 @@ func availableBusinessModuleBackupOptions() []BusinessModuleBackupOption {
 		{"products", "商品与库存", "商品详情、多语言、SKU、规格、分类、价格库存及实际图片"},
 		{"media", "图片与附件", "全部三类媒体原件、派生文件、素材登记及同版 company 静态文件；含私有附件"},
 		{"orders", "订单与交易", "订单明细、支付退款、发货售后、证据原件及对应事件状态"},
-		{"customers", "客户资料", "商城客户、访客、积分与推荐事实；不重发推荐奖励"},
+		{"customers", "客户资料", "商城客户、访客、积分账户、积分流水与签到记录"},
 		{"customer_service", "客户聊天记录", "客服会话、全部消息、阅读位置、归属、实际附件及对应事件状态"},
 		{"configuration", "商城业务配置", "站点内容、市场税率、交易规则、邮件支付等数据库配置及相关图片"},
 	}
@@ -72,7 +72,6 @@ func selectedBusinessModuleTableSelectors(modules []string) map[string]string {
 			eventPredicates = append(eventPredicates, `r.aggregate_type IN ('order','payment','after_sales_case')`)
 		case "customers":
 			includeTables(strings.Fields(`users visitor_profiles user_loyalty loyalty_transactions check_ins
-user_referral_identities referral_records referral_reward_logs referral_transitions referrals
 subscriptions wishlist_items`))
 			selectors["users"] = `r.role IN ('user','test_user')`
 		case "customer_service":
@@ -92,7 +91,7 @@ product_media ticket_message_media_attachments site_logo_assets site_favicon_ass
 faqs faq_pages showcases visual_showcase_items storefront_markets storefront_market_countries
 currency_exchange_rates tax_rates tax_rate_source_configs tax_rate_source_snapshots tax_rate_source_snapshot_entries
 payment_methods payment_protection_controls email_provider_configs email_templates email_template_versions social_oauth_connections
-loyalty_program_configs member_levels referral_program_configs coupons carriers customs_classification_profiles
+loyalty_program_configs member_levels coupons carriers customs_classification_profiles
 shipping_templates shipping_rules shipping_zones shipping_carrier_services shipping_packaging_rules
 shipping_packaging_rule_applies shipping_route_groups shipping_route_group_carrier_services shipping_fpx_api_configs
 shipping_fpx_channels shipping_yanwen_api_configs shipping_yanwen_country_catalog_entries
@@ -155,7 +154,7 @@ func (manager *Manager) PreviewSelectedBusinessModuleBackup(ctx context.Context,
 	preview := &SelectedBusinessModuleBackupPreview{
 		Modules: modules, Tables: map[string]int64{},
 		IncludedDependencies: []string{"按所选记录附带引用的素材登记、派生图和实际文件；选择图片与附件时保存全部媒体。", "未选择的共享客户、商品等只记录依赖身份及内容摘要，不导出其完整资料。"},
-		RecoveryLimitations:  []string{"单独商品、订单、聊天、客户与图片附件按专用规则恢复；配置仅补回缺失网站内容、适配目录、选购流程与问卷及市场/汇率/税率、邮件模板/历史版本和会员等级、物流基础资料/包装/报关及运费模板/计费规则/线路聚合、承运服务/发布渠道/燕文参考目录及积分/推荐计划原版本、优惠券原规则与使用次数、追踪服务商/承运映射和税率采集配置、4PX/燕文物流账号及邮件发送方、支付方式/临时支付保护配置，核对业务内容与缓存后恢复服务。其余配置及多模块组合正式导入尚未开放。", "恢复到全新服务器请使用整站包；模块数据依赖兼容版本及共享身份，不能当作整站恢复。", "以下数量为预览时快照；最终数量和附带媒体以生成后的包清单为准。"},
+		RecoveryLimitations:  []string{"单独商品、订单、聊天、客户与图片附件按专用规则恢复；配置仅补回缺失网站内容、适配目录、选购流程与问卷及市场/汇率/税率、邮件模板/历史版本和会员等级、物流基础资料/包装/报关及运费模板/计费规则/线路聚合、承运服务/发布渠道/燕文参考目录及积分计划原版本、优惠券原规则与使用次数、追踪服务商/承运映射和税率采集配置、4PX/燕文物流账号及邮件发送方、支付方式/临时支付保护配置，核对业务内容与缓存后恢复服务。其余配置及多模块组合正式导入尚未开放。", "恢复到全新服务器请使用整站包；模块数据依赖兼容版本及共享身份，不能当作整站恢复。", "以下数量为预览时快照；最终数量和附带媒体以生成后的包清单为准。"},
 	}
 	for table, contents := range snapshot.Tables {
 		preview.Tables[table] = int64(len(contents.Rows))

@@ -154,6 +154,12 @@ func (h *RoutesHandler) SyncSitemap(c *gin.Context) {
 }
 
 func (h *RoutesHandler) Check(c *gin.Context) {
+	routeEntryIDs, err := parseRouteEntryIDs(c.Query("route_entry_ids"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
 	// A route check must start from the current storefront manifest. This is a
 	// live fetch and does not require restarting the API process. Issue-queue
 	// scans can pass sync_latest=false because they already synchronize first.
@@ -171,6 +177,7 @@ func (h *RoutesHandler) Check(c *gin.Context) {
 	batchSizeValue := c.DefaultQuery("batch_size", c.DefaultQuery("limit", "200"))
 	batchSize, _ := strconv.Atoi(batchSizeValue)
 	filter := routeCatalogFilter(c)
+	filter.RouteEntryIDs = routeEntryIDs
 	if syncLatest {
 		filter.IncludeStaleWhenChecking = false
 	}
@@ -180,6 +187,33 @@ func (h *RoutesHandler) Check(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusAccepted, gin.H{"data": task})
+}
+
+func parseRouteEntryIDs(value string) ([]uint, error) {
+	if strings.TrimSpace(value) == "" {
+		return nil, nil
+	}
+
+	parts := strings.Split(value, ",")
+	if len(parts) > 200 {
+		return nil, errors.New("一次最多选择 200 个 URL")
+	}
+
+	ids := make([]uint, 0, len(parts))
+	seen := make(map[uint]struct{}, len(parts))
+	for _, part := range parts {
+		parsed, err := strconv.ParseUint(strings.TrimSpace(part), 10, 64)
+		if err != nil || parsed == 0 || parsed > uint64(^uint(0)) {
+			return nil, errors.New("route_entry_ids must contain positive URL IDs")
+		}
+		id := uint(parsed)
+		if _, exists := seen[id]; exists {
+			continue
+		}
+		seen[id] = struct{}{}
+		ids = append(ids, id)
+	}
+	return ids, nil
 }
 
 func (h *RoutesHandler) CheckStatus(c *gin.Context) {

@@ -35,9 +35,6 @@ const (
 	EventTypeOrderDisputeContactEmail         = "order.dispute_contact_email"
 	EventTypeEmailChallengeDelivery           = "email.challenge_delivery_requested"
 	EventTypeTrackingShipmentRegistration     = "tracking.shipment_registration_requested"
-	EventTypeReferralOrderPaid                = "referral.order_paid"
-	EventTypeReferralOrderDelivered           = "referral.order_delivered"
-	EventTypeReferralOrderInvalidated         = "referral.order_invalidated"
 	EventTypeVerifiedConversion               = "conversion.verified"
 	EventTypePaymentRiskLevelChanged          = "payment.risk_level_changed"
 	EventTypePaymentRiskFailOpen              = "payment.risk_fail_open"
@@ -299,36 +296,13 @@ type TrackingShipmentRegistrationPayload struct {
 }
 
 // OrderCompletedPayload triggers purchase loyalty points and the completion
-// notification. Referral registration points are issued during binding;
-// referrer settlement follows its separate payment/delivery lifecycle.
+// notification.
 type OrderCompletedPayload struct {
 	CanonicalDomainEventMetadata
 	NotificationAudienceSnapshot
 	OrderID     uint      `json:"order_id"`
 	OrderNumber string    `json:"order_number"`
 	CompletedAt time.Time `json:"completed_at"`
-}
-
-type ReferralOrderPaidPayload struct {
-	OrderID     uint      `json:"order_id"`
-	UserID      uint      `json:"user_id"`
-	AmountMinor int64     `json:"amount_minor"`
-	Currency    string    `json:"currency"`
-	PaidAt      time.Time `json:"paid_at"`
-}
-
-type ReferralOrderDeliveredPayload struct {
-	OrderID     uint      `json:"order_id"`
-	DeliveredAt time.Time `json:"delivered_at"`
-	Source      string    `json:"source"`
-}
-
-type ReferralOrderInvalidatedPayload struct {
-	OrderID    uint      `json:"order_id"`
-	OccurredAt time.Time `json:"occurred_at"`
-	Reason     string    `json:"reason"`
-	Source     string    `json:"source"`
-	Reference  string    `json:"reference,omitempty"`
 }
 
 // PaymentRefundPayload is the durable state-transition envelope for refund

@@ -231,7 +231,7 @@ func TestPostgreSQLCustomerServiceAuditedLegacyCreationPreservationKeepsSourceCu
 	checks = inspectCustomerServiceLegacyCreationPreservationWithoutWriting(t, fixture, []*sql.DB{fixture.Source, fixture.Target})
 	require.Positive(t, checks.IssueCounts["durable_event_current_state_differs"])
 	require.Positive(t, checks.IssueCounts["durable_event_replay_state_conflict"])
-	for _, eventType := range []string{"order.paid", "payment.refund_execution_requested", "storage.object_cleanup_requested", "referral.registered"} {
+	for _, eventType := range []string{"order.paid", "payment.refund_execution_requested", "storage.object_cleanup_requested"} {
 		t.Run(eventType, func(t *testing.T) {
 			event := &moduleRecoveryDependencyRow{Values: map[string]json.RawMessage{}}
 			for key, value := range map[string]string{"id": "100", "event_type": eventType, "aggregate_type": outbox.AggregateTypeCustomerServiceConversation, "aggregate_id": "1", "status": "ignored", "event_key": "customer_service.conversation.created:1"} {

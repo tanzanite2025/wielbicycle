@@ -4,6 +4,7 @@
   "eyebrow": "自転車部品の選定",
   "description": "部品の仕様を検索、絞り込み、比較できます。各ツールには結果を理解するための説明が含まれています。",
   "openTool": "ツールを開く",
+  "brandWheelsetSpokeSpecsLabel": "ホイールセットのスポークとニップルの仕様",
   "schwalbeTireSelectorLabel": "Schwalbe タイヤ選択ツール",
   "schwalbeTireSelectorDescription": "モデルとサイズで Schwalbe タイヤカタログを検索・絞り込みし、構造と仕様の説明を確認できます。",
   "spokeLengthCalculatorLabel": "スポーク長計算ツール",

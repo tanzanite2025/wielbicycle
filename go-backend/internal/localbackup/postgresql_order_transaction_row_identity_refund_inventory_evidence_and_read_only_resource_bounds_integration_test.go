@@ -36,10 +36,6 @@ CREATE TABLE order_evidence_attachments(id bigserial PRIMARY KEY,evidence_item_i
 CREATE TABLE after_sales_case_attachments(id bigserial PRIMARY KEY,case_id bigint,storage_url text,size_bytes bigint);
 CREATE TABLE coupons(id bigserial PRIMARY KEY);
 CREATE TABLE coupon_usage(id bigserial PRIMARY KEY,order_id bigint REFERENCES orders(id),user_id bigint,coupon_id bigint);
-CREATE TABLE referrals(id bigserial PRIMARY KEY,completed_order_id bigint);
-CREATE TABLE referral_records(id bigserial PRIMARY KEY,order_id bigint);
-CREATE TABLE referral_reward_logs(id bigserial PRIMARY KEY,referral_record_id bigint REFERENCES referral_records(id));
-CREATE TABLE referral_transitions(id bigserial PRIMARY KEY,referral_record_id bigint REFERENCES referral_records(id));
 CREATE TABLE loyalty_transactions(id bigserial PRIMARY KEY,source text,source_id bigint,user_id bigint,points int,description text);
 CREATE TABLE payment_operation_idempotencies(id bigserial PRIMARY KEY,status text,response_body text,user_id bigint DEFAULT 3,scope text DEFAULT 'private-capture-scope',idempotency_key text DEFAULT 'private-capture-key',request_hash text DEFAULT repeat('a',64),status_code int DEFAULT 200,content_type text DEFAULT 'application/json',claim_token text DEFAULT '',lease_expires_at timestamptz,reconciliation_started_at timestamptz,created_at timestamptz DEFAULT '2026-10-01',updated_at timestamptz DEFAULT '2026-10-01',UNIQUE(user_id,scope,idempotency_key));
 CREATE TABLE refund_idempotencies(id bigserial PRIMARY KEY,admin_user_id bigint,scope text,idempotency_key text,request_hash text,refund_id bigint,created_at timestamptz DEFAULT '2026-10-01',updated_at timestamptz DEFAULT '2026-10-01',UNIQUE(scope,idempotency_key));

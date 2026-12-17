@@ -37,8 +37,6 @@
     "checkinMaxRule": "bis zu {max}",
     "checkinStreakRule": "+{bonus} alle {interval} aufeinanderfolgenden Tage",
     "checkinDisabled": "Tägliche Check-in-Punkte sind nicht aktiviert",
-    "referralDisplayRule": "Einladender erhält {referrer}; Eingeladener erhält {referee}",
-    "referralDisabled": "Empfehlungspunkte sind nicht aktiviert",
     "redeem": "Einlösungsrate"
   }
 }

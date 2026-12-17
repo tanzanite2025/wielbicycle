@@ -37,8 +37,6 @@
     "checkinMaxRule": "तक {max}",
     "checkinStreakRule": "+{bonus} हर {interval}लगातार दिन",
     "checkinDisabled": "दैनिक चेक-इन पॉइंट सक्षम नहीं हैं",
-    "referralDisplayRule": "आमंत्रक को {referrer} मिलता है; आमंत्रित व्यक्ति को मिलता है {referee}",
-    "referralDisabled": "रेफ़रल पॉइंट सक्षम नहीं हैं",
     "redeem": "मोचन दर"
   }
 }

@@ -93,11 +93,10 @@
 
           <AdminFormSection v-if="activeStepId === 'sales-variants'" id="hub-sales-variants" tabindex="-1" title="销售 SKU" description="每行对应真实库存、价格及花鼓配置一致的可售 SKU。">
             <div class="min-w-0 overflow-x-auto rounded-md border">
-              <ProductVariantEditor
+              <HubDedicatedProductVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
                 :shipping-templates="shippingTemplates"
-                :dedicated-hub="true"
                 :engineering-facts-locked="Boolean(form.parent_id)"
                 :supplier-cost-visible="supplierCostVisible"
                 :supplier-cost-can-edit="supplierCostCanEdit"
@@ -170,7 +169,7 @@ import ProductCustomsSection from '@/components/admin/product/ProductCustomsSect
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
 import ProductMediaSection from '@/components/admin/product/ProductMediaSection.vue'
 import ProductPublishingSection from '@/components/admin/product/ProductPublishingSection.vue'
-import ProductVariantEditor from '@/components/admin/product/ProductVariantEditor.vue'
+import HubDedicatedProductVariantEditor from '@/components/admin/product/HubDedicatedProductVariantEditor.vue'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'

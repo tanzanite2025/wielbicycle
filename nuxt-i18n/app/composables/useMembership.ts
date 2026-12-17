@@ -23,8 +23,6 @@ interface LoyaltyRules {
   purchase_earn_points_per_currency_unit: number | null
   purchase_earn_trigger: string
   purchase_earn_amount_basis: string
-  referral_referrer_points: number | null
-  referral_referee_points: number | null
   checkin_base_points: number | null
   checkin_streak_interval_days: number | null
   checkin_streak_bonus_points: number | null
@@ -62,8 +60,6 @@ const normalizeLoyaltyRules = (raw: any): LoyaltyRules | null => {
     purchase_earn_points_per_currency_unit: toNullableNumber(raw.purchase_earn_points_per_currency_unit),
     purchase_earn_trigger: String(raw.purchase_earn_trigger || 'order_completed'),
     purchase_earn_amount_basis: String(raw.purchase_earn_amount_basis || 'order_subtotal_minus_discounts'),
-    referral_referrer_points: toNullableNumber(raw.referral_referrer_points),
-    referral_referee_points: toNullableNumber(raw.referral_referee_points),
     checkin_base_points: toNullableNumber(raw.checkin_base_points),
     checkin_streak_interval_days: toNullableNumber(raw.checkin_streak_interval_days),
     checkin_streak_bonus_points: toNullableNumber(raw.checkin_streak_bonus_points),
@@ -266,6 +262,21 @@ export function useMembership() {
     }
   }
 
+  const checkInCurrentUserForDailyPoints = async (): Promise<number> => {
+    const response = await auth.request<any>(
+      '/marketing/loyalty/checkin',
+      {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+      },
+      'Unable to complete daily check-in',
+    )
+    const payload = response?.data && typeof response.data === 'object'
+      ? response.data
+      : response
+    return toFiniteNumber(payload?.points)
+  }
+
   const loyaltyRules = ref<LoyaltyRules | null>(null)
   const fetchLoyaltyRules = async () => {
     try {
@@ -352,6 +363,7 @@ export function useMembership() {
     loyaltyRules,
     fetchLoyaltyRules,
     fetchLoyaltyInfo,
+    checkInCurrentUserForDailyPoints,
 
     // 操作
     doLogout,

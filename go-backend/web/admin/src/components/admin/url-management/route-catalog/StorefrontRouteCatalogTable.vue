@@ -1,8 +1,31 @@
 <template>
-  <AdminTablePanel :loading="loading">
+  <AdminTablePanel :loading="loading" :batch-visible="canSelect && selectedEntryIds.length > 0">
+    <template #batch>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[14px] font-medium">已选择 {{ selectedEntryIds.length }} 条 URL</span>
+        <div class="flex flex-wrap gap-2">
+          <Button size="sm" :disabled="selectionDisabled" @click="emit('runCheck')">
+            <RefreshCw class="size-3.5" />
+            执行检查
+          </Button>
+          <Button variant="outline" size="sm" :disabled="selectionDisabled" @click="emit('selectEntries', selectedEntryIds, false)">
+            取消选择
+          </Button>
+        </div>
+      </div>
+    </template>
+
  <Table class="min-w-[1240px]">
       <TableHeader>
         <TableRow>
+          <TableHead v-if="canSelect" class="w-11">
+            <Checkbox
+              :model-value="pageSelectionState"
+              :disabled="loading || selectionDisabled || selectableEntryIds.length === 0"
+              aria-label="选择当前页可检查 URL"
+              @update:model-value="emit('selectEntries', selectableEntryIds, $event === true)"
+            />
+          </TableHead>
  <TableHead class="w-[320px]">页面 / 路径</TableHead>
  <TableHead class="w-36">来源 / 语言</TableHead>
  <TableHead class="w-40">台账属性</TableHead>
@@ -14,7 +37,7 @@
       </TableHeader>
       <TableBody>
         <TableRow v-if="items.length === 0">
- <TableCell colspan="7" class="h-40 text-center text-sm text-muted-foreground">
+ <TableCell :colspan="canSelect ? 8 : 7" class="h-40 text-center text-sm text-muted-foreground">
             {{ loading ? '正在加载 URL 台账' : '当前筛选下没有 URL，请先同步或调整筛选条件' }}
           </TableCell>
         </TableRow>
@@ -24,6 +47,15 @@
  class="cursor-pointer"
           @click="emit('openDetail', item)"
         >
+          <TableCell v-if="canSelect" @click.stop>
+            <Checkbox
+              v-if="item.is_checkable"
+              :model-value="selectedEntryIds.includes(item.id)"
+              :disabled="loading || selectionDisabled"
+              :aria-label="`选择 ${item.path}`"
+              @update:model-value="emit('selectEntries', [item.id], $event === true)"
+            />
+          </TableCell>
           <TableCell>
  <div class="min-w-0">
  <p class="truncate font-bold">{{ item.title || '(未命名页面)'}}</p>
@@ -115,11 +147,13 @@
 </template>
 
 <script setup lang="ts">
-import { Eye } from '@lucide/vue'
+import { computed } from 'vue'
+import { Eye, RefreshCw } from '@lucide/vue'
 import AdminPagination from '@/components/admin/AdminPagination.vue'
 import AdminStatusBadge from '@/components/admin/AdminStatusBadge.vue'
 import AdminTablePanel from '@/components/admin/AdminTablePanel.vue'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { storefrontHref } from '@/modules/seo/routes'
 import type { SEOResourcePagination } from '@/modules/seo/types'
@@ -134,14 +168,34 @@ import {
   sourceTone,
 } from '@/modules/url-management/routeCatalogPresentation'
 
-defineProps<{
+const props = withDefaults(defineProps<{
   items: StorefrontRouteCatalogEntry[]
   pagination: SEOResourcePagination
   loading?: boolean
-}>()
+  canSelect?: boolean
+  selectedEntryIds?: number[]
+  selectionDisabled?: boolean
+}>(), {
+  canSelect: false,
+  selectedEntryIds: () => [],
+  selectionDisabled: false,
+})
+
+const selectableEntryIds = computed(() => props.items
+  .filter((item) => item.is_checkable)
+  .map((item) => item.id))
+
+const pageSelectionState = computed(() => {
+  if (selectableEntryIds.value.length === 0) return false
+  const selectedCount = selectableEntryIds.value.filter((id) => props.selectedEntryIds.includes(id)).length
+  if (selectedCount === 0) return false
+  return selectedCount === selectableEntryIds.value.length ? true : 'indeterminate'
+})
 
 const emit = defineEmits<{
   (event: 'openDetail', item: StorefrontRouteCatalogEntry): void
+  (event: 'selectEntries', ids: number[], selected: boolean): void
+  (event: 'runCheck'): void
   (event: 'updatePage', page: number): void
   (event: 'updatePageSize', pageSize: number): void
 }>()

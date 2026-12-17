@@ -43,8 +43,7 @@ func registeredOrderTransactionDurableEventAggregateTypes() map[string]string {
 		outbox.EventTypeOrderPaymentExpired, outbox.EventTypeOrderCancelled, outbox.EventTypeOrderShipped,
 		outbox.EventTypeOrderDelivered, outbox.EventTypeOrderRefunded, outbox.EventTypeOrderCompleted,
 		outbox.EventTypeOrderDisputeContactEmail, outbox.EventTypeTrackingShipmentRegistration,
-		outbox.EventTypeReferralOrderPaid, outbox.EventTypeReferralOrderDelivered,
-		outbox.EventTypeReferralOrderInvalidated, outbox.EventTypeVerifiedConversion} {
+		outbox.EventTypeVerifiedConversion} {
 		registered[eventType] = outbox.AggregateTypeOrder
 	}
 	for _, eventType := range []string{outbox.EventTypePaymentRefundPending, outbox.EventTypePaymentRefundCompleted,

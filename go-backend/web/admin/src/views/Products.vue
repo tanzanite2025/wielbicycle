@@ -79,14 +79,11 @@
       v-if="activeProductEditorKind === 'generic'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
-      :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
       :form="productForm"
       :errors="formErrors"
       :brands="brands"
       :product-categories="standardProductCategories"
-      :carbon-rim-system-category-display-path="carbonRimSystemCategoryDisplayPath"
-      :carbon-spoke-system-category-display-path="carbonSpokeSystemCategoryDisplayPath"
       :brand-select-value="brandSelectValue"
       :default-variant-index="defaultVariantIndex"
       :product-category-select-value="productCategorySelectValue"
@@ -107,6 +104,95 @@
       @submit="submitForm"
       @clear-error="clearFieldError"
       @product-category-select="setProductCategory"
+      @product-brand-select="setProductBrand"
+      @product-information-template-select="setProductInformationTemplate"
+      @customs-classification-select="handleCustomsClassificationSelect"
+      @customs-classification-manual-edit="clearCustomsClassification"
+      @add-variant="addVariant"
+      @remove-variant="removeVariant"
+      @set-default-variant="setDefaultVariant"
+      @set-variant-active="setVariantActive"
+      @upload-media="handleMediaUpload"
+      @add-media-url="addMediaUrl"
+      @set-primary-media="setPrimaryMedia"
+      @move-media="moveMedia"
+      @remove-media="removeMedia"
+      @retry-supplier-cost="retrySupplierCost"
+    />
+
+    <CarbonRimDedicatedProductEditorDialog
+      v-if="activeProductEditorKind === 'carbon-rim'"
+      v-model:open="dialogVisible"
+      :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
+      :submitting="submitting"
+      :form="productForm"
+      :errors="formErrors"
+      :carbon-rim-system-category-display-path="carbonRimSystemCategoryDisplayPath"
+      :brand-select-value="brandSelectValue"
+      :brands="brands"
+      :shipping-templates="shippingTemplates"
+      :after-sales-templates="afterSalesTemplates"
+      :packaging-templates="packagingTemplates"
+      :customs-classifications="availableCustomsClassifications"
+      :language-options="languageOptions"
+      :default-variant-index="defaultVariantIndex"
+      :uploading-media="uploadingMedia"
+      :supplier-cost-visible="canViewSupplierCost"
+      :supplier-cost-can-edit="canEditSupplierCost"
+      :supplier-cost-loading="supplierCostLoading"
+      :supplier-cost-saving="supplierCostSaving"
+      :supplier-cost-pending="supplierCostPending"
+      :supplier-cost-error="supplierCostError"
+      :supplier-cost-last-saved-at="supplierCostLastSavedAt"
+      :supplier-cost-drafts="supplierCostDraftRows"
+      @submit="submitForm"
+      @clear-error="clearFieldError"
+      @product-brand-select="setProductBrand"
+      @product-information-template-select="setProductInformationTemplate"
+      @customs-classification-select="handleCustomsClassificationSelect"
+      @customs-classification-manual-edit="clearCustomsClassification"
+      @add-variant="addVariant"
+      @remove-variant="removeVariant"
+      @set-default-variant="setDefaultVariant"
+      @set-variant-active="setVariantActive"
+      @apply-carbon-rim-excel-import="applyCarbonRimExcelImport"
+      @upload-media="handleMediaUpload"
+      @add-media-url="addMediaUrl"
+      @set-primary-media="setPrimaryMedia"
+      @move-media="moveMedia"
+      @remove-media="removeMedia"
+      @retry-supplier-cost="retrySupplierCost"
+    />
+
+    <CarbonSpokeDedicatedProductEditorDialog
+      v-if="activeProductEditorKind === 'carbon-spoke'"
+      v-model:open="dialogVisible"
+      :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
+      :submitting="submitting"
+      :form="productForm"
+      :errors="formErrors"
+      :carbon-spoke-system-category-display-path="carbonSpokeSystemCategoryDisplayPath"
+      :brand-select-value="brandSelectValue"
+      :brands="brands"
+      :shipping-templates="shippingTemplates"
+      :after-sales-templates="afterSalesTemplates"
+      :packaging-templates="packagingTemplates"
+      :customs-classifications="availableCustomsClassifications"
+      :language-options="languageOptions"
+      :default-variant-index="defaultVariantIndex"
+      :uploading-media="uploadingMedia"
+      :supplier-cost-visible="canViewSupplierCost"
+      :supplier-cost-can-edit="canEditSupplierCost"
+      :supplier-cost-loading="supplierCostLoading"
+      :supplier-cost-saving="supplierCostSaving"
+      :supplier-cost-pending="supplierCostPending"
+      :supplier-cost-error="supplierCostError"
+      :supplier-cost-last-saved-at="supplierCostLastSavedAt"
+      :supplier-cost-drafts="supplierCostDraftRows"
+      @submit="submitForm"
+      @clear-error="clearFieldError"
       @product-brand-select="setProductBrand"
       @product-information-template-select="setProductInformationTemplate"
       @customs-classification-select="handleCustomsClassificationSelect"
@@ -378,6 +464,8 @@ import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatsGrid from '@/components/admin/AdminStatsGrid.vue'
 import ProductCreationTypeDialog, { type ProductCreationType } from '@/components/admin/product/ProductCreationTypeDialog.vue'
 import ProductEditorDialog from '@/components/admin/product/ProductEditorDialog.vue'
+import CarbonRimDedicatedProductEditorDialog from '@/components/admin/product/CarbonRimDedicatedProductEditorDialog.vue'
+import CarbonSpokeDedicatedProductEditorDialog from '@/components/admin/product/CarbonSpokeDedicatedProductEditorDialog.vue'
 import BicycleTireDedicatedProductEditorDialog from '@/components/admin/product/BicycleTireDedicatedProductEditorDialog.vue'
 import WheelsetDedicatedProductEditorDialog from '@/components/admin/product/WheelsetDedicatedProductEditorDialog.vue'
 import HubDedicatedProductEditorDialog from '@/components/admin/product/HubDedicatedProductEditorDialog.vue'
@@ -401,6 +489,7 @@ import {
 } from '@/lib/productSupplierCostLegacyPermissionCodes'
 import { useAuthStore } from '@/stores/auth'
 import type { ProductTranslation, ProductTranslationGroup } from '@/modules/product/productEditorTypes'
+import type { CarbonRimSelectableOptionForm } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -522,8 +611,8 @@ const {
   setVariantActive,
   setSchwalbeTireCatalogModel,
   fetchSchwalbeTireCatalog,
-  showCreateDialog: showGenericCreateDialog,
-  showEditDialog: showGenericEditDialog,
+  showCreateDialog: initializeProductCreateForm,
+  showEditDialog: initializeProductEditForm,
   submitForm,
   productEditorSuccessfulSaveRevision
 } = useProductEditor({
@@ -554,65 +643,57 @@ const {
 })
 
 const creationTypeDialogVisible = ref(false)
-const activeProductEditorKind = ref<'generic' | 'bicycle-tire' | 'wheelset' | 'hub' | 'spoke' | 'spoke-nipple'>('generic')
-const standardProductCategories = computed(() => productCategories.value.filter((item) => {
-  if (item.slug === 'spokes') return false
-  if (item.slug === 'hub') return false
-  if (item.slug !== 'wheelset') return true
-  return String(item.id) === String(productForm.product_category_id)
-}))
+type ProductEditorKind = 'generic' | 'carbon-rim' | 'carbon-spoke' | 'bicycle-tire' | 'wheelset' | 'hub' | 'spoke' | 'spoke-nipple'
+
+const activeProductEditorKind = ref<ProductEditorKind>('generic')
+const productCategorySlugsWithDedicatedEditors = new Set([
+  'carbon-rim',
+  'carbon-spokes',
+  'tire',
+  'wheelset',
+  'hub',
+  'spokes',
+  'spoke-nipples',
+])
+const standardProductCategories = computed(() => productCategories.value.filter((category) => (
+  !productCategorySlugsWithDedicatedEditors.has(category.slug)
+  || String(category.id) === String(productForm.product_category_id)
+)))
 
 const openProductCreationTypeDialog = (): void => {
   creationTypeDialogVisible.value = true
 }
 
+const productCreationRoutes: Record<ProductCreationType, { editorKind: ProductEditorKind; productType: string }> = {
+  standard: { editorKind: 'generic', productType: '' },
+  'carbon-rim': { editorKind: 'carbon-rim', productType: 'carbon_rim' },
+  'carbon-spoke': { editorKind: 'carbon-spoke', productType: 'carbon_spoke' },
+  'bicycle-tire': { editorKind: 'bicycle-tire', productType: 'bicycle_tire' },
+  wheelset: { editorKind: 'wheelset', productType: 'wheelset' },
+  hub: { editorKind: 'hub', productType: 'hub' },
+  spoke: { editorKind: 'spoke', productType: 'spoke' },
+  'spoke-nipple': { editorKind: 'spoke-nipple', productType: 'spoke_nipple' },
+}
+
+const productEditorKindsByType: Record<string, ProductEditorKind> = {
+  carbon_rim: 'carbon-rim',
+  carbon_spoke: 'carbon-spoke',
+  bicycle_tire: 'bicycle-tire',
+  wheelset: 'wheelset',
+  hub: 'hub',
+  spoke: 'spoke',
+  spoke_nipple: 'spoke-nipple',
+}
+
 const handleCreationTypeContinue = async (type: ProductCreationType): Promise<void> => {
-  if (type === 'bicycle-tire') {
-    activeProductEditorKind.value = 'bicycle-tire'
-    await showGenericCreateDialog('bicycle_tire')
-    return
-  }
-  if (type === 'wheelset') {
-    activeProductEditorKind.value = 'wheelset'
-    await showGenericCreateDialog('wheelset')
-    return
-  }
-  if (type === 'hub') {
-    activeProductEditorKind.value = 'hub'
-    await showGenericCreateDialog('hub')
-    return
-  }
-  if (type === 'spoke') {
-    activeProductEditorKind.value = 'spoke'
-    await showGenericCreateDialog('spoke')
-    return
-  }
-  if (type === 'spoke-nipple') {
-    activeProductEditorKind.value = 'spoke-nipple'
-    await showGenericCreateDialog('spoke_nipple')
-    return
-  }
-  activeProductEditorKind.value = 'generic'
-  if (type === 'carbon-spoke') {
-    await showGenericCreateDialog('carbon_spoke')
-    return
-  }
-  await showGenericCreateDialog(type === 'carbon-rim' ? 'carbon_rim' : '')
+  const route = productCreationRoutes[type]
+  activeProductEditorKind.value = route.editorKind
+  await initializeProductCreateForm(route.productType)
 }
 
 const openProductEditDialog = async (product: AdminProductRecord): Promise<void> => {
-  activeProductEditorKind.value = product.product_type === 'bicycle_tire'
-    ? 'bicycle-tire'
-    : product.product_type === 'wheelset'
-      ? 'wheelset'
-      : product.product_type === 'hub'
-        ? 'hub'
-        : product.product_type === 'spoke'
-          ? 'spoke'
-          : product.product_type === 'spoke_nipple'
-            ? 'spoke-nipple'
-            : 'generic'
-  await showGenericEditDialog(product)
+  activeProductEditorKind.value = productEditorKindsByType[product.product_type || ''] || 'generic'
+  await initializeProductEditForm(product)
 }
 
 const supplierCostDraftRows = computed(() => supplierCostRowsForVariants(
@@ -626,6 +707,21 @@ const retrySupplierCost = async () => {
   const result = await retrySupplierCostPending()
   if (result.success) toast.success('成本与利润资料已重试保存')
   else toast.error('成本与利润资料重试失败')
+}
+
+const applyCarbonRimExcelImport = (payload: {
+  variants: typeof productForm.variants
+  finishOptions: CarbonRimSelectableOptionForm[]
+  decalOptions: CarbonRimSelectableOptionForm[]
+}): void => {
+  productForm.variants.splice(0, productForm.variants.length, ...payload.variants)
+  const specification = productForm.carbon_rim_specification
+  if (specification) {
+    specification.finish_options.splice(0, specification.finish_options.length, ...payload.finishOptions)
+    specification.decal_options.splice(0, specification.decal_options.length, ...payload.decalOptions)
+  }
+  clearFieldError('variants')
+  clearFieldError('carbon_rim_specification')
 }
 
 const fetchShippingTemplates = async () => {

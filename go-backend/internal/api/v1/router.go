@@ -28,7 +28,6 @@ import (
 	"commerce-platform/internal/api/v1/product"
 	quickbuyapi "commerce-platform/internal/api/v1/quickbuy"
 	"commerce-platform/internal/api/v1/recommendation"
-	referralapi "commerce-platform/internal/api/v1/referral"
 	"commerce-platform/internal/api/v1/review"
 	selectionassistantapi "commerce-platform/internal/api/v1/selectionassistant"
 	seohomeapi "commerce-platform/internal/api/v1/seo/home"
@@ -156,7 +155,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 	orderHandler.ConfigureAfterSales(services.AfterSales, storageSvc)
 	checkoutHandler := checkout.NewHandler(checkoutService, cartService)
 	marketingHandler := marketing.NewHandler(marketingService, settingService, services.LoyaltyProgram)
-	referralHandler := referralapi.NewHandler(services.Referral, cookieOptions, services.Referral.StorefrontURL())
 	reviewHandler := review.NewHandler(reviewService)
 	ticketHandler := ticket.NewHandler(ticketService, ticket.Options{
 		MediaService:          services.Media,
@@ -277,7 +275,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 	}
 
 	// API v1 路由组
-	r.GET("/r/:code", middleware.RateLimit(10), referralHandler.Capture)
 
 	v1 := r.Group("/api/v1")
 	v1.Use(middleware.CSRFProtection(cfg.CORS.AllowedOrigins))
@@ -330,14 +327,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 		)
 		{
 			behaviorEventsGroup.POST("/batch", behaviorEventHandler.IngestBatch)
-		}
-
-		customerReferralGroup := v1.Group("/customer/referral")
-		{
-			customerReferralGroup.POST("/validate", middleware.RateLimit(5), referralHandler.Validate)
-			customerReferralGroup.GET("/me", middleware.AuthMiddleware(authService), referralHandler.Me)
-			customerReferralGroup.GET("/history", middleware.AuthMiddleware(authService), referralHandler.History)
-			customerReferralGroup.POST("/bind", middleware.AuthMiddleware(authService), middleware.RateLimitByUser(2), referralHandler.Bind)
 		}
 
 		// 推荐读取路由（公开，可选认证）
@@ -524,7 +513,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 				authMarketing.GET("/loyalty/points", marketingHandler.GetPoints)
 				authMarketing.GET("/loyalty/info", marketingHandler.GetLoyaltyInfo)
 				authMarketing.POST("/loyalty/checkin", middleware.RateLimitByUser(1), marketingHandler.CheckIn)
-				authMarketing.POST("/loyalty/referral", middleware.RateLimitByUser(2), marketingHandler.CreateReferral)
 			}
 		}
 

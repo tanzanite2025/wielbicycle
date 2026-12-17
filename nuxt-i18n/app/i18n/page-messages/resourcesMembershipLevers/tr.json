@@ -37,8 +37,6 @@
     "checkinMaxRule": "en fazla {max}",
     "checkinStreakRule": "+{bonus} birbirini takip eden her {interval} günde bir",
     "checkinDisabled": "Günlük check-in noktaları etkin değil",
-    "referralDisplayRule": "Davet eden {referrer} alır; davetli {referee}",
-    "referralDisabled": "Yönlendirme noktaları etkin değil",
     "redeem": "Geri ödeme oranı"
   }
 }

@@ -149,6 +149,7 @@ func (r *StorefrontRouteCatalogRepository) publishRouteCatalogChanged(
 type StorefrontRouteCatalogListFilter struct {
 	Page                     int
 	PageSize                 int
+	RouteEntryIDs            []uint
 	Locale                   string
 	SourceType               string
 	EntryStatus              string
@@ -178,6 +179,9 @@ func (r *StorefrontRouteCatalogRepository) List(filter StorefrontRouteCatalogLis
 	query := r.db.Model(&seodomain.StorefrontRouteCatalogEntry{})
 	if filter.Locale != "" {
 		query = query.Where("locale = ?", filter.Locale)
+	}
+	if len(filter.RouteEntryIDs) > 0 {
+		query = query.Where("id IN ?", filter.RouteEntryIDs)
 	}
 	if filter.SourceType != "" {
 		query = query.Where("source_type = ?", filter.SourceType)

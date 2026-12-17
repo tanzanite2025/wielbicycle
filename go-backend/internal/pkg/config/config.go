@@ -219,9 +219,6 @@ type WorkerConfig struct {
 	OutboxDispatchIntervalSeconds              int  `mapstructure:"outbox_dispatch_interval_seconds"`
 	OutboxDispatchBatchLimit                   int  `mapstructure:"outbox_dispatch_batch_limit"`
 	OutboxDispatchLockTimeoutSeconds           int  `mapstructure:"outbox_dispatch_lock_timeout_seconds"`
-	ReferralLifecycleEnabled                   bool `mapstructure:"referral_lifecycle_enabled"`
-	ReferralLifecycleIntervalSeconds           int  `mapstructure:"referral_lifecycle_interval_seconds"`
-	ReferralLifecycleBatchLimit                int  `mapstructure:"referral_lifecycle_batch_limit"`
 	PaymentExpirationEnabled                   bool `mapstructure:"payment_expiration_enabled"`
 	PaymentExpirationIntervalSeconds           int  `mapstructure:"payment_expiration_interval_seconds"`
 	PaymentPendingTTLSeconds                   int  `mapstructure:"payment_pending_ttl_seconds"`

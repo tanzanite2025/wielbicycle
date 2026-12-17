@@ -69,8 +69,16 @@ export const storefrontRouteCatalogApi = {
     return response.data?.data || {}
   },
 
-  async startCheck(params: Omit<StorefrontRouteCatalogListParams, 'page' | 'page_size'> & { batch_size?: number }): Promise<StorefrontRouteCatalogCheckTask> {
-    const response = await axios.post('/api/admin/urls/check', null, { params })
+  async startCheck(
+    params: Omit<StorefrontRouteCatalogListParams, 'page' | 'page_size'> & { batch_size?: number },
+    routeEntryIds: number[] = [],
+  ): Promise<StorefrontRouteCatalogCheckTask> {
+    const response = await axios.post('/api/admin/urls/check', null, {
+      params: {
+        ...params,
+        ...(routeEntryIds.length ? { route_entry_ids: routeEntryIds.join(',') } : {}),
+      },
+    })
     return response.data?.data || {}
   },
 

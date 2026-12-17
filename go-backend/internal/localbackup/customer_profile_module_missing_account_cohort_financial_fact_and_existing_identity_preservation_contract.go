@@ -23,7 +23,7 @@ type CustomerProfileModuleRestoreEligibility struct {
 // This dependency order governs bounded customer inserts, not arbitrary overwrite.
 // Export selectors have their own row filters; cross-scope checks compare the sets.
 func customerProfileModuleOwnedTableNames() []string {
-	return strings.Fields("users visitor_profiles subscriptions wishlist_items user_loyalty loyalty_transactions check_ins user_referral_identities referral_records referral_reward_logs referral_transitions referrals")
+	return strings.Fields("users visitor_profiles subscriptions wishlist_items user_loyalty loyalty_transactions check_ins")
 }
 
 func customerProfileModuleHasDedicatedMissingRowContract(snapshot selectedBusinessModuleCompleteSnapshot, table string) bool {
@@ -47,14 +47,8 @@ func validateCustomerProfileModuleInsertOnlyWriteContract(ctx context.Context, t
 
 func customerProfileModuleFinancialOwnerColumns(table string) []string {
 	switch table {
-	case "user_loyalty", "loyalty_transactions", "check_ins", "user_referral_identities":
+	case "user_loyalty", "loyalty_transactions", "check_ins":
 		return []string{"user_id"}
-	case "referral_records":
-		return []string{"referrer_id", "referee_id"}
-	case "referral_reward_logs":
-		return []string{"recipient_user_id"}
-	case "referrals":
-		return []string{"referrer_id", "referred_id"}
 	}
 	return nil
 }
@@ -79,16 +73,6 @@ func canPreserveCurrentCustomerProfileModuleRow(ctx context.Context, tx *sql.Tx,
 		columns = strings.Fields("user_id type points balance source source_id created_at")
 	case "check_ins":
 		columns = strings.Fields("user_id check_in_date points_earned created_at")
-	case "user_referral_identities":
-		columns = strings.Fields("user_id referral_code created_at")
-	case "referral_records":
-		columns = strings.Fields("referral_identity_id program_config_id referrer_id referee_id created_at")
-	case "referral_reward_logs":
-		columns = strings.Fields("referral_record_id program_config_id recipient_user_id recipient_role reward_type points_amount idempotency_key loyalty_transaction_id created_at")
-	case "referral_transitions":
-		return false, nil
-	case "referrals":
-		columns = strings.Fields("referrer_id referred_id referral_code created_at")
 	}
 	if len(columns) == 0 {
 		return false, nil
@@ -134,7 +118,6 @@ func inspectCustomerProfileModuleRestoreEligibility(ctx context.Context, tx *sql
 			record("customer_email_or_username_already_has_another_identity")
 		}
 	}
-	index := indexOrderModuleHistoricalRowsByTableAndID(snapshot)
 	for _, table := range []string{"subscriptions", "visitor_profiles"} {
 		for _, row := range missing[table] {
 			predicate := `lower(email)=lower($1::jsonb->>'email')`
@@ -161,15 +144,6 @@ func inspectCustomerProfileModuleRestoreEligibility(ctx context.Context, tx *sql
 		}
 		for _, row := range rows {
 			owners := customerProfileModuleFinancialOwnerColumns(table)
-			if table == "referral_transitions" {
-				recordID, _ := readBusinessModuleSnapshotRowColumnText(row, "referral_record_id")
-				row = index["referral_records"][recordID]
-				owners = customerProfileModuleFinancialOwnerColumns("referral_records")
-				if len(row) == 0 {
-					record("referral_transition_requires_original_record")
-					continue
-				}
-			}
 			for _, column := range owners {
 				owner, _ := readBusinessModuleSnapshotRowColumnText(row, column)
 				if owner == "" || owner == "0" || owner == "null" {
@@ -177,25 +151,7 @@ func inspectCustomerProfileModuleRestoreEligibility(ctx context.Context, tx *sql
 				}
 				financialAccounts[owner] = true
 				if !missingAccounts[owner] {
-					record("missing_points_or_referral_facts_require_entirely_missing_account_cohort")
-				}
-			}
-			if table == "referral_records" {
-				status, _ := readBusinessModuleSnapshotRowColumnText(row, "status")
-				if status != "settled" && status != "expired" && status != "revoked" && status != "reversed" {
-					record("active_referral_execution_cannot_be_restored")
-				}
-			}
-			if table == "referral_reward_logs" {
-				status, _ := readBusinessModuleSnapshotRowColumnText(row, "status")
-				if status != "released" && status != "forfeited" && status != "reversed" {
-					record("unfinished_referral_reward_cannot_be_restored")
-				}
-			}
-			if table == "referrals" {
-				status, _ := readBusinessModuleSnapshotRowColumnText(row, "status")
-				if status != "completed" && status != "expired" {
-					record("active_legacy_referral_cannot_be_restored")
+					record("missing_points_facts_require_entirely_missing_account_cohort")
 				}
 			}
 		}
@@ -227,7 +183,7 @@ func inspectCustomerProfileModuleRestoreEligibility(ctx context.Context, tx *sql
 				return nil, err
 			}
 			if exists {
-				record("missing_account_has_current_points_or_referral_facts")
+				record("missing_account_has_current_points_facts")
 			}
 		}
 		var externalFinancialFacts bool
@@ -239,13 +195,9 @@ func inspectCustomerProfileModuleRestoreEligibility(ctx context.Context, tx *sql
 		}
 	}
 	// These tables have business user references without database foreign keys.
-	for _, table := range []string{"visitor_profiles", "user_loyalty", "loyalty_transactions", "check_ins", "wishlist_items", "referrals"} {
+	for _, table := range []string{"visitor_profiles", "user_loyalty", "loyalty_transactions", "check_ins", "wishlist_items"} {
 		for _, row := range missing[table] {
-			columns := []string{"user_id"}
-			if table == "referrals" {
-				columns = []string{"referrer_id", "referred_id"}
-			}
-			for _, column := range columns {
+			for _, column := range []string{"user_id"} {
 				owner, _ := readBusinessModuleSnapshotRowColumnText(row, column)
 				if owner == "" || owner == "0" || owner == "null" || missingAccounts[owner] {
 					continue

@@ -37,8 +37,6 @@
     "checkinMaxRule": "op til {max}",
     "checkinStreakRule": "+{bonus} hver {interval} sammenhængende dag",
     "checkinDisabled": "Daglige check-in-punkter er ikke aktiveret",
-    "referralDisplayRule": "Inviter får {referrer}; inviterede får {referee}",
-    "referralDisabled": "Henvisningspunkter er ikke aktiveret",
     "redeem": "Indløsningsrate"
   }
 }
