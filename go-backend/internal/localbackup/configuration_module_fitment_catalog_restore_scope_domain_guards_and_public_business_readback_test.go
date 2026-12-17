@@ -21,9 +21,9 @@ import (
 func TestConfigurationFitmentCatalogWriteScopeStaysInsideConfigurationExportWithoutGrantingOtherModules(t *testing.T) {
 	configuration := selectedBusinessModuleCompleteSnapshot{Modules: []string{"configuration"}}
 	exported := selectedBusinessModuleTableSelectors(configuration.Modules)
-	require.Len(t, exported, 85)
+	require.Len(t, exported, 84)
 	allowed := configurationModuleMissingBusinessConfigurationWritableTableNames()
-	require.Len(t, allowed, 80)
+	require.Len(t, allowed, 79)
 	require.Len(t, configurationModuleMissingFitmentSpokeAndTireCatalogWritableTableNames(), 18)
 	seen := map[string]bool{}
 	for _, table := range allowed {

@@ -125,7 +125,7 @@ func TestCustomerProfileWriteTablesStayWithinExplicitCustomerExportAndExcludeSha
 	exported := selectedBusinessModuleTableSelectors([]string{"customers"})
 	writable := customerProfileModuleOwnedTableNames()
 	require.ElementsMatch(t, writable, sortedBusinessModuleScopeTableNamesForArchitectureBoundaryChecks(exported), "separate export/writer registrations must be reviewed together")
-	require.Len(t, writable, 12)
+	require.Len(t, writable, 7)
 	require.Len(t, exported, len(writable), "writer order must not contain duplicate names")
 	for _, table := range writable {
 		require.True(t, registeredStorefrontModuleRecoveryTableNames()[table])

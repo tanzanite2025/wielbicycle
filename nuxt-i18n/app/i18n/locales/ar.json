@@ -1646,6 +1646,7 @@
     "eyebrow": "اختيار مكونات الدراجة",
     "description": "ابحث عن مواصفات المكونات وصفّها وقارن بينها. تتضمن كل أداة شرحًا يساعدك على فهم نتائجها.",
     "openTool": "فتح الأداة",
+    "brandWheelsetSpokeSpecsLabel": "مواصفات أسلاك وحلمات مجموعة العجلات",
     "schwalbeTireSelectorLabel": "أداة اختيار إطارات Schwalbe",
     "schwalbeTireSelectorDescription": "ابحث في كتالوج إطارات Schwalbe وصفّه حسب الطراز والمقاس، مع شرح البنية والمواصفات.",
     "spokeLengthCalculatorLabel": "حاسبة طول أسلاك العجلات",

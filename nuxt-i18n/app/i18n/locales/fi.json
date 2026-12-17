@@ -1646,6 +1646,7 @@
     "eyebrow": "Polkupyörän osien valinta",
     "description": "Hae, suodata ja vertaa osien teknisiä tietoja. Jokainen työkalu sisältää selitykset tulosten ymmärtämiseen.",
     "openTool": "Avaa työkalu",
+    "brandWheelsetSpokeSpecsLabel": "Pyöräsarjan pinnan ja nipan tekniset tiedot",
     "schwalbeTireSelectorLabel": "Schwalbe-rengasvalitsin",
     "schwalbeTireSelectorDescription": "Hae ja suodata Schwalben rengasluetteloa mallin ja koon mukaan sekä tutustu rakenteen ja teknisten tietojen selityksiin.",
     "spokeLengthCalculatorLabel": "Pinnan pituuslaskuri",
