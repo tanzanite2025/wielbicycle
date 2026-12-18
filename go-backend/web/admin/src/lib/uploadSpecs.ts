@@ -317,7 +317,7 @@ export const uploadSpecAccept = (code: UploadSpecCode): string => {
   return [...spec.acceptedExtensions, ...spec.acceptedContentTypes].join(',')
 }
 
-const formatBytes = (bytes: number): string => {
+export const formatBytes = (bytes: number): string => {
   if (bytes >= 1024 * 1024) {
     const megabytes = bytes / (1024 * 1024)
     return `${Number.isInteger(megabytes) ? megabytes : megabytes.toFixed(1)} MB`
@@ -347,6 +347,7 @@ export interface UploadValidationResult {
   ok: boolean
   warning?: string
   error?: string
+  errorCode?: 'format' | 'fileSize' | 'imageRead' | 'exactDimensions' | 'maximumDimensions'
   width?: number
   height?: number
 }
@@ -380,10 +381,10 @@ export const validateUploadFile = async (
     !spec.acceptedExtensions.includes(extension)
     && !spec.acceptedContentTypes.includes(file.type)
   ) {
-    return { ok: false, error: `${spec.label}仅支持 ${spec.acceptedExtensions.join(' / ')} 格式` }
+    return { ok: false, errorCode: 'format', error: `${spec.label}仅支持 ${spec.acceptedExtensions.join(' / ')} 格式` }
   }
   if (file.size > spec.maxFileSizeBytes) {
-    return { ok: false, error: `${spec.label}单张不能超过 ${formatBytes(spec.maxFileSizeBytes)}` }
+    return { ok: false, errorCode: 'fileSize', error: `${spec.label}单张不能超过 ${formatBytes(spec.maxFileSizeBytes)}` }
   }
 
   let dimensions: { width: number; height: number } | null = null
@@ -391,20 +392,20 @@ export const validateUploadFile = async (
     try {
       dimensions = await readImageDimensions(file)
     } catch (error) {
-      return { ok: false, error: error instanceof Error ? error.message : '无法读取图片尺寸' }
+      return { ok: false, errorCode: 'imageRead', error: error instanceof Error ? error.message : '无法读取图片尺寸' }
     }
     const { width, height } = dimensions
     if (spec.exactWidth && spec.exactHeight && (width !== spec.exactWidth || height !== spec.exactHeight)) {
-      return { ok: false, error: `${spec.label}必须是 ${spec.exactWidth}×${spec.exactHeight} px，当前为 ${width}×${height}` }
+      return { ok: false, errorCode: 'exactDimensions', width, height, error: `${spec.label}必须是 ${spec.exactWidth}×${spec.exactHeight} px，当前为 ${width}×${height}` }
     }
     if (spec.maxWidth && width > spec.maxWidth) {
-      return { ok: false, error: `${spec.label}宽度不能超过 ${spec.maxWidth} px` }
+      return { ok: false, errorCode: 'maximumDimensions', error: `${spec.label}宽度不能超过 ${spec.maxWidth} px` }
     }
     if (spec.maxHeight && height > spec.maxHeight) {
-      return { ok: false, error: `${spec.label}高度不能超过 ${spec.maxHeight} px` }
+      return { ok: false, errorCode: 'maximumDimensions', error: `${spec.label}高度不能超过 ${spec.maxHeight} px` }
     }
     if (spec.maxPixels && width * height > spec.maxPixels) {
-      return { ok: false, error: `${spec.label}像素总数不能超过 ${spec.maxPixels.toLocaleString()} px` }
+      return { ok: false, errorCode: 'maximumDimensions', error: `${spec.label}像素总数不能超过 ${spec.maxPixels.toLocaleString()} px` }
     }
     if (spec.aspectRatioWidth && spec.aspectRatioHeight && width * spec.aspectRatioHeight !== height * spec.aspectRatioWidth) {
       return { ok: false, error: `${spec.label}必须保持 ${spec.aspectRatioLabel} 比例，当前为 ${width}×${height}` }

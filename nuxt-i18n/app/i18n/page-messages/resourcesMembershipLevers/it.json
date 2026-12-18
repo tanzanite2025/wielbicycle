@@ -1,10 +1,11 @@
 {
   "title": "Livelli di abbonamento e regole sui punti",
-  "intro": "Esamina i livelli dei membri, i livelli di sconto, le regole di guadagno, i tassi di riscatto e le regole di check-in.",
+  "intro": "Consulta i livelli di abbonamento, gli sconti e i punti assegnati per gli ordini completati e i check-in giornalieri.",
   "seoTitle": "Livelli di abbonamento e regole sui punti",
-  "seoDescription": "Rivedi i livelli di abbonamento, le regole per l'accumulo di punti, i tassi di riscatto e i premi per il check-in giornaliero.",
+  "seoDescription": "Consulta i livelli di abbonamento, le regole di accumulo dei punti e i premi per il check-in giornaliero.",
   "feedbackTitle": "Condividi il tuo feedback sui livelli di abbonamento e sui punti",
-  "feedbackSubtitle": "Dicci se le regole del livello, le regole di guadagno, il riscatto o i dettagli del check-in sono chiari.",
+  "feedbackSubtitle": "Dicci se i livelli di abbonamento, gli sconti e le regole sui punti sono chiari.",
+  "configurationUnavailable": "Le impostazioni dell’iscrizione sono temporaneamente non disponibili.",
   "levels": {
     "title": "Livelli di abbonamento",
     "header": {

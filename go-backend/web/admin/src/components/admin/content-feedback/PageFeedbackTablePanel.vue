@@ -3,19 +3,19 @@
     <Table class="min-w-[1020px]">
       <TableHeader>
         <TableRow>
-          <TableHead class="w-20">ID</TableHead>
-          <TableHead class="w-64">页面</TableHead>
-          <TableHead class="w-40">留言人</TableHead>
-          <TableHead>留言</TableHead>
-          <TableHead class="w-24">回复</TableHead>
-          <TableHead class="w-28">状态</TableHead>
-          <TableHead class="w-40">提交时间</TableHead>
+          <TableHead class="w-20">{{ t('pageFeedback.table.id') }}</TableHead>
+          <TableHead class="w-64">{{ t('pageFeedback.table.page') }}</TableHead>
+          <TableHead class="w-40">{{ t('pageFeedback.table.author') }}</TableHead>
+          <TableHead>{{ t('pageFeedback.table.message') }}</TableHead>
+          <TableHead class="w-24">{{ t('pageFeedback.table.reply') }}</TableHead>
+          <TableHead class="w-28">{{ t('pageFeedback.statusLabel') }}</TableHead>
+          <TableHead class="w-40">{{ t('pageFeedback.table.submittedAt') }}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow v-if="!loading && items.length === 0">
           <TableCell colspan="7" class="h-40 text-center text-sm text-muted-foreground">
-            当前筛选下没有页面留言
+            {{ t('pageFeedback.table.empty') }}
           </TableCell>
         </TableRow>
 
@@ -28,15 +28,15 @@
         >
           <TableCell class="font-mono text-[14px]">#{{ item.id }}</TableCell>
           <TableCell>
-            <p class="truncate text-[14px] font-semibold">{{ displayPageTitle(item) }}</p>
-            <p class="truncate font-mono text-[14px] text-muted-foreground">{{ displayPagePath(item) }}</p>
+            <p class="truncate text-[14px] font-semibold">{{ displayPageFeedbackTitle(item) }}</p>
+            <p class="truncate font-mono text-[14px] text-muted-foreground">{{ displayPageFeedbackPath(item) }}</p>
             <p class="truncate font-mono text-[14px] text-muted-foreground/80">{{ item.thread_key }}</p>
           </TableCell>
           <TableCell>
-            <p class="truncate text-[14px] font-semibold">{{ item.name || '未填写' }}</p>
-            <p class="truncate text-[14px] text-muted-foreground">{{ item.email || `用户 #${item.user_id}` }}</p>
+            <p class="truncate text-[14px] font-semibold">{{ item.name || t('pageFeedback.noName') }}</p>
+            <p class="truncate text-[14px] text-muted-foreground">{{ item.email || t('pageFeedback.userReference', { id: item.user_id }) }}</p>
             <p class="truncate font-mono text-[14px] text-muted-foreground/80">
-              来源 {{ displaySourceHashPreview(item.source_hash_preview) }}
+              {{ t('pageFeedback.sourceReference', { source: displaySourceHashPreview(item.source_hash_preview) }) }}
             </p>
           </TableCell>
           <TableCell>
@@ -44,7 +44,7 @@
           </TableCell>
           <TableCell>
             <Badge :variant="item.reply_content ? 'default' : 'outline'">
-              {{ item.reply_content ? '已回复' : '未回复' }}
+              {{ item.reply_content ? t('pageFeedback.table.replied') : t('pageFeedback.table.noReply') }}
             </Badge>
           </TableCell>
           <TableCell>
@@ -53,7 +53,7 @@
             </Badge>
           </TableCell>
           <TableCell class="text-[14px] text-muted-foreground">
-            {{ formatPageFeedbackDate(item.created_at) }}
+            {{ formatPageFeedbackDate(item.created_at, locale) }}
           </TableCell>
         </TableRow>
       </TableBody>
@@ -84,9 +84,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { useAdminI18n } from '@/i18n'
 import {
-  displayPagePath,
-  displayPageTitle,
+  displayPageFeedbackPath,
+  displayPageFeedbackTitle,
   displaySourceHashPreview,
   formatPageFeedbackDate,
   pageFeedbackStatusBadgeVariant,
@@ -94,6 +95,8 @@ import {
   type PageFeedbackItem,
   type PageFeedbackPagination,
 } from '@/modules/content-feedback/pageFeedbackTypes'
+
+const { locale, t } = useAdminI18n()
 
 defineProps<{
   items: PageFeedbackItem[]

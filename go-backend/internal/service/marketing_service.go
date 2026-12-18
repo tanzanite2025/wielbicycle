@@ -255,6 +255,9 @@ func (s *MarketingService) CheckIn(userID uint) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	if !config.DailyCheckInRewardsEnabled() {
+		return 0, errors.New("daily check-in rewards are not enabled")
+	}
 
 	var points int
 	err = s.txManager.WithinTx(func(repos repository.TxRepositories) error {
@@ -270,13 +273,14 @@ func (s *MarketingService) CheckIn(userID uint) (int, error) {
 			return findErr
 		}
 
-		streak, err := repos.Loyalty.GetUserCheckInStreak(userID)
+		previousConsecutiveDays, err := repos.Loyalty.FindConsecutiveCheckInDaysBeforeDate(userID, today)
 		if err != nil {
 			return err
 		}
 
+		consecutiveDays := previousConsecutiveDays + 1
 		points = config.CheckInBasePoints +
-			(streak / config.CheckInStreakIntervalDays * config.CheckInStreakBonusPoints)
+			(consecutiveDays / config.CheckInStreakIntervalDays * config.CheckInStreakBonusPoints)
 		if points > config.CheckInMaxPoints {
 			points = config.CheckInMaxPoints
 		}
@@ -285,10 +289,13 @@ func (s *MarketingService) CheckIn(userID uint) (int, error) {
 			UserID:          userID,
 			CheckInDate:     today.Format("2006-01-02"),
 			PointsEarned:    points,
-			ConsecutiveDays: streak + 1,
+			ConsecutiveDays: consecutiveDays,
 		}
 		if err := repos.Loyalty.CreateCheckIn(checkIn); err != nil {
 			return err
+		}
+		if points == 0 {
+			return nil
 		}
 
 		_, err = repos.Loyalty.AdjustUserPointsInCurrentTxWithConfig(
@@ -349,7 +356,7 @@ func normalizeMarketingError(err error) error {
 
 // ListMemberLevels 获取所有会员等级
 func (s *MarketingService) ListMemberLevels() ([]loyalty.MemberLevel, error) {
-	levels, err := s.loyaltyRepo.FindAllMemberLevels()
+	levels, err := s.ListConfiguredMemberLevels()
 	if err != nil {
 		return nil, err
 	}
@@ -363,6 +370,10 @@ func (s *MarketingService) ListMemberLevels() ([]loyalty.MemberLevel, error) {
 			return nil, err
 		}
 	}
+	return s.loyaltyRepo.FindAllMemberLevels()
+}
+
+func (s *MarketingService) ListConfiguredMemberLevels() ([]loyalty.MemberLevel, error) {
 	return s.loyaltyRepo.FindAllMemberLevels()
 }
 

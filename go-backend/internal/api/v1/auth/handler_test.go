@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"commerce-platform/internal/domain/user"
 	"commerce-platform/internal/pkg/config"
+	"commerce-platform/internal/pkg/securecookie"
 	"commerce-platform/internal/service"
 	"context"
 	"encoding/json"
@@ -153,6 +154,7 @@ func TestLoginHandler(t *testing.T) {
 	reqBody := LoginRequest{
 		EmailOrUsername: "test@example.com",
 		Password:        "password123",
+		RememberMe:      true,
 	}
 	jsonBody, _ := json.Marshal(reqBody)
 
@@ -170,8 +172,68 @@ func TestLoginHandler(t *testing.T) {
 	var response map[string]interface{}
 	json.Unmarshal(w.Body.Bytes(), &response)
 	assert.NotNil(t, response["data"])
-	assert.NotEmpty(t, w.Result().Cookies())
+	cookies := w.Result().Cookies()
+	assert.Len(t, cookies, 3)
+	cookieMaxAges := make(map[string]int, len(cookies))
+	for _, cookie := range cookies {
+		cookieMaxAges[cookie.Name] = cookie.MaxAge
+	}
+	assert.Equal(t, 24*60*60, cookieMaxAges[securecookie.StorefrontAuthTokenCookie])
+	assert.Equal(t, 168*60*60, cookieMaxAges[securecookie.StorefrontRefreshTokenCookie])
+	assert.Equal(t, 168*60*60, cookieMaxAges[securecookie.StorefrontCSRFTokenCookie])
 	mockRepo.AssertExpectations(t)
+}
+
+func TestRefreshTokenHandlerPreservesRememberPreference(t *testing.T) {
+	for _, rememberMe := range []bool{false, true} {
+		t.Run(map[bool]string{false: "session cookies", true: "remembered cookies"}[rememberMe], func(t *testing.T) {
+			mockRepo := new(MockUserRepository)
+			authService := service.NewAuthService(mockRepo, config.JWTConfig{
+				Secret:             "test-secret",
+				ExpireHours:        24,
+				RefreshExpireHours: 168,
+			})
+			testUser := &user.User{
+				ID:       1,
+				Email:    "test@example.com",
+				Username: "testuser",
+				Role:     "user",
+				Status:   "active",
+			}
+			refreshToken, err := authService.GenerateRefreshTokenWithRememberPreference(testUser, rememberMe)
+			assert.NoError(t, err)
+
+			mockRepo.On("FindByID", uint(1)).Return(testUser, nil).Twice()
+			handler := NewHandler(authService)
+			router := setupTestRouter()
+			router.POST("/refresh", handler.RefreshToken)
+
+			request := httptest.NewRequest(http.MethodPost, "/refresh", nil)
+			request.AddCookie(&http.Cookie{Name: securecookie.StorefrontRefreshTokenCookie, Value: refreshToken})
+			responseRecorder := httptest.NewRecorder()
+			router.ServeHTTP(responseRecorder, request)
+
+			assert.Equal(t, http.StatusOK, responseRecorder.Code)
+			cookies := responseRecorder.Result().Cookies()
+			assert.Len(t, cookies, 3)
+			cookieMaxAges := make(map[string]int, len(cookies))
+			for _, cookie := range cookies {
+				cookieMaxAges[cookie.Name] = cookie.MaxAge
+			}
+
+			expectedAuthMaxAge := 0
+			expectedRefreshMaxAge := 0
+			if rememberMe {
+				expectedAuthMaxAge = 24 * 60 * 60
+				expectedRefreshMaxAge = 168 * 60 * 60
+			}
+			assert.Equal(t, expectedAuthMaxAge, cookieMaxAges[securecookie.StorefrontAuthTokenCookie])
+			assert.Equal(t, expectedRefreshMaxAge, cookieMaxAges[securecookie.StorefrontRefreshTokenCookie])
+			assert.Equal(t, expectedRefreshMaxAge, cookieMaxAges[securecookie.StorefrontCSRFTokenCookie])
+
+			mockRepo.AssertExpectations(t)
+		})
+	}
 }
 
 func TestLoginHoneypotSilentlyDropsBeforeAuthService(t *testing.T) {

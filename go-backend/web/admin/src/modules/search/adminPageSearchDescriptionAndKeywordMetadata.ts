@@ -4,6 +4,7 @@ export const adminPageSearchDescriptionAndKeywordMetadata: Record<string, { desc
   'catalog-products': { descriptionKey: 'catalog-products', keywords: '商品 产品 目录 products catalog inventory' },
   'media-library': { descriptionKey: 'media-library', keywords: '媒体 图片 视频 文件 素材 media images videos files assets' },
   'content-blog': { descriptionKey: 'content-blog', keywords: '博客 文章 内容 blog articles content' },
+  'content-refund-cancellation': { descriptionKey: 'content-refund-cancellation', keywords: '退款 取消 政策 refund cancellation policy' },
   'shipping-tracking-shipments': { descriptionKey: 'shipping-tracking-shipments', keywords: '物流 快递 运单 追踪 tracking shipping shipments delivery' },
   'marketing-coupons': { descriptionKey: 'marketing-coupons', keywords: '优惠券 折扣 营销 coupons discounts marketing' },
   'support-analytics': { descriptionKey: 'support-analytics', keywords: '客服 分析 会话 support customer service analytics conversations' },

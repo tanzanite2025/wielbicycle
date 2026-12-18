@@ -13,6 +13,7 @@ import {
 } from 'reka-ui'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { useAdminI18n } from '@/i18n'
 
 defineOptions({
   inheritAttrs: false,
@@ -31,6 +32,7 @@ const emits = defineEmits<DialogContentEmits>()
 const delegatedProps = reactiveOmit(props, 'class', 'size')
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
+const { t } = useAdminI18n()
 </script>
 
 <template>
@@ -65,7 +67,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
         >
           <Button variant="close" class="absolute right-3 top-3 z-30" size="icon">
             <XIcon />
-            <span class="sr-only">关闭</span>
+            <span class="sr-only">{{ t('common.close') }}</span>
           </Button>
         </DialogClose>
       </DialogContent>

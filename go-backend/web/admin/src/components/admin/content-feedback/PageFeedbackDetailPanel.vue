@@ -4,10 +4,10 @@
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
           <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
-            FEEDBACK #{{ selected.id }}
+            {{ t('pageFeedback.details.feedbackReference', { id: selected.id }) }}
           </p>
-          <h2 class="mt-1 truncate text-base font-black">{{ displayPageTitle(selected) }}</h2>
-          <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">{{ displayPagePath(selected) }}</p>
+          <h2 class="mt-1 truncate text-base font-black">{{ displayPageFeedbackTitle(selected) }}</h2>
+          <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">{{ displayPageFeedbackPath(selected) }}</p>
         </div>
         <Badge :variant="pageFeedbackStatusBadgeVariant(selected.status)">
           {{ pageFeedbackStatusLabel(selected.status) }}
@@ -16,59 +16,56 @@
 
       <div class="grid grid-cols-2 gap-2 text-[14px]">
         <div class="rounded-xl bg-muted/40 p-3">
-          <p class="font-black uppercase text-muted-foreground">线程</p>
+          <p class="font-black uppercase text-muted-foreground">{{ t('pageFeedback.threadKey') }}</p>
           <p class="mt-1 truncate font-mono">{{ selected.thread_key }}</p>
           <p class="mt-1 text-[14px] text-muted-foreground">{{ selected.locale || '-' }}</p>
         </div>
         <div class="rounded-xl bg-muted/40 p-3">
-          <p class="font-black uppercase text-muted-foreground">用户</p>
-          <p class="mt-1 truncate">{{ selected.name || '未填写姓名' }}</p>
-          <p class="truncate text-[14px] text-muted-foreground">{{ selected.email || `用户 #${selected.user_id}` }}</p>
+          <p class="font-black uppercase text-muted-foreground">{{ t('pageFeedback.details.user') }}</p>
+          <p class="mt-1 truncate">{{ selected.name || t('pageFeedback.noName') }}</p>
+          <p class="truncate text-[14px] text-muted-foreground">{{ selected.email || t('pageFeedback.userReference', { id: selected.user_id }) }}</p>
           <p class="truncate font-mono text-[14px] text-muted-foreground/80">
-            来源 {{ displaySourceHashPreview(selected.source_hash_preview) }}
+            {{ t('pageFeedback.sourceReference', { source: displaySourceHashPreview(selected.source_hash_preview) }) }}
           </p>
         </div>
       </div>
 
       <div class="space-y-2">
-        <p class="text-[14px] font-semibold">用户留言</p>
+        <p class="text-[14px] font-semibold">{{ t('pageFeedback.details.message') }}</p>
         <div class="rounded-xl border border-dashed border-border/80 bg-muted/20 p-3 text-sm leading-6 whitespace-pre-wrap">
           {{ selected.content }}
         </div>
       </div>
 
       <div class="border-y border-dashed py-3 text-[14px] text-muted-foreground">
-        <p>提交：{{ formatPageFeedbackDate(selected.created_at) }}</p>
-        <p v-if="selected.reviewed_at">处理：{{ formatPageFeedbackDate(selected.reviewed_at) }}</p>
-        <p v-if="selected.replied_at">回复：{{ formatPageFeedbackDate(selected.replied_at) }}</p>
+        <p>{{ t('pageFeedback.details.submittedAt', { date: formatPageFeedbackDate(selected.created_at, locale) }) }}</p>
+        <p v-if="selected.reviewed_at">{{ t('pageFeedback.details.reviewedAt', { date: formatPageFeedbackDate(selected.reviewed_at, locale) }) }}</p>
+        <p v-if="selected.replied_at">{{ t('pageFeedback.details.repliedAt', { date: formatPageFeedbackDate(selected.replied_at, locale) }) }}</p>
       </div>
 
       <div class="space-y-2">
-        <label for="feedback-reply-content" class="text-[14px] font-semibold">公开回复</label>
+        <label for="feedback-reply-content" class="text-[14px] font-semibold">{{ t('pageFeedback.details.publicReply') }}</label>
         <Textarea
           id="feedback-reply-content"
           v-model="replyContent"
           class="min-h-32 resize-y"
           maxlength="3000"
-          placeholder="这里的回复会随已发布留言显示在前台。留空则不显示商家回复。"
+          :placeholder="t('pageFeedback.details.replyPlaceholder')"
           :disabled="!canEdit"
         />
       </div>
 
       <div class="space-y-2">
-        <label class="text-[14px] font-semibold">处理状态</label>
-        <select v-model="nextStatus" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm" :disabled="!canEdit">
-          <option value="pending">待处理</option>
-          <option value="approved">已发布</option>
-          <option value="rejected">已拒绝</option>
-          <option value="hidden">已隐藏</option>
+        <label for="feedback-moderation-status" class="text-[14px] font-semibold">{{ t('pageFeedback.details.moderationStatus') }}</label>
+        <select id="feedback-moderation-status" v-model="nextStatus" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm" :disabled="!canEdit">
+          <option v-for="status in pageFeedbackStatuses" :key="status" :value="status">{{ pageFeedbackStatusLabel(status) }}</option>
         </select>
       </div>
 
       <div v-if="canEdit" class="flex flex-wrap gap-2">
         <Button :disabled="submitting" @click="save">
           <Send class="size-4" />
-          保存处理
+          {{ t('pageFeedback.actions.save') }}
         </Button>
         <Button
           v-if="selected.status !== 'approved'"
@@ -77,7 +74,7 @@
           @click="quickUpdate('approved')"
         >
           <CircleCheck class="size-4" />
-          通过
+          {{ t('pageFeedback.actions.approve') }}
         </Button>
         <Button
           v-if="selected.status !== 'hidden'"
@@ -86,7 +83,7 @@
           @click="quickUpdate('hidden')"
         >
           <EyeOff class="size-4" />
-          隐藏
+          {{ t('pageFeedback.actions.hide') }}
         </Button>
         <Button
           v-if="selected.status !== 'pending'"
@@ -95,17 +92,17 @@
           @click="quickUpdate('pending')"
         >
           <RotateCcw class="size-4" />
-          待处理
+          {{ t('pageFeedback.actions.returnToPending') }}
         </Button>
       </div>
 
       <div v-else class="rounded-xl border border-dashed border-border/80 bg-muted/20 p-3 text-[14px] text-muted-foreground">
-        当前账号只有查看权限，需要 content:edit 才能回复或处理留言。
+        {{ t('pageFeedback.details.readOnly', { permission: 'content:edit' }) }}
       </div>
     </div>
 
     <div v-else class="flex h-full min-h-64 items-center justify-center text-center text-sm text-muted-foreground">
-      选择一条页面留言查看详情
+      {{ t('pageFeedback.details.selectFeedback') }}
     </div>
   </aside>
 </template>
@@ -116,16 +113,20 @@ import { CircleCheck, EyeOff, RotateCcw, Send } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { useAdminI18n } from '@/i18n'
 import {
-  displayPagePath,
-  displayPageTitle,
+  displayPageFeedbackPath,
+  displayPageFeedbackTitle,
   displaySourceHashPreview,
   formatPageFeedbackDate,
   pageFeedbackStatusBadgeVariant,
   pageFeedbackStatusLabel,
+  pageFeedbackStatuses,
   type PageFeedbackItem,
   type PageFeedbackStatus,
 } from '@/modules/content-feedback/pageFeedbackTypes'
+
+const { locale, t } = useAdminI18n()
 
 const props = defineProps<{
   selected: PageFeedbackItem | null

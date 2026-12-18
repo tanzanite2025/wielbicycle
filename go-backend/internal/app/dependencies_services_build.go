@@ -32,6 +32,7 @@ func (b *dependencyServicesBuilder) build() error {
 	refundCancellationPolicyService := service.NewRefundCancellationPolicyService(b.repos.Setting)
 	seoService := service.NewSEOService(settingService)
 	postService := service.NewPostService(b.repos.Post, b.redisCache, b.cfg.Cache.PostTTL, b.repos.BlogCategory)
+	downloadDocumentService := service.NewDownloadDocumentService(b.repos.DownloadDocument)
 	blogCategoryService := service.NewBlogCategoryService(b.repos.BlogCategory)
 	productService := service.NewProductServiceWithCacheOptions(b.repos.Product, b.redisCache, b.cfg.Cache.ProductTTL, b.cfg.Cache.ProductLockTTL)
 	productRidingUseService := service.NewProductRidingUseCatalogService(b.repos.ProductRidingUse)
@@ -241,6 +242,7 @@ func (b *dependencyServicesBuilder) build() error {
 	)
 	mediaService := service.NewMediaService(b.repos.Media, storageSvc, settingService, storefrontBaseURL, b.cfg.MediaUpload.AccountStorageQuotaBytes,
 		service.MediaUploadActorQuotaOptions{VisitorSessionStorageQuotaBytes: b.cfg.MediaUpload.VisitorSessionStorageQuotaBytes})
+	downloadDocumentService.ConfigureMediaService(mediaService)
 	mediaService.ConfigureCustomerServicePrivateAttachmentUploads(b.cfg.MediaUpload.CustomerServicePrivateAttachmentsEnabled)
 	mediaService.ConfigureAdditionalPhysicalCapacityAuditStorageProviders(siteLogoStorageSvc)
 	if err := mediaService.ConfigureReviewedHistoricalCustomerServiceAttachmentOrigins(b.cfg.MediaUpload.ReviewedHistoricalCustomerServiceAttachmentOrigins); err != nil {
@@ -345,6 +347,7 @@ func (b *dependencyServicesBuilder) build() error {
 		Auth:                              authService,
 		AdminAccountMaintenance:           service.NewAdminAccountMaintenanceService(b.db),
 		Post:                              postService,
+		DownloadDocument:                  downloadDocumentService,
 		BlogCategory:                      blogCategoryService,
 		Product:                           productService,
 		ProductRidingUse:                  productRidingUseService,
@@ -404,29 +407,29 @@ func (b *dependencyServicesBuilder) build() error {
 		AfterSales:                        afterSalesService,
 		Marketing:                         service.NewMarketingService(txManager, b.repos.Coupon, b.repos.Loyalty, settingService),
 		LoyaltyProgram:                    loyaltyProgramService,
-		Review:                       service.NewReviewService(b.repos.Review),
-		ReviewModeration:             service.NewReviewModerationService(b.repos.Review),
-		Ticket:                       service.NewTicketService(b.repos.Ticket, b.repos.User, b.repos.FAQ),
-		GlobalPartnershipInquiry:     service.NewGlobalPartnershipInquiryService(b.repos.GlobalPartnershipInquiry),
-		CustomerServiceRetention:     service.NewCustomerServiceRetentionService(b.repos.Ticket, b.repos.Order, b.repos.AfterSales, b.repos.Payment, b.repos.OrderEvidence, service.NewAuditService(b.repos.Audit)),
-		CustomerServiceEvents:        service.NewCustomerServiceEventHub(),
-		Subscription:                 service.NewSubscriptionService(emailChallengeTxManager, b.repos.Subscription),
-		Sitemap:                      service.NewSitemapServiceWithCatalog(b.repos.Post, b.repos.Product, b.repos.ProductCategory, b.cfg.Server.BaseURL),
-		StorefrontRouteCatalog:       storefrontRouteCatalogService,
-		StorefrontURLSearchProfiles:  storefrontURLSearchProfileService,
-		StorefrontRedirectRules:      storefrontRedirectRuleService,
-		StorefrontURLIssues:          storefrontURLIssueService,
-		PreflightContentLinks:        preflightContentLinkService,
-		LighthouseRunner:             lighthouseRunnerService,
-		SiteQualityEngine:            siteQualityEngineService,
-		HotDataArchive:               hotDataArchiveService,
-		UGCShowcase:                  service.NewUGCShowcaseService(b.repos.UGCShowcase, storageSvc, b.support.StorefrontBaseURL),
-		HomeVisualTiles:              service.NewHomeVisualTileService(b.repos.HomeVisualTiles, storageSvc, storefrontBaseURL),
-		WorkbenchFeed:                workbenchFeedService,
-		UGCShowcaseUploadProtection:  UGCShowcaseUploadProtectionService,
-		UGCShowcaseUploadEligibility: UGCShowcaseUploadEligibilityService,
-		Wishlist:                     service.NewWishlistService(b.repos.Wishlist, b.repos.Product),
-		Feedback:                     service.NewFeedbackService(b.repos.Feedback),
+		Review:                            service.NewReviewService(b.repos.Review),
+		ReviewModeration:                  service.NewReviewModerationService(b.repos.Review),
+		Ticket:                            service.NewTicketService(b.repos.Ticket, b.repos.User, b.repos.FAQ),
+		GlobalPartnershipInquiry:          service.NewGlobalPartnershipInquiryService(b.repos.GlobalPartnershipInquiry),
+		CustomerServiceRetention:          service.NewCustomerServiceRetentionService(b.repos.Ticket, b.repos.Order, b.repos.AfterSales, b.repos.Payment, b.repos.OrderEvidence, service.NewAuditService(b.repos.Audit)),
+		CustomerServiceEvents:             service.NewCustomerServiceEventHub(),
+		Subscription:                      service.NewSubscriptionService(emailChallengeTxManager, b.repos.Subscription),
+		Sitemap:                           service.NewSitemapServiceWithCatalog(b.repos.Post, b.repos.Product, b.repos.ProductCategory, b.cfg.Server.BaseURL),
+		StorefrontRouteCatalog:            storefrontRouteCatalogService,
+		StorefrontURLSearchProfiles:       storefrontURLSearchProfileService,
+		StorefrontRedirectRules:           storefrontRedirectRuleService,
+		StorefrontURLIssues:               storefrontURLIssueService,
+		PreflightContentLinks:             preflightContentLinkService,
+		LighthouseRunner:                  lighthouseRunnerService,
+		SiteQualityEngine:                 siteQualityEngineService,
+		HotDataArchive:                    hotDataArchiveService,
+		UGCShowcase:                       service.NewUGCShowcaseService(b.repos.UGCShowcase, storageSvc, b.support.StorefrontBaseURL),
+		HomeVisualTiles:                   service.NewHomeVisualTileService(b.repos.HomeVisualTiles, storageSvc, storefrontBaseURL),
+		WorkbenchFeed:                     workbenchFeedService,
+		UGCShowcaseUploadProtection:       UGCShowcaseUploadProtectionService,
+		UGCShowcaseUploadEligibility:      UGCShowcaseUploadEligibilityService,
+		Wishlist:                          service.NewWishlistService(b.repos.Wishlist, b.repos.Product),
+		Feedback:                          service.NewFeedbackService(b.repos.Feedback),
 		SuggestionFeedback: service.NewSuggestionFeedbackService(
 			b.repos.SuggestionFeedback,
 		),

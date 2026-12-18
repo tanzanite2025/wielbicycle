@@ -1774,5 +1774,8 @@
       "previousPhoto": "Önceki fotoğraf",
       "nextPhoto": "Sonraki fotoğraf"
     }
+  },
+  "resourcesDownloads": {
+    "navLabel": "İndirmeler"
   }
 }

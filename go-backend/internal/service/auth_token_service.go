@@ -12,11 +12,12 @@ import (
 
 // Claims JWT声明
 type Claims struct {
-	UserID   uint   `json:"user_id"`
-	Email    string `json:"email"`
-	Username string `json:"username"`
-	Role     string `json:"role"`
-	TokenUse string `json:"token_use,omitempty"`
+	UserID     uint   `json:"user_id"`
+	Email      string `json:"email"`
+	Username   string `json:"username"`
+	Role       string `json:"role"`
+	TokenUse   string `json:"token_use,omitempty"`
+	RememberMe bool   `json:"remember_me,omitempty"`
 	jwt.RegisteredClaims
 }
 
@@ -39,12 +40,17 @@ func (s *AuthService) GenerateToken(u *user.User) (string, error) {
 }
 
 func (s *AuthService) GenerateRefreshToken(u *user.User) (string, error) {
+	return s.GenerateRefreshTokenWithRememberPreference(u, true)
+}
+
+func (s *AuthService) GenerateRefreshTokenWithRememberPreference(u *user.User, rememberMe bool) (string, error) {
 	claims := Claims{
-		UserID:   u.ID,
-		Email:    u.Email,
-		Username: u.Username,
-		Role:     string(auth.NormalizeRole(u.Role)),
-		TokenUse: "refresh",
+		UserID:     u.ID,
+		Email:      u.Email,
+		Username:   u.Username,
+		Role:       string(auth.NormalizeRole(u.Role)),
+		TokenUse:   "refresh",
+		RememberMe: rememberMe,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(s.jwtCfg.GetRefreshExpireDuration())),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),

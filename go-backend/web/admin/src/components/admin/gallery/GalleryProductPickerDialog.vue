@@ -2,27 +2,27 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent size="lg" mobile-height="available" class="grid-rows-[auto_minmax(0,1fr)] gap-0 p-0" @open-auto-focus.prevent>
       <DialogHeader class="border-b px-5 py-4 pr-12">
-        <DialogTitle>选择关联产品</DialogTitle>
-        <DialogDescription>从商品库选择，这里只保存产品 ID，前台链接由产品 Slug 生成。</DialogDescription>
+        <DialogTitle>{{ t('galleryAdmin.productPicker.title') }}</DialogTitle>
+        <DialogDescription>{{ t('galleryAdmin.productPicker.description') }}</DialogDescription>
       </DialogHeader>
 
       <div class="flex min-h-0 min-w-0 flex-col overflow-y-auto sm:min-h-[min(28rem,50dvh)] sm:max-h-[74dvh]">
         <div class="flex shrink-0 flex-wrap items-center gap-3 border-b px-4 py-3">
           <div class="relative min-w-0 flex-[1_1_10rem]">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-            <Input v-model="search" class="pl-8" placeholder="搜索商品名称、SKU 或 Slug" @keyup.enter="reload" />
+            <Input v-model="search" class="pl-8" :placeholder="t('galleryAdmin.productPicker.searchPlaceholder')" @keyup.enter="reload" />
           </div>
           <Button variant="outline" size="sm" :disabled="loading" @click="reload">
             <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
-            搜索
+            {{ t('galleryAdmin.productPicker.search') }}
           </Button>
         </div>
 
         <div v-if="loading" class="flex min-h-0 flex-1 items-center justify-center text-[14px] font-bold text-muted-foreground">
-          正在加载商品
+          {{ t('galleryAdmin.productPicker.loading') }}
         </div>
         <div v-else-if="products.length === 0" class="flex min-h-0 flex-1 items-center justify-center text-[14px] font-bold text-muted-foreground">
-          暂无可选商品
+          {{ t('galleryAdmin.productPicker.empty') }}
         </div>
         <div v-else class="min-h-28 flex-1 overflow-y-auto p-4">
           <div class="grid gap-2">
@@ -43,7 +43,7 @@
                 class="shrink-0 rounded-full px-2.5 py-1 text-[14px] font-black"
  :class="isSelected(product.id) ? 'bg-primary text-primary-foreground': 'bg-background text-muted-foreground'"
               >
-                {{ isSelected(product.id) ? '已选择' : '选择' }}
+                {{ isSelected(product.id) ? t('galleryAdmin.productPicker.selected') : t('galleryAdmin.productPicker.select') }}
               </span>
             </button>
           </div>
@@ -74,6 +74,9 @@ import { Input } from '@/components/ui/input'
 import { productApi } from '@/api/products'
 import type { ProductRecord } from '@/modules/product/productEditorTypes'
 import type { GalleryId } from '@/modules/gallery/galleryTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   open?: boolean

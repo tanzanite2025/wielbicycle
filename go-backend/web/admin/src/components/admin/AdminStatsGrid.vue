@@ -7,7 +7,7 @@
         ? 'xl:grid-cols-[repeat(8,minmax(0,1fr))]'
         : 'xl:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]'
     ]"
-    aria-label="页面统计"
+    :aria-label="t('common.pageStatistics')"
   >
     <component
       :is="item.action ? 'button' : 'div'"
@@ -44,6 +44,7 @@
 
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { useAdminI18n } from '@/i18n'
 
 type AdminStatTone = 'blue' | 'green' | 'amber' | 'coral' | 'gray'
 
@@ -61,6 +62,8 @@ defineProps<{
   compact?: boolean
   twoColumnMobileLayout?: boolean
 }>()
+
+const { t } = useAdminI18n()
 
 const emit = defineEmits<{
   (event: 'select', key: string): void

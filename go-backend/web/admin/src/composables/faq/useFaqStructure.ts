@@ -1,6 +1,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import type { ComputedRef, Ref } from 'vue'
 import { toast } from 'vue-sonner'
+import { translateAdmin as t } from '@/i18n'
 import { faqAdminApi } from '@/api/faq'
 import { buildStructurePageOptions } from '@/lib/faqAdminPresentation'
 import type { AdminLanguage, FAQStructureMap, FAQStructurePage } from '@/lib/faqAdminPresentation'
@@ -80,6 +81,7 @@ export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqS
       faqStructures[locale] = payload.pages || []
     } catch (error) {
       console.error('Failed to fetch FAQ structure:', error)
+      toast.error(t('faqAdmin.structureLoadFailed'), { id: 'faq-structure-load-failed' })
     } finally {
       if (setLoading) structureLoading.value = false
     }
@@ -120,7 +122,7 @@ export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqS
 
   const submitPageForm = async (): Promise<void> => {
     if (!pageForm.page_id || !pageForm.locale || !pageForm.title.trim()) {
-      toast.error('页面标识、语言和页面标题不能为空')
+      toast.error(t('faqAdmin.checkPageFields'))
       return
     }
 
@@ -135,11 +137,12 @@ export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqS
         status: pageForm.status,
         sort_order: Math.max(0, Number(pageForm.sort_order || 0)),
       })
-      toast.success('FAQ 页面已保存')
+      toast.success(t('faqAdmin.pageSaved'))
       pageDialogVisible.value = false
       await onChanged()
     } catch (error) {
       console.error('Failed to save FAQ page:', error)
+      toast.error(t('faqAdmin.pageSaveFailed'))
     } finally {
       pageSubmitting.value = false
     }
@@ -149,10 +152,10 @@ export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqS
     try {
       await faqAdminApi.syncRoutes()
       await refreshFAQStructure()
-      toast.success('前台路由与 FAQ 页面已同步')
+      toast.success(t('faqAdmin.routesSynced'))
     } catch (error) {
       console.error('Failed to sync storefront FAQ routes:', error)
-      toast.error('前台路由同步失败')
+      toast.error(t('faqAdmin.syncFailed'))
     }
   }
 

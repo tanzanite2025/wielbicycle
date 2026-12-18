@@ -1774,5 +1774,8 @@
       "previousPhoto": "Föregående foto",
       "nextPhoto": "Nästa foto"
     }
+  },
+  "resourcesDownloads": {
+    "navLabel": "Nedladdningar"
   }
 }

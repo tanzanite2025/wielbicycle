@@ -2,13 +2,13 @@
   <div class="flex h-full min-h-0 flex-col gap-4 overflow-hidden">
     <AdminPageHeader
       class="shrink-0"
-      title="买家秀审批"
-      description="审核 Picture Warehouse 用户投稿，只有通过后的图片才会进入公开展示"
+      :title="t('nav.content-showcase')"
+      :description="t('showcaseModeration.description')"
     >
       <template #actions>
         <Button variant="outline" size="sm" :disabled="loading" @click="fetchItems">
           <RefreshCw :class="['size-3.5', loading && 'animate-spin']" />
-          刷新
+          {{ t('common.refresh') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -17,16 +17,17 @@
       <div class="flex flex-wrap items-center gap-2">
         <Button
           v-for="option in statusOptions"
-          :key="option.value"
+          :key="option"
           size="sm"
-          :variant="status === option.value ? 'default' : 'outline'"
-          @click="setStatus(option.value)"
+          :variant="status === option ? 'default' : 'outline'"
+          :aria-pressed="status === option"
+          @click="setStatus(option)"
         >
-          {{ option.label }}
+          {{ statusLabel(option) }}
         </Button>
       </div>
       <span class="text-[14px] text-muted-foreground">
-        共 {{ pagination.total }} 条
+        {{ t('common.paginationTotal', { count: pagination.total }) }}
       </span>
     </div>
 
@@ -34,27 +35,27 @@
       <Table class="min-w-[1080px]">
         <TableHeader>
           <TableRow>
-            <TableHead class="w-20">ID</TableHead>
-            <TableHead class="w-24">图片</TableHead>
-            <TableHead class="w-32">投稿用户</TableHead>
-            <TableHead class="w-56">地区</TableHead>
-            <TableHead>投稿说明</TableHead>
-            <TableHead class="w-32">状态</TableHead>
-            <TableHead class="w-44">提交时间</TableHead>
-            <TableHead class="w-28 text-right">操作</TableHead>
+            <TableHead class="w-20">{{ t('showcaseModeration.table.id') }}</TableHead>
+            <TableHead class="w-24">{{ t('showcaseModeration.table.images') }}</TableHead>
+            <TableHead class="w-32">{{ t('showcaseModeration.table.submitter') }}</TableHead>
+            <TableHead class="w-56">{{ t('showcaseModeration.table.location') }}</TableHead>
+            <TableHead>{{ t('showcaseModeration.submissionNotes') }}</TableHead>
+            <TableHead class="w-32">{{ t('showcaseModeration.table.status') }}</TableHead>
+            <TableHead class="w-44">{{ t('showcaseModeration.table.submittedAt') }}</TableHead>
+            <TableHead class="w-28 text-right">{{ t('showcaseModeration.table.actions') }}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow v-if="!loading && items.length === 0">
             <TableCell colspan="8" class="h-40 text-center text-sm text-muted-foreground">
-              当前筛选下没有买家秀投稿
+              {{ t('showcaseModeration.table.empty') }}
             </TableCell>
           </TableRow>
           <TableRow
             v-for="item in items"
             :key="item.id"
             class="cursor-pointer"
- :class="selected?.id === item.id ? 'bg-muted/50': ''"
+            :class="selected?.id === item.id ? 'bg-muted/50' : ''"
             @click="selectItem(item)"
           >
             <TableCell class="font-mono text-[14px]">#{{ item.id }}</TableCell>
@@ -63,7 +64,7 @@
                 <img
                   v-if="item.image_files?.[0]?.file_url"
                   :src="item.image_files[0].file_url"
-                  :alt="item.title || `Showcase ${item.id}`"
+                  :alt="item.title || t('showcaseModeration.submissionTitle', { id: item.id })"
                   class="size-full object-cover"
                 />
                 <div v-else class="flex size-full items-center justify-center text-muted-foreground">
@@ -76,24 +77,24 @@
             </TableCell>
             <TableCell>
               <div class="space-y-1">
- <p class="text-[14px] font-semibold">{{ item.nickname || '未填写昵称'}}</p>
-                <p class="font-mono text-[14px] text-muted-foreground">USER #{{ item.user_id }}</p>
+                <p class="text-[14px] font-semibold">{{ item.nickname || t('showcaseModeration.noNickname') }}</p>
+                <p class="font-mono text-[14px] text-muted-foreground">{{ t('showcaseModeration.userReference', { id: item.user_id }) }}</p>
               </div>
             </TableCell>
             <TableCell>
               <div class="space-y-1 text-[14px]">
                 <p>{{ locationLabel(item) }}</p>
                 <p class="text-muted-foreground">
-                  订单 {{ item.order_id ? `#${item.order_id}` : '未关联订单' }}
+                  {{ showcaseOrderLabel(item.order_id) }}
                 </p>
               </div>
             </TableCell>
             <TableCell>
               <p class="max-w-xl whitespace-pre-wrap text-[14px] leading-5 text-muted-foreground">
-                {{ item.notes || '未填写投稿说明' }}
+                {{ item.notes || t('showcaseModeration.noNotes') }}
               </p>
               <p v-if="item.rejected_reason" class="mt-1 text-[14px] text-rose-600">
-                拒绝原因：{{ item.rejected_reason }}
+                {{ t('showcaseModeration.rejectionSummary', { reason: item.rejected_reason }) }}
               </p>
             </TableCell>
             <TableCell>
@@ -105,7 +106,7 @@
               {{ formatDate(item.created_at) }}
             </TableCell>
             <TableCell class="text-right">
-              <Button variant="ghost" size="icon" aria-label="查看投稿" @click.stop="selectItem(item)">
+              <Button variant="ghost" size="icon" :aria-label="t('showcaseModeration.table.viewSubmission', { id: item.id })" @click.stop="selectItem(item)">
                 <Eye class="size-4" />
               </Button>
             </TableCell>
@@ -129,10 +130,13 @@
   <Dialog :open="Boolean(selected)" @update:open="handleDialogOpen">
     <DialogScrollContent class="max-w-4xl">
       <DialogHeader>
-        <DialogTitle>买家秀 #{{ selected?.id }}</DialogTitle>
-        <DialogDescription>
-          用户 #{{ selected?.user_id }} · {{ selected ? locationLabel(selected) : '' }} ·
-          {{ selected ? formatDate(selected.created_at) : '' }}
+        <DialogTitle>{{ selected ? t('showcaseModeration.submissionTitle', { id: selected.id }) : t('nav.content-showcase') }}</DialogTitle>
+        <DialogDescription v-if="selected">
+          {{ t('showcaseModeration.details.summary', {
+            userId: selected.user_id,
+            location: locationLabel(selected),
+            date: formatDate(selected.created_at),
+          }) }}
         </DialogDescription>
       </DialogHeader>
 
@@ -145,7 +149,7 @@
           >
             <img
               :src="image.file_url"
-              :alt="`Showcase ${selected.id} image ${image.index + 1}`"
+              :alt="t('showcaseModeration.details.imageAlt', { id: selected.id, number: image.index + 1 })"
               class="size-full object-contain"
             />
           </div>
@@ -153,15 +157,15 @@
 
         <div class="grid gap-4 border-y py-4 sm:grid-cols-2">
           <div>
-            <p class="text-[14px] font-bold uppercase text-muted-foreground">投稿信息</p>
- <p class="mt-1 text-sm">{{ selected.nickname || '未填写昵称'}}</p>
+            <p class="text-[14px] font-bold uppercase text-muted-foreground">{{ t('showcaseModeration.details.submissionInfo') }}</p>
+            <p class="mt-1 text-sm">{{ selected.nickname || t('showcaseModeration.noNickname') }}</p>
             <p class="text-[14px] text-muted-foreground">{{ locationLabel(selected) }}</p>
             <p class="text-[14px] text-muted-foreground">
-              订单 {{ selected.order_id ? `#${selected.order_id}` : '未关联订单' }}
+              {{ showcaseOrderLabel(selected.order_id) }}
             </p>
           </div>
           <div>
-            <p class="text-[14px] font-bold uppercase text-muted-foreground">当前状态</p>
+            <p class="text-[14px] font-bold uppercase text-muted-foreground">{{ t('showcaseModeration.details.currentStatus') }}</p>
             <Badge class="mt-1" :variant="statusBadgeVariant(selected.status)">
               {{ statusLabel(selected.status) }}
             </Badge>
@@ -169,20 +173,20 @@
         </div>
 
         <div>
-          <p class="text-[14px] font-bold uppercase text-muted-foreground">投稿说明</p>
+          <p class="text-[14px] font-bold uppercase text-muted-foreground">{{ t('showcaseModeration.submissionNotes') }}</p>
           <p class="mt-1 whitespace-pre-wrap text-sm leading-6">
-            {{ selected.notes || '未填写投稿说明' }}
+            {{ selected.notes || t('showcaseModeration.noNotes') }}
           </p>
         </div>
 
- <div v-if="selected.status === 'pending'&& canModerate" class="space-y-2">
-          <label for="showcase-reject-reason" class="text-[14px] font-semibold">拒绝原因</label>
+        <div v-if="selected.status === 'pending' && canModerate" class="space-y-2">
+          <label for="showcase-reject-reason" class="text-[14px] font-semibold">{{ t('showcaseModeration.details.rejectionReason') }}</label>
           <Textarea
             id="showcase-reject-reason"
             v-model="rejectReason"
             class="min-h-24 resize-y"
             maxlength="1000"
-            placeholder="拒绝时必须填写，用户内容、图片质量或合规原因均应留痕"
+            :placeholder="t('showcaseModeration.details.rejectionReasonPlaceholder')"
           />
         </div>
       </div>
@@ -190,11 +194,11 @@
       <DialogFooter v-if="selected?.status === 'pending' && canModerate">
         <Button variant="outline" :disabled="submitting" @click="rejectSelected">
           <XCircle class="size-4" />
-          拒绝
+          {{ t('showcaseModeration.actions.reject') }}
         </Button>
         <Button :disabled="submitting" @click="approveSelected">
           <CircleCheck class="size-4" />
-          通过
+          {{ t('showcaseModeration.actions.approve') }}
         </Button>
       </DialogFooter>
     </DialogScrollContent>
@@ -204,6 +208,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { CircleCheck, Eye, ImageOff, RefreshCw, XCircle } from '@lucide/vue'
+import { isAxiosError } from 'axios'
 import { toast } from 'vue-sonner'
 import showcaseApi, {
   type ShowcaseRecord,
@@ -232,8 +237,10 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { Textarea } from '@/components/ui/textarea'
+import { useAdminI18n } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 
+const { locale, t } = useAdminI18n()
 const authStore = useAuthStore()
 const items = ref<ShowcaseRecord[]>([])
 const selected = ref<ShowcaseRecord | null>(null)
@@ -248,14 +255,30 @@ const pagination = reactive({
   total_pages: 0,
 })
 
-const statusOptions: Array<{ value: ShowcaseStatusFilter; label: string }> = [
-  { value: 'pending', label: '待审核' },
-  { value: 'approved', label: '已通过' },
-  { value: 'rejected', label: '已拒绝' },
-  { value: 'all', label: '全部' },
-]
+const statusOptions: readonly ShowcaseStatusFilter[] = ['pending', 'approved', 'rejected', 'all']
 
 const canModerate = computed(() => authStore.hasPermission('gallery:edit'))
+
+const showcaseRequestErrorMessage = (error: unknown, fallback: 'loadFailed' | 'approveFailed' | 'rejectFailed'): string => {
+  const response = isAxiosError<{ error?: string }>(error) ? error.response : undefined
+  const apiMessage = response?.data?.error
+  switch (response?.status) {
+    case 403:
+      return t('showcaseModeration.errors.forbidden')
+    case 404:
+      if (fallback !== 'loadFailed') return t('showcaseModeration.errors.submissionUnavailable')
+      break
+    case 409:
+      if (apiMessage === 'showcase status transition is invalid') return t('showcaseModeration.errors.statusChanged')
+      if (typeof apiMessage === 'string' && apiMessage.startsWith('showcase images are invalid')) {
+        return t('showcaseModeration.errors.invalidImages')
+      }
+      break
+    case 502:
+      return t('showcaseModeration.errors.storageUnavailable')
+  }
+  return t(`showcaseModeration.errors.${fallback}`)
+}
 
 const fetchItems = async (): Promise<void> => {
   loading.value = true
@@ -270,7 +293,7 @@ const fetchItems = async (): Promise<void> => {
   } catch (error) {
     console.error('Failed to load showcase submissions:', error)
     items.value = []
-    toast.error('买家秀投稿加载失败')
+    toast.error(showcaseRequestErrorMessage(error, 'loadFailed'))
   } finally {
     loading.value = false
   }
@@ -292,11 +315,11 @@ const approveSelected = async (): Promise<void> => {
   submitting.value = true
   try {
     await showcaseApi.approve(selected.value.id)
-    toast.success('买家秀已通过并发布')
+    toast.success(t('showcaseModeration.messages.approved'))
     handleDialogOpen(false)
     await fetchItems()
-  } catch (error: any) {
-    toast.error(error?.response?.data?.error || '审批失败')
+  } catch (error) {
+    toast.error(showcaseRequestErrorMessage(error, 'approveFailed'))
   } finally {
     submitting.value = false
   }
@@ -306,17 +329,17 @@ const rejectSelected = async (): Promise<void> => {
   if (!selected.value || submitting.value) return
   const reason = rejectReason.value.trim()
   if (!reason) {
-    toast.error('拒绝时必须填写原因')
+    toast.error(t('showcaseModeration.errors.rejectionReasonRequired'))
     return
   }
   submitting.value = true
   try {
     await showcaseApi.reject(selected.value.id, reason)
-    toast.success('买家秀已拒绝，待审图片已清理')
+    toast.success(t('showcaseModeration.messages.rejected'))
     handleDialogOpen(false)
     await fetchItems()
-  } catch (error: any) {
-    toast.error(error?.response?.data?.error || '拒绝失败')
+  } catch (error) {
+    toast.error(showcaseRequestErrorMessage(error, 'rejectFailed'))
   } finally {
     submitting.value = false
   }
@@ -338,16 +361,16 @@ const updatePageSize = (pageSize: number): void => {
 }
 
 const locationLabel = (item: ShowcaseRecord): string =>
-  [item.region, item.location].filter(Boolean).join(' / ') || '未填写地区'
+  [item.region, item.location].filter(Boolean).join(' / ') || t('showcaseModeration.noLocation')
+
+const showcaseOrderLabel = (orderId: ShowcaseRecord['order_id']): string =>
+  orderId ? t('showcaseModeration.orderReference', { id: orderId }) : t('showcaseModeration.noOrder')
 
 const formatDate = (value?: string | null): string =>
-  value ? new Date(value).toLocaleString('zh-CN') : '-'
+  value ? new Date(value).toLocaleString(locale.value) : '-'
 
-const statusLabel = (value: ShowcaseStatus): string => ({
-  pending: '待审核',
-  approved: '已通过',
-  rejected: '已拒绝',
-}[value] || value)
+const statusLabel = (value: ShowcaseStatusFilter): string =>
+  t(`showcaseModeration.status.${value}`, {}, value)
 
 const statusBadgeVariant = (value: ShowcaseStatus): 'default' | 'secondary' | 'destructive' =>
   value === 'approved' ? 'default' : value === 'rejected' ? 'destructive' : 'secondary'

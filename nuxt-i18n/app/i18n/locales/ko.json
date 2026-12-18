@@ -1774,5 +1774,8 @@
       "previousPhoto": "이전 사진",
       "nextPhoto": "다음 사진"
     }
+  },
+  "resourcesDownloads": {
+    "navLabel": "다운로드"
   }
 }

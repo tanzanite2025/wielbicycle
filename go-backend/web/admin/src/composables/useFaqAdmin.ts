@@ -1,16 +1,15 @@
 import { computed, onMounted, reactive } from 'vue'
 import { toast } from 'vue-sonner'
+import { useAdminI18n } from '@/i18n'
+import { buildLocalizedStorefrontLanguageOptions, normalizeLocaleCode } from '@/lib/languages'
 import { faqAdminApi } from '@/api/faq'
 import { useFaqEditor } from '@/composables/faq/useFaqEditor'
 import { useFaqList } from '@/composables/faq/useFaqList'
 import { useFaqStructure } from '@/composables/faq/useFaqStructure'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import {
-  buildStructureLocaleOptions,
   domainName,
-  FAQ_STATUS_FILTER_OPTIONS,
-  formatDate,
-  localeName,
+  buildFaqStatusFilterOptions,
   plainTextFromHTML,
   routeStatusName,
   routeStatusTone,
@@ -35,6 +34,7 @@ interface ConfirmationState {
 }
 
 export function useFaqAdmin() {
+  const { locale: adminLocale, t } = useAdminI18n()
   const authStore = useAuthStore()
   const hasPermission = (permission: string): boolean => authStore.hasPermission(permission)
   const confirmation = reactive<ConfirmationState>({
@@ -43,14 +43,18 @@ export function useFaqAdmin() {
     target: null,
     title: '',
     description: '',
-    confirmLabel: '删除'
+    confirmLabel: t('faqAdmin.delete')
   })
 
   let refreshFAQs: () => Promise<unknown> = async () => {}
 
   const supportedLanguages = useSupportedLanguages()
-  const structureLocales = computed(() => buildStructureLocaleOptions(supportedLanguages.enabledLanguages.value))
-  const displayLocaleName = (locale?: string | null): string => localeName(locale, supportedLanguages.enabledLanguages.value)
+  const structureLocales = computed(() => buildLocalizedStorefrontLanguageOptions(supportedLanguages.enabledLanguages.value, adminLocale.value))
+  const displayLocaleName = (code?: string | null): string => {
+    const normalizedCode = normalizeLocaleCode(code)
+    return structureLocales.value.find((option) => option.value === normalizedCode)?.label || code || '-'
+  }
+  const statusFilterOptions = computed(buildFaqStatusFilterOptions)
 
   const structure = useFaqStructure({
     languages: supportedLanguages.enabledLanguages,
@@ -83,9 +87,9 @@ export function useFaqAdmin() {
       open: true,
       type: 'delete',
       target: faq,
-      title: '删除 FAQ？',
-      description: `问题“${faq.question || ''}”将被永久删除，此操作不可恢复。`,
-      confirmLabel: '删除'
+      title: t('faqAdmin.deleteTitle'),
+      description: t('faqAdmin.deleteDescription', { question: faq.question || faq.id || '-' }),
+      confirmLabel: t('faqAdmin.delete')
     })
   }
 
@@ -94,9 +98,9 @@ export function useFaqAdmin() {
       open: true,
       type: 'batch-delete',
       target: [...list.selectedFAQs.value],
-      title: '批量删除 FAQ？',
-      description: `${list.selectedFAQs.value.length} 个 FAQ 将被永久删除，此操作不可恢复。`,
-      confirmLabel: '批量删除'
+      title: t('faqAdmin.batchDeleteTitle'),
+      description: t('faqAdmin.batchDeleteDescription', { count: list.selectedFAQs.value.length }),
+      confirmLabel: t('faqAdmin.batchDelete')
     })
   }
 
@@ -109,15 +113,16 @@ export function useFaqAdmin() {
       if (type === 'delete') {
         const faq = target as FAQItemLike
         await faqAdminApi.deleteFAQ(faq.id as FAQID)
-        toast.success('FAQ 已删除')
+        toast.success(t('faqAdmin.deleted'))
       } else if (type === 'batch-delete') {
         const faqs = Array.isArray(target) ? target : []
         const payload = await faqAdminApi.deleteFAQs(faqs.map((faq) => faq.id as FAQID)) as { deleted?: number }
-        toast.success(`已删除 ${payload.deleted ?? faqs.length} 个 FAQ`)
+        toast.success(t('faqAdmin.batchDeleted', { count: payload.deleted ?? faqs.length }))
       }
       await refreshFAQs()
     } catch (error) {
       console.error('Failed to delete FAQs:', error)
+      toast.error(t('faqAdmin.deleteFailed'))
     }
   }
 
@@ -145,9 +150,9 @@ export function useFaqAdmin() {
     faqForm: editor.faqForm,
     pageForm: structure.pageForm,
     confirmation,
-    statusFilterOptions: FAQ_STATUS_FILTER_OPTIONS,
+    statusFilterOptions,
     structureLocales,
-    languageOptions: supportedLanguages.languageOptions,
+    languageOptions: structureLocales,
     structurePageOptions: structure.structurePageOptions,
     faqPageOptions: editor.faqPageOptions,
     pageFilterOptions: list.pageFilterOptions,
@@ -160,7 +165,6 @@ export function useFaqAdmin() {
     routeStatusName,
     routeStatusTone,
     domainName,
-    formatDate,
     plainTextFromHTML,
     clearFieldError: editor.clearFieldError,
     updateFAQAnswer: editor.updateFAQAnswer,

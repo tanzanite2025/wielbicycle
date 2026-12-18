@@ -3,7 +3,7 @@
     <div class="membership-details">
       <div class="tier-table">
         <h4>{{ t('resourcesMembershipLevers.levels.title', 'Membership Levels') }}</h4>
-        <div class="table-wrapper">
+        <div v-if="tierConfigs?.length" class="table-wrapper">
           <table>
             <thead>
               <tr>
@@ -13,55 +13,52 @@
               </tr>
             </thead>
             <tbody>
-              <tr v-for="tier in tierConfigs" :key="tier.key">
+              <tr v-for="tier in tierConfigs" :key="tier.id ?? tier.key">
                 <td>{{ displayTierName(tier) }}</td>
                 <td>{{ tier.min }}{{ tier.max !== null ? `–${tier.max}` : '+' }}</td>
-                <td>{{ formatDiscountRate(tier.discount) }}</td>
+                <td>{{ tier.discount }}%</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p v-else role="status">
+          {{ tierConfigs ? notConfiguredText : membershipConfigStatusText(tierConfigsLoading) }}
+        </p>
       </div>
 
       <div class="points-rules">
         <h4>{{ t('resourcesMembershipLevers.points.title', 'Points Rules') }}</h4>
-        <div class="rule-list">
+        <div v-if="loyaltyRules" class="rule-list">
           <div v-for="rule in pointRuleItems" :key="rule.key" class="rule-item">
             <div class="rule-title">{{ rule.title }}</div>
             <div class="rule-desc">{{ rule.description }}</div>
           </div>
         </div>
+        <p v-else role="status">{{ membershipConfigStatusText(loyaltyRulesLoading) }}</p>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
+import {
+  usePublicMembershipLevelConfigurations,
+  usePublicMembershipPointsRules,
+  type PublicMembershipLevelConfiguration,
+} from '~/composables/usePublicMembershipLevelsAndPointsRules'
 
-interface TierConfig {
-  key: string
-  name: string
-  min: number
-  max: number | null
-  discount: number
-}
+const { tierConfigs, tierConfigsLoading, loadPublicMembershipLevelConfigurations } = usePublicMembershipLevelConfigurations()
+const { loyaltyRules, loyaltyRulesLoading, loadPublicMembershipPointsRules } = usePublicMembershipPointsRules()
+const publicMembershipRequestsStarted = ref(false)
 
-interface LoyaltyRules {
-  points_base_currency: string
-  purchase_earn_points_per_currency_unit: number | null
-  checkin_base_points: number | null
-  checkin_streak_interval_days: number | null
-  checkin_streak_bonus_points: number | null
-  checkin_max_points: number | null
-}
-
-const props = defineProps<{
-  tierConfigs: TierConfig[]
-  loyaltyRules: LoyaltyRules | null
-}>()
+onMounted(() => {
+  void loadPublicMembershipLevelConfigurations()
+  void loadPublicMembershipPointsRules()
+  publicMembershipRequestsStarted.value = true
+})
 
 const { locale, t, te } = useI18n()
 const { loadPageMessages } = usePageMessages('resourcesMembershipLevers')
@@ -75,18 +72,8 @@ watch(locale, (nextLocale) => {
 const normalizeLevelKey = (value: string) =>
   value.toLowerCase().trim().replace(/\s+/g, '-')
 
-const displayTierName = (tier: TierConfig) =>
+const displayTierName = (tier: PublicMembershipLevelConfiguration) =>
   t(`resourcesMembershipLevers.levels.rows.${normalizeLevelKey(tier.key)}`, tier.name)
-
-const formatBenefitNumber = (value: number) => {
-  const numericValue = Number(value)
-  if (!Number.isFinite(numericValue)) return '0'
-  return Number.isInteger(numericValue)
-    ? String(numericValue)
-    : numericValue.toFixed(2).replace(/\.?0+$/, '')
-}
-
-const formatDiscountRate = (value: number) => `${formatBenefitNumber(value)}%`
 
 const hasRuleNumber = (value: number | null | undefined): value is number =>
   typeof value === 'number' && Number.isFinite(value)
@@ -119,14 +106,18 @@ const notConfiguredText = computed(() =>
   t('resourcesMembershipLevers.points.notConfigured', 'Not configured'),
 )
 
+const membershipConfigStatusText = (loading: boolean) => !publicMembershipRequestsStarted.value || loading
+  ? t('common.loading', 'Loading…')
+  : t('resourcesMembershipLevers.configurationUnavailable', 'Membership configuration is temporarily unavailable.')
+
 const pointsBaseCurrency = computed(() =>
-  String(props.loyaltyRules?.points_base_currency || 'USD').trim().toUpperCase() || 'USD',
+  loyaltyRules.value?.points_base_currency || 'USD',
 )
 
 const purchaseEarnRuleDescription = computed(() => {
-  const pointsPerUnit = props.loyaltyRules?.purchase_earn_points_per_currency_unit
+  const pointsPerUnit = loyaltyRules.value?.purchase_earn_points_per_currency_unit
   if (!hasRuleNumber(pointsPerUnit)) return notConfiguredText.value
-  if (pointsPerUnit <= 0) {
+  if (loyaltyRules.value?.enabled === false || pointsPerUnit <= 0) {
     return t(
       'resourcesMembershipLevers.points.purchaseEarnDisabled',
       'Purchase earning is not enabled',
@@ -144,25 +135,28 @@ const purchaseEarnRuleDescription = computed(() => {
 })
 
 const checkInRuleDescription = computed(() => {
-  const base = props.loyaltyRules?.checkin_base_points
+  const base = loyaltyRules.value?.checkin_base_points
   if (!hasRuleNumber(base)) return notConfiguredText.value
-  if (base <= 0) {
+  const max = loyaltyRules.value?.checkin_max_points
+  const bonus = loyaltyRules.value?.checkin_streak_bonus_points
+  const interval = loyaltyRules.value?.checkin_streak_interval_days
+  const hasStreakBonus = hasRuleNumber(bonus) && hasRuleNumber(interval) && bonus > 0 && interval > 0
+  const checkInEnabled = loyaltyRules.value?.checkin_enabled ?? (base > 0 || (hasStreakBonus && hasRuleNumber(max) && max > 0))
+  if (loyaltyRules.value?.enabled === false || !checkInEnabled) {
     return t(
       'resourcesMembershipLevers.points.checkinDisabled',
       'Daily check-in points are not enabled',
     )
   }
 
-  const parts = [
-    translateWithFallback(
+  const parts: string[] = []
+  if (base > 0) {
+    parts.push(translateWithFallback(
       'resourcesMembershipLevers.points.checkinBaseRule',
       { base: formatPoints(base) },
       `${formatPoints(base)} per check-in`,
-    ),
-  ]
-  const max = props.loyaltyRules?.checkin_max_points
-  const bonus = props.loyaltyRules?.checkin_streak_bonus_points
-  const interval = props.loyaltyRules?.checkin_streak_interval_days
+    ))
+  }
 
   if (hasRuleNumber(max) && max > base) {
     parts.push(translateWithFallback(
@@ -172,7 +166,7 @@ const checkInRuleDescription = computed(() => {
     ))
   }
 
-  if (hasRuleNumber(bonus) && hasRuleNumber(interval) && bonus > 0 && interval > 0) {
+  if (hasStreakBonus && (!hasRuleNumber(max) || max > base)) {
     parts.push(translateWithFallback(
       'resourcesMembershipLevers.points.checkinStreakRule',
       { bonus: formatPoints(bonus), interval: formatRuleNumber(interval) },

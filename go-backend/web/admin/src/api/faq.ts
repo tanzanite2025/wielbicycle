@@ -35,7 +35,7 @@ export const faqAdminApi = {
 
   async listFAQGroups(params: APIParams = {}) {
     const endpoint = '/api/admin/faqs/grouped'
-    const payload = readObjectPayload(await axios.get(endpoint, { params }), endpoint)
+    const payload = readObjectPayload(await axios.get(endpoint, { params, suppressGlobalErrorToast: true }), endpoint)
     requireApiArrayField(payload, 'pages', endpoint)
     requireApiNumberField(payload, 'total', endpoint)
     return payload
@@ -43,27 +43,27 @@ export const faqAdminApi = {
 
   async getFAQ(id: APIID) {
     const endpoint = `/api/admin/faqs/${id}`
-    return requireApiObjectField(readObjectPayload(await axios.get(endpoint), endpoint), 'faq', endpoint)
+    return requireApiObjectField(readObjectPayload(await axios.get(endpoint, { suppressGlobalErrorToast: true }), endpoint), 'faq', endpoint)
   },
 
   async createFAQ(payload: APIPayload) {
     const endpoint = '/api/admin/faqs'
-    return requireApiObjectField(readObjectPayload(await axios.post(endpoint, payload), endpoint), 'faq', endpoint)
+    return requireApiObjectField(readObjectPayload(await axios.post(endpoint, payload, { suppressGlobalErrorToast: true }), endpoint), 'faq', endpoint)
   },
 
   async updateFAQ(id: APIID, payload: APIPayload) {
     const endpoint = `/api/admin/faqs/${id}`
-    return requireApiObjectField(readObjectPayload(await axios.put(endpoint, payload), endpoint), 'faq', endpoint)
+    return requireApiObjectField(readObjectPayload(await axios.put(endpoint, payload, { suppressGlobalErrorToast: true }), endpoint), 'faq', endpoint)
   },
 
   async deleteFAQ(id: APIID) {
     const endpoint = `/api/admin/faqs/${id}`
-    return requireApiAcknowledgement(await axios.delete(endpoint), endpoint)
+    return requireApiAcknowledgement(await axios.delete(endpoint, { suppressGlobalErrorToast: true }), endpoint)
   },
 
   async deleteFAQs(ids: APIID[]) {
     const endpoint = '/api/admin/faqs/batch-delete'
-    const result = readObjectPayload(await axios.post(endpoint, { faq_ids: ids }), endpoint)
+    const result = readObjectPayload(await axios.post(endpoint, { faq_ids: ids }, { suppressGlobalErrorToast: true }), endpoint)
     requireApiNumberField(result, 'deleted', endpoint)
     requireApiNumberField(result, 'total', endpoint)
     return result
@@ -71,19 +71,19 @@ export const faqAdminApi = {
 
   async listStructure(locale: string) {
     const endpoint = '/api/admin/faqs/structure'
-    const payload = readObjectPayload(await axios.get(endpoint, { params: { locale } }), endpoint)
+    const payload = readObjectPayload(await axios.get(endpoint, { params: { locale }, suppressGlobalErrorToast: true }), endpoint)
     requireApiArrayField(payload, 'pages', endpoint)
     return payload
   },
 
   async updatePage(pageID: APIID, payload: APIPayload) {
     const endpoint = `/api/admin/faqs/pages/${pageID}`
-    return requireApiObjectField(readObjectPayload(await axios.put(endpoint, payload), endpoint), 'page', endpoint)
+    return requireApiObjectField(readObjectPayload(await axios.put(endpoint, payload, { suppressGlobalErrorToast: true }), endpoint), 'page', endpoint)
   },
 
   async syncRoutes() {
     const endpoint = '/api/admin/faqs/routes/sync'
-    return readObjectPayload(await axios.post(endpoint), endpoint)
+    return readObjectPayload(await axios.post(endpoint, undefined, { suppressGlobalErrorToast: true }), endpoint)
   },
 }
 

@@ -122,11 +122,12 @@ func (h *Handler) GetLoyaltyInfo(c *gin.Context) {
 }
 
 func (h *Handler) ListMemberLevels(c *gin.Context) {
-	levels, err := h.marketingService.ListMemberLevels()
+	levels, err := h.marketingService.ListConfiguredMemberLevels()
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
+	c.Header("Cache-Control", "no-store")
 	c.JSON(http.StatusOK, levels)
 }
 
@@ -156,8 +157,11 @@ func (h *Handler) GetLoyaltyRules(c *gin.Context) {
 		return
 	}
 
+	c.Header("Cache-Control", "no-store")
 	c.JSON(http.StatusOK, gin.H{
 		"version":                                config.Version,
+		"enabled":                                config.Enabled,
+		"checkin_enabled":                        config.DailyCheckInRewardsEnabled(),
 		"currency":                               service.LoyaltyPointsBaseCurrency,
 		"points_base_currency":                   service.LoyaltyPointsBaseCurrency,
 		"purchase_earn_points_per_currency_unit": config.PurchaseEarnPointsPerUnit,

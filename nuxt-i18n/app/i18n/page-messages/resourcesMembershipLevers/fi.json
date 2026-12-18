@@ -1,10 +1,11 @@
 {
   "title": "Jäsentasot ja pistesäännöt",
-  "intro": "Tarkista jäsentasot, alennustasot, ansaintasäännöt, lunastusprosentit, suosittelupalkinnot ja sisäänkirjautumissäännöt.",
+  "intro": "Katso jäsentasot, alennukset ja pisteet, joita kertyy valmistuneista tilauksista ja päivittäisistä kirjautumisista.",
   "seoTitle": "Jäsentasot ja pistesäännöt",
-  "seoDescription": "Tarkista jäsenyystasot, pisteiden keruusäännöt, lunastusprosentit, suosittelupalkinnot ja päivittäiset sisäänkirjautumispalkinnot.",
+  "seoDescription": "Katso jäsentasot, pisteiden ansaintasäännöt ja päivittäiset kirjautumispalkinnot.",
   "feedbackTitle": "Jaa palautetta jäsentasoista ja pisteistä",
-  "feedbackSubtitle": "Kerro meille, ovatko tason säännöt, ansaintasäännöt, lunastus, suosittelupalkkiot tai sisäänkirjautumistiedot selkeät.",
+  "feedbackSubtitle": "Kerro meille, ovatko jäsentasot, alennukset ja pistesäännöt selkeitä.",
+  "configurationUnavailable": "Jäsenasetukset eivät ole tilapäisesti saatavilla.",
   "levels": {
     "title": "Jäsentasot",
     "header": {

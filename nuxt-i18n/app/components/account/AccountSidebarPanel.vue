@@ -5,15 +5,16 @@
         <p class="account-sidebar__kicker">
           {{ t('accountSidebar.kicker', 'Account Hub') }}
         </p>
-        <h2>
-          {{ isAuthenticated ? displayName : t('accountSidebar.guestTitle', 'Sign in to continue') }}
-        </h2>
+        <div class="account-sidebar__hero-title-row">
+          <h2>
+            {{ isAuthenticated ? displayName : t('accountSidebar.guestTitle', 'Sign in to continue') }}
+          </h2>
+          <button v-if="isAuthenticated" type="button" class="account-sidebar__logout" @click="logout">
+            <Icon name="lucide:log-out" />
+            {{ t('user.logout', 'Logout') }}
+          </button>
+        </div>
       </div>
-
-      <button v-if="isAuthenticated" type="button" class="account-sidebar__logout" @click="logout">
-        <Icon name="lucide:log-out" />
-        {{ t('user.logout', 'Logout') }}
-      </button>
     </header>
 
     <AccountLoginPrompt
@@ -23,21 +24,6 @@
     />
 
     <template v-else>
-      <div class="account-sidebar__stats" :aria-label="t('accountSidebar.summary.ariaLabel', 'Account summary')">
-        <div>
-          <span>{{ t('accountSidebar.points.unit', 'pts') }}</span>
-          <strong>{{ pointsNumber }}</strong>
-        </div>
-        <div>
-          <span>{{ t('accountSidebar.summary.saved', 'Saved') }}</span>
-          <strong>{{ wishlistCount }}</strong>
-        </div>
-        <div>
-          <span>{{ t('accountSidebar.summary.cart', 'Cart') }}</span>
-          <strong>{{ cartCount }}</strong>
-        </div>
-      </div>
-
       <nav class="account-sidebar__tabs" role="tablist" :aria-label="t('accountSidebar.tabs.ariaLabel', 'Account sections')">
         <button
           v-for="tab in tabs"
@@ -110,7 +96,6 @@ import { computed, inject, onMounted, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import AccountLoginPrompt from '~/components/account/AccountLoginPrompt.vue'
 import { useAuth } from '~/composables/useAuth'
-import { useCart } from '~/composables/useCart'
 import { ApiRequestError } from '~/composables/useApiRequest'
 import { useMembership } from '~/composables/useMembership'
 import { useWishlist } from '~/composables/useWishlist'
@@ -119,7 +104,6 @@ type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart'
 
 const { t } = useI18n()
 const auth = useAuth()
-const { cartCount } = useCart()
 const { items: wishlistItems, loadWishlist } = useWishlist()
 const {
   levelName,
@@ -148,15 +132,14 @@ watch(activeTab, (activeAccountTabId) => {
 })
 
 const tabs: Array<{ id: AccountTabId; icon: string; labelKey: string; label: string }> = [
+  { id: 'cart', icon: 'lucide:shopping-cart', labelKey: 'accountSidebar.tabs.cart', label: 'Cart' },
   { id: 'points', icon: 'lucide:gem', labelKey: 'accountSidebar.tabs.points', label: 'Points' },
   { id: 'orders', icon: 'lucide:receipt-text', labelKey: 'accountSidebar.tabs.orders', label: 'Orders' },
   { id: 'wishlist', icon: 'lucide:heart', labelKey: 'accountSidebar.tabs.wishlist', label: 'Wishlist' },
-  { id: 'cart', icon: 'lucide:shopping-cart', labelKey: 'accountSidebar.tabs.cart', label: 'Cart' },
 ]
 
 const isAuthenticated = computed(() => auth.isAuthenticated.value)
 const pointsNumber = computed(() => Number(points.value || 0))
-const wishlistCount = computed(() => wishlistItems.value.length)
 const membershipLoading = computed(() => tierConfigsLoading.value || auth.loading.value)
 
 const displayName = computed(() => {
@@ -258,7 +241,14 @@ watch(
 }
 
 .account-sidebar__hero-main {
+  width: 100%;
   min-width: 0;
+}
+
+.account-sidebar__hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .account-sidebar__kicker {
@@ -271,6 +261,8 @@ watch(
 }
 
 .account-sidebar__hero h2 {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   overflow: hidden;
   color: var(--tz-text-primary);
@@ -278,6 +270,7 @@ watch(
   font-weight: 900;
   line-height: 1.08;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .account-sidebar__hero p:last-child {
@@ -300,6 +293,7 @@ watch(
   padding: 0 0.7rem;
   font-size: var(--tz-type-micro-label);
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .account-sidebar__logout :deep(svg) {
@@ -307,43 +301,10 @@ watch(
   height: 0.86rem;
 }
 
-.account-sidebar__stats {
-  display: grid;
-  flex: 0 0 auto;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.account-sidebar__stats div {
-  min-height: 4.1rem;
-  border-radius: 1.05rem;
-  border: 1px solid var(--tz-border-subtle);
-  background: var(--tz-input-surface);
-  padding: 0.75rem;
-}
-
-.account-sidebar__stats span,
-.account-sidebar__stats strong {
-  display: block;
-}
-
-.account-sidebar__stats span {
-  color: var(--tz-text-muted);
-  font-size: var(--tz-type-micro-label);
-  font-weight: 750;
-}
-
-.account-sidebar__stats strong {
-  margin-top: 0.35rem;
-  color: var(--tz-text-primary);
-  font-size: 1.15rem;
-  font-weight: 900;
-}
-
 .account-sidebar__tabs {
   display: grid;
   flex: 0 0 auto;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.42rem;
   border-radius: 1.25rem;
   border: 1px solid var(--tz-border-subtle);
@@ -416,7 +377,6 @@ watch(
 
   .account-sidebar__tabs {
     display: flex;
-    grid-template-columns: none;
     justify-content: flex-start;
     overflow-x: auto;
     scrollbar-width: none;

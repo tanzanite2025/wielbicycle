@@ -3,8 +3,6 @@ package repository
 import (
 	"commerce-platform/internal/domain/loyalty"
 	"time"
-
-	"gorm.io/gorm"
 )
 
 // CreateCheckIn 创建签到记录
@@ -25,19 +23,29 @@ func (r *LoyaltyRepository) FindCheckInByUserAndDate(userID uint, date time.Time
 	return &checkIn, nil
 }
 
-// GetUserCheckInStreak 获取用户连续签到天数
-func (r *LoyaltyRepository) GetUserCheckInStreak(userID uint) (int, error) {
-	var checkIn loyalty.CheckIn
-	err := r.db.Where("user_id = ? AND is_canonical = ?", userID, true).
-		Order("check_in_date DESC").
-		First(&checkIn).Error
+func (r *LoyaltyRepository) FindConsecutiveCheckInDaysBeforeDate(userID uint, date time.Time) (int, error) {
+	dates, err := r.db.Model(&loyalty.CheckIn{}).Select("check_in_date").
+		Where("user_id = ? AND is_canonical = ? AND check_in_date < ?", userID, true, date.Format("2006-01-02")).
+		Order("check_in_date DESC").Rows()
 	if err != nil {
-		if err == gorm.ErrRecordNotFound {
-			return 0, nil
-		}
 		return 0, err
 	}
-	return checkIn.ConsecutiveDays, nil
+	defer dates.Close()
+
+	consecutiveDays := 0
+	expectedDate := date.AddDate(0, 0, -1)
+	for dates.Next() {
+		var checkInDate string
+		if err := dates.Scan(&checkInDate); err != nil {
+			return 0, err
+		}
+		if checkInDate != expectedDate.Format("2006-01-02") {
+			break
+		}
+		consecutiveDays++
+		expectedDate = expectedDate.AddDate(0, 0, -1)
+	}
+	return consecutiveDays, dates.Err()
 }
 
 // FindCheckInsByUserID 查找用户的签到记录

@@ -1,3 +1,4 @@
+import { translateAdmin } from '@/i18n'
 import type {
   VisualShowcaseAdministrationImageUploadResponse,
   VisualShowcaseAdministrationItemApiRecord,
@@ -11,7 +12,7 @@ import {
   HOME_MAIN_PRODUCT_CATEGORIES_REQUIRED_ITEM_COUNT,
 } from '@/modules/visual-showcase/visualShowcaseTypes'
 
-const homeHeroFallbackLabels = [
+const homeHeroEnglishFallbackLabels = [
   ['Factory-direct engineering', 'Engineering decisions made close to production.', 'Factory meeting and wheelset engineering discussion'],
   ['Carbon layup workshop', 'Controlled preparation for consistent carbon wheel parts.', 'Carbon layup workshop for wheelset production'],
   ['Hub and spoke options', 'Compare the component choices behind a complete wheelset.', 'Hub and spoke parts for carbon wheelsets'],
@@ -21,6 +22,18 @@ const homeHeroFallbackLabels = [
   ['CNC machining', 'Accurate drilling supports clean assembly and reliable tension.', 'CNC machining for carbon wheel components'],
   ['Wheel building and tension', 'Assembly and spoke tension are checked by the wheel builder.', 'Wheel building and spoke tension check'],
   ['Carbon prepreg preparation', 'Material preparation is part of the finished wheelset story.', 'Carbon prepreg preparation workshop'],
+] as const
+
+const homeHeroChineseFallbackLabels = [
+  ['工厂直供的工程设计', '工程设计紧贴实际生产。', '工厂会议与轮组工程设计讨论'],
+  ['碳纤维铺层车间', '严格控制准备工序，保持碳纤维轮组零部件的一致性。', '轮组生产中的碳纤维铺层车间'],
+  ['花鼓与辐条选配', '了解整组车轮可使用的不同零部件。', '碳纤维轮组使用的花鼓和辐条零件'],
+  ['碳纤维轮圈成品', '近距离查看轮圈成品的表面和质感。', '碳纤维轮圈成品细节'],
+  ['出厂检验', '每组车轮在包装前都要经过最终检查。', '轮组检查和包装过程'],
+  ['轮圈结构选项', '有钩和无钩轮圈适合不同的骑行需求。', '碳纤维轮圈结构选项'],
+  ['数控加工', '精确钻孔有助于顺利装配并保持可靠的辐条张力。', '碳纤维轮组零部件的数控加工'],
+  ['编轮与张力检查', '编轮师负责检查装配和辐条张力。', '轮组装配和辐条张力检查'],
+  ['碳纤维预浸料准备', '材料准备是轮组生产的一环。', '碳纤维预浸料准备车间'],
 ] as const
 
 const toInteger = (value: unknown, fallback: number): number => {
@@ -52,23 +65,14 @@ const fallbackForIndex = (
   ? labels[index % labels.length]
   : ['', '', '']
 
-const hasValidAspectRatio = (
-  width: number,
-  height: number,
-  ratioWidth: number,
-  ratioHeight: number,
-): boolean => (
-  width > 0 && height > 0 && ratioWidth > 0 && ratioHeight > 0 && width * ratioHeight === height * ratioWidth
-)
-
 const imageURLFromSource = (source: VisualShowcaseAdministrationItemApiRecord): string => (
   text(source.image_url || source.thumbnail_url)
 )
 
 const createVisualShowcaseAdministrationItemFormState = (
   index: number,
-  source: VisualShowcaseAdministrationItemApiRecord = {},
-  labels: readonly (readonly [string, string, string])[] = homeHeroFallbackLabels,
+  source: VisualShowcaseAdministrationItemApiRecord,
+  labels: readonly (readonly [string, string, string])[],
   clientIdPrefix = 'home-hero-visual-showcase-item',
   defaultWidth = 900,
   defaultHeight = 1200,
@@ -86,7 +90,7 @@ const createVisualShowcaseAdministrationItemFormState = (
     thumbnail_url: thumbnailURL || imageURL,
     storage_key: text(source.storage_key),
     title: text(source.title) || fallbackTitle,
-    caption: text(source.caption) || fallbackCaption,
+    caption: text(source.caption ?? fallbackCaption),
     alt_text: text(source.alt_text) || fallbackAltText,
     desktop_order: positiveInteger(source.desktop_order, index + 1),
     mobile_pair_index: mobilePairIndex(source.mobile_pair_index, Math.floor(index / 2)),
@@ -102,10 +106,11 @@ const createVisualShowcaseAdministrationItemFormState = (
 export const createVisualShowcaseHomeHeroAdministrationItemFormState = (
   index: number,
   source: VisualShowcaseAdministrationItemApiRecord = {},
+  contentLocale = 'en',
 ): VisualShowcaseAdministrationItemFormState => createVisualShowcaseAdministrationItemFormState(
   index,
   source,
-  homeHeroFallbackLabels,
+  contentLocale === 'zh_cn' ? homeHeroChineseFallbackLabels : homeHeroEnglishFallbackLabels,
   'home-hero-visual-showcase-item',
   HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
   HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
@@ -154,16 +159,17 @@ const rowsFromApiItems = (
 
 export const visualShowcaseHomeHeroAdministrationRowsFromApiItems = (
   items: VisualShowcaseAdministrationItemApiRecord[] = [],
+  contentLocale = 'en',
 ): VisualShowcaseAdministrationItemFormState[] => {
   const rows = Array.from(
     { length: HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT },
-    (_, index) => createVisualShowcaseHomeHeroAdministrationItemFormState(index),
+    (_, index) => createVisualShowcaseHomeHeroAdministrationItemFormState(index, undefined, contentLocale),
   )
 
   items.forEach((item, apiIndex) => {
     const desktopOrder = positiveInteger(item.desktop_order, apiIndex + 1)
     if (desktopOrder > HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT) return
-    rows[desktopOrder - 1] = createVisualShowcaseHomeHeroAdministrationItemFormState(desktopOrder - 1, item)
+    rows[desktopOrder - 1] = createVisualShowcaseHomeHeroAdministrationItemFormState(desktopOrder - 1, item, contentLocale)
   })
 
   return rows
@@ -232,38 +238,6 @@ export const visualShowcaseHomeMainProductCategoriesAdministrationSavePayloadFro
   }
 }
 
-const visualShowcaseAdministrationValidationMessage = (
-  rows: VisualShowcaseAdministrationItemFormState[],
-  requiredItemCount: number,
-  sectionLabel: string,
-  ratioWidth: number,
-  ratioHeight: number,
-  ratioLabel: string,
-  exactWidth?: number,
-  exactHeight?: number,
-  allowUnconfiguredRows = false,
-): string => {
-  if (!allowUnconfiguredRows && rows.length !== requiredItemCount) {
-    return `${sectionLabel}必须配置 ${requiredItemCount} 张图片`
-  }
-
-  for (const [index, row] of rows.entries()) {
-    const label = `第 ${index + 1} 张`
-    const imageURL = text(row.image_url)
-    const storageKey = text(row.storage_key)
-    if (allowUnconfiguredRows && !imageURL && !storageKey) continue
-    if (!imageURL || !storageKey) return `${label} 需要先上传图片`
-    if (!text(row.title)) return `${label} 缺少标题`
-    if (!text(row.alt_text)) return `${label} 缺少 ALT 文本`
-    if (exactWidth && exactHeight && (row.width !== exactWidth || row.height !== exactHeight)) {
-      return `${label} 图片必须为 ${exactWidth}×${exactHeight} px，请重新上传`
-    }
-    if (!hasValidAspectRatio(row.width, row.height, ratioWidth, ratioHeight)) return `${label} 图片必须为 ${ratioLabel} 比例，请重新上传`
-  }
-
-  return ''
-}
-
 const isValidHomeMainProductTargetURL = (value: string): boolean => {
   try {
     const target = new URL(text(value), 'https://home-main-products.invalid')
@@ -283,17 +257,23 @@ const isValidHomeMainProductTargetURL = (value: string): boolean => {
 
 export const visualShowcaseHomeHeroAdministrationValidationMessage = (
   rows: VisualShowcaseAdministrationItemFormState[],
-): string => visualShowcaseAdministrationValidationMessage(
-  rows,
-  HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT,
-  '',
-  1,
-  1,
-  '1:1',
-  HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
-  HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
-  true,
-)
+): string => {
+  const dimension = HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION
+  for (const [index, row] of rows.entries()) {
+    const imageURL = text(row.image_url)
+    const storageKey = text(row.storage_key)
+    if (!imageURL && !storageKey) continue
+
+    const position = positiveInteger(row.desktop_order, index + 1)
+    if (!imageURL || !storageKey) return translateAdmin('visualShowcase.validation.imageRequired', { position })
+    if (!text(row.title)) return translateAdmin('visualShowcase.validation.titleRequired', { position })
+    if (!text(row.alt_text)) return translateAdmin('visualShowcase.validation.altTextRequired', { position })
+    if (row.width !== dimension || row.height !== dimension) {
+      return translateAdmin('visualShowcase.validation.imageDimensions', { position, dimension })
+    }
+  }
+  return ''
+}
 
 export const visualShowcaseHomeMainProductCategoryAdministrationItemValidationMessage = (
   row: VisualShowcaseAdministrationItemFormState,
@@ -309,15 +289,17 @@ export const visualShowcaseHomeMainProductCategoryAdministrationItemValidationMe
   return ''
 }
 
-const titleBaseFromUpload = (upload: VisualShowcaseAdministrationImageUploadResponse): string => (
-  text(upload.original_filename || upload.filename).replace(/\.[^.]+$/, '') || 'Visual Showcase Image'
+const visualShowcaseTitleFromUpload = (upload: VisualShowcaseAdministrationImageUploadResponse, contentLocale: string): string => (
+  text(upload.original_filename || upload.filename).replace(/\.[^.]+$/, '')
+  || (contentLocale === 'zh_cn' ? '首页展示图' : 'Visual Showcase Image')
 )
 
 export const applyVisualShowcaseUploadToFormState = (
   row: VisualShowcaseAdministrationItemFormState,
   upload: VisualShowcaseAdministrationImageUploadResponse,
+  contentLocale = 'en',
 ): VisualShowcaseAdministrationItemFormState => {
-  const fallbackTitle = titleBaseFromUpload(upload)
+  const fallbackTitle = visualShowcaseTitleFromUpload(upload, contentLocale)
   return {
     ...row,
     image_url: text(upload.image_url) || row.image_url,

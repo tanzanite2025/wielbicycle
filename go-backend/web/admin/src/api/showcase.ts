@@ -62,6 +62,7 @@ export const showcaseApi = {
         page: params.page,
         page_size: params.page_size,
       },
+      suppressGlobalErrorToast: true,
     })
     const body = requireApiObject(readApiBody(response, endpoint), endpoint, 'response body')
     const payload = requireApiObject(unwrapApiPayload(response, endpoint), endpoint, 'response payload')
@@ -76,12 +77,12 @@ export const showcaseApi = {
 
   async approve(id: number): Promise<void> {
     const endpoint = `/api/admin/showcase/${id}/approve`
-    requireApiAcknowledgement(await axios.put(endpoint), endpoint)
+    requireApiAcknowledgement(await axios.put(endpoint, undefined, { suppressGlobalErrorToast: true }), endpoint)
   },
 
   async reject(id: number, reason: string): Promise<void> {
     const endpoint = `/api/admin/showcase/${id}/reject`
-    requireApiAcknowledgement(await axios.put(endpoint, { reason }), endpoint)
+    requireApiAcknowledgement(await axios.put(endpoint, { reason }, { suppressGlobalErrorToast: true }), endpoint)
   },
 }
 

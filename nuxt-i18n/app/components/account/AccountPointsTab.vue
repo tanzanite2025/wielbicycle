@@ -32,7 +32,7 @@
       <div class="points-check-in__copy">
         <span>{{ t('accountSidebar.points.checkIn.title', 'Daily check-in') }}</span>
         <p v-if="checkInStatus === 'success'">
-          {{ t('accountSidebar.points.checkIn.success', 'You earned {points} points', { points: checkInReward }) }}
+          {{ t('accountSidebar.points.checkIn.success', { points: checkInReward }) }}
         </p>
         <p v-else-if="checkInStatus === 'already'">
           {{ t('accountSidebar.points.checkIn.alreadyCheckedIn', 'You have already checked in today.') }}
@@ -78,7 +78,7 @@ const props = withDefaults(defineProps<{
   points?: number | string
   tierInfo?: { pct?: number }
   levelDiscounts?: {
-    discountRate?: number
+    discountRate?: string | null
   }
   loading?: boolean
   checkInLoading?: boolean
@@ -111,12 +111,7 @@ const checkInButtonLabel = computed(() => {
   }
   return t('accountSidebar.points.checkIn.button', 'Check in today')
 })
-const formatBenefitNumber = (value: number) => {
-  const numericValue = Number(value)
-  if (!Number.isFinite(numericValue)) return '0'
-  return Number.isInteger(numericValue) ? String(numericValue) : numericValue.toFixed(2).replace(/\.?0+$/, '')
-}
-const discountText = computed(() => `${formatBenefitNumber(Number(props.levelDiscounts?.discountRate ?? 0))}%`)
+const discountText = computed(() => props.levelDiscounts?.discountRate ? `${props.levelDiscounts.discountRate}%` : '—')
 </script>
 
 <style scoped>

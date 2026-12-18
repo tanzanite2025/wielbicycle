@@ -608,6 +608,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '博客内容', permission: 'content:view' }
       },
       {
+        path: 'content/downloads',
+        name: 'ContentDownloads',
+        component: () => import('@/views/DownloadDocuments.vue'),
+        meta: { title: '资料下载', permission: 'content:view' }
+      },
+      {
         path: 'workbench-feed',
         name: 'WorkbenchFeed',
         component: () => import('@/views/WorkbenchFeed.vue'),

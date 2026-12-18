@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"commerce-platform/internal/domain/user"
 	"commerce-platform/internal/pkg/apierror"
 	"commerce-platform/internal/pkg/honeypot"
 	"commerce-platform/internal/pkg/logger"
@@ -84,6 +85,7 @@ type RegisterRequest struct {
 type LoginRequest struct {
 	EmailOrUsername  string `json:"email_or_username" binding:"required"`
 	Password         string `json:"password" binding:"required"`
+	RememberMe       bool   `json:"remember"`
 	CorporateWebsite string `json:"corporate_website"`
 }
 
@@ -137,8 +139,7 @@ func (h *Handler) Login(c *gin.Context) {
 	}
 	h.mergeGuestCartOnLogin(c, user.ID)
 
-	securecookie.SetAuthToken(c, token, 3600*24*7, h.cookieOptions)
-	if _, err := securecookie.SetCSRFToken(c, 3600*24*7, h.cookieOptions); err != nil {
+	if err := h.setStorefrontAuthSessionCookies(c, user, token, req.RememberMe); err != nil {
 		apierror.RespondInternalError(c, errors.New("failed to generate CSRF token"))
 		return
 	}
@@ -163,8 +164,7 @@ func (h *Handler) GoogleLogin(c *gin.Context) {
 	}
 	h.mergeGuestCartOnLogin(c, user.ID)
 
-	securecookie.SetAuthToken(c, token, 3600*24*7, h.cookieOptions)
-	if _, err := securecookie.SetCSRFToken(c, 3600*24*7, h.cookieOptions); err != nil {
+	if err := h.setStorefrontAuthSessionCookies(c, user, token, true); err != nil {
 		apierror.RespondInternalError(c, errors.New("failed to generate CSRF token"))
 		return
 	}
@@ -172,6 +172,58 @@ func (h *Handler) GoogleLogin(c *gin.Context) {
 	response.Success(c, gin.H{
 		"user": user.ToResponse(),
 	})
+}
+
+func (h *Handler) setStorefrontAuthSessionCookies(c *gin.Context, user *user.User, authToken string, rememberMe bool) error {
+	refreshToken, err := h.authService.GenerateRefreshTokenWithRememberPreference(user, rememberMe)
+	if err != nil {
+		return err
+	}
+
+	authMaxAge := 0
+	refreshMaxAge := 0
+	if rememberMe {
+		authMaxAge = h.authService.AccessTokenMaxAgeSeconds()
+		refreshMaxAge = h.authService.RefreshTokenMaxAgeSeconds()
+	}
+
+	return securecookie.SetAuthSessionCookies(c, authToken, refreshToken, authMaxAge, refreshMaxAge, h.cookieOptions)
+}
+
+func (h *Handler) RefreshToken(c *gin.Context) {
+	refreshToken, err := c.Cookie(h.cookieOptions.Names.RefreshToken)
+	if err != nil || refreshToken == "" {
+		securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
+		apierror.RespondUnauthorized(c)
+		return
+	}
+
+	claims, err := h.authService.ValidateRefreshToken(refreshToken)
+	if err != nil {
+		securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
+		apierror.RespondUnauthorized(c)
+		return
+	}
+
+	user, err := h.authService.GetUserByID(claims.UserID)
+	if err != nil {
+		securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
+		apierror.RespondUnauthorized(c)
+		return
+	}
+
+	authToken, err := h.authService.GenerateToken(user)
+	if err != nil {
+		apierror.RespondInternalError(c, errors.New("failed to generate authentication token"))
+		return
+	}
+
+	if err := h.setStorefrontAuthSessionCookies(c, user, authToken, claims.RememberMe); err != nil {
+		apierror.RespondInternalError(c, errors.New("failed to refresh authentication cookies"))
+		return
+	}
+
+	response.SuccessWithMessage(c, "Token refreshed successfully", nil)
 }
 
 func (h *Handler) GetProfile(c *gin.Context) {
@@ -193,7 +245,6 @@ func (h *Handler) GetProfile(c *gin.Context) {
 // Logout 用户登出
 func (h *Handler) Logout(c *gin.Context) {
 	// JWT是无状态的，客户端删除token即可
-	securecookie.ClearAuthToken(c, h.cookieOptions)
-	securecookie.ClearCSRFToken(c, h.cookieOptions)
+	securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
 	response.SuccessWithMessage(c, "Logged out successfully", nil)
 }

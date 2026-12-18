@@ -1,14 +1,14 @@
 <template>
   <div class="flex h-full min-h-0 flex-col gap-3 overflow-hidden">
-    <AdminPageHeader class="shrink-0" title="FAQ 管理" description="维护常见问题、页面归属、发布状态和展示顺序">
+    <AdminPageHeader class="shrink-0" :title="t('nav.content-faqs')" :description="t('faqAdmin.description')">
       <template #actions>
         <Button v-if="hasPermission('faq:edit')" variant="outline" :disabled="structureLoading" @click="syncStorefrontRoutes">
           <RefreshCw class="size-4" :class="{ 'animate-spin': structureLoading }" />
-          同步前台路由
+          {{ t('faqAdmin.syncRoutes') }}
         </Button>
         <Button v-if="hasPermission('faq:create')" @click="showCreateDialog">
           <Plus class="size-4" />
-          添加 FAQ
+          {{ t('faqAdmin.addFaq') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -84,6 +84,7 @@
       :title="confirmation.title"
       :description="confirmation.description"
       :confirm-label="confirmation.confirmLabel"
+      :cancel-label="t('common.cancel')"
       destructive
       @confirm="executeConfirmedAction"
     />
@@ -91,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateAdmin as t } from '@/i18n'
 import { Plus, RefreshCw } from '@lucide/vue'
 import type { FAQStructurePage } from '@/lib/faqAdminPresentation'
 import AdminConfirmDialog from '@/components/admin/AdminConfirmDialog.vue'

@@ -7,6 +7,7 @@ import {
   Cloud,
   Coins,
   FileSearch,
+  FileDown,
   FileText,
   FileVideo,
   Fingerprint,
@@ -388,6 +389,7 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     icon: FileText,
     children: [
       { id: 'content-blog', path: '/content/blog', routeName: 'ContentBlog', label: '博客内容', permission: 'content:view' },
+      { id: 'content-downloads', path: '/content/downloads', routeName: 'ContentDownloads', label: '资料下载', icon: FileDown, permission: 'content:view' },
       { id: 'content-workbench-feed', path: '/workbench-feed', routeName: 'WorkbenchFeed', label: '车间手记', icon: ClipboardList, permission: 'workbench_feed:view' },
       { id: 'content-brand-gallery', path: '/content/brand-gallery', routeName: 'ContentBrandGallery', label: '品牌图库', permission: 'gallery:view' },
       { id: 'content-showcase', path: '/content/showcase', routeName: 'ContentShowcase', label: '买家秀审批', permission: 'gallery:view' },

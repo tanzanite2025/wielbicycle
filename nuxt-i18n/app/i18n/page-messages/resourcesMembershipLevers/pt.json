@@ -1,10 +1,11 @@
 {
   "title": "Níveis de associação e regras de pontuação",
-  "intro": "Revise os níveis de membros, níveis de desconto, regras de ganhos, taxas de resgate, recompensas por indicação e regras de check-in.",
+  "intro": "Consulte os níveis de associação, os descontos e os pontos obtidos por pedidos concluídos e check-ins diários.",
   "seoTitle": "Níveis de associação e regras de pontos",
-  "seoDescription": "Revise os níveis de associação, regras de ganho de pontos, taxas de resgate, recompensas por indicação e recompensas de check-in diário.",
+  "seoDescription": "Consulte os níveis de associação, as regras para ganhar pontos e as recompensas de check-in diário.",
   "feedbackTitle": "Compartilhe seus comentários sobre níveis e pontos de associação",
-  "feedbackSubtitle": "Diga-nos se as regras de nível, regras de ganho, resgate, recompensas por indicação ou detalhes de check-in estão claras.",
+  "feedbackSubtitle": "Diga-nos se os níveis de associação, os descontos e as regras de pontos estão claros.",
+  "configurationUnavailable": "As configurações de adesão estão temporariamente indisponíveis.",
   "levels": {
     "title": "Níveis de adesão",
     "header": {

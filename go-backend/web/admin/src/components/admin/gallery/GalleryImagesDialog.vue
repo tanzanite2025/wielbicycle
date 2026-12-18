@@ -2,16 +2,16 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent size="xl" mobile-height="available" class="max-h-[92dvh] overflow-y-auto p-0" @open-auto-focus.prevent>
       <DialogHeader class="border-b px-5 py-4 pr-12">
-        <DialogTitle>{{ currentGallery ? galleryTitle(currentGallery) : '图库图片' }}</DialogTitle>
-        <DialogDescription>查看和维护图库内图片、缩略图、标签及展示顺序。</DialogDescription>
+        <DialogTitle>{{ currentGallery ? galleryTitle(currentGallery) : t('galleryAdmin.images.title') }}</DialogTitle>
+        <DialogDescription>{{ t('galleryAdmin.images.description') }}</DialogDescription>
       </DialogHeader>
 
       <div class="space-y-4 px-5 py-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[14px] text-muted-foreground">共 {{ images.length }} 张图片</span>
+          <span class="text-[14px] text-muted-foreground">{{ t('galleryAdmin.images.imageCount', { count: images.length }) }}</span>
           <Button v-if="canCreate" size="sm" @click="emit('create')">
             <Plus class="size-3.5" />
-            添加图片
+            {{ t('galleryAdmin.editor.addImage') }}
           </Button>
         </div>
 
@@ -45,6 +45,9 @@ import type {
   GallerySelectionState,
   GalleryTitleResolver
 } from '@/modules/gallery/galleryTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   open?: boolean

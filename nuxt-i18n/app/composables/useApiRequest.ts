@@ -1,4 +1,4 @@
-import { useRuntimeConfig } from 'nuxt/app'
+import { useNuxtApp, useRuntimeConfig } from 'nuxt/app'
 import { attachDeviceFingerprintHeader } from '~/utils/deviceFingerprint'
 
 export type MaybeJson = Record<string, unknown> | string | null
@@ -33,8 +33,20 @@ export class ApiRequestError extends Error {
 const defaultCredentials: RequestCredentials = 'include'
 const csrfCookieName = 'storefront_csrf_token'
 const csrfHeaderName = 'X-CSRF-Token'
+const storefrontRefreshRequests = new WeakMap<object, Promise<boolean>>()
 
 const isUnsafeMethod = (method?: string) => !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes((method || 'GET').toUpperCase())
+
+const isStorefrontAuthEndpoint = (path: string) => /\/auth\/(login|register|google-login|refresh|logout)(?:[?#]|$)/.test(path)
+
+const canRetryAfterSessionRefresh = (body: BodyInit | null | undefined) => {
+  if (body === undefined || body === null || typeof body === 'string') return true
+  if (typeof URLSearchParams !== 'undefined' && body instanceof URLSearchParams) return true
+  if (typeof FormData !== 'undefined' && body instanceof FormData) return true
+  if (typeof Blob !== 'undefined' && body instanceof Blob) return true
+  if (body instanceof ArrayBuffer || ArrayBuffer.isView(body)) return true
+  return false
+}
 
 const readCookie = (name: string) => {
   if (typeof document === 'undefined') {
@@ -264,6 +276,7 @@ const extractDetails = (payload: MaybeJson) => {
 }
 
 export function useApiRequest() {
+  const nuxtApp = useNuxtApp()
   const config = useRuntimeConfig()
   const { baseURL, requestBaseURL } = resolveApiBases(config)
   const requestSigningKey = (config.public as { requestSigningKey?: string })?.requestSigningKey || ''
@@ -292,7 +305,26 @@ export function useApiRequest() {
       headers: requestHeaders,
     }
 
-    const response = await fetch(requestURL, finalInit)
+    let response = await fetch(requestURL, finalInit)
+    if (
+      response.status === 401 &&
+      finalInit.credentials !== 'omit' &&
+      import.meta.client &&
+      readCookie(csrfCookieName) &&
+      !isStorefrontAuthEndpoint(requestPath) &&
+      canRetryAfterSessionRefresh(fetchInit.body)
+    ) {
+      const refreshed = await refreshSession()
+      if (refreshed) {
+        if (isUnsafeMethod(fetchInit.method)) {
+          const csrfToken = readCookie(csrfCookieName)
+          if (csrfToken) requestHeaders.set(csrfHeaderName, csrfToken)
+        }
+        await signRequest(requestHeaders, (fetchInit.method || 'GET').toUpperCase(), requestBaseURL, requestPath, fetchInit.body, requestSigningKey)
+        response = await fetch(requestURL, finalInit)
+      }
+    }
+
     if (response.ok && responseType === 'blob') return await response.blob() as T
     const payload = await readResponse(response)
 
@@ -308,9 +340,30 @@ export function useApiRequest() {
     return payload as T
   }
 
+  const refreshSession = async () => {
+    if (!import.meta.client || !readCookie(csrfCookieName)) return false
+
+    const pendingRefresh = storefrontRefreshRequests.get(nuxtApp)
+    if (pendingRefresh) return pendingRefresh
+
+    const refreshRequest = request('/auth/refresh', { method: 'POST' }, 'Session refresh failed')
+      .then(() => true)
+      .catch(() => false)
+    storefrontRefreshRequests.set(nuxtApp, refreshRequest)
+
+    try {
+      return await refreshRequest
+    } finally {
+      if (storefrontRefreshRequests.get(nuxtApp) === refreshRequest) {
+        storefrontRefreshRequests.delete(nuxtApp)
+      }
+    }
+  }
+
   return {
     baseURL,
     requestBaseURL,
     request,
+    refreshSession,
   }
 }

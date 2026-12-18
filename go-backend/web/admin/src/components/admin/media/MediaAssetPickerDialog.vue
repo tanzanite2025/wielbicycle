@@ -2,8 +2,8 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent size="xl" mobile-height="available" class="grid-rows-[auto_minmax(0,1fr)] gap-0 p-0" @open-auto-focus.prevent>
       <DialogHeader class="border-b px-5 py-4 pr-12">
-        <DialogTitle>选择媒体库{{ dialogMediaTypeLabel }}</DialogTitle>
-        <DialogDescription>选择启用且可公开复用的{{ dialogMediaTypeLabel }}素材；会话附件请在对应会话中查看。</DialogDescription>
+        <DialogTitle>{{ t('mediaAssetPicker.title', { type: dialogMediaTypeLabel }) }}</DialogTitle>
+        <DialogDescription>{{ t('mediaAssetPicker.description', { type: dialogMediaTypeLabel }) }}</DialogDescription>
       </DialogHeader>
 
       <div
@@ -16,12 +16,12 @@
         <div class="flex shrink-0 flex-wrap items-center gap-3 border-b px-4 py-3">
           <div class="relative min-w-0 flex-[1_1_10rem]">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-            <Input v-model="filters.search" class="pl-8" placeholder="搜索文件名、ALT、说明或 URL" @keyup.enter="reload" />
+            <Input v-model="filters.search" class="pl-8" :placeholder="t('mediaAssetPicker.searchPlaceholder')" @keyup.enter="reload" />
           </div>
           <Button v-if="canUpload" variant="outline" size="sm" :disabled="uploading" @click="triggerUpload">
             <LoaderCircle v-if="uploading" class="size-3.5 animate-spin" />
             <UploadCloud v-else class="size-3.5" />
-            {{ uploading ? '上传中' : '本地上传' }}
+            {{ uploading ? t('mediaAssetPicker.uploading') : t('mediaAssetPicker.localUpload') }}
           </Button>
           <input
             ref="fileInput"
@@ -31,24 +31,24 @@
             :disabled="uploading"
             @change="handleLocalUpload"
           />
-          <span class="text-[14px] text-muted-foreground">仅启用素材</span>
+          <span class="text-[14px] text-muted-foreground">{{ t('mediaAssetPicker.activeAssetsOnly') }}</span>
           <Button variant="outline" size="sm" :disabled="loading" @click="reload">
             <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
-            刷新
+            {{ t('common.refresh') }}
           </Button>
         </div>
 
         <div v-if="loading" class="flex min-h-0 flex-1 items-center justify-center text-[14px] font-bold text-muted-foreground">
-          正在加载媒体库
+          {{ t('mediaAssetPicker.loading') }}
         </div>
         <div v-else-if="loadError" role="alert" class="flex min-h-0 flex-1 items-center justify-center gap-3 text-[14px] text-muted-foreground">
-          {{ loadError }}
-          <Button variant="outline" size="sm" @click="reload">重试</Button>
+          {{ t('mediaAssetPicker.loadError') }}
+          <Button variant="outline" size="sm" @click="reload">{{ t('common.retry') }}</Button>
         </div>
         <div v-else-if="assets.length === 0" class="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 text-muted-foreground">
           <Video v-if="mediaType === 'video'" class="size-8 opacity-50" />
           <ImageOff v-else class="size-8 opacity-50" />
-          <span class="text-[14px] font-bold">暂无可选{{ dialogMediaTypeLabel }}</span>
+          <span class="text-[14px] font-bold">{{ t('mediaAssetPicker.empty', { type: dialogMediaTypeLabel }) }}</span>
         </div>
         <div v-else class="grid min-h-28 flex-1 auto-rows-min grid-cols-2 gap-3 overflow-y-auto p-4 md:grid-cols-3 xl:grid-cols-5">
           <button
@@ -82,14 +82,14 @@
               </span>
             </span>
             <span class="block min-w-0 space-y-1 px-3 py-2">
-              <span class="block truncate text-[14px] font-black">{{ assetTitle(asset) }}</span>
+              <span class="block truncate text-[14px] font-black">{{ mediaAssetTitle(asset) }}</span>
               <span class="flex items-center justify-between gap-2 text-[14px] font-bold text-muted-foreground">
-                <span>{{ mediaTypeLabel(asset.media_type) }} · {{ assetDimensionLabel(asset) }}</span>
+                <span>{{ getMediaTypeLabel(asset.media_type) }} · {{ assetDimensionLabel(asset) }}</span>
                 <span>{{ formatMediaSize(asset.size) }}</span>
               </span>
               <span class="flex justify-end text-[14px] font-bold text-muted-foreground">
                 <span :class="isAssetSelected(asset) ? 'text-[var(--admin-selected)]' : ''">
-                  {{ isAssetSelected(asset) ? '已加入' : '选择' }}
+                  {{ isAssetSelected(asset) ? t('mediaAssetPicker.added') : t('mediaAssetPicker.select') }}
                 </span>
               </span>
             </span>
@@ -110,7 +110,7 @@
           v-if="canUpload && !uploading && isDropTargetActive"
           class="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-xl border-2 border-dashed border-primary bg-background/95 px-6 text-center text-sm font-semibold text-primary shadow-lg"
         >
-          松开文件，上传后自动选中
+          {{ t('mediaAssetPicker.dropToUpload') }}
         </div>
       </div>
     </DialogContent>
@@ -125,8 +125,9 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { useMediaAssetPicker } from '@/composables/media/useMediaAssetPicker'
-import { assetAccessURL, assetTitle, formatMediaDimensions, formatMediaSize, mediaTypeLabel } from '@/lib/mediaPresentation'
+import { assetAccessURL, formatMediaSize } from '@/lib/mediaPresentation'
 import type { MediaAsset } from '@/api/media'
+import { useAdminI18n } from '@/i18n'
 
 interface MediaAssetSelection {
   url: string
@@ -157,7 +158,12 @@ const emit = defineEmits<{
 }>()
 
 const mediaType = toRef(props, 'mediaType')
-const dialogMediaTypeLabel = computed(() => mediaTypeLabel(mediaType.value))
+const { locale, t } = useAdminI18n()
+const dialogMediaTypeLabel = computed(() => {
+  if (mediaType.value === 'video') return t('mediaAssetPicker.types.video')
+  if (mediaType.value === 'all') return t('mediaAssetPicker.types.all')
+  return t('mediaAssetPicker.types.image')
+})
 const {
   loading,
   loadError,
@@ -175,6 +181,12 @@ const isDropTargetActive = ref(false)
 let pickerDragDepth = 0
 
 const assetURL = (asset: MediaAsset): string => String(asset.url || asset.access_url || '').trim()
+const mediaAssetTitle = (asset: MediaAsset): string => (
+  asset.alt || asset.original_filename || asset.filename || t('mediaAssetPicker.unnamedAsset', { id: asset.id || '-' })
+)
+const getMediaTypeLabel = (type?: string | null): string => (
+  type === 'video' ? t('mediaAssetPicker.types.video') : t('mediaAssetPicker.types.image')
+)
 const isAssetSelected = (asset: MediaAsset): boolean => {
   const urls = [String(asset.url || '').trim(), String(asset.access_url || '').trim(), String(assetAccessURL(asset) || '').trim()]
     .filter(Boolean)
@@ -184,14 +196,17 @@ const isAssetSelected = (asset: MediaAsset): boolean => {
 const assetDimensionLabel = (asset: MediaAsset): string => {
   const storedWidth = Number(asset.width || 0)
   const storedHeight = Number(asset.height || 0)
-  if (storedWidth > 0 && storedHeight > 0) {
-    return formatMediaDimensions(storedWidth, storedHeight)
-  }
+  if (storedWidth > 0 && storedHeight > 0) return formatDimensions(storedWidth, storedHeight)
 
   const loaded = loadedDimensions[String(asset.id)]
   return loaded
-    ? formatMediaDimensions(loaded.width, loaded.height)
-    : '读取尺寸中'
+    ? formatDimensions(loaded.width, loaded.height)
+    : t('mediaAssetPicker.readingDimensions')
+}
+
+const formatDimensions = (width: number, height: number): string => {
+  if (width <= 0 || height <= 0) return t('mediaAssetPicker.unknownDimensions')
+  return `${width.toLocaleString(locale.value)} × ${height.toLocaleString(locale.value)} px`
 }
 
 const handleMediaLoad = (event: Event, asset: MediaAsset): void => {

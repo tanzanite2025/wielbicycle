@@ -2,19 +2,19 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedPosts.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[14px] font-medium">已选择 {{ selectedPosts.length }} 篇文章</span>
+        <span class="text-[14px] font-medium">{{ t('contentManagement.table.selectedCount', { count: selectedPosts.length }) }}</span>
         <div class="flex flex-wrap gap-2">
           <Button v-if="canEdit" size="sm" @click="emit('batch-status', 'published')">
             <Send class="size-3.5" />
-            批量发布
+            {{ t('contentManagement.table.publishSelected') }}
           </Button>
           <Button v-if="canEdit" variant="outline" size="sm" @click="emit('batch-status', 'draft')">
             <FilePenLine class="size-3.5" />
-            转为草稿
+            {{ t('contentManagement.table.draftSelected') }}
           </Button>
           <Button v-if="canDelete" variant="destructive" size="sm" @click="emit('batch-delete')">
             <Trash2 class="size-3.5" />
-            批量删除
+            {{ t('contentManagement.table.deleteSelected') }}
           </Button>
         </div>
       </div>
@@ -26,25 +26,25 @@
           <TableHead class="w-11">
             <Checkbox
               :model-value="selectionState"
-              aria-label="选择当前页文章"
+              :aria-label="t('contentManagement.table.selectCurrentPage')"
               @update:model-value="emit('toggle-all-posts', $event)"
             />
           </TableHead>
           <TableHead class="w-16">ID</TableHead>
-          <TableHead>标题</TableHead>
-          <TableHead class="w-56">Slug</TableHead>
-          <TableHead class="w-24">状态</TableHead>
-          <TableHead class="w-20">语言</TableHead>
-          <TableHead class="w-24 text-right">浏览量</TableHead>
-          <TableHead class="w-44">创建时间</TableHead>
-          <TableHead class="w-16 text-right">操作</TableHead>
+          <TableHead>{{ t('contentManagement.table.title') }}</TableHead>
+          <TableHead class="w-56">{{ t('contentManagement.table.slug') }}</TableHead>
+          <TableHead class="w-24">{{ t('contentManagement.filters.status') }}</TableHead>
+          <TableHead class="w-20">{{ t('contentManagement.filters.language') }}</TableHead>
+          <TableHead class="w-24 text-right">{{ t('contentManagement.table.views') }}</TableHead>
+          <TableHead class="w-44">{{ t('contentManagement.table.createdAt') }}</TableHead>
+          <TableHead class="w-16 text-right">{{ t('contentManagement.table.actions') }}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableEmpty v-if="posts.length === 0" :colspan="9">
           <div class="flex flex-col items-center text-muted-foreground">
             <Newspaper class="mb-2 size-7 opacity-55" />
-            <span class="text-[14px]">暂无文章</span>
+            <span class="text-[14px]">{{ t('contentManagement.table.empty') }}</span>
           </div>
         </TableEmpty>
 
@@ -52,7 +52,7 @@
           <TableCell>
             <Checkbox
               :model-value="isPostSelected(post.id)"
-              :aria-label="`选择文章 ${post.title}`"
+              :aria-label="t('contentManagement.table.selectArticle', { title: post.title })"
               @update:model-value="emit('toggle-post', post, $event)"
             />
           </TableCell>
@@ -63,28 +63,28 @@
             <AdminStatusBadge :tone="statusTone(post.status)">{{ getStatusName(post.status) }}</AdminStatusBadge>
           </TableCell>
           <TableCell>{{ localeName(post.locale) }}</TableCell>
-          <TableCell class="text-right tabular-nums">{{ Number(post.view_count || 0).toLocaleString('zh-CN') }}</TableCell>
+          <TableCell class="text-right tabular-nums">{{ Number(post.view_count || 0).toLocaleString(locale) }}</TableCell>
           <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(post.created_at) }}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>
-                <Button variant="ghost" size="icon" :aria-label="`管理文章 ${post.title}`">
+                <Button variant="ghost" size="icon" :aria-label="t('contentManagement.table.manageArticle', { title: post.title })">
                   <MoreHorizontal class="size-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" class="w-40">
                 <DropdownMenuItem v-if="canEdit" @select="emit('edit', post)">
                   <Pencil class="size-4" />
-                  编辑
+                  {{ t('contentManagement.table.edit') }}
                 </DropdownMenuItem>
                 <DropdownMenuItem v-if="canEdit" @select="emit('translations', post)">
                   <Languages class="size-4" />
-                  翻译版本
+                  {{ t('contentManagement.table.translationVersions') }}
                 </DropdownMenuItem>
                 <DropdownMenuItem v-if="canEdit" @select="emit('toggle-status', post)">
                   <Send v-if="post.status !== 'published'" class="size-4" />
                   <FilePenLine v-else class="size-4" />
-                  {{ post.status === 'published' ? '转为草稿' : '发布' }}
+                  {{ post.status === 'published' ? t('contentManagement.table.convertToDraft') : t('contentManagement.table.publish') }}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator v-if="canDelete" />
                 <DropdownMenuItem
@@ -93,7 +93,7 @@
                   @select="emit('delete', post)"
                 >
                   <Trash2 class="size-4" />
-                  删除
+                  {{ t('contentManagement.table.delete') }}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -139,6 +139,9 @@ import type {
   ContentStatus,
   ContentToneResolver
 } from '@/modules/content/contentTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { locale, t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   loading?: boolean

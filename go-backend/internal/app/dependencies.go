@@ -40,6 +40,7 @@ const defaultDevStorefrontOrigin = "http://localhost:23440"
 type Repositories struct {
 	User                                 *repository.UserRepository
 	Post                                 *repository.PostRepository
+	DownloadDocument                     *repository.DownloadDocumentRepository
 	BlogCategory                         *repository.BlogCategoryRepository
 	StorefrontRouteCatalog               *repository.StorefrontRouteCatalogRepository
 	StorefrontURLSearchProfiles          *repository.StorefrontURLSearchProfileRepository
@@ -154,6 +155,7 @@ type Services struct {
 	Auth                               *service.AuthService
 	AdminAccountMaintenance            *service.AdminAccountMaintenanceService
 	Post                               *service.PostService
+	DownloadDocument                   *service.DownloadDocumentService
 	BlogCategory                       *service.BlogCategoryService
 	Product                            *service.ProductService
 	ProductRidingUse                   *service.ProductRidingUseCatalogService

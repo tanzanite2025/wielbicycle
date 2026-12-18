@@ -1,10 +1,11 @@
 {
   "title": "Niveaux d'adhésion et règles de points",
-  "intro": "Examinez les niveaux de membre, les niveaux de remise, les règles de gain, les taux d'échange, les récompenses de parrainage et les règles d'enregistrement.",
+  "intro": "Consultez les niveaux d’adhésion, les remises et les points accordés pour les commandes terminées et les présences quotidiennes.",
   "seoTitle": "Niveaux d'adhésion et règles de points",
-  "seoDescription": "Examinez les niveaux d'adhésion, les règles d'obtention de points, les taux d'échange, les récompenses de parrainage et les récompenses d'enregistrement quotidien.",
+  "seoDescription": "Consultez les niveaux d’adhésion, les règles de cumul des points et les récompenses quotidiennes.",
   "feedbackTitle": "Partagez vos commentaires sur les niveaux d'adhésion et les points",
-  "feedbackSubtitle": "Dites-nous si les règles de niveau, les règles de gain, les échanges, les récompenses de parrainage ou les détails d'enregistrement sont clairs.",
+  "feedbackSubtitle": "Dites-nous si les niveaux d’adhésion, les remises et les règles relatives aux points sont clairs.",
+  "configurationUnavailable": "Les paramètres d’adhésion sont temporairement indisponibles.",
   "levels": {
     "title": "Niveaux d'adhésion",
     "header": {

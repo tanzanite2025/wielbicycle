@@ -1,7 +1,7 @@
 <template>
   <Card :class="['shrink-0 py-0', props.class]">
     <CardContent class="px-3 py-2 sm:px-4">
-      <div class="flex min-w-0 items-center gap-2" :aria-label="ariaLabel">
+      <div class="flex min-w-0 items-center gap-2" :aria-label="ariaLabel || t('storefrontLanguageSelector.label')">
         <div
           ref="languageScrollArea"
           class="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
@@ -38,14 +38,14 @@
               size="icon"
               class="size-9 shrink-0 rounded-full"
               :disabled="disabled || loading"
-              aria-label="选择更多语言"
-              title="更多语言"
+              :aria-label="t('storefrontLanguageSelector.selectMore')"
+              :title="t('storefrontLanguageSelector.more')"
             >
               <Ellipsis class="size-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" class="max-h-80 w-64">
-            <DropdownMenuLabel>全部语言</DropdownMenuLabel>
+            <DropdownMenuLabel>{{ t('storefrontLanguageSelector.all') }}</DropdownMenuLabel>
             <DropdownMenuItem
               v-for="(language, index) in languageOptions"
               :key="language.value"
@@ -70,6 +70,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateAdmin as t } from '@/i18n'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { ComponentPublicInstance, HTMLAttributes } from 'vue'
 import { Check, Ellipsis } from '@lucide/vue'
@@ -98,7 +99,6 @@ const props = withDefaults(defineProps<{
   modelValue: '',
   disabled: false,
   loading: false,
-  ariaLabel: '前台内容语言',
   class: undefined,
 })
 

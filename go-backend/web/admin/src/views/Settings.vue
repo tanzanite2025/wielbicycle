@@ -84,6 +84,7 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
+import { isAxiosError } from 'axios'
 import { toast } from 'vue-sonner'
 import { LoaderCircle, Save } from '@lucide/vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
@@ -102,13 +103,13 @@ import type {
 } from '@/api/refundCancellationPolicy'
 import mediaApi from '@/api/media'
 import { assetAccessURL } from '@/lib/mediaPresentation'
-import { validateUploadFile } from '@/lib/uploadSpecs'
+import { formatBytes, UPLOAD_SPECS, validateUploadFile } from '@/lib/uploadSpecs'
 import { useAuthStore } from '@/stores/auth'
 import axios from '@/utils/axios'
 import type { ApiManagementSettings } from '@/modules/settings/types'
 
 const authStore = useAuthStore()
-const { t } = useAdminI18n()
+const { locale: adminLocale, t } = useAdminI18n()
 const DISABLED_TIME_API_REFRESH_MINUTES = 0
 const CUSTOMS_LOOKUP_US_HTS_ENDPOINT = 'https://hts.usitc.gov/reststop/search'
 const CUSTOMS_LOOKUP_UK_TRADE_TARIFF_ENDPOINT = 'https://www.trade-tariff.service.gov.uk/api/v2/commodities'
@@ -141,13 +142,13 @@ interface SettingsGroupDefinition {
 
 const pageTitle = computed(() => {
   if (activeTab.value === 'public_chat') return t('settings.publicChatTitle')
-  if (activeTab.value === 'refund_cancellation') return '退款取消政策'
+  if (activeTab.value === 'refund_cancellation') return t('nav.content-refund-cancellation')
   return t('settings.systemTitle')
 })
 const pageDescription = computed(() => {
   if (activeTab.value === 'markets') return t('settings.marketsDescription')
   if (activeTab.value === 'public_chat') return t('settings.publicChatDescription')
-  if (activeTab.value === 'refund_cancellation') return '集中维护前台退款取消政策，支持图片说明并可在页面或弹窗复用。'
+  if (activeTab.value === 'refund_cancellation') return t('refundCancellationPolicy.pageDescription')
   return t('settings.systemDescription')
 })
 const saving = ref(false)
@@ -197,6 +198,11 @@ const refundCancellationPolicyFallback = ref(false)
 const loadingRefundCancellationPolicy = ref(false)
 const savingRefundCancellationPolicy = ref(false)
 const uploadingRefundCancellationSection = ref<number | null>(null)
+const refundCancellationPolicyOperationInProgress = computed(() => (
+  loadingRefundCancellationPolicy.value
+  || savingRefundCancellationPolicy.value
+  || uploadingRefundCancellationSection.value !== null
+))
 
 const loadingPublicChatAgents = ref(false)
 const publicChatAgentsOverview = ref(null)
@@ -422,15 +428,20 @@ const applyRefundCancellationPolicy = (policy: Partial<RefundCancellationPolicy>
   })
 }
 
-const fetchRefundCancellationPolicy = async () => {
+const fetchRefundCancellationPolicy = async (requestedLocale = refundCancellationPolicyLocale.value) => {
+  if (refundCancellationPolicyOperationInProgress.value) return
   loadingRefundCancellationPolicy.value = true
   try {
-    const response = await refundCancellationPolicyApi.get(refundCancellationPolicyLocale.value)
+    const response = await refundCancellationPolicyApi.get(requestedLocale)
     applyRefundCancellationPolicy(response.policy || {})
     refundCancellationPolicyFallback.value = Boolean(response.fallback)
+    refundCancellationPolicyLocale.value = requestedLocale
   } catch (error) {
     console.error('Failed to fetch refund cancellation policy:', error)
-    toast.error('退款取消政策内容加载失败')
+    const message = isAxiosError(error) && error.response?.status === 403
+      ? 'refundCancellationPolicy.errors.forbidden'
+      : 'refundCancellationPolicy.errors.loadFailed'
+    toast.error(t(message))
   } finally {
     loadingRefundCancellationPolicy.value = false
   }
@@ -460,59 +471,135 @@ const normalizePolicyForSave = (): RefundCancellationPolicy => ({
   updated_at: refundCancellationPolicy.updated_at,
 })
 
+const getRefundCancellationPolicySaveErrorMessage = (error: unknown): string => {
+  const response = isAxiosError<{ error?: string }>(error) ? error.response : undefined
+  if (response?.status === 403) return t('refundCancellationPolicy.errors.forbidden')
+
+  const message = response?.status === 400 ? response.data?.error : undefined
+  switch (message) {
+    case 'policy title is required':
+      return t('refundCancellationPolicy.errors.titleRequired')
+    case 'policy cannot contain more than 50 sections':
+      return t('refundCancellationPolicy.errors.tooManySections')
+    case 'contact URL must be a relative path, mailto URL, or absolute HTTP(S) URL':
+      return t('refundCancellationPolicy.errors.invalidContactUrl')
+    case 'contact URL must not contain credentials':
+      return t('refundCancellationPolicy.errors.contactUrlCredentials')
+  }
+
+  const sectionError = typeof message === 'string' && message.match(/^section(?: id)? "(.*)" (.+)$/)
+  if (sectionError) {
+    const [, sectionId, reason] = sectionError
+    switch (reason) {
+      case 'is duplicated':
+        return t('refundCancellationPolicy.errors.duplicateSectionId', { sectionId })
+      case 'produces a duplicated page anchor':
+        return t('refundCancellationPolicy.errors.duplicateSectionAnchor', { sectionId })
+      case 'title is required':
+        return t('refundCancellationPolicy.errors.sectionTitleRequired', { sectionId })
+      case 'must contain text, bullets, or an image':
+        return t('refundCancellationPolicy.errors.sectionContentRequired', { sectionId })
+      case 'image: image URL must be an absolute HTTP(S) URL or a first-party relative path':
+        return t('refundCancellationPolicy.errors.invalidImageUrl', { sectionId })
+      case 'image: image URL must not contain credentials':
+        return t('refundCancellationPolicy.errors.imageUrlCredentials', { sectionId })
+    }
+  }
+  return t('refundCancellationPolicy.errors.saveFailed')
+}
+
 const saveRefundCancellationPolicy = async () => {
-  if (!hasPermission('content:edit')) return
+  if (!hasPermission('content:edit') || refundCancellationPolicyOperationInProgress.value) return
   savingRefundCancellationPolicy.value = true
   try {
     const response = await refundCancellationPolicyApi.update(refundCancellationPolicyLocale.value, normalizePolicyForSave())
     applyRefundCancellationPolicy(response.policy || {})
     refundCancellationPolicyFallback.value = Boolean(response.fallback)
-    toast.success('退款取消政策内容已保存')
+    toast.success(t('refundCancellationPolicy.saved'))
   } catch (error) {
     console.error('Failed to save refund cancellation policy:', error)
-    toast.error(error?.response?.data?.error || '退款取消政策内容保存失败')
+    toast.error(getRefundCancellationPolicySaveErrorMessage(error))
   } finally {
     savingRefundCancellationPolicy.value = false
   }
 }
 
-const changeRefundCancellationPolicyLocale = async (locale) => {
-  const nextLocale = String(locale || '').trim()
+const changeRefundCancellationPolicyLocale = async (locale: string) => {
+  const nextLocale = locale.trim()
   if (!nextLocale || nextLocale === refundCancellationPolicyLocale.value) return
-  refundCancellationPolicyLocale.value = nextLocale
-  await fetchRefundCancellationPolicy()
+  await fetchRefundCancellationPolicy(nextLocale)
 }
 
-const uploadRefundCancellationImage = async ({ index, file }) => {
-  if (!hasPermission('content:edit')) return
-  if (!file || !refundCancellationPolicy.sections[index]) return
-  const validation = await validateUploadFile(file, 'refund_cancellation_image')
-  if (!validation.ok) {
-    toast.error(validation.error || '退款取消政策图片不符合上传规范')
-    return
+const refundCancellationImageValidationMessages = {
+  format: 'refundCancellationPolicy.errors.imageFormat',
+  fileSize: 'refundCancellationPolicy.errors.imageFileSize',
+  imageRead: 'refundCancellationPolicy.errors.imageRead',
+  maximumDimensions: 'refundCancellationPolicy.errors.imageDimensions',
+} as const
+
+const refundCancellationImageUploadErrorMessages = {
+  invalid_type: 'refundCancellationPolicy.errors.imageFormat',
+  invalid_dimensions: 'refundCancellationPolicy.errors.imageDimensions',
+  file_too_large: 'refundCancellationPolicy.errors.imageFileSize',
+  request_too_large: 'refundCancellationPolicy.errors.imageFileSize',
+  metadata_too_long: 'refundCancellationPolicy.errors.imageAltTooLong',
+} as const
+
+const uploadRefundCancellationImage = async ({ index, file }: { index: number; file: File }) => {
+  if (!hasPermission('content:edit') || refundCancellationPolicyOperationInProgress.value) return
+  const section = refundCancellationPolicy.sections[index]
+  if (!file || !section) return
+
+  const policyImageSpec = UPLOAD_SPECS.refund_cancellation_image
+  const imageLimits = {
+    longEdge: policyImageSpec.recommendedLongEdge ?? '-',
+    maxWidth: policyImageSpec.maxWidth ?? '-',
+    maxHeight: policyImageSpec.maxHeight ?? '-',
+    maxPixels: policyImageSpec.maxPixels?.toLocaleString(adminLocale.value) ?? '-',
+    maxFileSize: formatBytes(policyImageSpec.maxFileSizeBytes),
   }
-  if (validation.warning) toast.warning(validation.warning)
+  const defaultAlt = refundCancellationPolicyLocale.value === 'zh_cn'
+    ? '退款取消政策说明图片'
+    : 'Refund cancellation policy image'
   uploadingRefundCancellationSection.value = index
   try {
+    const validation = await validateUploadFile(file, 'refund_cancellation_image')
+    if (!validation.ok) {
+      const code = validation.errorCode
+      const message = code && code !== 'exactDimensions'
+        ? refundCancellationImageValidationMessages[code]
+        : 'refundCancellationPolicy.errors.invalidImage'
+      toast.error(t(message, imageLimits))
+      return
+    }
+    if (validation.warning) toast.warning(t('refundCancellationPolicy.smallImageWarning', imageLimits))
+
     const formData = new FormData()
     formData.append('file', file)
     formData.append('media_type', 'image')
     formData.append('image_purpose', 'refund_cancellation_image')
-    formData.append('alt', refundCancellationPolicy.sections[index].image.alt || refundCancellationPolicy.sections[index].title || 'Refund cancellation policy image')
+    formData.append('alt', section.image.alt || section.title || defaultAlt)
     const asset = await refundCancellationPolicyApi.uploadImage(formData)
     const imageURL = String(assetAccessURL(asset) || asset?.url || '').trim()
     if (!imageURL) {
-      toast.error('上传成功但没有返回图片地址')
+      toast.error(t('refundCancellationPolicy.errors.missingImageUrl'))
       return
     }
-    refundCancellationPolicy.sections[index].image.url = imageURL
-    if (!refundCancellationPolicy.sections[index].image.alt && asset.alt) {
-      refundCancellationPolicy.sections[index].image.alt = String(asset.alt)
+    section.image.url = imageURL
+    if (!section.image.alt && asset.alt) {
+      section.image.alt = String(asset.alt)
     }
-    toast.success('图片已上传，保存后前台生效')
+    toast.success(t('refundCancellationPolicy.imageUploaded'))
   } catch (error) {
     console.error('Failed to upload refund cancellation image:', error)
-    toast.error(error?.response?.data?.error || '退款取消政策图片上传失败')
+    const response = isAxiosError<{ code?: keyof typeof refundCancellationImageUploadErrorMessages }>(error)
+      ? error.response
+      : undefined
+    const code = response?.data?.code
+    const message = code && Object.prototype.hasOwnProperty.call(refundCancellationImageUploadErrorMessages, code)
+      ? refundCancellationImageUploadErrorMessages[code]
+      : 'refundCancellationPolicy.errors.uploadFailed'
+    toast.error(t(response?.status === 403 ? 'refundCancellationPolicy.errors.forbidden' : message, imageLimits))
   } finally {
     uploadingRefundCancellationSection.value = null
   }

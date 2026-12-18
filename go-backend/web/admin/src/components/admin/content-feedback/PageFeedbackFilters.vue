@@ -5,38 +5,35 @@
       @submit.prevent="apply"
     >
       <label class="block space-y-1">
-        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('pageFeedback.statusLabel') }}</span>
         <select v-model="draft.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
-          <option value="pending">待处理</option>
-          <option value="approved">已发布</option>
-          <option value="rejected">已拒绝</option>
-          <option value="hidden">已隐藏</option>
-          <option value="all">全部</option>
+          <option v-for="status in pageFeedbackStatuses" :key="status" :value="status">{{ pageFeedbackStatusLabel(status) }}</option>
+          <option value="all">{{ pageFeedbackStatusLabel('all') }}</option>
         </select>
       </label>
 
       <label class="block space-y-1">
-        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PAGE / 页面</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('pageFeedback.filters.pagePath') }}</span>
         <Input v-model="draft.pagePath" placeholder="/membershipandpoints/exchange" />
       </label>
 
       <label class="block space-y-1">
-        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">THREAD / 线程</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('pageFeedback.threadKey') }}</span>
         <Input v-model="draft.threadKey" placeholder="membership-exchange" />
       </label>
 
       <label class="block space-y-1">
-        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
-        <Input v-model="draft.search" placeholder="留言、姓名、邮箱、页面标题" />
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('pageFeedback.filters.search') }}</span>
+        <Input v-model="draft.search" :placeholder="t('pageFeedback.filters.searchPlaceholder')" />
       </label>
 
       <div class="flex items-end gap-2">
         <Button type="submit" class="h-9 px-3 text-[14px] font-black uppercase tracking-wider" :disabled="loading">
           <Search class="size-3.5" />
-          查询
+          {{ t('pageFeedback.filters.search') }}
         </Button>
         <Button type="button" variant="outline" class="h-9 px-3 text-[14px] font-black uppercase tracking-wider" @click="reset">
-          重置
+          {{ t('pageFeedback.filters.reset') }}
         </Button>
       </div>
     </form>
@@ -49,7 +46,10 @@ import { Search } from '@lucide/vue'
 import AdminFilterPanel from '@/components/admin/AdminFilterPanel.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import type { PageFeedbackFiltersState } from '@/modules/content-feedback/pageFeedbackTypes'
+import { useAdminI18n } from '@/i18n'
+import { pageFeedbackStatuses, pageFeedbackStatusLabel, type PageFeedbackFiltersState } from '@/modules/content-feedback/pageFeedbackTypes'
+
+const { t } = useAdminI18n()
 
 const props = defineProps<{
   filters: PageFeedbackFiltersState

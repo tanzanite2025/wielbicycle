@@ -3,30 +3,30 @@
     <DialogContent size="xl" mobile-height="available" class="max-h-[calc(100dvh-1.5rem)]" @open-auto-focus.prevent>
       <form class="space-y-3" @submit.prevent="emit('submit')">
         <DialogHeader>
-          <DialogTitle>{{ mode === 'create' ? '创建图库' : '编辑图库' }}</DialogTitle>
-          <DialogDescription>图库信息、关联产品和图片在这里一次完成，首张排序图片自动作为封面。</DialogDescription>
+          <DialogTitle>{{ mode === 'create' ? t('galleryAdmin.editor.createTitle') : t('galleryAdmin.editor.editTitle') }}</DialogTitle>
+          <DialogDescription>{{ t('galleryAdmin.editor.description') }}</DialogDescription>
         </DialogHeader>
 
         <div class="grid gap-3 lg:grid-cols-2">
-          <AdminFormField label="标题" required :error="errors.title">
-            <Input v-model="form.title" placeholder="请输入图库标题" @input="emit('clear-error', 'title')" />
+          <AdminFormField :label="t('galleryAdmin.fields.title')" required :error="errors.title">
+            <Input v-model="form.title" :placeholder="t('galleryAdmin.editor.galleryTitlePlaceholder')" @input="emit('clear-error', 'title')" />
           </AdminFormField>
-          <AdminFormField label="Slug" required :error="errors.slug">
-            <Input v-model="form.slug" placeholder="例如 customer-stories" @input="emit('clear-error', 'slug')" />
+          <AdminFormField :label="t('galleryAdmin.fields.slug')" required :error="errors.slug">
+            <Input v-model="form.slug" :placeholder="t('galleryAdmin.editor.slugPlaceholder')" @input="emit('clear-error', 'slug')" />
           </AdminFormField>
-          <AdminFormField label="描述" class="lg:col-span-2">
-            <Textarea v-model="form.description" class="min-h-16" placeholder="请输入图库描述" />
+          <AdminFormField :label="t('galleryAdmin.fields.description')" class="lg:col-span-2">
+            <Textarea v-model="form.description" class="min-h-16" :placeholder="t('galleryAdmin.editor.galleryDescriptionPlaceholder')" />
           </AdminFormField>
         </div>
         <div class="space-y-2 rounded-xl bg-muted/30 p-3">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-[14px] font-black text-foreground">关联产品</p>
-              <p class="mt-0.5 text-[14px] text-muted-foreground">前台读取这些产品生成链接。</p>
+              <p class="text-[14px] font-black text-foreground">{{ t('galleryAdmin.editor.linkedProducts') }}</p>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">{{ t('galleryAdmin.editor.linkedProductsDescription') }}</p>
             </div>
             <Button type="button" variant="outline" size="sm" @click="emit('open-product-picker')">
               <Plus class="size-3.5" />
-              选择产品
+              {{ t('galleryAdmin.editor.selectProducts') }}
             </Button>
           </div>
           <div v-if="form.product_links.length" class="flex flex-wrap gap-2">
@@ -39,25 +39,25 @@
               <button
                 type="button"
                 class="rounded-full text-muted-foreground hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                :aria-label="`移除产品 ${product.name || product.product_id}`"
+                :aria-label="t('galleryAdmin.editor.removeProduct', { name: product.name || product.product_id })"
                 @click="emit('remove-product', product.product_id)"
               >
                 <X class="size-3" />
               </button>
             </span>
           </div>
-          <p v-else class="text-[14px] text-muted-foreground">暂无关联产品。</p>
+          <p v-else class="text-[14px] text-muted-foreground">{{ t('galleryAdmin.editor.noLinkedProducts') }}</p>
         </div>
 
         <section class="space-y-3 rounded-xl bg-muted/30 p-3">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-[14px] font-black text-foreground">图库图片</p>
-              <p class="mt-0.5 text-[14px] text-muted-foreground">从媒体仓库选择图片，可一次添加多张。</p>
+              <p class="text-[14px] font-black text-foreground">{{ t('galleryAdmin.editor.galleryImages') }}</p>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">{{ t('galleryAdmin.editor.galleryImagesDescription') }}</p>
             </div>
             <Button type="button" variant="outline" size="sm" @click="emit('add-image')">
               <Plus class="size-3.5" />
-              添加图片
+              {{ t('galleryAdmin.editor.addImage') }}
             </Button>
           </div>
 
@@ -68,7 +68,7 @@
               class="min-w-0 space-y-2"
             >
               <p class="text-[14px] font-black uppercase tracking-wide text-muted-foreground">
-                图片 {{ index + 1 }}
+                {{ t('galleryAdmin.editor.imageNumber', { number: index + 1 }) }}
               </p>
               <GalleryImageFields
                 :form="image"
@@ -80,14 +80,14 @@
               />
             </div>
           </div>
-          <p v-else class="text-[14px] text-muted-foreground">暂无图片，点击“添加图片”开始配置。</p>
+          <p v-else class="text-[14px] text-muted-foreground">{{ t('galleryAdmin.editor.noImages') }}</p>
         </section>
 
         <DialogFooter>
-          <Button type="button" variant="outline" @click="emit('update:open', false)">取消</Button>
+          <Button type="button" variant="outline" @click="emit('update:open', false)">{{ t('common.cancel') }}</Button>
           <Button type="submit" :disabled="submitting">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
-            {{ submitting ? '保存中' : '保存图库' }}
+            {{ submitting ? t('common.saving') : t('galleryAdmin.editor.saveGallery') }}
           </Button>
         </DialogFooter>
       </form>
@@ -104,6 +104,9 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import GalleryImageFields from './GalleryImageFields.vue'
 import type { GalleryDialogMode, GalleryForm, GalleryFormErrors } from '@/modules/gallery/galleryTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   open?: boolean

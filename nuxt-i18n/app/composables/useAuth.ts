@@ -56,7 +56,7 @@ const unwrapData = <T>(payload: T | { data?: T } | null | undefined): T | null =
 
 export function useAuth() {
   const nuxtApp = useNuxtApp()
-  const { baseURL, request } = useApiRequest()
+  const { baseURL, request, refreshSession } = useApiRequest()
 
   const user = useState<AuthUser | null>('auth-user', () => null)
   const loading = useState<boolean>('auth-loading', () => false)
@@ -95,8 +95,12 @@ export function useAuth() {
     const requestVersion = sessionVersion.value
     const sessionRequest = (async () => {
       try {
-        const response = await request<AuthUser | { data?: AuthUser }>('/auth/profile', { headers: { 'Accept': 'application/json' } }, 'Unable to fetch session')
-        const data = unwrapData<AuthUser>(response)
+        let response = await request<AuthUser | { data?: AuthUser }>('/auth/profile', { headers: { 'Accept': 'application/json' } }, 'Unable to fetch session')
+        let data = unwrapData<AuthUser>(response)
+        if (!data && import.meta.client && await refreshSession()) {
+          response = await request<AuthUser | { data?: AuthUser }>('/auth/profile', { headers: { 'Accept': 'application/json' } }, 'Unable to fetch session')
+          data = unwrapData<AuthUser>(response)
+        }
         if (sessionVersion.value !== requestVersion) {
           return null
         }
@@ -137,7 +141,12 @@ export function useAuth() {
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(credentials)
+          body: JSON.stringify({
+            email_or_username: credentials.username,
+            password: credentials.password,
+            remember: credentials.remember,
+            corporate_website: credentials.corporate_website,
+          })
         },
         'Login failed'
       )

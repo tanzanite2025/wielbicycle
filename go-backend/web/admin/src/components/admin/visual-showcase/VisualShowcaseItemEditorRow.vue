@@ -22,12 +22,12 @@
           size="sm"
           class="w-full justify-center"
           :disabled="!canEdit || busy || uploading"
-          title="上传或替换图片"
+          :title="t('visualShowcase.card.uploadTitle')"
           @click="fileInput?.click()"
         >
           <LoaderCircle v-if="uploading" class="size-4 animate-spin" />
           <ImagePlus v-else class="size-3.5" />
-          上传图片
+          {{ uploading ? t('visualShowcase.card.uploading') : t('visualShowcase.card.uploadImage') }}
         </Button>
         <input
           ref="fileInput"
@@ -43,35 +43,35 @@
           size="sm"
           class="w-full justify-center"
           :disabled="busy || uploading || saving"
-          title="保存当前展示图配置"
+          :title="t('visualShowcase.card.saveTitle')"
           @click="emit('save-card-configuration')"
         >
           <LoaderCircle v-if="saving" class="size-3.5 animate-spin" />
           <Save v-else class="size-3.5" />
-          {{ saving ? '保存中' : '保存' }}
+          {{ saving ? t('common.saving') : t('common.save') }}
         </Button>
       </div>
       <p class="truncate text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
-        {{ item.storage_key || '未上传到专用目录' }}
+        {{ item.storage_key || t('visualShowcase.card.noImage') }}
       </p>
     </div>
 
     <div class="grid min-w-0 gap-3 md:grid-cols-2">
-      <AdminFormField label="标题" required class="md:col-span-2">
+      <AdminFormField :label="t('visualShowcase.card.title')" required class="md:col-span-2">
         <Input
           :model-value="item.title"
           :disabled="!canEdit || busy"
           @update:model-value="updateText('title', $event)"
         />
       </AdminFormField>
-      <AdminFormField label="ALT 文本" required class="md:col-span-2">
+      <AdminFormField :label="t('visualShowcase.card.altText')" required class="md:col-span-2">
         <Input
           :model-value="item.alt_text"
           :disabled="!canEdit || busy"
           @update:model-value="updateText('alt_text', $event)"
         />
       </AdminFormField>
-      <AdminFormField label="备注" class="md:col-span-2">
+      <AdminFormField :label="t('visualShowcase.card.caption')" class="md:col-span-2">
         <Textarea
           :model-value="item.caption"
           class="min-h-16"
@@ -92,7 +92,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { uploadSpecAccept, validateUploadFile } from '@/lib/uploadSpecs'
+import { translateAdmin as t } from '@/i18n'
+import { formatBytes, UPLOAD_SPECS, uploadSpecAccept, validateUploadFile, type UploadValidationResult } from '@/lib/uploadSpecs'
+import { HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION } from '@/modules/visual-showcase/visualShowcaseTypes'
 import type {
   VisualShowcaseAdministrationItemFormState,
   VisualShowcaseAdministrationUploadRequest,
@@ -131,6 +133,27 @@ const updateText = (
   patchItem({ [key]: String(value ?? '') })
 }
 
+const visualShowcaseImageValidationMessage = (validation: UploadValidationResult): string => {
+  switch (validation.errorCode) {
+    case 'format':
+      return t('visualShowcase.validation.fileFormat')
+    case 'fileSize':
+      return t('visualShowcase.validation.fileSize', {
+        maxFileSize: formatBytes(UPLOAD_SPECS.visual_showcase_home_hero.maxFileSizeBytes),
+      })
+    case 'imageRead':
+      return t('visualShowcase.validation.imageRead')
+    case 'exactDimensions':
+      return t('visualShowcase.validation.fileDimensions', {
+        dimension: HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
+        actualWidth: validation.width ?? '-',
+        actualHeight: validation.height ?? '-',
+      })
+    default:
+      return t('visualShowcase.validation.invalidImage')
+  }
+}
+
 const handleUploadFile = async (event: Event): Promise<void> => {
   const input = event.target instanceof HTMLInputElement ? event.target : null
   const file = input?.files?.[0] || null
@@ -138,10 +161,9 @@ const handleUploadFile = async (event: Event): Promise<void> => {
   if (!file) return
   const validation = await validateUploadFile(file, 'visual_showcase_home_hero')
   if (!validation.ok) {
-    toast.error(validation.error || '首页首屏视觉图片必须是 600×600 px')
+    toast.error(visualShowcaseImageValidationMessage(validation))
     return
   }
-  if (validation.warning) toast.warning(validation.warning)
   emit('upload-image', { index: props.index, file })
 }
 </script>

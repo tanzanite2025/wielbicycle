@@ -81,7 +81,7 @@ export const reviewApi = {
     page_size: number
   }): Promise<AdminReviewListResult> {
     const path = '/api/admin/reviews'
-    return readPaged(await axios.get(path, { params }), path)
+    return readPaged(await axios.get(path, { params, suppressGlobalErrorToast: true }), path)
   },
 
   async get(id: number): Promise<AdminReview> {
@@ -91,7 +91,7 @@ export const reviewApi = {
 
   async updateStatus(id: number, status: ReviewStatus, reason = ''): Promise<AdminReview> {
     const path = `/api/admin/reviews/${id}/status`
-    return readObjectPayload(await axios.patch(path, { status, reason }), path)
+    return readObjectPayload(await axios.patch(path, { status, reason }, { suppressGlobalErrorToast: true }), path)
   },
 }
 

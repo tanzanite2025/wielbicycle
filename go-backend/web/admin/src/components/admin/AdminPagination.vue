@@ -4,7 +4,7 @@
     :class="compact ? 'sm:justify-start sm:gap-6' : 'sm:justify-between'"
   >
     <span class="text-[14px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70">
-      TOTAL: {{ total }}<span v-if="total"> ({{ rangeStart }}-{{ rangeEnd }})</span>
+      {{ t('common.paginationTotal', { count: total }) }}<span v-if="total"> ({{ rangeStart }}–{{ rangeEnd }})</span>
     </span>
 
     <div class="flex flex-wrap items-center gap-2">
@@ -14,7 +14,7 @@
         </SelectTrigger>
         <SelectContent>
           <SelectItem v-for="size in pageSizes" :key="size" :value="String(size)">
-            {{ size }} 条/页
+            {{ t('common.itemsPerPage', { count: size }) }}
           </SelectItem>
         </SelectContent>
       </Select>
@@ -25,7 +25,7 @@
           size="icon"
           class="rounded-full size-8"
           :disabled="page <= 1"
-          aria-label="上一页"
+          :aria-label="t('common.previousPage')"
           @click="goTo(page - 1)"
         >
           <ChevronLeft class="size-3.5" />
@@ -39,6 +39,7 @@
             size="icon"
             class="rounded-full size-8 font-mono font-bold text-[14px]"
             @click="goTo(pageNumber)"
+            :aria-label="t('common.pageNumber', { page: pageNumber })"
           >
             {{ pageNumber }}
           </Button>
@@ -53,7 +54,7 @@
           size="icon"
           class="rounded-full size-8"
           :disabled="page >= totalPages"
-          aria-label="下一页"
+          :aria-label="t('common.nextPage')"
           @click="goTo(page + 1)"
         >
           <ChevronRight class="size-3.5" />
@@ -61,7 +62,7 @@
       </div>
 
       <label class="hidden items-center gap-1.5 text-[14px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70 lg:flex">
-        GOTO / 前往
+        {{ t('common.jumpToPage') }}
         <Input
           v-model="jumpValue"
           type="number"
@@ -71,7 +72,6 @@
           @keyup.enter="jumpToPage"
           @change="jumpToPage"
         />
-        PAGE
       </label>
     </div>
   </div>
@@ -83,6 +83,9 @@ import { ChevronLeft, ChevronRight } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   page: number

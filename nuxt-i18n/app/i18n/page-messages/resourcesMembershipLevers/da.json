@@ -1,10 +1,11 @@
 {
   "title": "Medlemsniveauer og pointregler",
-  "intro": "Gennemgå medlemsniveauer, rabatniveauer, optjeningsregler, indløsningssatser, henvisningsbelønninger og indtjekningsregler.",
+  "intro": "Se medlemsniveauer, rabatter, regler for pointoptjening og belønninger for dagligt tjek ind.",
   "seoTitle": "Medlemsniveauer og pointregler",
-  "seoDescription": "Gennemgå medlemsniveauer, pointoptjeningsregler, indløsningssatser, henvisningsbelønninger og daglige check-in belønninger.",
+  "seoDescription": "Se medlemsniveauer, regler for pointoptjening og belønninger for dagligt tjek ind.",
   "feedbackTitle": "Del din feedback om medlemsniveauer og point",
-  "feedbackSubtitle": "Fortæl os, om niveauregler, optjeningsregler, indløsning, henvisningsbelønninger eller indtjekningsdetaljer er klare.",
+  "feedbackSubtitle": "Fortæl os, om medlemsniveauerne, rabatterne og reglerne for optjening og tjek ind er tydelige.",
+  "configurationUnavailable": "Medlemsindstillingerne er midlertidigt utilgængelige.",
   "levels": {
     "title": "Medlemsniveauer",
     "header": {

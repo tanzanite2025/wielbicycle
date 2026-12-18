@@ -28,7 +28,7 @@
         <div class="member-tab-metric rounded-xl px-2.5 md:px-3 py-2">
           <div class="tz-text-muted">Discount rate</div>
           <div class="text-sm font-semibold tz-text-primary">
-            {{ isMemberLogged ? formatDiscountRate(levelDiscounts.discountRate) : '—' }}
+            {{ isMemberLogged && levelDiscounts.discountRate ? `${levelDiscounts.discountRate}%` : '—' }}
           </div>
         </div>
       </div>
@@ -84,7 +84,7 @@ defineProps<{
   points: number | string
   tierInfo: any
   levelDiscounts: {
-    discountRate?: number
+    discountRate?: string | null
   }
 }>()
 
@@ -92,13 +92,6 @@ defineEmits<{
   'openAuth': [mode: 'login' | 'register']
 }>()
 
-const formatBenefitNumber = (value: number) => {
-  const numericValue = Number(value)
-  if (!Number.isFinite(numericValue)) return '0'
-  return Number.isInteger(numericValue) ? String(numericValue) : numericValue.toFixed(2).replace(/\.?0+$/, '')
-}
-
-const formatDiscountRate = (value?: number) => `${formatBenefitNumber(Number(value ?? 0))}%`
 </script>
 
 <style scoped>

@@ -12,6 +12,7 @@ import type {
   VisualShowcaseAdministrationItemSavePayload,
   VisualShowcaseAdministrationResponse,
 } from '@/modules/visual-showcase/visualShowcaseTypes'
+import { HOME_HERO_VISUAL_SHOWCASE_KEY } from '@/modules/visual-showcase/visualShowcaseTypes'
 
 const visualShowcaseAdministrationEndpoint = (showcaseKey: string): string => (
   `/api/admin/content/visual-showcases/${encodeURIComponent(showcaseKey)}`
@@ -49,7 +50,7 @@ export const visualShowcaseApi = {
   async getItems(showcaseKey: string, locale: string): Promise<VisualShowcaseAdministrationResponse> {
     const endpoint = visualShowcaseAdministrationEndpoint(showcaseKey)
     return readVisualShowcaseAdministrationResponse(
-      await axios.get(endpoint, { params: { locale } }),
+      await axios.get(endpoint, { params: { locale }, suppressGlobalErrorToast: showcaseKey === HOME_HERO_VISUAL_SHOWCASE_KEY }),
       endpoint,
     )
   },
@@ -64,7 +65,7 @@ export const visualShowcaseApi = {
     formData.append('file', file)
     formData.append('locale', locale)
     return readVisualShowcaseUploadResponse(
-      await axios.post(endpoint, formData),
+      await axios.post(endpoint, formData, { suppressGlobalErrorToast: showcaseKey === HOME_HERO_VISUAL_SHOWCASE_KEY }),
       endpoint,
     )
   },
@@ -76,7 +77,7 @@ export const visualShowcaseApi = {
   ): Promise<VisualShowcaseAdministrationResponse> {
     const endpoint = visualShowcaseAdministrationEndpoint(showcaseKey)
     return readVisualShowcaseAdministrationResponse(
-      await axios.put(endpoint, { locale, items }),
+      await axios.put(endpoint, { locale, items }, { suppressGlobalErrorToast: showcaseKey === HOME_HERO_VISUAL_SHOWCASE_KEY }),
       endpoint,
     )
   },
@@ -89,7 +90,7 @@ export const visualShowcaseApi = {
   ): Promise<VisualShowcaseAdministrationResponse> {
     const endpoint = visualShowcaseAdministrationSingleItemEndpoint(showcaseKey, desktopOrder)
     return readVisualShowcaseAdministrationResponse(
-      await axios.put(endpoint, { locale, item }),
+      await axios.put(endpoint, { locale, item }, { suppressGlobalErrorToast: showcaseKey === HOME_HERO_VISUAL_SHOWCASE_KEY }),
       endpoint,
     )
   },

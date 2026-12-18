@@ -2,16 +2,16 @@
   <AdminTablePanel class="h-full min-h-0" :loading="loading || structureLoading" :batch-visible="selectedFaqs.length > 0" scroll-body>
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[14px] font-medium">已选择 {{ selectedFaqs.length }} 个 FAQ</span>
+        <span class="text-[14px] font-medium">{{ t('faqAdmin.selectionCount', { count: selectedFaqs.length }) }}</span>
         <Button v-if="hasPermission('faq:delete')" variant="destructive" size="sm" @click="$emit('batch-delete')">
           <Trash2 class="size-3.5" />
-          批量删除
+          {{ t('faqAdmin.batchDelete') }}
         </Button>
       </div>
     </template>
 
     <div v-if="!loading && !structureLoading && faqGroups.length === 0" class="p-10 text-center text-sm text-muted-foreground">
-      当前语言暂无 FAQ 页面。
+      {{ t('faqAdmin.noPages') }}
     </div>
 
     <div v-else class="divide-y divide-border/70">
@@ -41,13 +41,17 @@
                 {{ page.route_path || page.page_id }}
               </span>
               <span v-if="page.route_key" class="mt-1 block truncate font-mono text-[14px] text-muted-foreground/80">
-                {{ page.route_key }} · manifest {{ page.manifest_version || '-' }} · {{ page.last_seen_at || '未同步' }}
+                {{ t('faqAdmin.routeMetadata', {
+                  route: page.route_key,
+                  version: page.manifest_version || '-',
+                  date: page.last_seen_at ? formatDate(page.last_seen_at, locale) : t('faqAdmin.routeStatus.unsynced'),
+                }) }}
               </span>
             </span>
           </button>
 
           <span class="hidden shrink-0 text-[14px] font-medium text-muted-foreground sm:inline">
-            {{ pageFAQCount(page) }} 个 FAQ
+            {{ t('faqAdmin.pageFaqCount', { count: pageFAQCount(page) }) }}
           </span>
           <Button
             v-if="hasPermission('faq:create')"
@@ -55,11 +59,11 @@
             variant="ghost"
             size="sm"
             class="h-8 shrink-0 px-2 text-[14px] font-bold"
-            :aria-label="`添加 FAQ 到 ${page.title || page.page_id}`"
+            :aria-label="t('faqAdmin.addToPage', { page: page.title || page.page_id })"
             @click.stop="$emit('create-faq', page)"
           >
             <Plus class="size-3.5" />
-            <span class="hidden sm:inline">添加 FAQ</span>
+            <span class="hidden sm:inline">{{ t('faqAdmin.addFaq') }}</span>
           </Button>
           <Button
             v-if="hasPermission('faq:edit')"
@@ -67,7 +71,7 @@
             variant="ghost"
             size="icon"
             class="size-8 shrink-0"
-            :aria-label="`编辑页面 ${page.title || page.page_id}`"
+            :aria-label="t('faqAdmin.editPage', { page: page.title || page.page_id })"
             @click.stop="$emit('edit-page', page)"
           >
             <Pencil class="size-3.5" />
@@ -83,7 +87,7 @@
             >
               <Checkbox
                 :model-value="isSelected(faq.id)"
-                :aria-label="`选择 FAQ ${faq.question}`"
+                :aria-label="t('faqAdmin.selectQuestion', { question: faq.question || faq.id || '-' })"
                 class="mt-1"
                 @update:model-value="$emit('toggle-faq', faq, $event)"
               />
@@ -110,7 +114,7 @@
                     <p class="line-clamp-2 break-words text-[14px] leading-5 text-muted-foreground">
                       {{ plainText(faq.answer) || '-' }}
                     </p>
-                    <p v-if="faq.answer_image_url" class="mt-1 text-[14px] font-bold text-sky-600">含 FAQ 图</p>
+                    <p v-if="faq.answer_image_url" class="mt-1 text-[14px] font-bold text-sky-600">{{ t('faqAdmin.hasAnswerImage') }}</p>
                   </div>
                 </TooltipTrigger>
                 <TooltipContent
@@ -131,11 +135,11 @@
                     variant="outline"
                     size="sm"
                     class="h-8 px-2.5 text-[14px]"
-                    :aria-label="`编辑 FAQ ${faq.question}`"
+                    :aria-label="t('faqAdmin.editQuestion', { question: faq.question || faq.id || '-' })"
                     @click="$emit('edit', faq)"
                   >
                     <Pencil class="size-3.5" />
-                    编辑
+                    {{ t('faqAdmin.edit') }}
                   </Button>
                   <Button
                     v-if="hasPermission('faq:delete')"
@@ -143,7 +147,7 @@
                     variant="ghost"
                     size="icon"
                     class="size-8 text-destructive hover:text-destructive"
-                    :aria-label="`删除 FAQ ${faq.question}`"
+                    :aria-label="t('faqAdmin.deleteQuestion', { question: faq.question || faq.id || '-' })"
                     @click="$emit('delete', faq)"
                   >
                     <Trash2 class="size-4" />
@@ -153,7 +157,7 @@
             </article>
           </div>
           <div v-else class="mt-3 flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-background/70 px-4 py-8 text-center">
-            <p class="text-[14px] font-medium text-muted-foreground">当前页面暂无 FAQ</p>
+            <p class="text-[14px] font-medium text-muted-foreground">{{ t('faqAdmin.noPageFaqs') }}</p>
             <Button
               v-if="hasPermission('faq:create')"
               type="button"
@@ -162,7 +166,7 @@
               @click="$emit('create-faq', page)"
             >
               <Plus class="size-3.5" />
-              添加 FAQ
+              {{ t('faqAdmin.addFaq') }}
             </Button>
           </div>
         </div>
@@ -171,7 +175,7 @@
 
     <template #footer>
       <div class="flex items-center justify-between gap-3 text-[14px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70">
-        <span>当前语言 FAQ：{{ pagination.total }}</span>
+        <span>{{ t('faqAdmin.languageFaqCount', { count: pagination.total }) }}</span>
       </div>
     </template>
   </AdminTablePanel>
@@ -180,13 +184,16 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { ChevronDown, Pencil, Plus, Trash2 } from '@lucide/vue'
-import type { FAQID, FAQItemLike, FAQStatusTone, FAQStructurePage } from '@/lib/faqAdminPresentation'
+import { formatDate, type FAQID, type FAQItemLike, type FAQStatusTone, type FAQStructurePage } from '@/lib/faqAdminPresentation'
+import { useAdminI18n } from '@/i18n'
 import AdminStatusBadge from '@/components/admin/AdminStatusBadge.vue'
 import AdminTablePanel from '@/components/admin/AdminTablePanel.vue'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { FAQPagination } from '@/composables/faq/useFaqList'
+
+const { locale, t } = useAdminI18n()
 
 type FAQSelectionState = boolean | string
 

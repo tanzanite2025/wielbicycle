@@ -1774,5 +1774,8 @@
       "previousPhoto": "पिछली फ़ोटो",
       "nextPhoto": "अगली फ़ोटो"
     }
+  },
+  "resourcesDownloads": {
+    "navLabel": "डाउनलोड"
   }
 }

@@ -1,10 +1,10 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="品牌图库" description="管理前台展示的品牌图片、封面和图库素材">
+    <AdminPageHeader :title="t('galleryAdmin.title')" :description="t('galleryAdmin.description')">
       <template #actions>
         <Button v-if="hasPermission('gallery:create')" @click="showCreateDialog">
           <Plus class="size-4" />
-          创建图库
+          {{ t('galleryAdmin.createGallery') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -96,6 +96,7 @@
       :title="confirmation.title"
       :description="confirmation.description"
       :confirm-label="confirmation.confirmLabel"
+      :cancel-label="t('common.cancel')"
       destructive
       @confirm="executeConfirmedAction"
     />
@@ -139,8 +140,10 @@ import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import { Button } from '@/components/ui/button'
 import { useAuthStore } from '@/stores/auth'
 import axios from '@/utils/axios'
+import { useAdminI18n } from '@/i18n'
 
 const authStore = useAuthStore()
+const { locale, t } = useAdminI18n()
 const loading = ref(false)
 const galleries = ref<GalleryRecord[]>([])
 const dialogVisible = ref(false)
@@ -182,7 +185,7 @@ const confirmation = reactive<GalleryConfirmation>({
   target: null,
   title: '',
   description: '',
-  confirmLabel: '删除'
+  confirmLabel: t('galleryAdmin.actions.delete')
 })
 
 const imageSelectionState = computed<GallerySelectionState>(() => {
@@ -202,7 +205,7 @@ const hasPermission = (permission: string): boolean => authStore.hasPermission(p
 const galleryTitle = (gallery?: GalleryRecord | null): string => gallery?.name || gallery?.title || '-'
 const galleryCover = (gallery?: GalleryRecord | null): string => gallery?.cover_image || gallery?.images?.[0]?.thumbnail || gallery?.images?.[0]?.url || ''
 const galleryImageCount = (gallery?: GalleryRecord | null): number | string => gallery?.image_count ?? gallery?.images_count ?? '-'
-const formatDate = (dateString?: string | null): string => dateString ? new Date(dateString).toLocaleString('zh-CN') : '-'
+const formatDate = (dateString?: string | null): string => dateString ? new Date(dateString).toLocaleString(locale.value) : '-'
 
 const clearErrors = (errors: GalleryFormErrors): void => Object.keys(errors).forEach((key) => delete errors[key])
 const clearGalleryError = (field: string): void => { delete galleryErrors[field] }
@@ -271,20 +274,20 @@ const buildImagePayload = (): GalleryImagePayload => ({
 })
 const validateGallery = (payload: GalleryPayload): boolean => {
   clearErrors(galleryErrors)
-  if (!payload.title) galleryErrors.title = '请输入图库标题'
-  if (!payload.slug) galleryErrors.slug = '请输入图库 Slug'
+  if (!payload.title) galleryErrors.title = t('galleryAdmin.validation.galleryTitleRequired')
+  if (!payload.slug) galleryErrors.slug = t('galleryAdmin.validation.gallerySlugRequired')
   if (Object.keys(galleryErrors).length) {
-    toast.error('请检查图库表单中的必填项')
+    toast.error(t('galleryAdmin.validation.checkGalleryFields'))
     return false
   }
   return true
 }
 const validateImage = (payload: GalleryImagePayload): boolean => {
   clearErrors(imageErrors)
-  if (!payload.media_asset_id) imageErrors.media_asset_id = '请从媒体仓库选择图片'
-  if (!payload.title) imageErrors.title = '请输入图片标题'
+  if (!payload.media_asset_id) imageErrors.media_asset_id = t('galleryAdmin.validation.imageAssetRequired')
+  if (!payload.title) imageErrors.title = t('galleryAdmin.validation.imageTitleRequired')
   if (Object.keys(imageErrors).length) {
-    toast.error('请检查图片表单中的必填项')
+    toast.error(t('galleryAdmin.validation.checkImageFields'))
     return false
   }
   return true
@@ -292,7 +295,7 @@ const validateImage = (payload: GalleryImagePayload): boolean => {
 const validateGalleryImages = (): boolean => {
   galleryImageErrors.value = galleryForm.images.map(() => ({}))
   if (dialogMode.value === 'create' && galleryForm.images.length === 0) {
-    toast.error('请至少添加一张图库图片')
+    toast.error(t('galleryAdmin.validation.atLeastOneImage'))
     return false
   }
 
@@ -301,10 +304,10 @@ const validateGalleryImages = (): boolean => {
     const errors: GalleryFormErrors = {}
     const needsMediaAsset = dialogMode.value === 'create' || image.id === null
     if (needsMediaAsset && !toPositiveNumber(image.media_asset_id)) {
-      errors.media_asset_id = '请从媒体仓库选择图片'
+      errors.media_asset_id = t('galleryAdmin.validation.imageAssetRequired')
     }
     if (!image.title.trim()) {
-      errors.title = '请输入图片标题'
+      errors.title = t('galleryAdmin.validation.imageTitleRequired')
     }
     if (Object.keys(errors).length) {
       galleryImageErrors.value[index] = errors
@@ -312,7 +315,7 @@ const validateGalleryImages = (): boolean => {
     }
   })
 
-  if (!valid) toast.error('请检查图库图片配置')
+  if (!valid) toast.error(t('galleryAdmin.validation.checkGalleryImages'))
   return valid
 }
 
@@ -489,11 +492,11 @@ const submitGalleryForm = async (): Promise<void> => {
   try {
     if (dialogMode.value === 'create') {
       await axios.post('/api/admin/galleries', payload)
-      toast.success('图库创建成功')
+      toast.success(t('galleryAdmin.messages.galleryCreated'))
     } else if (galleryForm.id !== null) {
       await axios.put(`/api/admin/galleries/${galleryForm.id}`, payload)
       await syncGalleryImages(galleryForm.id)
-      toast.success('图库更新成功')
+      toast.success(t('galleryAdmin.messages.galleryUpdated'))
     }
     dialogVisible.value = false
     await fetchGalleries()
@@ -552,10 +555,10 @@ const submitImageForm = async (): Promise<void> => {
   try {
     if (imageDialogMode.value === 'create') {
       await axios.post(`/api/admin/galleries/${currentGallery.value.id}/images`, payload)
-      toast.success('图片添加成功')
+      toast.success(t('galleryAdmin.messages.imageAdded'))
     } else if (imageForm.id !== null) {
       await axios.put(`/api/admin/galleries/${currentGallery.value.id}/images/${imageForm.id}`, payload)
-      toast.success('图片更新成功')
+      toast.success(t('galleryAdmin.messages.imageUpdated'))
     }
     imageDialogVisible.value = false
     await Promise.all([fetchImages(currentGallery.value.id), fetchGalleries()])
@@ -568,7 +571,7 @@ const submitImageForm = async (): Promise<void> => {
 
 const showImagePreview = (url?: string | null, title?: string | null): void => {
   if (!url) return
-  Object.assign(previewImage, { url, title: title || '图片预览' })
+  Object.assign(previewImage, { url, title: title || t('galleryAdmin.preview.imageTitle') })
   previewDialogVisible.value = true
 }
 const isImageSelected = (imageId: GalleryId): boolean => selectedImages.value.some((image) => image.id === imageId)
@@ -582,21 +585,25 @@ const setConfirmation = (values: Partial<GalleryConfirmation>): void => {
     open: true,
     type: '',
     target: null,
-    confirmLabel: '删除',
+    confirmLabel: t('galleryAdmin.actions.delete'),
     ...values
   })
 }
 const requestDeleteGallery = (gallery: GalleryRecord): void => setConfirmation({
-  type: 'delete-gallery', target: gallery, title: '删除图库？',
-  description: `图库“${galleryTitle(gallery)}”及其中图片将被永久删除，此操作不可恢复。`
+  type: 'delete-gallery', target: gallery,
+  title: t('galleryAdmin.confirm.deleteGalleryTitle'),
+  description: t('galleryAdmin.confirm.deleteGalleryDescription', { title: galleryTitle(gallery) })
 })
 const requestDeleteImage = (image: GalleryImage): void => setConfirmation({
-  type: 'delete-image', target: image, title: '删除图片？',
-  description: `图片“${image.title || image.id}”将被永久删除，此操作不可恢复。`
+  type: 'delete-image', target: image,
+  title: t('galleryAdmin.confirm.deleteImageTitle'),
+  description: t('galleryAdmin.confirm.deleteImageDescription', { title: image.title || image.id })
 })
 const requestBatchDeleteImages = (): void => setConfirmation({
-  type: 'batch-delete-images', target: [...selectedImages.value], title: '批量删除图片？',
-  description: `${selectedImages.value.length} 张图片将被永久删除，此操作不可恢复。`, confirmLabel: '批量删除'
+  type: 'batch-delete-images', target: [...selectedImages.value],
+  title: t('galleryAdmin.confirm.batchDeleteImagesTitle'),
+  description: t('galleryAdmin.confirm.batchDeleteImagesDescription', { count: selectedImages.value.length }),
+  confirmLabel: t('galleryAdmin.confirm.batchDeleteImages', { count: selectedImages.value.length })
 })
 const executeConfirmedAction = async (): Promise<void> => {
   const { type, target } = confirmation
@@ -604,17 +611,17 @@ const executeConfirmedAction = async (): Promise<void> => {
   try {
     if (type === 'delete-gallery' && isGalleryRecord(target)) {
       await axios.delete(`/api/admin/galleries/${target.id}`)
-      toast.success('图库已删除')
+      toast.success(t('galleryAdmin.messages.galleryDeleted'))
       await fetchGalleries()
     } else if (type === 'delete-image' && isGalleryImage(target) && currentGallery.value) {
       await axios.delete(`/api/admin/galleries/${currentGallery.value.id}/images/${target.id}`)
-      toast.success('图片已删除')
+      toast.success(t('galleryAdmin.messages.imageDeleted'))
       await Promise.all([fetchImages(currentGallery.value.id), fetchGalleries()])
     } else if (type === 'batch-delete-images' && Array.isArray(target) && currentGallery.value) {
       await axios.post(`/api/admin/galleries/${currentGallery.value.id}/images/batch-delete`, {
         image_ids: target.map((image) => image.id)
       })
-      toast.success('图片已批量删除')
+      toast.success(t('galleryAdmin.messages.imagesDeleted'))
       await Promise.all([fetchImages(currentGallery.value.id), fetchGalleries()])
     }
   } catch (error) {

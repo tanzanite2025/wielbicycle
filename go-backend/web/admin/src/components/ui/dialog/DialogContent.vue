@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { translateAdmin as t } from '@/i18n'
 import type { DialogContentEmits, DialogContentProps } from 'reka-ui'
 
 import type { HTMLAttributes } from 'vue'
@@ -56,7 +57,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
       >
         <Button variant="close" class="absolute right-3 top-3 z-30" size="icon">
           <XIcon />
-          <span class="sr-only">关闭</span>
+          <span class="sr-only">{{ t('common.close') }}</span>
         </Button>
       </DialogClose>
     </DialogContent>

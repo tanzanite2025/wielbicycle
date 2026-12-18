@@ -16,12 +16,14 @@ func newDependencyRepositories(db *gorm.DB) (Repositories, error) {
 	fitmentAxleInterfaceStandardEvidenceRepository := repository.NewFitmentAxleInterfaceStandardEvidenceRepository(db)
 
 	postRepo := repository.NewPostRepository(db)
+	downloadDocumentRepo := repository.NewDownloadDocumentRepository(db)
 	blogCategoryRepo := repository.NewBlogCategoryRepository(db)
 	postRepo.ConfigureCategoryRepository(blogCategoryRepo)
 
 	repos := Repositories{
 		User:                                 repository.NewUserRepository(db),
 		Post:                                 postRepo,
+		DownloadDocument:                     downloadDocumentRepo,
 		BlogCategory:                         blogCategoryRepo,
 		StorefrontRouteCatalog:               repository.NewStorefrontRouteCatalogRepository(db),
 		StorefrontURLSearchProfiles:          repository.NewStorefrontURLSearchProfileRepository(db),

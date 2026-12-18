@@ -69,7 +69,7 @@ export const useMediaAssetPicker = (
       console.error('Failed to load media assets:', error)
       assets.value = []
       pagination.total = 0
-      loadError.value = '可选素材加载失败，请重试'
+      loadError.value = 'loadFailed'
     } finally {
       if (!disposed && generation === requestGeneration) loading.value = false
     }

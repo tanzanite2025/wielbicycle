@@ -1,6 +1,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import type { ComputedRef, Ref } from 'vue'
 import { toast } from 'vue-sonner'
+import { translateAdmin as t } from '@/i18n'
 import { faqAdminApi } from '@/api/faq'
 import { buildFAQPageOptions } from '@/lib/faqAdminPresentation'
 import type { FAQID, FAQItemLike, FAQStructureMap, FAQStructurePage } from '@/lib/faqAdminPresentation'
@@ -93,13 +94,13 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
 
   const validateForm = (payload: FAQPayload): boolean => {
     clearFormErrors()
-    if (!payload.question) formErrors.question = '请输入问题'
-    if (!payload.answer) formErrors.answer = '请输入答案'
-    if (payload.answer_image_url && !payload.answer_image_alt) formErrors.answer = 'FAQ 图片需要填写替代文本'
-    if (!payload.locale) formErrors.locale = '请选择语言'
-    if (!payload.page_id) formErrors.page_id = '请选择页面'
+    if (!payload.question) formErrors.question = t('faqAdmin.questionRequired')
+    if (!payload.answer) formErrors.answer = t('faqAdmin.answerRequired')
+    if (payload.answer_image_url && !payload.answer_image_alt) formErrors.answer = t('faqAdmin.imageAltRequired')
+    if (!payload.locale) formErrors.locale = t('faqAdmin.languageRequired')
+    if (!payload.page_id) formErrors.page_id = t('faqAdmin.pageRequired')
     if (Object.keys(formErrors).length > 0) {
-      toast.error('请检查 FAQ 表单中的必填项')
+      toast.error(t('faqAdmin.checkRequiredFields'))
       return false
     }
     return true
@@ -178,6 +179,7 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
       dialogVisible.value = true
     } catch (error) {
       console.error('Failed to fetch FAQ detail:', error)
+      toast.error(t('faqAdmin.detailLoadFailed'))
     }
   }
 
@@ -189,15 +191,16 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
     try {
       if (dialogMode.value === 'create') {
         await faqAdminApi.createFAQ(payload)
-        toast.success('FAQ 创建成功')
+        toast.success(t('faqAdmin.created'))
       } else {
         await faqAdminApi.updateFAQ(faqForm.id as FAQID, payload)
-        toast.success('FAQ 更新成功')
+        toast.success(t('faqAdmin.updated'))
       }
       dialogVisible.value = false
       await onChanged()
     } catch (error) {
       console.error('Failed to save FAQ:', error)
+      toast.error(t('faqAdmin.saveFailed'))
     } finally {
       submitting.value = false
     }

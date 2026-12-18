@@ -1774,5 +1774,8 @@
       "previousPhoto": "ภาพก่อนหน้า",
       "nextPhoto": "ภาพถัดไป"
     }
+  },
+  "resourcesDownloads": {
+    "navLabel": "ดาวน์โหลด"
   }
 }

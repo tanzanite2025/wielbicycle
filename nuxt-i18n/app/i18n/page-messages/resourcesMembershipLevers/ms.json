@@ -1,10 +1,11 @@
 {
   "title": "Tahap Keahlian dan Peraturan Mata",
-  "intro": "Semak peringkat ahli, tahap diskaun, peraturan pendapatan, kadar penebusan, ganjaran rujukan dan peraturan daftar masuk.",
+  "intro": "Lihat tahap keahlian, diskaun dan mata daripada pesanan yang selesai serta daftar masuk harian.",
   "seoTitle": "Tahap Keahlian dan Peraturan Mata",
-  "seoDescription": "Semak tahap keahlian, peraturan perolehan mata, kadar penebusan, ganjaran rujukan dan ganjaran daftar masuk harian.",
+  "seoDescription": "Lihat tahap keahlian, peraturan perolehan mata dan ganjaran daftar masuk harian.",
   "feedbackTitle": "Kongsi maklum balas anda tentang tahap keahlian dan mata",
-  "feedbackSubtitle": "Beritahu kami sama ada peraturan peringkat, peraturan pendapatan, penebusan, ganjaran rujukan atau butiran daftar masuk adalah jelas.",
+  "feedbackSubtitle": "Beritahu kami jika tahap keahlian, diskaun dan peraturan mata mudah difahami.",
+  "configurationUnavailable": "Tetapan keahlian tidak tersedia buat sementara waktu.",
   "levels": {
     "title": "Tahap Keahlian",
     "header": {

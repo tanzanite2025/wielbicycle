@@ -142,6 +142,8 @@ func validateMediaUpload(file *multipart.FileHeader, requestedType, requestedPur
 		return "image", upload.ValidateFile(file, upload.ProductImageRule)
 	case "video":
 		return "video", upload.ValidateFile(file, upload.ProductVideoRule)
+	case "document":
+		return "document", upload.ValidateFile(file, upload.PublicDownloadDocumentRule)
 	default:
 		if purpose != "" {
 			if _, ok := upload.RuleForSpec(purpose); !ok {

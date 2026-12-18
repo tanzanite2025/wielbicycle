@@ -1,8 +1,4 @@
-import {
-  buildLanguageOptions,
-  buildLocaleFilterOptions as buildSupportedLocaleFilterOptions,
-  localeNameFromLanguages
-} from '@/lib/languages'
+import { translateAdmin, type AdminLocale } from '@/i18n'
 import type { AdminLanguage, LanguageOption } from '@/lib/languages'
 
 export type FAQStatusTone = 'green' | 'gray'
@@ -42,25 +38,29 @@ export interface FAQStructurePage {
 
 export type FAQStructureMap = Record<string, FAQStructurePage[] | undefined>
 
-export const FAQ_STATUS_FILTER_OPTIONS: LanguageOption[] = [
-  { label: '全部状态', value: 'all' },
-  { label: '已发布', value: 'published' },
-  { label: '草稿', value: 'draft' }
+export const buildFaqStatusFilterOptions = (): LanguageOption[] => [
+  { label: translateAdmin('faqAdmin.allStatuses'), value: 'all' },
+  { label: statusName('published'), value: 'published' },
+  { label: statusName('draft'), value: 'draft' },
 ]
 
-export const buildLocaleFilterOptions = buildSupportedLocaleFilterOptions
-
-export const buildStructureLocaleOptions = buildLanguageOptions
-
-export const localeName = localeNameFromLanguages
-export const statusName = (status?: string | null): string => ({ published: '已发布', draft: '草稿', active: '启用', hidden: '隐藏' })[status || ''] || status || '-'
+export const statusName = (status?: string | null): string =>
+  status ? translateAdmin(`faqAdmin.status.${status}`, {}, status) : '-'
 export const statusTone = (status?: string | null): FAQStatusTone => ({ published: 'green', draft: 'gray', active: 'green', hidden: 'gray' } as Record<string, FAQStatusTone>)[status || ''] || 'gray'
 export const visibilityName = (status?: string | null): string => statusName(status)
 export const visibilityTone = (status?: string | null): FAQStatusTone => statusTone(status)
-export const routeStatusName = (status?: string | null): string => ({ current: '路由当前', alias: '路由别名', stale: '路由过期', missing: '路由缺失' })[status || ''] || status || '未同步'
+export const routeStatusName = (status?: string | null): string =>
+  status ? translateAdmin(`faqAdmin.routeStatus.${status}`, {}, status) : translateAdmin('faqAdmin.routeStatus.unsynced')
 export const routeStatusTone = (status?: string | null): FAQStatusTone => ({ current: 'green', alias: 'green', stale: 'gray', missing: 'gray' } as Record<string, FAQStatusTone>)[status || ''] || 'gray'
-export const domainName = (domain?: string | null): string => ({ products: 'PRODUCTS', guides: 'GUIDES', support: 'SUPPORT', company: 'COMPANY' })[domain || ''] || (domain || 'GENERAL').toUpperCase()
-export const formatDate = (dateString?: string | number | Date | null): string => dateString ? new Date(dateString).toLocaleString('zh-CN') : '-'
+export const domainName = (domain?: string | null): string => {
+  const code = domain || 'general'
+  return translateAdmin(`faqAdmin.domain.${code}`, {}, code.toUpperCase())
+}
+export const formatDate = (value: string | number | null | undefined, locale: AdminLocale): string => {
+  if (!value) return '-'
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString(locale)
+}
 export const plainTextFromHTML = (value?: string | null): string => String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 
 const pagesForLocale = (faqStructures: FAQStructureMap, locale: string): FAQStructurePage[] => (
@@ -92,7 +92,7 @@ export const buildFAQPageOptions = (faqStructures: FAQStructureMap, locale: stri
 )
 
 export const buildPageFilterOptions = (faqStructures: FAQStructureMap, locale: string): LanguageOption[] => [
-  { label: '全部页面', value: 'all' },
+  { label: translateAdmin('faqAdmin.allPages'), value: 'all' },
   ...uniquePageOptions(pagesForLocale(faqStructures, locale))
 ]
 

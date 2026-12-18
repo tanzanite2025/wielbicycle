@@ -1,6 +1,8 @@
 import { computed, reactive, ref, watch } from 'vue'
 import type { ComputedRef, Ref } from 'vue'
 import { faqAdminApi } from '@/api/faq'
+import { toast } from 'vue-sonner'
+import { translateAdmin as t } from '@/i18n'
 import {
   buildPageFilterOptions
 } from '@/lib/faqAdminPresentation'
@@ -59,6 +61,7 @@ export function useFaqList({ faqStructures, activeStructureLocale }: UseFaqListO
       selectedFAQs.value = []
     } catch (error) {
       console.error('Failed to fetch FAQs:', error)
+      toast.error(t('faqAdmin.listLoadFailed'))
     } finally {
       loading.value = false
     }

@@ -6,7 +6,7 @@
         <AlertDialogDescription>{{ description }}</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>取消</AlertDialogCancel>
+        <AlertDialogCancel>{{ cancelLabel }}</AlertDialogCancel>
         <AlertDialogAction :variant="destructive ? 'destructive' : 'default'" @click="emit('confirm')">
           {{ confirmLabel }}
         </AlertDialogAction>
@@ -32,10 +32,12 @@ withDefaults(defineProps<{
   title: string
   description: string
   confirmLabel?: string
+  cancelLabel?: string
   destructive?: boolean
 }>(), {
   open: false,
   confirmLabel: '确定',
+  cancelLabel: '取消',
   destructive: false
 })
 

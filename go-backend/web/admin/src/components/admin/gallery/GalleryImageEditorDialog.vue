@@ -3,8 +3,8 @@
     <DialogContent size="md" class="max-h-[90dvh] overflow-y-auto" @open-auto-focus.prevent>
       <form class="space-y-5" @submit.prevent="emit('submit')">
         <DialogHeader>
-          <DialogTitle>{{ mode === 'create' ? '添加图片' : '编辑图片' }}</DialogTitle>
-          <DialogDescription>从媒体仓库选择图片，图库只维护标题、描述和排序。</DialogDescription>
+          <DialogTitle>{{ mode === 'create' ? t('galleryAdmin.imageEditor.addTitle') : t('galleryAdmin.imageEditor.editTitle') }}</DialogTitle>
+          <DialogDescription>{{ t('galleryAdmin.imageEditor.description') }}</DialogDescription>
         </DialogHeader>
 
         <GalleryImageFields
@@ -15,10 +15,10 @@
         />
 
         <DialogFooter>
-          <Button type="button" variant="outline" @click="emit('update:open', false)">取消</Button>
+          <Button type="button" variant="outline" @click="emit('update:open', false)">{{ t('common.cancel') }}</Button>
           <Button type="submit" :disabled="submitting">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
-            {{ submitting ? '保存中' : '保存图片' }}
+            {{ submitting ? t('common.saving') : t('galleryAdmin.imageEditor.saveImage') }}
           </Button>
         </DialogFooter>
       </form>
@@ -32,6 +32,9 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import GalleryImageFields from './GalleryImageFields.vue'
 import type { GalleryDialogMode, GalleryFormErrors, GalleryImageForm } from '@/modules/gallery/galleryTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   open?: boolean

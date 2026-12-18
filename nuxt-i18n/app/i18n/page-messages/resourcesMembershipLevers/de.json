@@ -1,10 +1,11 @@
 {
   "title": "Mitgliedsstufen und Punkteregeln",
-  "intro": "Überprüfen Sie Mitgliedsstufen, Rabattstufen, Verdienstregeln, Einlöseraten, Empfehlungsprämien und Check-in-Regeln.",
+  "intro": "Informieren Sie sich über Mitgliedsstufen, Rabatte, das Sammeln von Punkten und die Belohnungen für den täglichen Check-in.",
   "seoTitle": "Mitgliedsstufen und Punkteregeln",
-  "seoDescription": "Überprüfen Sie die Mitgliedschaftsstufen, Punktesammelregeln, Einlöseraten, Empfehlungsprämien und tägliche Check-in-Prämien.",
+  "seoDescription": "Informationen zu Mitgliedsstufen, zum Sammeln von Punkten und zu Belohnungen für den täglichen Check-in.",
   "feedbackTitle": "Teilen Sie Ihr Feedback zu Mitgliedschaftsstufen und Punkten",
-  "feedbackSubtitle": "Sagen Sie uns, ob die Stufenregeln, Verdienstregeln, Einlösung, Empfehlungsprämien oder Check-in-Details klar sind.",
+  "feedbackSubtitle": "Sagen Sie uns, ob die Mitgliedsstufen, Rabatte und Regeln fürs Punktesammeln und Einchecken verständlich sind.",
+  "configurationUnavailable": "Die Mitgliedschaftseinstellungen sind vorübergehend nicht verfügbar.",
   "levels": {
     "title": "Mitgliedschaftsstufen",
     "header": {

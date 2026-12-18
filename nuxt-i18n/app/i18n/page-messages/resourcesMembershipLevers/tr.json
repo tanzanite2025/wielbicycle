@@ -1,10 +1,11 @@
 {
   "title": "Üyelik Seviyeleri ve Puan Kuralları",
-  "intro": "Üye katmanlarını, indirim seviyelerini, kazanç kurallarını, kullanım oranlarını, yönlendirme ödüllerini ve giriş kurallarını inceleyin.",
+  "intro": "Üyelik seviyelerini, indirimleri ve tamamlanan siparişlerden ve günlük girişlerden kazanılan puanları inceleyin.",
   "seoTitle": "Üyelik Seviyeleri ve Puan Kuralları",
-  "seoDescription": "Üyelik seviyelerini, puan kazanma kurallarını, kullanım oranlarını, yönlendirme ödüllerini ve günlük giriş ödüllerini inceleyin.",
+  "seoDescription": "Üyelik seviyelerini, puan kazanma kurallarını ve günlük giriş ödüllerini inceleyin.",
   "feedbackTitle": "Üyelik seviyeleri ve puanlarla ilgili geri bildirimlerinizi paylaşın",
-  "feedbackSubtitle": "Seviye kurallarının, kazanma kurallarının, ödemenin, yönlendirme ödüllerinin veya giriş ayrıntılarının açık olup olmadığını bize bildirin.",
+  "feedbackSubtitle": "Üyelik seviyelerinin, indirimlerin ve puan kurallarının anlaşılır olup olmadığını bize bildirin.",
+  "configurationUnavailable": "Üyelik ayarlarına şu anda erişilemiyor.",
   "levels": {
     "title": "Üyelik Seviyeleri",
     "header": {

@@ -30,15 +30,15 @@
             </div>
             <div class="member-actions">
               <template v-if="!isLogged">
-                <button class="btn-primary" type="button" @click="emit('open-auth', 'register')">
+                <button class="btn-primary" type="button" @click="openAuthForm('register')">
                   {{ t('user.register', 'Register') }}
                 </button>
-                <button class="btn-secondary" type="button" @click="emit('open-auth', 'login')">
+                <button class="btn-secondary" type="button" @click="openAuthForm('login')">
                   {{ t('user.login', 'Login') }}
                 </button>
               </template>
               <template v-else>
-                <button class="btn-danger" type="button" @click="emit('logout')">
+                <button class="btn-danger" type="button" @click="doLogout">
                   {{ t('user.logout', 'Logout') }}
                 </button>
               </template>
@@ -74,7 +74,7 @@
                     </span>
                   </span>
                   <span class="stat-value" :class="{ highlight: !isLogged }">
-                    {{ isLogged ? formatDiscountRate(levelDiscounts.discountRate) : '?' }}
+                    {{ isLogged ? (levelDiscounts.discountRate === null ? '—' : `${levelDiscounts.discountRate}%`) : '?' }}
                   </span>
                 </div>
               </div>
@@ -117,54 +117,60 @@
         </div>
       </div>
     </section>
+
+    <LazyAuthModal
+      v-if="showAuthModal"
+      v-model="showAuthModal"
+      :default-mode="authMode"
+      embedded
+      @mode-change="authMode = $event"
+      @success="handleAuthSuccess"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import BadgeAvatar from '~/components/BadgeAvatar.vue'
+import { useMembership } from '~/composables/useMembership'
 import { usePageMessages } from '~/composables/usePageMessages'
 
-interface ProfileInfo {
-  fullName?: string
-  company?: string
-  country?: string
-  phone?: string
-}
-
-interface TierRecord {
-  min?: number | string | null
-}
-
-interface TierInfo {
-  current: TierRecord | null
-  next: TierRecord | null
-  pct: number
-}
-
-interface LevelDiscounts {
-  discountRate: number
-}
-
-const props = withDefaults(defineProps<{
+withDefaults(defineProps<{
   isModal?: boolean
-  isLogged: boolean
-  levelName: string
-  topTierImage: string
-  points: number
-  profileInfo?: ProfileInfo | null
-  tierInfo: TierInfo
-  levelDiscounts: LevelDiscounts
 }>(), {
   isModal: false,
-  profileInfo: null,
 })
 
-const emit = defineEmits<{
-  (event: 'open-auth', mode: 'login' | 'register'): void
-  (event: 'logout'): void
-}>()
+const {
+  isLogged,
+  levelName,
+  topTierImage,
+  points,
+  profileInfo,
+  tierInfo,
+  levelDiscounts,
+  doLogout,
+  initMembership,
+  refreshData,
+} = useMembership()
+
+const showAuthModal = ref(false)
+const authMode = ref<'login' | 'register'>('login')
+
+const openAuthForm = (mode: 'login' | 'register') => {
+  authMode.value = mode
+  showAuthModal.value = true
+}
+
+const handleAuthSuccess = async () => {
+  showAuthModal.value = false
+  await refreshData()
+}
+
+onMounted(() => {
+  void initMembership()
+})
 
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
@@ -187,18 +193,9 @@ const normalizeLevelKey = (value: string) =>
   value.toLowerCase().trim().replace(/\s+/g, '-')
 
 const displayLevelName = computed(() => {
-  const rawLevel = String(props.levelName || '')
+  const rawLevel = levelName.value
   if (!rawLevel || rawLevel === '—') return rawLevel
   return t(`resourcesMembershipMyInfo.levels.rows.${normalizeLevelKey(rawLevel)}`, rawLevel)
 })
 
-const formatBenefitNumber = (value: number) => {
-  const numericValue = Number(value)
-  if (!Number.isFinite(numericValue)) return '0'
-  return Number.isInteger(numericValue)
-    ? String(numericValue)
-    : numericValue.toFixed(2).replace(/\.?0+$/, '')
-}
-
-const formatDiscountRate = (value: number) => `${formatBenefitNumber(value)}%`
 </script>

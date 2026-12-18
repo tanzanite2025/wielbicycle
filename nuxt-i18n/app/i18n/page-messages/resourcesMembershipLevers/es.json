@@ -1,10 +1,11 @@
 {
   "title": "Niveles de membresía y reglas de puntos",
-  "intro": "Revise los niveles de miembros, los niveles de descuento, las reglas de obtención, las tasas de canje, las recompensas por referencias y las reglas de registro.",
+  "intro": "Consulta los niveles de membresía, los descuentos y los puntos por pedidos completados y registros diarios.",
   "seoTitle": "Niveles de membresía y reglas de puntos",
-  "seoDescription": "Revise los niveles de membresía, las reglas para obtener puntos, las tasas de canje, las recompensas por referencias y las recompensas por registro diario.",
+  "seoDescription": "Consulta los niveles de membresía, las reglas para ganar puntos y las recompensas por registro diario.",
   "feedbackTitle": "Comparta sus comentarios sobre los niveles y puntos de membresía",
-  "feedbackSubtitle": "Díganos si las reglas de niveles, las reglas de ganancias, el canje, las recompensas por referencias o los detalles de registro son claros.",
+  "feedbackSubtitle": "Cuéntanos si los niveles de membresía, los descuentos y las reglas de puntos son claros.",
+  "configurationUnavailable": "La configuración de la membresía no está disponible temporalmente.",
   "levels": {
     "title": "Niveles de membresía",
     "header": {

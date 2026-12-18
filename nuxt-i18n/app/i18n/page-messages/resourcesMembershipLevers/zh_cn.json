@@ -1,10 +1,11 @@
 {
   "title": "会员等级与积分规则",
-  "intro": "查看会员等级、折扣权益、积分获取、积分兑换、邀请奖励和签到规则。",
+  "intro": "查看会员等级、折扣权益、订单返积分和每日签到规则。",
   "seoTitle": "会员等级与积分规则",
-  "seoDescription": "查看会员等级、积分获取规则、兑换比例、邀请奖励和每日签到奖励。",
+  "seoDescription": "查看会员等级、订单返积分比例和每日签到奖励。",
   "feedbackTitle": "分享您对会员等级和积分规则的反馈",
-  "feedbackSubtitle": "告诉我们等级权益、积分获取、兑换比例、邀请奖励或签到规则是否清楚。",
+  "feedbackSubtitle": "告诉我们等级权益、折扣和积分规则是否清楚。",
+  "configurationUnavailable": "会员配置暂时无法加载。",
   "levels": {
     "title": "会员等级",
     "header": {

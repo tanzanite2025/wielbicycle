@@ -49,18 +49,22 @@ const endpoint = '/api/admin/content/refund-cancellation-policy'
 
 export const refundCancellationPolicyApi = {
   async get(locale: string): Promise<RefundCancellationPolicyResponse> {
-    const response = await axios.get<RefundCancellationPolicyResponse>(endpoint, { params: { locale } })
+    const response = await axios.get<RefundCancellationPolicyResponse>(endpoint, {
+      params: { locale },
+      suppressGlobalErrorToast: true,
+    })
     return response.data
   },
 
   async update(locale: string, policy: RefundCancellationPolicy): Promise<RefundCancellationPolicyResponse> {
-    const response = await axios.put<RefundCancellationPolicyResponse>(endpoint, { locale, policy })
+    const response = await axios.put<RefundCancellationPolicyResponse>(endpoint, { locale, policy }, { suppressGlobalErrorToast: true })
     return response.data
   },
 
   async uploadImage(formData: FormData): Promise<MediaAsset> {
     const path = `${endpoint}/assets`
-    const payload = requireApiObject(unwrapApiPayload(await axios.post(path, formData), path), path)
+    const response = await axios.post(path, formData, { suppressGlobalErrorToast: true })
+    const payload = requireApiObject(unwrapApiPayload(response, path), path)
     return requireApiObjectField<MediaAsset>(payload, 'asset', path)
   },
 }

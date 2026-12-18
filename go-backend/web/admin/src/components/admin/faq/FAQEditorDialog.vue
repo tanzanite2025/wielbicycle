@@ -3,20 +3,20 @@
     <DialogContent size="md" class="max-h-[90dvh] overflow-y-auto" @open-auto-focus.prevent>
       <form class="space-y-5" @submit.prevent="$emit('submit')">
         <DialogHeader>
-          <DialogTitle>{{ dialogMode === 'create' ? '添加 FAQ' : '编辑 FAQ' }}</DialogTitle>
-          <DialogDescription>填写面向访客的问题与答案，并设置其展示位置。</DialogDescription>
+          <DialogTitle>{{ dialogMode === 'create' ? t('faqAdmin.addFaq') : t('faqAdmin.editFaq') }}</DialogTitle>
+          <DialogDescription>{{ t('faqAdmin.editorDescription') }}</DialogDescription>
         </DialogHeader>
 
-        <AdminFormField label="问题" required :error="formErrors.question">
+        <AdminFormField :label="t('faqAdmin.question')" required :error="formErrors.question">
           <Textarea
             v-model="faqForm.question"
             class="min-h-20"
-            placeholder="请输入问题"
+            :placeholder="t('faqAdmin.questionRequired')"
             @input="$emit('clear-error', 'question')"
           />
         </AdminFormField>
 
-        <AdminFormField label="答案" required :error="formErrors.answer">
+        <AdminFormField :label="t('faqAdmin.answer')" required :error="formErrors.answer">
           <FaqAnswerEditor
             :model-value="faqForm.answer"
             v-model:image-url="faqForm.answer_image_url"
@@ -27,23 +27,24 @@
 
         <div class="grid gap-4 sm:grid-cols-2">
           <AdminFormField
-            label="语言"
+            :label="t('faqAdmin.language')"
             required
             :error="formErrors.locale"
-            :description="isPlacementReadonly ? '当前上下文已锁定' : ''"
+            :description="isPlacementReadonly ? t('faqAdmin.languageLocked') : ''"
           >
             <StorefrontLocaleSelect
               v-model="faqForm.locale"
               :language-options="languageOptions"
               :disabled="isPlacementReadonly"
               :locked="isPlacementReadonly"
-              locked-title="当前上下文已锁定"
+              :locked-title="t('faqAdmin.languageLocked')"
+              :placeholder="t('faqAdmin.languageRequired')"
             />
           </AdminFormField>
 
-          <AdminFormField label="页面" required :error="formErrors.page_id" :description="placementLocked ? '从页面添加时页面已锁定' : ''">
+          <AdminFormField :label="t('faqAdmin.page')" required :error="formErrors.page_id" :description="placementLocked ? t('faqAdmin.pageLocked') : ''">
             <Select v-model="faqForm.page_id" :disabled="placementLocked">
-              <SelectTrigger class="w-full"><SelectValue placeholder="选择前端页面" /></SelectTrigger>
+              <SelectTrigger class="w-full"><SelectValue :placeholder="t('faqAdmin.pageRequired')" /></SelectTrigger>
               <SelectContent>
                 <SelectItem v-for="page in faqPageOptions" :key="page.value" :value="page.value">
                   {{ page.label }}
@@ -52,26 +53,26 @@
             </Select>
           </AdminFormField>
 
-          <AdminFormField label="状态" required>
+          <AdminFormField :label="t('faqAdmin.statusLabel')" required>
             <Select v-model="faqForm.status">
               <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="published">已发布</SelectItem>
-                <SelectItem value="draft">草稿</SelectItem>
+                <SelectItem value="published">{{ t('faqAdmin.status.published') }}</SelectItem>
+                <SelectItem value="draft">{{ t('faqAdmin.status.draft') }}</SelectItem>
               </SelectContent>
             </Select>
           </AdminFormField>
 
-          <AdminFormField label="排序">
+          <AdminFormField :label="t('faqAdmin.sortOrder')">
             <Input v-model.number="faqForm.order" type="number" min="0" max="9999" step="1" />
           </AdminFormField>
         </div>
 
         <DialogFooter>
-          <Button type="button" variant="outline" @click="openModel = false">取消</Button>
+          <Button type="button" variant="outline" @click="openModel = false">{{ t('common.cancel') }}</Button>
           <Button type="submit" :disabled="submitting">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
-            {{ submitting ? '保存中' : '保存 FAQ' }}
+            {{ submitting ? t('common.saving') : t('common.save') }}
           </Button>
         </DialogFooter>
       </form>
@@ -80,6 +81,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateAdmin as t } from '@/i18n'
 import { computed } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import type { LanguageOption } from '@/lib/languages'

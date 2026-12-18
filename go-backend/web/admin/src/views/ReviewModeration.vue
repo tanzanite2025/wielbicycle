@@ -2,13 +2,13 @@
   <div class="flex h-full min-h-0 flex-col gap-4 overflow-hidden">
     <AdminPageHeader
       class="shrink-0"
-      title="评价审核"
-      description="审核通过后，评价才会进入商品详情、评分摘要和搜索引擎结构化数据"
+      :title="t('nav.content-reviews')"
+      :description="t('reviewModeration.description')"
     >
       <template #actions>
         <Button variant="outline" size="sm" :disabled="loading" @click="fetchReviews">
           <RefreshCw :class="['size-3.5', loading && 'animate-spin']" />
-          刷新
+          {{ t('common.refresh') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -16,25 +16,22 @@
     <AdminFilterPanel class="shrink-0">
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[180px_minmax(0,1fr)_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('reviewModeration.statusLabel') }}</span>
           <select v-model="status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
-            <option value="pending">待审核</option>
-            <option value="approved">已通过</option>
-            <option value="rejected">已拒绝</option>
-            <option value="all">全部</option>
+            <option v-for="option in statusOptions" :key="option" :value="option">{{ statusLabel(option) }}</option>
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
-          <Input v-model="searchInput" placeholder="商品、SKU、用户、标题或内容" />
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('reviewModeration.filters.search') }}</span>
+          <Input v-model="searchInput" :placeholder="t('reviewModeration.filters.searchPlaceholder')" />
         </label>
         <div class="flex items-end gap-2">
           <Button type="submit" class="h-9 px-3 text-[14px] font-black uppercase tracking-wider" :disabled="loading">
             <Search class="size-3.5" />
-            查询
+            {{ t('reviewModeration.filters.search') }}
           </Button>
           <Button type="button" variant="outline" class="h-9 px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
-            重置
+            {{ t('reviewModeration.filters.reset') }}
           </Button>
         </div>
       </form>
@@ -45,49 +42,50 @@
         <Table class="min-w-[860px]">
           <TableHeader>
             <TableRow>
-              <TableHead class="w-20">ID</TableHead>
-              <TableHead class="w-28">评分</TableHead>
-              <TableHead class="w-48">商品</TableHead>
-              <TableHead class="w-36">用户</TableHead>
-              <TableHead>评价</TableHead>
-              <TableHead class="w-28">状态</TableHead>
-              <TableHead class="w-40">提交时间</TableHead>
+              <TableHead class="w-20">{{ t('reviewModeration.table.id') }}</TableHead>
+              <TableHead class="w-28">{{ t('reviewModeration.table.rating') }}</TableHead>
+              <TableHead class="w-48">{{ t('reviewModeration.product') }}</TableHead>
+              <TableHead class="w-36">{{ t('reviewModeration.user') }}</TableHead>
+              <TableHead>{{ t('reviewModeration.table.review') }}</TableHead>
+              <TableHead class="w-28">{{ t('reviewModeration.statusLabel') }}</TableHead>
+              <TableHead class="w-40">{{ t('reviewModeration.table.submittedAt') }}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             <TableRow v-if="!loading && reviews.length === 0">
               <TableCell colspan="7" class="h-40 text-center text-sm text-muted-foreground">
-                当前筛选下没有评价
+                {{ t('reviewModeration.table.empty') }}
               </TableCell>
             </TableRow>
             <TableRow
               v-for="item in reviews"
               :key="item.id"
               class="cursor-pointer"
- :class="selected?.id === item.id ? 'bg-primary/5': ''"
+              :class="selected?.id === item.id ? 'bg-primary/5' : ''"
               @click="selectReview(item)"
             >
               <TableCell class="font-mono text-[14px]">#{{ item.id }}</TableCell>
               <TableCell>
-                <div class="flex items-center gap-0.5 text-amber-500">
+                <div class="flex items-center gap-0.5 text-amber-500" role="img" :aria-label="t('reviewModeration.ratingOutOfFive', { rating: item.rating })">
                   <Star
                     v-for="star in 5"
                     :key="star"
- :class="['size-3', star <= item.rating ? 'fill-current': 'text-muted-foreground/30']"
+                    :class="['size-3', star <= item.rating ? 'fill-current' : 'text-muted-foreground/30']"
+                    aria-hidden="true"
                   />
                 </div>
               </TableCell>
               <TableCell>
- <p class="truncate text-[14px] font-semibold">{{ item.product?.name || '商品已删除'}}</p>
- <p class="font-mono text-[14px] text-muted-foreground">{{ item.product?.sku || '-'}}</p>
+                <p class="truncate text-[14px] font-semibold">{{ item.product?.name || t('reviewModeration.productDeleted') }}</p>
+                <p class="font-mono text-[14px] text-muted-foreground">{{ item.product?.sku || '-' }}</p>
               </TableCell>
               <TableCell>
- <p class="truncate text-[14px] font-semibold">{{ item.user?.display_name || '未知用户'}}</p>
- <p class="truncate text-[14px] text-muted-foreground">{{ item.user?.email || '-'}}</p>
+                <p class="truncate text-[14px] font-semibold">{{ item.user?.display_name || t('reviewModeration.unknownUser') }}</p>
+                <p class="truncate text-[14px] text-muted-foreground">{{ item.user?.email || '-' }}</p>
               </TableCell>
               <TableCell>
- <p class="truncate text-[14px] font-semibold">{{ item.title || '无标题'}}</p>
- <p class="max-w-[300px] truncate text-[14px] text-muted-foreground">{{ item.content || '无内容'}}</p>
+                <p class="truncate text-[14px] font-semibold">{{ item.title || t('reviewModeration.noTitle') }}</p>
+                <p class="max-w-[300px] truncate text-[14px] text-muted-foreground">{{ item.content || t('reviewModeration.noContent') }}</p>
               </TableCell>
               <TableCell>
                 <Badge :variant="statusBadgeVariant(item.status)">
@@ -117,8 +115,8 @@
         <div v-if="selected" class="space-y-5">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">REVIEW #{{ selected.id }}</p>
- <h2 class="mt-1 truncate text-base font-black">{{ selected.title || '无标题评价'}}</h2>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('reviewModeration.details.reviewReference', { id: selected.id }) }}</p>
+              <h2 class="mt-1 truncate text-base font-black">{{ selected.title || t('reviewModeration.noTitle') }}</h2>
             </div>
             <Badge :variant="statusBadgeVariant(selected.status)">
               {{ statusLabel(selected.status) }}
@@ -127,33 +125,34 @@
 
           <div class="grid grid-cols-2 gap-2 text-[14px]">
             <div class="rounded-xl bg-muted/40 p-3">
-              <p class="font-black uppercase text-muted-foreground">商品</p>
- <p class="mt-1 truncate">{{ selected.product?.name || '商品已删除'}}</p>
- <p class="font-mono text-[14px] text-muted-foreground">{{ selected.product?.sku || '-'}}</p>
+              <p class="font-black uppercase text-muted-foreground">{{ t('reviewModeration.product') }}</p>
+              <p class="mt-1 truncate">{{ selected.product?.name || t('reviewModeration.productDeleted') }}</p>
+              <p class="font-mono text-[14px] text-muted-foreground">{{ selected.product?.sku || '-' }}</p>
             </div>
             <div class="rounded-xl bg-muted/40 p-3">
-              <p class="font-black uppercase text-muted-foreground">用户</p>
- <p class="mt-1 truncate">{{ selected.user?.display_name || '未知用户'}}</p>
- <p class="truncate text-[14px] text-muted-foreground">{{ selected.user?.email || '-'}}</p>
+              <p class="font-black uppercase text-muted-foreground">{{ t('reviewModeration.user') }}</p>
+              <p class="mt-1 truncate">{{ selected.user?.display_name || t('reviewModeration.unknownUser') }}</p>
+              <p class="truncate text-[14px] text-muted-foreground">{{ selected.user?.email || '-' }}</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-1 text-amber-500">
+          <div class="flex items-center gap-1 text-amber-500" role="img" :aria-label="t('reviewModeration.ratingOutOfFive', { rating: selected.rating })">
             <Star
               v-for="star in 5"
               :key="star"
- :class="['size-4', star <= selected.rating ? 'fill-current': 'text-muted-foreground/30']"
+              :class="['size-4', star <= selected.rating ? 'fill-current' : 'text-muted-foreground/30']"
+              aria-hidden="true"
             />
             <span class="ml-1 text-[14px] font-semibold text-foreground">{{ selected.rating }}/5</span>
           </div>
 
           <div class="space-y-2 text-sm">
- <p class="whitespace-pre-wrap leading-6">{{ selected.content || '无评价内容'}}</p>
+            <p class="whitespace-pre-wrap leading-6">{{ selected.content || t('reviewModeration.noContent') }}</p>
             <div v-if="selected.pros" class="border-l-2 border-emerald-500/50 pl-3 text-[14px] text-muted-foreground">
-              优点：{{ selected.pros }}
+              {{ t('reviewModeration.details.pros', { text: selected.pros }) }}
             </div>
             <div v-if="selected.cons" class="border-l-2 border-rose-500/50 pl-3 text-[14px] text-muted-foreground">
-              缺点：{{ selected.cons }}
+              {{ t('reviewModeration.details.cons', { text: selected.cons }) }}
             </div>
           </div>
 
@@ -162,28 +161,28 @@
               v-for="(image, index) in selected.images"
               :key="`${selected.id}-${index}`"
               :src="image"
-              :alt="`评价 ${selected.id} 图片 ${index + 1}`"
+              :alt="t('reviewModeration.details.imageAlt', { id: selected.id, number: index + 1 })"
               class="aspect-square rounded-md border object-cover"
               loading="lazy"
             />
           </div>
 
           <div class="border-y border-dashed py-3 text-[14px] text-muted-foreground">
-            <p>提交：{{ formatDate(selected.created_at) }}</p>
-            <p v-if="selected.moderated_at">审核：{{ formatDate(selected.moderated_at) }}</p>
+            <p>{{ t('reviewModeration.details.submittedAt', { date: formatDate(selected.created_at) }) }}</p>
+            <p v-if="selected.moderated_at">{{ t('reviewModeration.details.moderatedAt', { date: formatDate(selected.moderated_at) }) }}</p>
             <p v-if="selected.moderation_reason" class="mt-1 text-rose-600">
-              审核备注：{{ selected.moderation_reason }}
+              {{ t('reviewModeration.details.moderationNote', { note: selected.moderation_reason }) }}
             </p>
           </div>
 
           <div v-if="canModerate" class="space-y-2">
-            <label for="review-moderation-reason" class="text-[14px] font-semibold">审核备注</label>
+            <label for="review-moderation-reason" class="text-[14px] font-semibold">{{ t('reviewModeration.details.moderationNoteLabel') }}</label>
             <Textarea
               id="review-moderation-reason"
               v-model="moderationReason"
               class="min-h-24 resize-y"
               maxlength="1000"
-              placeholder="拒绝或退回待审核时建议填写原因"
+              :placeholder="t('reviewModeration.details.moderationNotePlaceholder')"
             />
             <div class="flex flex-wrap gap-2">
               <Button
@@ -192,7 +191,7 @@
                 @click="updateSelectedStatus('approved')"
               >
                 <CircleCheck class="size-4" />
-                通过并发布
+                {{ t('reviewModeration.actions.approve') }}
               </Button>
               <Button
                 v-if="selected.status === 'pending'"
@@ -201,7 +200,7 @@
                 @click="updateSelectedStatus('rejected')"
               >
                 <XCircle class="size-4" />
-                拒绝
+                {{ t('reviewModeration.actions.reject') }}
               </Button>
               <Button
                 v-if="selected.status !== 'pending'"
@@ -210,13 +209,13 @@
                 @click="updateSelectedStatus('pending')"
               >
                 <RotateCcw class="size-4" />
-                退回待审核
+                {{ t('reviewModeration.actions.returnToPending') }}
               </Button>
             </div>
           </div>
         </div>
         <div v-else class="flex h-full min-h-64 items-center justify-center text-center text-sm text-muted-foreground">
-          选择一条评价查看详情
+          {{ t('reviewModeration.details.selectReview') }}
         </div>
       </aside>
     </section>
@@ -226,6 +225,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { CircleCheck, RefreshCw, RotateCcw, Search, Star, XCircle } from '@lucide/vue'
+import { isAxiosError } from 'axios'
 import { toast } from 'vue-sonner'
 import reviewApi, { type AdminReview, type ReviewStatus, type ReviewStatusFilter } from '@/api/review'
 import AdminFilterPanel from '@/components/admin/AdminFilterPanel.vue'
@@ -244,8 +244,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { useAdminI18n } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 
+const { locale, t } = useAdminI18n()
 const authStore = useAuthStore()
 const reviews = ref<AdminReview[]>([])
 const selected = ref<AdminReview | null>(null)
@@ -262,7 +264,21 @@ const pagination = reactive({
   total_pages: 0,
 })
 
+const statusOptions: readonly ReviewStatusFilter[] = ['pending', 'approved', 'rejected', 'all']
 const canModerate = computed(() => authStore.hasPermission('review:moderate'))
+
+const reviewRequestErrorMessage = (error: unknown, fallback: 'loadFailed' | 'updateFailed'): string => {
+  const response = isAxiosError<{ error?: string }>(error) ? error.response : undefined
+  if (response?.status === 403) return t('reviewModeration.errors.forbidden')
+  if (fallback === 'updateFailed') {
+    if (response?.status === 404) return t('reviewModeration.errors.notFound')
+    if (response?.status === 409) return t('reviewModeration.errors.statusConflict')
+    if (response?.data?.error === 'moderation reason is required when rejecting a review') {
+      return t('reviewModeration.errors.rejectionNoteRequired')
+    }
+  }
+  return t(`reviewModeration.errors.${fallback}`)
+}
 
 const fetchReviews = async (): Promise<void> => {
   loading.value = true
@@ -281,7 +297,7 @@ const fetchReviews = async (): Promise<void> => {
   } catch (error) {
     console.error('Failed to load reviews:', error)
     reviews.value = []
-    toast.error('评价列表加载失败')
+    toast.error(reviewRequestErrorMessage(error, 'loadFailed'))
   } finally {
     loading.value = false
   }
@@ -309,7 +325,7 @@ const selectReview = (item: AdminReview): void => {
 const updateSelectedStatus = async (nextStatus: ReviewStatus): Promise<void> => {
   if (!selected.value || submitting.value) return
   if (nextStatus === 'rejected' && !moderationReason.value.trim()) {
-    toast.error('拒绝时请填写审核备注')
+    toast.error(t('reviewModeration.errors.rejectionNoteRequired'))
     return
   }
   submitting.value = true
@@ -321,10 +337,10 @@ const updateSelectedStatus = async (nextStatus: ReviewStatus): Promise<void> => 
     )
     selected.value = updated
     moderationReason.value = updated.moderation_reason || ''
-    toast.success(nextStatus === 'approved' ? '评价已通过，评分摘要已刷新' : '评价状态已更新，评分摘要已刷新')
+    toast.success(t(`reviewModeration.messages.${nextStatus}`))
     await fetchReviews()
-  } catch (error: any) {
-    toast.error(error?.response?.data?.error || '评价审核失败')
+  } catch (error) {
+    toast.error(reviewRequestErrorMessage(error, 'updateFailed'))
   } finally {
     submitting.value = false
   }
@@ -339,14 +355,14 @@ const updatePageSize = (pageSize: number): void => {
   pagination.page_size = pageSize
 }
 
-const formatDate = (value?: string | null): string =>
-  value ? new Date(value).toLocaleString('zh-CN') : '-'
+const formatDate = (value?: string | null): string => {
+  if (!value) return '-'
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString(locale.value)
+}
 
-const statusLabel = (value: ReviewStatus): string => ({
-  pending: '待审核',
-  approved: '已通过',
-  rejected: '已拒绝',
-}[value] || value)
+const statusLabel = (value: ReviewStatusFilter): string =>
+  t(`reviewModeration.status.${value}`, {}, value)
 
 const statusBadgeVariant = (value: ReviewStatus): 'default' | 'secondary' | 'destructive' =>
   value === 'approved' ? 'default' : value === 'rejected' ? 'destructive' : 'secondary'

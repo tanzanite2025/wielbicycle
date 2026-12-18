@@ -1,10 +1,10 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="博客内容" description="管理前台 Blog 文章、发布状态和多语言版本">
+    <AdminPageHeader :title="t('contentManagement.title')" :description="t('contentManagement.description')">
       <template #actions>
         <Button v-if="hasPermission('content:create')" @click="showCreateDialog">
           <Plus class="size-4" />
-          添加文章
+          {{ t('contentManagement.addArticle') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -22,33 +22,33 @@
     <section class="rounded-lg border bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 class="text-sm font-semibold">BLOG 分类管理</h2>
-          <p class="mt-1 text-[14px] text-muted-foreground">分类由后台维护，前台仅读取并用于 Blog 页面筛选。</p>
+          <h2 class="text-sm font-semibold">{{ t('contentManagement.categories.title') }}</h2>
+          <p class="mt-1 text-[14px] text-muted-foreground">{{ t('contentManagement.categories.description') }}</p>
         </div>
         <div class="flex flex-wrap items-end gap-2">
-          <Input v-model="categoryDraft.name" class="w-44" placeholder="分类名称" />
-          <Input v-model="categoryDraft.slug" class="w-44" placeholder="slug，例如 guides" />
+          <Input v-model="categoryDraft.name" class="w-44" :placeholder="t('contentManagement.categories.namePlaceholder')" />
+          <Input v-model="categoryDraft.slug" class="w-44" :placeholder="t('contentManagement.categories.slugPlaceholder')" />
           <StorefrontLocaleSelect
             v-model="categoryDraft.locale"
             :language-options="languageOptions"
             class="w-44"
           />
-          <Input v-model.number="categoryDraft.sort_order" class="w-24" type="number" placeholder="排序" />
+          <Input v-model.number="categoryDraft.sort_order" class="w-24" type="number" :placeholder="t('contentManagement.categories.sortOrder')" />
           <Button :disabled="!categoryDraft.name.trim() || !categoryDraft.slug.trim()" @click="saveCategory">
-            {{ editingCategoryId ? '保存分类' : '新增分类' }}
+            {{ editingCategoryId ? t('contentManagement.categories.save') : t('contentManagement.categories.add') }}
           </Button>
-          <Button v-if="editingCategoryId" variant="outline" @click="resetCategoryDraft">取消</Button>
+          <Button v-if="editingCategoryId" variant="outline" @click="resetCategoryDraft">{{ t('common.cancel') }}</Button>
         </div>
       </div>
       <div v-if="categories.length" class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         <div v-for="category in categories" :key="category.id" class="flex items-center gap-2 rounded-md border px-3 py-2">
           <span class="min-w-0 flex-1 truncate text-sm font-medium">{{ category.name }}</span>
-          <span class="text-[14px] text-muted-foreground">{{ category.locale }} / {{ category.slug }}</span>
-          <Button variant="ghost" size="sm" @click="editCategory(category)">编辑</Button>
-          <Button variant="ghost" size="sm" class="text-destructive" @click="deleteCategory(category)">删除</Button>
+          <span class="text-[14px] text-muted-foreground">{{ localeName(category.locale) }} / {{ category.slug }}</span>
+          <Button variant="ghost" size="sm" @click="editCategory(category)">{{ t('contentManagement.categories.edit') }}</Button>
+          <Button variant="ghost" size="sm" class="text-destructive" @click="deleteCategory(category)">{{ t('contentManagement.categories.delete') }}</Button>
         </div>
       </div>
-      <p v-else class="mt-4 text-sm text-muted-foreground">暂无分类。</p>
+      <p v-else class="mt-4 text-sm text-muted-foreground">{{ t('contentManagement.categories.empty') }}</p>
     </section>
 
     <ContentTablePanel
@@ -103,6 +103,7 @@
       :title="confirmation.title"
       :description="confirmation.description"
       :confirm-label="confirmation.confirmLabel"
+      :cancel-label="t('common.cancel')"
       :destructive="confirmation.destructive"
       @confirm="executeConfirmedAction"
     />
@@ -142,10 +143,13 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
+import { normalizeLocaleCode } from '@/lib/languages'
 import { useAuthStore } from '@/stores/auth'
 import axios from '@/utils/axios'
+import { useAdminI18n } from '@/i18n'
 
 const authStore = useAuthStore()
+const { locale, t } = useAdminI18n()
 const loading = ref(false)
 const posts = ref<ContentPost[]>([])
 const categories = ref<BlogCategory[]>([])
@@ -168,11 +172,20 @@ const translations = ref<ContentPost[]>([])
 const stats = ref<ContentStats>({})
 const formErrors = reactive<ContentFormErrors>({})
 const supportedLanguages = useSupportedLanguages()
-const languageOptions = supportedLanguages.languageOptions
+const languageOptions = computed(() => supportedLanguages.enabledLanguages.value.map((language) => ({
+  label: locale.value === 'en-US'
+    ? language.name || language.code
+    : language.native_name || language.name || language.code,
+  value: language.code
+})))
 const resolveDefaultLocale = (): string => supportedLanguages.defaultLocale.value || ''
 
 const filters = reactive<ContentFilters>({ search: '', status: 'all', locale: 'all' })
 const pagination = reactive<ContentPagination>({ page: 1, pageSize: 20, total: 0 })
+const localeFilterOptions = computed(() => [
+  { label: t('contentManagement.filters.allLanguages'), value: 'all' },
+  ...languageOptions.value
+])
 const postForm = reactive<ContentPostForm>({
   id: null,
   title: '',
@@ -193,38 +206,48 @@ const confirmation = reactive<ContentConfirmation>({
   status: '',
   title: '',
   description: '',
-  confirmLabel: '确定',
+  confirmLabel: '',
   destructive: false
 })
 
-const statusFilterOptions = [
-  { label: '全部状态', value: 'all' },
-  { label: '草稿', value: 'draft' },
-  { label: '已发布', value: 'published' },
-  { label: '已归档', value: 'archived' }
-]
-const localeFilterOptions = supportedLanguages.localeFilterOptions
+const statusFilterOptions = computed(() => [
+  { label: t('contentManagement.filters.allStatuses'), value: 'all' },
+  { label: t('contentManagement.status.draft'), value: 'draft' },
+  { label: t('contentManagement.status.published'), value: 'published' },
+  { label: t('contentManagement.status.archived'), value: 'archived' }
+])
 const categoryOptions = computed(() => categories.value.filter((category) => category.locale === postForm.locale))
 
 const statItems = computed(() => [
-  { key: 'total', label: '总文章数', value: stats.value.total || 0, icon: FileText, tone: 'gray' },
-  { key: 'published', label: '已发布', value: stats.value.published || 0, icon: Send, tone: 'green' },
-  { key: 'draft', label: '草稿', value: stats.value.draft || 0, icon: FilePenLine, tone: 'amber' },
-  { key: 'views', label: '总浏览量', value: Number(stats.value.total_views || 0).toLocaleString('zh-CN'), icon: Eye, tone: 'blue' }
+  { key: 'total', label: t('contentManagement.stats.totalArticles'), value: stats.value.total || 0, icon: FileText, tone: 'gray' },
+  { key: 'published', label: t('contentManagement.status.published'), value: stats.value.published || 0, icon: Send, tone: 'green' },
+  { key: 'draft', label: t('contentManagement.status.draft'), value: stats.value.draft || 0, icon: FilePenLine, tone: 'amber' },
+  { key: 'views', label: t('contentManagement.stats.totalViews'), value: Number(stats.value.total_views || 0).toLocaleString(locale.value), icon: Eye, tone: 'blue' }
 ])
 const selectionState = computed<ContentSelectionState>(() => {
   if (posts.value.length === 0 || selectedPosts.value.length === 0) return false
   return selectedPosts.value.length === posts.value.length ? true : 'indeterminate'
 })
 
-const statusNames: Record<string, string> = { draft: '草稿', published: '已发布', archived: '已归档' }
 const statusTones: Record<string, ContentBadgeTone> = { draft: 'gray', published: 'green', archived: 'amber' }
 
 const hasPermission = (permission: string): boolean => authStore.hasPermission(permission)
-const getStatusName = (status?: string | null): string => statusNames[status || ''] || status || '-'
+const getStatusName = (status?: string | null): string => {
+  if (status === 'draft' || status === 'published' || status === 'archived') return t(`contentManagement.status.${status}`)
+  return status || '-'
+}
 const statusTone = (status?: string | null): ContentBadgeTone => statusTones[status || ''] || 'gray'
-const localeName = supportedLanguages.localeName
-const formatDate = (dateString?: string | null): string => dateString ? new Date(dateString).toLocaleString('zh-CN') : '-'
+const localeName = (code?: string | null): string => {
+  const normalizedCode = normalizeLocaleCode(code)
+  const language = supportedLanguages.enabledLanguages.value.find((item) => item.code === normalizedCode)
+  if (!language) return code || '-'
+  return locale.value === 'en-US'
+    ? language.name || language.code
+    : language.native_name || language.name || language.code
+}
+const formatDate = (dateString?: string | null): string => dateString
+  ? new Date(dateString).toLocaleString(locale.value)
+  : '-'
 
 const contentStatuses: ContentStatus[] = ['draft', 'published', 'archived']
 const normalizeContentStatus = (status?: string | null): ContentStatus => (
@@ -250,11 +273,11 @@ const buildPostPayload = (): ContentPostPayload => ({
 })
 const validateForm = (payload: ContentPostPayload): boolean => {
   clearFormErrors()
-  if (!payload.title) formErrors.title = '请输入文章标题'
-  if (!payload.slug) formErrors.slug = '请输入 URL slug'
-  if (!payload.locale) formErrors.locale = '请选择语言'
+  if (!payload.title) formErrors.title = t('contentManagement.validation.titleRequired')
+  if (!payload.slug) formErrors.slug = t('contentManagement.validation.slugRequired')
+  if (!payload.locale) formErrors.locale = t('contentManagement.validation.languageRequired')
   if (Object.keys(formErrors).length > 0) {
-    toast.error('请检查文章表单中的必填项')
+    toast.error(t('contentManagement.validation.requiredFields'))
     return false
   }
   return true
@@ -364,10 +387,10 @@ const submitForm = async (): Promise<void> => {
   try {
     if (dialogMode.value === 'create') {
       await axios.post('/api/admin/content/posts', payload)
-      toast.success('文章创建成功')
+      toast.success(t('contentManagement.messages.articleCreated'))
     } else if (postForm.id !== null) {
       await axios.put(`/api/admin/content/posts/${postForm.id}`, payload)
-      toast.success('文章更新成功')
+      toast.success(t('contentManagement.messages.articleUpdated'))
     }
     dialogVisible.value = false
     await refreshContent()
@@ -430,10 +453,10 @@ const saveCategory = async (): Promise<void> => {
   try {
     if (editingCategoryId.value) {
       await axios.put(`/api/admin/content/categories/${editingCategoryId.value}`, payload)
-      toast.success('分类已更新')
+      toast.success(t('contentManagement.messages.categoryUpdated'))
     } else {
       await axios.post('/api/admin/content/categories', payload)
-      toast.success('分类已创建')
+      toast.success(t('contentManagement.messages.categoryCreated'))
     }
     resetCategoryDraft()
     await fetchCategories()
@@ -443,10 +466,10 @@ const saveCategory = async (): Promise<void> => {
 }
 
 const deleteCategory = async (category: BlogCategory): Promise<void> => {
-  if (!window.confirm(`确定删除分类“${category.name}”？`)) return
+  if (!window.confirm(t('contentManagement.confirm.deleteCategory', { name: category.name }))) return
   try {
     await axios.delete(`/api/admin/content/categories/${category.id}`)
-    toast.success('分类已删除')
+    toast.success(t('contentManagement.messages.categoryDeleted'))
     await fetchCategories()
   } catch (error) {
     console.error('Failed to delete blog category:', error)
@@ -465,50 +488,62 @@ const setConfirmation = (values: Partial<ContentConfirmation>): void => {
     type: '',
     target: null,
     status: '',
-    confirmLabel: '确定',
+    confirmLabel: t('contentManagement.confirm.confirm'),
     destructive: false,
     ...values
   })
 }
 const requestToggleStatus = (post: ContentPost): void => {
   const status = post.status === 'published' ? 'draft' : 'published'
-  const action = status === 'published' ? '发布' : '转为草稿'
+  const isPublished = status === 'published'
   setConfirmation({
-    type: 'status', target: post, status, title: `${action}文章？`,
-    description: `文章“${post.title}”将被${action}。`, confirmLabel: action
+    type: 'status', target: post, status,
+    title: t(isPublished ? 'contentManagement.confirm.publishArticleTitle' : 'contentManagement.confirm.draftArticleTitle'),
+    description: t(isPublished ? 'contentManagement.confirm.publishArticleDescription' : 'contentManagement.confirm.draftArticleDescription', { title: post.title }),
+    confirmLabel: t(isPublished ? 'contentManagement.confirm.publish' : 'contentManagement.confirm.convertToDraft')
   })
 }
 const requestDelete = (post: ContentPost): void => setConfirmation({
-  type: 'delete', target: post, title: '删除文章？',
-  description: `文章“${post.title}”将被永久删除，此操作不可恢复。`, confirmLabel: '删除', destructive: true
+  type: 'delete', target: post,
+  title: t('contentManagement.confirm.deleteArticleTitle'),
+  description: t('contentManagement.confirm.deleteArticleDescription', { title: post.title }),
+  confirmLabel: t('contentManagement.confirm.delete'), destructive: true
 })
 const requestBatchStatus = (status: ContentStatus): void => {
-  const action = status === 'published' ? '发布' : '转为草稿'
+  const isPublished = status === 'published'
+  const count = selectedPosts.value.length
   setConfirmation({
-    type: 'batch-status', target: [...selectedPosts.value], status, title: `批量${action}文章？`,
-    description: `将 ${selectedPosts.value.length} 篇文章批量${action}。`, confirmLabel: `批量${action}`
+    type: 'batch-status', target: [...selectedPosts.value], status,
+    title: t(isPublished ? 'contentManagement.confirm.publishArticlesTitle' : 'contentManagement.confirm.draftArticlesTitle'),
+    description: t(isPublished ? 'contentManagement.confirm.publishArticlesDescription' : 'contentManagement.confirm.draftArticlesDescription', { count }),
+    confirmLabel: t(isPublished ? 'contentManagement.confirm.publishSelected' : 'contentManagement.confirm.draftSelected', { count })
   })
 }
-const requestBatchDelete = (): void => setConfirmation({
-  type: 'batch-delete', target: [...selectedPosts.value], title: '批量删除文章？',
-  description: `${selectedPosts.value.length} 篇文章将被永久删除，此操作不可恢复。`, confirmLabel: '批量删除', destructive: true
-})
+const requestBatchDelete = (): void => {
+  const count = selectedPosts.value.length
+  setConfirmation({
+    type: 'batch-delete', target: [...selectedPosts.value],
+    title: t('contentManagement.confirm.deleteArticlesTitle'),
+    description: t('contentManagement.confirm.deleteArticlesDescription', { count }),
+    confirmLabel: t('contentManagement.confirm.deleteSelected', { count }), destructive: true
+  })
+}
 const executeConfirmedAction = async (): Promise<void> => {
   const { type, target, status } = confirmation
   confirmation.open = false
   try {
     if (type === 'status' && isContentPost(target)) {
       await axios.patch(`/api/admin/content/posts/${target.id}/status`, { status })
-      toast.success(status === 'published' ? '文章已发布' : '文章已转为草稿')
+      toast.success(t(status === 'published' ? 'contentManagement.messages.articlePublished' : 'contentManagement.messages.articleDrafted'))
     } else if (type === 'delete' && isContentPost(target)) {
       await axios.delete(`/api/admin/content/posts/${target.id}`)
-      toast.success('文章已删除')
+      toast.success(t('contentManagement.messages.articleDeleted'))
     } else if (type === 'batch-status' && Array.isArray(target)) {
       await axios.post('/api/admin/content/posts/batch-status', { post_ids: target.map((post) => post.id), status })
-      toast.success(status === 'published' ? '文章已批量发布' : '文章已批量转为草稿')
+      toast.success(t(status === 'published' ? 'contentManagement.messages.articlesPublished' : 'contentManagement.messages.articlesDrafted', { count: Array.isArray(target) ? target.length : 0 }))
     } else if (type === 'batch-delete' && Array.isArray(target)) {
       await axios.post('/api/admin/content/posts/batch-delete', { post_ids: target.map((post) => post.id) })
-      toast.success('文章已批量删除')
+      toast.success(t('contentManagement.messages.articlesDeleted', { count: Array.isArray(target) ? target.length : 0 }))
     }
     await refreshContent()
   } catch (error) {

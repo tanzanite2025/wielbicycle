@@ -2,13 +2,13 @@
   <div class="flex h-full min-h-0 flex-col gap-4 overflow-hidden">
     <AdminPageHeader
       class="shrink-0"
-      title="页面留言"
-      description="管理前台页面底部留言，按页面查看、审核并回复"
+      :title="t('nav.content-page-feedback')"
+      :description="t('pageFeedback.description')"
     >
       <template #actions>
         <Button variant="outline" size="sm" :disabled="loading || riskLoading" @click="refreshAll">
           <RefreshCw :class="['size-3.5', (loading || riskLoading) && 'animate-spin']" />
-          刷新
+          {{ t('common.refresh') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -49,6 +49,7 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { RefreshCw } from '@lucide/vue'
+import { isAxiosError } from 'axios'
 import { toast } from 'vue-sonner'
 import pageFeedbackApi, {
   type PageFeedbackItem,
@@ -66,8 +67,10 @@ import {
 } from '@/modules/content-feedback/pageFeedbackTypes'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import { Button } from '@/components/ui/button'
+import { useAdminI18n } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 
+const { t } = useAdminI18n()
 const authStore = useAuthStore()
 const feedbackItems = ref<PageFeedbackItem[]>([])
 const selected = ref<PageFeedbackItem | null>(null)
@@ -84,6 +87,22 @@ const pagination = reactive<PageFeedbackPagination>({
 })
 
 const canEdit = computed(() => authStore.hasPermission('content:edit'))
+
+const pageFeedbackRequestErrorMessage = (
+  error: unknown,
+  fallback: 'loadFailed' | 'riskLoadFailed' | 'updateFailed',
+): string => {
+  const response = isAxiosError<{ error?: string }>(error) ? error.response : undefined
+  if (response?.status === 403) return t('pageFeedback.errors.forbidden')
+  if (response?.status === 404 && fallback === 'updateFailed') return t('pageFeedback.errors.notFound')
+  if (response?.status === 400) {
+    if (response.data?.error === 'invalid feedback status') return t('pageFeedback.errors.invalidStatus')
+    if (fallback === 'updateFailed' && response.data?.error === 'feedback content is too long') {
+      return t('pageFeedback.errors.replyTooLong')
+    }
+  }
+  return t(`pageFeedback.errors.${fallback}`)
+}
 
 const selectFeedback = (item: PageFeedbackItem): void => {
   selected.value = item
@@ -110,7 +129,7 @@ const fetchFeedback = async (): Promise<void> => {
   } catch (error) {
     console.error('Failed to load page feedback:', error)
     feedbackItems.value = []
-    toast.error('页面留言加载失败')
+    toast.error(pageFeedbackRequestErrorMessage(error, 'loadFailed'))
   } finally {
     loading.value = false
   }
@@ -123,6 +142,7 @@ const fetchRiskOverview = async (): Promise<void> => {
   } catch (error) {
     console.error('Failed to load page feedback risk overview:', error)
     riskOverview.value = null
+    toast.error(pageFeedbackRequestErrorMessage(error, 'riskLoadFailed'))
   } finally {
     riskLoading.value = false
   }
@@ -162,10 +182,10 @@ const saveSelected = async (
   try {
     const updated = await pageFeedbackApi.update(selected.value.id, payload)
     selectFeedback(updated)
-    toast.success('页面留言已更新')
+    toast.success(t('pageFeedback.updated'))
     await Promise.all([fetchFeedback(), fetchRiskOverview()])
-  } catch (error: any) {
-    toast.error(error?.response?.data?.error || '页面留言更新失败')
+  } catch (error) {
+    toast.error(pageFeedbackRequestErrorMessage(error, 'updateFailed'))
   } finally {
     submitting.value = false
   }

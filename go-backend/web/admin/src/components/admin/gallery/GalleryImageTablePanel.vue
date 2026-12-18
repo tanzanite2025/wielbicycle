@@ -2,10 +2,10 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedImages.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[14px] font-medium">已选择 {{ selectedImages.length }} 张图片</span>
+        <span class="text-[14px] font-medium">{{ t('galleryAdmin.imageTable.selectedCount', { count: selectedImages.length }) }}</span>
         <Button v-if="canDelete" variant="destructive" size="sm" @click="emit('batch-delete')">
           <Trash2 class="size-3.5" />
-          批量删除
+          {{ t('galleryAdmin.imageTable.batchDelete') }}
         </Button>
       </div>
     </template>
@@ -16,23 +16,23 @@
           <TableHead class="w-11">
             <Checkbox
               :model-value="imageSelectionState"
-              aria-label="选择当前图库全部图片"
+              :aria-label="t('galleryAdmin.imageTable.selectAll')"
               @update:model-value="emit('toggle-all', $event)"
             />
           </TableHead>
-          <TableHead class="w-28">图片</TableHead>
-          <TableHead>标题</TableHead>
-          <TableHead>描述</TableHead>
-          <TableHead class="w-40">标签</TableHead>
-          <TableHead class="w-20 text-right">排序</TableHead>
-          <TableHead class="w-16 text-right">操作</TableHead>
+          <TableHead class="w-28">{{ t('galleryAdmin.imageTable.image') }}</TableHead>
+          <TableHead>{{ t('galleryAdmin.fields.title') }}</TableHead>
+          <TableHead>{{ t('galleryAdmin.fields.description') }}</TableHead>
+          <TableHead class="w-40">{{ t('galleryAdmin.fields.tags') }}</TableHead>
+          <TableHead class="w-20 text-right">{{ t('galleryAdmin.fields.sortOrder') }}</TableHead>
+          <TableHead class="w-16 text-right">{{ t('galleryAdmin.table.actions') }}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableEmpty v-if="images.length === 0" :colspan="7">
           <div class="flex flex-col items-center text-muted-foreground">
             <ImageOff class="mb-2 size-7 opacity-55" />
-            <span class="text-[14px]">该图库暂无图片</span>
+            <span class="text-[14px]">{{ t('galleryAdmin.imageTable.empty') }}</span>
           </div>
         </TableEmpty>
 
@@ -40,7 +40,7 @@
           <TableCell>
             <Checkbox
               :model-value="isImageSelected(image.id)"
-              :aria-label="`选择图片 ${image.title}`"
+              :aria-label="t('galleryAdmin.imageTable.selectImage', { title: image.title })"
               @update:model-value="emit('toggle-image', image, $event)"
             />
           </TableCell>
@@ -48,7 +48,7 @@
             <button
               type="button"
               class="block h-16 w-20 overflow-hidden rounded-md border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              :aria-label="`预览图片 ${image.title}`"
+              :aria-label="t('galleryAdmin.imageTable.previewImage', { title: image.title })"
               @click="emit('preview', image.url, image.title)"
             >
               <img :src="image.thumbnail || image.url" :alt="image.title" class="size-full object-cover" />
@@ -61,14 +61,14 @@
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>
-                <Button variant="ghost" size="icon" :aria-label="`管理图片 ${image.title}`">
+                <Button variant="ghost" size="icon" :aria-label="t('galleryAdmin.imageTable.manageImage', { title: image.title })">
                   <MoreHorizontal class="size-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" class="w-36">
                 <DropdownMenuItem v-if="canEdit" @select="emit('edit', image)">
                   <Pencil class="size-4" />
-                  编辑
+                  {{ t('galleryAdmin.imageTable.edit') }}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator v-if="canDelete" />
                 <DropdownMenuItem
@@ -77,7 +77,7 @@
                   @select="emit('delete', image)"
                 >
                   <Trash2 class="size-4" />
-                  删除
+                  {{ t('galleryAdmin.imageTable.delete') }}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -102,6 +102,9 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { GalleryId, GalleryImage, GallerySelectionState } from '@/modules/gallery/galleryTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   loading?: boolean

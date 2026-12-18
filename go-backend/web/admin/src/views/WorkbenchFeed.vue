@@ -1,13 +1,13 @@
 <template>
   <div class="space-y-4">
     <AdminPageHeader
-      title="车间手记"
-      description="用简短现场记录展示装配、维修和测量过程；提到的商品在前台直接打开商品详情抽屉。"
+      :title="t('workbenchFeed.title')"
+      :description="t('workbenchFeed.description')"
     >
       <template #actions>
         <Button v-if="canCreate" @click="openCreate">
           <Plus class="size-4" />
-          新建手记
+          {{ t('workbenchFeed.addEntry') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -15,34 +15,34 @@
     <AdminFilterPanel>
       <form class="grid gap-3 md:grid-cols-[minmax(220px,1.3fr)_minmax(140px,.55fr)_minmax(130px,.45fr)_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('workbenchFeed.filters.search') }}</span>
           <div class="relative">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
-            <Input v-model="filters.search" class="h-9 pl-9" placeholder="LOG 编号或正文内容" />
+            <Input v-model="filters.search" class="h-9 pl-9" :placeholder="t('workbenchFeed.filters.searchPlaceholder')" />
           </div>
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('workbenchFeed.filters.status') }}</span>
           <Select v-model="filters.status">
             <SelectTrigger class="h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">全部状态</SelectItem>
-              <SelectItem value="draft">草稿</SelectItem>
-              <SelectItem value="published">已发布</SelectItem>
-              <SelectItem value="archived">已归档</SelectItem>
+              <SelectItem value="all">{{ t('workbenchFeed.filters.allStatuses') }}</SelectItem>
+              <SelectItem value="draft">{{ t('workbenchFeed.status.draft') }}</SelectItem>
+              <SelectItem value="published">{{ t('workbenchFeed.status.published') }}</SelectItem>
+              <SelectItem value="archived">{{ t('workbenchFeed.status.archived') }}</SelectItem>
             </SelectContent>
           </Select>
         </label>
 
-        <AdminFilterSelect v-model="filters.locale" label="LOCALE / 语言" :options="localeFilterOptions" />
+        <AdminFilterSelect v-model="filters.locale" :label="t('workbenchFeed.filters.language')" :options="localeFilterOptions" />
 
         <div class="flex items-end gap-2">
           <Button type="submit" class="h-9 px-4">
             <Search class="size-3.5" />
-            搜索
+            {{ t('workbenchFeed.filters.search') }}
           </Button>
-          <Button type="button" variant="outline" class="h-9" aria-label="重置筛选" title="重置筛选" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9" :aria-label="t('workbenchFeed.filters.reset')" :title="t('workbenchFeed.filters.reset')" @click="resetFilters">
             <RotateCcw class="size-3.5" />
           </Button>
         </div>
@@ -53,20 +53,20 @@
       <Table class="min-w-[1040px]">
         <TableHeader>
           <TableRow>
-            <TableHead class="w-32">记录</TableHead>
-            <TableHead class="w-[31rem]">现场内容</TableHead>
-            <TableHead class="w-28">媒体</TableHead>
-            <TableHead class="w-28">商品</TableHead>
-            <TableHead class="w-28">状态</TableHead>
-            <TableHead class="w-36">发布时间</TableHead>
-            <TableHead class="w-16 text-right">操作</TableHead>
+            <TableHead class="w-32">{{ t('workbenchFeed.table.record') }}</TableHead>
+            <TableHead class="w-[31rem]">{{ t('workbenchFeed.table.content') }}</TableHead>
+            <TableHead class="w-28">{{ t('workbenchFeed.table.media') }}</TableHead>
+            <TableHead class="w-28">{{ t('workbenchFeed.table.products') }}</TableHead>
+            <TableHead class="w-28">{{ t('workbenchFeed.filters.status') }}</TableHead>
+            <TableHead class="w-36">{{ t('workbenchFeed.table.publishedAt') }}</TableHead>
+            <TableHead class="w-16 text-right">{{ t('workbenchFeed.table.actions') }}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableEmpty v-if="entries.length === 0" :colspan="7">
             <div class="flex flex-col items-center text-muted-foreground">
               <ClipboardList class="mb-2 size-7 opacity-55" />
-              <span class="text-[14px]">{{ filters.search ? '没有匹配的车间手记' : '还没有车间手记' }}</span>
+              <span class="text-[14px]">{{ filters.search ? t('workbenchFeed.table.noSearchResults') : t('workbenchFeed.table.empty') }}</span>
             </div>
           </TableEmpty>
 
@@ -74,7 +74,7 @@
             <TableCell>
               <div>
                 <p class="font-mono text-[14px] font-black">{{ entry.entry_number }}</p>
-                <p class="mt-1 text-[14px] text-muted-foreground">{{ entry.locale }}</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">{{ localeName(entry.locale) }}</p>
               </div>
             </TableCell>
             <TableCell>
@@ -96,31 +96,31 @@
             <TableCell class="text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger as-child>
-                  <Button variant="ghost" size="icon" :aria-label="`管理 ${entry.entry_number}`">
+                  <Button variant="ghost" size="icon" :aria-label="t('workbenchFeed.table.manageEntry', { number: entry.entry_number })">
                     <MoreHorizontal class="size-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" class="w-36">
                   <DropdownMenuItem v-if="canEdit" @select="openEdit(entry)">
                     <Pencil class="size-4" />
-                    编辑
+                    {{ t('workbenchFeed.actions.edit') }}
                   </DropdownMenuItem>
                   <DropdownMenuItem v-if="canEdit && entry.status !== 'published'" @select="setStatus(entry, 'published')">
                     <Send class="size-4" />
-                    发布
+                    {{ t('workbenchFeed.actions.publish') }}
                   </DropdownMenuItem>
                   <DropdownMenuItem v-if="canEdit && entry.status !== 'draft'" @select="setStatus(entry, 'draft')">
                     <FilePenLine class="size-4" />
-                    转为草稿
+                    {{ t('workbenchFeed.actions.convertToDraft') }}
                   </DropdownMenuItem>
                   <DropdownMenuItem v-if="canEdit && entry.status !== 'archived'" @select="setStatus(entry, 'archived')">
                     <Archive class="size-4" />
-                    归档
+                    {{ t('workbenchFeed.actions.archive') }}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator v-if="canDelete" />
                   <DropdownMenuItem v-if="canDelete" class="text-destructive focus:text-destructive" @select="removeEntry(entry)">
                     <Trash2 class="size-4" />
-                    删除
+                    {{ t('workbenchFeed.actions.delete') }}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -143,66 +143,65 @@
     <Dialog v-model:open="editorOpen">
       <DialogContent size="xl">
         <DialogHeader>
-          <DialogTitle>{{ form.id ? `编辑 ${form.entry_number}` : '新建车间手记' }}</DialogTitle>
-          <DialogDescription>
-            现场记录最多 300 个字符。关联商品在前台展示实时可见的商品信息，点击后直接打开全局商品详情抽屉。
-          </DialogDescription>
+          <DialogTitle>{{ form.id ? t('workbenchFeed.editor.editTitle', { number: form.entry_number }) : t('workbenchFeed.editor.createTitle') }}</DialogTitle>
+          <DialogDescription>{{ t('workbenchFeed.editor.description') }}</DialogDescription>
         </DialogHeader>
 
         <form class="space-y-5" @submit.prevent="save(form.status)">
           <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_9rem_10rem]">
-            <AdminFormField label="现场记录" required>
+            <AdminFormField :label="t('workbenchFeed.editor.content')" required>
               <Textarea
                 v-model="form.content"
                 :disabled="saving"
                 class="min-h-32"
                 maxlength="300"
-                placeholder="例如：今天换了一条断辐，顺手复核这颗花鼓的轴承预压..."
+                :placeholder="t('workbenchFeed.editor.contentPlaceholder')"
               />
               <p class="mt-1 text-right font-mono text-[14px] text-muted-foreground">{{ form.content.length }}/300</p>
             </AdminFormField>
-            <AdminFormField label="语言">
+            <AdminFormField :label="t('workbenchFeed.filters.language')">
               <StorefrontLocaleSelect
                 v-model="form.locale"
                 :language-options="languageOptions"
                 :disabled="saving"
                 :loading="supportedLanguages.loading.value"
+                :placeholder="t('workbenchFeed.editor.selectLanguage')"
               />
             </AdminFormField>
-            <AdminFormField label="保存状态">
+            <AdminFormField :label="t('workbenchFeed.editor.saveStatus')">
               <Select v-model="form.status" :disabled="saving">
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="draft">草稿</SelectItem>
-                  <SelectItem value="published">已发布</SelectItem>
-                  <SelectItem value="archived">已归档</SelectItem>
+                  <SelectItem value="draft">{{ t('workbenchFeed.status.draft') }}</SelectItem>
+                  <SelectItem value="published">{{ t('workbenchFeed.status.published') }}</SelectItem>
+                  <SelectItem value="archived">{{ t('workbenchFeed.status.archived') }}</SelectItem>
                 </SelectContent>
               </Select>
             </AdminFormField>
           </div>
 
-          <AdminFormField label="话题标签" description="用逗号或换行分隔，保存后自动补上 #。">
+          <AdminFormField :label="t('workbenchFeed.editor.tags')" :description="t('workbenchFeed.editor.tagsDescription')">
             <Textarea
               v-model="form.tagsText"
               :disabled="saving"
               class="min-h-20"
               maxlength="400"
-              placeholder="Gravel, WheelBuild, TireFitment"
+              :placeholder="t('workbenchFeed.editor.tagsPlaceholder')"
             />
           </AdminFormField>
 
           <section class="space-y-3">
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 class="text-sm font-black tracking-tight">车间照片</h2>
-                <p class="mt-1 text-[14px] text-muted-foreground">最多 4 张。文件选择或拖放后立即上传；每张图片可添加简短实测注解。</p>
+                <h2 class="text-sm font-black tracking-tight">{{ t('workbenchFeed.media.title') }}</h2>
+                <p class="mt-1 text-[14px] text-muted-foreground">{{ t('workbenchFeed.media.description') }}</p>
               </div>
               <label
                 class="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-dashed border-border px-3 text-[14px] font-black uppercase tracking-tight transition-colors hover:border-primary hover:bg-primary/5"
                 :class="{ 'pointer-events-none opacity-50': saving || uploadingMedia || form.media.length >= 4 }"
               >
                 <Upload class="size-3.5" />
-                <span>{{ uploadingMedia ? '上传中...' : '选择图片' }}</span>
+                <span>{{ uploadingMedia ? t('workbenchFeed.media.uploading') : t('workbenchFeed.media.selectImages') }}</span>
                 <input
                   class="sr-only"
                   type="file"
@@ -224,21 +223,21 @@
             >
               <div v-if="form.media.length === 0" class="grid justify-items-center gap-2 text-muted-foreground">
                 <Images class="size-6" />
-                <span class="text-[14px]">把车间照片拖放到这里</span>
+                <span class="text-[14px]">{{ t('workbenchFeed.media.dropImages') }}</span>
               </div>
 
               <div v-else class="grid w-full gap-3 sm:grid-cols-2">
                 <article v-for="(media, index) in form.media" :key="`${media.file_path}-${index}`" class="grid gap-2 rounded-lg border bg-background p-2 text-left">
                   <div class="relative aspect-[4/3] overflow-hidden rounded-md bg-muted">
-                    <img :src="media.file_path" :alt="media.caption || `车间照片 ${index + 1}`" class="size-full object-cover">
+                    <img :src="media.file_path" :alt="media.caption || t('workbenchFeed.media.photoAlt', { number: index + 1 })" class="size-full object-cover">
                     <Button
                       type="button"
                       variant="destructive"
                       size="icon-xs"
                       class="absolute right-1.5 top-1.5"
                       :disabled="saving"
-                      :aria-label="`移除照片 ${index + 1}`"
-                      title="移除照片"
+                      :aria-label="t('workbenchFeed.media.removePhoto', { number: index + 1 })"
+                      :title="t('workbenchFeed.media.removePhotoTitle')"
                       @click="removeMedia(index)"
                     >
                       <X class="size-3" />
@@ -248,7 +247,7 @@
                     v-model="media.caption"
                     :disabled="saving"
                     maxlength="160"
-                    placeholder="实测 65psi 下充气宽度 29.8mm"
+                    :placeholder="t('workbenchFeed.media.captionPlaceholder')"
                   />
                   <p class="font-mono text-[14px] text-muted-foreground">{{ media.width }} x {{ media.height }} · {{ media.file_size_kb }}KB</p>
                 </article>
@@ -259,12 +258,12 @@
           <section class="space-y-3">
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 class="text-sm font-black tracking-tight">提到 / 使用的商品</h2>
-                <p class="mt-1 text-[14px] text-muted-foreground">只读搜索商品目录。前台标签显示商品信息，点击打开商品详情抽屉，不触发 QuickBuy。</p>
+                <h2 class="text-sm font-black tracking-tight">{{ t('workbenchFeed.products.title') }}</h2>
+                <p class="mt-1 text-[14px] text-muted-foreground">{{ t('workbenchFeed.products.description') }}</p>
               </div>
               <Button v-if="canEdit || canCreate" type="button" variant="outline" :disabled="saving || form.products.length >= 12" @click="openProductPicker">
                 <Search class="size-3.5" />
-                关联商品
+                {{ t('workbenchFeed.products.linkProduct') }}
               </Button>
             </div>
 
@@ -282,8 +281,8 @@
                   variant="ghost"
                   size="icon-xs"
                   :disabled="saving"
-                  :aria-label="`移除商品 ${product.display_title}`"
-                  title="移除商品"
+                  :aria-label="t('workbenchFeed.products.removeProduct', { title: product.display_title })"
+                  :title="t('workbenchFeed.products.removeProductTitle')"
                   @click="form.products.splice(index, 1)"
                 >
                   <X class="size-3.5" />
@@ -291,12 +290,12 @@
               </article>
             </div>
             <div v-else class="rounded-lg border border-dashed px-3 py-4 text-[14px] text-muted-foreground">
-              暂未关联商品。可不选；如果选中，前台会在手记底部显示商品信息标签。
+              {{ t('workbenchFeed.products.empty') }}
             </div>
           </section>
 
           <DialogFooter class="gap-2 sm:gap-2">
-            <Button type="button" variant="outline" :disabled="saving" @click="editorOpen = false">取消</Button>
+            <Button type="button" variant="outline" :disabled="saving" @click="editorOpen = false">{{ t('common.cancel') }}</Button>
             <Button
               v-if="canCreate || canEdit"
               type="button"
@@ -305,7 +304,7 @@
               @click="save('draft')"
             >
               <LoaderCircle v-if="saving && saveIntent === 'draft'" class="size-4 animate-spin" />
-              保存草稿
+              {{ t('workbenchFeed.actions.saveDraft') }}
             </Button>
             <Button
               v-if="canCreate || canEdit"
@@ -314,7 +313,7 @@
               @click="form.status = 'published'"
             >
               <LoaderCircle v-if="saving && saveIntent === 'published'" class="size-4 animate-spin" />
-              发布手记
+              {{ t('workbenchFeed.actions.publishEntry') }}
             </Button>
           </DialogFooter>
         </form>
@@ -324,8 +323,8 @@
     <Dialog v-model:open="productPickerOpen">
       <DialogContent size="lg">
         <DialogHeader>
-          <DialogTitle>关联商品</DialogTitle>
-          <DialogDescription>从当前可用的商品目录中搜索商品或指定变体。</DialogDescription>
+          <DialogTitle>{{ t('workbenchFeed.products.pickerTitle') }}</DialogTitle>
+          <DialogDescription>{{ t('workbenchFeed.products.pickerDescription') }}</DialogDescription>
         </DialogHeader>
 
         <div class="space-y-3">
@@ -335,17 +334,17 @@
               v-model="productSearch"
               autofocus
               class="h-10 pl-9"
-              placeholder="搜索商品名、slug、SKU 或变体名称"
+              :placeholder="t('workbenchFeed.products.searchPlaceholder')"
               @update:model-value="scheduleProductSearch"
             />
           </div>
           <div class="max-h-[min(52vh,30rem)] overflow-y-auto rounded-lg border bg-background">
             <div v-if="productOptionsLoading" class="flex items-center gap-2 px-3 py-5 text-[14px] text-muted-foreground">
               <LoaderCircle class="size-4 animate-spin" />
-              正在读取商品...
+              {{ t('workbenchFeed.products.loading') }}
             </div>
             <div v-else-if="productOptions.length === 0" class="px-3 py-5 text-[14px] text-muted-foreground">
-              {{ productSearch.trim() ? '没有找到可用商品' : '输入关键词开始搜索商品' }}
+              {{ productSearch.trim() ? t('workbenchFeed.products.noResults') : t('workbenchFeed.products.startSearch') }}
             </div>
             <div v-else class="divide-y">
               <button
@@ -364,7 +363,7 @@
                   </span>
                   <span class="shrink-0 text-right">
                     <span class="block font-mono text-[14px] font-black">{{ formatMoney(option.price_minor, option.currency) }}</span>
-                    <span v-if="isProductSelected(option)" class="mt-1 block text-[14px] font-bold text-emerald-600">已关联</span>
+                    <span v-if="isProductSelected(option)" class="mt-1 block text-[14px] font-bold text-emerald-600">{{ t('workbenchFeed.products.selected') }}</span>
                   </span>
                 </span>
               </button>
@@ -379,12 +378,12 @@
             @click="loadMoreProductOptions"
           >
             <LoaderCircle v-if="productOptionsLoading" class="size-4 animate-spin" />
-            继续加载商品
+            {{ t('workbenchFeed.products.loadMore') }}
           </Button>
         </div>
 
         <DialogFooter>
-          <Button type="button" variant="outline" @click="productPickerOpen = false">完成</Button>
+          <Button type="button" variant="outline" @click="productPickerOpen = false">{{ t('common.close') }}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -440,7 +439,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Textarea } from '@/components/ui/textarea'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
+import { normalizeLocaleCode } from '@/lib/languages'
 import { useAuthStore } from '@/stores/auth'
+import { useAdminI18n } from '@/i18n'
 
 type StatusFilter = WorkbenchFeedStatus | 'all'
 
@@ -456,12 +457,21 @@ interface WorkbenchFeedForm {
 }
 
 const authStore = useAuthStore()
+const { locale, t } = useAdminI18n()
 const canCreate = computed(() => authStore.hasPermission('workbench_feed:create'))
 const canEdit = computed(() => authStore.hasPermission('workbench_feed:edit'))
 const canDelete = computed(() => authStore.hasPermission('workbench_feed:delete'))
 const supportedLanguages = useSupportedLanguages()
-const languageOptions = supportedLanguages.languageOptions
-const localeFilterOptions = supportedLanguages.localeFilterOptions
+const languageOptions = computed(() => supportedLanguages.enabledLanguages.value.map((language) => ({
+  label: locale.value === 'en-US'
+    ? language.name || language.code
+    : language.native_name || language.name || language.code,
+  value: language.code,
+})))
+const localeFilterOptions = computed(() => [
+  { label: t('workbenchFeed.filters.allLanguages'), value: 'all' },
+  ...languageOptions.value,
+])
 
 const entries = ref<WorkbenchFeedEntry[]>([])
 const loading = ref(false)
@@ -532,8 +542,8 @@ const loadEntries = async () => {
     const result = await workbenchFeedApi.list(listParams())
     entries.value = result.entries
     Object.assign(pagination, result.pagination)
-  } catch (error) {
-    toast.error(error instanceof Error ? error.message : '车间手记加载失败')
+  } catch {
+    toast.error(t('workbenchFeed.errors.loadEntries'))
   } finally {
     loading.value = false
   }
@@ -571,8 +581,8 @@ const openEdit = async (entry: WorkbenchFeedEntry) => {
   try {
     assignForm(await workbenchFeedApi.get(entry.id))
     editorOpen.value = true
-  } catch (error) {
-    toast.error(error instanceof Error ? error.message : '车间手记详情加载失败')
+  } catch {
+    toast.error(t('workbenchFeed.errors.loadEntry'))
   }
 }
 
@@ -583,11 +593,11 @@ const uploadFiles = async (files: File[]) => {
     .slice(0, Math.max(0, remaining))
 
   if (!selected.length) {
-    if (files.length && remaining <= 0) toast.error('每条手记最多上传 4 张图片')
-    else if (files.length) toast.error('请选择图片文件')
+    if (files.length && remaining <= 0) toast.error(t('workbenchFeed.errors.photoLimit'))
+    else if (files.length) toast.error(t('workbenchFeed.errors.selectImageFiles'))
     return
   }
-  if (selected.length < files.length) toast.message(`只上传前 ${selected.length} 张图片`)
+  if (selected.length < files.length) toast.message(t('workbenchFeed.messages.partialPhotoUpload', { count: selected.length }))
 
   uploadingMedia.value = true
   try {
@@ -595,9 +605,9 @@ const uploadFiles = async (files: File[]) => {
       const media = await workbenchFeedApi.uploadMedia(file)
       form.media.push({ ...media, sort_order: form.media.length })
     }
-    toast.success(`${selected.length} 张图片已上传`)
-  } catch (error) {
-    toast.error(error instanceof Error ? error.message : '图片上传失败')
+    toast.success(t('workbenchFeed.messages.photosUploaded', { count: selected.length }))
+  } catch {
+    toast.error(t('workbenchFeed.errors.uploadPhotos'))
   } finally {
     uploadingMedia.value = false
   }
@@ -644,9 +654,9 @@ const loadProductOptions = async (reset = true) => {
     if (requestVersion !== productRequestVersion.value) return
     productOptions.value = reset ? result.options : [...productOptions.value, ...result.options]
     Object.assign(productOptionPagination, result.pagination)
-  } catch (error) {
+  } catch {
     if (requestVersion !== productRequestVersion.value) return
-    toast.error(error instanceof Error ? error.message : '商品目录读取失败')
+    toast.error(t('workbenchFeed.errors.loadProducts'))
   } finally {
     if (requestVersion === productRequestVersion.value) productOptionsLoading.value = false
   }
@@ -722,15 +732,15 @@ const save = async (status: WorkbenchFeedStatus) => {
   if (!canEdit.value && !(!form.id && canCreate.value)) return
   const payload = toPayload(status)
   if (!payload.content) {
-    toast.error('请填写车间现场记录')
+    toast.error(t('workbenchFeed.validation.contentRequired'))
     return
   }
   if (payload.content.length > 300) {
-    toast.error('现场记录不能超过 300 个字符')
+    toast.error(t('workbenchFeed.validation.contentTooLong'))
     return
   }
   if (payload.tags.length > 12) {
-    toast.error('最多添加 12 个话题标签')
+    toast.error(t('workbenchFeed.validation.tooManyTags'))
     return
   }
 
@@ -739,15 +749,15 @@ const save = async (status: WorkbenchFeedStatus) => {
   try {
     if (form.id) {
       await workbenchFeedApi.update(form.id, payload)
-      toast.success(status === 'published' ? '车间手记已发布' : '车间手记已保存')
+      toast.success(t(status === 'published' ? 'workbenchFeed.messages.entryPublished' : 'workbenchFeed.messages.entryUpdated'))
     } else {
       await workbenchFeedApi.create(payload)
-      toast.success(status === 'published' ? '车间手记已发布' : '车间手记草稿已保存')
+      toast.success(t(status === 'published' ? 'workbenchFeed.messages.entryPublished' : 'workbenchFeed.messages.entryDraftSaved'))
     }
     editorOpen.value = false
     await loadEntries()
-  } catch (error) {
-    toast.error(error instanceof Error ? error.message : '车间手记保存失败')
+  } catch {
+    toast.error(t('workbenchFeed.errors.saveEntry'))
   } finally {
     saving.value = false
     saveIntent.value = null
@@ -757,30 +767,35 @@ const save = async (status: WorkbenchFeedStatus) => {
 const setStatus = async (entry: WorkbenchFeedEntry, status: WorkbenchFeedStatus) => {
   try {
     await workbenchFeedApi.updateStatus(entry.id, status)
-    toast.success(`${entry.entry_number} 已${statusLabel(status)}`)
+    toast.success(t('workbenchFeed.messages.statusUpdated', { number: entry.entry_number, status: statusLabel(status) }))
     await loadEntries()
-  } catch (error) {
-    toast.error(error instanceof Error ? error.message : '状态更新失败')
+  } catch {
+    toast.error(t('workbenchFeed.errors.updateStatus'))
   }
 }
 
 const removeEntry = async (entry: WorkbenchFeedEntry) => {
-  if (!window.confirm(`确定删除 ${entry.entry_number} 吗？这不会删除已上传的媒体资产。`)) return
+  if (!window.confirm(t('workbenchFeed.confirm.deleteEntry', { number: entry.entry_number }))) return
   try {
     await workbenchFeedApi.remove(entry.id)
-    toast.success('车间手记已删除')
+    toast.success(t('workbenchFeed.messages.entryDeleted'))
     if (entries.value.length === 1 && pagination.page > 1) pagination.page -= 1
     await loadEntries()
-  } catch (error) {
-    toast.error(error instanceof Error ? error.message : '车间手记删除失败')
+  } catch {
+    toast.error(t('workbenchFeed.errors.deleteEntry'))
   }
 }
 
-const statusLabel = (status: WorkbenchFeedStatus) => ({
-  draft: '草稿',
-  published: '已发布',
-  archived: '已归档',
-}[status])
+const statusLabel = (status: WorkbenchFeedStatus): string => t(`workbenchFeed.status.${status}`)
+
+const localeName = (code?: string | null): string => {
+  const normalizedCode = normalizeLocaleCode(code)
+  const language = supportedLanguages.enabledLanguages.value.find((item) => item.code === normalizedCode)
+  if (!language) return code || '-'
+  return locale.value === 'en-US'
+    ? language.name || language.code
+    : language.native_name || language.name || language.code
+}
 
 const statusClass = (status: WorkbenchFeedStatus) => ({
   draft: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
@@ -791,7 +806,7 @@ const statusClass = (status: WorkbenchFeedStatus) => ({
 const formatDate = (value?: string) => {
   if (!value) return '-'
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString('zh-CN', { dateStyle: 'medium', timeStyle: 'short' })
+  return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString(locale.value, { dateStyle: 'medium', timeStyle: 'short' })
 }
 
 const formatMoney = (amountMinor: number, currency: string) => {
@@ -800,7 +815,7 @@ const formatMoney = (amountMinor: number, currency: string) => {
     ? Number(amountMinor || 0)
     : Number(amountMinor || 0) / 100
   try {
-    return new Intl.NumberFormat('zh-CN', { style: 'currency', currency: normalizedCurrency }).format(majorUnits)
+    return new Intl.NumberFormat(locale.value, { style: 'currency', currency: normalizedCurrency }).format(majorUnits)
   } catch {
     return `${normalizedCurrency} ${majorUnits}`
   }

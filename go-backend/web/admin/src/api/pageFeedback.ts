@@ -117,7 +117,7 @@ export const pageFeedbackApi = {
     page_size: number
   }): Promise<PageFeedbackListResult> {
     const path = '/api/admin/content/feedback'
-    return readPaged(await axios.get(path, { params }), path)
+    return readPaged(await axios.get(path, { params, suppressGlobalErrorToast: true }), path)
   },
 
   async get(id: number): Promise<PageFeedbackItem> {
@@ -133,14 +133,14 @@ export const pageFeedbackApi = {
     },
   ): Promise<PageFeedbackItem> {
     const path = `/api/admin/content/feedback/${id}`
-    return readObjectPayload(await axios.patch(path, payload), path)
+    return readObjectPayload(await axios.patch(path, payload, { suppressGlobalErrorToast: true }), path)
   },
 
   async riskOverview(windowHours = 24): Promise<PageFeedbackRiskOverview> {
     const path = '/api/admin/content/feedback/risk-overview'
     return requireApiObject(
       unwrapApiPayload(
-        await axios.get(path, { params: { window_hours: windowHours } }),
+        await axios.get(path, { params: { window_hours: windowHours }, suppressGlobalErrorToast: true }),
         path,
       ),
       path,

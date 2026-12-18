@@ -1,10 +1,11 @@
 {
   "title": "Tingkat Keanggotaan dan Aturan Poin",
-  "intro": "Tinjau tingkatan anggota, tingkat diskon, aturan perolehan, tarif penukaran, hadiah rujukan, dan aturan check-in.",
+  "intro": "Lihat tingkat keanggotaan, diskon, dan poin dari pesanan yang selesai dan check-in harian.",
   "seoTitle": "Tingkat Keanggotaan dan Aturan Poin",
-  "seoDescription": "Tinjau level keanggotaan, aturan perolehan poin, tingkat penukaran, hadiah rujukan, dan hadiah check-in harian.",
+  "seoDescription": "Lihat tingkat keanggotaan, aturan perolehan poin, dan hadiah check-in harian.",
   "feedbackTitle": "Bagikan tanggapan Anda tentang tingkat keanggotaan dan poin",
-  "feedbackSubtitle": "Beri tahu kami apakah aturan tingkatan, aturan perolehan, penukaran, hadiah rujukan, atau detail check-in sudah jelas.",
+  "feedbackSubtitle": "Beri tahu kami apakah tingkat keanggotaan, diskon, dan aturan poin sudah jelas.",
+  "configurationUnavailable": "Pengaturan keanggotaan untuk sementara tidak tersedia.",
   "levels": {
     "title": "Tingkat Keanggotaan",
     "header": {

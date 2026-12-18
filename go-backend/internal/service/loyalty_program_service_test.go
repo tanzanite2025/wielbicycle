@@ -34,7 +34,7 @@ func TestLoyaltyProgramServiceCreatesImmutableVersions(t *testing.T) {
 	second, err := service.Update(LoyaltyProgramConfigInput{
 		Enabled:                   false,
 		Currency:                  "USD",
-		PurchaseEarnPointsPerUnit: 2,
+		PurchaseEarnPointsPerUnit: 0,
 		CheckInBasePoints:         8,
 		CheckInStreakIntervalDays: 5,
 		CheckInStreakBonusPoints:  3,
@@ -47,10 +47,15 @@ func TestLoyaltyProgramServiceCreatesImmutableVersions(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, second.ID, active.ID)
 	require.Equal(t, 2, active.Version)
+	require.False(t, active.Enabled)
+	require.Zero(t, active.PurchaseEarnPointsPerUnit)
+	require.False(t, active.DailyCheckInRewardsEnabled())
 
 	var archived loyalty.ProgramConfig
 	require.NoError(t, db.Where("id = ?", first.ID).First(&archived).Error)
 	require.Equal(t, "archived", archived.Status)
+	require.True(t, archived.Enabled)
+	require.Equal(t, 1, archived.PurchaseEarnPointsPerUnit)
 }
 
 func TestLoyaltyProgramPublicConfigContainsOnlyCurrentProgramRules(t *testing.T) {

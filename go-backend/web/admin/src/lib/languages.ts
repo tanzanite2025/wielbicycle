@@ -1,3 +1,5 @@
+import type { AdminLocale } from '@/i18n'
+
 export interface AdminLanguage {
   code: string
   name?: string
@@ -72,6 +74,15 @@ export const buildLanguageOptions = (languages: AdminLanguage[] = []): LanguageO
   enabledLanguageList(languages)
     .map((language) => ({ label: languageLabel(language), value: language.code }))
 )
+
+export const buildLocalizedStorefrontLanguageOptions = (languages: AdminLanguage[], locale: AdminLocale): LanguageOption[] => {
+  const displayNames = new Intl.DisplayNames(locale, { type: 'language', fallback: 'none' })
+  return enabledLanguageList(languages).map((language) => {
+    const languageTag = language.code === 'zh_cn' ? 'zh-Hans' : language.code.replace(/_/g, '-')
+    const name = displayNames.of(languageTag) || language.name || language.native_name || language.code
+    return { value: language.code, label: `${name} · ${language.code}` }
+  })
+}
 
 export const buildLocaleFilterOptions = (languages: AdminLanguage[] = []): LanguageOption[] => [
   { label: '全部语言', value: 'all' },

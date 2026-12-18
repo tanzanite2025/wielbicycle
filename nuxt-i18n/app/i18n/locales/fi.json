@@ -1774,5 +1774,8 @@
       "previousPhoto": "Edellinen kuva",
       "nextPhoto": "Seuraava kuva"
     }
+  },
+  "resourcesDownloads": {
+    "navLabel": "Lataukset"
   }
 }

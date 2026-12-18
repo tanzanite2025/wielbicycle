@@ -1,3 +1,4 @@
+import { translateAdmin, type AdminLocale } from '@/i18n'
 import type {
   PageFeedbackItem,
   PageFeedbackPagination,
@@ -5,6 +6,8 @@ import type {
   PageFeedbackStatus,
   PageFeedbackStatusFilter,
 } from '@/api/pageFeedback'
+
+export const pageFeedbackStatuses: readonly PageFeedbackStatus[] = ['pending', 'approved', 'rejected', 'hidden']
 
 export interface PageFeedbackFiltersState {
   status: PageFeedbackStatusFilter
@@ -20,28 +23,30 @@ export const createDefaultPageFeedbackFilters = (): PageFeedbackFiltersState => 
   search: '',
 })
 
-export const displayPageTitle = (item: PageFeedbackItem): string => (
-  item.page_title || item.page_path || item.thread_key || '未知页面'
+export const displayPageFeedbackTitle = (item: Pick<PageFeedbackItem, 'page_title' | 'page_path' | 'thread_key'>): string => (
+  item.page_title || item.page_path || item.thread_key || translateAdmin('pageFeedback.unknownPage')
 )
 
-export const displayPagePath = (item: PageFeedbackItem): string => (
-  item.page_path || `thread:${item.thread_key}`
-)
+export const displayPageFeedbackPath = (item: Pick<PageFeedbackItem, 'page_path' | 'thread_key'>): string => {
+  if (item.page_path) return item.page_path
+  return item.thread_key
+    ? translateAdmin('pageFeedback.threadReference', { key: item.thread_key })
+    : translateAdmin('pageFeedback.unknownPage')
+}
 
 export const displaySourceHashPreview = (value?: string | null): string => {
   const normalized = value?.trim()
-  return normalized ? `#${normalized}` : '未记录'
+  return normalized ? `#${normalized}` : translateAdmin('pageFeedback.sourceNotRecorded')
 }
 
-export const formatPageFeedbackDate = (value?: string | null): string =>
-  value ? new Date(value).toLocaleString('zh-CN') : '-'
+export const formatPageFeedbackDate = (value: string | null | undefined, locale: AdminLocale): string => {
+  if (!value) return '-'
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString(locale)
+}
 
-export const pageFeedbackStatusLabel = (value: PageFeedbackStatus): string => ({
-  pending: '待处理',
-  approved: '已发布',
-  rejected: '已拒绝',
-  hidden: '已隐藏',
-}[value] || value)
+export const pageFeedbackStatusLabel = (value: PageFeedbackStatusFilter): string =>
+  translateAdmin(`pageFeedback.status.${value}`, {}, value)
 
 export const pageFeedbackStatusBadgeVariant = (
   value: PageFeedbackStatus,
@@ -52,11 +57,8 @@ export const pageFeedbackStatusBadgeVariant = (
   return 'secondary'
 }
 
-export const pageFeedbackRiskLabel = (value: PageFeedbackRiskLevel): string => ({
-  normal: '正常',
-  warning: '需要关注',
-  critical: '高风险',
-}[value] || value)
+export const pageFeedbackRiskLabel = (value: PageFeedbackRiskLevel): string =>
+  translateAdmin(`pageFeedback.risk.level.${value}`, {}, value)
 
 export const pageFeedbackRiskTone = (
   value: PageFeedbackRiskLevel,

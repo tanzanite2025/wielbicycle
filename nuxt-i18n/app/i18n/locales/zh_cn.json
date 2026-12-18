@@ -1774,5 +1774,8 @@
       "previousPhoto": "上一张照片",
       "nextPhoto": "下一张照片"
     }
+  },
+  "resourcesDownloads": {
+    "navLabel": "资料下载"
   }
 }

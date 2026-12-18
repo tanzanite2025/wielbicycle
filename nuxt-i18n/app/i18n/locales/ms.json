@@ -1774,5 +1774,8 @@
       "previousPhoto": "Foto sebelumnya",
       "nextPhoto": "Foto seterusnya"
     }
+  },
+  "resourcesDownloads": {
+    "navLabel": "Muat Turun"
   }
 }
