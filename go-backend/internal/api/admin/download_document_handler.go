@@ -6,6 +6,7 @@ import (
 	"strconv"
 
 	"commerce-platform/internal/domain/downloaddocument"
+	"commerce-platform/internal/pkg/pagination"
 	"commerce-platform/internal/service"
 
 	"github.com/gin-gonic/gin"
@@ -20,8 +21,8 @@ func NewDownloadDocumentHandler(documentService *service.DownloadDocumentService
 }
 
 func (handler *DownloadDocumentHandler) List(c *gin.Context) {
-	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
-	pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", "20"))
+	params := pagination.ParsePagination(c)
+	page, pageSize := params.Page, params.PageSize
 	documents, total, err := handler.service.ListAdmin(page, pageSize, c.Query("locale"), c.Query("category"), c.Query("status"), c.Query("search"))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "download documents unavailable"})

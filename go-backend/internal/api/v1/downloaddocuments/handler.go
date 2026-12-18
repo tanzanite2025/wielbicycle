@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"commerce-platform/internal/pkg/pagination"
 	"commerce-platform/internal/service"
 
 	"github.com/gin-gonic/gin"
@@ -22,8 +23,8 @@ func NewHandler(documentService *service.DownloadDocumentService, mediaService *
 }
 
 func (handler *Handler) List(c *gin.Context) {
-	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
-	pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", "20"))
+	params := pagination.ParsePagination(c)
+	page, pageSize := params.Page, params.PageSize
 	documents, total, err := handler.documentService.ListPublic(c.Query("locale"), c.Query("category"), page, pageSize)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "download documents unavailable"})
@@ -83,7 +84,7 @@ func (handler *Handler) ServeFile(c *gin.Context) {
 		c.Status(http.StatusNotFound)
 		return
 	}
-	defer file.ReadCloser.Close()
+	defer func() { _ = file.ReadCloser.Close() }()
 	filename := sanitizeDownloadFilename(file.Filename)
 	if filename == "" {
 		filename = "download-document.pdf"

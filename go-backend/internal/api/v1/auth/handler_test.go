@@ -208,7 +208,7 @@ func TestRefreshTokenHandlerPreservesRememberPreference(t *testing.T) {
 			router := setupTestRouter()
 			router.POST("/refresh", handler.RefreshToken)
 
-			request := httptest.NewRequest(http.MethodPost, "/refresh", nil)
+			request := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/refresh", nil)
 			request.AddCookie(&http.Cookie{Name: securecookie.StorefrontRefreshTokenCookie, Value: refreshToken})
 			responseRecorder := httptest.NewRecorder()
 			router.ServeHTTP(responseRecorder, request)

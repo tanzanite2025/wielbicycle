@@ -30,7 +30,7 @@ func (r *LoyaltyRepository) FindConsecutiveCheckInDaysBeforeDate(userID uint, da
 	if err != nil {
 		return 0, err
 	}
-	defer dates.Close()
+	defer func() { _ = dates.Close() }()
 
 	consecutiveDays := 0
 	expectedDate := date.AddDate(0, 0, -1)
