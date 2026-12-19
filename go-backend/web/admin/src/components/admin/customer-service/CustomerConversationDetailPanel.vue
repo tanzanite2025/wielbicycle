@@ -432,9 +432,9 @@
 
     <div v-else class="flex h-full min-h-0 flex-col items-center justify-center p-8 text-center text-muted-foreground">
       <Headset class="mb-3 size-10 opacity-50" />
-      <h2 class="text-sm font-black text-foreground">选择一个客户会话</h2>
+      <h2 class="text-sm font-black text-foreground">{{ t('customerService.detail.selectConversation') }}</h2>
       <p class="mt-2 max-w-sm text-[14px] leading-6">
-        左侧每个卡片是一条独立 Public Chat 会话。客户之间不会共用消息窗口。
+        {{ t('customerService.detail.publicChatDescription') }}
       </p>
     </div>
   </Card>
@@ -550,6 +550,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { useAdminI18n } from '@/i18n'
 import { useBodyScrollLock } from 'reka-ui'
 import { useConversationAttachmentUploadWithinCurrentAuthorizedConversation } from '@/composables/customerService/useConversationAttachmentUploadWithinCurrentAuthorizedConversation'
 import { assetTitle } from '@/lib/mediaPresentation'
@@ -630,6 +631,8 @@ const emit = defineEmits<{
   (event: 'refresh-messages'): void
   (event: 'typing-input'): void
 }>()
+
+const { t } = useAdminI18n()
 
 const imagePickerOpen = ref(false)
 const videoPickerOpen = ref(false)
