@@ -97,6 +97,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import MembershipTierMemberAvatar from '~/components/MembershipTierMemberAvatar.vue'
 import { useAuth } from '~/composables/useAuth'
+import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 
 const props = withDefaults(defineProps<{
   modelValue: boolean
@@ -123,7 +124,7 @@ const saving = ref(false)
 const errorMessage = ref('')
 
 const copy = computed(() => {
-  if (locale.value.toLowerCase().startsWith('zh')) {
+  if (isSimplifiedChineseStorefrontLocale(locale.value)) {
     return {
       title: '选择会员头像',
       description: '选择一张预置头像，会员等级会显示在头像边缘。',

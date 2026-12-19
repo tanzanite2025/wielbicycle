@@ -4,16 +4,14 @@ import (
 	"commerce-platform/internal/domain/faq"
 	"context"
 	"errors"
-	"strings"
 	"time"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
 
-// ReconcileRoutePages updates only route ownership metadata. Editorial FAQ
-// titles, subtitles, visibility and answer rows are preserved for existing
-// pages; new routes receive an empty page shell for every enabled locale.
+// ReconcileRoutePages updates current route ownership and removes FAQ content
+// attached to routes that have been removed from the storefront manifest.
 func (r *FAQRepository) ReconcileRoutePages(ctx context.Context, pages []faq.FAQPage, seenAt time.Time) (faq.FAQRouteSyncStats, error) {
 	var stats faq.FAQRouteSyncStats
 	if r == nil || r.db == nil {
@@ -85,28 +83,24 @@ func (r *FAQRepository) ReconcileRoutePages(ctx context.Context, pages []faq.FAQ
 		}
 
 		var existingPages []faq.FAQPage
-		if err := tx.Where("deleted_at IS NULL").Find(&existingPages).Error; err != nil {
+		if err := tx.Unscoped().Find(&existingPages).Error; err != nil {
 			return err
 		}
 		for index := range existingPages {
 			page := existingPages[index]
-			pagePath := strings.TrimSpace(page.RoutePath)
-			if _, ok := desired[page.PageID+"\x00"+page.Locale]; ok ||
-				(page.RouteStatus == "stale" && pagePath != "") ||
-				(page.RouteStatus == "missing" && pagePath == "") {
+			if _, ok := desired[page.PageID+"\x00"+page.Locale]; ok {
 				continue
 			}
-			routeStatus := "stale"
-			if pagePath == "" {
-				routeStatus = "missing"
+			faqDeletion := tx.Unscoped().Where("page_id = ? AND locale = ?", page.PageID, page.Locale).Delete(&faq.FAQ{})
+			if faqDeletion.Error != nil {
+				return faqDeletion.Error
 			}
-			if err := tx.Model(&page).Updates(map[string]interface{}{
-				"route_status": routeStatus,
-				"updated_at":   seenAt,
-			}).Error; err != nil {
-				return err
+			stats.DeletedFAQs += int(faqDeletion.RowsAffected)
+			pageDeletion := tx.Unscoped().Delete(&page)
+			if pageDeletion.Error != nil {
+				return pageDeletion.Error
 			}
-			stats.Stale++
+			stats.DeletedPages += int(pageDeletion.RowsAffected)
 		}
 		return nil
 	})

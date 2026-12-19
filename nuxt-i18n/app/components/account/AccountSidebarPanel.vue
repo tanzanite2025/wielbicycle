@@ -126,6 +126,7 @@ import { useAuth } from '~/composables/useAuth'
 import { ApiRequestError } from '~/composables/useApiRequest'
 import { useMembership } from '~/composables/useMembership'
 import { useWishlist } from '~/composables/useWishlist'
+import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 
 type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart'
 
@@ -169,7 +170,7 @@ const tabs: Array<{ id: AccountTabId; icon: string; labelKey: string; label: str
 const isAuthenticated = computed(() => auth.isAuthenticated.value)
 const pointsNumber = computed(() => Number(points.value || 0))
 const membershipLoading = computed(() => tierConfigsLoading.value || auth.loading.value)
-const chooseAvatarLabel = computed(() => locale.value.toLowerCase().startsWith('zh') ? '更换头像' : 'Choose avatar')
+const chooseAvatarLabel = computed(() => isSimplifiedChineseStorefrontLocale(locale.value) ? '更换头像' : 'Choose avatar')
 
 const displayName = computed(() => {
   const user = auth.user.value

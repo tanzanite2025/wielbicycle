@@ -18,15 +18,14 @@ const (
 	FAQRouteStatusAlias   = "alias"
 )
 
-// FAQRouteSyncSummary is returned by startup, admin and URL-catalog syncs.
-// Reconciliation is metadata-only for existing FAQ pages and never edits FAQ
-// answers or editorial page text.
+// FAQRouteSyncSummary is returned by the admin FAQ route sync.
 type FAQRouteSyncSummary struct {
 	ManifestVersion string `json:"manifest_version"`
 	Total           int    `json:"total"`
 	Created         int    `json:"created"`
 	Updated         int    `json:"updated"`
-	Stale           int    `json:"stale"`
+	DeletedPages    int    `json:"deleted_pages"`
+	DeletedFAQs     int    `json:"deleted_faqs"`
 }
 
 // ReconcileStorefrontRoutes makes faq_pages follow the current Nuxt route
@@ -59,12 +58,24 @@ func (s *FAQService) ReconcileStorefrontRoutes(ctx context.Context, manifest seo
 		Total:           stats.Total,
 		Created:         stats.Created,
 		Updated:         stats.Updated,
-		Stale:           stats.Stale,
+		DeletedPages:    stats.DeletedPages,
+		DeletedFAQs:     stats.DeletedFAQs,
 	}
-	if stats.Created > 0 || stats.Updated > 0 || stats.Stale > 0 {
+	if stats.Created > 0 || stats.Updated > 0 || stats.DeletedPages > 0 || stats.DeletedFAQs > 0 {
 		s.notifyStorefrontContentChange("FAQ route reconciliation")
 	}
 	return summary, nil
+}
+
+func (s *FAQService) SyncStorefrontRoutes(ctx context.Context) (FAQRouteSyncSummary, error) {
+	if s == nil || s.storefrontRouteManifestSource == nil {
+		return FAQRouteSyncSummary{}, fmt.Errorf("FAQ storefront route manifest source is unavailable")
+	}
+	manifest, err := s.storefrontRouteManifestSource.LoadCurrentStorefrontRouteManifest(ctx)
+	if err != nil {
+		return FAQRouteSyncSummary{}, err
+	}
+	return s.ReconcileStorefrontRoutes(ctx, manifest)
 }
 
 func buildFAQRoutePages(manifest seodomain.StorefrontRouteManifest) []faq.FAQPage {

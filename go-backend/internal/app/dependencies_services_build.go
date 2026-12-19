@@ -222,6 +222,7 @@ func (b *dependencyServicesBuilder) build() error {
 	b.repos.ProductInformationTemplate.ConfigurePublicBusinessMediaReferenceIdentityResolver(mediaService)
 	seoResourceService.ConfigureMediaService(mediaService)
 	seoResourceService.ConfigureCanonicalBaseURL(storefrontBaseURL)
+	storefrontRouteManifestSource := service.NewStorefrontRouteManifestSource(storefrontInternalOrigin)
 	storefrontRouteCatalogService := service.NewStorefrontRouteCatalogService(
 		b.repos.StorefrontRouteCatalog,
 		postService,
@@ -229,6 +230,9 @@ func (b *dependencyServicesBuilder) build() error {
 		storefrontBaseURL,
 		storefrontInternalOrigin,
 	)
+	storefrontRouteCatalogService.ConfigureManifestSource(storefrontRouteManifestSource)
+	faqService := service.NewFAQService(b.repos.FAQ)
+	faqService.ConfigureStorefrontRouteManifestSource(storefrontRouteManifestSource)
 	storefrontRedirectRuleService := service.NewStorefrontRedirectRuleService(
 		b.repos.StorefrontRedirectRules,
 		b.repos.StorefrontRouteCatalog,
@@ -349,7 +353,7 @@ func (b *dependencyServicesBuilder) build() error {
 		StorefrontContext:                 service.NewStorefrontContextServiceWithMarkets(currencyPolicyService, storefrontMarketService),
 		GoogleMerchant:                    googleMerchantService,
 		SocialOAuth:                       socialOAuthService,
-		FAQ:                               service.NewFAQService(b.repos.FAQ),
+		FAQ:                               faqService,
 		Gallery:                           service.NewGalleryService(b.repos.Gallery),
 		Media:                             mediaService,
 		SiteLogo:                          siteLogoService,

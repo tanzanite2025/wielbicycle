@@ -16,11 +16,11 @@ type StorefrontRouteCatalogService struct {
 	repository      *repository.StorefrontRouteCatalogRepository
 	postService     *PostService
 	productService  *ProductService
+	manifestSource  *StorefrontRouteManifestSource
 	baseURL         string
 	internalBaseURL string
 	httpClient      *http.Client
 	issueReconciler storefrontRouteCatalogIssueReconciler
-	faqReconciler   storefrontFAQRouteReconciler
 	operationMu     sync.Mutex
 	tasksMu         sync.RWMutex
 	checkTasks      map[string]*storefrontRouteCatalogCheckTask
@@ -42,10 +42,6 @@ type storefrontRouteCatalogIssueReconciler interface {
 	ReconcileEntry(ctx context.Context, routeEntryID uint, latestCheckResultID *uint) error
 }
 
-type storefrontFAQRouteReconciler interface {
-	ReconcileStorefrontRoutes(ctx context.Context, manifest seodomain.StorefrontRouteManifest) (FAQRouteSyncSummary, error)
-}
-
 func NewStorefrontRouteCatalogService(
 	routeRepository *repository.StorefrontRouteCatalogRepository,
 	postService *PostService,
@@ -56,17 +52,26 @@ func NewStorefrontRouteCatalogService(
 	publicOrigin := strings.TrimRight(strings.TrimSpace(baseURL), "/")
 	privateOrigin := strings.TrimRight(strings.TrimSpace(internalBaseURL), "/")
 
+	httpClient := &http.Client{
+		Timeout: storefrontRouteCatalogRequestTimeout,
+	}
 	return &StorefrontRouteCatalogService{
 		repository:      routeRepository,
 		postService:     postService,
 		productService:  productService,
+		manifestSource:  newStorefrontRouteManifestSource(privateOrigin, httpClient),
 		baseURL:         publicOrigin,
 		internalBaseURL: privateOrigin,
-		httpClient: &http.Client{
-			Timeout: storefrontRouteCatalogRequestTimeout,
-		},
-		checkTasks: make(map[string]*storefrontRouteCatalogCheckTask),
+		httpClient:      httpClient,
+		checkTasks:      make(map[string]*storefrontRouteCatalogCheckTask),
 	}
+}
+
+func (s *StorefrontRouteCatalogService) ConfigureManifestSource(source *StorefrontRouteManifestSource) {
+	if s == nil || source == nil {
+		return
+	}
+	s.manifestSource = source
 }
 
 func (s *StorefrontRouteCatalogService) ConfigureIssueReconciler(
@@ -78,27 +83,14 @@ func (s *StorefrontRouteCatalogService) ConfigureIssueReconciler(
 	s.issueReconciler = reconciler
 }
 
-// ConfigureFAQRouteReconciler connects route-catalog snapshots to the FAQ
-// page structure. URL syncs and startup syncs then repair FAQ route metadata
-// in the same operation.
-func (s *StorefrontRouteCatalogService) ConfigureFAQRouteReconciler(
-	reconciler storefrontFAQRouteReconciler,
-) {
-	if s == nil {
-		return
-	}
-	s.faqReconciler = reconciler
-}
-
 type StorefrontRouteCatalogSyncSummary struct {
-	ManifestVersion string              `json:"manifest_version"`
-	Entries         int                 `json:"entries"`
-	StaticEntries   int                 `json:"static_entries"`
-	ProductEntries  int                 `json:"product_entries"`
-	BlogEntries     int                 `json:"blog_entries"`
-	AliasEntries    int                 `json:"alias_entries"`
-	Duplicates      int                 `json:"duplicates"`
-	FAQ             FAQRouteSyncSummary `json:"faq"`
+	ManifestVersion string `json:"manifest_version"`
+	Entries         int    `json:"entries"`
+	StaticEntries   int    `json:"static_entries"`
+	ProductEntries  int    `json:"product_entries"`
+	BlogEntries     int    `json:"blog_entries"`
+	AliasEntries    int    `json:"alias_entries"`
+	Duplicates      int    `json:"duplicates"`
 }
 
 type StorefrontRouteCatalogCheckSummary struct {

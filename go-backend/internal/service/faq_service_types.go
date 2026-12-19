@@ -1,6 +1,12 @@
 package service
 
-import "commerce-platform/internal/domain/faq"
+import (
+	"errors"
+
+	"commerce-platform/internal/domain/faq"
+)
+
+var ErrFAQPageRouteNotCurrent = errors.New("FAQ page route is not in the current storefront route manifest")
 
 type FAQAdminUpdateInput struct {
 	Question          string

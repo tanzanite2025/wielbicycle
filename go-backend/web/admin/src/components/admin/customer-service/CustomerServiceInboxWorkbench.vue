@@ -4,8 +4,8 @@
       <AdminPageHeader
         v-if="showHeader"
         class="shrink-0"
-        :title="title"
-        :description="description"
+        :title="workbenchTitle"
+        :description="workbenchDescription"
       >
         <template #actions>
           <Button variant="outline" size="sm" class="rounded-full font-black uppercase tracking-wider" :disabled="loading" @click="refreshCustomerConversationInboxFromHeader">
@@ -96,6 +96,7 @@ import { useCustomerServiceRealtime } from '@/composables/customerService/useCus
 import { useCustomerServiceNotificationSettings } from '@/composables/customerService/useCustomerServiceNotificationSettingsAndQuietHours'
 import { useCustomerServiceTyping } from '@/composables/customerService/useCustomerServiceTyping'
 import { useAuthStore } from '@/stores/auth'
+import { useAdminI18n } from '@/i18n'
 import { statusDisplayValue } from '@/lib/customerServicePresentation'
 import type { CustomerConversation, CustomerServiceSendMessagePayload, CustomerServiceConversationNavigationTarget } from '@/modules/customer-service/customerServiceTypes'
 
@@ -108,12 +109,15 @@ const props = withDefaults(defineProps<{
 }>(), {
   showHeader: false,
   showStats: false,
-  title: '客服对话',
-  description: '处理网页 Public Chat 会话；客户侧只创建和读取自己的对话，客服侧在这里回复',
+  title: '',
+  description: '',
   conversationNavigationTarget: null,
 })
 
 const authStore = useAuthStore()
+const { t } = useAdminI18n()
+const workbenchTitle = computed(() => props.title || t('customerService.conversationTitle'))
+const workbenchDescription = computed(() => props.description || t('customerService.conversationDescription'))
 const replying = ref(false)
 const transferring = ref(false)
 const batchArchiving = ref(false)

@@ -9,6 +9,7 @@ import (
 
 type FAQService struct {
 	faqRepo                          *repository.FAQRepository
+	storefrontRouteManifestSource    *StorefrontRouteManifestSource
 	storefrontHTMLCacheInvalidator   *StorefrontHTMLCacheInvalidator
 	storefrontContentReleaseNotifier *StorefrontContentReleaseNotifier
 	mediaService                     *MediaService
@@ -19,6 +20,13 @@ func NewFAQService(faqRepo *repository.FAQRepository) *FAQService {
 	return &FAQService{
 		faqRepo: faqRepo,
 	}
+}
+
+func (s *FAQService) ConfigureStorefrontRouteManifestSource(source *StorefrontRouteManifestSource) {
+	if s == nil {
+		return
+	}
+	s.storefrontRouteManifestSource = source
 }
 
 func (s *FAQService) ConfigureMediaService(mediaService *MediaService) {

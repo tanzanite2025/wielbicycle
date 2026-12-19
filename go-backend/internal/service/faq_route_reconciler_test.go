@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 
 	"commerce-platform/internal/domain/faq"
@@ -50,6 +52,13 @@ func TestReconcileStorefrontRoutesRepairsPathsCreatesShellsAndPreservesContent(t
 		Answer:   "<p>Existing content</p>",
 		Status:   "published",
 	}).Error)
+	require.NoError(t, db.Create(&faq.FAQ{
+		PageID:   stale.PageID,
+		Locale:   stale.Locale,
+		Question: "Remove with retired route",
+		Answer:   "<p>Retired answer</p>",
+		Status:   "published",
+	}).Error)
 
 	service := NewFAQService(repository.NewFAQRepository(db))
 	summary, err := service.ReconcileStorefrontRoutes(context.Background(), seodomain.StorefrontRouteManifest{
@@ -65,6 +74,8 @@ func TestReconcileStorefrontRoutesRepairsPathsCreatesShellsAndPreservesContent(t
 	})
 	require.NoError(t, err)
 	require.Greater(t, summary.Created, 0)
+	assert.Equal(t, 2, summary.DeletedPages)
+	assert.Equal(t, 1, summary.DeletedFAQs)
 
 	var repaired faq.FAQPage
 	require.NoError(t, db.Where("page_id = ? AND locale = ?", legacy.PageID, "en").First(&repaired).Error)
@@ -83,15 +94,16 @@ func TestReconcileStorefrontRoutesRepairsPathsCreatesShellsAndPreservesContent(t
 	require.Len(t, pageData.Items, 1)
 	assert.Equal(t, "Keep answer", pageData.Items[0].Question)
 
-	var stalePage faq.FAQPage
-	require.NoError(t, db.Where("page_id = ? AND locale = ?", stale.PageID, "en").First(&stalePage).Error)
-	assert.Equal(t, FAQRouteStatusStale, stalePage.RouteStatus)
-	_, err = service.GetPublicPageDataByRoutePath(stalePage.RoutePath, "en")
-	assert.ErrorIs(t, err, ErrFAQNotFound)
+	var removedStalePage faq.FAQPage
+	assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", stale.PageID, "en").First(&removedStalePage).Error, gorm.ErrRecordNotFound)
+	_, err = service.GetPublicPageDataByRoutePath(stale.RoutePath, "en")
+	assert.Error(t, err)
 
-	var missingPage faq.FAQPage
-	require.NoError(t, db.Where("page_id = ? AND locale = ?", missing.PageID, "en").First(&missingPage).Error)
-	assert.Equal(t, FAQRouteStatusMissing, missingPage.RouteStatus)
+	var removedStaleFAQ faq.FAQ
+	assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", stale.PageID, "en").First(&removedStaleFAQ).Error, gorm.ErrRecordNotFound)
+
+	var removedMissingPage faq.FAQPage
+	assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", missing.PageID, "en").First(&removedMissingPage).Error, gorm.ErrRecordNotFound)
 
 	secondSummary, err := service.ReconcileStorefrontRoutes(context.Background(), seodomain.StorefrontRouteManifest{
 		Version: "test-manifest",
@@ -102,9 +114,92 @@ func TestReconcileStorefrontRoutesRepairsPathsCreatesShellsAndPreservesContent(t
 	require.NoError(t, err)
 	assert.Zero(t, secondSummary.Created)
 	assert.Zero(t, secondSummary.Updated)
-	assert.Zero(t, secondSummary.Stale)
+	assert.Zero(t, secondSummary.DeletedPages)
+	assert.Zero(t, secondSummary.DeletedFAQs)
 
 	var missingPageAfterSecondSync faq.FAQPage
-	require.NoError(t, db.Where("page_id = ? AND locale = ?", missing.PageID, "en").First(&missingPageAfterSecondSync).Error)
-	assert.Equal(t, FAQRouteStatusMissing, missingPageAfterSecondSync.RouteStatus)
+	assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", missing.PageID, "en").First(&missingPageAfterSecondSync).Error, gorm.ErrRecordNotFound)
+}
+
+func TestFAQCreateAndPageEditRejectRoutesOutsideCurrentManifest(t *testing.T) {
+	db, err := gorm.Open(sqlite.Open("file:faq-stale-route-write-guard?mode=memory&cache=shared"), &gorm.Config{})
+	require.NoError(t, err)
+	require.NoError(t, db.AutoMigrate(&faq.FAQPage{}, &faq.FAQ{}))
+
+	stalePage := faq.FAQPage{
+		PageID:      "retired-page",
+		RoutePath:   "/retired",
+		Locale:      "en",
+		Title:       "Retired page",
+		Status:      "active",
+		RouteStatus: FAQRouteStatusStale,
+	}
+	require.NoError(t, db.Create(&stalePage).Error)
+
+	service := NewFAQService(repository.NewFAQRepository(db))
+	err = service.Create(&faq.FAQ{
+		PageID:   stalePage.PageID,
+		Locale:   stalePage.Locale,
+		Question: "Question",
+		Answer:   "Answer",
+		Status:   "published",
+	})
+	assert.ErrorIs(t, err, ErrFAQPageRouteNotCurrent)
+
+	_, err = service.UpsertAdminPage(stalePage.PageID, FAQPageAdminInput{
+		Locale: stalePage.Locale,
+		Title:  "Updated title",
+		Status: "active",
+	})
+	assert.ErrorIs(t, err, ErrFAQPageRouteNotCurrent)
+}
+
+func TestFAQRouteSyncLoadsManifestDirectlyAndDeletesRemovedFAQPages(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if request.URL.Path != storefrontRouteManifestPath {
+			t.Errorf("manifest request path = %q", request.URL.Path)
+		}
+		if request.URL.Query().Get("route_manifest_sync") == "" {
+			t.Error("FAQ manifest request did not include a cache-busting marker")
+		}
+		writer.Header().Set("Content-Type", "application/json")
+		_, _ = writer.Write([]byte(`{"version":"faq-only-sync","routes":[{"key":"support-help","path":"/support/help","label":"Support Help"}]}`))
+	}))
+	defer server.Close()
+
+	db, err := gorm.Open(sqlite.Open("file:faq-direct-manifest-sync?mode=memory&cache=shared"), &gorm.Config{})
+	require.NoError(t, err)
+	require.NoError(t, db.AutoMigrate(&faq.FAQPage{}, &faq.FAQ{}))
+	retiredPage := faq.FAQPage{
+		PageID:      "retired-page",
+		RoutePath:   "/retired",
+		Locale:      "en",
+		Title:       "Retired page",
+		Status:      "active",
+		RouteStatus: FAQRouteStatusCurrent,
+	}
+	require.NoError(t, db.Create(&retiredPage).Error)
+	require.NoError(t, db.Create(&faq.FAQ{
+		PageID:   retiredPage.PageID,
+		Locale:   retiredPage.Locale,
+		Question: "Remove with route",
+		Answer:   "Retired answer",
+		Status:   "published",
+	}).Error)
+
+	faqService := NewFAQService(repository.NewFAQRepository(db))
+	faqService.ConfigureStorefrontRouteManifestSource(NewStorefrontRouteManifestSource(server.URL))
+
+	summary, err := faqService.SyncStorefrontRoutes(context.Background())
+	require.NoError(t, err)
+	assert.Equal(t, "faq-only-sync", summary.ManifestVersion)
+	assert.Equal(t, 1, summary.DeletedPages)
+	assert.Equal(t, 1, summary.DeletedFAQs)
+
+	var currentPage faq.FAQPage
+	require.NoError(t, db.Where("route_path = ? AND locale = ?", "/support/help", "en").First(&currentPage).Error)
+	assert.Equal(t, FAQRouteStatusCurrent, currentPage.RouteStatus)
+
+	var deletedFAQ faq.FAQ
+	assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", retiredPage.PageID, retiredPage.Locale).First(&deletedFAQ).Error, gorm.ErrRecordNotFound)
 }

@@ -12,33 +12,20 @@ import (
 )
 
 type FAQHandler struct {
-	faqService   *service.FAQService
-	routeCatalog *service.StorefrontRouteCatalogService
+	faqService *service.FAQService
 }
 
-func NewFAQHandler(faqService *service.FAQService, routeCatalog ...*service.StorefrontRouteCatalogService) *FAQHandler {
-	var catalog *service.StorefrontRouteCatalogService
-	if len(routeCatalog) > 0 {
-		catalog = routeCatalog[0]
-	}
-	return &FAQHandler{
-		faqService:   faqService,
-		routeCatalog: catalog,
-	}
+func NewFAQHandler(faqService *service.FAQService) *FAQHandler {
+	return &FAQHandler{faqService: faqService}
 }
 
-// SyncRoutes refreshes the Nuxt route manifest and reconciles FAQ route
-// metadata. It is safe to run repeatedly and never deletes FAQ answers.
+// SyncRoutes refreshes FAQ pages directly from the current storefront manifest.
 func (h *FAQHandler) SyncRoutes(c *gin.Context) {
-	if h.routeCatalog == nil {
-		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "storefront route catalog is unavailable"})
-		return
-	}
 	ctx := context.Background()
 	if c != nil && c.Request != nil {
 		ctx = c.Request.Context()
 	}
-	summary, err := h.routeCatalog.Sync(ctx)
+	summary, err := h.faqService.SyncStorefrontRoutes(ctx)
 	if err != nil {
 		c.JSON(http.StatusBadGateway, gin.H{"error": err.Error()})
 		return
@@ -49,6 +36,7 @@ func (h *FAQHandler) SyncRoutes(c *gin.Context) {
 func isFAQValidationError(err error) bool {
 	message := err.Error()
 	return errors.Is(err, service.ErrUnsupportedLocale) ||
+		errors.Is(err, service.ErrFAQPageRouteNotCurrent) ||
 		errors.Is(err, service.ErrFAQMediaReferenceInvalid) ||
 		errors.Is(err, service.ErrFAQLocaleImmutable) ||
 		strings.Contains(message, "required") ||

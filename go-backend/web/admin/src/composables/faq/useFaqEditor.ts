@@ -126,7 +126,9 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
   }
 
   const ensureFAQPageSelection = (): void => {
-    const pages = faqStructures[faqForm.locale] || []
+    const pages = (faqStructures[faqForm.locale] || []).filter((page) => (
+      page.route_status === 'current' || page.route_status === 'alias'
+    ))
     if (pages.length === 0) return
     if (!pages.some((page) => page.page_id === faqForm.page_id)) {
       faqForm.page_id = pages[0].page_id
@@ -142,6 +144,7 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
     dialogMode.value = 'create'
     resetForm()
     if (placement?.page) {
+      if (placement.page.route_status !== 'current' && placement.page.route_status !== 'alias') return
       faqForm.locale = placement.page.locale || resolveDefaultLocale()
       faqForm.page_id = placement.page.page_id || ''
       faqForm.order = ((placement.page.faqs || []).length + 1) * 10

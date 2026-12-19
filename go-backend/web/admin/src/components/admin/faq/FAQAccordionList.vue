@@ -54,7 +54,7 @@
             {{ t('faqAdmin.pageFaqCount', { count: pageFAQCount(page) }) }}
           </span>
           <Button
-            v-if="hasPermission('faq:create')"
+            v-if="hasPermission('faq:create') && (page.route_status === 'current' || page.route_status === 'alias')"
             type="button"
             variant="ghost"
             size="sm"
@@ -66,7 +66,7 @@
             <span class="hidden sm:inline">{{ t('faqAdmin.addFaq') }}</span>
           </Button>
           <Button
-            v-if="hasPermission('faq:edit')"
+            v-if="hasPermission('faq:edit') && (page.route_status === 'current' || page.route_status === 'alias')"
             type="button"
             variant="ghost"
             size="icon"
@@ -159,7 +159,7 @@
           <div v-else class="mt-3 flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-background/70 px-4 py-8 text-center">
             <p class="text-[14px] font-medium text-muted-foreground">{{ t('faqAdmin.noPageFaqs') }}</p>
             <Button
-              v-if="hasPermission('faq:create')"
+              v-if="hasPermission('faq:create') && (page.route_status === 'current' || page.route_status === 'alias')"
               type="button"
               size="sm"
               class="h-8 text-[14px] font-bold"

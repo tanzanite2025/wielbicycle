@@ -7,8 +7,8 @@
       @open-auto-focus.prevent
     >
       <DialogHeader class="shrink-0 border-b px-5 py-4 pr-14">
-        <DialogTitle>{{ title }}</DialogTitle>
-        <DialogDescription class="sr-only">{{ description }}</DialogDescription>
+        <DialogTitle>{{ dialogTitle }}</DialogTitle>
+        <DialogDescription class="sr-only">{{ dialogDescription }}</DialogDescription>
       </DialogHeader>
 
       <div class="min-h-0 overflow-hidden p-3 sm:p-4">
@@ -25,6 +25,8 @@
 <script setup lang="ts">
 import CustomerServiceInboxWorkbench from '@/components/admin/customer-service/CustomerServiceInboxWorkbench.vue'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { useAdminI18n } from '@/i18n'
+import { computed } from 'vue'
 
 interface CustomerServiceInboxDialogProps {
   open?: boolean
@@ -34,9 +36,13 @@ interface CustomerServiceInboxDialogProps {
 
 const props = withDefaults(defineProps<CustomerServiceInboxDialogProps>(), {
   open: false,
-  title: '客服工作台',
-  description: '搜索会话、回复客户，并查看客户上下文。',
+  title: '',
+  description: '',
 })
+
+const { t } = useAdminI18n()
+const dialogTitle = computed(() => props.title || t('customerService.title'))
+const dialogDescription = computed(() => props.description || t('customerService.description'))
 
 const emit = defineEmits<{
   (event: 'update:open', value: boolean): void

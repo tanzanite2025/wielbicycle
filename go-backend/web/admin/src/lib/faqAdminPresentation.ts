@@ -88,7 +88,9 @@ export const buildStructurePageOptions = (activePages: FAQStructurePage[] = [], 
 )
 
 export const buildFAQPageOptions = (faqStructures: FAQStructureMap, locale: string): LanguageOption[] => (
-  uniquePageOptions(faqStructures[locale] || [], true)
+	uniquePageOptions((faqStructures[locale] || []).filter((page) => (
+		page.route_status === 'current' || page.route_status === 'alias'
+	)), true)
 )
 
 export const buildPageFilterOptions = (faqStructures: FAQStructureMap, locale: string): LanguageOption[] => [

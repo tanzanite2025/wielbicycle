@@ -44,15 +44,15 @@ func TestSpokeLengthCalculatorToolsRouteMigrationPreservesFAQContentAndPublishes
 	_, err = faqService.ReconcileStorefrontRoutes(context.Background(), manifest)
 	require.NoError(t, err)
 	for _, locale := range locales.EnabledLocaleCodes() {
-		var preservedFAQ faq.FAQ
-		require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedFAQ).Error)
-		assert.Equal(t, "Existing spoke question", preservedFAQ.Question)
-		assert.Equal(t, "<p>Existing spoke answer</p>", preservedFAQ.Answer)
-		var preservedPage faq.FAQPage
-		require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedPage).Error)
-		assert.Equal(t, "Existing spoke calculator title", preservedPage.Title)
-		assert.Equal(t, "guides", preservedPage.Domain)
 		if locale == "en" || locale == "zh_cn" {
+			var preservedFAQ faq.FAQ
+			require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedFAQ).Error)
+			assert.Equal(t, "Existing spoke question", preservedFAQ.Question)
+			assert.Equal(t, "<p>Existing spoke answer</p>", preservedFAQ.Answer)
+			var preservedPage faq.FAQPage
+			require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedPage).Error)
+			assert.Equal(t, "Existing spoke calculator title", preservedPage.Title)
+			assert.Equal(t, "guides", preservedPage.Domain)
 			assert.Equal(t, newRoutePath, preservedPage.RoutePath)
 			assert.Equal(t, FAQRouteStatusCurrent, preservedPage.RouteStatus)
 			pageData, err := faqService.GetPublicPageDataByRoutePath(newRoutePath, locale)
@@ -60,7 +60,10 @@ func TestSpokeLengthCalculatorToolsRouteMigrationPreservesFAQContentAndPublishes
 			require.Len(t, pageData.Items, 1)
 			assert.Equal(t, preservedFAQ.Question, pageData.Items[0].Question)
 		} else {
-			assert.Equal(t, FAQRouteStatusStale, preservedPage.RouteStatus)
+			var removedFAQ faq.FAQ
+			assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&removedFAQ).Error, gorm.ErrRecordNotFound)
+			var removedPage faq.FAQPage
+			assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&removedPage).Error, gorm.ErrRecordNotFound)
 		}
 		_, err := faqService.GetPublicPageDataByRoutePath(oldRoutePath, locale)
 		assert.Error(t, err, "Retired public URLs must not resolve to FAQ pages")

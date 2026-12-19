@@ -97,6 +97,9 @@ func (s *FAQService) UpsertAdminPage(pageID string, input FAQPageAdminInput) (*f
 		}
 		return nil, fmt.Errorf("faq page %q must be created by storefront route sync", pageID)
 	}
+	if err := validateFAQPageRoute(pageID, existingPage.RouteStatus); err != nil {
+		return nil, err
+	}
 
 	existingPage.Domain = strings.TrimSpace(input.Domain)
 	existingPage.Title = strings.TrimSpace(input.Title)
@@ -134,6 +137,13 @@ func (s *FAQService) validateFAQPage(pageID, locale string) error {
 	}
 	if page.Status != "active" {
 		return fmt.Errorf("faq page %q is hidden", pageID)
+	}
+	return validateFAQPageRoute(pageID, page.RouteStatus)
+}
+
+func validateFAQPageRoute(pageID, routeStatus string) error {
+	if routeStatus != FAQRouteStatusCurrent && routeStatus != FAQRouteStatusAlias {
+		return fmt.Errorf("%w: %q", ErrFAQPageRouteNotCurrent, pageID)
 	}
 	return nil
 }

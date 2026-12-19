@@ -261,15 +261,13 @@ func main() {
 			}
 		}
 		if syncErr != nil {
-			logger.Warn("storefront route and FAQ startup sync failed", zap.Error(syncErr))
+			logger.Warn("storefront route catalog startup sync failed", zap.Error(syncErr))
 			return
 		}
 		logger.Info(
-			"storefront route and FAQ startup sync completed",
+			"storefront route catalog startup sync completed",
 			zap.String("manifest_version", summary.ManifestVersion),
 			zap.Int("route_entries", summary.Entries),
-			zap.Int("faq_pages_created", summary.FAQ.Created),
-			zap.Int("faq_pages_stale", summary.FAQ.Stale),
 		)
 	}()
 	deps.Services.GlobalIPBlock.StartCacheInvalidationListener(context.Background())

@@ -1,15 +1,15 @@
 <template>
   <Card class="h-full min-h-0 overflow-hidden py-0">
     <CardHeader class="shrink-0 border-b bg-muted/30 px-4 py-3">
-      <CardTitle>会话列表</CardTitle>
+      <CardTitle>{{ t('customerService.list.title') }}</CardTitle>
       <div v-if="canEdit && selectableConversations.length > 0" class="mt-2 flex items-center justify-between gap-2 rounded-xl border bg-background/80 px-3 py-2">
         <label class="flex min-w-0 items-center gap-2 text-[14px] font-bold">
           <Checkbox
             :model-value="pageSelectionState"
-            aria-label="选择当前页可归档会话"
+            :aria-label="t('customerService.list.selectCurrentPageAria')"
             @update:model-value="emit('toggle-page-selection', selectableConversations, $event === true)"
           />
-          <span>{{ selectedConversationIds.length > 0 ? `已选 ${selectedConversationIds.length} 条` : '选择当前页' }}</span>
+          <span>{{ selectedConversationIds.length > 0 ? t('customerService.list.selectedCount', { count: selectedConversationIds.length }) : t('customerService.list.selectCurrentPage') }}</span>
         </label>
         <Button
           v-if="selectedConversationIds.length > 0"
@@ -20,7 +20,7 @@
         >
           <LoaderCircle v-if="batchArchiving" class="size-3.5 animate-spin" />
           <Archive v-else class="size-3.5" />
-          批量归档
+          {{ t('customerService.list.bulkArchive') }}
         </Button>
       </div>
     </CardHeader>
@@ -31,7 +31,7 @@
       </div>
       <div v-else-if="conversations.length === 0" class="flex h-52 flex-col items-center justify-center text-muted-foreground">
         <MessageCircleOff class="mb-2 size-7 opacity-55" />
-        <span class="text-[14px]">暂无客服对话</span>
+        <span class="text-[14px]">{{ t('customerService.list.empty') }}</span>
       </div>
       <div v-else class="space-y-2">
         <div
@@ -49,7 +49,7 @@
             <div v-if="canEdit && !conversation.inbox_archived" class="mt-2 shrink-0" @click.stop @keydown.stop>
               <Checkbox
                 :model-value="isConversationSelected(conversation.id)"
-                :aria-label="`选择会话 ${conversationDisplayName(conversation)}`"
+                :aria-label="t('customerService.list.conversationAria', { name: conversationDisplayName(conversation) })"
                 @update:model-value="emit('toggle-selection', conversation, $event === true)"
               />
             </div>
@@ -89,30 +89,30 @@
                     <DropdownMenuTrigger as-child>
                       <Button variant="ghost" size="icon" class="size-7 rounded-full" @click.stop>
                         <MoreHorizontal class="size-4" />
-                        <span class="sr-only">会话操作</span>
+                        <span class="sr-only">{{ t('customerService.list.actions') }}</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" class="w-40">
                       <DropdownMenuItem v-if="canCloseConversation(conversation)" @select="emit('close-and-archive', conversation)">
                         <CircleCheckBig class="size-4" />
-                        关闭并归档
+                        {{ t('customerService.list.closeAndArchive') }}
                       </DropdownMenuItem>
                       <DropdownMenuItem v-if="canResolveConversation(conversation)" @select="emit('resolve', conversation)">
                         <CircleCheckBig class="size-4" />
-                        标记已解决
+                        {{ t('customerService.list.markResolved') }}
                       </DropdownMenuItem>
                       <DropdownMenuItem v-if="canReopenConversation(conversation)" @select="emit('reopen', conversation)">
                         <RotateCcw class="size-4" />
-                        重新打开
+                        {{ t('customerService.list.reopen') }}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem v-if="conversation.inbox_archived" @select="emit('restore', conversation)">
                         <Inbox class="size-4" />
-                        恢复到收件箱
+                        {{ t('customerService.list.restoreToInbox') }}
                       </DropdownMenuItem>
                       <DropdownMenuItem v-else @select="emit('archive', conversation)">
                         <Archive class="size-4" />
-                        归档会话
+                        {{ t('customerService.list.archive') }}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -149,13 +149,13 @@
                 class="mt-2 flex flex-wrap items-center gap-2 text-[14px] font-bold uppercase tracking-wider text-muted-foreground/70"
               >
                 <span v-if="conversation.unread_count > 0" class="rounded-full bg-rose-500/10 px-2 py-0.5 text-rose-600">
-                  {{ conversation.unread_count }} 未读
+                  {{ t('customerService.list.unreadCount', { count: conversation.unread_count }) }}
                 </span>
                 <span v-else-if="conversation.unreplied_count > 0" class="rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-700">
-                  {{ conversation.unreplied_count }} 已读未回
+                  {{ t('customerService.list.unrepliedCount', { count: conversation.unreplied_count }) }}
                 </span>
                 <span v-if="customerTypingByConversation[conversation.id]?.active" class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-600">
-                  正在输入
+                  {{ t('customerService.list.typing') }}
                 </span>
               </div>
             </div>
@@ -165,11 +165,11 @@
     </div>
 
     <CardFooter class="shrink-0 justify-between gap-3 text-[14px] text-muted-foreground">
-      <span>共 {{ pagination.total }} 条</span>
+      <span>{{ t('customerService.list.total', { count: pagination.total }) }}</span>
       <div class="flex items-center gap-2">
-        <Button variant="outline" size="sm" :disabled="pagination.page <= 1 || loading" @click="emit('change-page', pagination.page - 1)">上一页</Button>
-        <span class="font-mono text-[14px]">{{ pagination.page }} / {{ totalPages }}</span>
-        <Button variant="outline" size="sm" :disabled="pagination.page >= totalPages || loading" @click="emit('change-page', pagination.page + 1)">下一页</Button>
+        <Button variant="outline" size="sm" :disabled="pagination.page <= 1 || loading" @click="emit('change-page', pagination.page - 1)">{{ t('customerService.list.previousPage') }}</Button>
+        <span class="font-mono text-[14px]">{{ t('customerService.list.page', { page: pagination.page, totalPages }) }}</span>
+        <Button variant="outline" size="sm" :disabled="pagination.page >= totalPages || loading" @click="emit('change-page', pagination.page + 1)">{{ t('customerService.list.nextPage') }}</Button>
       </div>
     </CardFooter>
   </Card>
@@ -183,6 +183,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { useAdminI18n } from '@/i18n'
 import {
   conversationDisplayName,
   conversationInitials,
@@ -223,6 +224,8 @@ const props = withDefaults(defineProps<{
   selectedConversationIds: () => [],
   batchArchiving: false,
 })
+
+const { t } = useAdminI18n()
 
 const storefrontAvatarAssetOrigin = String(import.meta.env.VITE_STOREFRONT_URL || '').replace(/\/+$/, '')
 const unavailableCustomerAvatarKeys = ref(new Set<string>())

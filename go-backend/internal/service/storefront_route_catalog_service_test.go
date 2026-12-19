@@ -27,10 +27,10 @@ func TestStorefrontRouteCatalogManifestUsesInternalOrigin(t *testing.T) {
 	defer publicServer.Close()
 
 	internalServer := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
-		if request.URL.Path != routeCatalogManifestPath {
+		if request.URL.Path != storefrontRouteManifestPath {
 			t.Errorf("unexpected manifest path: %s", request.URL.Path)
 		}
-		if request.URL.Query().Get("route_catalog_sync") == "" {
+		if request.URL.Query().Get("route_manifest_sync") == "" {
 			t.Error("manifest request did not include a cache-busting sync marker")
 		}
 		if request.Header.Get("Cache-Control") != "no-cache, no-store" {

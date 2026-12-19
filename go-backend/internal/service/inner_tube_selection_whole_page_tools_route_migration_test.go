@@ -46,12 +46,11 @@ func TestInnerTubeSelectionToolsRouteMigrationPreservesWholePageFAQContent(t *te
 	require.NoError(t, err)
 
 	for _, locale := range locales.EnabledLocaleCodes() {
-		var preservedPage faq.FAQPage
-		require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedPage).Error)
-		assert.Equal(t, "guides", preservedPage.Domain)
-		assert.Equal(t, "Existing inner-tube title", preservedPage.Title)
-
 		if locale == "en" || locale == "zh_cn" {
+			var preservedPage faq.FAQPage
+			require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedPage).Error)
+			assert.Equal(t, "guides", preservedPage.Domain)
+			assert.Equal(t, "Existing inner-tube title", preservedPage.Title)
 			assert.Equal(t, newRoutePath, preservedPage.RoutePath)
 			assert.Equal(t, FAQRouteStatusCurrent, preservedPage.RouteStatus)
 			pageData, err := faqService.GetPublicPageDataByRoutePath(newRoutePath, locale)
@@ -60,7 +59,10 @@ func TestInnerTubeSelectionToolsRouteMigrationPreservesWholePageFAQContent(t *te
 			assert.Equal(t, "Existing inner-tube question", pageData.Items[0].Question)
 			assert.Equal(t, "<p>Existing inner-tube answer</p>", pageData.Items[0].Answer)
 		} else {
-			assert.Equal(t, FAQRouteStatusStale, preservedPage.RouteStatus)
+			var removedPage faq.FAQPage
+			assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&removedPage).Error, gorm.ErrRecordNotFound)
+			var removedFAQ faq.FAQ
+			assert.ErrorIs(t, db.Unscoped().Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&removedFAQ).Error, gorm.ErrRecordNotFound)
 		}
 
 		_, err = faqService.GetPublicPageDataByRoutePath(oldRoutePath, locale)

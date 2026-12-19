@@ -25,28 +25,12 @@ const outputPaths = {
   ),
 }
 
-const expectedLocales = [
-  'en',
-  'zh_cn',
-  'fr',
-  'de',
-  'es',
-  'ja',
-  'ko',
-  'it',
-  'pt',
-  'ru',
-  'ar',
-  'nl',
-  'tr',
-  'id',
-  'th',
-  'sv',
-  'da',
-  'fi',
-  'hi',
-  'ms',
-]
+const storefrontLocales = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, 'shared', 'storefront-locales.json'), 'utf8'),
+)
+const expectedLocales = storefrontLocales
+  .filter((locale) => locale.enabled)
+  .map((locale) => locale.code)
 const expectedFields = ['status', 'intro', 'eyebrow', 'title', 'body', 'note']
 
 const historicalMigrationChecks = [

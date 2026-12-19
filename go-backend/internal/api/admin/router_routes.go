@@ -110,7 +110,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	contentHandler := NewContentHandler(postService)
 	downloadDocumentHandler := NewDownloadDocumentHandler(services.DownloadDocument)
 	blogCategoryHandler := NewBlogCategoryHandler(services.BlogCategory)
-	faqHandler := NewFAQHandler(services.FAQ, services.StorefrontRouteCatalog)
+	faqHandler := NewFAQHandler(services.FAQ)
 	galleryHandler := NewGalleryHandler(services.Gallery)
 	subscriptionHandler := NewSubscriptionHandler(services.Subscription)
 	ticketHandler := NewTicketHandler(services.Ticket, services.CustomerServiceContext, services.CustomerServiceAnalytics, services.CustomerServiceEvents, services.Media)
