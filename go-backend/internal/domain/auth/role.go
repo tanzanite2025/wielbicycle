@@ -47,7 +47,18 @@ func IsCustomerServiceAgentRole(raw string) bool {
 
 func IsBackofficeRole(raw string) bool {
 	role := NormalizeRole(raw)
-	return role == RoleAdmin || role == RoleManager || role == RoleEditor || role == RoleSupport
+	return role == RoleAdmin || role == RoleManager || role == RoleEditor || role == RoleSupport || role == RoleViewer
+}
+
+// BackofficeRoleNames returns the roles that can authenticate to the admin panel.
+func BackofficeRoleNames() []string {
+	return []string{
+		RoleAdmin.String(),
+		RoleManager.String(),
+		RoleEditor.String(),
+		RoleSupport.String(),
+		RoleViewer.String(),
+	}
 }
 
 // Permission is a backend/admin permission code.
@@ -138,11 +149,6 @@ const (
 	PermFPXShip   Permission = "logistics:fpx:ship"
 	PermFPXManage Permission = "logistics:fpx:manage"
 
-	PermYanwenView   Permission = "logistics:yanwen:view"
-	PermYanwenShip   Permission = "logistics:yanwen:ship"
-	PermYanwenCancel Permission = "logistics:yanwen:cancel"
-	PermYanwenManage Permission = "logistics:yanwen:manage"
-
 	PermSettingsView  Permission = "settings:view"
 	PermSettingsEdit  Permission = "settings:edit"
 	PermSEOView       Permission = "seo:view"
@@ -201,7 +207,6 @@ var RolePermissions = map[Role][]Permission{
 		PermMerchantView, PermMerchantEdit, PermMerchantSync,
 		PermShippingView, PermShippingCreate, PermShippingEdit, PermShippingDelete, PermShippingTracking,
 		PermFPXView, PermFPXShip, PermFPXManage,
-		PermYanwenView, PermYanwenShip, PermYanwenCancel, PermYanwenManage,
 		PermSettingsView, PermSettingsEdit,
 		PermSEOView, PermSEOEdit, PermURLView, PermURLEdit, PermAnalyticsView, PermAnalyticsEdit,
 		PermLogsView,
@@ -233,7 +238,6 @@ var RolePermissions = map[Role][]Permission{
 		PermMerchantView, PermMerchantEdit, PermMerchantSync,
 		PermShippingView, PermShippingCreate, PermShippingEdit, PermShippingTracking,
 		PermFPXView, PermFPXShip, PermFPXManage,
-		PermYanwenView, PermYanwenShip, PermYanwenCancel, PermYanwenManage,
 		PermSettingsView,
 		PermSEOView, PermURLView, PermURLEdit, PermAnalyticsView,
 		PermLogsView,
@@ -250,7 +254,6 @@ var RolePermissions = map[Role][]Permission{
 		PermFitmentCatalogView, PermFitmentCatalogCreate, PermFitmentCatalogEdit,
 		PermShippingView,
 		PermFPXView,
-		PermYanwenView,
 		PermContentView, PermContentCreate, PermContentEdit,
 		PermReviewView, PermReviewModerate,
 		PermFAQView, PermFAQCreate, PermFAQEdit,
@@ -269,7 +272,6 @@ var RolePermissions = map[Role][]Permission{
 		PermSubscriptionView,
 		PermShippingView, PermShippingTracking,
 		PermFPXView,
-		PermYanwenView,
 	},
 	RoleViewer: {
 		PermProductView,
@@ -287,7 +289,6 @@ var RolePermissions = map[Role][]Permission{
 		PermSEOView, PermURLView, PermAnalyticsView,
 		PermShippingView,
 		PermFPXView,
-		PermYanwenView,
 		PermSettingsView,
 		PermWorkbenchFeedView,
 	},

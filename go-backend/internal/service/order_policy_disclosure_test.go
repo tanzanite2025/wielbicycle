@@ -48,7 +48,7 @@ func TestCreateOrderCapturesHistoricalRefundCancellationPolicyDisclosure(t *test
 		attributionpkg.Context{},
 		OrderCreationOptions{
 			PolicyLocale:                 "en",
-			PolicyURL:                    "/policies/refund-cancellation",
+			PolicyURL:                    "/support/refund-cancellation",
 			PolicyDisclosureAcknowledged: true,
 			PolicySource:                 "checkout_test",
 		},
@@ -59,7 +59,7 @@ func TestCreateOrderCapturesHistoricalRefundCancellationPolicyDisclosure(t *test
 	require.NoError(t, db.Where("order_id = ?", created.ID).First(&disclosure).Error)
 	require.Equal(t, refundcancellationdomain.Key, disclosure.PolicyKey)
 	require.Equal(t, "en", disclosure.Locale)
-	require.Equal(t, "/policies/refund-cancellation", disclosure.PolicyURL)
+	require.Equal(t, "/support/refund-cancellation", disclosure.PolicyURL)
 	require.Equal(t, "checkout_test", disclosure.Source)
 	require.NotEmpty(t, disclosure.PolicyHash)
 	require.NotNil(t, disclosure.ConsentedAt)

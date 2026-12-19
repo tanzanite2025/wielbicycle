@@ -19,7 +19,12 @@
         <div class="membership-col">
           <div class="member-header">
             <div class="member-avatar">
-              <BadgeAvatar :logged="isLogged" :level="String(levelName)" :topTierImageUrl="String(topTierImage)" />
+              <MembershipTierMemberAvatar
+                :avatar="String(userData?.avatar || '')"
+                :display-name="isLogged ? String(profileInfo?.fullName || userData?.display_name || userData?.username || '') : 'Guest'"
+                :level-name="isLogged ? String(levelName) : ''"
+                :size="96"
+              />
             </div>
             <div v-if="isLogged && profileInfo?.fullName" class="member-name">
               {{ profileInfo.fullName }}
@@ -132,7 +137,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
-import BadgeAvatar from '~/components/BadgeAvatar.vue'
+import MembershipTierMemberAvatar from '~/components/MembershipTierMemberAvatar.vue'
 import { useMembership } from '~/composables/useMembership'
 import { usePageMessages } from '~/composables/usePageMessages'
 
@@ -144,8 +149,8 @@ withDefaults(defineProps<{
 
 const {
   isLogged,
+  userData,
   levelName,
-  topTierImage,
   points,
   profileInfo,
   tierInfo,

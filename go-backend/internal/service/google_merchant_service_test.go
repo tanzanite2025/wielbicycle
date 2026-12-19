@@ -2,10 +2,12 @@ package service
 
 import (
 	"errors"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
 
+	"commerce-platform/internal/domain/currency"
 	"commerce-platform/internal/domain/merchant"
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/pkg/config"
@@ -219,6 +221,171 @@ func TestGoogleMerchantCreateReadyOfferRequiresCrossCurrencyOverride(t *testing.
 	}
 }
 
+func TestGoogleMerchantValidationLoadsProductMediaAndCrossCurrencySnapshot(t *testing.T) {
+	db, googleMerchantService, productRecord, variantRecord := newTestGoogleMerchantService(t)
+	if err := db.Create(&product.ProductMedia{
+		ProductID: productRecord.ID,
+		MediaType: "image",
+		URL:       "https://cdn.example.com/carbon-wheelset.jpg",
+		IsVisible: true,
+	}).Error; err != nil {
+		t.Fatalf("create product image: %v", err)
+	}
+
+	input := googleMerchantOfferInputForTest(productRecord.ID, variantRecord.ID, "draft")
+	input.TargetCountry = "JP"
+	input.ContentLanguage = "ja"
+	input.CurrencyCode = "JPY"
+	input.FeedLabel = "JP"
+	offer, err := googleMerchantService.CreateOffer(input)
+	if err != nil {
+		t.Fatalf("CreateOffer() error = %v", err)
+	}
+
+	variantID := variantRecord.ID
+	snapshot := product.ProductDisplayPriceSnapshot{
+		ScopeKey:         "variant:" + strconv.FormatUint(uint64(variantID), 10),
+		ProductID:        productRecord.ID,
+		VariantID:        &variantID,
+		SourceCurrency:   "USD",
+		SourcePriceMinor: variantRecord.PriceMinor,
+		DisplayPriceData: currency.DisplayPriceSnapshotsJSON([]currency.DisplayPriceSnapshot{{
+			AmountDecimal: "230000",
+			Currency:      "JPY",
+			QuoteCurrency: "JPY",
+			Rate:          153.33333333333334,
+			Source:        "direct_rate",
+			Converted:     true,
+		}}, "USD"),
+	}
+	if err := db.Create(&snapshot).Error; err != nil {
+		t.Fatalf("create display price snapshot: %v", err)
+	}
+
+	validatedOffer, err := googleMerchantService.ValidateOffer(offer.ID)
+	if err != nil {
+		t.Fatalf("ValidateOffer() error = %v", err)
+	}
+	if len(validatedOffer.Product.Media) != 1 || len(validatedOffer.Variant.DisplayPriceData) == 0 {
+		t.Fatalf("offer source data was not hydrated: media=%d display_price_data=%s", len(validatedOffer.Product.Media), validatedOffer.Variant.DisplayPriceData)
+	}
+	productInput, err := googleMerchantService.buildGoogleMerchantProductInput(validatedOffer, "https://example.com")
+	if err != nil {
+		t.Fatalf("buildGoogleMerchantProductInput() error = %v", err)
+	}
+	if productInput.ProductAttributes.ImageLink != "https://cdn.example.com/carbon-wheelset.jpg" {
+		t.Fatalf("ImageLink = %q, want the visible product image", productInput.ProductAttributes.ImageLink)
+	}
+	if productInput.ProductAttributes.Price.AmountMicros != "199180000000" || productInput.ProductAttributes.Price.CurrencyCode != "JPY" {
+		t.Fatalf("unexpected snapshot price: %#v", productInput.ProductAttributes.Price)
+	}
+}
+
+func TestGoogleMerchantValidationRejectsMissingVisibleProductImage(t *testing.T) {
+	_, googleMerchantService, productRecord, variantRecord := newTestGoogleMerchantService(t)
+	offer, err := googleMerchantService.CreateOffer(googleMerchantOfferInputForTest(productRecord.ID, variantRecord.ID, "draft"))
+	if err != nil {
+		t.Fatalf("CreateOffer() error = %v", err)
+	}
+	if _, err := googleMerchantService.ValidateOffer(offer.ID); err == nil || !strings.Contains(err.Error(), "visible image") {
+		t.Fatalf("ValidateOffer() error = %v, want visible-image validation error", err)
+	}
+}
+
+func TestGoogleMerchantValidationRejectsMissingCrossCurrencySnapshot(t *testing.T) {
+	db, googleMerchantService, productRecord, variantRecord := newTestGoogleMerchantService(t)
+	if err := db.Create(&product.ProductMedia{
+		ProductID: productRecord.ID,
+		MediaType: "image",
+		URL:       "https://cdn.example.com/carbon-wheelset.jpg",
+		IsVisible: true,
+	}).Error; err != nil {
+		t.Fatalf("create product image: %v", err)
+	}
+	input := googleMerchantOfferInputForTest(productRecord.ID, variantRecord.ID, "draft")
+	input.TargetCountry = "JP"
+	input.ContentLanguage = "ja"
+	input.CurrencyCode = "JPY"
+	input.FeedLabel = "JP"
+	offer, err := googleMerchantService.CreateOffer(input)
+	if err != nil {
+		t.Fatalf("CreateOffer() error = %v", err)
+	}
+	if _, err := googleMerchantService.ValidateOffer(offer.ID); err == nil || !strings.Contains(err.Error(), "price_override in JPY or a converted display-price snapshot is required") {
+		t.Fatalf("ValidateOffer() error = %v, want price override or snapshot requirement", err)
+	}
+}
+
+func TestGoogleMerchantOfferDefaultsCatalogIdentifiersAndValidatesGS1CheckDigit(t *testing.T) {
+	db, googleMerchantService, productRecord, variantRecord := newTestGoogleMerchantService(t)
+	productManufacturerIdentifier := "PRODUCT-MPN"
+	variantManufacturerIdentifier := "VARIANT-MPN"
+	productStandardIdentifier := "4006381333931"
+	variantStandardIdentifier := "036000291452"
+	merchantProductIdentifier := "INTERNAL-MERCHANT-ID"
+	if err := db.Model(&product.Product{}).Where("id = ?", productRecord.ID).Updates(map[string]interface{}{
+		"manufacturer_product_identifier": productManufacturerIdentifier,
+		"standard_product_identifier":     productStandardIdentifier,
+		"merchant_product_identifier":     merchantProductIdentifier,
+	}).Error; err != nil {
+		t.Fatalf("update product identifiers: %v", err)
+	}
+	if err := db.Model(&product.ProductVariant{}).Where("id = ?", variantRecord.ID).Updates(map[string]interface{}{
+		"manufacturer_product_identifier": variantManufacturerIdentifier,
+		"standard_product_identifier":     variantStandardIdentifier,
+	}).Error; err != nil {
+		t.Fatalf("update SKU manufacturer identifier: %v", err)
+	}
+
+	input := googleMerchantOfferInputForTest(productRecord.ID, variantRecord.ID, "draft")
+	input.IdentifierExists = boolPtrForGoogleMerchantTest(true)
+	offer, err := googleMerchantService.buildOffer(input)
+	if err != nil {
+		t.Fatalf("buildOffer() error = %v", err)
+	}
+	if offer.GTIN != variantStandardIdentifier || offer.MPN != variantManufacturerIdentifier {
+		t.Fatalf("catalog identifiers were not mapped: GTIN=%q MPN=%q", offer.GTIN, offer.MPN)
+	}
+	if err := db.Model(&product.ProductVariant{}).Where("id = ?", variantRecord.ID).Updates(map[string]interface{}{
+		"manufacturer_product_identifier": "",
+		"standard_product_identifier":     "",
+	}).Error; err != nil {
+		t.Fatalf("clear SKU identifiers: %v", err)
+	}
+	productIdentifierFallback, err := googleMerchantService.buildOffer(input)
+	if err != nil {
+		t.Fatalf("buildOffer() with product identifier fallbacks error = %v", err)
+	}
+	if productIdentifierFallback.GTIN != productStandardIdentifier || productIdentifierFallback.MPN != productManufacturerIdentifier {
+		t.Fatalf("unexpected product-level identifier fallbacks: GTIN=%q MPN=%q", productIdentifierFallback.GTIN, productIdentifierFallback.MPN)
+	}
+	if err := db.Model(&product.Product{}).Where("id = ?", productRecord.ID).Update("standard_product_identifier", "not-a-gtin").Error; err != nil {
+		t.Fatalf("set invalid product standard identifier: %v", err)
+	}
+	invalidCatalogGTINFallback, err := googleMerchantService.buildOffer(input)
+	if err != nil {
+		t.Fatalf("buildOffer() with invalid catalog GTIN fallback error = %v", err)
+	}
+	if invalidCatalogGTINFallback.GTIN != "" || invalidCatalogGTINFallback.MPN != productManufacturerIdentifier {
+		t.Fatalf("unexpected fallback for invalid product GTIN: GTIN=%q MPN=%q", invalidCatalogGTINFallback.GTIN, invalidCatalogGTINFallback.MPN)
+	}
+
+	input.IdentifierExists = boolPtrForGoogleMerchantTest(false)
+	withoutIdentifiers, err := googleMerchantService.buildOffer(input)
+	if err != nil {
+		t.Fatalf("buildOffer() without identifiers error = %v", err)
+	}
+	if withoutIdentifiers.GTIN != "" || withoutIdentifiers.MPN != "" {
+		t.Fatalf("catalog identifiers must be suppressed when identifier_exists is false: %#v", withoutIdentifiers)
+	}
+
+	input.IdentifierExists = boolPtrForGoogleMerchantTest(true)
+	input.GTIN = "4006381333932"
+	if _, err := googleMerchantService.buildOffer(input); !errors.Is(err, ErrGoogleMerchantOfferInvalid) || !strings.Contains(err.Error(), "check digit") {
+		t.Fatalf("buildOffer() error = %v, want GS1 check-digit validation", err)
+	}
+}
+
 func newTestGoogleMerchantService(t *testing.T) (*gorm.DB, *GoogleMerchantService, product.Product, product.ProductVariant) {
 	t.Helper()
 
@@ -244,6 +411,7 @@ func newTestGoogleMerchantService(t *testing.T) (*gorm.DB, *GoogleMerchantServic
 		&product.ProductMedia{},
 		&product.ProductSpecValue{},
 		&product.ProductVariant{},
+		&product.ProductDisplayPriceSnapshot{},
 		&product.ProductShippingTemplateBinding{},
 		&merchant.GoogleMerchantConnection{},
 		&merchant.GoogleMerchantOffer{},

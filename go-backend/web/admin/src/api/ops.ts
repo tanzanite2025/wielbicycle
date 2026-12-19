@@ -230,7 +230,7 @@ export interface OpsAdminAccount {
   username: string;
   first_name?: string;
   last_name?: string;
-  role: "admin" | "manager" | "editor" | "support";
+  role: "admin" | "manager" | "editor" | "support" | "viewer";
   locale: string;
   status: "active" | "inactive" | "suspended";
   created_at: string;
@@ -241,7 +241,7 @@ export interface OpsAdminAccountInput {
   email: string;
   username?: string;
   password: string;
-  role?: "admin" | "manager" | "editor" | "support";
+  role?: "admin" | "manager" | "editor" | "support" | "viewer";
   first_name?: string;
   last_name?: string;
   locale?: string;
@@ -503,7 +503,7 @@ export default {
   async startConnectorOAuth(
     provider: "cloudflare" | "hostinger" | "github",
     connectorID?: number,
-    returnPath = "/services/connectors",
+    returnPath = "/services/github",
     environment?: OpsEnvironment,
   ): Promise<OpsConnectorOAuthStartResult> {
     const endpoint = "/api/admin/ops/connectors/oauth/start";

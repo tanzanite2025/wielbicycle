@@ -34,7 +34,6 @@
       <Button v-if="item.related_record?.path && authStore.hasPermission(item.related_record.required_permission)" variant="outline" size="sm" @click="router.push(item.related_record.path)">{{ relatedRecordActionLabel }}</Button>
       <Button variant="outline" size="sm" @click="copyBusinessFollowUpExplanation">复制跟进说明</Button>
       <Button v-if="showFollowUpDetailLink" variant="ghost" size="sm" @click="router.push({ path: '/dashboard/business-follow-ups', query: { event_id: String(item.id) } })">查看跟进详情</Button>
-      <Button v-if="authStore.hasPermission('ops:view')" variant="ghost" size="sm" @click="router.push({ path: '/ops/outbox-failures', query: { event_id: String(item.id) } })">负责人查看技术详情</Button>
     </div>
     <p class="text-[14px] text-muted-foreground">复制后请通过现有工作渠道交给负责人；复制操作不会通知任何人或改变任务状态。</p>
   </article>

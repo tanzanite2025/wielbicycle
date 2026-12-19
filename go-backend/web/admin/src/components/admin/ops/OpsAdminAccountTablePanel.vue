@@ -3,7 +3,7 @@
     <CardHeader class="flex flex-col gap-3 border-b border-dashed border-border/70 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <CardTitle>现有后台账号</CardTitle>
-        <CardDescription>只显示 admin、manager、editor 和 support 账号。</CardDescription>
+        <CardDescription>只显示可以登录后台的账号。</CardDescription>
       </div>
       <div class="flex w-full gap-2 sm:w-auto">
         <Input
@@ -88,6 +88,7 @@ const roleLabel = (role: string): string => ({
   manager: '经理',
   editor: '编辑',
   support: '客服',
+  viewer: '查看者',
 }[role] || role)
 
 const statusLabel = (status: string): string => ({

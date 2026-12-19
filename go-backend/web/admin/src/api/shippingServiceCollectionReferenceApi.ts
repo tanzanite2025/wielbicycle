@@ -13,14 +13,6 @@ export interface FpxPublishedCollectionReference {
   enabled: boolean
 }
 
-export interface YanwenPublishedCollectionReference {
-  id: number
-  product_code: string
-  display_name: string
-  countries: string
-  enabled: boolean
-}
-
 const readShippingServiceCollectionPayload = (response: unknown, endpoint: string) => (
   unwrapApiPayload(response, endpoint)
 )
@@ -39,10 +31,6 @@ export const shippingServiceCollectionReferenceApi = {
     return readShippingServiceCollectionArray(await axios.get(endpoint), endpoint) as FpxPublishedCollectionReference[]
   },
 
-  async listYanwenPublishedCollection(): Promise<YanwenPublishedCollectionReference[]> {
-    const endpoint = '/api/admin/logistics/yanwen/collection'
-    return readShippingServiceCollectionArray(await axios.get(endpoint), endpoint) as YanwenPublishedCollectionReference[]
-  },
 }
 
 export default shippingServiceCollectionReferenceApi

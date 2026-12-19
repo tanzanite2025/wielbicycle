@@ -221,14 +221,10 @@ JOIN public.shipping_route_groups g ON g.id=m.route_group_id
 LEFT JOIN public.shipping_carrier_services s ON s.id=m.carrier_service_id
 LEFT JOIN public.carriers c ON c.id=s.carrier_id
 LEFT JOIN public.shipping_fpx_channels f ON f.id=s.fpx_channel_id
-LEFT JOIN public.shipping_yanwen_published_channels y ON y.id=s.yanwen_published_channel_id
 WHERE g.id::text=ANY($2) AND g.deleted_at IS NULL AND
  (m.route_group_id<=0 OR m.carrier_service_id<=0 OR s.id IS NULL OR s.deleted_at IS NOT NULL OR c.id IS NULL OR c.deleted_at IS NOT NULL OR
- (UPPER(TRIM(s.service_code)) LIKE 'YANWEN:%' AND UPPER(TRIM(c.code))<>'YANWEN') OR
- (s.fpx_channel_id IS NOT NULL AND s.yanwen_published_channel_id IS NOT NULL) OR
  (UPPER(TRIM(c.code)) IN ('4PX','FPX') AND (s.fpx_channel_id IS NULL OR f.id IS NULL OR f.deleted_at IS NOT NULL OR f.environment<>'production' OR NOT f.enabled)) OR
- (UPPER(TRIM(c.code))='YANWEN' AND (s.yanwen_published_channel_id IS NULL OR y.id IS NULL OR y.deleted_at IS NOT NULL OR y.environment<>'production' OR NOT y.enabled)) OR
- (UPPER(TRIM(c.code)) NOT IN ('4PX','FPX','YANWEN') AND (s.fpx_channel_id IS NOT NULL OR s.yanwen_published_channel_id IS NOT NULL))))`, pq.Array(templateIDs), pq.Array(groupIDs)).Scan(&invalid)
+ (UPPER(TRIM(c.code)) NOT IN ('4PX','FPX') AND s.fpx_channel_id IS NOT NULL)))`, pq.Array(templateIDs), pq.Array(groupIDs)).Scan(&invalid)
 	if err != nil {
 		return err
 	}

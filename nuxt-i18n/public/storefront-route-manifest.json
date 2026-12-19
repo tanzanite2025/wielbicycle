@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-24",
+  "version": "2026-12-20",
   "routes": [
     {
       "key": "tools",
@@ -123,15 +123,6 @@
       "path": "/website",
       "label": "Website",
       "description": "Information about this website",
-      "is_searchable": true,
-      "is_checkable": true,
-      "is_indexable": true
-    },
-    {
-      "key": "website-me-this-website",
-      "path": "/website/me-this-website",
-      "label": "Me & This Website",
-      "description": "The person and work behind this website",
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true
@@ -307,15 +298,6 @@
       "is_indexable": true
     },
     {
-      "key": "policies-refund-cancellation",
-      "path": "/policies/refund-cancellation",
-      "label": "Refund & Cancellation Policy",
-      "description": "Refund & Cancellation Policy",
-      "is_searchable": true,
-      "is_checkable": true,
-      "is_indexable": true
-    },
-    {
       "key": "policies-terms",
       "path": "/policies/terms",
       "label": "Terms of Service",
@@ -412,6 +394,15 @@
       "path": "/support/shipping",
       "label": "Shipping Support",
       "description": "Shipping support",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "support-refund-cancellation",
+      "path": "/support/refund-cancellation",
+      "label": "Refunds and Cancellations",
+      "description": "Order cancellation, return, and refund rules",
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true

@@ -69,7 +69,7 @@ func TestQuoteCartUsesCurrentFpxCollectionCountryScope(t *testing.T) {
 	assert.Equal(t, `["CA"]`, publicService.Countries)
 }
 
-func TestQuoteCartSystemFreeShippingIgnoresUnrelatedCarrierCollections(t *testing.T) {
+func TestQuoteCartUsesSystemFreeShippingWithoutCarrierServices(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	systemTemplate := shippingdomain.ShippingTemplate{
 		Name:                  "System free shipping",
@@ -82,18 +82,6 @@ func TestQuoteCartSystemFreeShippingIgnoresUnrelatedCarrierCollections(t *testin
 	}
 	require.NoError(t, db.Create(&systemTemplate).Error)
 	product, variant := seedQuoteProduct(t, db, 50, 900, systemTemplate.ID)
-
-	// This unrelated Yanwen route is deliberately unusable because the
-	// collection reader is disabled. It must not block a system-only quote.
-	unrelatedTemplate := createGlobalWeightQuoteTemplateForPublishedCollectionTest(t, db)
-	carrier := seedQuoteCarrier(t, db, "Yanwen", "YANWEN")
-	unrelatedChannelID := uint(9999)
-	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, unrelatedTemplate.ID, shippingdomain.CarrierService{
-		ProviderCode:             "YANWEN",
-		ServiceCode:              "YANWEN:UNRELATED",
-		YanwenPublishedChannelID: &unrelatedChannelID,
-	})
-	shippingService.ConfigureYanwenPublishedCollectionService(nil)
 
 	quote, err := shippingService.QuoteCart(ShippingQuoteInput{
 		Country:  "US",
@@ -173,47 +161,6 @@ func TestQuoteCartIgnoresTestEnvironmentFpxChannels(t *testing.T) {
 	require.ErrorIs(t, err, ErrShippingQuotePlanUnavailable)
 }
 
-func TestQuoteCartDoesNotFallBackWhenYanwenCollectionRouteIsDisabled(t *testing.T) {
-	db, shippingService := newTestShippingQuoteService(t)
-	template := createGlobalWeightQuoteTemplateForPublishedCollectionTest(t, db)
-	product, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
-	carrier := seedQuoteCarrier(t, db, "Yanwen", "YANWEN")
-	channel := shippingdomain.YanwenPublishedChannel{
-		Environment: shippingdomain.YanwenPublishedChannelEnvironmentProduction,
-		ProductCode: "481", DisplayName: "Yanwen production standard", Countries: `["US"]`, Enabled: true, VolumetricDivisor: 8000,
-	}
-	require.NoError(t, db.Create(&channel).Error)
-	require.NoError(t, db.Create(&shippingdomain.YanwenPublishedChannel{
-		Environment: shippingdomain.YanwenPublishedChannelEnvironmentFAT,
-		ProductCode: "481", DisplayName: "Yanwen FAT standard", Countries: `["CA"]`, Enabled: true, VolumetricDivisor: 8000,
-	}).Error)
-	service := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
-		YanwenPublishedChannelID: &channel.ID,
-		ServiceCode:              "YANWEN:481", ServiceName: "Old Yanwen name", Countries: `["US"]`,
-		BillingMode: "actual_weight", FirstWeightGrams: 500, AdditionalWeightGrams: 500,
-	})
-	input := ShippingQuoteInput{
-		Country: "US", Currency: "USD",
-		Items: []ShippingQuoteItemInput{{ProductID: product.ID, VariantID: &variant.ID, Quantity: 1}},
-	}
-
-	quote, err := shippingService.QuoteCart(input)
-	require.NoError(t, err)
-	assert.Equal(t, "Yanwen production standard", requireSelectedQuoteLeg(t, quote).ServiceName)
-
-	channel.Enabled = false
-	require.NoError(t, db.Save(&channel).Error)
-	_, err = shippingService.QuoteCart(input)
-	require.ErrorIs(t, err, ErrShippingQuotePlanUnavailable)
-
-	publicServices, err := shippingService.ListPublicCarrierServices()
-	require.NoError(t, err)
-	assert.Empty(t, publicServices)
-
-	_, err = shippingService.GetPublicCarrierService(service.ID)
-	require.ErrorIs(t, err, ErrShippingNotFound)
-}
-
 func TestQuoteCartDoesNotRebindStableFpxCollectionIDAfterCodeReuse(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := createGlobalWeightQuoteTemplateForPublishedCollectionTest(t, db)
@@ -240,44 +187,6 @@ func TestQuoteCartDoesNotRebindStableFpxCollectionIDAfterCodeReuse(t *testing.T)
 	require.NoError(t, db.Delete(&oldChannel).Error)
 	newChannel := shippingdomain.FpxChannel{
 		Environment: "production", ServiceCode: "REUSED-CODE", DisplayName: "New collection", Countries: `["US"]`, Enabled: true,
-	}
-	require.NoError(t, db.Create(&newChannel).Error)
-
-	_, err = shippingService.QuoteCart(input)
-	require.ErrorIs(t, err, ErrShippingQuotePlanUnavailable)
-	publicService, publicErr := shippingService.GetPublicCarrierService(service.ID)
-	require.ErrorIs(t, publicErr, ErrShippingNotFound)
-	assert.Nil(t, publicService)
-}
-
-func TestQuoteCartDoesNotRebindStableYanwenCollectionIDAfterCodeReuse(t *testing.T) {
-	db, shippingService := newTestShippingQuoteService(t)
-	template := createGlobalWeightQuoteTemplateForPublishedCollectionTest(t, db)
-	product, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
-	carrier := seedQuoteCarrier(t, db, "Yanwen", "YANWEN")
-	oldChannel := shippingdomain.YanwenPublishedChannel{
-		Environment: shippingdomain.YanwenPublishedChannelEnvironmentProduction,
-		ProductCode: "481", DisplayName: "Old Yanwen collection", Countries: `["US"]`, Enabled: true, VolumetricDivisor: 8000,
-	}
-	require.NoError(t, db.Create(&oldChannel).Error)
-	service := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
-		YanwenPublishedChannelID: &oldChannel.ID,
-		ServiceCode:              "YANWEN:481", ServiceName: "Stored Yanwen route", Countries: `["US"]`,
-		BillingMode: "actual_weight", FirstWeightGrams: 500, AdditionalWeightGrams: 500,
-	})
-
-	input := ShippingQuoteInput{
-		Country: "US", Currency: "USD",
-		Items: []ShippingQuoteItemInput{{ProductID: product.ID, VariantID: &variant.ID, Quantity: 1}},
-	}
-	quote, err := shippingService.QuoteCart(input)
-	require.NoError(t, err)
-	assert.Equal(t, "Old Yanwen collection", requireSelectedQuoteLeg(t, quote).ServiceName)
-
-	require.NoError(t, db.Delete(&oldChannel).Error)
-	newChannel := shippingdomain.YanwenPublishedChannel{
-		Environment: shippingdomain.YanwenPublishedChannelEnvironmentProduction,
-		ProductCode: "481", DisplayName: "New Yanwen collection", Countries: `["US"]`, Enabled: true, VolumetricDivisor: 8000,
 	}
 	require.NoError(t, db.Create(&newChannel).Error)
 

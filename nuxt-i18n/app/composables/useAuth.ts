@@ -193,6 +193,27 @@ export function useAuth() {
     }
   }
 
+  const updateAvatar = async (avatar: string) => {
+    const currentUserID = Number(user.value?.id)
+    if (!currentUserID) throw new Error('Sign in before changing your avatar')
+
+    const response = await request<{ avatar?: string } | { data?: { avatar?: string } }>(
+      '/auth/profile/avatar',
+      {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ avatar }),
+      },
+      'Unable to save member avatar',
+    )
+    const payload = unwrapData<{ avatar?: string }>(response)
+    const savedAvatar = String(payload?.avatar ?? avatar).trim()
+    if (Number(user.value?.id) === currentUserID && user.value) {
+      user.value = { ...user.value, avatar: savedAvatar }
+    }
+    return savedAvatar
+  }
+
   const logout = async () => {
     // Invalidate in-flight session checks and clear local identity immediately.
     const logoutVersion = sessionVersion.value + 1
@@ -273,6 +294,7 @@ export function useAuth() {
     login,
     loginWithGoogle,
     register,
+    updateAvatar,
     logout,
     request // 暴露 request 方法以便其他 composable (如 useMembership) 调用
   }

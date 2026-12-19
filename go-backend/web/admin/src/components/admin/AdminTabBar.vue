@@ -68,14 +68,14 @@ const tabLabel = computed(() => props.label || t('layout.navigation'))
   display: flex;
   min-width: 0;
   width: 100%;
-  min-height: 3.5rem;
+  min-height: 2.75rem;
   align-items: stretch;
   gap: 0.25rem;
   overflow-x: auto;
   border: 1px solid #e2e8f0;
   border-radius: 1.25rem;
   background: var(--secondary);
-  padding: 0.35rem;
+  padding: 0.2rem;
   scrollbar-width: thin;
 }
 
@@ -87,12 +87,12 @@ const tabLabel = computed(() => props.label || t('layout.navigation'))
   display: inline-flex;
   min-width: max-content;
   flex: 1 0 auto;
-  min-height: 2.75rem;
+  min-height: 2.25rem;
   align-items: center;
   justify-content: center;
   border: 1px solid transparent;
   border-radius: 0.95rem;
-  padding: 0.55rem 1.1rem;
+  padding: 0.35rem 1.1rem;
   color: #64748b;
   font-size: 14px;
   font-weight: 850;
@@ -123,16 +123,16 @@ const tabLabel = computed(() => props.label || t('layout.navigation'))
 }
 
 .admin-tab-bar__tab--active {
-  border-color: var(--admin-control-selected-border);
-  background: var(--admin-control-selected);
+  border-color: #0f172a;
+  background: #0f172a;
   color: var(--admin-control-selected-foreground);
-  box-shadow: var(--admin-control-selected-shadow);
+  box-shadow: 0 10px 20px rgb(15 23 42 / 0.18);
 }
 
 .admin-tab-bar__tab--active:hover,
 .admin-tab-bar__tab--active:focus-visible {
-  border-color: var(--admin-control-selected-border);
-  background: var(--admin-control-selected-hover);
+  border-color: #111827;
+  background: #111827;
   color: var(--admin-control-selected-foreground);
 }
 
@@ -144,12 +144,12 @@ const tabLabel = computed(() => props.label || t('layout.navigation'))
 
 @media (max-width: 639px) {
   .admin-tab-bar {
-    min-height: 3.25rem;
+    min-height: 2.625rem;
     border-radius: 1rem;
   }
 
   .admin-tab-bar__tab {
-    min-height: 2.5rem;
+    min-height: 2.125rem;
     padding-inline: 0.85rem;
   }
 }

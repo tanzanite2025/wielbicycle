@@ -19,7 +19,6 @@ func registerSystemRoutes(
 	exchangeRateHandler *ExchangeRateHandler,
 	taxRateRuleHandler *TaxRateRuleHandler,
 	taxRateSourceSnapshotHandler *TaxRateSourceSnapshotHandler,
-	websiteProfileHandler *WebsiteProfileHandler,
 	websiteNameHandler *WebsiteNameHandler,
 	shippingHandler *ShippingHandler,
 	siteFaviconHandlers ...*SiteFaviconHandler,
@@ -126,8 +125,6 @@ func registerSystemRoutes(
 		settingsGroup.GET("/site", settingsHandler.GetSiteSettings)
 		settingsGroup.GET("/email", settingsHandler.GetEmailSettings)
 		settingsGroup.GET("/social", settingsHandler.GetSocialSettings)
-		settingsGroup.GET("/website-profile", websiteProfileHandler.Get)
-		settingsGroup.PUT("/website-profile", middleware.RequirePermission(auth.PermSettingsEdit), websiteProfileHandler.Update)
 		settingsGroup.GET("/website-name", websiteNameHandler.Get)
 		settingsGroup.PUT("/website-name", middleware.RequirePermission(auth.PermSettingsEdit), websiteNameHandler.Update)
 		settingsGroup.GET("/payment", settingsHandler.GetPaymentSettings)

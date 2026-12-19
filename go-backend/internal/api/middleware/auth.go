@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
@@ -21,8 +22,13 @@ func AuthMiddleware(authService *service.AuthService, cookieScopes ...securecook
 			return
 		}
 
-		claims, err := authService.ValidateActiveToken(tokenString)
+		claims, err := authService.ValidateActiveToken(tokenString, expectedAudienceForCookieNames(names))
 		if err != nil {
+			if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+				c.JSON(http.StatusServiceUnavailable, gin.H{"error": "authentication service unavailable"})
+				c.Abort()
+				return
+			}
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid or expired token"})
 			c.Abort()
 			return
@@ -42,10 +48,17 @@ func OptionalAuthMiddleware(authService *service.AuthService, cookieScopes ...se
 			return
 		}
 
-		claims, err := authService.ValidateActiveToken(tokenString)
-		if err == nil {
-			setAuthClaims(c, claims)
+		claims, err := authService.ValidateActiveToken(tokenString, expectedAudienceForCookieNames(names))
+		if err != nil {
+			if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+				c.JSON(http.StatusServiceUnavailable, gin.H{"error": "authentication service unavailable"})
+				c.Abort()
+				return
+			}
+			c.Next()
+			return
 		}
+		setAuthClaims(c, claims)
 
 		c.Next()
 	}
@@ -67,6 +80,13 @@ func setAuthClaims(c *gin.Context, claims *service.Claims) {
 	c.Set("username", claims.Username)
 	c.Set("role", claims.Role)
 	c.Set("user_role", claims.Role)
+}
+
+func expectedAudienceForCookieNames(names securecookie.CookieNames) string {
+	if strings.HasSuffix(names.AuthToken, securecookie.AdminAuthTokenCookie) {
+		return auth.TokenAudienceAdmin
+	}
+	return auth.TokenAudienceStorefront
 }
 
 func RequireRole(roles ...string) gin.HandlerFunc {

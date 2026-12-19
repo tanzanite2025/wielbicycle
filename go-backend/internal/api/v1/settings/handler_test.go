@@ -35,23 +35,6 @@ func TestPublicSiteSettingsCanonicalizesKnownMediaURLs(t *testing.T) {
 	}
 }
 
-func TestPublicWebsiteProfileCanonicalizesKnownMediaURLs(t *testing.T) {
-	handler := &Handler{}
-	handler.ConfigureMediaService(service.NewMediaService(nil, nil, nil, "https://shop.example.test", 20<<30))
-
-	settings := handler.publicWebsiteProfile(&settingdomain.WebsiteProfileSettings{
-		AvatarURL:       "http://media.internal:8080/uploads/profile/avatar.webp",
-		FactoryImageURL: "http://media.internal:8080/uploads/profile/factory.webp",
-	})
-
-	if settings.AvatarURL != "https://shop.example.test/uploads/profile/avatar.webp" {
-		t.Fatalf("unexpected avatar URL: %s", settings.AvatarURL)
-	}
-	if settings.FactoryImageURL != "https://shop.example.test/uploads/profile/factory.webp" {
-		t.Fatalf("unexpected factory image URL: %s", settings.FactoryImageURL)
-	}
-}
-
 func TestPublicSiteSettingsUsesCurrentDedicatedSiteLogo(t *testing.T) {
 	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{
 		Logger: logger.Default.LogMode(logger.Silent),
@@ -196,6 +179,6 @@ func TestGetWebsiteNameUsesGeneratedDefaultsAndNormalizesLocale(t *testing.T) {
 
 	require.Equal(t, http.StatusOK, response.Code)
 	require.Contains(t, response.Body.String(), `"locale":"zh_cn"`)
-	require.Contains(t, response.Body.String(), `"status":"网站说明"`)
+	require.Contains(t, response.Body.String(), `"status":"中文版"`)
 	require.Contains(t, response.Body.String(), `"title":"为什么叫这个名字"`)
 }

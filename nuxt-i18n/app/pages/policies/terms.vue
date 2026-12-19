@@ -62,7 +62,7 @@
           {{ t('terms.sections.returns.title') }}
         </h2>
         <p class="text-sm leading-relaxed">{{ t('terms.sections.returns.prefix') }}<NuxtLink
-          :to="localePath('/policies/refund-cancellation')"
+          :to="localePath('/support/refund-cancellation')"
           class="tz-text-accent underline"
         >{{ t('terms.sections.returns.link') }}</NuxtLink>{{ t('terms.sections.returns.suffix') }}
         </p>

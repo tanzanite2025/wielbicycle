@@ -56,7 +56,10 @@ const htmlCacheEnabled = String(env.NUXT_HTML_CACHE_ENABLED ?? htmlCacheDefault)
 
 const tabbedPageRoutes = virtualPageSubNavigationEntries.map((entry) => ({
   basePath: entry.path,
-  tabs: entry.tabs.map((tab) => tab.id),
+  tabs: entry.tabs.map((tab) => ({
+    id: tab.id,
+    to: 'to' in tab ? tab.to : undefined,
+  })),
 }))
 
 const deferredHomeModuleIds = new Set([
@@ -79,8 +82,22 @@ const addTabbedPageRoutes = (pages: any[]) => {
     const basePage = pages.find(page => normalizePagePath(page.path || '') === basePath)
     if (!basePage?.file) continue
 
+    const tabIds = entry.tabs
+      .filter((tab) => {
+        if (!tab.to) return true
+
+        const targetRoutePath = normalizePagePath(tab.to.split(/[?#]/)[0] || '/')
+        const isSamePageAnchor = tab.to.includes('#') && targetRoutePath === basePath
+        const targetPageExists = pages.some((page) => (
+          normalizePagePath(page.path || '') === targetRoutePath
+        ))
+        return !isSamePageAnchor && !targetPageExists
+      })
+      .map(tab => tab.id)
+    if (tabIds.length === 0) continue
+
     const name = String(basePage.name || basePath.replace(/[^\w]+/g, '-').replace(/^-|-$/g, ''))
-    const tabPattern = entry.tabs.join('|')
+    const tabPattern = tabIds.join('|')
     const tabPath = `${basePath}/:tab(${tabPattern})`
 
     if (pages.some(page => normalizePagePath(page.path || '') === tabPath)) continue
@@ -93,6 +110,7 @@ const addTabbedPageRoutes = (pages: any[]) => {
       path: tabPath,
     })
   }
+
 }
 
 const storefrontI18nLocales = locales.map((locale) => {

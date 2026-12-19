@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "Usein kysytyt kysymykset",
     "payment": "Maksaminen",
-    "shipping": "Toimitus",
-    "afterSales": "Myynnin jälkeinen palvelu",
-    "warranty": "Takuu",
-    "warrantyCheck": "Takuun tarkistus",
     "productFeedback": "Tuotepalaute",
     "spokeCalculator": "Pinnalaskuri",
-    "testReport": "Testiraportit"
+    "testReport": "Testiraportit",
+    "warrantyBadge": "Hae takuuta",
+    "shippingOverview": "Toimitusvaihtoehdot ja seuranta",
+    "submitWarranty": "Lähetä takuuvaatimus",
+    "delivery-issues": "Kadonnut, vaurioitunut tai puutteellinen lähetys",
+    "afterSalesBadge": "Hyvitys · palautus",
+    "accidentalDamage": "Tapaturmavauriot ja crash replacement",
+    "refundCancellationBadge": "Hyvitys · peruutus",
+    "shippingBadge": "Kadonnut · vaurioitunut",
+    "warrantyCheckBadge": "Tarkista tila",
+    "warrantyPolicy": "Valmistusvirhetakuu",
+    "afterSales": "Tilaukset ja asiakaspalvelu",
+    "shipping": "Toimitus ja lähetys",
+    "warranty": "Takuu ja hakemukset",
+    "warrantyCheck": "Tarkista takuun tila",
+    "refundCancellation": "Hyvitykset ja peruutukset",
+    "returnsAndRefunds": "Palautukset ja hyvitykset",
+    "deliveryDelayTitle": "Toimitus viivästyy tai seuranta ei päivity",
+    "deliveryDelayContact": "Ota yhteyttä asiakastukeen",
+    "deliveryDelayDescription": "Seuranta voi pysähtyä kansainvälisen kuljetuksen, tullauksen tai kuljetusyhtiöiden välisen luovutuksen aikana. Jos päivityksiä ei tule yli 7 päivään, ota yhteyttä asiakastukeen ja ilmoita tilaus- ja seurantatunnus.",
+    "deliveryIssuesDescription": "Ohjeet viivästyksiin, kadonneisiin tai vaurioituneisiin lähetyksiin ja puuttuviin tuotteisiin."
   }
 }

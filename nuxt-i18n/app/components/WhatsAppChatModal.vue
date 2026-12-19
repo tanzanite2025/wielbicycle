@@ -265,6 +265,8 @@
                 v-model:activeTab="activeTab"
                 v-model:newMessage="newMessage"
                 :currentThemeColor="currentThemeColor"
+                :user="user"
+                :selectedAgent="selectedAgent"
                 :messages="messages"
                 :hasOlderMessages="hasOlderMessages"
                 :isLoadingOlderMessages="isLoadingOlderMessages"

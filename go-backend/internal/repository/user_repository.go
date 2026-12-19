@@ -1,12 +1,14 @@
 package repository
 
 import (
+	"commerce-platform/internal/domain/auth"
 	"commerce-platform/internal/domain/user"
 	"context"
 	"strings"
 	"time"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 type UserRepository struct {
@@ -33,6 +35,15 @@ func (r *UserRepository) WithTx(tx *gorm.DB) *UserRepository {
 	return &clonedValue
 }
 
+func (r *UserRepository) WithAuditTransaction(callback func(*UserRepository, *AuditRepository) error) error {
+	if r == nil || r.db == nil || callback == nil {
+		return gorm.ErrInvalidDB
+	}
+	return r.db.Transaction(func(tx *gorm.DB) error {
+		return callback(r.WithTx(tx), NewAuditRepository(tx))
+	})
+}
+
 // Create 创建用户
 func (r *UserRepository) Create(u *user.User) error {
 	return r.db.Create(u).Error
@@ -40,12 +51,29 @@ func (r *UserRepository) Create(u *user.User) error {
 
 // FindByID 根据ID查找用户
 func (r *UserRepository) FindByID(id uint) (*user.User, error) {
+	if id == 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
 	var u user.User
 	err := r.db.First(&u, id).Error
 	if err != nil {
 		return nil, err
 	}
 	return &u, nil
+}
+
+func (r *UserRepository) FindBackofficeAccountForUpdate(id uint) (*user.User, error) {
+	if id == 0 {
+		return nil, gorm.ErrRecordNotFound
+	}
+	var account user.User
+	err := r.db.Clauses(clause.Locking{Strength: "UPDATE"}).
+		Where("id = ? AND LOWER(role) IN ?", id, auth.BackofficeRoleNames()).
+		First(&account).Error
+	if err != nil {
+		return nil, err
+	}
+	return &account, nil
 }
 
 func (r *UserRepository) FindByIDs(ids []uint) ([]user.User, error) {
@@ -89,6 +117,80 @@ func (r *UserRepository) Delete(id uint) error {
 	return r.db.Delete(&user.User{}, id).Error
 }
 
+// DeleteBackofficeAccount deletes one account only while it still has a
+// backoffice role.
+func (r *UserRepository) DeleteBackofficeAccount(id uint) error {
+	result := r.db.Where("id = ? AND LOWER(role) IN ?", id, auth.BackofficeRoleNames()).Delete(&user.User{})
+	if result.Error != nil {
+		return result.Error
+	}
+	if result.RowsAffected != 1 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+// UpdateBackofficeAccount saves one account only while it still has a
+// backoffice role.
+func (r *UserRepository) UpdateBackofficeAccount(account *user.User) error {
+	if account == nil || account.ID == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	result := r.db.Model(&user.User{}).
+		Where("id = ? AND LOWER(role) IN ?", account.ID, auth.BackofficeRoleNames()).
+		Updates(map[string]any{
+			"email":        account.Email,
+			"username":     account.Username,
+			"password":     account.Password,
+			"first_name":   account.FirstName,
+			"last_name":    account.LastName,
+			"role":         account.Role,
+			"auth_version": account.AuthVersion,
+			"locale":       account.Locale,
+			"status":       account.Status,
+		})
+	if result.Error != nil {
+		return result.Error
+	}
+	if result.RowsAffected != 1 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
+// DeleteBackofficeAccounts deletes a validated set of backoffice accounts in
+// one transaction. The role predicate prevents a customer account from being
+// deleted if its role changes between validation and deletion.
+func (r *UserRepository) DeleteBackofficeAccounts(ids []uint) (int, error) {
+	ids = uniqueUintValues(ids)
+	if len(ids) == 0 {
+		return 0, nil
+	}
+
+	deleted := 0
+	err := r.db.Transaction(func(tx *gorm.DB) error {
+		query := tx.Where("id IN ? AND LOWER(role) IN ?", ids, auth.BackofficeRoleNames())
+		var matching int64
+		if err := query.Model(&user.User{}).Count(&matching).Error; err != nil {
+			return err
+		}
+		if matching != int64(len(ids)) {
+			return gorm.ErrRecordNotFound
+		}
+
+		result := query.Delete(&user.User{})
+		if result.Error != nil {
+			return result.Error
+		}
+		deleted = int(result.RowsAffected)
+		if deleted != len(ids) {
+			return gorm.ErrRecordNotFound
+		}
+		return nil
+	})
+	return deleted, err
+}
+
 // List 获取用户列表
 func (r *UserRepository) List(offset, limit int) ([]user.User, int64, error) {
 	var users []user.User
@@ -104,15 +206,35 @@ func (r *UserRepository) List(offset, limit int) ([]user.User, int64, error) {
 
 // FindAllWithFilters 根据筛选条件获取用户列表
 func (r *UserRepository) FindAllWithFilters(page, pageSize int, role, status, search string) ([]user.User, int64, error) {
-	var users []user.User
-	var total int64
-
 	query := r.db.Model(&user.User{})
-
-	// 应用筛选条件
 	if role != "" {
 		query = query.Where("role = ?", role)
 	}
+	return r.findUsersWithFilters(query, page, pageSize, status, search)
+}
+
+// FindAllBackofficeAccountsWithFilters returns accounts that can access the
+// backoffice login. Storefront customer roles are deliberately excluded even
+// when the caller does not provide a role filter.
+func (r *UserRepository) FindAllBackofficeAccountsWithFilters(page, pageSize int, role, status, search string) ([]user.User, int64, error) {
+	query := r.db.Model(&user.User{}).Where("LOWER(role) IN ?", auth.BackofficeRoleNames())
+	if role != "" {
+		query = query.Where("LOWER(role) = ?", strings.ToLower(strings.TrimSpace(role)))
+	}
+	return r.findUsersWithFilters(query, page, pageSize, status, search)
+}
+
+// FindAllCustomerAccountsWithFilters returns every non-backoffice account,
+// including legacy roles that normalize to storefront users.
+func (r *UserRepository) FindAllCustomerAccountsWithFilters(page, pageSize int, status, search string) ([]user.User, int64, error) {
+	query := r.db.Model(&user.User{}).Where("COALESCE(LOWER(role), '') NOT IN ?", auth.BackofficeRoleNames())
+	return r.findUsersWithFilters(query, page, pageSize, status, search)
+}
+
+func (r *UserRepository) findUsersWithFilters(query *gorm.DB, page, pageSize int, status, search string) ([]user.User, int64, error) {
+	var users []user.User
+	var total int64
+
 	if status != "" {
 		query = query.Where("status = ?", status)
 	}
@@ -121,15 +243,12 @@ func (r *UserRepository) FindAllWithFilters(page, pageSize int, role, status, se
 			"%"+search+"%", "%"+search+"%", "%"+search+"%", "%"+search+"%")
 	}
 
-	// 获取总数
 	if err := query.Count(&total).Error; err != nil {
 		return nil, 0, err
 	}
 
-	// 分页查询
 	offset := (page - 1) * pageSize
 	err := query.Offset(offset).Limit(pageSize).Order("created_at DESC").Find(&users).Error
-
 	return users, total, err
 }
 
@@ -378,23 +497,50 @@ func (r *UserRepository) UpdateStatus(id uint, status string) error {
 	return r.db.Model(&user.User{}).Where("id = ?", id).Update("status", status).Error
 }
 
+// UpdateBackofficeStatus updates status only while the account still has a
+// backoffice role.
+func (r *UserRepository) UpdateBackofficeStatus(id uint, status string) error {
+	result := r.db.Model(&user.User{}).
+		Where("id = ? AND LOWER(role) IN ?", id, auth.BackofficeRoleNames()).
+		Updates(map[string]any{
+			"status":       status,
+			"auth_version": gorm.Expr("auth_version + 1"),
+		})
+	if result.Error != nil {
+		return result.Error
+	}
+	if result.RowsAffected != 1 {
+		return gorm.ErrRecordNotFound
+	}
+	return nil
+}
+
 // GetStats 获取用户统计
 func (r *UserRepository) GetStats() (map[string]interface{}, error) {
+	return r.getStatsForUserQuery(r.db.Model(&user.User{}))
+}
+
+// GetBackofficeAccountStats returns counts for accounts that can access the
+// admin panel. Customer accounts never contribute to these totals.
+func (r *UserRepository) GetBackofficeAccountStats() (map[string]interface{}, error) {
+	query := r.db.Model(&user.User{}).Where("LOWER(role) IN ?", auth.BackofficeRoleNames())
+	return r.getStatsForUserQuery(query)
+}
+
+func (r *UserRepository) getStatsForUserQuery(query *gorm.DB) (map[string]interface{}, error) {
 	stats := make(map[string]interface{})
 
-	// 总用户数
 	var total int64
-	if err := r.db.Model(&user.User{}).Count(&total).Error; err != nil {
+	if err := query.Count(&total).Error; err != nil {
 		return nil, err
 	}
 	stats["total"] = total
 
-	// 按状态统计
 	var statusStats []struct {
 		Status string
 		Count  int64
 	}
-	if err := r.db.Model(&user.User{}).Select("status, COUNT(*) as count").Group("status").Scan(&statusStats).Error; err != nil {
+	if err := query.Select("status, COUNT(*) as count").Group("status").Scan(&statusStats).Error; err != nil {
 		return nil, err
 	}
 
@@ -402,12 +548,11 @@ func (r *UserRepository) GetStats() (map[string]interface{}, error) {
 		stats[stat.Status] = stat.Count
 	}
 
-	// 按角色统计
 	var roleStats []struct {
 		Role  string
 		Count int64
 	}
-	if err := r.db.Model(&user.User{}).Select("role, COUNT(*) as count").Group("role").Scan(&roleStats).Error; err != nil {
+	if err := query.Select("role, COUNT(*) as count").Group("role").Scan(&roleStats).Error; err != nil {
 		return nil, err
 	}
 

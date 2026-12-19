@@ -34,14 +34,9 @@ const copy = computed(() => {
     return {
       eyebrow: 'ABOUT THIS WEBSITE',
       title: '关于这个网站',
-      lead: '这里是关于网站本身的独立入口。它和“关于我们”属于不同的内容关系，下面的页面会分别说明网站背后的人，以及这个名字的由来。',
+      lead: '这里是关于网站本身的独立入口。它和“关于我们”属于不同的内容关系，下面的页面会说明这个名字的由来。',
       navigationLabel: '网站页面',
       entries: [
-        {
-          to: '/website/me-this-website',
-          title: 'Me & This Website',
-          description: '网站管理者与这个网站的关系',
-        },
         {
           to: '/website/why-this-name',
           title: 'Why This Name',
@@ -54,14 +49,9 @@ const copy = computed(() => {
   return {
     eyebrow: 'ABOUT THIS WEBSITE',
     title: 'About This Website',
-    lead: 'This is the independent entry point for information about the website itself. It is separate from “About Us”, with pages for the person behind the site and the reason for its name.',
+    lead: 'This is the independent entry point for information about the website itself. It is separate from “About Us”, with a page explaining why this website uses its name.',
     navigationLabel: 'Website pages',
     entries: [
-      {
-        to: '/website/me-this-website',
-        title: 'Me & This Website',
-        description: 'The relationship between the site manager and this website',
-      },
       {
         to: '/website/why-this-name',
         title: 'Why This Name',

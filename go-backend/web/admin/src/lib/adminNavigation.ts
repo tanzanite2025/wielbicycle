@@ -25,7 +25,6 @@ import {
   Megaphone,
   Package,
   Percent,
-  Server,
   Share2,
   ScrollText,
   Settings,
@@ -43,7 +42,7 @@ import {
 } from '@lucide/vue'
 import { LEGACY_PRODUCT_SUPPLIER_COST_VIEW_PERMISSION_CODE } from '@/lib/productSupplierCostLegacyPermissionCodes'
 import type { LogisticsTabDefinition } from '@/lib/logisticsDomainRegistry'
-import { fpxLogisticsTabs, logisticsDomains, yanwenLogisticsTabs } from '@/lib/logisticsDomainRegistry'
+import { fpxLogisticsTabs, logisticsDomains } from '@/lib/logisticsDomainRegistry'
 
 export interface AdminNavigationItem {
   id: string
@@ -341,15 +340,6 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     children: logisticsTabNavigation(fpxLogisticsTabs, logisticsDomains.fpx.permission),
   },
   {
-    id: logisticsDomains.yanwen.id,
-    code: logisticsDomains.yanwen.code,
-    label: logisticsDomains.yanwen.label,
-    path: logisticsDomains.yanwen.path,
-    icon: Waypoints,
-    permission: logisticsDomains.yanwen.permission,
-    children: logisticsTabNavigation(yanwenLogisticsTabs, logisticsDomains.yanwen.permission),
-  },
-  {
     id: 'access',
     code: 'ACCESS',
     label: '账号权限',
@@ -378,7 +368,6 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     icon: BookOpen,
     children: [
       { id: 'settings-site', path: '/site-introduction/site', routeName: 'SettingsSite', label: '站点', permission: 'settings:view' },
-      { id: 'site-introduction-profile', path: '/site-introduction/website-profile', routeName: 'SiteIntroductionWebsiteProfile', label: '我与这个网站', permission: 'settings:view' },
       { id: 'site-introduction-name', path: '/site-introduction/why-this-name', routeName: 'SiteIntroductionWhyThisName', label: '为什么叫这个名字', permission: 'settings:view' },
     ],
   },
@@ -482,23 +471,9 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     icon: Cloud,
     permission: 'services:view',
     children: [
-      { id: 'services-overview', path: '/services/overview', routeName: 'ServicesOverview', label: '服务总览' },
+      { id: 'services-admin-accounts', path: '/services/admin-accounts', routeName: 'ServicesAdminAccounts', label: '管理员账号', permission: 'system:manage' },
       { id: 'services-cloudflare', path: '/services/cloudflare', routeName: 'ServicesCloudflare', label: 'Cloudflare' },
       { id: 'services-github', path: '/services/github', routeName: 'ServicesGitHub', label: 'GitHub 仓库', icon: GitBranch },
-      { id: 'services-connectors', path: '/services/connectors', routeName: 'ServicesConnectors', label: '连接器配置' },
-    ],
-  },
-  {
-    id: 'ops',
-    code: 'OPS',
-    label: '运维中心',
-    icon: Server,
-    permission: 'ops:view',
-    children: [
-      { id: 'ops-admin-accounts', path: '/ops/admin-accounts', routeName: 'OpsAdminAccounts', label: '后台账号', permission: 'system:manage' },
-      { id: 'ops-domains', path: '/ops/domains', routeName: 'OpsDomains', label: '域名中心', permission: 'ops:domain:view' },
-      { id: 'ops-vps', path: '/ops/vps', routeName: 'OpsVPS', label: 'VPS 中心', permission: 'ops:vps:view' },
-      { id: 'ops-outbox-failures', path: '/ops/outbox-failures', routeName: 'OpsOutboxFailures', label: 'Outbox 失败事件', icon: ShieldAlert, permission: 'ops:view' },
     ],
   },
   {

@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "अक्सर पूछे जाने वाले प्रश्न",
     "payment": "भुगतान",
-    "shipping": "शिपिंग",
-    "afterSales": "बिक्री के बाद की सेवा",
-    "warranty": "वारंटी",
-    "warrantyCheck": "वारंटी की जाँच",
     "productFeedback": "उत्पाद पर प्रतिक्रिया",
     "spokeCalculator": "स्पोक कैलकुलेटर",
-    "testReport": "परीक्षण रिपोर्ट"
+    "testReport": "परीक्षण रिपोर्ट",
+    "warrantyBadge": "वारंटी के लिए आवेदन",
+    "shippingOverview": "डिलीवरी विकल्प और ट्रैकिंग",
+    "submitWarranty": "वारंटी दावा जमा करें",
+    "delivery-issues": "खोया, क्षतिग्रस्त या अधूरा पैकेज",
+    "afterSalesBadge": "रिफंड · वापसी",
+    "accidentalDamage": "दुर्घटना से नुकसान और क्रैश रिप्लेसमेंट",
+    "refundCancellationBadge": "रिफंड · रद्दीकरण",
+    "shippingBadge": "खोया · क्षतिग्रस्त",
+    "warrantyCheckBadge": "स्थिति देखें",
+    "warrantyPolicy": "निर्माण दोष की वारंटी",
+    "afterSales": "ऑर्डर और बिक्री के बाद सहायता",
+    "shipping": "शिपिंग और डिलीवरी",
+    "warranty": "वारंटी और आवेदन",
+    "warrantyCheck": "वारंटी स्थिति देखें",
+    "refundCancellation": "रिफंड और रद्दीकरण",
+    "returnsAndRefunds": "वापसी और रिफंड",
+    "deliveryDelayTitle": "डिलीवरी में देरी या ट्रैकिंग अपडेट नहीं हो रही",
+    "deliveryDelayContact": "ग्राहक सहायता से संपर्क करें",
+    "deliveryDelayDescription": "अंतरराष्ट्रीय पारगमन, सीमा शुल्क निकासी या वाहक को पैकेज सौंपने के दौरान ट्रैकिंग रुक सकती है। 7 दिनों से अधिक अपडेट न मिले तो ऑर्डर और ट्रैकिंग नंबर के साथ ग्राहक सहायता से संपर्क करें।",
+    "deliveryIssuesDescription": "देरी, खोए या क्षतिग्रस्त पार्सल और गायब सामान के लिए कदम।"
   }
 }

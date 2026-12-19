@@ -19,13 +19,13 @@ import (
 )
 
 type CheckoutService struct {
-	productRepo         *repository.ProductRepository
-	couponRepo          *repository.CouponRepository
-	taxRateService      *TaxRateService
-	loyaltyRepo         *repository.LoyaltyRepository
-	shippingService     *ShippingService
-	currencyPolicy      *CurrencyPolicyService
-	exchangeRates       *repository.ExchangeRateRepository
+	productRepo     *repository.ProductRepository
+	couponRepo      *repository.CouponRepository
+	taxRateService  *TaxRateService
+	loyaltyRepo     *repository.LoyaltyRepository
+	shippingService *ShippingService
+	currencyPolicy  *CurrencyPolicyService
+	exchangeRates   *repository.ExchangeRateRepository
 }
 
 type CheckoutQuoteInput struct {
@@ -59,14 +59,14 @@ type CheckoutQuote struct {
 }
 
 type checkoutRepositories struct {
-	productRepo         *repository.ProductRepository
-	couponRepo          *repository.CouponRepository
-	taxRateRepository   *repository.TaxRateRepository
-	loyaltyRepo         *repository.LoyaltyRepository
-	shippingService     *ShippingService
-	currencyPolicy      *CurrencyPolicyService
-	exchangeRates       *repository.ExchangeRateRepository
-	lockCoupon          bool
+	productRepo       *repository.ProductRepository
+	couponRepo        *repository.CouponRepository
+	taxRateRepository *repository.TaxRateRepository
+	loyaltyRepo       *repository.LoyaltyRepository
+	shippingService   *ShippingService
+	currencyPolicy    *CurrencyPolicyService
+	exchangeRates     *repository.ExchangeRateRepository
+	lockCoupon        bool
 }
 
 func NewCheckoutService(
@@ -102,12 +102,12 @@ func (s *CheckoutService) ConfigureExchangeRateRepository(repo *repository.Excha
 
 func (s *CheckoutService) Quote(input CheckoutQuoteInput) (*CheckoutQuote, error) {
 	return s.quote(input, checkoutRepositories{
-		productRepo:         s.productRepo,
-		couponRepo:          s.couponRepo,
-		loyaltyRepo:         s.loyaltyRepo,
-		shippingService:     s.shippingService,
-		currencyPolicy:      s.currencyPolicy,
-		exchangeRates:       s.exchangeRates,
+		productRepo:     s.productRepo,
+		couponRepo:      s.couponRepo,
+		loyaltyRepo:     s.loyaltyRepo,
+		shippingService: s.shippingService,
+		currencyPolicy:  s.currencyPolicy,
+		exchangeRates:   s.exchangeRates,
 	})
 }
 
@@ -119,19 +119,16 @@ func (s *CheckoutService) QuoteWithRepositories(input CheckoutQuoteInput, repos 
 	if repos.Shipping != nil {
 		shippingService = NewShippingService(repos.Shipping, repos.Product)
 		shippingService.ConfigureExchangeRateService(NewExchangeRateService(repos.ExchangeRate, repos.Setting))
-		if repos.YanwenPublishedChannel != nil {
-			shippingService.ConfigureYanwenPublishedCollectionService(NewYanwenPublishedCollectionService(repos.YanwenPublishedChannel, nil))
-		}
 	}
 	return s.quote(input, checkoutRepositories{
-		productRepo:         repos.Product,
-		couponRepo:          repos.Coupon,
-		taxRateRepository:   repos.TaxRate,
-		loyaltyRepo:         repos.Loyalty,
-		shippingService:     shippingService,
-		currencyPolicy:      NewCurrencyPolicyService(repos.Setting),
-		exchangeRates:       repos.ExchangeRate,
-		lockCoupon:          true,
+		productRepo:       repos.Product,
+		couponRepo:        repos.Coupon,
+		taxRateRepository: repos.TaxRate,
+		loyaltyRepo:       repos.Loyalty,
+		shippingService:   shippingService,
+		currencyPolicy:    NewCurrencyPolicyService(repos.Setting),
+		exchangeRates:     repos.ExchangeRate,
+		lockCoupon:        true,
 	})
 }
 

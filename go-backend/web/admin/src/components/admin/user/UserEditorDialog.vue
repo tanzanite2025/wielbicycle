@@ -3,9 +3,9 @@
     <DialogContent size="md" class="max-h-[90dvh] overflow-y-auto">
       <form @submit="emit('submit', $event)">
         <DialogHeader>
-          <DialogTitle>{{ mode === 'create' ? '添加用户' : '编辑用户' }}</DialogTitle>
+          <DialogTitle>{{ mode === 'create' ? '添加后台账号' : '编辑后台账号' }}</DialogTitle>
           <DialogDescription>
-            {{ mode === 'create' ? '创建新的后台用户并分配角色。' : '更新账号资料、角色和状态。' }}
+            {{ mode === 'create' ? '创建可以登录后台的账号并分配角色。' : '更新后台账号资料、角色和状态。' }}
           </DialogDescription>
         </DialogHeader>
 

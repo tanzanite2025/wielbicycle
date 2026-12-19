@@ -41,6 +41,39 @@
       </article>
     </section>
 
+    <section class="after-sales-shortcuts" :aria-label="t('supportAfterSales.summaryLabel')">
+      <h2 class="after-sales-shortcuts__title">{{ t('supportAfterSales.summaryLabel') }}</h2>
+      <div class="after-sales-shortcuts__grid">
+        <NuxtLink :to="localePath('/support/refund-cancellation')" class="after-sales-shortcut">
+          <span class="after-sales-shortcut__copy">
+            <strong>{{ t('support.nav.refundCancellation') }}</strong>
+            <span>{{ t('supportAfterSales.summary.returns.description') }}</span>
+          </span>
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+        </NuxtLink>
+        <NuxtLink :to="localePath('/support/shipping/delivery-issues')" class="after-sales-shortcut">
+          <span class="after-sales-shortcut__copy">
+            <strong>{{ t('support.nav.delivery-issues') }}</strong>
+            <span>{{ t('support.nav.deliveryIssuesDescription') }}</span>
+          </span>
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+        </NuxtLink>
+        <NuxtLink :to="localePath('/support/warranty/submit-warranty')" class="after-sales-shortcut">
+          <span class="after-sales-shortcut__copy">
+            <strong>{{ t('support.nav.submitWarranty') }}</strong>
+            <span>{{ t('supportAfterSales.summary.warranty.description') }}</span>
+          </span>
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+        </NuxtLink>
+        <NuxtLink :to="localePath('/support/warranty-check')" class="after-sales-shortcut">
+          <span class="after-sales-shortcut__copy">
+            <strong>{{ t('support.nav.warrantyCheck') }}</strong>
+          </span>
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+        </NuxtLink>
+      </div>
+    </section>
+
     <div class="after-sales-policy">
       <section id="returns" class="after-sales-policy__section">
         <h2>{{ t('supportAfterSales.sections.returns.title') }}</h2>
@@ -60,7 +93,7 @@
           <li>{{ t('supportAfterSales.sections.returns.custom.2') }}</li>
         </ul>
 
-        <p>{{ t('supportAfterSales.sections.returns.refundIntro') }}<NuxtLink :to="localePath('/policies/refund-cancellation')">{{ t('supportAfterSales.sections.returns.refundLink') }}</NuxtLink>{{ t('supportAfterSales.sections.returns.refundSuffix') }}</p>
+        <p>{{ t('supportAfterSales.sections.returns.refundIntro') }}<NuxtLink :to="localePath('/support/refund-cancellation')">{{ t('supportAfterSales.sections.returns.refundLink') }}</NuxtLink>{{ t('supportAfterSales.sections.returns.refundSuffix') }}</p>
       </section>
 
       <section id="warranty" class="after-sales-policy__section">
@@ -100,19 +133,19 @@
 
       <section id="delivery" class="after-sales-policy__section">
         <h2>{{ t('supportAfterSales.sections.delivery.title') }}</h2>
-        <ul>
-          <li>{{ t('supportAfterSales.sections.delivery.bullets.0') }}</li>
-          <li>{{ t('supportAfterSales.sections.delivery.bullets.1') }}</li>
-          <li>{{ t('supportAfterSales.sections.delivery.bullets.2') }}</li>
-          <li>{{ t('supportAfterSales.sections.delivery.bullets.3') }}</li>
-        </ul>
+        <p>{{ t('supportAfterSales.summary.delivery.description') }}</p>
+        <p>
+          <NuxtLink :to="localePath('/support/shipping/delivery-issues')">
+            {{ t('support.nav.delivery-issues') }}
+          </NuxtLink>
+        </p>
       </section>
 
       <section id="claims" class="after-sales-policy__section">
         <h2>{{ t('supportAfterSales.sections.claims.title') }}</h2>
         <ol>
           <li>{{ t('supportAfterSales.sections.claims.prepare') }}</li>
-          <li>{{ t('supportAfterSales.sections.claims.warrantyPrefix') }}<NuxtLink :to="localePath('/support/warranty')">{{ t('supportAfterSales.sections.claims.warrantyLink') }}</NuxtLink>{{ t('supportAfterSales.sections.claims.warrantySuffix') }}</li>
+          <li>{{ t('supportAfterSales.sections.claims.warrantyPrefix') }}<NuxtLink :to="localePath('/support/warranty/submit-warranty')">{{ t('supportAfterSales.sections.claims.warrantyLink') }}</NuxtLink>{{ t('supportAfterSales.sections.claims.warrantySuffix') }}</li>
           <li>{{ t('supportAfterSales.sections.claims.authorization') }}</li>
           <li>{{ t('supportAfterSales.sections.claims.review') }}</li>
         </ol>
@@ -126,7 +159,7 @@
         <Icon name="lucide:arrow-right" aria-hidden="true" />
         {{ t('supportAfterSales.footer.warrantyLink') }}
       </NuxtLink>
-      <NuxtLink :to="localePath('/policies/refund-cancellation')" class="after-sales-page__footer-link">
+      <NuxtLink :to="localePath('/support/refund-cancellation')" class="after-sales-page__footer-link">
         <Icon name="lucide:arrow-right" aria-hidden="true" />
         {{ t('supportAfterSales.footer.refundLink') }}
       </NuxtLink>
@@ -143,7 +176,9 @@ import { usePageMessages } from '~/composables/usePageMessages'
 definePageMeta({
   layout: 'support',
   footerLabelKey: 'support.nav.afterSales',
-  footerLabelFallback: 'After sales',
+  footerLabelFallback: 'Orders and after-sales',
+  footerBadgeKey: 'support.nav.afterSalesBadge',
+  footerBadgeFallback: 'Refunds and returns',
 })
 
 const { locale, t } = useI18n()
@@ -253,6 +288,62 @@ useHead(() => ({
   line-height: 1.55;
 }
 
+.after-sales-shortcuts {
+  margin: -0.75rem 0 2rem;
+}
+
+.after-sales-shortcuts__title {
+  margin: 0 0 0.75rem;
+  color: var(--tz-text-primary);
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.after-sales-shortcuts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.after-sales-shortcut {
+  display: flex;
+  min-height: 5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 8px;
+  background: var(--tz-surface-card);
+  color: var(--tz-text-primary);
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.after-sales-shortcut:hover,
+.after-sales-shortcut:focus-visible {
+  border-color: var(--tz-site-accent);
+  transform: translateY(-1px);
+}
+
+.after-sales-shortcut__copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.after-sales-shortcut__copy span {
+  color: var(--tz-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.after-sales-shortcut > :deep(svg) {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  color: var(--tz-site-accent);
+}
+
 .after-sales-policy {
   max-width: 62rem;
 }
@@ -337,6 +428,10 @@ useHead(() => ({
 
 @media (max-width: 640px) {
   .after-sales-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .after-sales-shortcuts__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

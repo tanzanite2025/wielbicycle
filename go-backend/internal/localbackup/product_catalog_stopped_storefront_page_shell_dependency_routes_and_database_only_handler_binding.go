@@ -21,7 +21,6 @@ var stoppedStorefrontPageShellReadOnlyGETPaths = map[string]string{
 	"redirects":        "/api/v1/storefront/redirects",
 	"seo_home":         "/api/v1/seo/home",
 	"social_settings":  "/api/v1/settings/social",
-	"website_profile":  "/api/v1/settings/website-profile",
 	"website_name":     "/api/v1/settings/website-name",
 	"currency_policy":  "/api/v1/settings/currency-policy",
 	"product_page_faq": "/api/v1/content/faq-pages/by-route",
@@ -33,7 +32,6 @@ func bindStoppedProductReadOnlyStorefrontPageShellDatabaseHandlers(router *gin.E
 	router.GET(stoppedStorefrontPageShellReadOnlyGETPaths["redirects"], redirects.ListPublished)
 	router.GET(stoppedStorefrontPageShellReadOnlyGETPaths["seo_home"], publicseo.NewHandler(service.NewSEOService(settings)).Get)
 	router.GET(stoppedStorefrontPageShellReadOnlyGETPaths["social_settings"], settingsHandler.GetSocialSettings)
-	router.GET(stoppedStorefrontPageShellReadOnlyGETPaths["website_profile"], settingsHandler.GetWebsiteProfile)
 	router.GET(stoppedStorefrontPageShellReadOnlyGETPaths["website_name"], settingsHandler.GetWebsiteName)
 	router.GET(stoppedStorefrontPageShellReadOnlyGETPaths["currency_policy"], publiccurrency.NewHandler(policy, nil).GetPolicy)
 	faq := service.NewFAQService(repository.NewFAQRepository(database))

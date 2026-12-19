@@ -81,7 +81,6 @@ func portableSettingsConfigurationKeyTypes() map[string]map[string]string {
 		groups["api"][key] = "boolean"
 	}
 	groups["api"]["time_api_refresh_minutes"] = "number"
-	registerStrings(setting.WebsiteProfileGroup, "eyebrow title lead scope avatar_url avatar_label avatar_mark profile_label profile_role profile_context statement_eyebrow statement_title statement_body statement_paragraph_1 statement_paragraph_2 factory_image_url factory_image_alt factory_image_caption factory_eyebrow factory_title factory_body factory_cta factory_link")
 	return groups
 }
 
@@ -124,7 +123,7 @@ func (s *AdminSettingsService) ExportPortableSettingsConfiguration(ctx context.C
 		return nil, nil, fmt.Errorf("%w: 配置文件超过 8 MiB 上限", ErrSettingInvalid)
 	}
 	scopes := []SettingsConfigurationBackupScope{}
-	for _, scope := range []SettingsConfigurationBackupScope{{Group: "site", Label: "站点资料与后台品牌"}, {Group: "social", Label: "社交链接"}, {Group: "website_profile", Label: "网站介绍"}, {Group: "api", Label: "API 管理普通配置"}, {Group: "email", Label: "旧版邮件普通配置"}} {
+	for _, scope := range []SettingsConfigurationBackupScope{{Group: "site", Label: "站点资料与后台品牌"}, {Group: "social", Label: "社交链接"}, {Group: "api", Label: "API 管理普通配置"}, {Group: "email", Label: "旧版邮件普通配置"}} {
 		scope.Count = counts[scope.Group]
 		scopes = append(scopes, scope)
 	}

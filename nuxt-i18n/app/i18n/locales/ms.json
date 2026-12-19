@@ -764,8 +764,7 @@
       "certificates": "Sijil",
       "membershipPoints": "Keahlian dan mata",
       "pictureWarehouse": "Galeri gambar",
-      "contact": "Hubungi kami",
-      "aboutWebsite": "Saya dan laman ini"
+      "contact": "Hubungi kami"
     },
     "index": {
       "title": "Company",
@@ -1072,7 +1071,6 @@
       "certificates": "Sijil",
       "membershipPoints": "Keahlian dan mata",
       "pictureWarehouse": "Galeri gambar",
-      "meThisWebsite": "Saya dan laman ini",
       "whyThisName": "Mengapa nama ini",
       "workbenchFeed": "Berita bengkel"
     },
@@ -1472,6 +1470,9 @@
     "shopTitle": "Produk disyorkan",
     "productDetailTitle": "Anda mungkin juga suka"
   },
+  "resourcesDownloads": {
+    "navLabel": "Muat Turun"
+  },
   "search": {
     "placeholder": "Cari...",
     "button": "Cari",
@@ -1631,13 +1632,29 @@
     "nav": {
       "faqs": "Soalan lazim",
       "payment": "Pembayaran",
-      "shipping": "Penghantaran",
-      "afterSales": "Perkhidmatan selepas jualan",
-      "warranty": "Waranti",
-      "warrantyCheck": "Semakan waranti",
       "productFeedback": "Maklum balas produk",
       "spokeCalculator": "Kalkulator jejari",
-      "testReport": "Laporan ujian"
+      "testReport": "Laporan ujian",
+      "warrantyBadge": "Mohon waranti",
+      "shippingOverview": "Pilihan penghantaran dan penjejakan",
+      "submitWarranty": "Hantar tuntutan waranti",
+      "delivery-issues": "Bungkusan hilang, rosak atau tidak lengkap",
+      "afterSalesBadge": "Bayaran balik · pulangan",
+      "accidentalDamage": "Kerosakan akibat kemalangan dan penggantian",
+      "refundCancellationBadge": "Bayaran balik · pembatalan",
+      "shippingBadge": "Hilang · rosak",
+      "warrantyCheckBadge": "Semak status",
+      "warrantyPolicy": "Waranti kecacatan pembuatan",
+      "afterSales": "Pesanan dan khidmat selepas jualan",
+      "shipping": "Penghantaran dan penjejakan",
+      "warranty": "Waranti dan tuntutan",
+      "warrantyCheck": "Semak status waranti",
+      "refundCancellation": "Bayaran balik dan pembatalan",
+      "returnsAndRefunds": "Pemulangan dan bayaran balik",
+      "deliveryDelayTitle": "Penghantaran lewat atau penjejakan tidak dikemas kini",
+      "deliveryDelayContact": "Hubungi sokongan pelanggan",
+      "deliveryDelayDescription": "Penjejakan mungkin terhenti semasa transit antarabangsa, pelepasan kastam atau pertukaran antara kurier. Jika tiada kemas kini lebih daripada 7 hari, hubungi sokongan pelanggan dengan nombor pesanan dan penjejakan.",
+      "deliveryIssuesDescription": "Langkah untuk kelewatan, bungkusan hilang atau rosak, dan barang yang tiada."
     }
   },
   "toolsNavigation": {
@@ -1774,8 +1791,5 @@
       "previousPhoto": "Foto sebelumnya",
       "nextPhoto": "Foto seterusnya"
     }
-  },
-  "resourcesDownloads": {
-    "navLabel": "Muat Turun"
   }
 }

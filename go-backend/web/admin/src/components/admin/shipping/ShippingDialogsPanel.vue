@@ -13,7 +13,7 @@
 
   <ShippingRouteAggregateEditorDialog
     :open="routeAggregateOpen" :mode="routeAggregateMode" :form="routeAggregateForm" :errors="routeAggregateErrors"
-    :carrier-services="carrierServices" :carriers="carriers" :fpx-channels="fpxChannels" :yanwen-published-channels="yanwenPublishedChannels"
+    :carrier-services="carrierServices" :carriers="carriers" :fpx-channels="fpxChannels"
     :submitting="routeAggregateSubmitting" @update:open="emit('update:routeAggregateOpen', $event)"
     @submit="emit('save-route-aggregate')" @clear-error="emit('clear-route-aggregate-error', $event)"
   />
@@ -95,7 +95,6 @@ import TrackingCarrierMappingEditorDialog from '@/components/admin/shipping/Trac
 import TrackingProviderEditorDialog from '@/components/admin/shipping/TrackingProviderEditorDialog.vue'
 import type {
   FpxPublishedCollectionReference,
-  YanwenPublishedCollectionReference,
 } from '@/api/shippingServiceCollectionReferenceApi'
 import type {
   ShippingCarrier,
@@ -125,7 +124,6 @@ withDefaults(defineProps<{
   routeAggregateErrors: ShippingErrorMap
   carriers?: ShippingCarrier[]
   fpxChannels?: FpxPublishedCollectionReference[]
-  yanwenPublishedChannels?: YanwenPublishedCollectionReference[]
   carrierServices?: ShippingCarrierService[]
   trackingProviders?: TrackingProvider[]
   templateOpen?: boolean
@@ -167,7 +165,6 @@ withDefaults(defineProps<{
   routeAggregateSubmitting: false,
   carriers: () => [],
   fpxChannels: () => [],
-  yanwenPublishedChannels: () => [],
   carrierServices: () => [],
   trackingProviders: () => [],
   templateOpen: false,

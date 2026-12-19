@@ -20,6 +20,9 @@ export interface PrimaryMegaNavCard {
   childLabelNamespace?: string
   /** short card description for the desktop mega menu */
   description: string
+  /** Short action label displayed beside the card title. */
+  badgeKey?: string
+  badgeFallback?: string
   /** route path; query is supported and localized by the component */
   to: string
   /** Nuxt Icon name */
@@ -45,7 +48,7 @@ export interface PrimaryMegaNavSection {
 }
 
 export const normalizePrimaryMegaNavPath = (path: string, localeCodes: string[] = []) => {
-  const pathWithoutQuery = (path || '/').split('?')[0] || '/'
+  const pathWithoutQuery = (path || '/').split(/[?#]/)[0] || '/'
   const absolutePath = pathWithoutQuery.startsWith('/') ? pathWithoutQuery : `/${pathWithoutQuery}`
   const segments = absolutePath.split('/').filter(Boolean)
   const firstSegment = segments[0] || ''
@@ -215,6 +218,55 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
     routePrefixes: ['/support'],
     cards: [
       {
+        id: 'after-sales',
+        labelKey: 'support.nav.afterSales',
+        labelFallback: 'Orders and after-sales',
+        description: 'Returns, refunds, cancellations, and after-sales help.',
+        badgeKey: 'support.nav.afterSalesBadge',
+        badgeFallback: 'Refunds and returns',
+        to: '/support/after-sales',
+        icon: 'lucide:life-buoy',
+        size: 'standard',
+        accent: 'emerald',
+      },
+      {
+        id: 'shipping',
+        labelKey: 'support.nav.shipping',
+        labelFallback: 'Shipping and delivery',
+        description: 'Delivery and tracking help.',
+        badgeKey: 'support.nav.shippingBadge',
+        badgeFallback: 'Lost or damaged',
+        childLabelNamespace: 'support.nav',
+        to: '/support/shipping',
+        icon: 'lucide:truck',
+        size: 'standard',
+        accent: 'emerald',
+      },
+      {
+        id: 'warranty',
+        labelKey: 'support.nav.warranty',
+        labelFallback: 'Warranty and claims',
+        description: 'Coverage and claim rules.',
+        badgeKey: 'support.nav.warrantyBadge',
+        badgeFallback: 'Apply for warranty',
+        to: '/support/warranty',
+        icon: 'lucide:shield-check',
+        size: 'standard',
+        accent: 'emerald',
+      },
+      {
+        id: 'warranty-check',
+        labelKey: 'support.nav.warrantyCheck',
+        labelFallback: 'Check warranty status',
+        description: 'Look up the warranty period for your order.',
+        badgeKey: 'support.nav.warrantyCheckBadge',
+        badgeFallback: 'Check status',
+        to: '/support/warranty-check',
+        icon: 'lucide:badge-check',
+        size: 'standard',
+        accent: 'emerald',
+      },
+      {
         id: 'faqs',
         labelKey: 'support.nav.faqs',
         labelFallback: 'All FAQs',
@@ -231,36 +283,6 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
         description: 'Payment and checkout help.',
         to: '/support/payment',
         icon: 'lucide:credit-card',
-        size: 'standard',
-        accent: 'emerald',
-      },
-      {
-        id: 'shipping',
-        labelKey: 'support.nav.shipping',
-        labelFallback: 'Shipping',
-        description: 'Delivery and tracking help.',
-        to: '/support/shipping',
-        icon: 'lucide:truck',
-        size: 'standard',
-        accent: 'emerald',
-      },
-      {
-        id: 'warranty',
-        labelKey: 'support.nav.warranty',
-        labelFallback: 'Warranty',
-        description: 'Coverage and claim rules.',
-        to: '/support/warranty',
-        icon: 'lucide:shield-check',
-        size: 'standard',
-        accent: 'emerald',
-      },
-      {
-        id: 'warranty-check',
-        labelKey: 'support.nav.warrantyCheck',
-        labelFallback: 'Warranty Check',
-        description: 'Check warranty status.',
-        to: '/support/warranty-check',
-        icon: 'lucide:badge-check',
         size: 'standard',
         accent: 'emerald',
       },

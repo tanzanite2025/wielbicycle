@@ -10,24 +10,15 @@ import (
 )
 
 type Handler struct {
-	settingService        *service.SettingService
-	websiteProfileService *service.WebsiteProfileService
-	websiteNameService    *service.WebsiteNameService
-	mediaService          *service.MediaService
-	siteLogoService       *service.SiteLogoService
-	siteFaviconService    *service.SiteFaviconService
+	settingService     *service.SettingService
+	websiteNameService *service.WebsiteNameService
+	mediaService       *service.MediaService
+	siteLogoService    *service.SiteLogoService
+	siteFaviconService *service.SiteFaviconService
 }
 
-func NewHandler(settingService *service.SettingService, websiteProfileServices ...*service.WebsiteProfileService) *Handler {
-	var websiteProfileService *service.WebsiteProfileService
-	if len(websiteProfileServices) > 0 {
-		websiteProfileService = websiteProfileServices[0]
-	}
-
-	return &Handler{
-		settingService:        settingService,
-		websiteProfileService: websiteProfileService,
-	}
+func NewHandler(settingService *service.SettingService) *Handler {
+	return &Handler{settingService: settingService}
 }
 
 func (h *Handler) ConfigureMediaService(mediaService *service.MediaService) {
@@ -171,16 +162,6 @@ func (h *Handler) publicSiteSettings(settings *settingdomain.SiteSettings) *sett
 	return &publicSettings
 }
 
-func (h *Handler) publicWebsiteProfile(settings *settingdomain.WebsiteProfileSettings) *settingdomain.WebsiteProfileSettings {
-	if settings == nil {
-		return nil
-	}
-	publicSettings := *settings
-	publicSettings.AvatarURL = h.publicMediaURL(publicSettings.AvatarURL)
-	publicSettings.FactoryImageURL = h.publicMediaURL(publicSettings.FactoryImageURL)
-	return &publicSettings
-}
-
 func (h *Handler) publicWebsiteName(settings *settingdomain.WebsiteNameSettings) *settingdomain.WebsiteNameSettings {
 	if settings == nil {
 		return nil
@@ -210,9 +191,6 @@ func (h *Handler) publicSetting(item *settingdomain.Setting) *settingdomain.Sett
 		publicItem.Value = h.publicSiteLogoURL(publicItem.Value)
 	case "site_favicon":
 		publicItem.Value = h.publicSiteFaviconURL(publicItem.Value)
-	case settingdomain.WebsiteProfileKeyAvatarURL,
-		settingdomain.WebsiteProfileKeyFactoryImageURL:
-		publicItem.Value = h.publicMediaURL(publicItem.Value)
 	}
 	return &publicItem
 }
@@ -250,22 +228,6 @@ func (h *Handler) publicMediaDimensions(value string) (int, int, bool) {
 		return 0, 0, false
 	}
 	return h.mediaService.PublicMediaDimensions(value)
-}
-
-func (h *Handler) GetWebsiteProfile(c *gin.Context) {
-	if h.websiteProfileService == nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "website profile service unavailable"})
-		return
-	}
-
-	locale := c.DefaultQuery("locale", middleware.GetLocale(c))
-	settings, err := h.websiteProfileService.Get(locale)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-		return
-	}
-
-	c.JSON(http.StatusOK, h.publicWebsiteProfile(settings))
 }
 
 func (h *Handler) GetWebsiteName(c *gin.Context) {

@@ -310,22 +310,6 @@ func main() {
 		logger.Info("tracking scheduler disabled")
 	}
 
-	var yanwenTrackingScheduler *scheduler.YanwenTrackingScheduler
-	if cfg.Worker.YanwenTrackingPollingEnabled {
-		yanwenTrackingScheduler = scheduler.NewYanwenTrackingScheduler(deps.Services.YanwenTrackingPolling, cfg.Worker, deps.RedisClient)
-		yanwenTrackingScheduler.Start(context.Background())
-	} else {
-		logger.Info("Yanwen tracking scheduler disabled")
-	}
-
-	var yanwenCatalogSyncScheduler *scheduler.YanwenCatalogSyncScheduler
-	if cfg.Worker.YanwenCatalogSyncEnabled {
-		yanwenCatalogSyncScheduler = scheduler.NewYanwenCatalogSyncScheduler(deps.Services.YanwenOfficialCatalog, cfg.Worker, deps.RedisClient)
-		yanwenCatalogSyncScheduler.Start(context.Background())
-	} else {
-		logger.Info("Yanwen catalog sync scheduler disabled")
-	}
-
 	var visitorProfileCleanupScheduler *scheduler.VisitorProfileCleanupScheduler
 	if cfg.Worker.VisitorProfileCleanupEnabled {
 		visitorProfileCleanupScheduler = scheduler.NewVisitorProfileCleanupScheduler(deps.Services.VisitorProfile, cfg.Worker)
@@ -486,12 +470,6 @@ func main() {
 	if trackingScheduler != nil {
 		trackingScheduler.Stop()
 	}
-	if yanwenTrackingScheduler != nil {
-		yanwenTrackingScheduler.Stop()
-	}
-	if yanwenCatalogSyncScheduler != nil {
-		yanwenCatalogSyncScheduler.Stop()
-	}
 	if visitorProfileCleanupScheduler != nil {
 		visitorProfileCleanupScheduler.Stop()
 	}
@@ -564,7 +542,7 @@ func collectRecoverySigningAndEncryptionKeysFromApplicationConfiguration(cfg *co
 			keys[name] = value
 		}
 	}
-	for _, name := range []string{"EMAIL_PROVIDER_MASTER_KEY", "SECURITY_MASTER_KEY", "FPX_API_MASTER_KEY", "YANWEN_API_MASTER_KEY"} {
+	for _, name := range []string{"EMAIL_PROVIDER_MASTER_KEY", "SECURITY_MASTER_KEY", "FPX_API_MASTER_KEY"} {
 		if value := os.Getenv(name); value != "" {
 			keys[name] = value
 		}

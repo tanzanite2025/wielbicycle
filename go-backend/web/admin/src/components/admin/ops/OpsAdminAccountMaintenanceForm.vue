@@ -63,6 +63,7 @@
               <SelectItem value="manager">经理</SelectItem>
               <SelectItem value="editor">编辑</SelectItem>
               <SelectItem value="support">客服</SelectItem>
+              <SelectItem value="viewer">查看者</SelectItem>
             </SelectContent>
           </Select>
         </label>
@@ -120,7 +121,7 @@ interface AdminAccountForm {
   email: string
   username: string
   password: string
-  role: 'admin' | 'manager' | 'editor' | 'support'
+  role: 'admin' | 'manager' | 'editor' | 'support' | 'viewer'
   first_name: string
   last_name: string
   locale: string

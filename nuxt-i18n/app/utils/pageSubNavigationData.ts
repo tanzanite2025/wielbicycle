@@ -18,6 +18,8 @@ export interface PageSubNavigationTab {
   feedbackTitleKey?: string
   feedbackSubtitle?: string
   feedbackSubtitleKey?: string
+  /** Keep a route available while leaving it out of the shared navigation tree. */
+  visibleInNavigation?: boolean
   to?: string
 }
 
@@ -165,34 +167,59 @@ export const companyAboutTabs = [
 
 export type CompanyAboutTabId = (typeof companyAboutTabs)[number]['id']
 
-export const warrantyTabs = [
+export const shippingTabs = [
   {
-    id: 'damaged-lost',
-    labelKey: 'supportWarranty.tabs.damagedLost.label',
-    fallback: 'Damaged or Lost Goods',
-    descriptionKey: 'supportWarranty.tabs.damagedLost.description',
-    description: 'What to do when goods arrive damaged or missing.',
+    id: 'overview',
+    labelKey: 'support.nav.shippingOverview',
+    fallback: 'Shipping overview',
+    description: 'Delivery options, tracking, and international shipping.',
   },
   {
+    id: 'delivery-issues',
+    labelKey: 'support.nav.delivery-issues',
+    fallback: 'Lost, damaged, or missing deliveries',
+    description: 'Steps for delayed, lost, damaged, or incomplete shipments.',
+  },
+] as const satisfies readonly PageSubNavigationTab[]
+
+export type ShippingTabId = (typeof shippingTabs)[number]['id']
+
+export const ordersAndAfterSalesTabs = [
+  {
+    id: 'refund-cancellation',
+    labelKey: 'support.nav.refundCancellation',
+    fallback: 'Refund and cancellation',
+    description: 'Order cancellation, return, and refund rules.',
+    to: '/support/refund-cancellation',
+  },
+  {
+    id: 'returns-and-refunds',
+    labelKey: 'support.nav.returnsAndRefunds',
+    fallback: 'Returns and refunds',
+    description: 'Return eligibility and refund outcomes for delivered orders.',
+    to: '/support/after-sales#returns',
+  },
+] as const satisfies readonly PageSubNavigationTab[]
+
+export const warrantyTabs = [
+  {
     id: 'warranty',
-    labelKey: 'supportWarranty.tabs.warranty.label',
-    fallback: 'Warranty',
-    descriptionKey: 'supportWarranty.tabs.warranty.description',
+    labelKey: 'support.nav.warrantyPolicy',
+    fallback: 'Manufacturing defect warranty',
     description: 'Coverage scope, duration, and claim basics.',
   },
   {
     id: 'accidental-damage',
-    labelKey: 'supportWarranty.tabs.accidentalDamage.label',
-    fallback: 'Accidental Damage',
-    descriptionKey: 'supportWarranty.tabs.accidentalDamage.description',
+    labelKey: 'support.nav.accidentalDamage',
+    fallback: 'Accidental damage and crash replacement',
     description: 'Support for accidental riding or handling damage.',
   },
   {
     id: 'submit-warranty',
-    labelKey: 'supportWarranty.tabs.submitWarranty.label',
-    fallback: 'Submit Warranty',
-    descriptionKey: 'supportWarranty.tabs.submitWarranty.description',
+    labelKey: 'support.nav.submitWarranty',
+    fallback: 'Submit a warranty claim',
     description: 'Submit documents and start a warranty request.',
+    visibleInNavigation: false,
   },
 ] as const satisfies readonly PageSubNavigationTab[]
 
@@ -268,6 +295,8 @@ export const virtualPageSubNavigationEntries = [
   { path: '/guides/tireguides', tabs: tireGuideTabs, feedbackOnLandingPage: false },
   { path: '/guides/wheelset-buyers', tabs: wheelsetBuyerTabs, feedbackOnLandingPage: false },
   { path: '/company/about', tabs: companyAboutTabs },
+  { path: '/support/after-sales', tabs: ordersAndAfterSalesTabs },
+  { path: '/support/shipping', tabs: shippingTabs },
   { path: '/support/warranty', tabs: warrantyTabs },
   { path: '/resources/membershipandpoints', tabs: membershipAndPointsTabs },
   { path: '/resources/picture-warehouse', tabs: pictureWarehouseTabs },

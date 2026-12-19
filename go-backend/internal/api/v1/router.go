@@ -139,7 +139,7 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 		VisitorProfileService: services.VisitorProfile,
 		VisitorSecret:         cfg.JWT.Secret,
 	})
-	settingsHandler := settings.NewHandler(settingService, services.WebsiteProfile)
+	settingsHandler := settings.NewHandler(settingService)
 	settingsHandler.ConfigureMediaService(services.Media)
 	settingsHandler.ConfigureSiteLogoService(services.SiteLogo)
 	settingsHandler.ConfigureSiteFaviconService(services.SiteFavicon)
@@ -303,6 +303,7 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			authGroup.POST("/refresh", authHandler.RefreshToken)
 			authGroup.POST("/logout", authHandler.Logout)
 			authGroup.GET("/profile", middleware.OptionalAuthMiddleware(authService), authHandler.GetProfile)
+			authGroup.PATCH("/profile/avatar", middleware.AuthMiddleware(authService), authHandler.UpdateStorefrontMemberAvatar)
 		}
 
 		// 内容路由（公开）
@@ -601,7 +602,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			// 公开设置
 			settingsGroup.GET("/site", settingsHandler.GetSiteSettings)
 			settingsGroup.GET("/social", settingsHandler.GetSocialSettings)
-			settingsGroup.GET("/website-profile", settingsHandler.GetWebsiteProfile)
 			settingsGroup.GET("/website-name", settingsHandler.GetWebsiteName)
 			settingsGroup.GET("/public", settingsHandler.GetAllPublicSettings)
 			settingsGroup.GET("/groups", settingsHandler.GetGroups)

@@ -22,6 +22,7 @@ func newDependencyRepositories(db *gorm.DB) (Repositories, error) {
 
 	repos := Repositories{
 		User:                                 repository.NewUserRepository(db),
+		AuthRefreshTokenSession:              repository.NewAuthRefreshTokenSessionRepository(db),
 		Post:                                 postRepo,
 		DownloadDocument:                     downloadDocumentRepo,
 		BlogCategory:                         blogCategoryRepo,
@@ -76,13 +77,6 @@ func newDependencyRepositories(db *gorm.DB) (Repositories, error) {
 		ExchangeRate:                         repository.NewExchangeRateRepository(db),
 		Shipping:                             repository.NewShippingRepository(db),
 		FpxAPIConfig:                         repository.NewFpxAPIConfigRepository(db),
-		YanwenAPIConfig:                      repository.NewYanwenAPIConfigRepository(db),
-		YanwenPublishedChannel:               repository.NewYanwenPublishedChannelRepository(db),
-		YanwenProductCatalog:                 repository.NewYanwenProductCatalogRepository(db),
-		YanwenCountryCatalog:                 repository.NewYanwenCountryCatalogRepository(db),
-		YanwenWarehouseCatalog:               repository.NewYanwenWarehouseCatalogRepository(db),
-		YanwenWaybill:                        repository.NewYanwenWaybillRepository(db),
-		YanwenTrackingSnapshot:               repository.NewYanwenTrackingSnapshotRepository(db),
 		Coupon:                               repository.NewCouponRepository(db),
 		Loyalty:                              repository.NewLoyaltyRepository(db),
 		LoyaltyProgram:                       repository.NewLoyaltyProgramRepository(db),

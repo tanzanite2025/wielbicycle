@@ -283,8 +283,8 @@ func upsertPublishedRouteAggregateCarrierServiceIdentities(tx *gorm.DB, existing
 			} else {
 				// Reusing a published identity never overwrites provider costs or existing quote prices.
 				if err := tx.Model(&existing).Updates(map[string]interface{}{
-					"fpx_channel_id": service.FpxChannelID, "yanwen_published_channel_id": service.YanwenPublishedChannelID,
-					"service_name": service.ServiceName, "countries": service.Countries,
+					"fpx_channel_id": service.FpxChannelID,
+					"service_name":   service.ServiceName, "countries": service.Countries,
 				}).Error; err != nil {
 					return nil, err
 				}
@@ -1707,7 +1707,6 @@ func (r *ShippingRepository) UpdateCarrierService(service *shipping.CarrierServi
 	updates := map[string]interface{}{
 		"carrier_id":                     service.CarrierID,
 		"fpx_channel_id":                 service.FpxChannelID,
-		"yanwen_published_channel_id":    service.YanwenPublishedChannelID,
 		"service_code":                   service.ServiceCode,
 		"service_name":                   service.ServiceName,
 		"route_name":                     service.RouteName,

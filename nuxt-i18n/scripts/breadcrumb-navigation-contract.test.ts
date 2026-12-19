@@ -125,7 +125,7 @@ const tireGuideRouteTab = resolvePageSubNavigationBreadcrumb(
   [{ path: '/guides/tireguides', tabs: tireGuideTabs }],
 )
 assert.equal(tireGuideRouteTab, null, 'Migrated selector must not retain a virtual guide route')
-assert.equal(tireGuideTabs.length, 3)
+assert.equal(tireGuideTabs.length, 4)
 
 assert.equal(resolvePageSubNavigationBreadcrumb(
   '/guides/tireguides/tire-size-markings',

@@ -97,10 +97,11 @@
     </Alert>
 
     <AdminTablePanel :loading="loadingAgents">
-      <Table class="min-w-[1440px]">
+      <Table class="min-w-[1520px]">
         <TableHeader>
           <TableRow>
             <TableHead class="w-16">ID</TableHead>
+            <TableHead class="w-20 text-center">操作</TableHead>
             <TableHead>客服</TableHead>
             <TableHead class="w-32">Agent ID</TableHead>
             <TableHead class="w-20">User ID</TableHead>
@@ -114,7 +115,7 @@
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableEmpty v-if="agents.length === 0" :colspan="11">
+          <TableEmpty v-if="agents.length === 0" :colspan="12">
             <div class="flex flex-col items-center text-muted-foreground">
               <Headset class="mb-2 size-7 opacity-55" />
               <span class="text-[14px]">暂无 Public Chat 客服 Profile</span>
@@ -122,6 +123,18 @@
           </TableEmpty>
           <TableRow v-for="agent in agents" :key="agent.id">
             <TableCell class="font-mono text-[14px] text-muted-foreground">{{ agent.id }}</TableCell>
+            <TableCell class="text-center">
+              <Button
+                v-if="canEdit"
+                variant="outline"
+                size="xs"
+                :aria-label="`编辑客服 ${agent.display_name || agent.username || agent.user_id}`"
+                @click="emit('edit-agent', agent)"
+              >
+                <Pencil class="size-3" />
+                编辑
+              </Button>
+            </TableCell>
             <TableCell>
               <div class="flex items-center gap-2.5">
                 <Avatar class="size-8">
@@ -201,6 +214,7 @@ withDefaults(defineProps<{
 
 const emit = defineEmits<{
   (event: 'open-agent-dialog'): void
+  (event: 'edit-agent', agent: PublicChatAgent): void
   (event: 'open-group-dialog'): void
   (event: 'edit-group', group: PublicChatGroup): void
   (event: 'delete-group', group: PublicChatGroup): void

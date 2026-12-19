@@ -171,7 +171,12 @@ textarea::placeholder,
 
 /* 物理容器与工业虚线边框 */
 .uds-header-box {
-  @apply rounded-[32px] border border-dashed border-border/70 bg-muted/10 relative overflow-hidden;
+  @apply rounded-[32px] border border-dashed border-border/70 relative overflow-hidden;
+  background-color: #e2e8f0;
+}
+
+.dark .uds-header-box {
+  background-color: #1e293b;
 }
 
 .uds-card-box {

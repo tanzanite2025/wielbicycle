@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "Veelgestelde vragen",
     "payment": "Betaling",
-    "shipping": "Verzending",
-    "afterSales": "Service na aankoop",
-    "warranty": "Garantie",
-    "warrantyCheck": "Garantie controleren",
     "productFeedback": "Productfeedback",
     "spokeCalculator": "Spakencalculator",
-    "testReport": "Testrapporten"
+    "testReport": "Testrapporten",
+    "warrantyBadge": "Garantie aanvragen",
+    "shippingOverview": "Bezorgopties en tracking",
+    "submitWarranty": "Garantieclaim indienen",
+    "delivery-issues": "Pakket vermist, beschadigd of incompleet",
+    "afterSalesBadge": "Terugbetaling · retour",
+    "accidentalDamage": "Onopzettelijke schade en crashvervanging",
+    "refundCancellationBadge": "Terugbetaling · annulering",
+    "shippingBadge": "Vermist · beschadigd",
+    "warrantyCheckBadge": "Status controleren",
+    "warrantyPolicy": "Garantie op fabricagefouten",
+    "afterSales": "Bestellingen en service na aankoop",
+    "shipping": "Verzending en bezorging",
+    "warranty": "Garantie en aanvragen",
+    "warrantyCheck": "Garantiestatus controleren",
+    "refundCancellation": "Terugbetaling en annulering",
+    "returnsAndRefunds": "Retourneren en terugbetaling",
+    "deliveryDelayTitle": "Bezorging vertraagd of tracking wordt niet bijgewerkt",
+    "deliveryDelayContact": "Contact opnemen met klantenservice",
+    "deliveryDelayDescription": "Tracking kan pauzeren tijdens internationaal vervoer, douaneafhandeling of overdracht tussen vervoerders. Neem bij meer dan 7 dagen zonder update contact op met de klantenservice en vermeld je bestel- en trackingnummer.",
+    "deliveryIssuesDescription": "Stappen bij vertraging, een vermist of beschadigd pakket en ontbrekende artikelen."
   }
 }

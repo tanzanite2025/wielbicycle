@@ -47,7 +47,7 @@ type ShippingTemplate struct {
 	Type string `gorm:"not null" json:"type"` // weight, quantity, price, free_shipping
 	// TemplateKind distinguishes the system-owned country-scoped free-shipping
 	// template from ordinary carrier pricing templates. It deliberately has no
-	// relation to a carrier, 4PX channel, or Yanwen channel.
+	// relation to a carrier or 4PX channel.
 	TemplateKind    string `gorm:"column:template_kind;size:40;not null;default:'carrier'" json:"template_kind"`
 	IsSystemManaged bool   `gorm:"column:is_system_managed;not null;default:false" json:"is_system_managed"`
 	// RouteGroupID links this customer-facing billing template to a published

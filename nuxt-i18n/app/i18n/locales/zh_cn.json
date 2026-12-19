@@ -764,8 +764,7 @@
       "certificates": "资质证书",
       "membershipPoints": "会员与积分",
       "pictureWarehouse": "图片库",
-      "contact": "联系我们",
-      "aboutWebsite": "我与这个网站"
+      "contact": "联系我们"
     },
     "index": {
       "title": "Company",
@@ -1063,7 +1062,6 @@
       "certificates": "资质证书",
       "membershipPoints": "会员与积分",
       "pictureWarehouse": "图片库",
-      "meThisWebsite": "我与这个网站",
       "whyThisName": "为什么叫这个名字",
       "workbenchFeed": "工坊动态"
     },
@@ -1472,6 +1470,9 @@
     "shopTitle": "推荐商品",
     "productDetailTitle": "你可能也喜欢"
   },
+  "resourcesDownloads": {
+    "navLabel": "资料下载"
+  },
   "search": {
     "placeholder": "搜索...",
     "button": "搜索",
@@ -1631,13 +1632,29 @@
     "nav": {
       "faqs": "常见问题",
       "payment": "支付方式",
-      "shipping": "物流配送",
-      "afterSales": "售后服务",
-      "warranty": "保修政策",
-      "warrantyCheck": "保修查询",
       "productFeedback": "产品反馈",
       "spokeCalculator": "辐条计算器",
-      "testReport": "测试报告"
+      "testReport": "测试报告",
+      "warrantyBadge": "提交保修",
+      "shippingOverview": "配送方式与物流查询",
+      "submitWarranty": "提交保修申请",
+      "delivery-issues": "延误、丢件、签收破损、缺件处理",
+      "afterSalesBadge": "退款 · 退货",
+      "accidentalDamage": "意外损坏与撞车替换",
+      "refundCancellationBadge": "退款 · 取消",
+      "shippingBadge": "丢件 · 破损",
+      "warrantyCheckBadge": "查询状态",
+      "warrantyPolicy": "制造缺陷保修",
+      "afterSales": "订单与售后",
+      "shipping": "物流与配送",
+      "warranty": "保修与申请",
+      "warrantyCheck": "保修查询",
+      "refundCancellation": "退款与取消",
+      "returnsAndRefunds": "退货与退款",
+      "deliveryDelayTitle": "物流延误或轨迹长时间未更新",
+      "deliveryDelayContact": "联系客户支持",
+      "deliveryDelayDescription": "国际运输、清关或承运商交接期间，物流信息可能暂时没有更新。如果超过 7 天仍无更新，请联系客户支持并提供订单号和物流单号。",
+      "deliveryIssuesDescription": "处理物流延误、包裹丢失或破损，以及商品缺件。"
     }
   },
   "toolsNavigation": {
@@ -1774,8 +1791,5 @@
       "previousPhoto": "上一张照片",
       "nextPhoto": "下一张照片"
     }
-  },
-  "resourcesDownloads": {
-    "navLabel": "资料下载"
   }
 }

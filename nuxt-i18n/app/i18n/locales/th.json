@@ -764,8 +764,7 @@
       "certificates": "ใบรับรอง",
       "membershipPoints": "สมาชิกและคะแนน",
       "pictureWarehouse": "คลังภาพ",
-      "contact": "ติดต่อเรา",
-      "aboutWebsite": "ฉันกับเว็บไซต์นี้"
+      "contact": "ติดต่อเรา"
     },
     "index": {
       "title": "Company",
@@ -1072,7 +1071,6 @@
       "certificates": "ใบรับรอง",
       "membershipPoints": "สมาชิกและคะแนน",
       "pictureWarehouse": "คลังภาพ",
-      "meThisWebsite": "ฉันกับเว็บไซต์นี้",
       "whyThisName": "ที่มาของชื่อ",
       "workbenchFeed": "ข่าวสารจากเวิร์กช็อป"
     },
@@ -1472,6 +1470,9 @@
     "shopTitle": "สินค้าแนะนำ",
     "productDetailTitle": "คุณอาจชอบสินค้านี้ด้วย"
   },
+  "resourcesDownloads": {
+    "navLabel": "ดาวน์โหลด"
+  },
   "search": {
     "placeholder": "ค้นหา...",
     "button": "ค้นหา",
@@ -1631,13 +1632,29 @@
     "nav": {
       "faqs": "คำถามที่พบบ่อย",
       "payment": "การชำระเงิน",
-      "shipping": "การจัดส่ง",
-      "afterSales": "บริการหลังการขาย",
-      "warranty": "การรับประกัน",
-      "warrantyCheck": "ตรวจสอบการรับประกัน",
       "productFeedback": "ความคิดเห็นเกี่ยวกับสินค้า",
       "spokeCalculator": "เครื่องคำนวณซี่ลวด",
-      "testReport": "รายงานการทดสอบ"
+      "testReport": "รายงานการทดสอบ",
+      "warrantyBadge": "ยื่นขอรับประกัน",
+      "shippingOverview": "ตัวเลือกการจัดส่งและติดตาม",
+      "submitWarranty": "ยื่นคำขอรับประกัน",
+      "delivery-issues": "พัสดุสูญหาย เสียหาย หรือของไม่ครบ",
+      "afterSalesBadge": "คืนเงิน · คืนสินค้า",
+      "accidentalDamage": "ความเสียหายจากอุบัติเหตุและการเปลี่ยนหลังชน",
+      "refundCancellationBadge": "คืนเงิน · ยกเลิก",
+      "shippingBadge": "สูญหาย · เสียหาย",
+      "warrantyCheckBadge": "ตรวจสอบสถานะ",
+      "warrantyPolicy": "การรับประกันข้อบกพร่องจากการผลิต",
+      "afterSales": "คำสั่งซื้อและบริการหลังการขาย",
+      "shipping": "การจัดส่งและติดตาม",
+      "warranty": "การรับประกันและการยื่นคำขอ",
+      "warrantyCheck": "ตรวจสอบสถานะการรับประกัน",
+      "refundCancellation": "คืนเงินและการยกเลิก",
+      "returnsAndRefunds": "การคืนสินค้าและคืนเงิน",
+      "deliveryDelayTitle": "การจัดส่งล่าช้าหรือไม่มีการอัปเดตการติดตาม",
+      "deliveryDelayContact": "ติดต่อฝ่ายสนับสนุนลูกค้า",
+      "deliveryDelayDescription": "ข้อมูลติดตามอาจหยุดชั่วคราวระหว่างขนส่งระหว่างประเทศ ผ่านศุลกากร หรือส่งต่อระหว่างผู้ให้บริการ หากไม่มีการอัปเดตเกิน 7 วัน โปรดติดต่อฝ่ายสนับสนุนพร้อมหมายเลขคำสั่งซื้อและหมายเลขติดตาม",
+      "deliveryIssuesDescription": "ขั้นตอนเมื่อพัสดุล่าช้า สูญหาย เสียหาย หรือสินค้าไม่ครบ"
     }
   },
   "toolsNavigation": {
@@ -1774,8 +1791,5 @@
       "previousPhoto": "ภาพก่อนหน้า",
       "nextPhoto": "ภาพถัดไป"
     }
-  },
-  "resourcesDownloads": {
-    "navLabel": "ดาวน์โหลด"
   }
 }

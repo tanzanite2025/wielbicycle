@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "Preguntas frecuentes",
     "payment": "Pago",
-    "shipping": "Envío",
-    "afterSales": "Servicio posventa",
-    "warranty": "Garantía",
-    "warrantyCheck": "Consultar garantía",
     "productFeedback": "Opiniones sobre productos",
     "spokeCalculator": "Calculadora de radios",
-    "testReport": "Informes de pruebas"
+    "testReport": "Informes de pruebas",
+    "warrantyBadge": "Solicitar garantía",
+    "shippingOverview": "Opciones de entrega y seguimiento",
+    "submitWarranty": "Enviar una solicitud de garantía",
+    "delivery-issues": "Envío perdido, dañado o incompleto",
+    "afterSalesBadge": "Reembolso · devolución",
+    "accidentalDamage": "Daños accidentales y reemplazo por accidente",
+    "refundCancellationBadge": "Reembolso · cancelación",
+    "shippingBadge": "Perdido · dañado",
+    "warrantyCheckBadge": "Consultar estado",
+    "warrantyPolicy": "Garantía por defectos de fabricación",
+    "afterSales": "Pedidos y posventa",
+    "shipping": "Envío y entrega",
+    "warranty": "Garantía y solicitudes",
+    "warrantyCheck": "Consultar estado de garantía",
+    "refundCancellation": "Reembolsos y cancelaciones",
+    "returnsAndRefunds": "Devoluciones y reembolsos",
+    "deliveryDelayTitle": "Entrega retrasada o seguimiento sin actualizar",
+    "deliveryDelayContact": "Contactar con soporte",
+    "deliveryDelayDescription": "El seguimiento puede detenerse durante el transporte internacional, el despacho de aduanas o el traspaso entre transportistas. Si no hay novedades durante más de 7 días, contacta con soporte con el número de pedido y seguimiento.",
+    "deliveryIssuesDescription": "Pasos para retrasos, paquetes perdidos o dañados y artículos faltantes."
   }
 }

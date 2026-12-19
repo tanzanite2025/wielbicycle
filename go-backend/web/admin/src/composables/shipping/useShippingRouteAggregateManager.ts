@@ -40,9 +40,9 @@ export const useShippingRouteAggregateManager = (options: Record<string, any> = 
       ...defaultShippingRouteAggregateForm(),
       ...aggregate,
       countries: String(aggregate?.countries || '[]'),
-      published_carrier_services: Array.isArray(aggregate?.carrier_services) ? aggregate.carrier_services.filter((item: any) => item.fpx_channel_id || item.yanwen_published_channel_id) : [],
+      published_carrier_services: Array.isArray(aggregate?.carrier_services) ? aggregate.carrier_services.filter((item: any) => item.fpx_channel_id) : [],
       carrier_service_ids: Array.isArray(aggregate?.carrier_services)
-        ? aggregate.carrier_services.filter((item: any) => !item.fpx_channel_id && !item.yanwen_published_channel_id).map((service: any) => String(service.id))
+        ? aggregate.carrier_services.filter((item: any) => !item.fpx_channel_id).map((service: any) => String(service.id))
         : normalizeIDs(aggregate?.carrier_service_ids),
       enabled: aggregate?.enabled !== false,
       sort_order: Number(aggregate?.sort_order || 0),
@@ -71,7 +71,7 @@ export const useShippingRouteAggregateManager = (options: Record<string, any> = 
         carrier_service_ids: routeAggregateForm.carrier_service_ids.map((id) => Number(id)),
         published_carrier_services: routeAggregateForm.published_carrier_services.map((service: any) => ({
           carrier_id: Number(service.carrier_id), fpx_channel_id: service.fpx_channel_id || null,
-          yanwen_published_channel_id: service.yanwen_published_channel_id || null, provider_code: service.provider_code,
+          provider_code: service.provider_code,
         })),
       }
       if (routeAggregateDialogMode.value === 'create') {

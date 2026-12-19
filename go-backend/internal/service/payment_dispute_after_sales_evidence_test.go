@@ -25,7 +25,7 @@ func TestDisputeEvidenceUsesOrderPolicySnapshotAndRefundFacts(t *testing.T) {
 		PolicyVersion:   "sha256:historical-v1",
 		PolicyHash:      "historical-v1",
 		PolicyJSON:      `{"title":"Historical refund policy"}`,
-		PolicyURL:       "/policies/refund-cancellation",
+		PolicyURL:       "/support/refund-cancellation",
 		DisclosedAt:     disclosedAt,
 		ConsentedAt:     &consentedAt,
 		Source:          "checkout_test",

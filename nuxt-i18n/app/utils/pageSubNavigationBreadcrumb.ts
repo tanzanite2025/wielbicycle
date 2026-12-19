@@ -1,7 +1,7 @@
 import type { PageSubNavigationEntry, PageSubNavigationTab } from './pageSubNavigationData.js'
 import { normalizePrimaryMegaNavPath } from './primaryMegaNav.js'
 
-const routePathFromTo = (to: string) => to.split('?')[0] || '/'
+const routePathFromTo = (to: string) => to.split(/[?#]/)[0] || '/'
 
 const pageSubNavigationChildPath = (basePath: string, tabId: string) => {
   const normalizedBasePath = routePathFromTo(basePath).replace(/\/+$/, '') || '/'

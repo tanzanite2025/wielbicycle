@@ -64,7 +64,6 @@
       :carriers="carriers"
       :carrier-services="carrierServices"
       :fpx-channels="fpxChannels"
-      :yanwen-published-channels="yanwenPublishedChannels"
       :tracking-providers="trackingProviders"
       :template-mode="templateDialogMode"
       :template-form="templateForm"
@@ -183,7 +182,6 @@ const {
   carriers,
   carrierServices,
   fpxChannels,
-  yanwenPublishedChannels,
   trackingProviders,
   trackingCarrierMappings,
   trackingShipmentsCount,

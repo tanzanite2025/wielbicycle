@@ -10,8 +10,8 @@ const projectRoot = fileURLToPath(new URL('.', import.meta.url))
 const sharedPortConfigurationPath = resolve(projectRoot, '../../../nuxt-i18n/config/local-development-port-configuration.json')
 // Standalone admin image builds do not include the repository-root port file.
 const localDevelopmentPortConfiguration = existsSync(sharedPortConfigurationPath)
-  ? JSON.parse(readFileSync(sharedPortConfigurationPath, 'utf8')) as { admin: number; api: number }
-  : { admin: 23442, api: 23441 }
+  ? JSON.parse(readFileSync(sharedPortConfigurationPath, 'utf8')) as { admin: number; api: number; storefront: number }
+  : { admin: 23442, api: 23441, storefront: 23440 }
 const adminPort = Number(process.env.VITE_PORT || localDevelopmentPortConfiguration.admin)
 const apiOrigin = process.env.VITE_API_ORIGIN || `http://localhost:${localDevelopmentPortConfiguration.api}`
 
@@ -84,6 +84,10 @@ export default defineConfig({
       '/uploads': {
         target: apiOrigin,
         changeOrigin: true
+      },
+      '/member-avatar-presets': {
+        target: process.env.VITE_STOREFRONT_ORIGIN || `http://127.0.0.1:${localDevelopmentPortConfiguration.storefront}`,
+        changeOrigin: true,
       }
     }
   },

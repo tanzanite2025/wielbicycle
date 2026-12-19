@@ -29,7 +29,9 @@ const (
 	googleMerchantOAuthTokenEndpoint         = "https://oauth2.googleapis.com/token"
 	googleMerchantUserInfoEndpoint           = "https://openidconnect.googleapis.com/v1/userinfo"
 	googleMerchantProductsEndpoint           = "https://merchantapi.googleapis.com/products/v1"
+	googleMerchantDataSourcesEndpoint        = "https://merchantapi.googleapis.com/datasources/v1"
 	googleMerchantContentScope               = "https://www.googleapis.com/auth/content"
+	googleMerchantDataSourceSettingsCacheTTL = 3 * time.Minute
 )
 
 var (
@@ -121,6 +123,17 @@ type GoogleMerchantRemoteProduct struct {
 type GoogleMerchantRemoteProductPage struct {
 	Products      []GoogleMerchantRemoteProduct `json:"products"`
 	NextPageToken string                        `json:"next_page_token,omitempty"`
+}
+
+type googleMerchantDataSourceSettings struct {
+	Countries       map[string]struct{}
+	FeedLabel       string
+	ContentLanguage string
+}
+
+type googleMerchantDataSourceSettingsCacheEntry struct {
+	Settings  googleMerchantDataSourceSettings
+	ExpiresAt time.Time
 }
 
 type googleMerchantAPIPrice struct {
@@ -473,6 +486,10 @@ func (s *GoogleMerchantService) ListRemoteProducts(ctx context.Context, pageSize
 	if err != nil || accountID == "" {
 		return nil, fmt.Errorf("%w: merchant account id is required", ErrGoogleMerchantConnectionInvalid)
 	}
+	dataSourceID, err := normalizeGoogleMerchantID(connection.DataSourceID, "data source")
+	if err != nil || dataSourceID == "" {
+		return nil, fmt.Errorf("%w: data source id is required", ErrGoogleMerchantConnectionInvalid)
+	}
 	if connection.Status != "connected" || connection.RefreshTokenEncrypted == "" {
 		return nil, ErrGoogleMerchantConnectionNotFound
 	}
@@ -491,7 +508,163 @@ func (s *GoogleMerchantService) ListRemoteProducts(ctx context.Context, pageSize
 	if err != nil {
 		return nil, err
 	}
-	return fetchGoogleMerchantProductsWithClient(ctx, s.outboundHTTPClient(), accessToken, accountID, pageSize, pageToken)
+	page, err := fetchGoogleMerchantProductsWithClient(ctx, s.outboundHTTPClient(), accessToken, accountID, pageSize, pageToken)
+	if err != nil {
+		return nil, err
+	}
+	dataSourceName := fmt.Sprintf("accounts/%s/dataSources/%s", accountID, dataSourceID)
+	return filterGoogleMerchantProductsByDataSource(page, dataSourceName), nil
+}
+
+func (s *GoogleMerchantService) loadGoogleMerchantDataSourceSettings(
+	ctx context.Context,
+	accessToken string,
+	accountID string,
+	dataSourceID string,
+) (googleMerchantDataSourceSettings, error) {
+	cacheKey := accountID + "/" + dataSourceID
+	s.dataSourceSettingsMu.Lock()
+	defer s.dataSourceSettingsMu.Unlock()
+	now := time.Now().UTC()
+	for expiredKey, cached := range s.dataSourceSettingsCache {
+		if !now.Before(cached.ExpiresAt) {
+			delete(s.dataSourceSettingsCache, expiredKey)
+		}
+	}
+
+	if cached, exists := s.dataSourceSettingsCache[cacheKey]; exists && now.Before(cached.ExpiresAt) {
+		return cached.Settings, nil
+	}
+
+	settings, err := fetchGoogleMerchantDataSourceSettingsWithClient(
+		ctx,
+		s.outboundHTTPClient(),
+		accessToken,
+		accountID,
+		dataSourceID,
+	)
+	if err != nil {
+		return googleMerchantDataSourceSettings{}, err
+	}
+	if s.dataSourceSettingsCache == nil {
+		s.dataSourceSettingsCache = make(map[string]googleMerchantDataSourceSettingsCacheEntry)
+	}
+	s.dataSourceSettingsCache[cacheKey] = googleMerchantDataSourceSettingsCacheEntry{
+		Settings:  settings,
+		ExpiresAt: now.Add(googleMerchantDataSourceSettingsCacheTTL),
+	}
+	return settings, nil
+}
+
+func fetchGoogleMerchantDataSourceSettingsWithClient(
+	ctx context.Context,
+	client *resilience.HTTPClient,
+	accessToken string,
+	accountID string,
+	dataSourceID string,
+) (googleMerchantDataSourceSettings, error) {
+	endpoint := fmt.Sprintf(
+		"%s/accounts/%s/dataSources/%s",
+		googleMerchantDataSourcesEndpoint,
+		url.PathEscape(accountID),
+		url.PathEscape(dataSourceID),
+	)
+	resp, err := client.Do(ctx, func() (*http.Request, error) {
+		request, requestErr := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
+		if requestErr != nil {
+			return nil, fmt.Errorf("%w: create data source request", ErrGoogleMerchantRemoteAPI)
+		}
+		request.Header.Set("Authorization", "Bearer "+accessToken)
+		return request, nil
+	})
+	if err != nil && (resp == nil || resp.Body == nil) {
+		return googleMerchantDataSourceSettings{}, fmt.Errorf("%w: %v", ErrGoogleMerchantRemoteAPI, err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 || err != nil {
+		var apiResponse struct {
+			Error struct {
+				Message string `json:"message"`
+			} `json:"error"`
+		}
+		_ = json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&apiResponse)
+		message := strings.TrimSpace(apiResponse.Error.Message)
+		if message == "" {
+			message = "Google Merchant rejected the data source request"
+		}
+		if err != nil {
+			message = fmt.Sprintf("%s: %v", message, err)
+		}
+		return googleMerchantDataSourceSettings{}, fmt.Errorf("%w: %s", ErrGoogleMerchantRemoteAPI, message)
+	}
+
+	var apiDataSource struct {
+		PrimaryProductDataSource *struct {
+			Countries       []string `json:"countries"`
+			FeedLabel       string   `json:"feedLabel"`
+			ContentLanguage string   `json:"contentLanguage"`
+		} `json:"primaryProductDataSource"`
+	}
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&apiDataSource); err != nil {
+		return googleMerchantDataSourceSettings{}, fmt.Errorf("%w: invalid data source response", ErrGoogleMerchantRemoteAPI)
+	}
+	if apiDataSource.PrimaryProductDataSource == nil {
+		return googleMerchantDataSourceSettings{}, fmt.Errorf("%w: selected data source is not a primary product data source", ErrGoogleMerchantConnectionInvalid)
+	}
+
+	countries := make(map[string]struct{}, len(apiDataSource.PrimaryProductDataSource.Countries))
+	for _, country := range apiDataSource.PrimaryProductDataSource.Countries {
+		countries[strings.ToUpper(strings.TrimSpace(country))] = struct{}{}
+	}
+	return googleMerchantDataSourceSettings{
+		Countries:       countries,
+		FeedLabel:       strings.ToUpper(strings.TrimSpace(apiDataSource.PrimaryProductDataSource.FeedLabel)),
+		ContentLanguage: strings.ToLower(strings.TrimSpace(apiDataSource.PrimaryProductDataSource.ContentLanguage)),
+	}, nil
+}
+
+func validateGoogleMerchantOfferDataSourceSettings(
+	offer *merchant.GoogleMerchantOffer,
+	settings googleMerchantDataSourceSettings,
+) error {
+	if offer == nil {
+		return fmt.Errorf("%w: offer source is unavailable", ErrGoogleMerchantOfferInvalid)
+	}
+	if len(settings.Countries) > 0 {
+		if _, supported := settings.Countries[strings.ToUpper(strings.TrimSpace(offer.TargetCountry))]; !supported {
+			return fmt.Errorf("%w: target country %s is not configured on the selected Merchant data source", ErrGoogleMerchantConnectionInvalid, offer.TargetCountry)
+		}
+	}
+	if (settings.FeedLabel == "") != (settings.ContentLanguage == "") {
+		return fmt.Errorf("%w: selected Merchant data source has an incomplete feed label and content language", ErrGoogleMerchantConnectionInvalid)
+	}
+	if settings.FeedLabel != "" && settings.FeedLabel != strings.ToUpper(offer.FeedLabel) {
+		return fmt.Errorf("%w: feed label %s does not match the selected Merchant data source", ErrGoogleMerchantConnectionInvalid, offer.FeedLabel)
+	}
+	if settings.ContentLanguage != "" && settings.ContentLanguage != strings.ToLower(offer.ContentLanguage) {
+		return fmt.Errorf("%w: content language %s does not match the selected Merchant data source", ErrGoogleMerchantConnectionInvalid, offer.ContentLanguage)
+	}
+	return nil
+}
+
+func filterGoogleMerchantProductsByDataSource(
+	page *GoogleMerchantRemoteProductPage,
+	dataSourceName string,
+) *GoogleMerchantRemoteProductPage {
+	if page == nil {
+		return &GoogleMerchantRemoteProductPage{Products: []GoogleMerchantRemoteProduct{}}
+	}
+	filteredPage := &GoogleMerchantRemoteProductPage{
+		Products:      make([]GoogleMerchantRemoteProduct, 0, len(page.Products)),
+		NextPageToken: page.NextPageToken,
+	}
+	for _, product := range page.Products {
+		if product.DataSource == dataSourceName {
+			filteredPage.Products = append(filteredPage.Products, product)
+		}
+	}
+	return filteredPage
 }
 
 func (s *GoogleMerchantService) connectionView(connection *merchant.GoogleMerchantConnection) *GoogleMerchantConnectionView {

@@ -265,7 +265,7 @@ func TestSettingsConfigurationBackupProductionRoutesEnforceReadAndEditPermission
 	}
 }
 
-// Only compiled into the Go test binary. Its synthetic profile and SQLite data
+// Only compiled into the Go test binary. Its synthetic site and SQLite data
 // never enter the application server or connect to a real storefront database.
 func TestServeLoopbackOnlySyntheticSettingsConfigurationBackupBrowserFixture(t *testing.T) {
 	port := os.Getenv("SETTINGS_CONFIGURATION_BACKUP_BROWSER_FIXTURE_PORT")
@@ -278,7 +278,6 @@ func TestServeLoopbackOnlySyntheticSettingsConfigurationBackupBrowserFixture(t *
 		{Key: "site_name", Value: "Local verification storefront", Group: "site", Locale: "en"},
 		{Key: "contact_email", Value: "support@example.test", Group: "site", Locale: "global"},
 		{Key: "instagram", Value: "https://www.instagram.com/example", Group: "social", Locale: "global"},
-		{Key: "title", Value: "本地测试网站介绍", Group: "website_profile", Locale: "zh-CN"},
 		{Key: "smtp_password", Value: "synthetic-excluded-value", Group: "email", Locale: "global"},
 	}).Error)
 	listener, err := (&net.ListenConfig{}).Listen(context.Background(), "tcp", net.JoinHostPort("127.0.0.1", port))

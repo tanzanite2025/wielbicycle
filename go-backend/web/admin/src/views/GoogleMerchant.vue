@@ -10,43 +10,109 @@
  <RefreshCw :class="['size-4', loading ? 'animate-spin': '']" />
           刷新
         </Button>
-        <Button v-if="canEdit" @click="openCreate">
-          <Plus class="size-4" />
-          配置同步商品
-        </Button>
       </template>
     </AdminPageHeader>
 
-    <section class="rounded-2xl border bg-muted/20 p-4">
+    <section class="rounded-2xl border bg-gradient-to-br from-primary/[0.08] via-background to-background p-5">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Google Merchant Center</p>
+          <h2 class="mt-1 text-lg font-black">用 4 步完成商品渠道接入</h2>
+          <p class="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
+            从 Merchant Center 账号准备到商品提交，每一步都有对应入口。授权后会返回本页继续操作。
+          </p>
+        </div>
+        <AdminStatusBadge :tone="currentSetupStep > 4 ? 'green' : 'blue'">
+          {{ currentSetupStep > 4 ? '首个商品已提交' : `第 ${currentSetupStep} 步 / 共 4 步` }}
+        </AdminStatusBadge>
+      </div>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div
+          v-for="step in merchantSetupSteps"
+          :key="step.number"
+          class="rounded-xl border p-3"
+          :class="step.completed ? 'border-emerald-500/30 bg-emerald-500/[0.04]' : step.current ? 'border-primary/40 bg-primary/[0.04]' : 'bg-background/70'"
+        >
+          <div class="flex items-center gap-2">
+            <CircleCheck v-if="step.completed" class="size-4 shrink-0 text-emerald-600" />
+            <span v-else class="flex size-5 shrink-0 items-center justify-center rounded-full border text-[14px] font-bold text-muted-foreground">{{ step.number }}</span>
+            <p class="text-sm font-bold">{{ step.title }}</p>
+          </div>
+          <p class="mt-2 text-[14px] leading-5 text-muted-foreground">{{ step.description }}</p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-background/80 p-3">
+        <p class="text-[14px] leading-5 text-muted-foreground">{{ setupActionDescription }}</p>
+        <div class="flex flex-wrap gap-2">
+          <Button variant="outline" as-child>
+            <a :href="GOOGLE_MERCHANT_CENTER_URL" target="_blank" rel="noopener noreferrer">
+              <ExternalLink class="size-4" />
+              打开 Google Merchant Center
+            </a>
+          </Button>
+          <Button v-if="currentSetupStep === 1" variant="default" as-child>
+            <a href="#google-merchant-connection">回来填写账号信息</a>
+          </Button>
+          <Button
+            v-if="currentSetupStep === 2"
+            variant="default"
+            as-child
+          >
+            <a href="#google-merchant-connection">填写账号与数据源</a>
+          </Button>
+          <Button
+            v-else-if="currentSetupStep === 3 && canEdit"
+            :disabled="oauthStarting || !connection.oauth_configured || !connection.token_encryption_configured"
+            @click="connectGoogle"
+          >
+            <Link2 class="size-4" />
+            {{ oauthStarting ? '正在跳转' : '授权并连接 Google' }}
+          </Button>
+          <Button
+            v-else-if="currentSetupStep === 4 && canEdit && offers.length === 0"
+            @click="openCreate"
+          >
+            <Plus class="size-4" />
+            选择第一个商品
+          </Button>
+          <Button v-else-if="currentSetupStep === 4" variant="default" as-child>
+            <a href="#google-merchant-offers">查看商品配置</a>
+          </Button>
+        </div>
+      </div>
+    </section>
+
+    <section id="google-merchant-connection" class="scroll-mt-4 rounded-2xl border bg-muted/20 p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Channel Connection</p>
-          <h2 class="mt-1 text-sm font-black">Google 账号与 API 连接</h2>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">账号与店铺配置</p>
+          <h2 class="mt-1 text-sm font-black">连接账号并配置商品数据源</h2>
           <p class="mt-1 max-w-3xl text-[14px] leading-5 text-muted-foreground">
-            账号连接和 Merchant 配置只属于这个渠道页面，不会写入站内商品。
+            Merchant Account ID 和 Data Source ID 可在 Merchant Center 的账号信息及数据源详情中查看。提交前会核对数据源明确设置的国家范围、Feed label 和语言。
           </p>
         </div>
         <AdminStatusBadge :tone="connectionTone">{{ connectionLabel }}</AdminStatusBadge>
       </div>
 
-      <div class="mt-4 grid gap-3 md:grid-cols-5">
+      <div class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Google 账号</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">已授权账号</p>
  <p class="mt-2 truncate text-sm font-bold">{{ connection.google_account_email || '尚未绑定'}}</p>
         </div>
-        <AdminFormField label="Merchant Account ID">
+        <AdminFormField label="Merchant Account ID" description="在 Merchant Center 账号信息中查看。">
           <Input v-model="connectionForm.merchant_account_id" placeholder="例如 123456789" />
         </AdminFormField>
-        <AdminFormField label="Data Source ID">
+        <AdminFormField label="Data Source ID" description="请使用已配置国家、Feed label 和语言的商品主数据源。">
           <Input v-model="connectionForm.data_source_id" placeholder="例如 987654321" />
         </AdminFormField>
-        <AdminFormField label="Storefront Base URL">
+        <AdminFormField label="店铺网址 Storefront Base URL" description="填写顾客可以公开访问的店铺主页网址。">
           <Input v-model="connectionForm.storefront_base_url" placeholder="https://store.example.com" />
         </AdminFormField>
-        <div class="flex items-end justify-end gap-2">
+        <div class="flex flex-wrap items-end gap-2">
           <Button
             v-if="canEdit"
-            variant="outline"
             :disabled="connectionSaving"
             @click="saveConnection"
           >
@@ -54,12 +120,13 @@
             {{ connectionSaving ? '保存中' : '保存配置' }}
           </Button>
           <Button
-            v-if="canEdit"
+            v-if="canEdit && connection.connected"
+            variant="outline"
             :disabled="oauthStarting || !connection.oauth_configured || !connection.token_encryption_configured"
             @click="connectGoogle"
           >
             <Link2 class="size-4" />
-            {{ connection.connected ? '重新连接' : '连接 Google' }}
+            {{ oauthStarting ? '正在跳转' : '重新授权' }}
           </Button>
           <Button
             v-if="canEdit && connection.connected"
@@ -79,31 +146,42 @@
         {{ connection.last_error }}
       </p>
       <p v-if="!connection.oauth_configured || !connection.token_encryption_configured" class="mt-3 text-[14px] text-amber-700 dark:text-amber-200">
-        服务端尚未完成 Google Merchant OAuth 配置，连接按钮暂不可用。
+        服务端尚未完成 Google OAuth 配置，授权入口暂不可用。请联系管理员完成服务端配置后再连接。
       </p>
       <p v-else-if="connection.connected" class="mt-3 text-[14px] text-muted-foreground">
         Merchant Account: {{ connection.merchant_account_id || '未配置' }} · Data Source: {{ connection.data_source_id || '未配置' }} · Storefront: {{ connection.storefront_base_url || '未配置' }}
       </p>
+      <p v-else class="mt-3 text-[14px] text-muted-foreground">
+        保存店铺信息后，点击上方“授权并连接 Google”，选择有权访问该 Merchant Center 账号的 Google 账号。
+      </p>
     </section>
 
-    <section class="border-y bg-muted/10 py-4">
+    <section class="rounded-2xl border bg-muted/10 p-4">
       <div class="flex flex-wrap items-center justify-between gap-3 px-1">
         <div>
-          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Remote Catalog</p>
-          <h2 class="mt-1 text-sm font-black">Google Merchant 已处理商品</h2>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Google 商品目录</p>
+          <h2 class="mt-1 text-sm font-black">Merchant Center 已接收的商品</h2>
         </div>
-        <Button
-          variant="outline"
-          :disabled="remoteLoading || !connection.connected || !connection.merchant_account_id"
-          @click="refreshRemoteProducts"
-        >
- <RefreshCw :class="['size-4', remoteLoading ? 'animate-spin': '']" />
-          刷新 Google 商品
-        </Button>
+        <div class="flex flex-wrap gap-2">
+          <Button variant="outline" as-child>
+            <a :href="GOOGLE_MERCHANT_CENTER_URL" target="_blank" rel="noopener noreferrer">
+              <ExternalLink class="size-4" />
+              在 Merchant Center 查看
+            </a>
+          </Button>
+          <Button
+            variant="outline"
+            :disabled="remoteLoading || !connection.connected || !connection.merchant_account_id || !connection.data_source_id"
+            @click="refreshRemoteProducts"
+          >
+            <RefreshCw :class="['size-4', remoteLoading ? 'animate-spin': '']" />
+            刷新商品状态
+          </Button>
+        </div>
       </div>
     </section>
 
-    <AdminTablePanel v-if="connection.connected && connection.merchant_account_id" :loading="remoteLoading" :batch-visible="false">
+    <AdminTablePanel v-if="connection.connected && connection.merchant_account_id && connection.data_source_id" :loading="remoteLoading" :batch-visible="false">
       <Table class="min-w-[980px]">
         <TableHeader>
           <TableRow>
@@ -148,7 +226,48 @@
               <span>{{ formatRemotePrice(remoteProduct.product_attributes?.price) }}</span>
             </TableCell>
             <TableCell><AdminStatusBadge :tone="remoteAvailabilityTone(remoteProduct.product_attributes?.availability)">{{ remoteAvailabilityLabel(remoteProduct.product_attributes?.availability) }}</AdminStatusBadge></TableCell>
-            <TableCell><AdminStatusBadge :tone="remoteStatusTone(remoteProduct)">{{ remoteStatusLabel(remoteProduct) }}</AdminStatusBadge></TableCell>
+            <TableCell>
+              <div class="space-y-1.5">
+                <AdminStatusBadge :tone="remoteStatusTone(remoteProduct)">{{ remoteStatusLabel(remoteProduct) }}</AdminStatusBadge>
+                <details v-if="hasRemoteProductDiagnostics(remoteProduct)" class="max-w-80 text-[14px]">
+                  <summary class="cursor-pointer text-primary">查看审核详情</summary>
+                  <ul class="mt-2 space-y-2 rounded-lg border bg-background p-3">
+                    <li
+                      v-for="(destination, destinationIndex) in remoteProduct.product_status?.destination_statuses || []"
+                      :key="`${destination.reporting_context || 'destination'}-${destinationIndex}`"
+                      class="space-y-1"
+                    >
+                      <p v-if="destination.reporting_context" class="font-semibold">{{ destination.reporting_context }}</p>
+                      <p v-if="destination.approved_countries?.length" class="text-muted-foreground">已批准国家：{{ destination.approved_countries.join(', ') }}</p>
+                      <p v-if="destination.pending_countries?.length" class="text-muted-foreground">等待审核国家：{{ destination.pending_countries.join(', ') }}</p>
+                      <p v-if="destination.disapproved_countries?.length" class="text-muted-foreground">未通过国家：{{ destination.disapproved_countries.join(', ') }}</p>
+                    </li>
+                    <li
+                      v-for="(issue, issueIndex) in remoteProduct.product_status?.item_level_issues || []"
+                      :key="`${issue.code || 'issue'}-${issueIndex}`"
+                      class="space-y-1"
+                    >
+                      <p class="font-semibold">{{ issue.description || issue.code || 'Google 返回商品问题' }}</p>
+                      <p v-if="issue.severity || issue.attribute" class="text-muted-foreground">
+                        {{ [issue.severity, issue.attribute].filter(Boolean).join(' · ') }}
+                      </p>
+                      <p v-if="issue.detail" class="text-muted-foreground">{{ issue.detail }}</p>
+                      <p v-if="issue.resolution" class="text-muted-foreground">处理建议：{{ issue.resolution }}</p>
+                      <p v-if="issue.applicable_countries?.length" class="text-muted-foreground">涉及国家：{{ issue.applicable_countries.join(', ') }}</p>
+                      <a
+                        v-if="issue.documentation"
+                        :href="issue.documentation"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 text-primary hover:underline"
+                      >
+                        Google 说明 <ExternalLink class="size-3" />
+                      </a>
+                    </li>
+                  </ul>
+                </details>
+              </div>
+            </TableCell>
  <TableCell class="font-mono text-[14px]">{{ remoteProduct.content_language || '-'}} / {{ remoteProduct.feed_label || '-'}}</TableCell>
           </TableRow>
         </TableBody>
@@ -162,27 +281,47 @@
     </AdminTablePanel>
 
     <section v-else class="border-y py-5 text-center text-[14px] text-muted-foreground">
-      连接 Google 账号并填写 Merchant Account ID 后，可在这里查看 Google 已处理商品。
+      连接 Google 账号并填写 Merchant Account ID 和 Data Source ID 后，可在这里查看该数据源的商品。
     </section>
 
-    <AdminTablePanel :loading="loading" :batch-visible="false">
-      <Table class="min-w-[1080px]">
-        <TableHeader>
-          <TableRow>
-            <TableHead>站内商品</TableHead>
-            <TableHead>SKU</TableHead>
-            <TableHead>目标市场</TableHead>
-            <TableHead>Offer ID</TableHead>
-            <TableHead>状态</TableHead>
-            <TableHead>最近校验</TableHead>
-            <TableHead class="w-64 text-right">操作</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableEmpty v-if="offers.length === 0" :colspan="7">
-            <div class="py-8 text-center text-[14px] text-muted-foreground">还没有选择要同步的 SKU</div>
-          </TableEmpty>
-          <TableRow v-for="offer in offers" :key="offer.id">
+    <section id="google-merchant-offers" class="scroll-mt-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">站内同步配置</p>
+          <h2 class="mt-1 text-sm font-black">选择要提交到 Google 的商品</h2>
+          <p class="mt-1 text-[14px] text-muted-foreground">本地校验检查商品资料；提交成功后，Google 还会继续处理并返回审核状态。</p>
+        </div>
+        <Button v-if="canEdit" @click="openCreate">
+          <Plus class="size-4" />
+          新增同步商品
+        </Button>
+      </div>
+
+      <AdminTablePanel :loading="loading" :batch-visible="false">
+        <Table class="min-w-[1080px]">
+          <TableHeader>
+            <TableRow>
+              <TableHead>站内商品</TableHead>
+              <TableHead>SKU</TableHead>
+              <TableHead>目标市场</TableHead>
+              <TableHead>Offer ID</TableHead>
+              <TableHead>状态</TableHead>
+              <TableHead>最近校验</TableHead>
+              <TableHead class="w-64 text-right">操作</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableEmpty v-if="offers.length === 0" :colspan="7">
+              <div class="flex flex-col items-center gap-2 py-8 text-center">
+                <p class="text-sm font-bold text-foreground">还没有配置同步商品</p>
+                <p class="max-w-md text-[14px] leading-5 text-muted-foreground">先选择一个在售 SKU，补齐 Google 要求的商品资料，再校验并提交。</p>
+                <Button v-if="canEdit" class="mt-1" @click="openCreate">
+                  <Plus class="size-4" />
+                  选择第一个商品
+                </Button>
+              </div>
+            </TableEmpty>
+            <TableRow v-for="offer in offers" :key="offer.id">
             <TableCell class="font-bold">{{ offer.product?.name || `商品 #${offer.product_id}` }}</TableCell>
             <TableCell class="font-mono text-[14px]">{{ offer.variant?.sku || `SKU #${offer.variant_id}` }}</TableCell>
  <TableCell class="font-mono text-[14px]">{{ offer.target_country || '-'}} / {{ offer.currency_code || '-'}}</TableCell>
@@ -235,10 +374,11 @@
                 </Button>
               </div>
             </TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
-    </AdminTablePanel>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </AdminTablePanel>
+    </section>
 
     <Dialog :open="dialogOpen" @update:open="dialogOpen = $event">
       <DialogContent size="lg">
@@ -268,12 +408,12 @@
                 <option value="new">全新</option><option value="used">二手</option><option value="refurbished">翻新</option>
               </select>
             </AdminFormField>
-            <AdminFormField label="目标国家" required><Input v-model="form.target_country" maxlength="2" placeholder="US" /></AdminFormField>
-            <AdminFormField label="内容语言" required><Input v-model="form.content_language" maxlength="2" placeholder="en" /></AdminFormField>
+            <AdminFormField label="目标国家" required description="如果数据源设置了国家范围，此处必须在范围内。Merchant API 通过数据源设置投放国家，不单独发送 targetCountry 字段。"><Input v-model="form.target_country" maxlength="2" placeholder="US" /></AdminFormField>
+            <AdminFormField label="内容语言" required description="如果数据源已固定语言，这里必须与数据源的语言一致。"><Input v-model="form.content_language" maxlength="2" placeholder="en" /></AdminFormField>
             <AdminFormField label="结算币种" required><Input v-model="form.currency_code" maxlength="3" placeholder="USD" /></AdminFormField>
-            <AdminFormField label="Feed label"><Input v-model="form.feed_label" maxlength="20" placeholder="留空使用目标国家，如 US" /></AdminFormField>
-            <AdminFormField label="GTIN"><Input v-model="form.gtin" placeholder="可选" /></AdminFormField>
-            <AdminFormField label="MPN"><Input v-model="form.mpn" placeholder="可选" /></AdminFormField>
+            <AdminFormField label="Feed label" description="如果数据源已固定 Feed label，这里必须一致。"><Input v-model="form.feed_label" maxlength="20" placeholder="留空使用目标国家，如 US" /></AdminFormField>
+            <AdminFormField label="GTIN"><Input v-model="form.gtin" placeholder="留空使用 SKU 或商品的标准商品编号" /></AdminFormField>
+            <AdminFormField label="MPN"><Input v-model="form.mpn" placeholder="留空使用 SKU 或商品的制造商编号" /></AdminFormField>
             <AdminFormField label="商品标识状态" required>
               <select v-model="identifierValue" class="h-10 w-full rounded-md border bg-background px-3 text-sm">
                 <option value="">请选择</option><option value="true">有商品标识</option><option value="false">确实没有</option>
@@ -295,7 +435,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
-import { ChevronRight, Link2, Pencil, Plus, RefreshCw, Save, Trash2, Unlink2 } from '@lucide/vue'
+import { ChevronRight, CircleCheck, ExternalLink, Link2, Pencil, Plus, RefreshCw, Save, Trash2, Unlink2 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
@@ -313,6 +453,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { majorToMinor, minorToMajorDecimal } from '@/lib/marketingPresentation'
 
 type GoogleMerchantID = number
+
+const GOOGLE_MERCHANT_CENTER_URL = 'https://merchants.google.com/'
 
 interface GoogleMerchantVariant {
   id: GoogleMerchantID
@@ -379,8 +521,22 @@ interface RemoteProductPrice {
 }
 
 interface RemoteProductStatus {
-  item_level_issues?: unknown[]
-  destination_statuses?: Array<{ approved_countries?: unknown[] }>
+  item_level_issues?: Array<{
+    code?: string
+    severity?: string
+    resolution?: string
+    attribute?: string
+    description?: string
+    detail?: string
+    documentation?: string
+    applicable_countries?: string[]
+  }>
+  destination_statuses?: Array<{
+    reporting_context?: string
+    approved_countries?: string[]
+    pending_countries?: string[]
+    disapproved_countries?: string[]
+  }>
 }
 
 interface RemoteProduct {
@@ -464,6 +620,55 @@ const identifierValue = computed({
   set: (value: string) => { form.identifier_exists = value === '' ? null : value === 'true' }
 })
 const selectedProduct = computed(() => products.value.find((item) => item.id === Number(form.product_id)) || null)
+const hasCompletedProductSync = computed(() => offers.value.some((offer) => offer.sync_status === 'synced'))
+const currentSetupStep = computed(() => {
+  if (!connection.merchant_account_id) return 1
+  if (!connection.data_source_id || !connection.storefront_base_url) return 2
+  if (!connection.connected) return 3
+  if (!hasCompletedProductSync.value) return 4
+  return 5
+})
+const merchantSetupSteps = computed(() => [
+  {
+    number: 1,
+    title: '打开 Merchant Center',
+    description: '进入或创建账号，确认这是要连接的商家账号。',
+    completed: Boolean(connection.merchant_account_id),
+    current: currentSetupStep.value === 1
+  },
+  {
+    number: 2,
+    title: '保存店铺与数据源',
+    description: '填写 Merchant Account ID、Data Source ID 和店铺网址。',
+    completed: Boolean(connection.merchant_account_id && connection.data_source_id && connection.storefront_base_url),
+    current: currentSetupStep.value === 2
+  },
+  {
+    number: 3,
+    title: '授权 Google 账号',
+    description: '授权一个有权访问该 Merchant Center 的 Google 账号。',
+    completed: connection.connected,
+    current: currentSetupStep.value === 3
+  },
+  {
+    number: 4,
+    title: '校验并提交商品',
+    description: '选择 SKU、补齐渠道资料、校验后提交到 Google。',
+    completed: hasCompletedProductSync.value,
+    current: currentSetupStep.value === 4
+  }
+])
+const setupActionDescription = computed(() => {
+  if (currentSetupStep.value === 1) return '先进入 Merchant Center 确认账号信息；没有账号时可按 Google 页面提示创建。'
+  if (currentSetupStep.value === 2) return 'Merchant Account ID 已填写，继续补充数据源 ID 和店铺网址并保存配置。'
+  if (currentSetupStep.value === 3 && (!connection.oauth_configured || !connection.token_encryption_configured)) {
+    return 'Merchant Center 信息已保存。请联系管理员完成服务端 Google OAuth 配置，再授权账号。'
+  }
+  if (currentSetupStep.value === 3) return '店铺配置已保存，授权 Google 账号后即可开始配置 SKU。'
+  if (currentSetupStep.value === 4 && offers.value.length === 0) return '账号已连接，现在添加第一个 SKU。'
+  if (currentSetupStep.value === 4) return '商品配置已就绪，打开下方列表完成校验并提交。'
+  return '首个商品已提交，可在 Merchant Center 查看处理状态和商品问题。'
+})
 
 const emptyForm = (): GoogleMerchantOfferForm => ({
   id: null, product_id: 0, variant_id: 0, offer_id: '', title: '', description: '', brand: '',
@@ -498,7 +703,7 @@ const refresh = async () => {
     applyConnection(connectionPayload.connection || {})
     products.value = productPayload.products || []
     offers.value = offerPayload.offers || []
-    if (connection.connected && connection.merchant_account_id) {
+    if (connection.connected && connection.merchant_account_id && connection.data_source_id) {
       await refreshRemoteProducts()
     } else {
       remoteProducts.value = []
@@ -525,7 +730,7 @@ const reconcile = async () => {
   }
 }
 const refreshRemoteProducts = async ({ append = false, pageToken = '' } = {}) => {
-  if (!connection.connected || !connection.merchant_account_id) {
+  if (!connection.connected || !connection.merchant_account_id || !connection.data_source_id) {
     remoteProducts.value = []
     remoteNextPageToken.value = ''
     return
@@ -757,15 +962,26 @@ const remoteAvailabilityLabel = (availability?: string) => ({
   backorder: '补货中'
 })[normalizedAvailability(availability)] || availability || '-'
 const remoteAvailabilityTone = (availability?: string) => normalizedAvailability(availability) === 'in_stock' ? 'green' : 'gray'
+const hasRemoteProductDiagnostics = (product: RemoteProduct) => Boolean(
+  product.product_status?.item_level_issues?.length ||
+  product.product_status?.destination_statuses?.some((destination) => (
+    destination.approved_countries?.length ||
+    destination.pending_countries?.length ||
+    destination.disapproved_countries?.length
+  ))
+)
 const remoteStatusLabel = (product: RemoteProduct) => {
   if (product?.product_status?.item_level_issues?.length) return `问题 ${product.product_status.item_level_issues.length}`
   if (product?.archived) return '已归档'
+  if (product?.product_status?.destination_statuses?.some((item) => item.disapproved_countries?.length)) return '国家未通过'
+  if (product?.product_status?.destination_statuses?.some((item) => item.pending_countries?.length)) return '审核中'
   if (product?.product_status?.destination_statuses?.some((item) => item.approved_countries?.length)) return '已批准'
   return '处理中'
 }
 const remoteStatusTone = (product: RemoteProduct) => {
   if (product?.product_status?.item_level_issues?.length) return 'coral'
   if (product?.archived) return 'gray'
+  if (product?.product_status?.destination_statuses?.some((item) => item.disapproved_countries?.length)) return 'coral'
   if (product?.product_status?.destination_statuses?.some((item) => item.approved_countries?.length)) return 'green'
   return 'amber'
 }

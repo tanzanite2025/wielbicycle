@@ -14,7 +14,7 @@ type userCreateRequest struct {
 	Password  string `json:"password" binding:"required,min=6"`
 	FirstName string `json:"first_name"`
 	LastName  string `json:"last_name"`
-	Role      string `json:"role" binding:"required,oneof=user admin manager editor support viewer"`
+	Role      string `json:"role" binding:"required,oneof=admin manager editor support viewer"`
 	Locale    string `json:"locale"`
 	Status    string `json:"status" binding:"required,oneof=active inactive suspended"`
 }
@@ -25,7 +25,7 @@ type userUpdateRequest struct {
 	Password  string `json:"password" binding:"omitempty,min=6"`
 	FirstName string `json:"first_name"`
 	LastName  string `json:"last_name"`
-	Role      string `json:"role" binding:"omitempty,oneof=user admin manager editor support viewer"`
+	Role      string `json:"role" binding:"omitempty,oneof=admin manager editor support viewer"`
 	Locale    string `json:"locale"`
 	Status    string `json:"status" binding:"omitempty,oneof=active inactive suspended"`
 }
@@ -75,6 +75,8 @@ func respondUserServiceError(c *gin.Context, err error, fallback string) {
 		c.JSON(http.StatusForbidden, gin.H{"error": "Cannot modify your own status"})
 	case errors.Is(err, service.ErrSelfRoleChange):
 		c.JSON(http.StatusForbidden, gin.H{"error": "Cannot modify your own role"})
+	case errors.Is(err, service.ErrBackofficeRoleRequired):
+		c.JSON(http.StatusBadRequest, gin.H{"error": "A backoffice role is required"})
 	case errors.Is(err, service.ErrRoleForbidden):
 		c.JSON(http.StatusForbidden, gin.H{"error": "Insufficient privileges for requested role change"})
 	case errors.Is(err, service.ErrUnsupportedLocale):

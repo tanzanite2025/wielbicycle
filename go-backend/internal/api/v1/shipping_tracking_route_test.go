@@ -80,10 +80,10 @@ func TestShippingTrackingRoutesEnforceAuthenticationAndOwnership(t *testing.T) {
 			status: http.StatusOK,
 		},
 		{
-			name:   "admin tracking number lookup is allowed",
+			name:   "backoffice token cannot access storefront tracking number lookup",
 			path:   "/api/v1/shipping/track/TRACK-ROUTE-1",
 			token:  tokens["admin"],
-			status: http.StatusOK,
+			status: http.StatusUnauthorized,
 		},
 		{
 			name:   "wrong owner order tracking lookup is rejected",
@@ -98,10 +98,10 @@ func TestShippingTrackingRoutesEnforceAuthenticationAndOwnership(t *testing.T) {
 			status: http.StatusOK,
 		},
 		{
-			name:   "admin order tracking lookup is allowed",
+			name:   "backoffice token cannot access storefront order tracking lookup",
 			path:   "/api/v1/shipping/orders/1/tracking",
 			token:  tokens["admin"],
-			status: http.StatusOK,
+			status: http.StatusUnauthorized,
 		},
 	}
 
@@ -190,10 +190,10 @@ func newShippingTrackingRouteFixture(t *testing.T) (*gorm.DB, *shippingTrackingR
 	))
 
 	order := orderdomain.Order{
-		OrderNumber: "ORDER-TRACK-ROUTE",
-		UserID:      10,
+		OrderNumber:      "ORDER-TRACK-ROUTE",
+		UserID:           10,
 		TotalAmountMinor: 10000,
-		Currency:    "USD",
+		Currency:         "USD",
 	}
 	require.NoError(t, db.Create(&order).Error)
 	require.NoError(t, db.Create(&shippingdomain.TrackingShipment{

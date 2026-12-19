@@ -1203,7 +1203,6 @@ func newTestShippingQuoteService(t *testing.T) (*gorm.DB, *ShippingService) {
 		&shippingdomain.Carrier{},
 		&shippingdomain.CarrierService{},
 		&shippingdomain.FpxChannel{},
-		&shippingdomain.YanwenPublishedChannel{},
 		&shippingdomain.QuoteSnapshot{},
 		&shippingdomain.PackagingRule{},
 		&shippingdomain.PackagingRuleApply{},
@@ -1212,9 +1211,6 @@ func newTestShippingQuoteService(t *testing.T) (*gorm.DB, *ShippingService) {
 	shippingRepo := repository.NewShippingRepository(db)
 	productRepo := repository.NewProductRepository(db)
 	shippingService := NewShippingService(shippingRepo, productRepo)
-	shippingService.ConfigureYanwenPublishedCollectionService(
-		NewYanwenPublishedCollectionService(repository.NewYanwenPublishedChannelRepository(db), nil),
-	)
 	return db, shippingService
 }
 

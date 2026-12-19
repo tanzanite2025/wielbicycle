@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="text-sm font-black tracking-tighter uppercase">聚合线路</h2>
-        <p class="mt-1 text-[14px] text-muted-foreground">读取并整理 4PX、燕文等承运商已发布的线路身份和覆盖国家。这里不配置客户运费。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">读取并整理 4PX 已发布的线路身份和覆盖国家。这里不配置客户运费。</p>
       </div>
       <Button v-if="canCreate" size="sm" @click="emit('create')">
         <Plus class="size-3.5" />

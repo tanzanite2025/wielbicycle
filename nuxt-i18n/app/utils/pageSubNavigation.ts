@@ -25,9 +25,7 @@ export * from './pageSubNavigationData'
 
 const defaultPageSubNavigationLocaleCodes = localeManifest.map(locale => locale.code)
 
-const routePathFromTo = (to: string) => {
-  return to.split('?')[0] || '/'
-}
+const routePathFromTo = (to: string) => to.split(/[?#]/)[0] || '/'
 
 export const pageSubNavigationChildPath = (basePath: string, tabId: string) => {
   const normalizedBasePath = routePathFromTo(basePath).replace(/\/+$/, '') || '/'
@@ -271,16 +269,22 @@ export const getPrimaryMegaNavCardChildren = (
     if (!pageSubNavigationBelongsToCard(section, card, entry, localeCodes)) continue
 
     for (const tab of entry.tabs) {
-      const childPath = normalizePrimaryMegaNavPath(
-        routePathFromTo(tab.to || pageSubNavigationChildPath(entry.path, tab.id)),
-        localeCodes
-      )
-      if (!belongsToSection(section, childPath, localeCodes) || !belongsToCard(card, childPath, localeCodes)) {
+      if (tab.visibleInNavigation === false) continue
+
+      const childTarget = tab.to || pageSubNavigationChildPath(entry.path, tab.id)
+      const childPath = normalizePrimaryMegaNavPath(routePathFromTo(childTarget), localeCodes)
+      if (!belongsToSection(section, childPath, localeCodes)) {
         continue
       }
 
-      if (!children.some(child => child.to === childPath)) {
-        children.push({ ...tab, to: childPath })
+      // Explicit support links can point to a canonical sibling route while
+      // still belonging to the card that owns the navigation entry.
+      if (!belongsToCard(card, childPath, localeCodes) && !tab.to) {
+        continue
+      }
+
+      if (!children.some(child => child.to === childTarget)) {
+        children.push({ ...tab, to: childTarget })
       }
     }
   }

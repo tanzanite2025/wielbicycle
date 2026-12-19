@@ -2,6 +2,7 @@ package auth
 
 import (
 	"bytes"
+	"commerce-platform/internal/domain/auth"
 	"commerce-platform/internal/domain/user"
 	"commerce-platform/internal/pkg/config"
 	"commerce-platform/internal/pkg/securecookie"
@@ -10,12 +11,65 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
+	"gorm.io/gorm"
 )
+
+type inMemoryRefreshTokenSession struct {
+	UserID    uint
+	TokenHash string
+	Audience  string
+	ExpiresAt time.Time
+	Consumed  bool
+	Revoked   bool
+}
+
+type inMemoryRefreshTokenSessionStore struct {
+	mutex    sync.Mutex
+	sessions map[string]inMemoryRefreshTokenSession
+}
+
+func newInMemoryRefreshTokenSessionStore() *inMemoryRefreshTokenSessionStore {
+	return &inMemoryRefreshTokenSessionStore{sessions: make(map[string]inMemoryRefreshTokenSession)}
+}
+
+func (store *inMemoryRefreshTokenSessionStore) CreateRefreshTokenSession(userID, authVersion uint, tokenID, tokenHash, audience string, issuedAt, expiresAt time.Time) error {
+	store.mutex.Lock()
+	defer store.mutex.Unlock()
+	store.sessions[tokenID] = inMemoryRefreshTokenSession{UserID: userID, TokenHash: tokenHash, Audience: audience, ExpiresAt: expiresAt}
+	return nil
+}
+
+func (store *inMemoryRefreshTokenSessionStore) RotateRefreshTokenSession(oldTokenID, oldTokenHash, audience string, userID, authVersion uint, newTokenID, newTokenHash string, issuedAt, expiresAt time.Time) error {
+	store.mutex.Lock()
+	defer store.mutex.Unlock()
+	current, exists := store.sessions[oldTokenID]
+	if !exists || current.TokenHash != oldTokenHash || current.UserID != userID || current.Audience != audience || current.Consumed || current.Revoked || !current.ExpiresAt.After(issuedAt) {
+		return auth.ErrRefreshTokenSessionInvalid
+	}
+	current.Consumed = true
+	store.sessions[oldTokenID] = current
+	store.sessions[newTokenID] = inMemoryRefreshTokenSession{UserID: userID, TokenHash: newTokenHash, Audience: audience, ExpiresAt: expiresAt}
+	return nil
+}
+
+func (store *inMemoryRefreshTokenSessionStore) RevokeUserAuthSessions(userID uint, now time.Time) error {
+	store.mutex.Lock()
+	defer store.mutex.Unlock()
+	for tokenID, session := range store.sessions {
+		if session.UserID == userID {
+			session.Revoked = true
+			store.sessions[tokenID] = session
+		}
+	}
+	return nil
+}
 
 // MockUserRepository for testing
 type MockUserRepository struct {
@@ -92,8 +146,8 @@ func TestRegisterHandler(t *testing.T) {
 	}
 	jsonBody, _ := json.Marshal(reqBody)
 
-	mockRepo.On("FindByEmail", "test@example.com").Return(nil, assert.AnError)
-	mockRepo.On("FindByUsername", "testuser").Return(nil, assert.AnError)
+	mockRepo.On("FindByEmail", "test@example.com").Return(nil, gorm.ErrRecordNotFound)
+	mockRepo.On("FindByUsername", "testuser").Return(nil, gorm.ErrRecordNotFound)
 	mockRepo.On("Create", mock.AnythingOfType("*user.User")).Return(nil)
 
 	// 发送请求
@@ -135,6 +189,7 @@ func TestLoginHandler(t *testing.T) {
 		RefreshExpireHours: 168,
 	}
 	authService := service.NewAuthService(mockRepo, jwtCfg)
+	authService.ConfigureRefreshTokenSessionStore(newInMemoryRefreshTokenSessionStore())
 	handler := NewHandler(authService)
 
 	router := setupTestRouter()
@@ -193,6 +248,8 @@ func TestRefreshTokenHandlerPreservesRememberPreference(t *testing.T) {
 				ExpireHours:        24,
 				RefreshExpireHours: 168,
 			})
+			refreshTokenSessionStore := newInMemoryRefreshTokenSessionStore()
+			authService.ConfigureRefreshTokenSessionStore(refreshTokenSessionStore)
 			testUser := &user.User{
 				ID:       1,
 				Email:    "test@example.com",
@@ -200,7 +257,7 @@ func TestRefreshTokenHandlerPreservesRememberPreference(t *testing.T) {
 				Role:     "user",
 				Status:   "active",
 			}
-			refreshToken, err := authService.GenerateRefreshTokenWithRememberPreference(testUser, rememberMe)
+			refreshToken, err := authService.IssueRefreshTokenForAudience(testUser, auth.TokenAudienceStorefront, rememberMe)
 			assert.NoError(t, err)
 
 			mockRepo.On("FindByID", uint(1)).Return(testUser, nil).Twice()
@@ -258,6 +315,7 @@ func TestLoginHandlerAllowsProductionTestUserInStorefront(t *testing.T) {
 		ExpireHours:        24,
 		RefreshExpireHours: 168,
 	})
+	authService.ConfigureRefreshTokenSessionStore(newInMemoryRefreshTokenSessionStore())
 	handler := NewHandler(authService)
 
 	router := setupTestRouter()

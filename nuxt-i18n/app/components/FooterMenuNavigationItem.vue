@@ -12,10 +12,15 @@
           v-if="item.to && !item.external"
           :id="navigationItemLabelId"
           class="footer-menu-navigation-item__link"
-          :to="localePath(item.to)"
+          :to="localizedFooterNavigationItemTo(item.to)"
           @click="emit('navigate')"
         >
-          <span>{{ footerNavigationItemDisplayLabel }}</span>
+          <span class="footer-menu-navigation-item__link-copy">
+            <span>{{ footerNavigationItemDisplayLabel }}</span>
+            <span v-if="footerNavigationItemBadge" class="footer-menu-navigation-item__badge">
+              {{ footerNavigationItemBadge }}
+            </span>
+          </span>
           <Icon v-if="!hasChildren" name="lucide:arrow-right" aria-hidden="true" />
         </NuxtLink>
         <a
@@ -27,7 +32,12 @@
           rel="noopener noreferrer"
           @click="emit('navigate')"
         >
-          <span>{{ footerNavigationItemDisplayLabel }}</span>
+          <span class="footer-menu-navigation-item__link-copy">
+            <span>{{ footerNavigationItemDisplayLabel }}</span>
+            <span v-if="footerNavigationItemBadge" class="footer-menu-navigation-item__badge">
+              {{ footerNavigationItemBadge }}
+            </span>
+          </span>
           <Icon v-if="!hasChildren" name="lucide:arrow-right" aria-hidden="true" />
         </a>
         <button
@@ -62,10 +72,15 @@
       <NuxtLink
         v-if="item.to && !item.external"
         class="footer-menu-navigation-item__link"
-        :to="localePath(item.to)"
+        :to="localizedFooterNavigationItemTo(item.to)"
         @click="emit('navigate')"
       >
-        {{ footerNavigationItemDisplayLabel }}
+        <span class="footer-menu-navigation-item__link-copy">
+          <span>{{ footerNavigationItemDisplayLabel }}</span>
+          <span v-if="footerNavigationItemBadge" class="footer-menu-navigation-item__badge">
+            {{ footerNavigationItemBadge }}
+          </span>
+        </span>
       </NuxtLink>
       <a
         v-else-if="item.to && item.external"
@@ -75,7 +90,12 @@
         rel="noopener noreferrer"
         @click="emit('navigate')"
       >
-        {{ footerNavigationItemDisplayLabel }}
+        <span class="footer-menu-navigation-item__link-copy">
+          <span>{{ footerNavigationItemDisplayLabel }}</span>
+          <span v-if="footerNavigationItemBadge" class="footer-menu-navigation-item__badge">
+            {{ footerNavigationItemBadge }}
+          </span>
+        </span>
       </a>
       <span
         v-else
@@ -126,6 +146,23 @@ const footerNavigationItemDisplayLabel = computed(() => {
   const { labelKey, fallback } = props.item
   return labelKey && te(labelKey) ? t(labelKey) : fallback || labelKey || ''
 })
+const footerNavigationItemBadge = computed(() => {
+  const { badgeKey, badgeFallback } = props.item
+  return badgeKey && te(badgeKey) ? t(badgeKey) : badgeFallback || ''
+})
+
+const localizedFooterNavigationItemTo = (to: string) => {
+  if (/^https?:\/\//i.test(to)) return to
+
+  const hashIndex = to.indexOf('#')
+  const withoutHash = hashIndex >= 0 ? to.slice(0, hashIndex) : to
+  const hash = hashIndex >= 0 ? to.slice(hashIndex) : ''
+  const queryIndex = withoutHash.indexOf('?')
+  const path = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash
+  const query = queryIndex >= 0 ? withoutHash.slice(queryIndex) : ''
+
+  return `${localePath(path || '/')}${query}${hash}`
+}
 
 const getFooterMenuNavigationItemKey = (
   item: FooterNavigationItem,
@@ -156,6 +193,28 @@ const getFooterMenuNavigationItemKey = (
 .footer-menu-navigation-item__group-label {
   color: var(--tz-text-primary);
   font-weight: 700;
+}
+
+.footer-menu-navigation-item__link-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.footer-menu-navigation-item__badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 1.2rem;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--tz-site-accent) 26%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tz-site-accent) 9%, transparent);
+  color: var(--tz-site-accent);
+  font-size: 0.62rem;
+  font-weight: 750;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .footer-menu-navigation-item--has-children > .footer-menu-navigation-item__link {
@@ -219,6 +278,12 @@ const getFooterMenuNavigationItemKey = (
 .footer-menu-navigation-item--mobile-drilldown .footer-menu-navigation-item__link > span {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.footer-menu-navigation-item--mobile-drilldown .footer-menu-navigation-item__link-copy {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  min-width: 0;
 }
 
 .footer-menu-navigation-item--mobile-drilldown .footer-menu-navigation-item__link > :deep(svg) {

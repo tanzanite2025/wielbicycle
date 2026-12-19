@@ -3,9 +3,9 @@
     <DialogContent size="lg" class="max-h-[90dvh] overflow-y-auto" @open-auto-focus.prevent>
       <form class="space-y-4" @submit.prevent="emit('save')">
         <DialogHeader>
-          <DialogTitle>添加 Public Chat 客服 Profile</DialogTitle>
+          <DialogTitle>{{ editing ? '编辑 Public Chat 客服 Profile' : '添加 Public Chat 客服 Profile' }}</DialogTitle>
           <DialogDescription>
-            选择已存在的后台用户，保存后该用户会作为公开客服出现在 Public Chat 的客服列表里。
+            {{ editing ? '更新客服资料或头像，保存后会立即应用到 Public Chat。' : '选择已存在的后台用户，保存后该用户会作为公开客服出现在 Public Chat 的客服列表里。' }}
             客服组只作为前台展示标签，不参与会话分配。
           </DialogDescription>
         </DialogHeader>
@@ -22,7 +22,7 @@
 
         <div class="grid gap-4 md:grid-cols-2">
           <AdminFormField label="后台用户" required description="候选来自 active 的 admin、manager、support 用户。">
-            <Select v-model="form.user_id" :disabled="loadingCandidates || saving">
+            <Select v-model="form.user_id" :disabled="loadingCandidates || saving || editing">
               <SelectTrigger class="w-full">
                 <SelectValue :placeholder="loadingCandidates ? '正在加载候选用户' : '选择已有后台用户'" />
               </SelectTrigger>
@@ -76,7 +76,7 @@
             <PublicChatAgentAvatarField
               :user-id="form.user_id"
               :avatar="form.avatar"
-              :profile-ready="Boolean(selectedCandidate?.has_profile)"
+              :profile-ready="editing || Boolean(selectedCandidate?.has_profile)"
               :disabled="saving"
               @uploaded="emit('avatar-uploaded', $event)"
               @removed="emit('avatar-removed')"
@@ -105,7 +105,7 @@
           <Button type="button" variant="outline" :disabled="saving" @click="emit('update:open', false)">取消</Button>
           <Button type="submit" :disabled="saving || !form.user_id">
             <LoaderCircle v-if="saving" class="size-4 animate-spin" />
-            保存 Profile
+            {{ editing ? '保存客服资料' : '保存 Profile' }}
           </Button>
         </DialogFooter>
       </form>
@@ -154,6 +154,7 @@ interface PublicChatGroup {
 
 const props = withDefaults(defineProps<{
   open?: boolean
+  editing?: boolean
   form: PublicChatAgentForm
   candidates?: PublicChatCandidate[]
   selectedCandidate?: PublicChatCandidate | null
@@ -162,6 +163,7 @@ const props = withDefaults(defineProps<{
   saving?: boolean
 }>(), {
   open: false,
+  editing: false,
   candidates: () => [],
   selectedCandidate: null,
   groups: () => [],

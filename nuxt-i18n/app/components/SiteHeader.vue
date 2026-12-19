@@ -1101,7 +1101,7 @@ interface BreadcrumbSubNavigation {
 }
 
 const routePathFromTo = (to: string) => {
-  return to.split('?')[0] || '/'
+  return to.split(/[?#]/)[0] || '/'
 }
 
 const translateNavigationLabelWhenAvailable = (key: string | undefined, fallback: string) => {
@@ -1120,11 +1120,14 @@ const cardDisplayLabel = (card: PrimaryMegaNavCard) => {
 const localizedNavTarget = (to: string) => {
   if (/^https?:\/\//i.test(to)) return to
 
-  const queryIndex = to.indexOf('?')
-  const path = queryIndex >= 0 ? to.slice(0, queryIndex) : to
-  const query = queryIndex >= 0 ? to.slice(queryIndex) : ''
+  const hashIndex = to.indexOf('#')
+  const withoutHash = hashIndex >= 0 ? to.slice(0, hashIndex) : to
+  const hash = hashIndex >= 0 ? to.slice(hashIndex) : ''
+  const queryIndex = withoutHash.indexOf('?')
+  const path = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash
+  const query = queryIndex >= 0 ? withoutHash.slice(queryIndex) : ''
 
-  return `${localePath(path || '/')}${query}`
+  return `${localePath(path || '/')}${query}${hash}`
 }
 
 const createBreadcrumbSubNavigation = (
@@ -1185,12 +1188,12 @@ const breadcrumbLabelDefinitions: Record<string, BreadcrumbLabelDefinition> = {
   '/policies': { labelKey: 'footer.menus.policies', fallback: 'Policies' },
   '/policies/cookie': { fallback: 'Cookie Policy' },
   '/policies/privacy': { fallback: 'Privacy Policy' },
-  '/policies/refund-cancellation': { fallback: 'Refund & Cancellation Policy' },
   '/policies/terms': { fallback: 'Terms of Service' },
   '/shop': { labelKey: 'products.nav.shop', fallback: 'Shop' },
   '/tools/spoke-length-calculator': { labelKey: 'toolsNavigation.spokeLengthCalculatorLabel', fallback: 'Spoke length calculator' },
   '/tools/dynamic-tire-pressure-calculator': { labelKey: 'toolsNavigation.dynamicTirePressureCalculatorLabel', fallback: 'Dynamic tire pressure calculator' },
   '/support': { labelKey: 'footer.menus.support', fallback: 'Support' },
+  '/support/refund-cancellation': { labelKey: 'support.nav.refundCancellation', fallback: 'Refunds and cancellations' },
   '/technology': { labelKey: 'footer.menus.technology', fallback: 'Technology' },
 }
 
@@ -1666,16 +1669,18 @@ const getBreadcrumbPageSubNavigationMenuForExactCurrentRoute = (
   const currentPath = normalizeBreadcrumbPath(route.path || '/')
 
   const { entry } = match
-  const tabs = entry.tabs.map(tab => {
-    const tabPath = tab.to || pageSubNavigationChildPath(entry.path, tab.id)
+  const tabs = entry.tabs
+    .filter(tab => tab.visibleInNavigation !== false)
+    .map(tab => {
+      const tabPath = tab.to || pageSubNavigationChildPath(entry.path, tab.id)
 
-    return {
-      id: `${entry.path}:${tab.id}`,
-      label: pageSubNavigationTabLabel(tab),
-      to: getBreadcrumbSiblingTarget(normalizedTargetPath, tabPath, tabPath),
-      active: match.kind === 'tab' && isSameOrNestedBreadcrumbPath(currentPath, tabPath),
-    }
-  })
+      return {
+        id: `${entry.path}:${tab.id}`,
+        label: pageSubNavigationTabLabel(tab),
+        to: getBreadcrumbSiblingTarget(normalizedTargetPath, tabPath, tabPath),
+        active: match.kind === 'tab' && isSameOrNestedBreadcrumbPath(currentPath, tabPath),
+      }
+    })
 
   return createBreadcrumbSubNavigation(
     t('breadcrumbs.pageSections', 'Page sections') as string,

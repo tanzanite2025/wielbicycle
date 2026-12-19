@@ -18,6 +18,9 @@ export interface FooterNavigationItem extends FooterNavigationItemLabel {
   to?: string
   /** Render as an external <a> instead of NuxtLink when true. */
   external?: boolean
+  /** Optional short action label shown beside the navigation label. */
+  badgeKey?: string
+  badgeFallback?: string
   /** Nested route or virtual-tab entries rendered below this node. */
   children?: FooterNavigationItem[]
 }
@@ -26,6 +29,8 @@ export interface FooterNavigationItem extends FooterNavigationItemLabel {
 export interface FooterLink extends FooterNavigationItemLabel {
   to: string
   external?: boolean
+  badgeKey?: string
+  badgeFallback?: string
 }
 
 export const isFooterLink = (item: FooterNavigationItem): item is FooterLink => (
@@ -71,6 +76,8 @@ type FooterRouteMeta = {
   footer?: boolean
   footerLabelKey?: string
   footerLabelFallback?: string
+  footerBadgeKey?: string
+  footerBadgeFallback?: string
   footerGroupLabelKey?: string
   footerGroupLabelFallback?: string
 }
@@ -207,6 +214,8 @@ const routeLabel = (route: RouteRecordNormalized, path: string): FooterLink => {
 
   return {
     ...(meta.footerLabelKey ? { labelKey: meta.footerLabelKey } : {}),
+    ...(meta.footerBadgeKey ? { badgeKey: meta.footerBadgeKey } : {}),
+    ...(meta.footerBadgeFallback ? { badgeFallback: meta.footerBadgeFallback } : {}),
     fallback: meta.footerLabelFallback || humanizeRouteSegment(segment),
     to: path,
   }
@@ -290,10 +299,92 @@ const createFlatFooterSectionLinks = (
       const groupSegment = groupPath.split('/').filter(Boolean).at(-1) || ''
       return {
         ...(meta.footerGroupLabelKey ? { labelKey: meta.footerGroupLabelKey } : {}),
+        ...(meta.footerBadgeKey ? { badgeKey: meta.footerBadgeKey } : {}),
+        ...(meta.footerBadgeFallback ? { badgeFallback: meta.footerBadgeFallback } : {}),
         fallback: meta.footerGroupLabelFallback || humanizeRouteGroupSegment(groupSegment),
         to: group.path,
       }
     })
+}
+
+const createSupportFooterNavigationLinks = (
+  candidates: readonly StaticFooterRouteCandidate[],
+): FooterNavigationItem[] => {
+  const routeLinks = createFlatFooterSectionLinks(candidates, {
+    id: 'support',
+    path: '/support',
+    titleKey: 'footer.menus.support',
+    titleFallback: 'Support',
+  })
+  const findRouteLink = (path: string) => routeLinks.find(link => link.to === path)
+  const ordersAndAfterSalesLink = findRouteLink('/support/after-sales')
+  const shippingAndDeliveryLink = findRouteLink('/support/shipping')
+  const warrantyAndClaimsLink = findRouteLink('/support/warranty')
+  const warrantyStatusLink = findRouteLink('/support/warranty-check')
+  const frequentlyAskedQuestionsLink = findRouteLink('/support/faqs')
+  const paymentHelpLink = findRouteLink('/support/payment')
+
+  const groupedLinks: FooterNavigationItem[] = []
+
+  if (ordersAndAfterSalesLink) {
+    groupedLinks.push({
+      ...ordersAndAfterSalesLink,
+      children: [
+        {
+          labelKey: 'support.nav.refundCancellation',
+          fallback: 'Refund and cancellation',
+          to: '/support/refund-cancellation',
+        },
+        {
+          labelKey: 'support.nav.returnsAndRefunds',
+          fallback: 'Returns and refunds',
+          to: '/support/after-sales#returns',
+        },
+      ],
+    })
+  }
+
+  if (shippingAndDeliveryLink) {
+    groupedLinks.push({
+      ...shippingAndDeliveryLink,
+      children: [
+        {
+          labelKey: 'support.nav.shippingOverview',
+          fallback: 'Delivery options and tracking',
+          to: '/support/shipping/overview',
+        },
+        {
+          labelKey: 'support.nav.delivery-issues',
+          fallback: 'Lost, damaged, or missing deliveries',
+          to: '/support/shipping/delivery-issues',
+        },
+      ],
+    })
+  }
+
+  if (warrantyAndClaimsLink) {
+    groupedLinks.push({
+      ...warrantyAndClaimsLink,
+      children: [
+        {
+          labelKey: 'support.nav.warrantyPolicy',
+          fallback: 'Manufacturing defect warranty',
+          to: '/support/warranty/warranty',
+        },
+        {
+          labelKey: 'support.nav.accidentalDamage',
+          fallback: 'Accidental damage and crash replacement',
+          to: '/support/warranty/accidental-damage',
+        },
+      ],
+    })
+  }
+
+  for (const link of [warrantyStatusLink, frequentlyAskedQuestionsLink, paymentHelpLink]) {
+    if (link) groupedLinks.push(link)
+  }
+
+  return groupedLinks
 }
 
 const createEmptyFooterNavigationNode = (
@@ -389,6 +480,8 @@ const createGuidesNavigationTree = (
     ensureFooterNavigationNodePath(root, basePath, section.path)
 
     entry.tabs.forEach((tab, tabIndex) => {
+      if ('visibleInNavigation' in tab && tab.visibleInNavigation === false) return
+
       const explicitTabPath = (tab as { to?: unknown }).to
       const targetPath = normalizeRoutePath(
         (typeof explicitTabPath === 'string' ? explicitTabPath : undefined)
@@ -426,6 +519,8 @@ const createGuidesNavigationTree = (
         ? routeLabel(node.directRoute.route, node.path)
         : {
             ...(routeMeta.footerGroupLabelKey ? { labelKey: routeMeta.footerGroupLabelKey } : {}),
+            ...(routeMeta.footerBadgeKey ? { badgeKey: routeMeta.footerBadgeKey } : {}),
+            ...(routeMeta.footerBadgeFallback ? { badgeFallback: routeMeta.footerBadgeFallback } : {}),
             fallback: routeMeta.footerGroupLabelFallback || humanizeRouteGroupSegment(node.segment),
           }
 
@@ -452,10 +547,14 @@ export const createFooterMenusFromRoutes = (
         }
       }
 
-      const candidates = getStaticFooterRouteCandidates(routes, section)
+      const visibleCandidates = getStaticFooterRouteCandidates(routes, section)
       const titleRoute = section.titleLinksToRoot
-        ? candidates.find(candidate => candidate.path === normalizeRoutePath(section.path))
+        ? visibleCandidates.find(candidate => candidate.path === normalizeRoutePath(section.path))
         : undefined
+      const sectionCandidates = visibleCandidates.filter(candidate => candidate !== titleRoute)
+      const links = section.id === 'support'
+        ? createSupportFooterNavigationLinks(sectionCandidates)
+        : createFlatFooterSectionLinks(sectionCandidates, section)
       return {
         id: section.id,
         titleKey: section.titleKey,
@@ -463,7 +562,7 @@ export const createFooterMenusFromRoutes = (
         ...(titleRoute ? { titleLinkTo: titleRoute.path } : {}),
         links: section.id === 'shop'
           ? [...(options.shopLinks || [])]
-          : createFlatFooterSectionLinks(candidates.filter(candidate => candidate !== titleRoute), section),
+          : links,
       }
     })
     .filter(section => section.id === 'shop' || section.links.length > 0 || section.titleLinkTo)

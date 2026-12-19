@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "Perguntas frequentes",
     "payment": "Pagamento",
-    "shipping": "Envio",
-    "afterSales": "Assistência pós-venda",
-    "warranty": "Garantia",
-    "warrantyCheck": "Consultar garantia",
     "productFeedback": "Opiniões sobre produtos",
     "spokeCalculator": "Calculadora de raios",
-    "testReport": "Relatórios de ensaio"
+    "testReport": "Relatórios de ensaio",
+    "warrantyBadge": "Solicitar garantia",
+    "shippingOverview": "Opções de entrega e rastreamento",
+    "submitWarranty": "Enviar uma solicitação de garantia",
+    "delivery-issues": "Pacote perdido, danificado ou incompleto",
+    "afterSalesBadge": "Reembolso · devolução",
+    "accidentalDamage": "Danos acidentais e substituição após acidente",
+    "refundCancellationBadge": "Reembolso · cancelamento",
+    "shippingBadge": "Perdido · danificado",
+    "warrantyCheckBadge": "Consultar estado",
+    "warrantyPolicy": "Garantia contra defeitos de fabricação",
+    "afterSales": "Pedidos e assistência pós-venda",
+    "shipping": "Envio e entrega",
+    "warranty": "Garantia e solicitações",
+    "warrantyCheck": "Consultar estado da garantia",
+    "refundCancellation": "Reembolsos e cancelamentos",
+    "returnsAndRefunds": "Devoluções e reembolsos",
+    "deliveryDelayTitle": "Entrega atrasada ou rastreamento sem atualização",
+    "deliveryDelayContact": "Contactar o apoio ao cliente",
+    "deliveryDelayDescription": "O rastreamento pode parar durante o transporte internacional, o desembaraço aduaneiro ou a transferência entre transportadoras. Se não houver atualização por mais de 7 dias, contacte o apoio ao cliente com os números da encomenda e do rastreamento.",
+    "deliveryIssuesDescription": "Passos para atrasos, encomendas perdidas ou danificadas e artigos em falta."
   }
 }

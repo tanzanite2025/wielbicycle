@@ -6,6 +6,7 @@ import (
 	"math/big"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"unicode"
 
@@ -26,14 +27,16 @@ var (
 )
 
 type GoogleMerchantService struct {
-	offers          *repository.GoogleMerchantRepository
-	products        *repository.ProductRepository
-	googleConfig    config.GoogleMerchantConfig
-	storefrontURL   string
-	mediaResolver   PublicMediaURLResolver
-	merchantEvents  MerchantOfferEventPublisher
-	httpClient      *resilience.HTTPClient
-	oauthHTTPClient *resilience.HTTPClient
+	offers                  *repository.GoogleMerchantRepository
+	products                *repository.ProductRepository
+	googleConfig            config.GoogleMerchantConfig
+	storefrontURL           string
+	mediaResolver           PublicMediaURLResolver
+	merchantEvents          MerchantOfferEventPublisher
+	httpClient              *resilience.HTTPClient
+	oauthHTTPClient         *resilience.HTTPClient
+	dataSourceSettingsMu    sync.Mutex
+	dataSourceSettingsCache map[string]googleMerchantDataSourceSettingsCacheEntry
 }
 
 type GoogleMerchantOfferInput struct {
@@ -63,10 +66,11 @@ func NewGoogleMerchantService(
 	storefrontURL string,
 ) *GoogleMerchantService {
 	return &GoogleMerchantService{
-		offers:        offers,
-		products:      products,
-		googleConfig:  googleConfig,
-		storefrontURL: strings.TrimRight(strings.TrimSpace(storefrontURL), "/"),
+		offers:                  offers,
+		products:                products,
+		googleConfig:            googleConfig,
+		storefrontURL:           strings.TrimRight(strings.TrimSpace(storefrontURL), "/"),
+		dataSourceSettingsCache: make(map[string]googleMerchantDataSourceSettingsCacheEntry),
 	}
 }
 
@@ -311,15 +315,30 @@ func (s *GoogleMerchantService) buildOffer(input GoogleMerchantOfferInput) (*mer
 		return nil, fmt.Errorf("%w: condition must be new, used, or refurbished", ErrGoogleMerchantOfferInvalid)
 	}
 	gtin := strings.NewReplacer(" ", "", "-", "").Replace(strings.TrimSpace(input.GTIN))
-	if gtin != "" && (!isDigitLength(gtin, 8) && !isDigitLength(gtin, 12) && !isDigitLength(gtin, 13) && !isDigitLength(gtin, 14)) {
-		return nil, fmt.Errorf("%w: gtin must contain 8, 12, 13, or 14 digits", ErrGoogleMerchantOfferInvalid)
-	}
 	mpn := strings.TrimSpace(input.MPN)
+	if input.IdentifierExists != nil && !*input.IdentifierExists {
+		if gtin != "" || mpn != "" {
+			return nil, fmt.Errorf("%w: GTIN and MPN must be empty when identifier_exists is false", ErrGoogleMerchantOfferInvalid)
+		}
+	} else {
+		if gtin == "" {
+			gtin = normalizeGoogleMerchantCatalogGTIN(variant.StandardProductIdentifier)
+		}
+		if gtin == "" {
+			gtin = normalizeGoogleMerchantCatalogGTIN(item.StandardProductIdentifier)
+		}
+		if mpn == "" {
+			mpn = strings.TrimSpace(variant.ManufacturerProductIdentifier)
+		}
+		if mpn == "" {
+			mpn = strings.TrimSpace(item.ManufacturerProductIdentifier)
+		}
+	}
 	if len([]rune(mpn)) > 70 {
 		return nil, fmt.Errorf("%w: mpn must not exceed 70 characters", ErrGoogleMerchantOfferInvalid)
 	}
-	if input.IdentifierExists != nil && !*input.IdentifierExists && (gtin != "" || mpn != "") {
-		return nil, fmt.Errorf("%w: GTIN and MPN must be empty when identifier_exists is false", ErrGoogleMerchantOfferInvalid)
+	if gtin != "" && !product.IsValidGS1GlobalTradeItemNumber(gtin) {
+		return nil, fmt.Errorf("%w: gtin must be an 8-, 12-, 13-, or 14-digit GS1 identifier with a correct check digit", ErrGoogleMerchantOfferInvalid)
 	}
 	if input.PriceOverrideMinor != nil && *input.PriceOverrideMinor <= 0 {
 		return nil, fmt.Errorf("%w: price_override_minor must be greater than zero", ErrGoogleMerchantOfferInvalid)
@@ -363,6 +382,14 @@ func (s *GoogleMerchantService) buildOffer(input GoogleMerchantOfferInput) (*mer
 		}
 	}
 	return offer, nil
+}
+
+func normalizeGoogleMerchantCatalogGTIN(value string) string {
+	normalized := strings.NewReplacer(" ", "", "-", "").Replace(strings.TrimSpace(value))
+	if !product.IsValidGS1GlobalTradeItemNumber(normalized) {
+		return ""
+	}
+	return normalized
 }
 
 func (s *GoogleMerchantService) validateReadyOffer(offer *merchant.GoogleMerchantOffer) error {

@@ -134,10 +134,11 @@ assert.ok(guidesSection, 'GUIDES column should be discovered from its static des
 const tireGuidesGroup = guidesSection.links.find(link => link.to === '/guides/tireguides')
 assert.ok(tireGuidesGroup, 'Tire Guides should retain its real landing page')
 assert.equal(tireGuidesGroup.fallback, 'Tire Guides')
-assert.equal(tireGuidesGroup.children?.length, 3, 'Only remaining tire guide tabs should be listed')
+assert.equal(tireGuidesGroup.children?.length, 4, 'All configured tire guide tabs should be listed')
 assert.deepEqual(
   tireGuidesGroup.children?.map(link => link.to),
   [
+    '/guides/tireguides/how-to-choose-tire',
     '/guides/tireguides/tire-frame-clearance',
     '/guides/tireguides/schwalbe-tire-circumference',
     '/guides/tireguides/tubeless',

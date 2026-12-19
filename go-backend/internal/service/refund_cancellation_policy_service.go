@@ -109,7 +109,7 @@ func (s *RefundCancellationPolicyService) BuildOrderDisclosure(
 	hash := sha256.Sum256(payload)
 	hashValue := hex.EncodeToString(hash[:])
 	if strings.TrimSpace(policyURL) == "" {
-		policyURL = "/policies/refund-cancellation"
+		policyURL = "/support/refund-cancellation"
 	}
 	if strings.TrimSpace(source) == "" {
 		source = "checkout_order_creation"

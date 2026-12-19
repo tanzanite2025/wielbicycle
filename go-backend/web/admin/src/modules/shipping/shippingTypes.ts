@@ -81,7 +81,6 @@ export interface ShippingPublishedCarrierRouteSelection {
   id?: ShippingID | null
   carrier_id: ShippingID
   fpx_channel_id?: ShippingID | null
-  yanwen_published_channel_id?: ShippingID | null
   provider_code?: string
 }
 
@@ -144,7 +143,6 @@ export interface ShippingCarrierService {
   carrier?: ShippingCarrier | null
   carrier_id?: ShippingID | null
   fpx_channel_id?: ShippingID | null
-  yanwen_published_channel_id?: ShippingID | null
   provider_code?: string | null
   service_code?: string | null
   service_name?: string | null

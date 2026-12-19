@@ -55,7 +55,6 @@ type shippingRuleRequest struct {
 type shippingCarrierServiceRequest struct {
 	CarrierID                   uint   `json:"carrier_id" binding:"required"`
 	FpxChannelID                *uint  `json:"fpx_channel_id"`
-	YanwenPublishedChannelID    *uint  `json:"yanwen_published_channel_id"`
 	ProviderCode                string `json:"provider_code"`
 	ServiceCode                 string `json:"service_code" binding:"required"`
 	ServiceName                 string `json:"service_name" binding:"required"`
@@ -263,7 +262,6 @@ func (r shippingCarrierServiceRequest) toDomain() shippingdomain.CarrierService 
 	return shippingdomain.CarrierService{
 		CarrierID:                   r.CarrierID,
 		FpxChannelID:                r.FpxChannelID,
-		YanwenPublishedChannelID:    r.YanwenPublishedChannelID,
 		ProviderCode:                strings.ToUpper(strings.TrimSpace(r.ProviderCode)),
 		ServiceCode:                 strings.ToUpper(strings.TrimSpace(r.ServiceCode)),
 		ServiceName:                 strings.TrimSpace(r.ServiceName),

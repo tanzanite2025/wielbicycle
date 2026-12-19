@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "Sık sorulan sorular",
     "payment": "Ödeme",
-    "shipping": "Kargo",
-    "afterSales": "Satış sonrası hizmet",
-    "warranty": "Garanti",
-    "warrantyCheck": "Garanti sorgulama",
     "productFeedback": "Ürün geri bildirimi",
     "spokeCalculator": "Jant teli hesaplayıcı",
-    "testReport": "Test raporları"
+    "testReport": "Test raporları",
+    "warrantyBadge": "Garanti başvurusu",
+    "shippingOverview": "Teslimat seçenekleri ve takip",
+    "submitWarranty": "Garanti talebi gönder",
+    "delivery-issues": "Kayıp, hasarlı veya eksik gönderi",
+    "afterSalesBadge": "Geri ödeme · iade",
+    "accidentalDamage": "Kaza kaynaklı hasar ve çarpışma değişimi",
+    "refundCancellationBadge": "Geri ödeme · iptal",
+    "shippingBadge": "Kayıp · hasarlı",
+    "warrantyCheckBadge": "Durumu kontrol et",
+    "warrantyPolicy": "Üretim kusuru garantisi",
+    "afterSales": "Siparişler ve satış sonrası hizmet",
+    "shipping": "Kargo ve teslimat",
+    "warranty": "Garanti ve başvurular",
+    "warrantyCheck": "Garanti durumunu kontrol et",
+    "refundCancellation": "İade ve iptal",
+    "returnsAndRefunds": "İade ve geri ödeme",
+    "deliveryDelayTitle": "Teslimat gecikti veya takip bilgisi güncellenmiyor",
+    "deliveryDelayContact": "Müşteri desteğine ulaşın",
+    "deliveryDelayDescription": "Uluslararası taşıma, gümrük işlemleri veya taşıyıcılar arası devir sırasında takip güncellemeleri durabilir. 7 günden uzun süre güncelleme olmazsa sipariş ve takip numaralarınızla desteğe başvurun.",
+    "deliveryIssuesDescription": "Gecikme, kayıp veya hasarlı paket ve eksik ürünler için işlem adımları."
   }
 }

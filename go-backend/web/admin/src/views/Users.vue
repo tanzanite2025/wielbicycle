@@ -1,10 +1,10 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="后台账号" description="管理后台账号、角色和账户状态">
+    <AdminPageHeader title="后台账号" description="管理可以登录后台的账号、角色和账户状态">
       <template #actions>
         <Button v-if="hasPermission('user:create')" @click="openCreateDialog">
           <Plus class="size-4" />
-          添加用户
+          添加后台账号
         </Button>
       </template>
     </AdminPageHeader>
@@ -95,6 +95,7 @@ const currentUser = computed(() => authStore.user)
 const loading = ref(false)
 const users = ref<UserRecord[]>([])
 const selectedUsers = ref<UserRecord[]>([])
+const requestSequence = ref(0)
 const dialogVisible = ref(false)
 const dialogMode = ref<UserDialogMode>('create')
 const editingUserId = ref<UserId | null>(null)
@@ -219,6 +220,7 @@ const isUserRecord = (target: UserConfirmation['target']): target is UserRecord 
 )
 
 const fetchUsers = async (): Promise<void> => {
+  const requestID = ++requestSequence.value
   loading.value = true
   try {
     const params = {
@@ -229,13 +231,16 @@ const fetchUsers = async (): Promise<void> => {
       ...(filters.status !== 'all' ? { status: filters.status } : {})
     }
     const response = await axios.get<UserListResponse>('/api/admin/users', { params })
+    if (requestID !== requestSequence.value) return
     users.value = response.data.users || []
     pagination.total = response.data.pagination?.total || 0
     selectedUsers.value = []
   } catch (error) {
+    if (requestID !== requestSequence.value) return
     console.error('Failed to fetch users:', error)
+    toast.error('后台账号读取失败')
   } finally {
-    loading.value = false
+    if (requestID === requestSequence.value) loading.value = false
   }
 }
 
@@ -302,13 +307,13 @@ const submitUserForm = handleSubmit(async (values) => {
   try {
     if (dialogMode.value === 'create') {
       await axios.post('/api/admin/users', values)
-      toast.success('用户创建成功')
+      toast.success('后台账号创建成功')
     } else {
       if (editingUserId.value === null) return
       const data: Partial<UserFormValues> = { ...values }
       if (!data.password) delete data.password
       await axios.put(`/api/admin/users/${editingUserId.value}`, data)
-      toast.success('用户更新成功')
+      toast.success('后台账号更新成功')
     }
     dialogVisible.value = false
     await fetchUsers()
@@ -343,8 +348,8 @@ const requestToggleStatus = (user: UserRecord): void => {
   setConfirmation({
     type: 'toggle-status',
     target: user,
-    title: enabling ? '启用用户？' : '停用用户？',
-    description: `${enabling ? '启用' : '停用'}用户 ${user.username}。`,
+    title: enabling ? '启用后台账号？' : '停用后台账号？',
+    description: `${enabling ? '启用' : '停用'}后台账号 ${user.username}。`,
     confirmLabel: enabling ? '启用' : '停用',
     destructive: !enabling
   })
@@ -354,8 +359,8 @@ const requestDelete = (user: UserRecord): void => {
   setConfirmation({
     type: 'delete',
     target: user,
-    title: '删除用户？',
-    description: `用户 ${user.username} 将被永久删除，此操作不可恢复。`,
+    title: '删除后台账号？',
+    description: `后台账号 ${user.username} 将被永久删除，此操作不可恢复。`,
     confirmLabel: '删除',
     destructive: true
   })
@@ -365,8 +370,8 @@ const requestBatchDelete = (): void => {
   setConfirmation({
     type: 'batch-delete',
     target: [...selectedUsers.value],
-    title: '批量删除用户？',
-    description: `已选择的 ${selectedUsers.value.length} 个用户将被永久删除，此操作不可恢复。`,
+    title: '批量删除后台账号？',
+    description: `已选择的 ${selectedUsers.value.length} 个后台账号将被永久删除，此操作不可恢复。`,
     confirmLabel: '批量删除',
     destructive: true
   })
@@ -381,10 +386,10 @@ const executeConfirmedAction = async (): Promise<void> => {
     if (type === 'toggle-status' && isUserRecord(target)) {
       const status = target.status === 'active' ? 'suspended' : 'active'
       await axios.patch(`/api/admin/users/${target.id}/status`, { status })
-      toast.success(status === 'active' ? '用户已启用' : '用户已停用')
+      toast.success(status === 'active' ? '后台账号已启用' : '后台账号已停用')
     } else if (type === 'delete' && isUserRecord(target)) {
       await axios.delete(`/api/admin/users/${target.id}`)
-      toast.success('用户已删除')
+      toast.success('后台账号已删除')
     } else if (type === 'batch-delete' && Array.isArray(target)) {
       await axios.post('/api/admin/users/batch-delete', { user_ids: target.map((user) => user.id) })
       toast.success('批量删除成功')

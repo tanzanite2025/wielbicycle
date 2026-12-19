@@ -19,7 +19,7 @@ after_sales_cases after_sales_case_items order_attributions order_evidence_expor
 order_evidence_items order_evidence_packages order_evidence_snapshots order_evidence_submission_snapshots
 order_idempotencies order_policy_disclosures payment_refund_executions payment_refund_recommendations
 payment_reviews payment_risk_checkout_decisions payment_risk_events paypal_disputes
-shipment_records shipping_tracking_shipments shipping_yanwen_waybills stripe_disputes tracking_events`) {
+shipment_records shipping_tracking_shipments stripe_disputes tracking_events`) {
 		ownership[table] = "order_id"
 	}
 	delete(ownership, "orders")

@@ -11,7 +11,7 @@ export function mediaUsageReferenceAuthorizedBusinessListDestination(reference: 
     post: ['content:view', 'ContentBlog'], home_visual_tile: ['content:view', 'ContentVisualShowcase'], faq: ['faq:view', 'ContentFAQs'],
     gallery_cover: ['gallery:view', 'ContentBrandGallery'], gallery_image: ['gallery:view', 'ContentBrandGallery'], showcase: ['gallery:view', 'ContentShowcase'],
     review: ['review:view', 'ContentReviews'], workbench_feed_media: ['workbench_feed:view', 'WorkbenchFeed'],
-    website_profile_setting: ['settings:view', 'SiteIntroductionWebsiteProfile'], site_identity_setting: ['settings:view', 'SettingsSite'], site_logo: ['settings:view', 'SettingsSite'], site_favicon: ['settings:view', 'SettingsSite'],
+    site_identity_setting: ['settings:view', 'SettingsSite'], site_logo: ['settings:view', 'SettingsSite'], site_favicon: ['settings:view', 'SettingsSite'],
   }
   const destination = destinations[reference.resource_type]
   return destination && hasPermission(destination[0]) ? { name: destination[1] } : null

@@ -77,6 +77,29 @@ func TestSQLMigrationFilesFollowGolangMigrateConvention(t *testing.T) {
 	}
 }
 
+func TestUserRoleConstraintMigrationPreservesLegacyBackofficeRoles(t *testing.T) {
+	migrationPath := filepath.Join("..", "..", "..", "migrations", "521_enforce_user_roles_add_auth_version_and_create_refresh_token_sessions.up.sql")
+	migrationSQL, err := os.ReadFile(migrationPath)
+	if err != nil {
+		t.Fatalf("read user role migration: %v", err)
+	}
+
+	for _, expectedMapping := range []string{
+		"lower(role) = 'administrator'",
+		"SET role = 'admin'",
+		"lower(role) = 'shop_manager'",
+		"SET role = 'manager'",
+		"lower(role) IN ('agent', 'customer_service')",
+		"SET role = 'support'",
+		"lower(role) = 'subscriber'",
+		"SET role = 'user'",
+	} {
+		if !strings.Contains(string(migrationSQL), expectedMapping) {
+			t.Errorf("user role migration is missing legacy role mapping %q", expectedMapping)
+		}
+	}
+}
+
 func TestPrepareSchemaAgainstFreshPostgres(t *testing.T) {
 	host := os.Getenv("DB_HOST")
 	username := os.Getenv("DB_USERNAME")

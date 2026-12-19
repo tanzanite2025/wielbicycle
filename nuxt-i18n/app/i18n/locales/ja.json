@@ -764,8 +764,7 @@
       "certificates": "認証書",
       "membershipPoints": "会員とポイント",
       "pictureWarehouse": "写真ライブラリー",
-      "contact": "お問い合わせ",
-      "aboutWebsite": "私とこのウェブサイト"
+      "contact": "お問い合わせ"
     },
     "index": {
       "title": "Company",
@@ -1063,7 +1062,6 @@
       "certificates": "認証書",
       "membershipPoints": "会員とポイント",
       "pictureWarehouse": "写真ライブラリー",
-      "meThisWebsite": "私とこのウェブサイト",
       "whyThisName": "この名前の由来",
       "workbenchFeed": "工房だより"
     },
@@ -1472,6 +1470,9 @@
     "shopTitle": "おすすめ商品",
     "productDetailTitle": "こちらもおすすめ"
   },
+  "resourcesDownloads": {
+    "navLabel": "ダウンロード"
+  },
   "search": {
     "placeholder": "検索...",
     "button": "検索",
@@ -1631,13 +1632,29 @@
     "nav": {
       "faqs": "よくあるご質問",
       "payment": "お支払い",
-      "shipping": "配送",
-      "afterSales": "アフターサービス",
-      "warranty": "保証",
-      "warrantyCheck": "保証の確認",
       "productFeedback": "製品へのご意見",
       "spokeCalculator": "スポーク計算ツール",
-      "testReport": "試験報告書"
+      "testReport": "試験報告書",
+      "warrantyBadge": "保証を申請",
+      "shippingOverview": "配送方法と追跡",
+      "submitWarranty": "保証を申請",
+      "delivery-issues": "紛失・破損・不足の配送",
+      "afterSalesBadge": "返金 · 返品",
+      "accidentalDamage": "事故による損傷とクラッシュ交換",
+      "refundCancellationBadge": "返金 · キャンセル",
+      "shippingBadge": "紛失 · 破損",
+      "warrantyCheckBadge": "状況を確認",
+      "warrantyPolicy": "製造上の欠陥に対する保証",
+      "afterSales": "注文・アフターサービス",
+      "shipping": "配送とお届け",
+      "warranty": "保証と申請",
+      "warrantyCheck": "保証状況を確認",
+      "refundCancellation": "返金・キャンセル",
+      "returnsAndRefunds": "返品・返金",
+      "deliveryDelayTitle": "配送遅延・追跡情報が更新されない",
+      "deliveryDelayContact": "カスタマーサポートに連絡",
+      "deliveryDelayDescription": "国際輸送、通関、配送業者間の引き継ぎ中は追跡情報が止まることがあります。7日以上更新がない場合は、注文番号と追跡番号を添えてサポートにご連絡ください。",
+      "deliveryIssuesDescription": "配送遅延、紛失・破損、不足品の対応方法。"
     }
   },
   "toolsNavigation": {
@@ -1774,8 +1791,5 @@
       "previousPhoto": "前の写真",
       "nextPhoto": "次の写真"
     }
-  },
-  "resourcesDownloads": {
-    "navLabel": "ダウンロード"
   }
 }

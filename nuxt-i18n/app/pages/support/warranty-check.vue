@@ -26,7 +26,9 @@ import AuthModal from '~/components/AuthModal.vue'
 definePageMeta({
   layout: 'support',
   footerLabelKey: 'support.nav.warrantyCheck',
-  footerLabelFallback: 'Warranty Check',
+  footerLabelFallback: 'Check warranty status',
+  footerBadgeKey: 'support.nav.warrantyCheckBadge',
+  footerBadgeFallback: 'Check status',
 })
 
 const { t, locale } = useI18n()

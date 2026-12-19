@@ -115,7 +115,7 @@ func (s *ShippingService) preparePublishedRouteAggregateCarrierServices(selectio
 	for _, selected := range selections {
 		for _, item := range selected {
 			services = append(services, shipping.CarrierService{
-				CarrierID: item.CarrierID, FpxChannelID: item.FpxChannelID, YanwenPublishedChannelID: item.YanwenPublishedChannelID,
+				CarrierID: item.CarrierID, FpxChannelID: item.FpxChannelID,
 				ProviderCode: item.ProviderCode, ServiceCode: item.ServiceCode, ServiceName: item.ServiceName,
 				Currency: "USD", BillingMode: "actual_weight", VolumetricDivisor: 6000, Enabled: true,
 			})
@@ -260,9 +260,9 @@ func prepareCustomerShippingBillingDefaults(template *shipping.ShippingTemplate)
 	}
 }
 
-// validateAndHydratePublishedCarrierServiceCollections requires 4PX and Yanwen
-// routes to reference an enabled production collection record by ID. Generic
-// carriers retain their existing manually managed country scopes.
+// validateAndHydratePublishedCarrierServiceCollections requires 4PX routes to
+// reference an enabled production collection record by ID. Generic carriers
+// retain their existing manually managed country scopes.
 func (s *ShippingService) validateAndHydratePublishedCarrierServiceCollections(services []shipping.CarrierService) error {
 	if len(services) == 0 {
 		return nil
@@ -278,7 +278,6 @@ func (s *ShippingService) validateAndHydratePublishedCarrierServiceCollections(s
 	}
 
 	needsFpx := false
-	needsYanwen := false
 	for i := range services {
 		carrier, ok := carriersByID[services[i].CarrierID]
 		if !ok {
@@ -287,23 +286,12 @@ func (s *ShippingService) validateAndHydratePublishedCarrierServiceCollections(s
 
 		carrierProvider := normalizePublishedCarrierProviderCode(carrier.Code)
 		requestedProvider := normalizePublishedCarrierProviderCode(services[i].ProviderCode)
-		code := strings.ToUpper(strings.TrimSpace(services[i].ServiceCode))
-		codeProvider := ""
-		if strings.HasPrefix(code, "YANWEN:") {
-			codeProvider = "YANWEN"
-		}
 		if requestedProvider != "" && requestedProvider != carrierProvider {
 			return fmt.Errorf("provider %q does not match carrier %q for service %q", requestedProvider, carrier.Code, services[i].ServiceCode)
-		}
-		if codeProvider != "" && codeProvider != carrierProvider {
-			return fmt.Errorf("service code %q does not match carrier %q", services[i].ServiceCode, carrier.Code)
 		}
 		provider := carrierProvider
 		if provider == "4PX" {
 			needsFpx = true
-		}
-		if provider == "YANWEN" {
-			needsYanwen = true
 		}
 		services[i].ProviderCode = provider
 	}
@@ -319,47 +307,9 @@ func (s *ShippingService) validateAndHydratePublishedCarrierServiceCollections(s
 		}
 	}
 
-	yanwenByID := map[uint]YanwenPublishedCollectionReference{}
-	if needsYanwen {
-		if s.yanwenPublishedCollection == nil {
-			return errors.New("Yanwen published collection service is not configured")
-		}
-		channels, err := s.yanwenPublishedCollection.ListProductionYanwenCollectionReferencesIncludingDisabled()
-		if err != nil {
-			return fmt.Errorf("load Yanwen service collection: %w", err)
-		}
-		for _, channel := range channels {
-			yanwenByID[channel.ID] = channel
-		}
-	}
-
 	for i := range services {
 		provider := normalizePublishedCarrierProviderCode(services[i].ProviderCode)
-		if services[i].FpxChannelID != nil && services[i].YanwenPublishedChannelID != nil {
-			return fmt.Errorf("service %q cannot reference both 4PX and Yanwen service collections", services[i].ServiceCode)
-		}
-		if provider == "YANWEN" {
-			if services[i].FpxChannelID != nil {
-				return fmt.Errorf("Yanwen service %q cannot reference a 4PX service collection", services[i].ServiceCode)
-			}
-			if services[i].YanwenPublishedChannelID == nil {
-				return fmt.Errorf("select a Yanwen service collection record for service %q", services[i].ServiceCode)
-			}
-			channel, ok := yanwenByID[*services[i].YanwenPublishedChannelID]
-			if !ok {
-				return fmt.Errorf("Yanwen service collection record %d is missing or is not in production", *services[i].YanwenPublishedChannelID)
-			}
-			if !channel.Enabled {
-				return fmt.Errorf("Yanwen product %q is disabled in the service collection", channel.ProductCode)
-			}
-			services[i].YanwenPublishedChannelID = &channel.ID
-			services[i].ServiceCode = "YANWEN:" + normalizeYanwenProductCode(channel.ProductCode)
-			services[i].ServiceName = channel.DisplayName
-			services[i].Countries = channel.Countries
-		} else if provider == "4PX" {
-			if services[i].YanwenPublishedChannelID != nil {
-				return fmt.Errorf("4PX service %q cannot reference a Yanwen service collection", services[i].ServiceCode)
-			}
+		if provider == "4PX" {
 			if services[i].FpxChannelID == nil {
 				return fmt.Errorf("select a 4PX service collection record for service %q", services[i].ServiceCode)
 			}
@@ -374,8 +324,8 @@ func (s *ShippingService) validateAndHydratePublishedCarrierServiceCollections(s
 			services[i].ServiceCode = channel.ServiceCode
 			services[i].ServiceName = channel.DisplayName
 			services[i].Countries = channel.Countries
-		} else if services[i].FpxChannelID != nil || services[i].YanwenPublishedChannelID != nil {
-			return fmt.Errorf("generic carrier service %q cannot reference a 4PX or Yanwen service collection", services[i].ServiceCode)
+		} else if services[i].FpxChannelID != nil {
+			return fmt.Errorf("generic carrier service %q cannot reference a 4PX service collection", services[i].ServiceCode)
 		}
 		services[i].Countries = shipping.NormalizeShippingServiceCollectionCountryCodes(services[i].Countries)
 	}

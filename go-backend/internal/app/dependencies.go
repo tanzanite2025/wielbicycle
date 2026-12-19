@@ -39,6 +39,7 @@ const defaultDevStorefrontOrigin = "http://localhost:23440"
 
 type Repositories struct {
 	User                                 *repository.UserRepository
+	AuthRefreshTokenSession              *repository.AuthRefreshTokenSessionRepository
 	Post                                 *repository.PostRepository
 	DownloadDocument                     *repository.DownloadDocumentRepository
 	BlogCategory                         *repository.BlogCategoryRepository
@@ -94,13 +95,6 @@ type Repositories struct {
 	ExchangeRate                         *repository.ExchangeRateRepository
 	Shipping                             *repository.ShippingRepository
 	FpxAPIConfig                         *repository.FpxAPIConfigRepository
-	YanwenAPIConfig                      *repository.YanwenAPIConfigRepository
-	YanwenPublishedChannel               *repository.YanwenPublishedChannelRepository
-	YanwenProductCatalog                 *repository.YanwenProductCatalogRepository
-	YanwenCountryCatalog                 *repository.YanwenCountryCatalogRepository
-	YanwenWarehouseCatalog               *repository.YanwenWarehouseCatalogRepository
-	YanwenWaybill                        *repository.YanwenWaybillRepository
-	YanwenTrackingSnapshot               *repository.YanwenTrackingSnapshotRepository
 	Coupon                               *repository.CouponRepository
 	Loyalty                              *repository.LoyaltyRepository
 	LoyaltyProgram                       *repository.LoyaltyProgramRepository
@@ -171,7 +165,6 @@ type Services struct {
 	ProductQualityRequirement          *service.ProductQualityRequirementService
 	Cart                               *service.CartService
 	Setting                            *service.SettingService
-	WebsiteProfile                     *service.WebsiteProfileService
 	WebsiteName                        *service.WebsiteNameService
 	RefundCancellationPolicy           *service.RefundCancellationPolicyService
 	PayPalDisputeInvoiceSellerProfile  *service.PayPalDisputeInvoiceSellerProfileService
@@ -229,16 +222,6 @@ type Services struct {
 	Audit                              *service.AuditService
 	Shipping                           *service.ShippingService
 	FpxAPI                             *service.FpxAPIService
-	YanwenGatewayConfiguration         *service.YanwenGatewayConfigurationService
-	YanwenOfficialCatalog              *service.YanwenOfficialCatalogService
-	YanwenWaybillOperations            *service.YanwenWaybillOperationsService
-	YanwenTrackingOperations           *service.YanwenTrackingOperationsService
-	YanwenOperationsOverview           *service.YanwenOperationsOverviewService
-	YanwenPublishedCollection          *service.YanwenPublishedCollectionService
-	YanwenKoreaPCCCVerification        *service.YanwenKoreaPersonalCustomsClearanceCodeService
-	YanwenUSAddressVerification        *service.YanwenUnitedStatesAddressVerificationService
-	YanwenTrackingPolling              *service.YanwenTrackingPollingService
-	YanwenTrackingAlerts               *service.YanwenTrackingAlertService
 	Spoke                              *service.SpokeService
 	WheelsetLacing                     *service.WheelsetLacingService
 	QuickBuy                           *service.QuickBuyService

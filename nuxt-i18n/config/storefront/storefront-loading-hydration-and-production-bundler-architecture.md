@@ -221,8 +221,8 @@ Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 
 
 | 顺序 | 页面目录与交付顺序 | 命名空间 |
 | --- | --- | --- |
-| 1 | `/support`。配送、支付和售后政策已完成。FAQ 界面暂缓，后续与后台编辑和发布链路一起验收。保修入口、查询和四个专题标签页已完成。 | `supportShipping`、`supportPayment`、`supportFaqs`、`supportAfterSales`、`supportWarranty`、`supportWarrantyCheck`、`warrantyDamagedLost`、`warrantyPolicy`、`warrantyAccidentalDamage`、`warrantySubmitClaim` |
-| 2 | `/shop` 与 `/policies`。商城入口 SEO、退款与取消页面字典、服务条款和 Cookie 政策已完成。隐私政策用作已覆盖 20 语言的对照。 | `shopRootCollectionPageSeo`、`refundCancellation`、`terms`、`cookie` |
+| 1 | `/support`。配送、支付、订单售后和退款入口集中在支持与服务下。物流配送包含配送概览及丢件、破损和缺件处理；保修与申请包含制造缺陷保修、意外损坏和提交申请三个标签页，并独立提供保修查询。FAQ 界面暂缓，后续与后台编辑和发布链路一起验收。 | `supportShipping`、`supportPayment`、`supportFaqs`、`supportAfterSales`、`supportWarranty`、`supportWarrantyCheck`、`warrantyDamagedLost`、`warrantyPolicy`、`warrantyAccidentalDamage`、`warrantySubmitClaim`、`refundCancellation` |
+| 2 | `/shop` 与 `/policies`。商城入口 SEO、服务条款和 Cookie 政策已完成。退款与取消政策入口已迁至 `/support/refund-cancellation`。隐私政策用作已覆盖 20 语言的对照。 | `shopRootCollectionPageSeo`、`terms`、`cookie` |
 | 3 | `/company`。联系方式、品牌故事、认证页、工厂介绍、外观、孔型和 OEM/ODM 页已完成；下一步处理全球合作伙伴页面。合作表单与其入口一起验收。 | `companyContact`、`companyOurStory`、`companyCertificates`、`companyAboutFactory`、`companyAboutAppearance`、`companyAboutHolePatterns`、`companyOemOdm`、`companyGlobalPartners` |
 | 4 | `/resources`。会员与积分的三个标签页、图片仓库主页面和两个图片分类页已完成 20 种语言。 | `resourcesMembershipMyInfo`、`resourcesMembershipLevers`、`resourcesMembershipReferral`、`resourcesPictureWarehouseShared`、`resourcesPictureWarehouseBrand`、`resourcesPictureWarehouseRiders` |
 | 5 | `/guides/wheelset-buyers` 与塔基工具。入口、购买概览、安全说明、组装／定制服务、外观定制，以及塔基指南和共用选择器均已覆盖 20 种语言；塔基标准与购买指南共用统一术语。 | `guidesWheelsetBuyers`、`guidesWheelsetBuyersOverview`、`guidesWheelsetBuyersSafety`、`guidesWheelsetBuyersSample`、`guidesWheelsetBuyersAppearance`、`guidesWheelsetBuyersChooseFreehub`、`wheelsetFreehubHelper` |
@@ -240,7 +240,7 @@ Schwalbe 外胎选择器的 `guidesSchwalbeTireSelector` 字典包含 288 个文
 
 售后政策通过标准生产构建。生产预览验证了 20 种语言的 SSR 标题、65 条政策文案、关键期限与费用、动态联系信息位置及本地化政策链接。法语首页和支付页均未请求售后字典，经页脚进入售后页时只请求法语字典，切换日语时只追加日语字典。移动端直达阿拉伯语售后页时采用 RTL，只请求阿拉伯语售后字典。FAQ 前台展示来自后台发布的分类和问答内容，该批继续暂缓；重新安排时会连同后台编辑、发布和缓存刷新一起验收。
 
-保修功能组通过标准生产构建，并检查了构建生成的六类字典每类 20 个语言版本及插值占位符。生产预览验证了保修入口、查询和四个标签页在 20 种语言下的服务端标题与正文，以及四个虚拟标签路由的语言标签和阿拉伯语 RTL。首页没有提前下载保修页面字典。保修查询只加载当前语言的查询界面字典，保修页面只加载入口和当前标签页对应的字典；切换到日语时只追加入口和当前标签页的日语字典。阿拉伯语移动端只请求入口和当前标签页字典。使用本地后端响应验证了查询页展示发货信息、服务记录、错误状态及本地化日期；申请流程展示本地化成功提示，并在刷新时继续显示接口更新后的处理结果。Go 侧两组保修 API 契约测试通过。
+保修功能组通过标准生产构建，并检查了构建生成的六类字典每类 20 个语言版本及插值占位符。生产预览验证了保修入口、查询和三个标签页在 20 种语言下的服务端标题与正文，以及三个虚拟标签路由的语言标签和阿拉伯语 RTL。物流破损、缺件和丢件说明归入物流与配送，不再作为保修标签。首页没有提前下载保修页面字典。保修查询只加载当前语言的查询界面字典，保修页面只加载入口和当前标签页对应的字典；切换到日语时只追加入口和当前标签页的日语字典。阿拉伯语移动端只请求入口和当前标签页字典。使用本地后端响应验证了查询页展示发货信息、服务记录、错误状态及本地化日期；申请流程展示本地化成功提示，并在刷新时继续显示接口更新后的处理结果。Go 侧两组保修 API 契约测试通过。
 
 商城入口 SEO 通过标准生产构建，首页关键 CSS 最大为 8.27 KiB gzip，预算为 16 KiB。生产预览使用模拟分类 API，验证了 20 种语言的 SSR 标题、搜索和社交元数据、canonical 以及包含 API 分类的 `CollectionPage`。法语首页未请求商城入口字典，站内进入商城时只请求法语字典，切换日语只追加日语字典。移动端直达阿拉伯语商城时采用 RTL，只请求阿拉伯语商城入口字典。连接本地后端后，商城、分类与轮组指南的英文、简中和法语组合回归共通过 27 条路由。
 
@@ -320,7 +320,7 @@ npm run test:backend-configured-page-faq-ssr
 生产浏览器验收至少覆盖：
 
 1. 禁用缓存的新会话首次打开桌面和窄屏首页、胎压页、胎宽兼容页及 Schwalbe 页。先不滚动、不悬停链接，记录初始请求，再滚动激活。进入预加载边距内的区块允许立即下载，不能要求所有 FAQ 都等到滚动。
-2. 检查完整 SSR 问答、标题、canonical、hreflang 与 JSON-LD；从有 FAQ 页面切到其他页面及切语言后，不遗留旧 schema。以需要富文本的 `/website/me-this-website` 和 `/website/why-this-name` 为对照，确认共享安全依赖仍能及时加载。
+2. 检查完整 SSR 问答、标题、canonical、hreflang 与 JSON-LD；从有 FAQ 页面切到其他页面及切语言后，不遗留旧 schema。以需要富文本的 `/website/why-this-name` 为对照，确认共享安全依赖仍能及时加载。
 3. 检查 CSR 返回首页、主按钮锚点、占位高度，以及激活后的 FAQ 展开与键盘交互。
 4. 四种布局分别检查未激活页脚前切语言、已激活页脚填邮箱草稿后切语言；账户页签与侧栏开关后地址草稿保留。记录 hydration 警告、控制台错误与网络失败。
 5. 请求各语言首页，核对 `no-store` 与无 Nitro HTML cache 配置；构建哈希变化后验证 HTML 与资源版本一致。现有 `check:html-cache` 不能代替全部语言首页及浏览器缓存层的实测。

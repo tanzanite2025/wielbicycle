@@ -289,8 +289,15 @@
           <!-- 桌面端 Agent 样式覆盖 (如果需要精确对齐原版) -->
           <!-- 注意: :style 优先级高于 class。原版 PC 端 visitor 是蓝色背景。 -->
           
-          <div class="tz-caption md:text-[14px] mb-1 opacity-70">
-            {{ message.is_agent ? 'Agent' : message.sender_name }}
+          <div class="mb-1 flex items-center gap-2 tz-caption opacity-70 md:text-[14px]">
+            <MembershipTierMemberAvatar
+              :avatar="chatMessageAvatar(message)"
+              :display-name="chatMessageSenderName(message)"
+              :level-name="message.is_agent || !isMemberLogged ? '' : String(levelName || '')"
+              :show-tier-badge="!message.is_agent && isMemberLogged"
+              :size="28"
+            />
+            <span>{{ chatMessageSenderName(message) }}</span>
           </div>
           
           <div class="flex flex-col md:flex-row md:items-end gap-1 md:gap-2">
@@ -517,12 +524,17 @@ import { computed, ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useThrottleFn } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
 import ChatAttachmentHub from './ChatAttachmentHub.vue'
+import MembershipTierMemberAvatar from '~/components/MembershipTierMemberAvatar.vue'
 import type { ChatAttachmentActionId } from '~/composables/chat/useChatAttachmentActions'
 import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import { getStorefrontLocaleEntry } from '~/utils/storefrontLocales'
 import { uploadSpecAccept } from '~/utils/uploadSpecs'
 
 const props = defineProps<{
+  user?: Record<string, any> | null
+  selectedAgent?: Record<string, any> | null
+  isMemberLogged?: boolean
+  levelName?: string | number
   messages: any[]
   hasOlderMessages: boolean
   isLoadingOlderMessages: boolean
@@ -559,6 +571,14 @@ const cameraInput = ref<HTMLInputElement | null>(null)
 const attachmentActionsRoot = ref<HTMLElement | null>(null)
 const attachmentHubOpen = ref(false)
 const isDesktop = ref(false)
+
+const chatMessageAvatar = (message: any) => message?.is_agent
+  ? String(props.selectedAgent?.avatar || '')
+  : String(props.user?.avatar || '')
+
+const chatMessageSenderName = (message: any) => message?.is_agent
+  ? String(props.selectedAgent?.name || message?.sender_name || 'Agent')
+  : String(message?.sender_name || props.user?.display_name || props.user?.username || 'Guest')
 
 const closeChatAttachmentHub = () => {
   attachmentHubOpen.value = false

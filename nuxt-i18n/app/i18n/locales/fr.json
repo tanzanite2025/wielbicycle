@@ -764,8 +764,7 @@
       "certificates": "Certificats",
       "membershipPoints": "Adhésion et points",
       "pictureWarehouse": "Photothèque",
-      "contact": "Nous contacter",
-      "aboutWebsite": "Moi et ce site"
+      "contact": "Nous contacter"
     },
     "index": {
       "title": "Company",
@@ -1063,7 +1062,6 @@
       "certificates": "Certificats",
       "membershipPoints": "Adhésion et points",
       "pictureWarehouse": "Photothèque",
-      "meThisWebsite": "Moi et ce site",
       "whyThisName": "Pourquoi ce nom",
       "workbenchFeed": "Actualités de l’atelier"
     },
@@ -1472,6 +1470,9 @@
     "shopTitle": "Produits recommandés",
     "productDetailTitle": "Vous aimerez peut-être aussi"
   },
+  "resourcesDownloads": {
+    "navLabel": "Téléchargements"
+  },
   "search": {
     "placeholder": "Rechercher...",
     "button": "Rechercher",
@@ -1631,13 +1632,29 @@
     "nav": {
       "faqs": "Questions fréquentes",
       "payment": "Paiement",
-      "shipping": "Livraison",
-      "afterSales": "Service après-vente",
-      "warranty": "Garantie",
-      "warrantyCheck": "Vérifier la garantie",
       "productFeedback": "Avis sur les produits",
       "spokeCalculator": "Calculateur de rayons",
-      "testReport": "Rapports d’essai"
+      "testReport": "Rapports d’essai",
+      "warrantyBadge": "Demander une garantie",
+      "shippingOverview": "Options de livraison et suivi",
+      "submitWarranty": "Envoyer une demande de garantie",
+      "delivery-issues": "Colis perdu, endommagé ou incomplet",
+      "afterSalesBadge": "Remboursement · retour",
+      "accidentalDamage": "Dommages accidentels et remplacement après accident",
+      "refundCancellationBadge": "Remboursement · annulation",
+      "shippingBadge": "Perdu · endommagé",
+      "warrantyCheckBadge": "Vérifier le statut",
+      "warrantyPolicy": "Garantie contre les défauts de fabrication",
+      "afterSales": "Commandes et service après-vente",
+      "shipping": "Livraison et expédition",
+      "warranty": "Garantie et demandes",
+      "warrantyCheck": "Vérifier le statut de garantie",
+      "refundCancellation": "Remboursements et annulations",
+      "returnsAndRefunds": "Retours et remboursements",
+      "deliveryDelayTitle": "Livraison retardée ou suivi sans mise à jour",
+      "deliveryDelayContact": "Contacter le service client",
+      "deliveryDelayDescription": "Le suivi peut être interrompu pendant le transport international, le dédouanement ou le transfert entre transporteurs. Sans mise à jour pendant plus de 7 jours, contactez le service client avec vos numéros de commande et de suivi.",
+      "deliveryIssuesDescription": "Procédure en cas de retard, colis perdu ou endommagé, ou article manquant."
     }
   },
   "toolsNavigation": {
@@ -1774,8 +1791,5 @@
       "previousPhoto": "Photo précédente",
       "nextPhoto": "Photo suivante"
     }
-  },
-  "resourcesDownloads": {
-    "navLabel": "Téléchargements"
   }
 }

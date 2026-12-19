@@ -25,7 +25,28 @@ const outputPaths = {
   ),
 }
 
-const expectedLocales = ['en', 'zh_cn']
+const expectedLocales = [
+  'en',
+  'zh_cn',
+  'fr',
+  'de',
+  'es',
+  'ja',
+  'ko',
+  'it',
+  'pt',
+  'ru',
+  'ar',
+  'nl',
+  'tr',
+  'id',
+  'th',
+  'sv',
+  'da',
+  'fi',
+  'hi',
+  'ms',
+]
 const expectedFields = ['status', 'intro', 'eyebrow', 'title', 'body', 'note']
 
 const historicalMigrationChecks = [

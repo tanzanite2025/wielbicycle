@@ -31,6 +31,7 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
 import { RefreshCw } from '@lucide/vue'
+import { toast } from 'vue-sonner'
 import CustomerAccountsFilterPanel from '@/components/admin/customer/CustomerAccountsFilterPanel.vue'
 import CustomerAccountsTablePanel from '@/components/admin/customer/CustomerAccountsTablePanel.vue'
 import type {
@@ -46,6 +47,7 @@ import axios from '@/utils/axios'
 
 const loading = ref(false)
 const customers = ref<CustomerAccount[]>([])
+const requestSequence = ref(0)
 
 const filters = reactive<CustomerFilters>({
   search: '',
@@ -84,6 +86,7 @@ const formatFullName = (customer: CustomerAccount): string => {
 }
 
 const fetchCustomers = async (): Promise<void> => {
+  const requestID = ++requestSequence.value
   loading.value = true
   try {
     const params = {
@@ -93,12 +96,15 @@ const fetchCustomers = async (): Promise<void> => {
       ...(filters.status !== 'all' ? { status: filters.status } : {})
     }
     const response = await axios.get<CustomerListResponse>('/api/admin/customers', { params })
+    if (requestID !== requestSequence.value) return
     customers.value = response.data.customers || []
     pagination.total = response.data.pagination?.total || 0
   } catch (error) {
+    if (requestID !== requestSequence.value) return
     console.error('Failed to fetch customers:', error)
+    toast.error('客户账户读取失败')
   } finally {
-    loading.value = false
+    if (requestID === requestSequence.value) loading.value = false
   }
 }
 

@@ -1,14 +1,9 @@
 <template>
   <div class="support-warranty">
     <!-- SEO-friendly hidden H1 -->
-    <h1 class="support-page__title support-page__title--sr-only">{{ t('supportWarranty.title') }}</h1>
+    <h1 class="support-page__title support-page__title--sr-only">{{ t('support.nav.warranty') }}</h1>
 
     <!-- Tab Components -->
-    <WarrantyDamagedLostTab
-      v-if="activeTab === 'damaged-lost'"
-      :contact-email="supportEmail"
-    />
-    
     <WarrantyWarrantyPolicyTab
       v-if="activeTab === 'warranty'"
       :contact-email="supportEmail"
@@ -28,34 +23,27 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
-import WarrantyDamagedLostTab from '~/components/warranty/DamagedLostTab.vue'
+import { computed } from 'vue'
 import WarrantyWarrantyPolicyTab from '~/components/warranty/WarrantyPolicyTab.vue'
 import WarrantyAccidentalDamageTab from '~/components/warranty/AccidentalDamageTab.vue'
 import WarrantySubmitClaimTab from '~/components/warranty/SubmitClaimTab.vue'
 import { usePageSubNavigationTab } from '~/composables/usePageSubNavigationTab'
 import { warrantyTabs } from '~/utils/pageSubNavigation'
 import { useSiteSettings } from '~/composables/usePublicSettings'
-import { usePageMessages } from '~/composables/usePageMessages'
 import { useI18n } from '#imports'
 
 definePageMeta({
   layout: 'support',
   footerLabelKey: 'support.nav.warranty',
-  footerLabelFallback: 'Warranty',
+  footerLabelFallback: 'Warranty and claims',
+  footerBadgeKey: 'support.nav.warrantyBadge',
+  footerBadgeFallback: 'Apply for warranty',
 })
 
-const { locale, t } = useI18n()
-const { loadPageMessages } = usePageMessages('supportWarranty')
-
-await loadPageMessages(locale.value)
-
-watch(locale, (nextLocale) => {
-  void loadPageMessages(nextLocale)
-})
+const { t } = useI18n()
 
 useHead(() => ({
-  title: t('supportWarranty.title'),
+  title: t('support.nav.warranty'),
 }))
 
 const tabs = warrantyTabs

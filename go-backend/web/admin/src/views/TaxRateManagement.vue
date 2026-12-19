@@ -989,9 +989,8 @@ const extractTaxRateShippingTemplateRecords = (response: { data?: any }): any[] 
   return Array.isArray(payload.data) ? payload.data : []
 }
 
-// The tax admin page consumes only the generic shipping country scope. It
-// deliberately ignores carrier-provider identity and never branches on 4PX or
-// Yanwen behavior.
+// The tax admin page consumes generic shipping country scope and ignores
+// carrier-provider identity.
 const fetchTaxRateShippingTemplateScopes = async (): Promise<TaxRateShippingTemplateScopeView[]> => {
   const shippingTemplateResponse = await axios.get('/api/admin/shipping/templates')
   const scopes = extractTaxRateShippingTemplateRecords(shippingTemplateResponse).map(shippingTemplateScopeFromRecord)

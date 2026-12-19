@@ -200,7 +200,7 @@ func (h *Handler) CreateOrder(c *gin.Context) {
 		attributionContext,
 		service.OrderCreationOptions{
 			PolicyLocale:                 middleware.GetLocale(c),
-			PolicyURL:                    "/policies/refund-cancellation",
+			PolicyURL:                    "/support/refund-cancellation",
 			PolicyDisclosureAcknowledged: req.PolicyDisclosureAcknowledged,
 			PolicySource:                 "checkout_order_creation",
 			IdempotencyKey:               middleware.GetIdempotencyKey(c),

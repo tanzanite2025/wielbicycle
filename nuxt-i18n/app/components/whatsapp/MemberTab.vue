@@ -3,9 +3,12 @@
     <div class="member-tab-card w-full md:max-w-md md:mx-auto rounded-2xl p-3 md:p-4 space-y-3 md:space-y-4">
       <!-- 顶部：当前等级 / 提示 -->
       <div class="flex items-center gap-3">
-        <div class="member-tab-avatar w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center tz-caption md:text-[14px] font-semibold tz-text-primary">
-          {{ isMemberLogged ? (levelName || '—') : 'Guest' }}
-        </div>
+        <MembershipTierMemberAvatar
+          :avatar="avatar"
+          :display-name="displayName || 'Guest'"
+          :level-name="isMemberLogged ? String(levelName || '') : ''"
+          :size="40"
+        />
         <div class="flex-1 min-w-0">
           <div class="tz-micro-label tz-text-muted truncate">
             {{ isMemberLogged ? 'Your membership' : 'Membership program' }}
@@ -78,8 +81,12 @@
 </template>
 
 <script setup lang="ts">
+import MembershipTierMemberAvatar from '~/components/MembershipTierMemberAvatar.vue'
+
 defineProps<{
   isMemberLogged: boolean
+  avatar?: string
+  displayName?: string
   levelName: string | number
   points: number | string
   tierInfo: any
@@ -100,11 +107,6 @@ defineEmits<{
   border: none;
   box-shadow: 0 8px 20px rgba(20, 32, 43, 0.1);
   backdrop-filter: blur(12px);
-}
-
-.member-tab-avatar {
-  background: var(--tz-surface-muted);
-  border: 1px solid var(--tz-border-subtle);
 }
 
 .member-tab-metric {

@@ -268,7 +268,6 @@ If a frontend build fails immediately after checkout, run `npm install` in that 
 - Multi-carrier logistics three-tier short-link architecture: `docs/design/cross-border-logistics-three-tier-architecture.md`
 - Published route identity, customer billing templates, provider-cost isolation and Nuxt contract: `docs/design/shipping-service-collection-data-contract.md`
 - Customer shipping quote plans and price-lock architecture: `docs/design/shipping-quote-plan-architecture.md`
-- Yanwen small-packet cross-border logistics implementation specification: `docs/design/yanwen/yanwen-logistics-hub-integration-architecture.md`
 - 4PX service catalog and gateway integration specification: `docs/design/4px/4px-logistics-hub-integration-architecture.md`
 - Customer service workbench deep interaction bugs and remediation spec: `docs/design/customer-service-workbench-deep-bugs-and-interaction-spec.md`
 - Admin dashboard command center and operational intelligence architecture: `docs/design/admin-dashboard-command-center-architecture.md`

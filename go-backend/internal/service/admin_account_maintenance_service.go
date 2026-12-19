@@ -129,6 +129,7 @@ func (s *AdminAccountMaintenanceService) EnsureBackofficeAccount(input AdminAcco
 				return err
 			}
 			oldValue := marshalAdminAccountSnapshot(existing)
+			existing.AuthVersion++
 			if err := applyAdminAccountMaintenanceInput(&existing, updateInput); err != nil {
 				return err
 			}
@@ -172,12 +173,7 @@ func (s *AdminAccountMaintenanceService) ListBackofficeAccounts(search string) (
 		return nil, ErrAdminAccountStoreUnavailable
 	}
 
-	query := s.db.Where("role IN ?", []string{
-		auth.RoleAdmin.String(),
-		auth.RoleManager.String(),
-		auth.RoleEditor.String(),
-		auth.RoleSupport.String(),
-	})
+	query := s.db.Where("LOWER(role) IN ?", auth.BackofficeRoleNames())
 	if trimmedSearch := strings.TrimSpace(search); trimmedSearch != "" {
 		pattern := "%" + trimmedSearch + "%"
 		query = query.Where(

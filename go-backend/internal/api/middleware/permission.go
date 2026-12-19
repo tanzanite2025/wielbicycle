@@ -18,7 +18,7 @@ func RequirePermission(permission auth.Permission) gin.HandlerFunc {
 			return
 		}
 
-		role := auth.Role(userRole.(string))
+		role := auth.NormalizeRole(userRole.(string))
 
 		// 检查角色是否有效
 		if !role.IsValid() {
@@ -51,7 +51,7 @@ func RequireAnyPermission(permissions ...auth.Permission) gin.HandlerFunc {
 			return
 		}
 
-		role := auth.Role(userRole.(string))
+		role := auth.NormalizeRole(userRole.(string))
 
 		if !role.IsValid() {
 			c.JSON(http.StatusForbidden, gin.H{"error": "Invalid role"})
@@ -91,7 +91,7 @@ func RequireAllPermissions(permissions ...auth.Permission) gin.HandlerFunc {
 			return
 		}
 
-		role := auth.Role(userRole.(string))
+		role := auth.NormalizeRole(userRole.(string))
 
 		if !role.IsValid() {
 			c.JSON(http.StatusForbidden, gin.H{"error": "Invalid role"})
@@ -125,7 +125,7 @@ func RequireRoleAuth(roles ...auth.Role) gin.HandlerFunc {
 			return
 		}
 
-		role := auth.Role(userRole.(string))
+		role := auth.NormalizeRole(userRole.(string))
 
 		// 检查是否是指定角色之一
 		hasRole := false
@@ -151,7 +151,7 @@ func RequireRoleAuth(roles ...auth.Role) gin.HandlerFunc {
 
 // RequireBackofficeAccess requires an active staff role for admin surfaces.
 func RequireBackofficeAccess() gin.HandlerFunc {
-	return RequireRoleAuth(auth.RoleAdmin, auth.RoleManager, auth.RoleEditor, auth.RoleSupport)
+	return RequireRoleAuth(auth.RoleAdmin, auth.RoleManager, auth.RoleEditor, auth.RoleSupport, auth.RoleViewer)
 }
 
 // AdminOnly 仅管理员中间件

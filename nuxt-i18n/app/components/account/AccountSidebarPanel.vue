@@ -1,17 +1,34 @@
 <template>
   <section class="account-sidebar" :aria-label="t('accountSidebar.ariaLabel', 'Account sidebar')">
     <header class="account-sidebar__hero">
-      <div class="account-sidebar__hero-main">
-        <p class="account-sidebar__kicker">
-          {{ t('accountSidebar.kicker', 'Account Hub') }}
-        </p>
-        <div class="account-sidebar__hero-title-row">
-          <h2>
-            {{ isAuthenticated ? displayName : t('accountSidebar.guestTitle', 'Sign in to continue') }}
-          </h2>
-          <button v-if="isAuthenticated" type="button" class="account-sidebar__logout" @click="logout">
-            <Icon name="lucide:log-out" />
-            {{ t('user.logout', 'Logout') }}
+      <div class="account-sidebar__identity">
+        <MembershipTierMemberAvatar
+          v-if="isAuthenticated"
+          :avatar="String(auth.user.value?.avatar || '')"
+          :display-name="displayName"
+          :level-name="String(levelName || '')"
+          :size="60"
+        />
+        <div class="account-sidebar__hero-main">
+          <p class="account-sidebar__kicker">
+            {{ t('accountSidebar.kicker', 'Account Hub') }}
+          </p>
+          <div class="account-sidebar__hero-title-row">
+            <h2>
+              {{ isAuthenticated ? displayName : t('accountSidebar.guestTitle', 'Sign in to continue') }}
+            </h2>
+            <button v-if="isAuthenticated" type="button" class="account-sidebar__logout" @click="logout">
+              <Icon name="lucide:log-out" />
+              {{ t('user.logout', 'Logout') }}
+            </button>
+          </div>
+          <button
+            v-if="isAuthenticated"
+            type="button"
+            class="account-sidebar__choose-avatar"
+            @click="avatarPickerOpen = true"
+          >
+            {{ chooseAvatarLabel }}
           </button>
         </div>
       </div>
@@ -80,6 +97,14 @@
       </div>
     </template>
 
+    <MemberAvatarPresetPicker
+      v-if="avatarPickerOpen"
+      v-model="avatarPickerOpen"
+      :avatar="String(auth.user.value?.avatar || '')"
+      :display-name="displayName"
+      :level-name="String(levelName || '')"
+    />
+
     <LazyAuthModal
       v-if="showAuthModal"
       v-model="showAuthModal"
@@ -95,6 +120,8 @@
 import { computed, inject, onMounted, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import AccountLoginPrompt from '~/components/account/AccountLoginPrompt.vue'
+import MembershipTierMemberAvatar from '~/components/MembershipTierMemberAvatar.vue'
+import MemberAvatarPresetPicker from '~/components/MemberAvatarPresetPicker.vue'
 import { useAuth } from '~/composables/useAuth'
 import { ApiRequestError } from '~/composables/useApiRequest'
 import { useMembership } from '~/composables/useMembership'
@@ -102,7 +129,7 @@ import { useWishlist } from '~/composables/useWishlist'
 
 type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const auth = useAuth()
 const { items: wishlistItems, loadWishlist } = useWishlist()
 const {
@@ -120,6 +147,7 @@ const {
 const sidePanel = inject<{ closeLeft?: () => void }>('sidePanel', {})
 const showAuthModal = ref(false)
 const authMode = ref<'login' | 'register'>('login')
+const avatarPickerOpen = ref(false)
 const activeTab = ref<AccountTabId>('points')
 const openedAccountTabIds = ref(new Set<AccountTabId>(['points']))
 type CheckInStatus = 'idle' | 'success' | 'already' | 'error'
@@ -141,6 +169,7 @@ const tabs: Array<{ id: AccountTabId; icon: string; labelKey: string; label: str
 const isAuthenticated = computed(() => auth.isAuthenticated.value)
 const pointsNumber = computed(() => Number(points.value || 0))
 const membershipLoading = computed(() => tierConfigsLoading.value || auth.loading.value)
+const chooseAvatarLabel = computed(() => locale.value.toLowerCase().startsWith('zh') ? '更换头像' : 'Choose avatar')
 
 const displayName = computed(() => {
   const user = auth.user.value
@@ -241,8 +270,16 @@ watch(
 }
 
 .account-sidebar__hero-main {
-  width: 100%;
+  width: auto;
+  flex: 1 1 auto;
   min-width: 0;
+}
+
+.account-sidebar__identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.9rem;
 }
 
 .account-sidebar__hero-title-row {
@@ -278,6 +315,21 @@ watch(
   color: var(--tz-text-secondary);
   font-size: 14px;
   line-height: 1.45;
+}
+
+.account-sidebar__choose-avatar {
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background: var(--tz-surface-subtle);
+  color: var(--tz-text-secondary);
+  padding: 0.35rem 0.7rem;
+  font-size: var(--tz-type-micro-label);
+  font-weight: 800;
+}
+
+.account-sidebar__choose-avatar:hover {
+  background: var(--tz-site-accent);
+  color: #ffffff;
 }
 
 .account-sidebar__logout {

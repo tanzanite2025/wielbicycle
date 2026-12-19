@@ -764,8 +764,7 @@
       "certificates": "Сертификаты",
       "membershipPoints": "Участие и баллы",
       "pictureWarehouse": "Фотогалерея",
-      "contact": "Связаться с нами",
-      "aboutWebsite": "Я и этот сайт"
+      "contact": "Связаться с нами"
     },
     "index": {
       "title": "Company",
@@ -1072,7 +1071,6 @@
       "certificates": "Сертификаты",
       "membershipPoints": "Участие и баллы",
       "pictureWarehouse": "Фотогалерея",
-      "meThisWebsite": "Я и этот сайт",
       "whyThisName": "Почему такое название",
       "workbenchFeed": "Новости мастерской"
     },
@@ -1472,6 +1470,9 @@
     "shopTitle": "Рекомендуемые товары",
     "productDetailTitle": "Вам также может понравиться"
   },
+  "resourcesDownloads": {
+    "navLabel": "Загрузки"
+  },
   "search": {
     "placeholder": "Поиск...",
     "button": "Поиск",
@@ -1631,13 +1632,29 @@
     "nav": {
       "faqs": "Частые вопросы",
       "payment": "Оплата",
-      "shipping": "Доставка",
-      "afterSales": "Послепродажное обслуживание",
-      "warranty": "Гарантия",
-      "warrantyCheck": "Проверка гарантии",
       "productFeedback": "Отзывы о товарах",
       "spokeCalculator": "Калькулятор спиц",
-      "testReport": "Отчёты об испытаниях"
+      "testReport": "Отчёты об испытаниях",
+      "warrantyBadge": "Подать заявку",
+      "shippingOverview": "Варианты доставки и отслеживание",
+      "submitWarranty": "Подать заявку на гарантию",
+      "delivery-issues": "Утерянная, повреждённая или неполная посылка",
+      "afterSalesBadge": "Возврат · компенсация",
+      "accidentalDamage": "Случайные повреждения и замена после аварии",
+      "refundCancellationBadge": "Возврат · отмена",
+      "shippingBadge": "Утеряно · повреждено",
+      "warrantyCheckBadge": "Проверить статус",
+      "warrantyPolicy": "Гарантия на производственные дефекты",
+      "afterSales": "Заказы и послепродажное обслуживание",
+      "shipping": "Доставка и отслеживание",
+      "warranty": "Гарантия и обращения",
+      "warrantyCheck": "Проверить статус гарантии",
+      "refundCancellation": "Возврат средств и отмена",
+      "returnsAndRefunds": "Возврат товара и денег",
+      "deliveryDelayTitle": "Задержка доставки или отсутствие обновлений отслеживания",
+      "deliveryDelayContact": "Связаться с поддержкой",
+      "deliveryDelayDescription": "Отслеживание может приостанавливаться во время международной перевозки, таможенного оформления или передачи между перевозчиками. Если обновлений нет более 7 дней, обратитесь в поддержку и укажите номера заказа и отправления.",
+      "deliveryIssuesDescription": "Порядок действий при задержке, утере или повреждении посылки и недостаче."
     }
   },
   "toolsNavigation": {
@@ -1774,8 +1791,5 @@
       "previousPhoto": "Предыдущее фото",
       "nextPhoto": "Следующее фото"
     }
-  },
-  "resourcesDownloads": {
-    "navLabel": "Загрузки"
   }
 }

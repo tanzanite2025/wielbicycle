@@ -14,7 +14,6 @@ type ShippingService struct {
 	readOnlyRecoveryVerification bool
 	shippingRepo                 *repository.ShippingRepository
 	productRepo                  *repository.ProductRepository
-	yanwenPublishedCollection    YanwenPublishedCollectionReferenceReader
 	orderRepo                    *repository.OrderRepository
 	txManager                    *repository.TxManager
 	currencyPolicy               *CurrencyPolicyService
@@ -211,17 +210,6 @@ func (s *ShippingService) ConfigureOrderRepository(orderRepo *repository.OrderRe
 		return
 	}
 	s.orderRepo = orderRepo
-}
-
-// ConfigureYanwenPublishedCollectionService supplies the narrow, read-only
-// Yanwen collection projection used by generic shipping template operations.
-func (s *ShippingService) ConfigureYanwenPublishedCollectionService(
-	collectionService YanwenPublishedCollectionReferenceReader,
-) {
-	if s == nil {
-		return
-	}
-	s.yanwenPublishedCollection = collectionService
 }
 
 func (s *ShippingService) ConfigureTxManager(txManager *repository.TxManager) {

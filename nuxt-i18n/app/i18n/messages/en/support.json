@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "All FAQs",
     "payment": "Payment",
-    "shipping": "Shipping",
-    "afterSales": "After-sales service",
-    "warranty": "Warranty",
-    "warrantyCheck": "Warranty check",
     "productFeedback": "Product feedback",
     "spokeCalculator": "Spoke calculator",
-    "testReport": "Test reports"
+    "testReport": "Test reports",
+    "warrantyBadge": "Apply for warranty",
+    "shippingOverview": "Delivery options and tracking",
+    "submitWarranty": "Submit a warranty claim",
+    "delivery-issues": "Lost, damaged, or missing deliveries",
+    "afterSalesBadge": "Refunds · returns",
+    "accidentalDamage": "Accidental damage and crash replacement",
+    "refundCancellationBadge": "Refunds · cancellations",
+    "shippingBadge": "Lost · damaged",
+    "warrantyCheckBadge": "Check status",
+    "warrantyPolicy": "Manufacturing defect warranty",
+    "afterSales": "Orders and after-sales",
+    "shipping": "Shipping and delivery",
+    "warranty": "Warranty and claims",
+    "warrantyCheck": "Check warranty status",
+    "refundCancellation": "Refunds and cancellations",
+    "returnsAndRefunds": "Returns and refunds",
+    "deliveryDelayTitle": "Delivery is delayed or tracking has stopped",
+    "deliveryDelayContact": "Contact customer support",
+    "deliveryDelayDescription": "Tracking can pause during international transit, customs clearance, or carrier handoffs. If there has been no update for more than 7 days, contact customer support with your order and tracking numbers.",
+    "deliveryIssuesDescription": "Steps for delays, lost shipments, damage, or missing items."
   }
 }

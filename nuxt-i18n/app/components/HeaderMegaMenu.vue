@@ -204,7 +204,12 @@
                     <span v-if="shouldShowCardLabel(card)" class="header-mega-card__label">
                       {{ cardLabel(card) }}
                     </span>
-                    <span class="header-mega-card__title">{{ cardTitle(card) }}</span>
+                    <span class="header-mega-card__title-row">
+                      <span class="header-mega-card__title">{{ cardTitle(card) }}</span>
+                      <span v-if="cardBadge(card)" class="header-mega-card__badge">
+                        {{ cardBadge(card) }}
+                      </span>
+                    </span>
                   </span>
 
                   <span
@@ -298,7 +303,6 @@ type MobileProductsTabId = 'categories' | 'storePicks'
 const separatedColumnSectionIds = new Set<PrimaryMegaNavSection['id']>([
   'technology',
   'resources',
-  'support',
   'company',
   'guides',
 ])
@@ -477,6 +481,11 @@ const cardLabel = (card: PrimaryMegaNavCard) => {
 
 const cardTitle = (card: PrimaryMegaNavCard) => {
   return card.title || cardLabel(card)
+}
+
+const cardBadge = (card: PrimaryMegaNavCard) => {
+  if (card.badgeKey && te(card.badgeKey)) return t(card.badgeKey) as string
+  return card.badgeFallback || ''
 }
 
 const normalizeLabel = (value: string) => {
@@ -1058,6 +1067,31 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   font-weight: 800;
   line-height: var(--mega-card-title-line-height);
   letter-spacing: 0;
+}
+
+.header-mega-card__title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.header-mega-card__title-row:first-child .header-mega-card__title {
+  margin-top: 0;
+}
+
+.header-mega-card__badge {
+  flex: 0 0 auto;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--mega-accent) 24%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mega-accent) 9%, transparent);
+  color: var(--mega-accent);
+  font-size: 0.65rem;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .header-mega-card__body > .header-mega-card__title:first-child {
@@ -1693,5 +1727,9 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     padding-bottom: 12px;
   }
 
+}
+.header-mega__grid--support .header-mega-card--has-children .header-mega-card__children {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
 }
 </style>

@@ -20,7 +20,7 @@ import (
 	"commerce-platform/internal/service"
 )
 
-func TestWebsiteProfileAndGenericSettingsHTTPRejectInvalidMediaWith400AndNoPartialWrites(t *testing.T) {
+func TestGenericSettingsHTTPRejectsInvalidMediaWith400AndNoPartialWrites(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{Logger: logger.Default.LogMode(logger.Silent)})
 	require.NoError(t, err)
@@ -33,17 +33,13 @@ func TestWebsiteProfileAndGenericSettingsHTTPRejectInvalidMediaWith400AndNoParti
 	require.NoError(t, err)
 	settings := service.NewSettingService(repository.NewSettingRepository(db), nil, 0)
 	settings.ConfigureMediaService(service.NewMediaService(repository.NewMediaRepository(db), files, nil, "https://shop.example.test", 20<<30))
-	profile := NewWebsiteProfileHandler(service.NewWebsiteProfileService(settings))
 	generic := NewSettingsHandler(service.NewAdminSettingsService(settings))
-	for _, entry := range []string{"profile image", "profile rich text", "generic single", "generic batch"} {
+	for _, entry := range []string{"generic single", "generic batch"} {
 		t.Run(entry, func(t *testing.T) {
-			payload := map[string]interface{}{"locale": "en", "title": "Must roll back", "avatar_url": "/uploads/missing.png"}
-			switch entry {
-			case "profile rich text":
-				payload = map[string]interface{}{"locale": "en", "title": "Must roll back", "statement_body": `<a href="/uploads/missing.pdf">File</a>`}
-			case "generic single":
+			payload := map[string]interface{}{}
+			if entry == "generic single" {
 				payload = map[string]interface{}{"key": "factory_image_url", "value": "/uploads/missing.png", "group": "disguised", "locale": "global", "is_public": true}
-			case "generic batch":
+			} else {
 				payload = map[string]interface{}{"settings": []map[string]interface{}{{"key": "title", "value": "Must roll back", "locale": "en"}, {"key": "avatar_url", "value": "/uploads/missing.png", "locale": "global"}}}
 			}
 			body, err := json.Marshal(payload)
@@ -57,8 +53,6 @@ func TestWebsiteProfileAndGenericSettingsHTTPRejectInvalidMediaWith400AndNoParti
 				generic.UpdateSetting(context)
 			case "generic batch":
 				generic.BatchUpdateSettings(context)
-			default:
-				profile.Update(context)
 			}
 			require.Equal(t, http.StatusBadRequest, response.Code, response.Body.String())
 			var count int64
@@ -66,12 +60,4 @@ func TestWebsiteProfileAndGenericSettingsHTTPRejectInvalidMediaWith400AndNoParti
 			require.Zero(t, count)
 		})
 	}
-	legacy := setting.Setting{Key: "avatar_url", Value: "/uploads/legacy.png", Group: setting.WebsiteProfileGroup, Locale: "global", IsPublic: true}
-	require.NoError(t, db.Create(&legacy).Error)
-	response := httptest.NewRecorder()
-	context, _ := gin.CreateTestContext(response)
-	context.Request = httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/settings/website-profile?locale=en", nil)
-	profile.Get(context)
-	require.Equal(t, http.StatusOK, response.Code)
-	require.Contains(t, response.Body.String(), legacy.Value)
 }

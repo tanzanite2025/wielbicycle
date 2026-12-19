@@ -764,8 +764,7 @@
       "certificates": "Certificati",
       "membershipPoints": "Iscrizione e punti",
       "pictureWarehouse": "Galleria fotografica",
-      "contact": "Contattaci",
-      "aboutWebsite": "Io e questo sito"
+      "contact": "Contattaci"
     },
     "index": {
       "title": "Company",
@@ -1063,7 +1062,6 @@
       "certificates": "Certificati",
       "membershipPoints": "Iscrizione e punti",
       "pictureWarehouse": "Galleria fotografica",
-      "meThisWebsite": "Io e questo sito",
       "whyThisName": "Perché questo nome",
       "workbenchFeed": "Novità dall’officina"
     },
@@ -1472,6 +1470,9 @@
     "shopTitle": "Prodotti consigliati",
     "productDetailTitle": "Potrebbero piacerti anche"
   },
+  "resourcesDownloads": {
+    "navLabel": "Download"
+  },
   "search": {
     "placeholder": "Cerca...",
     "button": "Cerca",
@@ -1631,13 +1632,29 @@
     "nav": {
       "faqs": "Domande frequenti",
       "payment": "Pagamento",
-      "shipping": "Spedizione",
-      "afterSales": "Assistenza post-vendita",
-      "warranty": "Garanzia",
-      "warrantyCheck": "Verifica della garanzia",
       "productFeedback": "Opinioni sui prodotti",
       "spokeCalculator": "Calcolatore dei raggi",
-      "testReport": "Rapporti di prova"
+      "testReport": "Rapporti di prova",
+      "warrantyBadge": "Richiedi garanzia",
+      "shippingOverview": "Opzioni di consegna e tracciamento",
+      "submitWarranty": "Invia una richiesta di garanzia",
+      "delivery-issues": "Pacco perso, danneggiato o incompleto",
+      "afterSalesBadge": "Rimborso · reso",
+      "accidentalDamage": "Danni accidentali e sostituzione dopo incidente",
+      "refundCancellationBadge": "Rimborso · annullamento",
+      "shippingBadge": "Perso · danneggiato",
+      "warrantyCheckBadge": "Verifica stato",
+      "warrantyPolicy": "Garanzia per difetti di fabbricazione",
+      "afterSales": "Ordini e assistenza post-vendita",
+      "shipping": "Spedizione e consegna",
+      "warranty": "Garanzia e richieste",
+      "warrantyCheck": "Verifica stato garanzia",
+      "refundCancellation": "Rimborsi e cancellazioni",
+      "returnsAndRefunds": "Resi e rimborsi",
+      "deliveryDelayTitle": "Consegna in ritardo o tracciamento fermo",
+      "deliveryDelayContact": "Contatta l’assistenza clienti",
+      "deliveryDelayDescription": "Il tracciamento può fermarsi durante il trasporto internazionale, lo sdoganamento o il passaggio tra corrieri. Se non ricevi aggiornamenti per oltre 7 giorni, contatta l’assistenza indicando numero ordine e tracking.",
+      "deliveryIssuesDescription": "Cosa fare in caso di ritardi, pacchi smarriti o danneggiati e articoli mancanti."
     }
   },
   "toolsNavigation": {
@@ -1774,8 +1791,5 @@
       "previousPhoto": "Foto precedente",
       "nextPhoto": "Foto successiva"
     }
-  },
-  "resourcesDownloads": {
-    "navLabel": "Download"
   }
 }

@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "Häufige Fragen",
     "payment": "Zahlung",
-    "shipping": "Versand",
-    "afterSales": "Kundendienst",
-    "warranty": "Garantie",
-    "warrantyCheck": "Garantie prüfen",
     "productFeedback": "Produktrückmeldungen",
     "spokeCalculator": "Speichenrechner",
-    "testReport": "Prüfberichte"
+    "testReport": "Prüfberichte",
+    "warrantyBadge": "Garantie beantragen",
+    "shippingOverview": "Lieferoptionen und Sendungsverfolgung",
+    "submitWarranty": "Garantieantrag einreichen",
+    "delivery-issues": "Verlorene, beschädigte oder unvollständige Sendung",
+    "afterSalesBadge": "Erstattung · Rückgabe",
+    "accidentalDamage": "Unfallschäden und Crash-Ersatz",
+    "refundCancellationBadge": "Erstattung · Stornierung",
+    "shippingBadge": "Verloren · beschädigt",
+    "warrantyCheckBadge": "Status prüfen",
+    "warrantyPolicy": "Garantie bei Herstellungsfehlern",
+    "afterSales": "Bestellungen und Kundendienst",
+    "shipping": "Versand und Lieferung",
+    "warranty": "Garantie und Anträge",
+    "warrantyCheck": "Garantiestatus prüfen",
+    "refundCancellation": "Erstattung und Stornierung",
+    "returnsAndRefunds": "Rückgabe und Erstattung",
+    "deliveryDelayTitle": "Lieferung verspätet oder Sendungsverfolgung ohne Update",
+    "deliveryDelayContact": "Kundendienst kontaktieren",
+    "deliveryDelayDescription": "Während des internationalen Transports, der Zollabfertigung oder bei Übergaben zwischen Versanddienstleistern kann die Sendungsverfolgung pausieren. Wenn es länger als 7 Tage kein Update gibt, wenden Sie sich mit Bestell- und Sendungsnummer an den Support.",
+    "deliveryIssuesDescription": "Hilfe bei Verspätungen, verlorenen oder beschädigten Paketen und fehlenden Artikeln."
   }
 }

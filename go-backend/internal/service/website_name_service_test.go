@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestWebsiteNameServiceFallsBackToEnglish(t *testing.T) {
+func TestWebsiteNameServiceKeepsLocalizedDefaultsAheadOfEnglishFallback(t *testing.T) {
 	_, settingService := newTestSettingService(t)
 	websiteNameService := NewWebsiteNameService(settingService)
 
@@ -28,7 +28,7 @@ func TestWebsiteNameServiceFallsBackToEnglish(t *testing.T) {
 	settings, err := websiteNameService.Get("fr")
 	require.NoError(t, err)
 	assert.Equal(t, "fr", settings.Locale)
-	assert.Equal(t, "Why this name", settings.Title)
+	assert.Equal(t, "Pourquoi ce nom ?", settings.Title)
 }
 
 func TestWebsiteNameServiceUsesGeneratedDefaultsWhenLocaleHasNoSettings(t *testing.T) {
@@ -37,12 +37,12 @@ func TestWebsiteNameServiceUsesGeneratedDefaultsWhenLocaleHasNoSettings(t *testi
 
 	english, err := websiteNameService.Get("en")
 	require.NoError(t, err)
-	assert.Equal(t, "Website context", english.Status)
+	assert.Equal(t, "English (for wielbicycle.com)", english.Status)
 	assert.Equal(t, "Why This Name", english.Title)
 
 	chinese, err := websiteNameService.Get("zh-CN")
 	require.NoError(t, err)
-	assert.Equal(t, "网站说明", chinese.Status)
+	assert.Equal(t, "中文版", chinese.Status)
 	assert.Equal(t, "为什么叫这个名字", chinese.Title)
 }
 
@@ -71,7 +71,7 @@ func TestWebsiteNameServiceIgnoresEmptySeedRowsWhenUsingGeneratedDefaults(t *tes
 
 	settings, err := websiteNameService.Get("en")
 	require.NoError(t, err)
-	assert.Equal(t, "Website context", settings.Status)
+	assert.Equal(t, "English (for wielbicycle.com)", settings.Status)
 	assert.Equal(t, "Why This Name", settings.Title)
 }
 

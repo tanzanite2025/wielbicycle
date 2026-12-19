@@ -5,6 +5,8 @@ import (
 	"commerce-platform/internal/pkg/config"
 	"testing"
 
+	"gorm.io/gorm"
+
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 )
@@ -68,8 +70,8 @@ func TestAuthService_Register(t *testing.T) {
 	authService := NewAuthService(mockRepo, jwtCfg)
 
 	// 测试成功注册
-	mockRepo.On("FindByEmail", "test@example.com").Return(nil, assert.AnError)
-	mockRepo.On("FindByUsername", "testuser").Return(nil, assert.AnError)
+	mockRepo.On("FindByEmail", "test@example.com").Return(nil, gorm.ErrRecordNotFound)
+	mockRepo.On("FindByUsername", "testuser").Return(nil, gorm.ErrRecordNotFound)
 	mockRepo.On("Create", mock.AnythingOfType("*user.User")).Return(nil)
 
 	u, err := authService.Register("test@example.com", "testuser", "password123")
@@ -79,6 +81,62 @@ func TestAuthService_Register(t *testing.T) {
 	assert.Equal(t, "test@example.com", u.Email)
 	assert.Equal(t, "testuser", u.Username)
 	mockRepo.AssertExpectations(t)
+}
+
+func TestAuthServiceRegisterStopsWhenEmailLookupFails(t *testing.T) {
+	mockRepo := new(MockUserRepository)
+	authService := NewAuthService(mockRepo, config.JWTConfig{Secret: "test-secret"})
+	mockRepo.On("FindByEmail", "db-error@example.com").Return(nil, assert.AnError).Once()
+
+	registeredUser, err := authService.Register("db-error@example.com", "db-error-user", "password123")
+
+	assert.ErrorIs(t, err, ErrAuthenticationInfrastructure)
+	assert.Nil(t, registeredUser)
+	mockRepo.AssertNotCalled(t, "FindByUsername", mock.Anything)
+	mockRepo.AssertNotCalled(t, "Create", mock.Anything)
+	mockRepo.AssertExpectations(t)
+}
+
+func TestAuthServiceLoginStopsWhenEmailLookupFails(t *testing.T) {
+	mockRepo := new(MockUserRepository)
+	authService := NewAuthService(mockRepo, config.JWTConfig{Secret: "test-secret"})
+	mockRepo.On("FindByEmail", "db-error@example.com").Return(nil, assert.AnError).Once()
+
+	token, loggedInUser, err := authService.Login("db-error@example.com", "password123")
+
+	assert.ErrorIs(t, err, ErrAuthenticationInfrastructure)
+	assert.Empty(t, token)
+	assert.Nil(t, loggedInUser)
+	mockRepo.AssertNotCalled(t, "FindByUsername", mock.Anything)
+	mockRepo.AssertExpectations(t)
+}
+
+func TestAuthServiceRegisterReportsAConflictWhenUniqueConstraintWinsTheRace(t *testing.T) {
+	mockRepo := new(MockUserRepository)
+	authService := NewAuthService(mockRepo, config.JWTConfig{Secret: "test-secret"})
+	mockRepo.On("FindByEmail", "race@example.com").Return(nil, gorm.ErrRecordNotFound).Once()
+	mockRepo.On("FindByUsername", "race-user").Return(nil, gorm.ErrRecordNotFound).Once()
+	mockRepo.On("Create", mock.AnythingOfType("*user.User")).Return(gorm.ErrDuplicatedKey).Once()
+
+	registeredUser, err := authService.Register("race@example.com", "race-user", "password123")
+
+	assert.ErrorIs(t, err, ErrRegistrationConflict)
+	assert.Nil(t, registeredUser)
+	mockRepo.AssertExpectations(t)
+}
+
+func TestAuthServiceRejectsTokenForWrongAudienceBeforeUserLookup(t *testing.T) {
+	mockRepo := new(MockUserRepository)
+	authService := NewAuthService(mockRepo, config.JWTConfig{Secret: "test-secret"})
+	staffAccount := &user.User{ID: 10, Email: "staff@example.test", Username: "staff-user", Role: "admin", Status: "active"}
+	token, err := authService.GenerateTokenForAudience(staffAccount, "admin")
+	assert.NoError(t, err)
+
+	claims, err := authService.ValidateActiveToken(token, "storefront")
+
+	assert.Error(t, err)
+	assert.Nil(t, claims)
+	mockRepo.AssertNotCalled(t, "FindByID", mock.Anything)
 }
 
 func TestAuthService_Login(t *testing.T) {

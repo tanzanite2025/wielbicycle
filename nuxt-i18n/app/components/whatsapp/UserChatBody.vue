@@ -60,6 +60,10 @@
         <!-- 聊天 Tab -->
         <ChatTab
           v-if="activeTab === 'chat'"
+          :user="user"
+          :selected-agent="selectedAgent"
+          :is-member-logged="isMemberLogged"
+          :level-name="levelName"
           :messages="messages"
           :has-older-messages="hasOlderMessages"
           :is-loading-older-messages="isLoadingOlderMessages"
@@ -95,6 +99,8 @@
         <MemberTab
           v-else-if="activeTab === 'member'"
           :is-member-logged="isMemberLogged"
+          :avatar="String(user?.avatar || '')"
+          :display-name="String(user?.display_name || user?.username || '')"
           :level-name="levelName"
           :points="points"
           :tier-info="tierInfo"
@@ -135,6 +141,8 @@ const canScrollTabsRight = ref(false)
 const props = defineProps<{
   activeTab: string
   currentThemeColor: string
+  user?: Record<string, any> | null
+  selectedAgent?: Record<string, any> | null
   // Chat Props
   messages: any[]
   hasOlderMessages: boolean

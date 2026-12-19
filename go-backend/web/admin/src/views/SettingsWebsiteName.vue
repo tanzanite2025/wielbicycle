@@ -2,7 +2,7 @@
   <div class="space-y-3">
     <AdminPageHeader
       title="为什么叫这个名字"
-      description="编辑 Nuxt 页面「为什么叫这个名字」的公开文案。每种语言独立保存，未配置的语言会回退到 English。"
+      description="编辑 Nuxt 页面「为什么叫这个名字」的公开文案。20 种语言均有各自的默认文案，可在这里按语言独立编辑和保存。"
     >
       <template #actions>
         <Button v-if="loadError" variant="outline" :disabled="loading || saving" @click="loadSettings">

@@ -153,6 +153,7 @@
         :warnings="publicChatAgentWarnings"
         :can-edit="canEdit"
         @open-agent-dialog="emit('open-agent-dialog')"
+        @edit-agent="emit('edit-agent', $event)"
         @open-group-dialog="emit('open-group-dialog')"
         @edit-group="emit('edit-group', $event)"
         @delete-group="emit('delete-group', $event)"
@@ -243,6 +244,7 @@ const emit = defineEmits([
   'upload-site-favicon',
   'clear-site-favicon',
   'open-agent-dialog',
+  'edit-agent',
   'open-group-dialog',
   'edit-group',
   'delete-group',

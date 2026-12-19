@@ -23,7 +23,9 @@ const asString = (value: unknown, fallback = '') => {
 
 export const defaultWebsiteNameSettings = (locale: unknown): WebsiteNameSettings => {
   const normalizedLocale = normalizeStorefrontLocaleCode(locale)
-  const defaultLocale = normalizedLocale === 'zh_cn' ? 'zh_cn' : 'en'
+  const defaultLocale = normalizedLocale in WEBSITE_NAME_DEFAULTS
+    ? normalizedLocale as keyof typeof WEBSITE_NAME_DEFAULTS
+    : 'en'
 
   return {
     locale: normalizedLocale || defaultLocale,

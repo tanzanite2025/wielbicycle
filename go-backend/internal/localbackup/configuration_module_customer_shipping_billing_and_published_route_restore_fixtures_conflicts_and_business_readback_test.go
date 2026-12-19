@@ -96,13 +96,6 @@ INSERT INTO carriers(name,code,enabled) VALUES('Published 4PX','4PX',true) ON CO
 UPDATE shipping_carrier_services SET carrier_id=(SELECT id FROM carriers WHERE code='4PX'),fpx_channel_id=900140 WHERE id=900140;`)
 		require.NoError(t, err)
 	}
-	if strings.Contains(scenario, "shipping_yanwen_") {
-		_, err = database.ExecContext(context.Background(), `
-INSERT INTO shipping_yanwen_published_channels(id,product_code,display_name,countries,enabled,environment) VALUES(900140,'CONFIGURATION-YANWEN','Preserved published Yanwen channel','["US","CA"]',true,'production');
-INSERT INTO carriers(name,code,enabled) VALUES('Published Yanwen','YANWEN',true) ON CONFLICT(code) DO NOTHING;
-UPDATE shipping_carrier_services SET carrier_id=(SELECT id FROM carriers WHERE code='YANWEN'),yanwen_published_channel_id=900140,service_code='YANWEN:CONFIGURATION-YANWEN' WHERE id=900140;`)
-		require.NoError(t, err)
-	}
 	mutation := map[string]string{
 		"shipping_invalid_template_type":                  `UPDATE shipping_templates SET type='unknown' WHERE id=900140`,
 		"shipping_invalid_fuel_percent":                   `UPDATE shipping_templates SET customer_fuel_surcharge_percent_decimal=101 WHERE id=900140`,
@@ -115,12 +108,9 @@ UPDATE shipping_carrier_services SET carrier_id=(SELECT id FROM carriers WHERE c
 		"shipping_partial_member_invalid_existing_group":  `UPDATE shipping_route_groups SET countries='{}' WHERE id=900140`,
 		"shipping_empty_route_aggregate":                  `DELETE FROM shipping_route_group_carrier_services WHERE route_group_id=900140`,
 		"shipping_deleted_source_service":                 `UPDATE shipping_carrier_services SET deleted_at=now() WHERE id=900140`,
-		"shipping_wrong_yanwen_provider_identity":         `UPDATE shipping_carrier_services SET service_code='YANWEN:WRONG-PROVIDER' WHERE id=900140`,
 		"shipping_deleted_source_group":                   `UPDATE shipping_route_groups SET deleted_at=now() WHERE id=900140`,
 		"shipping_fpx_test_channel":                       `UPDATE shipping_fpx_channels SET environment='test' WHERE id=900140`,
 		"shipping_fpx_disabled_channel":                   `UPDATE shipping_fpx_channels SET enabled=false WHERE id=900140`,
-		"shipping_yanwen_fat_channel":                     `UPDATE shipping_yanwen_published_channels SET environment='fat' WHERE id=900140`,
-		"shipping_yanwen_disabled_channel":                `UPDATE shipping_yanwen_published_channels SET enabled=false WHERE id=900140`,
 	}[scenario]
 	if mutation != "" {
 		_, err = database.ExecContext(context.Background(), mutation)
@@ -161,7 +151,7 @@ INSERT INTO shipping_templates(id,name,type,currency,enabled) VALUES(900149,'Pre
 }
 
 func configurationCustomerShippingBillingAndPublishedRouteIntegrationScenarioRequiresRejection(scenario string) bool {
-	return strings.HasPrefix(scenario, "shipping_") && scenario != "shipping_missing_service_restored" && scenario != "shipping_partial_rule_restore" && scenario != "shipping_partial_member_restore" && scenario != "shipping_fpx_production_channel_restore" && scenario != "shipping_yanwen_production_channel_restore"
+	return strings.HasPrefix(scenario, "shipping_") && scenario != "shipping_missing_service_restored" && scenario != "shipping_partial_rule_restore" && scenario != "shipping_partial_member_restore" && scenario != "shipping_fpx_production_channel_restore"
 }
 
 func verifyRestoredCustomerShippingBillingAndRouteProjectionThroughReadOnlyBusinessServicesWithoutRepricingOrders(t *testing.T, database *sql.DB) {
@@ -172,7 +162,6 @@ func verifyRestoredCustomerShippingBillingAndRouteProjectionThroughReadOnlyBusin
 	gormDatabase, err := gorm.Open(postgres.New(postgres.Config{Conn: tx}), &gorm.Config{DisableAutomaticPing: true})
 	require.NoError(t, err)
 	shippingService := service.NewShippingService(repository.NewShippingRepository(gormDatabase))
-	shippingService.ConfigureYanwenPublishedCollectionService(service.NewYanwenPublishedCollectionService(repository.NewYanwenPublishedChannelRepository(gormDatabase), nil))
 	template, err := shippingService.GetTemplate(900140)
 	require.NoError(t, err)
 	require.EqualValues(t, 1299, template.DefaultFeeMinor)

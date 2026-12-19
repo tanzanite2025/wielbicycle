@@ -45,6 +45,7 @@
         :uploading-refund-cancellation-section="uploadingRefundCancellationSection"
         :can-edit="canEditActiveTab"
         @open-agent-dialog="openPublicChatAgentDialog"
+        @edit-agent="editPublicChatAgent"
         @open-group-dialog="openPublicChatGroupDialog"
         @edit-group="editPublicChatGroup"
         @delete-group="deletePublicChatGroup"
@@ -63,6 +64,7 @@
     <PublicChatAgentDialog
       v-model:open="publicChatAgentDialogOpen"
       :form="publicChatAgentForm"
+      :editing="editingPublicChatAgent"
       :candidates="publicChatAgentCandidates"
       :selected-candidate="selectedPublicChatAgentCandidate"
       :groups="publicChatGroups.filter((group) => group.status === 'active')"
@@ -215,6 +217,7 @@ const loadingPublicChatAgentCandidates = ref(false)
 const publicChatAgentCandidates = ref([])
 const publicChatAgentDialogOpen = ref(false)
 const publicChatAgentSaving = ref(false)
+const editingPublicChatAgent = ref(false)
 const publicChatGroupDialogOpen = ref(false)
 const publicChatGroupSaving = ref(false)
 const publicChatAgentForm = reactive({
@@ -646,9 +649,28 @@ const applyPublicChatCandidateDefaults = (candidate) => {
 }
 
 const openPublicChatAgentDialog = async () => {
+  editingPublicChatAgent.value = false
   resetPublicChatAgentForm()
   publicChatAgentDialogOpen.value = true
   await Promise.all([fetchPublicChatAgentCandidates(), fetchPublicChatGroups()])
+}
+
+const editPublicChatAgent = async (agent) => {
+  editingPublicChatAgent.value = true
+  resetPublicChatAgentForm()
+  publicChatAgentDialogOpen.value = true
+  await Promise.all([fetchPublicChatAgentCandidates(), fetchPublicChatGroups()])
+  Object.assign(publicChatAgentForm, {
+    user_id: String(agent.user_id || ''),
+    agent_id: agent.agent_id || '',
+    name: agent.display_name || '',
+    email: agent.email || '',
+    avatar: agent.avatar || '',
+    whatsapp: agent.whatsapp || '',
+    status: agent.profile_status || 'active',
+    online_status: agent.online_status || 'offline',
+    group_ids: Array.isArray(agent.groups) ? agent.groups.map((group) => Number(group.id)).filter(Boolean) : [],
+  })
 }
 
 const savePublicChatAgent = async () => {
@@ -890,7 +912,7 @@ const saveSettings = async () => {
 }
 
 watch(() => publicChatAgentForm.user_id, (userID) => {
-  if (!userID) return
+  if (!userID || editingPublicChatAgent.value) return
   applyPublicChatCandidateDefaults(selectedPublicChatAgentCandidate.value)
 })
 

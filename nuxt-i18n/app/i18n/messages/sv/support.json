@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "Vanliga frågor",
     "payment": "Betalning",
-    "shipping": "Frakt",
-    "afterSales": "Service efter köp",
-    "warranty": "Garanti",
-    "warrantyCheck": "Kontrollera garanti",
     "productFeedback": "Produktsynpunkter",
     "spokeCalculator": "Ekerkalkylator",
-    "testReport": "Testrapporter"
+    "testReport": "Testrapporter",
+    "warrantyBadge": "Ansök om garanti",
+    "shippingOverview": "Leveransalternativ och spårning",
+    "submitWarranty": "Skicka in ett garantiärende",
+    "delivery-issues": "Förlorat, skadat eller saknat paket",
+    "afterSalesBadge": "Återbetalning · retur",
+    "accidentalDamage": "Olycksskador och crash replacement",
+    "refundCancellationBadge": "Återbetalning · avbokning",
+    "shippingBadge": "Förlorat · skadat",
+    "warrantyCheckBadge": "Kontrollera status",
+    "warrantyPolicy": "Garanti för tillverkningsfel",
+    "afterSales": "Beställningar och efterköpsservice",
+    "shipping": "Frakt och leverans",
+    "warranty": "Garanti och ansökningar",
+    "warrantyCheck": "Kontrollera garantistatus",
+    "refundCancellation": "Återbetalning och avbokning",
+    "returnsAndRefunds": "Returer och återbetalningar",
+    "deliveryDelayTitle": "Leveransen är försenad eller spårningen uppdateras inte",
+    "deliveryDelayContact": "Kontakta kundsupport",
+    "deliveryDelayDescription": "Spårningen kan pausa under internationell transport, tullhantering eller överlämning mellan fraktbolag. Kontakta kundsupport med order- och spårningsnummer om det saknas uppdateringar i mer än 7 dagar.",
+    "deliveryIssuesDescription": "Så gör du vid förseningar, borttappade eller skadade paket och saknade varor."
   }
 }

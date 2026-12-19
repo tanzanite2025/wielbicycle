@@ -26,10 +26,9 @@ type shippingRouteGroupRequest struct {
 // Published route selections identify records in the provider collection.
 // Customer prices and provider costs are not accepted at this boundary.
 type shippingPublishedCarrierRouteSelectionRequest struct {
-	CarrierID                uint   `json:"carrier_id" binding:"required"`
-	FpxChannelID             *uint  `json:"fpx_channel_id"`
-	YanwenPublishedChannelID *uint  `json:"yanwen_published_channel_id"`
-	ProviderCode             string `json:"provider_code"`
+	CarrierID    uint   `json:"carrier_id" binding:"required"`
+	FpxChannelID *uint  `json:"fpx_channel_id"`
+	ProviderCode string `json:"provider_code"`
 }
 
 func (r shippingRouteGroupRequest) publishedCarrierRouteIdentities() []shippingdomain.CarrierService {
@@ -37,7 +36,7 @@ func (r shippingRouteGroupRequest) publishedCarrierRouteIdentities() []shippingd
 	for _, selection := range r.PublishedCarrierServices {
 		identities = append(identities, shippingdomain.CarrierService{
 			CarrierID: selection.CarrierID, FpxChannelID: selection.FpxChannelID,
-			YanwenPublishedChannelID: selection.YanwenPublishedChannelID, ProviderCode: selection.ProviderCode,
+			ProviderCode: selection.ProviderCode,
 		})
 	}
 	return identities

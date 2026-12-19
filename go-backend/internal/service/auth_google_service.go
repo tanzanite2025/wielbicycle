@@ -16,6 +16,7 @@ import (
 	"commerce-platform/internal/domain/auth"
 	"commerce-platform/internal/domain/user"
 	"commerce-platform/internal/pkg/resilience"
+	"commerce-platform/internal/repository"
 )
 
 const (
@@ -35,6 +36,7 @@ type googleTokenInfo struct {
 }
 
 var ErrGoogleBackofficeAccessDenied = errors.New("google account is not allowed to access admin panel")
+var ErrGoogleStorefrontAccessDenied = errors.New("google account is not allowed to access storefront")
 
 // ConfigureGoogleOAuthResilience wires the shared outbound policy used by
 // Google tokeninfo verification. tokeninfo is a GET endpoint, so retries stay
@@ -78,22 +80,31 @@ func (s *AuthService) LoginWithGoogle(ctx context.Context, idToken string) (stri
 	}
 
 	existingUser, err := s.userRepo.FindByEmail(tokenInfo.Email)
+	if err == nil && existingUser == nil {
+		return "", nil, fmt.Errorf("%w: user repository returned an empty google account", ErrAuthenticationInfrastructure)
+	}
 	if err == nil {
-		if existingUser.Status != "active" {
-			return "", nil, errors.New("user account is not active")
+		if !auth.IsStorefrontRole(existingUser.Role) {
+			return "", nil, ErrGoogleStorefrontAccessDenied
 		}
-		token, err := s.GenerateToken(existingUser)
+		if existingUser.Status != "active" {
+			return "", nil, ErrUserAccountInactive
+		}
+		token, err := s.GenerateTokenForAudience(existingUser, auth.TokenAudienceStorefront)
 		if err != nil {
 			return "", nil, err
 		}
 		return token, existingUser, nil
+	}
+	if !repository.IsRecordNotFound(err) {
+		return "", nil, fmt.Errorf("%w: find google user by email: %v", ErrAuthenticationInfrastructure, err)
 	}
 
 	createdUser, err := s.createGoogleUser(tokenInfo)
 	if err != nil {
 		return "", nil, err
 	}
-	token, err := s.GenerateToken(createdUser)
+	token, err := s.GenerateTokenForAudience(createdUser, auth.TokenAudienceStorefront)
 	if err != nil {
 		return "", nil, err
 	}
@@ -107,17 +118,23 @@ func (s *AuthService) LoginBackofficeWithGoogle(ctx context.Context, idToken str
 	}
 
 	existingUser, err := s.userRepo.FindByEmail(tokenInfo.Email)
-	if err != nil {
+	if err != nil && repository.IsRecordNotFound(err) {
 		return "", nil, ErrGoogleBackofficeAccessDenied
 	}
+	if err != nil {
+		return "", nil, fmt.Errorf("%w: find google backoffice user by email: %v", ErrAuthenticationInfrastructure, err)
+	}
+	if existingUser == nil {
+		return "", nil, fmt.Errorf("%w: user repository returned an empty google backoffice account", ErrAuthenticationInfrastructure)
+	}
 	if existingUser.Status != "active" {
-		return "", nil, errors.New("user account is not active")
+		return "", nil, ErrUserAccountInactive
 	}
 	if !auth.IsBackofficeRole(existingUser.Role) {
 		return "", nil, ErrGoogleBackofficeAccessDenied
 	}
 
-	token, err := s.GenerateToken(existingUser)
+	token, err := s.GenerateTokenForAudience(existingUser, auth.TokenAudienceAdmin)
 	if err != nil {
 		return "", nil, err
 	}
@@ -236,7 +253,7 @@ func (s *AuthService) createGoogleUser(tokenInfo *googleTokenInfo) (*user.User, 
 
 	createdUser := &user.User{
 		Email:     tokenInfo.Email,
-		Username:  s.googleUsername(tokenInfo.Email, tokenInfo.Subject),
+		Username:  "",
 		FirstName: strings.TrimSpace(tokenInfo.GivenName),
 		LastName:  strings.TrimSpace(tokenInfo.FamilyName),
 		Role:      string(auth.RoleUser),
@@ -245,17 +262,21 @@ func (s *AuthService) createGoogleUser(tokenInfo *googleTokenInfo) (*user.User, 
 	if createdUser.FirstName == "" && createdUser.LastName == "" {
 		createdUser.FirstName, createdUser.LastName = splitGoogleName(tokenInfo.Name)
 	}
+	createdUser.Username, err = s.googleUsername(tokenInfo.Email, tokenInfo.Subject)
+	if err != nil {
+		return nil, err
+	}
 
 	if err := createdUser.HashPassword(password); err != nil {
 		return nil, err
 	}
 	if err := s.userRepo.Create(createdUser); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("%w: create google user: %v", ErrAuthenticationInfrastructure, err)
 	}
 	return createdUser, nil
 }
 
-func (s *AuthService) googleUsername(email string, subject string) string {
+func (s *AuthService) googleUsername(email string, subject string) (string, error) {
 	emailPrefix := strings.Split(strings.ToLower(strings.TrimSpace(email)), "@")[0]
 	base := sanitizeUsername(emailPrefix)
 	if len(base) < 3 {
@@ -273,10 +294,13 @@ func (s *AuthService) googleUsername(email string, subject string) string {
 	}
 	for _, candidate := range candidates {
 		if _, err := s.userRepo.FindByUsername(candidate); err != nil {
-			return candidate
+			if repository.IsRecordNotFound(err) {
+				return candidate, nil
+			}
+			return "", fmt.Errorf("%w: check google username availability: %v", ErrAuthenticationInfrastructure, err)
 		}
 	}
-	return fmt.Sprintf("google_%s_%d", shortSubject, time.Now().Unix())
+	return fmt.Sprintf("google_%s_%d", shortSubject, time.Now().Unix()), nil
 }
 
 func sanitizeUsername(value string) string {

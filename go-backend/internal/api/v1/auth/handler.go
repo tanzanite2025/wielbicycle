@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"commerce-platform/internal/domain/auth"
 	"commerce-platform/internal/domain/user"
 	"commerce-platform/internal/pkg/apierror"
 	"commerce-platform/internal/pkg/honeypot"
@@ -109,6 +110,14 @@ func (h *Handler) Register(c *gin.Context) {
 
 	user, err := h.authService.Register(req.Email, req.Username, req.Password)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			apierror.RespondInternalError(c, errors.New("authentication service unavailable"))
+			return
+		}
+		if errors.Is(err, service.ErrRegistrationConflict) {
+			apierror.RespondConflict(c, "Email or username already exists")
+			return
+		}
 		apierror.RespondBadRequest(c, err.Error())
 		return
 	}
@@ -132,9 +141,22 @@ func (h *Handler) Login(c *gin.Context) {
 		return
 	}
 
-	token, user, err := h.authService.Login(req.EmailOrUsername, req.Password)
+	_, user, err := h.authService.Login(req.EmailOrUsername, req.Password)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			apierror.RespondInternalError(c, errors.New("authentication service unavailable"))
+			return
+		}
 		apierror.RespondUnauthorized(c)
+		return
+	}
+	if !auth.IsStorefrontRole(user.Role) {
+		apierror.RespondUnauthorized(c)
+		return
+	}
+	token, err := h.authService.GenerateTokenForAudience(user, auth.TokenAudienceStorefront)
+	if err != nil {
+		apierror.RespondInternalError(c, errors.New("failed to generate authentication token"))
 		return
 	}
 	h.mergeGuestCartOnLogin(c, user.ID)
@@ -157,9 +179,26 @@ func (h *Handler) GoogleLogin(c *gin.Context) {
 		return
 	}
 
-	token, user, err := h.authService.LoginWithGoogle(c.Request.Context(), req.IDToken)
+	_, user, err := h.authService.LoginWithGoogle(c.Request.Context(), req.IDToken)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			apierror.RespondInternalError(c, errors.New("authentication service unavailable"))
+			return
+		}
+		if errors.Is(err, service.ErrGoogleStorefrontAccessDenied) {
+			apierror.RespondUnauthorized(c)
+			return
+		}
 		apierror.RespondBadRequest(c, err.Error())
+		return
+	}
+	if !auth.IsStorefrontRole(user.Role) {
+		apierror.RespondUnauthorized(c)
+		return
+	}
+	token, err := h.authService.GenerateTokenForAudience(user, auth.TokenAudienceStorefront)
+	if err != nil {
+		apierror.RespondInternalError(c, errors.New("failed to generate authentication token"))
 		return
 	}
 	h.mergeGuestCartOnLogin(c, user.ID)
@@ -175,11 +214,14 @@ func (h *Handler) GoogleLogin(c *gin.Context) {
 }
 
 func (h *Handler) setStorefrontAuthSessionCookies(c *gin.Context, user *user.User, authToken string, rememberMe bool) error {
-	refreshToken, err := h.authService.GenerateRefreshTokenWithRememberPreference(user, rememberMe)
+	refreshToken, err := h.authService.IssueRefreshTokenForAudience(user, auth.TokenAudienceStorefront, rememberMe)
 	if err != nil {
 		return err
 	}
+	return h.writeStorefrontAuthSessionCookies(c, authToken, refreshToken, rememberMe)
+}
 
+func (h *Handler) writeStorefrontAuthSessionCookies(c *gin.Context, authToken, refreshToken string, rememberMe bool) error {
 	authMaxAge := 0
 	refreshMaxAge := 0
 	if rememberMe {
@@ -198,27 +240,44 @@ func (h *Handler) RefreshToken(c *gin.Context) {
 		return
 	}
 
-	claims, err := h.authService.ValidateRefreshToken(refreshToken)
+	claims, err := h.authService.ValidateRefreshToken(refreshToken, auth.TokenAudienceStorefront)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			apierror.RespondInternalError(c, errors.New("authentication service unavailable"))
+			return
+		}
 		securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
 		apierror.RespondUnauthorized(c)
 		return
 	}
-
 	user, err := h.authService.GetUserByID(claims.UserID)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			apierror.RespondInternalError(c, errors.New("authentication service unavailable"))
+			return
+		}
 		securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
 		apierror.RespondUnauthorized(c)
 		return
 	}
 
-	authToken, err := h.authService.GenerateToken(user)
+	authToken, err := h.authService.GenerateTokenForAudience(user, auth.TokenAudienceStorefront)
 	if err != nil {
 		apierror.RespondInternalError(c, errors.New("failed to generate authentication token"))
 		return
 	}
+	newRefreshToken, err := h.authService.RotateRefreshToken(claims, refreshToken, user, auth.TokenAudienceStorefront)
+	if err != nil {
+		if errors.Is(err, auth.ErrRefreshTokenSessionInvalid) {
+			securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
+			apierror.RespondUnauthorized(c)
+			return
+		}
+		apierror.RespondInternalError(c, errors.New("failed to rotate refresh token"))
+		return
+	}
 
-	if err := h.setStorefrontAuthSessionCookies(c, user, authToken, claims.RememberMe); err != nil {
+	if err := h.writeStorefrontAuthSessionCookies(c, authToken, newRefreshToken, claims.RememberMe); err != nil {
 		apierror.RespondInternalError(c, errors.New("failed to refresh authentication cookies"))
 		return
 	}
@@ -235,6 +294,10 @@ func (h *Handler) GetProfile(c *gin.Context) {
 
 	user, err := h.authService.GetUserByID(userID.(uint))
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			apierror.RespondInternalError(c, errors.New("authentication service unavailable"))
+			return
+		}
 		apierror.RespondNotFound(c, "User")
 		return
 	}
@@ -244,7 +307,14 @@ func (h *Handler) GetProfile(c *gin.Context) {
 
 // Logout 用户登出
 func (h *Handler) Logout(c *gin.Context) {
-	// JWT是无状态的，客户端删除token即可
+	var revokeErr error
+	if userID := c.GetUint("user_id"); userID > 0 {
+		revokeErr = h.authService.RevokeRefreshTokensForUser(userID)
+	}
 	securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
+	if revokeErr != nil {
+		apierror.RespondInternalError(c, errors.New("failed to revoke authentication sessions"))
+		return
+	}
 	response.SuccessWithMessage(c, "Logged out successfully", nil)
 }

@@ -40,15 +40,13 @@ type CarrierService struct {
 	// RouteGroupID is a read-only projection from aggregate membership, never
 	// persisted on a carrier identity. Customer prices belong to ShippingTemplate.
 	RouteGroupID *uint `gorm:"-" json:"route_group_id,omitempty"`
-	// FpxChannelID and YanwenPublishedChannelID are mutually exclusive stable
-	// links to the production service collection selected for this route.
-	FpxChannelID             *uint  `gorm:"column:fpx_channel_id;index" json:"fpx_channel_id,omitempty"`
-	YanwenPublishedChannelID *uint  `gorm:"column:yanwen_published_channel_id;index" json:"yanwen_published_channel_id,omitempty"`
-	ProviderCode             string `gorm:"-" json:"provider_code,omitempty"`
-	ServiceCode              string `gorm:"type:varchar(80);not null;uniqueIndex:idx_shipping_carrier_service_code" json:"service_code"`
-	ServiceName              string `gorm:"type:varchar(160);not null" json:"service_name"`
-	RouteName                string `gorm:"type:varchar(160)" json:"route_name"`
-	Countries                string `gorm:"type:text;default:'[]';not null" json:"countries"`
+	// FpxChannelID links a route to its selected 4PX production collection record.
+	FpxChannelID *uint  `gorm:"column:fpx_channel_id;index" json:"fpx_channel_id,omitempty"`
+	ProviderCode string `gorm:"-" json:"provider_code,omitempty"`
+	ServiceCode  string `gorm:"type:varchar(80);not null;uniqueIndex:idx_shipping_carrier_service_code" json:"service_code"`
+	ServiceName  string `gorm:"type:varchar(160);not null" json:"service_name"`
+	RouteName    string `gorm:"type:varchar(160)" json:"route_name"`
+	Countries    string `gorm:"type:text;default:'[]';not null" json:"countries"`
 	// Currency and the following billing fields describe provider-side data.
 	// Customer quotes exclusively read ShippingTemplate.Customer* and its rules.
 	Currency              string `gorm:"type:varchar(10);not null" json:"currency"`

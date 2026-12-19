@@ -80,50 +80,6 @@ func (b *dependencyServicesBuilder) build() error {
 	taxRateSourceSnapshotService := service.NewTaxRateSourceSnapshotService(b.repos.TaxRateSourceSnapshot)
 	productService.ConfigureDisplayPriceRefreshLeaseRepository(b.repos.ExchangeRate)
 	shippingService.ConfigureCurrencyPolicy(currencyPolicyService)
-	yanwenPublishedCollectionService := b.support.YanwenPublishedCollectionService
-	yanwenGatewayClient := service.NewYanwenGatewayClient()
-	yanwenGatewayConfigurationService := service.NewYanwenGatewayConfigurationService(
-		b.repos.YanwenAPIConfig,
-		yanwenGatewayClient,
-	)
-	yanwenOfficialCatalogService := service.NewYanwenOfficialCatalogService(
-		yanwenGatewayConfigurationService,
-		b.repos.YanwenProductCatalog,
-		b.repos.YanwenCountryCatalog,
-		b.repos.YanwenWarehouseCatalog,
-		b.repos.YanwenPublishedChannel,
-		yanwenGatewayClient,
-	)
-	yanwenWaybillOperationsService := service.NewYanwenWaybillOperationsService(
-		yanwenGatewayConfigurationService,
-		b.repos.YanwenProductCatalog,
-		b.repos.YanwenCountryCatalog,
-		b.repos.YanwenWarehouseCatalog,
-		b.repos.Order,
-		b.repos.YanwenPublishedChannel,
-		b.repos.YanwenWaybill,
-		b.repos.YanwenTrackingSnapshot,
-		yanwenGatewayClient,
-	)
-	yanwenTrackingOperationsService := service.NewYanwenTrackingOperationsService(
-		yanwenGatewayConfigurationService,
-		b.repos.YanwenTrackingSnapshot,
-		yanwenGatewayClient,
-	)
-	yanwenOperationsOverviewService := service.NewYanwenOperationsOverviewService(
-		yanwenGatewayConfigurationService,
-		b.repos.YanwenWaybill,
-		b.repos.YanwenTrackingSnapshot,
-	)
-	yanwenKoreaPersonalCustomsClearanceCodeService := service.NewYanwenKoreaPersonalCustomsClearanceCodeService(yanwenGatewayConfigurationService)
-	yanwenUnitedStatesAddressVerificationService := service.NewYanwenUnitedStatesAddressVerificationService(yanwenGatewayConfigurationService)
-	yanwenTrackingPollingService := service.NewYanwenTrackingPollingService(
-		yanwenTrackingOperationsService,
-		b.repos.YanwenTrackingSnapshot,
-		time.Duration(b.cfg.Worker.YanwenTrackingPollingIntervalSeconds)*time.Second,
-		b.cfg.Worker.YanwenTrackingPollingBatchLimit,
-	)
-	yanwenTrackingAlertService := service.NewYanwenTrackingAlertService(b.repos.YanwenTrackingSnapshot)
 	orderEvidenceSnapshotService := service.NewOrderEvidenceSnapshotService()
 	orderEvidenceService := service.NewOrderEvidenceService()
 	orderEvidenceAdminService := service.NewOrderEvidenceAdminService(
@@ -331,6 +287,7 @@ func (b *dependencyServicesBuilder) build() error {
 		b.cfg.Worker.HotDataArchiveBatchLimit,
 	)
 	authService := service.NewAuthService(b.repos.User, b.cfg.JWT, b.cfg.OAuth)
+	authService.ConfigureRefreshTokenSessionStore(b.repos.AuthRefreshTokenSession)
 	authService.ConfigureGoogleOAuthResilience(
 		outboundHTTPResilience.retry,
 		outboundHTTPResilience.breaker,
@@ -340,6 +297,8 @@ func (b *dependencyServicesBuilder) build() error {
 	globalIPBlockService.ConfigureAuditRepository(b.repos.Audit)
 	globalIPBlockService.ConfigureCacheInvalidation(b.redisCache.Client())
 	visitorProfileService := service.NewVisitorProfileService(b.repos.VisitorProfile)
+	userService := service.NewUserService(b.repos.User)
+	userService.ConfigureAuditRepository(b.repos.Audit)
 	visitorProfileService.ConfigureIPAddressRetentionDays(b.cfg.Worker.VisitorProfileIPAddressRetentionDays)
 	visitorProfileService.ConfigureGlobalIPBlockService(globalIPBlockService)
 
@@ -363,7 +322,6 @@ func (b *dependencyServicesBuilder) build() error {
 		ProductQualityRequirement:         productQualityRequirementService,
 		Cart:                              service.NewCartService(b.repos.Cart, b.repos.Product),
 		Setting:                           settingService,
-		WebsiteProfile:                    service.NewWebsiteProfileService(settingService),
 		WebsiteName:                       service.NewWebsiteNameService(settingService),
 		RefundCancellationPolicy:          refundCancellationPolicyService,
 		PayPalDisputeInvoiceSellerProfile: service.NewPayPalDisputeInvoiceSellerProfileService(settingService),
@@ -433,7 +391,7 @@ func (b *dependencyServicesBuilder) build() error {
 		SuggestionFeedback: service.NewSuggestionFeedbackService(
 			b.repos.SuggestionFeedback,
 		),
-		User:                          service.NewUserService(b.repos.User),
+		User:                          userService,
 		Dashboard:                     service.NewDashboardService(b.repos.Order, b.repos.User, b.repos.Subscription),
 		DashboardBusinessFollowUpRead: service.NewDashboardBusinessFollowUpReadService(b.repos.DashboardOutboxBusinessFollowUpRead, service.NewDashboardBusinessFollowUpBusinessReferenceResolver(b.repos.DashboardBusinessFollowUpBusinessIdentityRead)),
 		Audit:                         service.NewAuditService(b.repos.Audit),
@@ -444,23 +402,13 @@ func (b *dependencyServicesBuilder) build() error {
 			b.repos.OpsProjectBinding,
 			service.NewAuditService(b.repos.Audit),
 		),
-		Shipping:                    shippingService,
-		FpxAPI:                      service.NewFpxAPIService(b.repos.FpxAPIConfig, b.repos.Shipping),
-		YanwenGatewayConfiguration:  yanwenGatewayConfigurationService,
-		YanwenOfficialCatalog:       yanwenOfficialCatalogService,
-		YanwenWaybillOperations:     yanwenWaybillOperationsService,
-		YanwenTrackingOperations:    yanwenTrackingOperationsService,
-		YanwenOperationsOverview:    yanwenOperationsOverviewService,
-		YanwenPublishedCollection:   yanwenPublishedCollectionService,
-		YanwenKoreaPCCCVerification: yanwenKoreaPersonalCustomsClearanceCodeService,
-		YanwenUSAddressVerification: yanwenUnitedStatesAddressVerificationService,
-		YanwenTrackingPolling:       yanwenTrackingPollingService,
-		YanwenTrackingAlerts:        yanwenTrackingAlertService,
-		Spoke:                       service.NewSpokeService(b.repos.Spoke),
-		WheelsetLacing:              service.NewWheelsetLacingService(),
-		QuickBuy:                    service.NewQuickBuyService(b.repos.QuickBuy, b.repos.Product, b.repos.ProductCategory),
-		SelectionAssistant:          service.NewSelectionAssistantService(b.repos.SelectionAssistant),
-		SelectionConfigurationKey:   service.NewSelectionConfigurationKeyService(b.repos.SelectionConfigurationKey),
+		Shipping:                  shippingService,
+		FpxAPI:                    service.NewFpxAPIService(b.repos.FpxAPIConfig, b.repos.Shipping),
+		Spoke:                     service.NewSpokeService(b.repos.Spoke),
+		WheelsetLacing:            service.NewWheelsetLacingService(),
+		QuickBuy:                  service.NewQuickBuyService(b.repos.QuickBuy, b.repos.Product, b.repos.ProductCategory),
+		SelectionAssistant:        service.NewSelectionAssistantService(b.repos.SelectionAssistant),
+		SelectionConfigurationKey: service.NewSelectionConfigurationKeyService(b.repos.SelectionConfigurationKey),
 		WheelsetFitQuestionnaire: service.NewWheelsetFitQuestionnaireService(
 			b.repos.WheelsetFitQuestionnaire,
 			b.repos.SelectionConfigurationKey,

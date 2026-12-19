@@ -184,7 +184,7 @@ func (manager *Manager) invokeStoppedProductStorefrontGETWithBoundReadOnlyTransa
 	productHandler.ConfigureProductCategoryService(service.NewProductCategoryService(repository.NewProductCategoryRepository(database)))
 	productHandler.ConfigureReviewService(service.NewReviewServiceForReadOnlyRecoveryVerification(repository.NewReviewRepository(database)))
 	productHandler.ConfigureShippingService(shipping)
-	settingsHandler := publicsettings.NewHandler(settingsService, service.NewWebsiteProfileService(settingsService))
+	settingsHandler := publicsettings.NewHandler(settingsService)
 	settingsHandler.ConfigureMediaService(mediaService)
 	settingsHandler.ConfigureSiteLogoService(service.NewSiteLogoService(repository.NewSiteLogoRepository(database), logos, ""))
 	favicon := service.NewSiteFaviconService(repository.NewSiteFaviconRepository(database), shared, "")

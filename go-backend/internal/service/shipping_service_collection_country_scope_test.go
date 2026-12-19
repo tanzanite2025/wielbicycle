@@ -27,7 +27,6 @@ func TestCreateRouteAggregateUsesPublishedFpxCountryScope(t *testing.T) {
 		&shippingdomain.ShippingRule{},
 		&shippingdomain.CarrierService{},
 		&shippingdomain.FpxChannel{},
-		&shippingdomain.YanwenPublishedChannel{},
 	))
 
 	carrier := shippingdomain.Carrier{Name: "4PX", Code: "4PX", Enabled: true}
@@ -135,87 +134,16 @@ func TestCreateTemplateRejectsUnpublishedFpxService(t *testing.T) {
 	require.Zero(t, templateCount)
 }
 
-func TestCreateTemplateRejectsDisabledYanwenProduct(t *testing.T) {
-	db, shippingService, carrier := newShippingServiceCollectionTestFixture(t, "YANWEN")
-	channel := shippingdomain.YanwenPublishedChannel{
-		ProductCode: "481", DisplayName: "Yanwen standard", Countries: `["US"]`, Enabled: false, VolumetricDivisor: 8000,
-	}
-	require.NoError(t, db.Create(&channel).Error)
-	template := shippingdomain.ShippingRouteGroup{Name: "Disabled Yanwen service", Enabled: true}
-	services := []shippingdomain.CarrierService{{
-		CarrierID: carrier.ID, ProviderCode: "YANWEN", ServiceCode: "YANWEN:481",
-		YanwenPublishedChannelID: &channel.ID,
-		ServiceName:              "Yanwen standard", Countries: `["US"]`, Currency: "USD", Enabled: true,
-	}}
-
-	err := shippingService.CreateShippingRouteGroup(&template, nil, services)
-	require.ErrorContains(t, err, "is disabled in the service collection")
-	var templateCount int64
-	require.NoError(t, db.Model(&shippingdomain.ShippingTemplate{}).Count(&templateCount).Error)
-	require.Zero(t, templateCount)
-}
-
 func TestCreateTemplateRejectsProviderCodeThatDoesNotMatchCarrier(t *testing.T) {
 	_, shippingService, carrier := newShippingServiceCollectionTestFixture(t, "4PX")
 	template := shippingdomain.ShippingRouteGroup{Name: "Mismatched provider", Enabled: true}
 	services := []shippingdomain.CarrierService{{
-		CarrierID: carrier.ID, ProviderCode: "YANWEN", ServiceCode: "YANWEN:481",
-		ServiceName: "Yanwen standard", Currency: "USD", Enabled: true,
+		CarrierID: carrier.ID, ProviderCode: "UPS", ServiceCode: "UPS:GROUND",
+		ServiceName: "UPS Ground", Currency: "USD", Enabled: true,
 	}}
 
 	err := shippingService.CreateShippingRouteGroup(&template, nil, services)
 	require.ErrorContains(t, err, "does not match carrier")
-}
-
-func TestCreateRouteAggregateUsesPublishedYanwenCountryScope(t *testing.T) {
-	db, shippingService, carrier := newShippingServiceCollectionTestFixture(t, "YANWEN")
-	require.NoError(t, db.Create(&shippingdomain.YanwenPublishedChannel{
-		Environment: shippingdomain.YanwenPublishedChannelEnvironmentFAT,
-		ProductCode: "481", DisplayName: "Yanwen FAT standard", Countries: `["CA"]`, Enabled: true, VolumetricDivisor: 8000,
-	}).Error)
-	productionChannel := shippingdomain.YanwenPublishedChannel{
-		Environment: shippingdomain.YanwenPublishedChannelEnvironmentProduction,
-		ProductCode: "481", DisplayName: "Yanwen production standard", Countries: `["US","CA"]`, Enabled: true, VolumetricDivisor: 8000,
-	}
-	require.NoError(t, db.Create(&productionChannel).Error)
-	template := shippingdomain.ShippingRouteGroup{Name: "Yanwen collection template", Enabled: true}
-	services := []shippingdomain.CarrierService{{
-		CarrierID: carrier.ID, ProviderCode: "YANWEN", ServiceCode: "481",
-		YanwenPublishedChannelID: &productionChannel.ID,
-		ServiceName:              "Client-supplied name", Countries: `["CN"]`, Currency: "USD", Enabled: true,
-	}}
-
-	require.NoError(t, shippingService.CreateShippingRouteGroup(&template, nil, services))
-	var stored shippingdomain.CarrierService
-	var membership shippingdomain.ShippingRouteGroupCarrierService
-	require.NoError(t, db.Where("route_group_id = ?", template.ID).First(&membership).Error)
-	require.NoError(t, db.First(&stored, membership.CarrierServiceID).Error)
-	require.NotNil(t, stored.YanwenPublishedChannelID)
-	require.Equal(t, productionChannel.ID, *stored.YanwenPublishedChannelID)
-	require.Equal(t, "YANWEN:481", stored.ServiceCode)
-	require.Equal(t, "Yanwen production standard", stored.ServiceName)
-	require.Equal(t, `["US","CA"]`, stored.Countries)
-}
-
-func TestCreateTemplateRejectsFatOnlyYanwenProduct(t *testing.T) {
-	db, shippingService, carrier := newShippingServiceCollectionTestFixture(t, "YANWEN")
-	fatChannel := shippingdomain.YanwenPublishedChannel{
-		Environment: shippingdomain.YanwenPublishedChannelEnvironmentFAT,
-		ProductCode: "481", DisplayName: "Yanwen FAT standard", Countries: `["US"]`, Enabled: true, VolumetricDivisor: 8000,
-	}
-	require.NoError(t, db.Create(&fatChannel).Error)
-	template := shippingdomain.ShippingRouteGroup{Name: "FAT-only Yanwen service", Enabled: true}
-	services := []shippingdomain.CarrierService{{
-		CarrierID: carrier.ID, ProviderCode: "YANWEN", ServiceCode: "YANWEN:481",
-		YanwenPublishedChannelID: &fatChannel.ID,
-		ServiceName:              "Yanwen FAT standard", Countries: `["US"]`, Currency: "USD", Enabled: true,
-	}}
-
-	err := shippingService.CreateShippingRouteGroup(&template, nil, services)
-	require.ErrorContains(t, err, "missing or is not in production")
-	var templateCount int64
-	require.NoError(t, db.Model(&shippingdomain.ShippingTemplate{}).Count(&templateCount).Error)
-	require.Zero(t, templateCount)
 }
 
 func newShippingServiceCollectionTestFixture(t *testing.T, carrierCode string) (*gorm.DB, *ShippingService, shippingdomain.Carrier) {
@@ -234,13 +162,9 @@ func newShippingServiceCollectionTestFixture(t *testing.T, carrierCode string) (
 		&shippingdomain.ShippingRule{},
 		&shippingdomain.CarrierService{},
 		&shippingdomain.FpxChannel{},
-		&shippingdomain.YanwenPublishedChannel{},
 	))
 	carrier := shippingdomain.Carrier{Name: carrierCode, Code: carrierCode, Enabled: true}
 	require.NoError(t, db.Create(&carrier).Error)
 	shippingService := NewShippingService(repository.NewShippingRepository(db))
-	shippingService.ConfigureYanwenPublishedCollectionService(
-		NewYanwenPublishedCollectionService(repository.NewYanwenPublishedChannelRepository(db), nil),
-	)
 	return db, shippingService, carrier
 }

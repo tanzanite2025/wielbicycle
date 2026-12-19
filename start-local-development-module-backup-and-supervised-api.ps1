@@ -12,10 +12,23 @@ $privateDirectory = Join-Path $runtimeDirectory 'private-local-development-backu
 $configurationPath = Join-Path $privateDirectory 'local-development-backup-configuration.json'
 $stopMarker = Join-Path $privateDirectory 'stop-local-api-supervisor'
 $buildIdentityPath = Join-Path $privateDirectory 'local-application-source-and-build-identity.json'
-$maintenanceHostPort = 19090
-if (![string]::IsNullOrWhiteSpace($env:LOCAL_BACKUP_MAINTENANCE_PORT)) {
-  if (![int]::TryParse($env:LOCAL_BACKUP_MAINTENANCE_PORT, [ref]$maintenanceHostPort) -or $maintenanceHostPort -lt 1 -or $maintenanceHostPort -gt 65535) {
+$configuredMaintenancePort = [Environment]::GetEnvironmentVariable('LOCAL_BACKUP_MAINTENANCE_PORT', 'Process')
+$maintenancePortWasExplicitlyConfigured = ![string]::IsNullOrWhiteSpace($configuredMaintenancePort)
+if ($maintenancePortWasExplicitlyConfigured) {
+  $maintenanceHostPort = 0
+  if (![int]::TryParse($configuredMaintenancePort, [ref]$maintenanceHostPort) -or $maintenanceHostPort -lt 1 -or $maintenanceHostPort -gt 65535) {
     throw 'LOCAL_BACKUP_MAINTENANCE_PORT must be a valid TCP port between 1 and 65535.'
+  }
+  if (Get-NetTCPConnection -LocalPort $maintenanceHostPort -State Listen -ErrorAction SilentlyContinue) {
+    throw "The explicitly configured local module backup port $maintenanceHostPort is already in use; choose an available LOCAL_BACKUP_MAINTENANCE_PORT."
+  }
+} else {
+  $maintenanceHostPort = 19090
+  while ((Get-NetTCPConnection -LocalPort $maintenanceHostPort -State Listen -ErrorAction SilentlyContinue) -and $maintenanceHostPort -lt 19190) {
+    $maintenanceHostPort++
+  }
+  if (Get-NetTCPConnection -LocalPort $maintenanceHostPort -State Listen -ErrorAction SilentlyContinue) {
+    throw 'No available local module backup port was found between 19090 and 19190.'
   }
 }
 

@@ -235,7 +235,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import FooterMenus from '~/components/FooterMenus.vue'
 import PrimaryToolNavigationCards from '~/components/PrimaryToolNavigationCards.vue'

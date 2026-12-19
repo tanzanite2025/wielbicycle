@@ -13,6 +13,8 @@ import (
 	"commerce-platform/internal/domain/currency"
 	"commerce-platform/internal/domain/merchant"
 	"commerce-platform/internal/domain/product"
+	"commerce-platform/internal/pkg/resilience"
+	"commerce-platform/internal/pkg/secretbox"
 )
 
 type googleMerchantRoundTripper func(*http.Request) (*http.Response, error)
@@ -471,4 +473,189 @@ func TestGoogleMerchantFeedLabelValidation(t *testing.T) {
 			t.Fatalf("isGoogleMerchantFeedLabel(%q) = true, want false", label)
 		}
 	}
+}
+
+func TestFetchGoogleMerchantDataSourceSettingsAndValidateOfferMarket(t *testing.T) {
+	client := resilience.NewHTTPClient(&http.Client{
+		Transport: googleMerchantRoundTripper(func(request *http.Request) (*http.Response, error) {
+			if request.Method != http.MethodGet || request.URL.Path != "/datasources/v1/accounts/123/dataSources/456" {
+				t.Fatalf("request = %s %s, want data source GET", request.Method, request.URL.Path)
+			}
+			if request.Header.Get("Authorization") != "Bearer test-access-token" {
+				t.Fatalf("Authorization = %q, want bearer token", request.Header.Get("Authorization"))
+			}
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Header:     make(http.Header),
+				Body:       io.NopCloser(strings.NewReader(`{"primaryProductDataSource":{"countries":["US","CA"],"feedLabel":"US","contentLanguage":"en"}}`)),
+			}, nil
+		}),
+	}, resilience.HTTPRetryPolicy{MaxAttempts: 1}, nil, "merchant-data-source-test")
+
+	settings, err := fetchGoogleMerchantDataSourceSettingsWithClient(context.Background(), client, "test-access-token", "123", "456")
+	if err != nil {
+		t.Fatalf("fetchGoogleMerchantDataSourceSettingsWithClient() error = %v", err)
+	}
+	offer := &merchant.GoogleMerchantOffer{TargetCountry: "US", FeedLabel: "US", ContentLanguage: "en"}
+	if err := validateGoogleMerchantOfferDataSourceSettings(offer, settings); err != nil {
+		t.Fatalf("validateGoogleMerchantOfferDataSourceSettings() error = %v", err)
+	}
+
+	offer.TargetCountry = "JP"
+	if err := validateGoogleMerchantOfferDataSourceSettings(offer, settings); err == nil || !strings.Contains(err.Error(), "not configured") {
+		t.Fatalf("validateGoogleMerchantOfferDataSourceSettings() error = %v, want unsupported country error", err)
+	}
+	offer.TargetCountry = "US"
+	offer.FeedLabel = "US_EN"
+	if err := validateGoogleMerchantOfferDataSourceSettings(offer, settings); err == nil || !strings.Contains(err.Error(), "does not match") {
+		t.Fatalf("validateGoogleMerchantOfferDataSourceSettings() error = %v, want feed label mismatch", err)
+	}
+}
+
+func TestFilterGoogleMerchantProductsByDataSourcePreservesPageToken(t *testing.T) {
+	page := &GoogleMerchantRemoteProductPage{
+		Products: []GoogleMerchantRemoteProduct{
+			{Name: "accounts/123/products/one", DataSource: "accounts/123/dataSources/456"},
+			{Name: "accounts/123/products/two", DataSource: "accounts/123/dataSources/789"},
+		},
+		NextPageToken: "next-page",
+	}
+
+	filtered := filterGoogleMerchantProductsByDataSource(page, "accounts/123/dataSources/456")
+	if len(filtered.Products) != 1 || filtered.Products[0].Name != "accounts/123/products/one" {
+		t.Fatalf("filtered products = %#v, want only the configured data source", filtered.Products)
+	}
+	if filtered.NextPageToken != "next-page" {
+		t.Fatalf("NextPageToken = %q, want preserved token", filtered.NextPageToken)
+	}
+}
+
+func TestGoogleMerchantSyncRejectsTargetCountryOutsideConfiguredDataSource(t *testing.T) {
+	db, googleMerchantService, productRecord, variantRecord := newTestGoogleMerchantService(t)
+	if err := db.Create(&product.ProductMedia{
+		ProductID: productRecord.ID,
+		MediaType: "image",
+		URL:       "https://cdn.example.com/carbon-wheelset.jpg",
+		IsVisible: true,
+	}).Error; err != nil {
+		t.Fatalf("create product image: %v", err)
+	}
+	offer := seedGoogleMerchantOffer(t, googleMerchantService, productRecord.ID, variantRecord.ID, "")
+	configureGoogleMerchantServiceWithMockedOAuthConnection(t, googleMerchantService)
+	productInputRequests := 0
+	googleMerchantService.httpClient = resilience.NewHTTPClient(&http.Client{
+		Transport: googleMerchantRoundTripper(func(request *http.Request) (*http.Response, error) {
+			if strings.HasPrefix(request.URL.Path, "/datasources/v1/") {
+				return &http.Response{
+					StatusCode: http.StatusOK,
+					Header:     make(http.Header),
+					Body:       io.NopCloser(strings.NewReader(`{"primaryProductDataSource":{"countries":["JP"],"feedLabel":"US","contentLanguage":"en"}}`)),
+				}, nil
+			}
+			productInputRequests++
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Header:     make(http.Header),
+				Body:       io.NopCloser(strings.NewReader(`{}`)),
+			}, nil
+		}),
+	}, resilience.HTTPRetryPolicy{MaxAttempts: 1}, nil, "merchant-api-market-test")
+
+	_, err := googleMerchantService.SyncOffer(context.Background(), offer.ID)
+	if err == nil || !strings.Contains(err.Error(), "target country US is not configured") {
+		t.Fatalf("SyncOffer() error = %v, want data-source country mismatch", err)
+	}
+	if productInputRequests != 0 {
+		t.Fatalf("product input requests = %d, want no write after data-source mismatch", productInputRequests)
+	}
+}
+
+func TestGoogleMerchantSyncSubmitsValidatedProductInputAndRecordsSubmission(t *testing.T) {
+	db, googleMerchantService, productRecord, variantRecord := newTestGoogleMerchantService(t)
+	if err := db.Create(&product.ProductMedia{
+		ProductID: productRecord.ID,
+		MediaType: "image",
+		URL:       "https://cdn.example.com/carbon-wheelset.jpg",
+		IsVisible: true,
+	}).Error; err != nil {
+		t.Fatalf("create product image: %v", err)
+	}
+	offer := seedGoogleMerchantOffer(t, googleMerchantService, productRecord.ID, variantRecord.ID, "")
+	configureGoogleMerchantServiceWithMockedOAuthConnection(t, googleMerchantService)
+	productInputRequests := 0
+	googleMerchantService.httpClient = resilience.NewHTTPClient(&http.Client{
+		Transport: googleMerchantRoundTripper(func(request *http.Request) (*http.Response, error) {
+			if request.Method == http.MethodGet && request.URL.Path == "/datasources/v1/accounts/123/dataSources/456" {
+				return &http.Response{
+					StatusCode: http.StatusOK,
+					Header:     make(http.Header),
+					Body:       io.NopCloser(strings.NewReader(`{"primaryProductDataSource":{"countries":["US"],"feedLabel":"US","contentLanguage":"en"}}`)),
+				}, nil
+			}
+			if request.Method != http.MethodPost || request.URL.Path != "/products/v1/accounts/123/productInputs:insert" {
+				t.Fatalf("Merchant request = %s %s, want product input insert", request.Method, request.URL.Path)
+			}
+			if request.URL.Query().Get("dataSource") != "accounts/123/dataSources/456" {
+				t.Fatalf("dataSource = %q, want configured source", request.URL.Query().Get("dataSource"))
+			}
+			var requestBody map[string]interface{}
+			if err := json.NewDecoder(request.Body).Decode(&requestBody); err != nil {
+				t.Fatalf("decode product input request: %v", err)
+			}
+			if requestBody["feedLabel"] != "US" || requestBody["contentLanguage"] != "en" {
+				t.Fatalf("product input identity = %#v, want configured label and language", requestBody)
+			}
+			if _, exists := requestBody["targetCountry"]; exists {
+				t.Fatalf("product input contains unsupported targetCountry field: %#v", requestBody)
+			}
+			productInputRequests++
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Header:     make(http.Header),
+				Body:       io.NopCloser(strings.NewReader(`{}`)),
+			}, nil
+		}),
+	}, resilience.HTTPRetryPolicy{MaxAttempts: 1}, nil, "merchant-api-submit-test")
+
+	syncedOffer, err := googleMerchantService.SyncOffer(context.Background(), offer.ID)
+	if err != nil {
+		t.Fatalf("SyncOffer() error = %v", err)
+	}
+	if productInputRequests != 1 {
+		t.Fatalf("product input requests = %d, want exactly one", productInputRequests)
+	}
+	if syncedOffer.SyncStatus != "synced" || syncedOffer.LastSyncAt == nil {
+		t.Fatalf("submission status = %q, last sync = %v, want submitted state and timestamp", syncedOffer.SyncStatus, syncedOffer.LastSyncAt)
+	}
+}
+
+func configureGoogleMerchantServiceWithMockedOAuthConnection(t *testing.T, service *GoogleMerchantService) {
+	t.Helper()
+	masterKey := "google-merchant-sync-market-test-key"
+	encryptedRefreshToken, err := secretbox.EncryptString("refresh-token", masterKey)
+	if err != nil {
+		t.Fatalf("encrypt refresh token: %v", err)
+	}
+	if err := service.offers.SaveConnection(&merchant.GoogleMerchantConnection{
+		Provider:              merchant.GoogleMerchantProvider,
+		MerchantAccountID:     "123",
+		DataSourceID:          "456",
+		RefreshTokenEncrypted: encryptedRefreshToken,
+		Status:                "connected",
+	}); err != nil {
+		t.Fatalf("save Merchant connection: %v", err)
+	}
+	service.googleConfig.TokenEncryptionKey = masterKey
+	service.oauthHTTPClient = resilience.NewHTTPClient(&http.Client{
+		Transport: googleMerchantRoundTripper(func(request *http.Request) (*http.Response, error) {
+			if request.URL.String() != googleMerchantOAuthTokenEndpoint {
+				t.Fatalf("OAuth request URL = %q, want token endpoint", request.URL.String())
+			}
+			return &http.Response{
+				StatusCode: http.StatusOK,
+				Header:     make(http.Header),
+				Body:       io.NopCloser(strings.NewReader(`{"access_token":"test-access-token","token_type":"Bearer"}`)),
+			}, nil
+		}),
+	}, resilience.HTTPRetryPolicy{MaxAttempts: 1}, nil, "merchant-oauth-market-test")
 }

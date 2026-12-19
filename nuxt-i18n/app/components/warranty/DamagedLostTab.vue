@@ -1,5 +1,5 @@
 <template>
-  <section id="damaged-lost" class="support-section">
+  <section id="delivery-issues" class="support-section">
     <h2 class="support-section__title text-center mb-8 tz-text-primary">
       {{ t('warrantyDamagedLost.title') }}
     </h2>
@@ -33,10 +33,10 @@
             {{ t('warrantyDamagedLost.sections.damagedAccepted.title') }}
           </h3>
           <div class="bg-rose-500/5 rounded-lg p-4 border border-rose-500/10">
-              <ul class="space-y-3 tz-text-secondary text-sm leading-relaxed list-disc pl-4 marker:text-rose-500">
-                <li>{{ t('warrantyDamagedLost.sections.damagedAccepted.items.0') }}</li>
-                <li>{{ t('warrantyDamagedLost.sections.damagedAccepted.items.1') }}</li>
-              </ul>
+            <ul class="space-y-3 tz-text-secondary text-sm leading-relaxed list-disc pl-4 marker:text-rose-500">
+              <li>{{ t('warrantyDamagedLost.sections.damagedAccepted.items.0') }}</li>
+              <li>{{ t('warrantyDamagedLost.sections.damagedAccepted.items.1') }}</li>
+            </ul>
           </div>
         </div>
 
@@ -51,7 +51,7 @@
               {{ t('warrantyDamagedLost.sections.transit.items.contactPrefix') }}
               <strong class="tz-text-primary">
                 {{ t('warrantyDamagedLost.sections.transit.items.contactWindow') }}
-              </strong><template v-if="contactEmail">{{ t('warrantyDamagedLost.sections.transit.items.contactEmailPrefix') }}<a :href="contactEmailHref" class="text-emerald-600 hover:text-emerald-700 transition-colors">{{ contactEmail }}</a></template>{{ t('warrantyDamagedLost.sections.transit.items.contactSuffix') }}
+              </strong><template v-if="contactEmail">{{ t('warrantyDamagedLost.sections.transit.items.contactEmailPrefix') }}<a :href="contactEmailHref" class="text-emerald-600 hover:text-emerald-700 transition-colors">{{ contactEmail }}</a></template><NuxtLink v-else :to="localePath('/company/contact')" class="text-emerald-600 hover:text-emerald-700 transition-colors">{{ t('company.nav.contact') }}</NuxtLink>{{ t('warrantyDamagedLost.sections.transit.items.contactSuffix') }}
             </li>
           </ul>
         </div>
@@ -63,7 +63,7 @@
           </h3>
           <ul class="space-y-3 tz-text-secondary text-sm leading-relaxed list-disc pl-4 marker:text-emerald-600/60">
             <li>
-              {{ t('warrantyDamagedLost.sections.lost.items.contactPrefix') }}<template v-if="contactEmail">{{ t('warrantyDamagedLost.sections.lost.items.contactEmailPrefix') }}<a :href="contactEmailHref" class="text-emerald-600 hover:text-emerald-700 transition-colors">{{ contactEmail }}</a></template>{{ t('warrantyDamagedLost.sections.lost.items.contactSuffix') }}
+              {{ t('warrantyDamagedLost.sections.lost.items.contactPrefix') }}<template v-if="contactEmail">{{ t('warrantyDamagedLost.sections.lost.items.contactEmailPrefix') }}<a :href="contactEmailHref" class="text-emerald-600 hover:text-emerald-700 transition-colors">{{ contactEmail }}</a></template><NuxtLink v-else :to="localePath('/company/contact')" class="text-emerald-600 hover:text-emerald-700 transition-colors">{{ t('company.nav.contact') }}</NuxtLink>{{ t('warrantyDamagedLost.sections.lost.items.contactSuffix') }}
             </li>
             <li>{{ t('warrantyDamagedLost.sections.lost.items.insured') }}</li>
           </ul>
@@ -76,7 +76,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { watch } from 'vue'
-import { useI18n } from '#imports'
+import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 
 const props = defineProps<{
@@ -84,6 +84,7 @@ const props = defineProps<{
 }>()
 
 const { locale, t } = useI18n()
+const localePath = useLocalePath()
 const { loadPageMessages } = usePageMessages('warrantyDamagedLost')
 
 await loadPageMessages(locale.value)

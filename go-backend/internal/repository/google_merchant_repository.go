@@ -79,7 +79,14 @@ func (r *GoogleMerchantRepository) ListOffersByProductID(productID uint) ([]merc
 
 func (r *GoogleMerchantRepository) FindOfferByID(id uint) (*merchant.GoogleMerchantOffer, error) {
 	var offer merchant.GoogleMerchantOffer
-	if err := r.db.Preload("Product").Preload("Variant").First(&offer, id).Error; err != nil {
+	query := r.db.
+		Preload("Product").
+		Preload("Product.Media", orderProductMedia).
+		Preload("Variant")
+	if err := query.First(&offer, id).Error; err != nil {
+		return nil, err
+	}
+	if err := (&ProductRepository{db: r.db}).attachVariantDisplayPriceSnapshot(offer.Variant); err != nil {
 		return nil, err
 	}
 	return &offer, nil

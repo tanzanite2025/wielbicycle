@@ -11,35 +11,9 @@ import type {
   OpsConnector,
   OpsConnectorOAuthStartResult,
   OpsConnectorTestResult,
-  OpsDomain,
   OpsEnvironment,
   LiveDomainZoneConfiguration,
-  OpsNetworkSummary,
-  OpsProject,
-  OpsVPS,
 } from '@/api/ops'
-
-export interface ServiceCenterProvider {
-  id: string
-  label: string
-  route?: string
-  connection_count: number
-  active_connection_count: number
-  resource_count: number
-  status: 'active' | 'attention' | 'pending' | 'not_connected' | 'not_configured'
-}
-
-export interface ServiceCenterOverview {
-  environment: OpsEnvironment | ''
-  generated_at: string
-  providers: ServiceCenterProvider[]
-  assets: {
-    vps: OpsVPS[]
-    projects: OpsProject[]
-    domains: OpsDomain[]
-  }
-  network: OpsNetworkSummary
-}
 
 export interface ServiceCenterCloudflareConnection extends OpsConnector {
   reader_supported: boolean
@@ -183,26 +157,6 @@ const readObjectPayload = (response: unknown, endpoint: string) => (
   requireApiObject(readPayload(response, endpoint), endpoint)
 )
 
-const readOverviewPayload = (response: unknown, endpoint: string): ServiceCenterOverview => {
-  const payload = readObjectPayload(response, endpoint)
-  requireApiStringField(payload, 'environment', endpoint)
-  requireApiStringField(payload, 'generated_at', endpoint)
-  requireApiArrayField(payload, 'providers', endpoint)
-  const assets = requireApiObject(payload.assets, endpoint)
-  requireApiArrayField(assets, 'vps', endpoint)
-  requireApiArrayField(assets, 'projects', endpoint)
-  requireApiArrayField(assets, 'domains', endpoint)
-  const network = requireApiObject(payload.network, endpoint)
-  requireApiStringField(network, 'environment', endpoint)
-  requireApiStringField(network, 'generated_at', endpoint)
-  const networkSummary = requireApiObject(network.summary, endpoint)
-  requireApiNumberField(networkSummary, 'total', endpoint)
-  requireApiNumberField(networkSummary, 'explicit_rule_count', endpoint)
-  requireApiNumberField(networkSummary, 'inferred_item_count', endpoint)
-  requireApiArrayField(network, 'items', endpoint)
-  return payload as ServiceCenterOverview
-}
-
 const readCloudflarePayload = (response: unknown, endpoint: string): ServiceCenterCloudflare => {
   const payload = readObjectPayload(response, endpoint)
   requireApiStringField(payload, 'generated_at', endpoint)
@@ -270,13 +224,6 @@ const readCloudflareCacheRulesPayload = (response: unknown, endpoint: string): C
 }
 
 export default {
-  async getOverview(environment?: OpsEnvironment): Promise<ServiceCenterOverview> {
-    const endpoint = '/api/admin/services/overview'
-    return readOverviewPayload(
-      await axios.get(endpoint, { params: environment ? { environment } : undefined }),
-      endpoint,
-    )
-  },
   async getCloudflare(environment?: OpsEnvironment): Promise<ServiceCenterCloudflare> {
     const endpoint = '/api/admin/services/cloudflare'
     return readCloudflarePayload(

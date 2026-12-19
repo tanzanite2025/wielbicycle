@@ -2,7 +2,7 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedUsers.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[14px] font-bold text-muted-foreground/80">已选择 {{ selectedUsers.length }} 个用户</span>
+        <span class="text-[14px] font-bold text-muted-foreground/80">已选择 {{ selectedUsers.length }} 个后台账号</span>
         <Button v-if="canDelete" variant="destructive" size="sm" @click="emit('batch-delete')">
           <Trash2 class="size-3.5" />
           批量删除
@@ -16,7 +16,7 @@
           <TableHead class="w-11">
             <Checkbox
               :model-value="selectionState"
-              aria-label="选择当前页用户"
+              aria-label="选择当前页后台账号"
               @update:model-value="emit('toggle-all-users', $event)"
             />
           </TableHead>
@@ -34,7 +34,7 @@
         <TableEmpty v-if="users.length === 0" :colspan="9">
           <div class="flex flex-col items-center text-muted-foreground">
             <UsersRound class="mb-2 size-7 opacity-55" />
-            <span class="text-[14px]">暂无用户</span>
+          <span class="text-[14px]">暂无后台账号</span>
           </div>
         </TableEmpty>
 
@@ -43,7 +43,7 @@
             <Checkbox
               :model-value="isUserSelected(user.id)"
               :disabled="user.id === currentUserId"
-              :aria-label="`选择用户 ${user.username}`"
+              :aria-label="`选择后台账号 ${user.username}`"
               @update:model-value="emit('toggle-user', user, $event)"
             />
           </TableCell>
@@ -61,7 +61,7 @@
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>
-                <Button variant="ghost" size="icon" :aria-label="`管理用户 ${user.username}`">
+                <Button variant="ghost" size="icon" :aria-label="`管理后台账号 ${user.username}`">
                   <MoreHorizontal class="size-4" />
                 </Button>
               </DropdownMenuTrigger>

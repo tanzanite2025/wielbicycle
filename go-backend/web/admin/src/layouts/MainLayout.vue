@@ -86,7 +86,7 @@
           </div>
         </header>
 
-        <div class="shrink-0 border-b border-dashed border-slate-200 bg-white/80 px-3 py-2 backdrop-blur sm:px-4 lg:px-6">
+        <div class="shrink-0 border-b border-dashed border-slate-200 bg-white/80 px-3 py-1.5 backdrop-blur sm:px-4 lg:px-6">
           <div class="mx-auto w-full max-w-none sm:w-[95%]">
             <AdminTabBar
               :tabs="activeTabItems"

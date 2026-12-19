@@ -764,8 +764,7 @@
       "certificates": "Certifikater",
       "membershipPoints": "Medlemskab og point",
       "pictureWarehouse": "Billedbibliotek",
-      "contact": "Kontakt os",
-      "aboutWebsite": "Mig og denne hjemmeside"
+      "contact": "Kontakt os"
     },
     "index": {
       "title": "Company",
@@ -1072,7 +1071,6 @@
       "certificates": "Certifikater",
       "membershipPoints": "Medlemskab og point",
       "pictureWarehouse": "Billedbibliotek",
-      "meThisWebsite": "Mig og denne hjemmeside",
       "whyThisName": "Hvorfor dette navn",
       "workbenchFeed": "Nyt fra værkstedet"
     },
@@ -1472,6 +1470,9 @@
     "shopTitle": "Anbefalede produkter",
     "productDetailTitle": "Du vil måske også kunne lide"
   },
+  "resourcesDownloads": {
+    "navLabel": "Downloads"
+  },
   "search": {
     "placeholder": "Søg...",
     "button": "Søg",
@@ -1631,13 +1632,29 @@
     "nav": {
       "faqs": "Ofte stillede spørgsmål",
       "payment": "Betaling",
-      "shipping": "Levering",
-      "afterSales": "Service efter køb",
-      "warranty": "Garanti",
-      "warrantyCheck": "Kontrollér garanti",
       "productFeedback": "Produktfeedback",
       "spokeCalculator": "Egerberegner",
-      "testReport": "Testrapporter"
+      "testReport": "Testrapporter",
+      "warrantyBadge": "Ansøg om garanti",
+      "shippingOverview": "Leveringsmuligheder og sporing",
+      "submitWarranty": "Indsend en garantisag",
+      "delivery-issues": "Mistet, beskadiget eller manglende levering",
+      "afterSalesBadge": "Refusion · retur",
+      "accidentalDamage": "Uheldsskader og crash replacement",
+      "refundCancellationBadge": "Refusion · annullering",
+      "shippingBadge": "Mistet · beskadiget",
+      "warrantyCheckBadge": "Kontrollér status",
+      "warrantyPolicy": "Garanti ved produktionsfejl",
+      "afterSales": "Ordrer og service efter køb",
+      "shipping": "Levering og forsendelse",
+      "warranty": "Garanti og ansøgninger",
+      "warrantyCheck": "Kontrollér garantistatus",
+      "refundCancellation": "Refundering og annullering",
+      "returnsAndRefunds": "Returnering og refundering",
+      "deliveryDelayTitle": "Levering forsinket eller sporing uden opdatering",
+      "deliveryDelayContact": "Kontakt kundeservice",
+      "deliveryDelayDescription": "Sporingen kan stå stille under international transport, toldbehandling eller overdragelse mellem transportører. Kontakt kundeservice med ordre- og sporingsnummer, hvis der ikke er kommet en opdatering i mere end 7 dage.",
+      "deliveryIssuesDescription": "Hjælp ved forsinkelser, bortkomne eller beskadigede pakker og manglende varer."
     }
   },
   "toolsNavigation": {
@@ -1774,8 +1791,5 @@
       "previousPhoto": "Forrige foto",
       "nextPhoto": "Næste foto"
     }
-  },
-  "resourcesDownloads": {
-    "navLabel": "Downloads"
   }
 }

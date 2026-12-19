@@ -27,6 +27,7 @@ export interface CustomerSummary {
   display_name?: string
   identity_label?: string
   region_label?: string
+  avatar?: string
   member_tier?: CustomerMemberTier | null
 }
 

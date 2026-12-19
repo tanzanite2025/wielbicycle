@@ -5,10 +5,6 @@
       description="只读查看已连接服务商或服务器返回的实际配置。这里不会编辑、保存或同步任何配置。"
     >
       <template #actions>
-        <Button variant="outline" @click="openServiceConnectors">
-          <PlugZap class="size-4" />
-          连接服务商
-        </Button>
         <Button variant="outline" :disabled="loading" @click="loadLiveDomainConfiguration">
           <RefreshCw :class="['size-4', loading ? 'animate-spin' : '']" />
           刷新实际配置
@@ -107,9 +103,8 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import { PlugZap, RefreshCw } from '@lucide/vue'
+import { RefreshCw } from '@lucide/vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatusBadge, { type AdminStatusTone } from '@/components/admin/AdminStatusBadge.vue'
 import { Button } from '@/components/ui/button'
@@ -120,7 +115,6 @@ import opsApi, {
 } from '@/api/ops'
 import { opsEnvironmentOptions } from '@/lib/opsEnvironment'
 
-const router = useRouter()
 const loading = ref(false)
 const snapshot = ref<LiveDomainConfigurationSnapshot | null>(null)
 
@@ -144,10 +138,6 @@ const loadLiveDomainConfiguration = async (): Promise<void> => {
   } finally {
     loading.value = false
   }
-}
-
-const openServiceConnectors = (): void => {
-  void router.push('/services/connectors')
 }
 
 const providerLabel = (provider: string): string => ({

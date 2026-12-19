@@ -436,7 +436,7 @@ Products/SKUs bind `shipping_template_ids`; a SKU with no explicit selection
 inherits the product selection. Multiple templates are alternatives, and each
 complete quote plan covers every cart item exactly once.
 
-4PX/Yanwen published collections supply production route identity, publication
+4PX published collections supply production route identity, publication
 state and destination countries to route aggregates. They do not supply buyer
 prices. Provider charges to the merchant are separate internal cost facts:
 changing those costs does not change customer templates or quotes automatically.
@@ -520,6 +520,75 @@ Coupons do not create or overwrite catalog sale-price fields.
 
 ---
 
+## Membership and Loyalty Endpoints
+
+### List Member Levels
+```http
+GET /api/v1/marketing/loyalty/levels
+```
+
+Returns the configured membership levels, including each level's point range
+and discount rate.
+
+### Get Public Loyalty Configuration
+```http
+GET /api/v1/marketing/loyalty/config
+```
+
+Returns the active loyalty program configuration, including point earning,
+daily check-in rewards, and available currencies.
+
+### Get Public Loyalty Rules
+```http
+GET /api/v1/marketing/loyalty/rules
+```
+
+Returns the active point rules. `checkin_enabled` indicates whether daily
+check-in rewards are enabled. The check-in base reward, streak interval and
+bonus, and maximum reward are returned as `checkin_base_points`,
+`checkin_streak_interval_days`, `checkin_streak_bonus_points`, and
+`checkin_max_points`.
+
+### Get Current User Points
+```http
+GET /api/v1/marketing/loyalty/points
+Cookie: <authenticated storefront session>
+```
+
+Requires authentication. Returns `current_points`, `total_points`, and
+`level_id`. A new account without a loyalty ledger is treated as having zero
+points.
+
+### Get Current User Loyalty Summary
+```http
+GET /api/v1/marketing/loyalty/info
+Cookie: <authenticated storefront session>
+```
+
+Requires authentication. Returns the current user's loyalty summary, including
+available and total points and the member level ID.
+
+### Check In for Daily Points
+```http
+POST /api/v1/marketing/loyalty/checkin
+Cookie: <authenticated storefront session>
+X-CSRF-Token: <csrf_token_cookie_value>
+```
+
+Requires authentication and CSRF protection. A successful check-in returns the
+points earned. Each account can check in once per day. Repeated attempts return
+HTTP 400 with `already checked in today`.
+
+**Successful response:**
+```json
+{
+  "message": "check-in successful",
+  "points": 10
+}
+```
+
+---
+
 ## Settings Endpoints
 
 ### Get Site Settings
@@ -547,7 +616,8 @@ GET /api/v1/settings/website-name?locale=en
 ```
 
 Returns the localized content for the Nuxt `Why This Name` page. The public API
-falls back to English for a supported locale without saved content.
+starts with the defaults for that locale and applies saved settings for that
+locale. It uses English only when no locale-specific defaults are available.
 
 ## i18n Endpoints
 

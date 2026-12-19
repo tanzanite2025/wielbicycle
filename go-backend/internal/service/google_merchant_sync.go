@@ -94,6 +94,17 @@ func (s *GoogleMerchantService) SyncOffer(ctx context.Context, id uint) (*mercha
 	if err != nil {
 		return s.failOfferSync(offer, err, "validation_failed")
 	}
+	accessToken, err := s.AccessToken(ctx)
+	if err != nil {
+		return s.failOfferSync(offer, err, "sync_failed")
+	}
+	dataSourceSettings, err := s.loadGoogleMerchantDataSourceSettings(ctx, accessToken, accountID, dataSourceID)
+	if err != nil {
+		return s.failOfferSync(offer, err, "sync_failed")
+	}
+	if err := validateGoogleMerchantOfferDataSourceSettings(offer, dataSourceSettings); err != nil {
+		return s.failOfferSync(offer, err, "sync_failed")
+	}
 
 	offer.SyncStatus = "syncing"
 	offer.LastError = ""
@@ -101,10 +112,6 @@ func (s *GoogleMerchantService) SyncOffer(ctx context.Context, id uint) (*mercha
 		return nil, err
 	}
 
-	accessToken, err := s.AccessToken(ctx)
-	if err != nil {
-		return s.failOfferSync(offer, err, "sync_failed")
-	}
 	if err := insertGoogleMerchantProductInputWithClient(ctx, s.outboundHTTPClient(), accessToken, accountID, dataSourceID, input); err != nil {
 		return s.failOfferSync(offer, err, "sync_failed")
 	}

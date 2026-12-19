@@ -168,6 +168,7 @@ type CustomerServiceConversationSummary struct {
 	Identity      string                     `json:"identity"`
 	IdentityLabel string                     `json:"identity_label"`
 	DisplayName   string                     `json:"display_name"`
+	Avatar        string                     `json:"avatar,omitempty"`
 	RegionLabel   string                     `json:"region_label"`
 	RegionStatus  string                     `json:"region_status"`
 	MemberTier    *CustomerServiceMemberTier `json:"member_tier,omitempty"`
@@ -612,6 +613,7 @@ func (s *CustomerServiceContextService) ConversationListSummary(t ticket.Ticket)
 				if displayName := serviceDisplayName(account); displayName != "" {
 					summary.DisplayName = displayName
 				}
+				summary.Avatar = account.Avatar
 			}
 		}
 		summary.MemberTier = s.memberTierSummary(*t.CustomerUserID)

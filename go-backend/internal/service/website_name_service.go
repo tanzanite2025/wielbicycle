@@ -167,5 +167,8 @@ func websiteNameFallbackLocales(locale string) []string {
 	if normalized == "en" {
 		return []string{"en"}
 	}
+	if setting.DefaultWebsiteNameSettings(normalized).Locale == normalized {
+		return []string{normalized}
+	}
 	return []string{normalized, "en"}
 }

@@ -73,8 +73,12 @@ func (h *AuthHandler) AdminLogin(c *gin.Context) {
 	}
 
 	// 登录
-	token, user, err := h.authService.Login(req.Email, req.Password)
+	_, user, err := h.authService.Login(req.Email, req.Password)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Authentication service unavailable"})
+			return
+		}
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
 		return
 	}
@@ -88,8 +92,13 @@ func (h *AuthHandler) AdminLogin(c *gin.Context) {
 		})
 		return
 	}
+	token, err := h.authService.GenerateTokenForAudience(user, auth.TokenAudienceAdmin)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate token"})
+		return
+	}
 
-	refreshToken, err := h.authService.GenerateRefreshToken(user)
+	refreshToken, err := h.authService.IssueRefreshTokenForAudience(user, auth.TokenAudienceAdmin, true)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate refresh token"})
 		return
@@ -126,8 +135,12 @@ func (h *AuthHandler) AdminGoogleLogin(c *gin.Context) {
 		return
 	}
 
-	token, user, err := h.authService.LoginBackofficeWithGoogle(c.Request.Context(), req.IDToken)
+	_, user, err := h.authService.LoginBackofficeWithGoogle(c.Request.Context(), req.IDToken)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Authentication service unavailable"})
+			return
+		}
 		if errors.Is(err, service.ErrGoogleBackofficeAccessDenied) {
 			c.JSON(http.StatusForbidden, gin.H{
 				"error":   "Access denied",
@@ -135,7 +148,7 @@ func (h *AuthHandler) AdminGoogleLogin(c *gin.Context) {
 			})
 			return
 		}
-		if err.Error() == "user account is not active" {
+		if errors.Is(err, service.ErrUserAccountInactive) {
 			c.JSON(http.StatusForbidden, gin.H{"error": "User account is not active"})
 			return
 		}
@@ -144,7 +157,12 @@ func (h *AuthHandler) AdminGoogleLogin(c *gin.Context) {
 	}
 
 	role := auth.NormalizeRole(user.Role)
-	refreshToken, err := h.authService.GenerateRefreshToken(user)
+	token, err := h.authService.GenerateTokenForAudience(user, auth.TokenAudienceAdmin)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate token"})
+		return
+	}
+	refreshToken, err := h.authService.IssueRefreshTokenForAudience(user, auth.TokenAudienceAdmin, true)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate refresh token"})
 		return
@@ -179,11 +197,15 @@ func (h *AuthHandler) GetProfile(c *gin.Context) {
 
 	user, err := h.authService.GetUserByID(userID.(uint))
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Authentication service unavailable"})
+			return
+		}
 		c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
 		return
 	}
 
-	role := auth.Role(user.Role)
+	role := auth.NormalizeRole(user.Role)
 
 	c.JSON(http.StatusOK, gin.H{
 		"user": gin.H{
@@ -210,14 +232,21 @@ func (h *AuthHandler) RefreshToken(c *gin.Context) {
 		return
 	}
 
-	claims, err := h.authService.ValidateRefreshToken(refreshToken)
+	claims, err := h.authService.ValidateRefreshToken(refreshToken, auth.TokenAudienceAdmin)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Authentication service unavailable"})
+			return
+		}
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid refresh token"})
 		return
 	}
-
 	user, err := h.authService.GetUserByID(claims.UserID)
 	if err != nil {
+		if errors.Is(err, service.ErrAuthenticationInfrastructure) {
+			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Authentication service unavailable"})
+			return
+		}
 		c.JSON(http.StatusNotFound, gin.H{"error": "User not found"})
 		return
 	}
@@ -228,15 +257,19 @@ func (h *AuthHandler) RefreshToken(c *gin.Context) {
 		return
 	}
 
-	token, err := h.authService.GenerateToken(user)
+	token, err := h.authService.GenerateTokenForAudience(user, auth.TokenAudienceAdmin)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate token"})
 		return
 	}
 
-	newRefreshToken, err := h.authService.GenerateRefreshToken(user)
+	newRefreshToken, err := h.authService.RotateRefreshToken(claims, refreshToken, user, auth.TokenAudienceAdmin)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate refresh token"})
+		if errors.Is(err, auth.ErrRefreshTokenSessionInvalid) {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid refresh token"})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to rotate refresh token"})
 		return
 	}
 
@@ -253,8 +286,16 @@ func (h *AuthHandler) RefreshToken(c *gin.Context) {
 // Logout 登出
 // POST /api/admin/auth/logout
 func (h *AuthHandler) Logout(c *gin.Context) {
+	var revokeErr error
+	if userID := c.GetUint("user_id"); userID > 0 {
+		revokeErr = h.authService.RevokeRefreshTokensForUser(userID)
+	}
 	// 在实际应用中，可以在这里将令牌加入黑名单
 	securecookie.ClearAuthSessionCookies(c, h.cookieOptions)
+	if revokeErr != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to revoke authentication sessions"})
+		return
+	}
 
 	// 目前只返回成功消息
 	c.JSON(http.StatusOK, gin.H{
@@ -271,7 +312,7 @@ func (h *AuthHandler) GetPermissions(c *gin.Context) {
 		return
 	}
 
-	role := auth.Role(userRole.(string))
+	role := auth.NormalizeRole(userRole.(string))
 	permissions := role.GetPermissions()
 
 	c.JSON(http.StatusOK, gin.H{

@@ -16,6 +16,7 @@ const (
 	adminAuditActionCreate    = "create"
 	adminAuditActionUpdate    = "update"
 	adminAuditActionDelete    = "delete"
+	adminAuditActionStatus    = "status_change"
 	adminAuditActionExecute   = "execute"
 	adminAuditActionProbe     = "probe"
 	adminAuditActionRecompute = "recompute"

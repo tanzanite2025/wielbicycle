@@ -12,18 +12,20 @@ import (
 )
 
 type User struct {
-	ID        uint           `gorm:"primarykey" json:"id"`
-	Email     string         `gorm:"uniqueIndex;not null" json:"email"`
-	Username  string         `gorm:"uniqueIndex;not null" json:"username"`
-	Password  string         `gorm:"not null" json:"-"`
-	FirstName string         `json:"first_name"`
-	LastName  string         `json:"last_name"`
-	Role      string         `gorm:"index;default:'user'" json:"role"`
-	Locale    string         `gorm:"default:'en'" json:"locale"`
-	Status    string         `gorm:"index;default:'active'" json:"status"` // active, inactive, suspended
-	CreatedAt time.Time      `json:"created_at"`
-	UpdatedAt time.Time      `json:"updated_at"`
-	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`
+	ID          uint           `gorm:"primarykey" json:"id"`
+	Email       string         `gorm:"uniqueIndex;not null" json:"email"`
+	Username    string         `gorm:"uniqueIndex;not null" json:"username"`
+	Password    string         `gorm:"not null" json:"-"`
+	FirstName   string         `json:"first_name"`
+	LastName    string         `json:"last_name"`
+	Avatar      string         `gorm:"type:text" json:"avatar"`
+	Role        string         `gorm:"index;default:'user'" json:"role"`
+	AuthVersion uint           `gorm:"not null;default:0" json:"-"`
+	Locale      string         `gorm:"default:'en'" json:"locale"`
+	Status      string         `gorm:"index;default:'active'" json:"status"` // active, inactive, suspended
+	CreatedAt   time.Time      `json:"created_at"`
+	UpdatedAt   time.Time      `json:"updated_at"`
+	DeletedAt   gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
 // TableName 指定表名
@@ -69,6 +71,7 @@ type UserResponse struct {
 	FirstName   string    `json:"first_name"`
 	LastName    string    `json:"last_name"`
 	DisplayName string    `json:"display_name"`
+	Avatar      string    `json:"avatar"`
 	Role        string    `json:"role"`
 	Roles       []string  `json:"roles"`
 	Locale      string    `json:"locale"`
@@ -94,6 +97,7 @@ func (u *User) ToResponse() *UserResponse {
 		FirstName:   u.FirstName,
 		LastName:    u.LastName,
 		DisplayName: displayName(u.FirstName, u.LastName, u.Username, u.Email),
+		Avatar:      u.Avatar,
 		Role:        string(role),
 		Roles:       []string{string(role)},
 		Locale:      u.Locale,

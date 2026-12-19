@@ -10,7 +10,7 @@ import type {
 import { useAuthStore } from '@/stores/auth'
 import { LEGACY_PRODUCT_SUPPLIER_COST_VIEW_PERMISSION_CODE } from '@/lib/productSupplierCostLegacyPermissionCodes'
 import type { LogisticsTabDefinition } from '@/lib/logisticsDomainRegistry'
-import { fpxLogisticsTabs, yanwenLogisticsTabs } from '@/lib/logisticsDomainRegistry'
+import { fpxLogisticsTabs } from '@/lib/logisticsDomainRegistry'
 
 const firstQueryValue = (value: LocationQueryValue | LocationQueryValue[]): LocationQueryValue => Array.isArray(value) ? value[0] : value
 
@@ -43,11 +43,6 @@ const logisticsTabRoutes = (
 const fpxLogisticsRoutes = logisticsTabRoutes(
   fpxLogisticsTabs,
   () => import('@/views/logistics/FPXLogisticsHub.vue'),
-)
-
-const yanwenLogisticsRoutes = logisticsTabRoutes(
-  yanwenLogisticsTabs,
-  () => import('@/views/logistics/YanwenLogisticsHub.vue'),
 )
 
 const marketingRedirect = (to: RouteLocationNormalized): RouteLocationRaw => {
@@ -532,7 +527,6 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '追踪任务', permission: 'shipping:view' }
       },
       ...fpxLogisticsRoutes,
-      ...yanwenLogisticsRoutes,
       {
         path: 'access/admin-users',
         name: 'AccessAdminUsers',
@@ -570,7 +564,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         path: 'site-introduction',
-        redirect: { name: 'SiteIntroductionWebsiteProfile' },
+        redirect: { name: 'SettingsSite' },
         meta: { permission: 'settings:view' }
       },
       {
@@ -578,12 +572,6 @@ const routes: RouteRecordRaw[] = [
         name: 'SettingsSite',
         component: () => import('@/views/Settings.vue'),
         meta: { title: '站点', permission: 'settings:view' }
-      },
-      {
-        path: 'site-introduction/website-profile',
-        name: 'SiteIntroductionWebsiteProfile',
-        component: () => import('@/views/SettingsWebsiteProfile.vue'),
-        meta: { title: '我与这个网站', permission: 'settings:view' }
       },
       {
         path: 'site-introduction/why-this-name',
@@ -946,14 +934,14 @@ const routes: RouteRecordRaw[] = [
       },
       {
         path: 'services',
-        redirect: { name: 'ServicesOverview' },
+        redirect: { name: 'ServicesCloudflare' },
         meta: { permission: 'services:view' }
       },
       {
-        path: 'services/overview',
-        name: 'ServicesOverview',
-        component: () => import('@/views/services/ServiceCenter.vue'),
-        meta: { title: '服务中心', permission: 'services:view' }
+        path: 'services/admin-accounts',
+        name: 'ServicesAdminAccounts',
+        component: () => import('@/views/services/ServiceCenterAdminAccounts.vue'),
+        meta: { title: '服务中心 / 管理员账号', permission: 'system:manage' }
       },
       {
         path: 'services/cloudflare',
@@ -965,24 +953,7 @@ const routes: RouteRecordRaw[] = [
         path: 'services/github',
         name: 'ServicesGitHub',
         component: () => import('@/views/services/GitHubService.vue'),
-        meta: { title: '服务中心 / GitHub', permission: 'services:view' }
-      },
-      {
-        path: 'services/connectors',
-        name: 'ServicesConnectors',
-        component: () => import('@/views/services/ServiceConnectors.vue'),
-        meta: { title: '服务中心 / 连接器配置', permission: 'services:view' }
-      },
-      {
-        path: 'ops',
-        redirect: { name: 'OpsVPS' },
-        meta: { permission: 'ops:view' }
-      },
-      {
-        path: 'ops/admin-accounts',
-        name: 'OpsAdminAccounts',
-        component: () => import('@/views/OpsAdminAccounts.vue'),
-        meta: { title: '后台账号管理', permission: 'system:manage' }
+        meta: { title: '服务中心 / GitHub 部署说明', permission: 'services:view' }
       },
       {
         path: 'ops/domains',

@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "자주 묻는 질문",
     "payment": "결제",
-    "shipping": "배송",
-    "afterSales": "구매 후 서비스",
-    "warranty": "보증",
-    "warrantyCheck": "보증 조회",
     "productFeedback": "제품 의견",
     "spokeCalculator": "스포크 계산기",
-    "testReport": "시험 보고서"
+    "testReport": "시험 보고서",
+    "warrantyBadge": "보증 신청",
+    "shippingOverview": "배송 옵션 및 조회",
+    "submitWarranty": "보증 신청 제출",
+    "delivery-issues": "분실·파손·누락 배송",
+    "afterSalesBadge": "환불 · 반품",
+    "accidentalDamage": "사고 손상 및 크래시 교체",
+    "refundCancellationBadge": "환불 · 취소",
+    "shippingBadge": "분실 · 파손",
+    "warrantyCheckBadge": "상태 확인",
+    "warrantyPolicy": "제조 결함 보증",
+    "afterSales": "주문 및 구매 후 서비스",
+    "shipping": "배송 및 조회",
+    "warranty": "보증 및 신청",
+    "warrantyCheck": "보증 상태 확인",
+    "refundCancellation": "환불 및 취소",
+    "returnsAndRefunds": "반품 및 환불",
+    "deliveryDelayTitle": "배송 지연 또는 배송 조회가 업데이트되지 않음",
+    "deliveryDelayContact": "고객 지원 문의",
+    "deliveryDelayDescription": "국제 운송, 통관 또는 배송 업체 간 인계 중에는 조회 정보가 멈출 수 있습니다. 7일 넘게 업데이트가 없으면 주문 번호와 운송장 번호를 준비해 고객 지원에 문의하세요.",
+    "deliveryIssuesDescription": "배송 지연, 분실·파손, 누락 상품 처리 방법입니다."
   }
 }

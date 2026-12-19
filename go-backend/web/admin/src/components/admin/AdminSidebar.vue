@@ -405,9 +405,9 @@ watch(
 }
 
 .admin-sidebar__link--active {
-  background: var(--admin-control-selected);
+  background: #0f172a;
   color: var(--admin-control-selected-foreground);
-  box-shadow: var(--admin-control-selected-shadow);
+  box-shadow: 0 14px 26px rgb(15 23 42 / 0.18);
 }
 
 .admin-sidebar__icon {

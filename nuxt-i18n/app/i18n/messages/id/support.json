@@ -2,12 +2,28 @@
   "nav": {
     "faqs": "Pertanyaan umum",
     "payment": "Pembayaran",
-    "shipping": "Pengiriman",
-    "afterSales": "Layanan purnajual",
-    "warranty": "Garansi",
-    "warrantyCheck": "Periksa garansi",
     "productFeedback": "Masukan produk",
     "spokeCalculator": "Kalkulator jari-jari",
-    "testReport": "Laporan pengujian"
+    "testReport": "Laporan pengujian",
+    "warrantyBadge": "Ajukan garansi",
+    "shippingOverview": "Opsi pengiriman dan pelacakan",
+    "submitWarranty": "Ajukan klaim garansi",
+    "delivery-issues": "Paket hilang, rusak, atau tidak lengkap",
+    "afterSalesBadge": "Pengembalian dana · retur",
+    "accidentalDamage": "Kerusakan akibat kecelakaan dan penggantian",
+    "refundCancellationBadge": "Pengembalian dana · pembatalan",
+    "shippingBadge": "Hilang · rusak",
+    "warrantyCheckBadge": "Cek status",
+    "warrantyPolicy": "Garansi cacat produksi",
+    "afterSales": "Pesanan dan layanan purnajual",
+    "shipping": "Pengiriman dan pelacakan",
+    "warranty": "Garansi dan klaim",
+    "warrantyCheck": "Periksa status garansi",
+    "refundCancellation": "Pengembalian dana dan pembatalan",
+    "returnsAndRefunds": "Retur dan pengembalian dana",
+    "deliveryDelayTitle": "Pengiriman terlambat atau pelacakan tidak diperbarui",
+    "deliveryDelayContact": "Hubungi dukungan pelanggan",
+    "deliveryDelayDescription": "Pelacakan dapat berhenti sementara selama pengiriman internasional, pemeriksaan bea cukai, atau perpindahan antar kurir. Jika tidak ada pembaruan selama lebih dari 7 hari, hubungi dukungan pelanggan dengan nomor pesanan dan pelacakan.",
+    "deliveryIssuesDescription": "Langkah untuk keterlambatan, paket hilang atau rusak, dan barang yang kurang."
   }
 }

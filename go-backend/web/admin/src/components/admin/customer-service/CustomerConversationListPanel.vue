@@ -53,8 +53,30 @@
                 @update:model-value="emit('toggle-selection', conversation, $event === true)"
               />
             </div>
-            <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 font-black text-primary">
-              {{ conversationInitials(conversation) }}
+            <div class="relative size-10 shrink-0">
+              <img
+                v-if="customerAvatarSource(conversation)"
+                :src="customerAvatarSource(conversation)"
+                alt=""
+                class="size-10 rounded-full border-2 object-cover"
+                :style="customerAvatarRingStyle(conversation)"
+                @error="markCustomerAvatarUnavailable(conversation)"
+              >
+              <div
+                v-else
+                class="flex size-10 items-center justify-center rounded-full border-2 bg-primary/10 font-black text-primary"
+                :style="customerAvatarRingStyle(conversation)"
+              >
+                {{ conversationInitials(conversation) }}
+              </div>
+              <span
+                v-if="memberTier(conversation)"
+                class="absolute -bottom-1 -right-1 flex size-5 items-center justify-center rounded-full border border-white text-[10px] font-black text-white shadow-sm"
+                :style="customerAvatarTierBadgeStyle(conversation)"
+                :title="memberTierName(conversation)"
+              >
+                {{ memberTierIcon(conversation) || Array.from(memberTierName(conversation))[0] }}
+              </span>
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -154,7 +176,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { Archive, CircleCheckBig, Inbox, LoaderCircle, MapPin, MessageCircleOff, MoreHorizontal, RotateCcw, UserCheck, UserRound } from '@lucide/vue'
 import AdminStatusBadge from '@/components/admin/AdminStatusBadge.vue'
 import { Button } from '@/components/ui/button'
@@ -201,6 +223,38 @@ const props = withDefaults(defineProps<{
   selectedConversationIds: () => [],
   batchArchiving: false,
 })
+
+const storefrontAvatarAssetOrigin = String(import.meta.env.VITE_STOREFRONT_URL || '').replace(/\/+$/, '')
+const unavailableCustomerAvatarKeys = ref(new Set<string>())
+
+const customerAvatarKey = (conversation: CustomerConversation) => (
+  `${String(conversation.id)}:${String(conversation.customer_summary?.avatar || '').trim()}`
+)
+
+const customerAvatarSource = (conversation: CustomerConversation) => {
+  const avatar = String(conversation.customer_summary?.avatar || '').trim()
+  if (unavailableCustomerAvatarKeys.value.has(customerAvatarKey(conversation))) return ''
+  if (avatar.startsWith('/member-avatar-presets/')) return `${storefrontAvatarAssetOrigin}${avatar}`
+  if (/^https?:\/\//i.test(avatar)) return avatar
+  return ''
+}
+
+const markCustomerAvatarUnavailable = (conversation: CustomerConversation) => {
+  unavailableCustomerAvatarKeys.value = new Set([
+    ...unavailableCustomerAvatarKeys.value,
+    customerAvatarKey(conversation),
+  ])
+}
+
+const customerAvatarRingStyle = (conversation: CustomerConversation) => {
+  const color = String(memberTier(conversation)?.color || '').trim()
+  return color ? { borderColor: color } : {}
+}
+
+const customerAvatarTierBadgeStyle = (conversation: CustomerConversation) => {
+  const color = String(memberTier(conversation)?.color || '#9a6800').trim()
+  return { backgroundColor: color }
+}
 
 const emit = defineEmits<{
   (event: 'select', conversation: CustomerConversation): void

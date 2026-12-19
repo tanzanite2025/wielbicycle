@@ -5,7 +5,7 @@
         <DialogHeader>
           <DialogTitle>{{ mode === 'create' ? '新增线路计费模板' : '编辑线路计费模板' }}</DialogTitle>
           <DialogDescription>
-            <template v-if="isSystemFreeShippingTemplate">系统免邮模板独立维护国家范围，不绑定 4PX、燕文或其他承运商线路。</template>
+            <template v-if="isSystemFreeShippingTemplate">系统免邮模板独立维护国家范围，不绑定承运商线路。</template>
             <template v-else>选择聚合线路后，独立配置向客户收取的运费。产品和 SKU 只绑定本页的计费模板。</template>
           </DialogDescription>
         </DialogHeader>
@@ -91,7 +91,7 @@
         <section v-if="!isSystemFreeShippingTemplate" class="space-y-3 rounded-lg border border-blue-500/25 bg-blue-500/5 p-4">
           <div>
             <h3 class="text-sm font-black tracking-tight">客户线路计费</h3>
-            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">这里定义向客户收取多少；4PX、燕文线路上的供应商成本字段不会参与 Checkout 报价。</p>
+            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">这里定义向客户收取多少；4PX 线路上的供应商成本字段不会参与 Checkout 报价。</p>
           </div>
           <div class="grid gap-3 md:grid-cols-3">
             <AdminFormField label="计费口径">
