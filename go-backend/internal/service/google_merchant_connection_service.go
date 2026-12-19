@@ -580,7 +580,7 @@ func fetchGoogleMerchantDataSourceSettingsWithClient(
 	if err != nil && (resp == nil || resp.Body == nil) {
 		return googleMerchantDataSourceSettings{}, fmt.Errorf("%w: %v", ErrGoogleMerchantRemoteAPI, err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 || err != nil {
 		var apiResponse struct {

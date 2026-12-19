@@ -34,14 +34,14 @@ func userMutationAuditChanges(email, username, firstName, lastName, role, locale
 	}
 }
 
-func (h *UserHandler) recordUserAudit(c *gin.Context, action string, resourceID uint, status string, err error, oldValue, newValue, changes interface{}) {
+func (h *UserHandler) recordUserAudit(c *gin.Context, action string, resourceID uint, err error, oldValue, changes interface{}) {
 	errorMessage := ""
 	if err != nil {
 		errorMessage = err.Error()
 	}
 	_ = recordAdminAudit(h.audit, c, adminAuditEvent{
 		StartedAt: adminAuditStartedAt(), Action: action, Resource: "user", ResourceID: resourceID,
-		Status: status, ErrorMessage: errorMessage, OldValue: oldValue, NewValue: newValue, Changes: changes,
+		Status: adminAuditStatusFailed, ErrorMessage: errorMessage, OldValue: oldValue, Changes: changes,
 	})
 }
 
@@ -160,7 +160,7 @@ func (h *UserHandler) CreateUser(c *gin.Context) {
 	}, actorRole, userMutationAuditContext(c, adminAuditActionCreate,
 		userMutationAuditChanges(req.Email, req.Username, req.FirstName, req.LastName, req.Role, req.Locale, req.Status, req.Password != "")))
 	if err != nil {
-		h.recordUserAudit(c, adminAuditActionCreate, 0, adminAuditStatusFailed, err, nil, nil,
+		h.recordUserAudit(c, adminAuditActionCreate, 0, err, nil,
 			userMutationAuditChanges(req.Email, req.Username, req.FirstName, req.LastName, req.Role, req.Locale, req.Status, req.Password != ""))
 		respondUserServiceError(c, err, "Failed to create user")
 		return
@@ -204,7 +204,7 @@ func (h *UserHandler) UpdateUser(c *gin.Context) {
 	}, userMutationAuditContext(c, adminAuditActionUpdate,
 		userMutationAuditChanges(req.Email, req.Username, req.FirstName, req.LastName, req.Role, req.Locale, req.Status, req.Password != "")))
 	if err != nil {
-		h.recordUserAudit(c, adminAuditActionUpdate, uint(id), adminAuditStatusFailed, err, h.currentBackofficeAuditSnapshot(uint(id)), nil,
+		h.recordUserAudit(c, adminAuditActionUpdate, uint(id), err, h.currentBackofficeAuditSnapshot(uint(id)),
 			userMutationAuditChanges(req.Email, req.Username, req.FirstName, req.LastName, req.Role, req.Locale, req.Status, req.Password != ""))
 		respondUserServiceError(c, err, "Failed to update user")
 		return
@@ -231,7 +231,7 @@ func (h *UserHandler) DeleteUser(c *gin.Context) {
 	}
 	if err := h.userService.DeleteUserWithAudit(uint(id), actorID, actorRole,
 		userMutationAuditContext(c, adminAuditActionDelete, nil)); err != nil {
-		h.recordUserAudit(c, adminAuditActionDelete, uint(id), adminAuditStatusFailed, err, h.currentBackofficeAuditSnapshot(uint(id)), nil, nil)
+		h.recordUserAudit(c, adminAuditActionDelete, uint(id), err, h.currentBackofficeAuditSnapshot(uint(id)), nil)
 		respondUserServiceError(c, err, "Failed to delete user")
 		return
 	}
@@ -263,7 +263,7 @@ func (h *UserHandler) UpdateUserStatus(c *gin.Context) {
 	}
 	if err := h.userService.UpdateUserStatusWithAudit(uint(id), actorID, actorRole, req.Status,
 		userMutationAuditContext(c, adminAuditActionStatus, map[string]string{"status": req.Status})); err != nil {
-		h.recordUserAudit(c, adminAuditActionStatus, uint(id), adminAuditStatusFailed, err, h.currentBackofficeAuditSnapshot(uint(id)), nil, map[string]string{"status": req.Status})
+		h.recordUserAudit(c, adminAuditActionStatus, uint(id), err, h.currentBackofficeAuditSnapshot(uint(id)), map[string]string{"status": req.Status})
 		respondUserServiceError(c, err, "Failed to update user status")
 		return
 	}
@@ -309,7 +309,7 @@ func (h *UserHandler) BatchDeleteUsers(c *gin.Context) {
 				oldUsers[userID] = snapshot
 			}
 		}
-		h.recordUserAudit(c, adminAuditActionDelete, 0, adminAuditStatusFailed, err, oldUsers, nil, map[string]interface{}{"user_ids": req.UserIDs, "batch": true})
+		h.recordUserAudit(c, adminAuditActionDelete, 0, err, oldUsers, map[string]interface{}{"user_ids": req.UserIDs, "batch": true})
 		respondUserServiceError(c, err, "Batch delete failed")
 		return
 	}

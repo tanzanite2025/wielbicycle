@@ -36,7 +36,7 @@ func TestGenericSettingsHTTPRejectsInvalidMediaWith400AndNoPartialWrites(t *test
 	generic := NewSettingsHandler(service.NewAdminSettingsService(settings))
 	for _, entry := range []string{"generic single", "generic batch"} {
 		t.Run(entry, func(t *testing.T) {
-			payload := map[string]interface{}{}
+			var payload map[string]interface{}
 			if entry == "generic single" {
 				payload = map[string]interface{}{"key": "factory_image_url", "value": "/uploads/missing.png", "group": "disguised", "locale": "global", "is_public": true}
 			} else {
