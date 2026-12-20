@@ -104,7 +104,7 @@
               <ProductVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
-                :shipping-templates="shippingTemplates"
+
                 :supplier-cost-visible="supplierCostVisible"
                 :supplier-cost-can-edit="supplierCostCanEdit"
                 :supplier-cost-loading="supplierCostLoading"
@@ -142,6 +142,7 @@
           />
 
           <ProductPublishingSection
+            :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
             id-prefix="spokes"
             :form="form"

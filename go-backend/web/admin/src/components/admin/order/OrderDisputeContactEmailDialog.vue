@@ -2,23 +2,23 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent class="max-w-2xl">
       <DialogHeader>
-        <DialogTitle>联系拒付客户</DialogTitle>
-        <DialogDescription>{{ form.to || '客户邮箱缺失' }}</DialogDescription>
+        <DialogTitle>{{ t('ordersPage.contactEmail.title') }}</DialogTitle>
+        <DialogDescription>{{ form.to || t('ordersPage.contactEmail.missingEmail') }}</DialogDescription>
       </DialogHeader>
 
       <div class="space-y-4">
         <label class="block space-y-1.5">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">TO / 收件人</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('ordersPage.contactEmail.recipient') }}</span>
           <Input :model-value="form.to" disabled />
         </label>
 
         <label class="block space-y-1.5">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SUBJECT / 主题</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('ordersPage.contactEmail.subject') }}</span>
           <Input :model-value="form.subject" :disabled="sending" @update:model-value="emit('update:subject', String($event))" />
         </label>
 
         <label class="block space-y-1.5">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">BODY / 正文</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('ordersPage.contactEmail.body') }}</span>
           <Textarea
             :model-value="form.body"
             rows="12"
@@ -36,7 +36,7 @@
             :href="mailtoUrl"
           >
             <ExternalLink class="size-3.5" />
-            本机邮件
+            {{ t('ordersPage.contactEmail.openLocalMail') }}
           </Button>
           <Button
             class="rounded-full font-black uppercase tracking-wider"
@@ -44,7 +44,7 @@
             @click="emit('submit')"
           >
  <Send :class="['size-3.5', sending ? 'animate-pulse': '']" />
-            {{ sending ? '发送中' : '发送邮件' }}
+            {{ sending ? t('ordersPage.contactEmail.sending') : t('ordersPage.contactEmail.send') }}
           </Button>
         </div>
       </div>
@@ -65,6 +65,9 @@ import {
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { OrderDisputeEmailForm } from '@/modules/order/orderTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   open?: boolean

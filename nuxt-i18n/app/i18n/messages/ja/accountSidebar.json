@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "ショップに行く",
     "refresh": "リフレッシュ",
-    "retry": "再試行"
+    "retry": "再試行",
+    "chooseAvatar": "アバターを変更"
   },
   "loginPrompt": {
     "featuresLabel": "アカウント機能"
@@ -54,7 +55,11 @@
     "cart": "カート"
   },
   "tabs": {
-    "ariaLabel": "アカウントセクション"
+    "ariaLabel": "アカウントセクション",
+    "cart": "カート",
+    "points": "ポイント",
+    "orders": "注文",
+    "wishlist": "お気に入り"
   },
   "memberTitle": "私のアカウント",
   "wishlist": {

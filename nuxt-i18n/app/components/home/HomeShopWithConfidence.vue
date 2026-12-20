@@ -105,7 +105,7 @@ const cards: ShopWithConfidenceCard[] = [
     titleKey: 'home.shopWithConfidence.cards.afterSalesSupport.title',
     descriptionKey: 'home.shopWithConfidence.cards.afterSalesSupport.description',
     actionKey: 'home.shopWithConfidence.cards.afterSalesSupport.action',
-    to: '/support/after-sales',
+    to: '/support/refund-cancellation',
   },
 ]
 

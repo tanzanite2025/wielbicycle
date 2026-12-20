@@ -108,6 +108,13 @@ const factoryTabTo = computed(() => {
 })
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "our-story",
+    "description": "Brand story, factory capability, and the path behind our products.",
+    "icon": "lucide:sparkles",
+    "size": "feature",
+    "accent": "emerald"
+  },
   layout: 'products',
   pageShareToolbarInContent: true,
   feedbackThreadKey: 'company-ourstory',

@@ -110,7 +110,7 @@ func createBicycleTireHTTPDataFlowTestRouter(t *testing.T) (*gin.Engine, *gorm.D
 		&product.ProductMedia{},
 		&product.ProductSpecValue{},
 		&product.ProductVariant{},
-		&product.ProductShippingTemplateBinding{},
+
 		&product.ProductVariantOptionValue{},
 		&product.ProductCustomOptionPolicy{},
 		&product.ProductOptionGroupVariantRule{},

@@ -10,6 +10,13 @@ import { usePageMessages } from '~/composables/usePageMessages'
 import { useTireGuidePageSearchAndSocialMetadata } from '~/composables/seo/useTireGuidePageSearchAndSocialMetadata'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "tire-size-marking-converter",
+    "description": "Convert ETRTO, inch, and French tire markings with the complete size reference and fitment limits.",
+    "icon": "lucide:ruler",
+    "size": "standard",
+    "accent": "emerald"
+  },
   path: '/tools/tire-size-marking-converter',
   layout: 'products',
   footerLabelKey: 'toolsNavigation.tireSizeMarkingConverterLabel',

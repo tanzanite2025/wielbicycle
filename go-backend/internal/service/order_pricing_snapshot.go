@@ -37,9 +37,6 @@ func attachPricingSnapshotsToOrderItems(items []order.OrderItem, snapshot domain
 			return nil, fmt.Errorf("calculate line %d total: %w", i, err)
 		}
 		result[i].TotalMinor = netWithTax.AmountMinor()
-		if len(result[i].ConfigurationData) > 0 && string(result[i].ConfigurationData) != "{}" {
-			result[i].ConfigurationSnapshotData = append([]byte(nil), result[i].ConfigurationData...)
-		}
 	}
 	return result, nil
 }

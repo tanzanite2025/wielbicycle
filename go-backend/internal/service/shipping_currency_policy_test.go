@@ -20,6 +20,7 @@ func TestShippingServiceDefaultsNewSourceCurrenciesToBackendEntryCurrency(t *tes
 	require.NoError(t, err)
 
 	template := shippingdomain.ShippingTemplate{
+		CountryCodes:    `["US","DE"]`,
 		Name:            "Policy default shipping",
 		Type:            "weight",
 		DefaultFeeMinor: 1000,
@@ -56,6 +57,7 @@ func TestShippingServicePreservesExistingCurrencyWhenUpdateOmitsIt(t *testing.T)
 	require.NoError(t, err)
 
 	template := shippingdomain.ShippingTemplate{
+		CountryCodes:    `["US","DE"]`,
 		Name:            "Historical USD shipping",
 		Type:            "weight",
 		Currency:        "USD",
@@ -68,6 +70,7 @@ func TestShippingServicePreservesExistingCurrencyWhenUpdateOmitsIt(t *testing.T)
 	require.NoError(t, shippingService.CreateTemplate(&template))
 
 	updated := shippingdomain.ShippingTemplate{
+		CountryCodes:    `["US","DE"]`,
 		ID:              template.ID,
 		Name:            "Historical USD shipping updated",
 		Type:            "weight",

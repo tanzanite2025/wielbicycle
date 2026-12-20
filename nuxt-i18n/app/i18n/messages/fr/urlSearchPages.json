@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Accueil",
+    "summary": "Page d’accueil de la boutique"
+  },
+  "company-about": {
+    "title": "À propos de nous",
+    "summary": "Philosophie de l’entreprise et des produits"
+  },
+  "company-about-appearance": {
+    "title": "Apparence et personnalisation des jantes en carbone",
+    "summary": "Revêtements UD, surfaces sans peinture, logos laser, délais personnalisés et résistance thermique de la piste de freinage"
+  },
+  "company-about-factory": {
+    "title": "Usine",
+    "summary": "Usine de jantes en carbone, capacité de production et organisation de l’atelier"
+  },
+  "company-about-hole-patterns": {
+    "title": "Modèles de trous et angles de perçage personnalisés pour les jantes en carbone",
+    "summary": "Géométrie des perçages de jante et personnalisation des trous de rayons"
+  },
+  "company-certificates": {
+    "title": "Certificats",
+    "summary": "Certificats de l’entreprise"
+  }
+}

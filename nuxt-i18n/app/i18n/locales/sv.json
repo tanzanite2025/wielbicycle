@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Gå till butiken",
       "refresh": "Uppdatera",
-      "retry": "Försök igen"
+      "retry": "Försök igen",
+      "chooseAvatar": "Byt avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Kontofunktioner"
@@ -55,7 +56,11 @@
       "cart": "Vagn"
     },
     "tabs": {
-      "ariaLabel": "Kontosektioner"
+      "ariaLabel": "Kontosektioner",
+      "cart": "Varukorg",
+      "points": "Poäng",
+      "orders": "Beställningar",
+      "wishlist": "Önskelista"
     },
     "memberTitle": "Mitt konto",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Cookiepolicy",
     "privacy": "Integritetspolicy",
-    "refundCancellation": "Återbetalning och avbeställning",
+    "refundCancellation": "Villkor för återbetalning, retur och avbeställning",
     "terms": "Användarvillkor"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Populära sökningar",
     "recommendedProducts": "Rekommenderade produkter",
     "recommendedProductsTitle": "Börja med populära val",
-    "recommendedCategoriesTitle": "Bläddra efter typ"
+    "recommendedCategoriesTitle": "Bläddra efter typ",
+    "loadingUrlCatalog": "Läser in URL-katalogen…",
+    "failedToLoadPageSearchData": "Det gick inte att läsa in sidornas sökdata.",
+    "noMatchingPages": "Inga matchande sidor.",
+    "noIndexedPages": "Inga sidor har indexerats ännu."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Butikskategorier",
@@ -1637,19 +1646,23 @@
       "testReport": "Testrapporter",
       "warrantyBadge": "Ansök om garanti",
       "shippingOverview": "Leveransalternativ och spårning",
+      "shippingAndIssues": "Frakt och leveransproblem",
+      "shippingTabDelivery": "Leverans",
+      "shippingTabIssues": "Problem",
       "submitWarranty": "Skicka in ett garantiärende",
       "delivery-issues": "Förlorat, skadat eller saknat paket",
-      "afterSalesBadge": "Återbetalning · retur",
+      "afterSalesBadge": "Återbetalning · retur · avbokning",
       "accidentalDamage": "Olycksskador och crash replacement",
       "refundCancellationBadge": "Återbetalning · avbokning",
       "shippingBadge": "Förlorat · skadat",
       "warrantyCheckBadge": "Kontrollera status",
       "warrantyPolicy": "Garanti för tillverkningsfel",
+      "warrantyCoverage": "Garantins omfattning",
       "afterSales": "Beställningar och efterköpsservice",
       "shipping": "Frakt och leverans",
       "warranty": "Garanti och ansökningar",
       "warrantyCheck": "Kontrollera garantistatus",
-      "refundCancellation": "Återbetalning och avbokning",
+      "refundCancellation": "Återbetalning, retur och avbokning",
       "returnsAndRefunds": "Returer och återbetalningar",
       "deliveryDelayTitle": "Leveransen är försenad eller spårningen uppdateras inte",
       "deliveryDelayContact": "Kontakta kundsupport",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Omvandlare för däckmått",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Hem",
+      "summary": "Butikens startsida"
+    },
+    "company-about": {
+      "title": "Om oss",
+      "summary": "Företagets och produkternas filosofi"
+    },
+    "company-about-appearance": {
+      "title": "Utseende och anpassning av kolfälgar",
+      "summary": "UD-beläggningar, lackfria ytor, laserlogotyper, anpassade ledtider och värmetålighet i bromsbanan"
+    },
+    "company-about-factory": {
+      "title": "Fabrik",
+      "summary": "Kolfälgsfabrik, produktionsskala och arbetsflöde i verkstaden"
+    },
+    "company-about-hole-patterns": {
+      "title": "Anpassade hålmönster för kolfälg och borrvinklar",
+      "summary": "Borrningslayouter för fälgar och anpassning av ekerhål"
+    },
+    "company-certificates": {
+      "title": "Certifikat",
+      "summary": "Företagets certifikat"
+    }
   },
   "user": {
     "memberCenter": "Medlemscenter",

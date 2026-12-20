@@ -126,6 +126,7 @@ try {
   assert.equal(menuSections.length, 9, 'Every footer section, including the site overview, must be covered')
   const navigationKeys = menuSections.flatMap(section => [section.titleKey, ...flattenFooterNavigationTranslationKeys(section.links)])
   const sharedBlogLocales = new Set(['fr', 'de', 'es', 'it', 'nl', 'tr', 'id', 'da', 'ms'])
+  const sharedDownloadsLocales = new Set(['da', 'de', 'nl', 'pt'])
   const renderedFooterKeys = [
     'footer.subscription.label', 'footer.subscription.placeholder', 'footer.subscription.emailLabel',
     'footer.subscription.button', 'footer.securityNotice', 'footer.accessibility.navigation',
@@ -145,6 +146,7 @@ try {
       if (locale === 'en' || key.startsWith('footer.brand.')) continue
       const isEstablishedSharedTerm = label === 'Blog' && sharedBlogLocales.has(locale)
         || label === 'Shop' && locale === 'de'
+        || label === 'Downloads' && sharedDownloadsLocales.has(locale)
         || label === 'Guides' && locale === 'fr'
       if (!isEstablishedSharedTerm) {
         assert.notEqual(label, englishLabels[key], `${locale}: ${key} must not contain an English placeholder`)

@@ -68,7 +68,7 @@
           </div>
           <div>
             <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">物理响应</p>
-            <p class="mt-1 text-[14px] text-muted-foreground">HTTP {{ robotsTxt?.block_status || responseStatus }}，与边缘 / API 防护保持一致</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">HTTP {{ robotsTxt?.block_status || responseStatus }} · {{ t('commercialCrawlerProtection.protectionConsistencyNote') }}</p>
           </div>
         </div>
       </div>
@@ -225,6 +225,7 @@ import type {
   CommercialCrawlerRule,
   OrderNumberProtection,
 } from '@/modules/settings/types'
+import { translateAdmin as t } from '@/i18n'
 
 const props = withDefaults(defineProps<{
   protection?: CommercialCrawlerProtection | null

@@ -5,5 +5,9 @@
   "popularAriaLabel": "Beliebte Suchanfragen",
   "recommendedProducts": "Empfohlene Produkte",
   "recommendedProductsTitle": "Beginnen Sie mit beliebten Produkten",
-  "recommendedCategoriesTitle": "Nach Produkttyp stöbern"
+  "recommendedCategoriesTitle": "Nach Produkttyp stöbern",
+  "loadingUrlCatalog": "URL-Katalog wird geladen …",
+  "failedToLoadPageSearchData": "Seitensuchdaten konnten nicht geladen werden.",
+  "noMatchingPages": "Keine passenden Seiten.",
+  "noIndexedPages": "Es wurden noch keine Seiten indexiert."
 }

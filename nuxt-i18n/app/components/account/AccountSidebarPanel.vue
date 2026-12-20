@@ -61,7 +61,7 @@
         <LazyAccountPointsTab
           v-if="openedAccountTabIds.has('points')"
           v-show="activeTab === 'points'"
-          :level-name="String(levelName || '—')"
+          :level-name="String(localizedLevelName || '—')"
           :points="pointsNumber"
           :tier-info="tierInfo"
           :level-discounts="levelDiscounts"
@@ -125,12 +125,13 @@ import MemberAvatarPresetPicker from '~/components/MemberAvatarPresetPicker.vue'
 import { useAuth } from '~/composables/useAuth'
 import { ApiRequestError } from '~/composables/useApiRequest'
 import { useMembership } from '~/composables/useMembership'
+import { usePageMessages } from '~/composables/usePageMessages'
 import { useWishlist } from '~/composables/useWishlist'
-import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 
 type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart'
 
 const { t, locale } = useI18n()
+const accountMembershipMessages = usePageMessages('resourcesMembershipMyInfo')
 const auth = useAuth()
 const { items: wishlistItems, loadWishlist } = useWishlist()
 const {
@@ -151,6 +152,13 @@ const authMode = ref<'login' | 'register'>('login')
 const avatarPickerOpen = ref(false)
 const activeTab = ref<AccountTabId>('points')
 const openedAccountTabIds = ref(new Set<AccountTabId>(['points']))
+const localizedLevelName = computed(() => {
+  const currentLevelName = String(levelName.value || '—')
+  if (currentLevelName === '—') return currentLevelName
+
+  const levelKey = currentLevelName.toLowerCase().trim().replace(/\s+/g, '-')
+  return t(`resourcesMembershipMyInfo.levels.rows.${levelKey}`, currentLevelName)
+})
 type CheckInStatus = 'idle' | 'success' | 'already' | 'error'
 const checkInLoading = ref(false)
 const checkInStatus = ref<CheckInStatus>('idle')
@@ -170,7 +178,7 @@ const tabs: Array<{ id: AccountTabId; icon: string; labelKey: string; label: str
 const isAuthenticated = computed(() => auth.isAuthenticated.value)
 const pointsNumber = computed(() => Number(points.value || 0))
 const membershipLoading = computed(() => tierConfigsLoading.value || auth.loading.value)
-const chooseAvatarLabel = computed(() => isSimplifiedChineseStorefrontLocale(locale.value) ? '更换头像' : 'Choose avatar')
+const chooseAvatarLabel = computed(() => t('accountSidebar.actions.chooseAvatar', 'Choose avatar'))
 
 const displayName = computed(() => {
   const user = auth.user.value
@@ -223,7 +231,10 @@ const logout = async () => {
 }
 
 const initialiseAccountPanel = async () => {
-  await initMembership()
+  await Promise.allSettled([
+    initMembership(),
+    accountMembershipMessages.loadPageMessages(locale.value),
+  ])
   if (auth.isAuthenticated.value) {
     await loadWishlist()
   }
@@ -231,6 +242,10 @@ const initialiseAccountPanel = async () => {
 
 onMounted(() => {
   initialiseAccountPanel()
+})
+
+watch(locale, (nextLocale) => {
+  void accountMembershipMessages.loadPageMessages(nextLocale)
 })
 
 watch(

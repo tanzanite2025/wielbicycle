@@ -4,7 +4,7 @@
       <Info class="size-4" />
       <AlertTitle>{{ supplierCostVisible ? '价格、成本与库存按 SKU 维护' : '价格与库存按 SKU 维护' }}</AlertTitle>
       <AlertDescription>
-        {{ supplierCostVisible ? '每个 SKU 分别维护价格、成本、重量、线路计费模板和库存。未配置运费模板的 SKU 无法计算运费。' : '每个 SKU 分别维护价格、重量、线路计费模板和库存。未配置运费模板的 SKU 无法计算运费。' }}
+        {{ supplierCostVisible ? '每个 SKU 分别维护价格、成本、重量和库存。' : '每个 SKU 分别维护价格、重量和库存。' }}
       </AlertDescription>
     </Alert>
 
@@ -23,7 +23,6 @@
           <TableHead class="w-32">价格</TableHead>
           <TableHead v-if="supplierCostVisible" class="w-36">成本（点击编辑）</TableHead>
           <TableHead class="w-28">重量（克）</TableHead>
-          <TableHead class="w-64">线路计费模板</TableHead>
           <TableHead class="w-24">库存</TableHead>
           <TableHead class="w-20 text-center">启用</TableHead>
           <TableHead class="w-16 text-right">操作</TableHead>
@@ -68,13 +67,6 @@
             <TableCell data-label="重量（克）">
               <Input v-model.number="variant.weight_grams" type="number" min="0" step="1" placeholder="克" />
             </TableCell>
-            <TableCell data-label="线路计费模板">
-              <ProductShippingBillingTemplateSelectionDialog
-                v-model="variant.shipping_template_ids"
-                :shipping-templates="shippingTemplates"
-                :selection-context="`SKU ${variant.sku || index + 1}`"
-              />
-            </TableCell>
             <TableCell data-label="库存">
               <Input v-model.number="variant.stock" type="number" min="0" step="1" />
             </TableCell>
@@ -107,7 +99,7 @@
             </TableCell>
         </TableRow>
         <TableRow v-if="variant.wheelset_variant_specification">
-          <TableCell :colspan="9 + (supplierCostVisible ? 1 : 0)">
+          <TableCell :colspan="8 + (supplierCostVisible ? 1 : 0)">
             <div class="grid gap-4 md:grid-cols-2">
               <SalesVariantAxleInterfaceStandardCatalogSelection v-model="variant.wheelset_variant_specification.front_wheel.axle_interface_standard_codes" position="front" :locked="engineeringFactsLocked" />
               <SalesVariantAxleInterfaceStandardCatalogSelection v-model="variant.wheelset_variant_specification.rear_wheel.axle_interface_standard_codes" position="rear" :locked="engineeringFactsLocked" />
@@ -127,7 +119,6 @@
 
 <script setup lang="ts">
 import SalesVariantAxleInterfaceStandardCatalogSelection from './SalesVariantAxleInterfaceStandardCatalogSelection.vue'
-import ProductShippingBillingTemplateSelectionDialog from './ProductShippingBillingTemplateSelectionDialog.vue'
 import ProductVariantSupplierCostDialog from './ProductVariantSupplierCostDialog.vue'
 import { Info, Plus, Trash2 } from '@lucide/vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -137,7 +128,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type {
   ProductVariantForm,
-  ShippingTemplateRecord,
 } from '@/modules/product/productEditorTypes'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 
@@ -156,7 +146,6 @@ withDefaults(defineProps<{
   currency?: string
   variants: ProductVariantForm[]
   defaultIndex?: number
-  shippingTemplates?: ShippingTemplateRecord[]
 }>(), {
   supplierCostVisible: false,
   supplierCostCanEdit: false,
@@ -168,7 +157,6 @@ withDefaults(defineProps<{
   supplierCostDrafts: () => [],
   currency: 'USD',
   defaultIndex: 0,
-  shippingTemplates: () => [],
 })
 
 const emit = defineEmits<{

@@ -3,6 +3,7 @@ package repository
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -112,6 +113,9 @@ func (r *ProductRepository) preloadProductCategory(db *gorm.DB) *gorm.DB {
 // Create 鍒涘缓浜у搧
 func (r *ProductRepository) Create(p *product.Product) error {
 	return r.db.Transaction(func(tx *gorm.DB) error {
+		if err := validateProductShippingTemplateBinding(tx, p.ShippingTemplateID); err != nil {
+			return err
+		}
 		if err := r.validateAndCanonicalizeCombinedProductMediaBindings(tx, p, &product.Product{}, p.Media, true, p.VariantOptionValues, true); err != nil {
 			return err
 		}
@@ -139,6 +143,9 @@ func (r *ProductRepository) CreateWithSpecValuesVariantsOptionValuesAndMedia(
 	mediaItems []product.ProductMedia,
 ) error {
 	return r.db.Transaction(func(tx *gorm.DB) error {
+		if err := validateProductShippingTemplateBinding(tx, p.ShippingTemplateID); err != nil {
+			return err
+		}
 		if err := r.validateAndCanonicalizeCombinedProductMediaBindings(tx, p, &product.Product{}, mediaItems, true, optionValues, true); err != nil {
 			return err
 		}
@@ -247,9 +254,6 @@ func (r *ProductRepository) FindByIDContext(ctx context.Context, id uint) (*prod
 	if err := r.attachProductDisplayPriceSnapshot(&p); err != nil {
 		return nil, err
 	}
-	if err := r.populateProductShippingTemplateBindingProjections(&p); err != nil {
-		return nil, err
-	}
 	return &p, nil
 }
 
@@ -274,90 +278,16 @@ func (r *ProductRepository) FindActivePrimaryProductImage(ctx context.Context, p
 	return &image, nil
 }
 
-// ReplaceSkuShippingTemplateBindings replaces SKU billing selections atomically. The order supplied by the
-// caller is persisted as priority so Checkout can keep stable alternatives.
-func (r *ProductRepository) ReplaceSkuShippingTemplateBindings(productID uint, variantID uint, templateIDs []uint) error {
-	if r == nil || r.db == nil {
-		return gorm.ErrInvalidDB
-	}
-	if productID == 0 || variantID == 0 {
-		return fmt.Errorf("product ID and SKU ID are required to save shipping template bindings")
-	}
-	return r.db.Transaction(func(tx *gorm.DB) error {
-		// Serialize replacement for the same product so simultaneous edits cannot
-		// combine two selections or delete a binding another edit just wrote.
-		var owner product.Product
-		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Select("id").First(&owner, productID).Error; err != nil {
-			return err
-		}
-		var variant product.ProductVariant
-		if err := tx.Where("id = ? AND product_id = ?", variantID, productID).First(&variant).Error; err != nil {
-			return err
-		}
-		query := tx.Where("product_id = ? AND variant_id = ?", productID, variantID)
-		if err := query.Delete(&product.ProductShippingTemplateBinding{}).Error; err != nil {
-			return err
-		}
-		seen := make(map[uint]struct{}, len(templateIDs))
-		bindings := make([]product.ProductShippingTemplateBinding, 0, len(templateIDs))
-		for priority, templateID := range templateIDs {
-			if templateID == 0 {
-				return fmt.Errorf("shipping template ID must be positive")
-			}
-			if _, exists := seen[templateID]; exists {
-				continue
-			}
-			seen[templateID] = struct{}{}
-			var template shipping.ShippingTemplate
-			if err := tx.Clauses(clause.Locking{Strength: "SHARE"}).Select("id").First(&template, templateID).Error; err != nil {
-				return fmt.Errorf("shipping template %d cannot be bound to product %d: %w", templateID, productID, err)
-			}
-			bindings = append(bindings, product.ProductShippingTemplateBinding{
-				ProductID: productID, VariantID: variantID, ShippingTemplateID: templateID,
-				Priority: priority, Enabled: true,
-			})
-		}
-		if len(bindings) == 0 {
-			return nil
-		}
-		return tx.Create(&bindings).Error
-	})
-}
-
-// FindSkuShippingTemplateIDs reads only the requested SKU's billing templates.
-func (r *ProductRepository) FindSkuShippingTemplateIDs(productID uint, variantID uint) ([]uint, error) {
-	if r == nil || r.db == nil {
-		return nil, gorm.ErrInvalidDB
-	}
-	if productID == 0 || variantID == 0 {
-		return nil, fmt.Errorf("product ID and SKU ID are required to read shipping template bindings")
-	}
-	var bindings []product.ProductShippingTemplateBinding
-	if err := r.db.Where("product_id = ? AND variant_id = ? AND enabled = ?", productID, variantID, true).
-		Order("priority ASC, id ASC").Find(&bindings).Error; err != nil {
-		return nil, err
-	}
-	ids := make([]uint, 0, len(bindings))
-	for _, binding := range bindings {
-		if binding.ShippingTemplateID != 0 {
-			ids = append(ids, binding.ShippingTemplateID)
-		}
-	}
-	return ids, nil
-}
-
-func (r *ProductRepository) populateProductShippingTemplateBindingProjections(item *product.Product) error {
-	if item == nil {
+func validateProductShippingTemplateBinding(tx *gorm.DB, templateID *uint) error {
+	if templateID == nil {
 		return nil
 	}
-	for index := range item.Variants {
-		ids, err := r.FindSkuShippingTemplateIDs(item.ID, item.Variants[index].ID)
-		if err != nil {
-			return err
-		}
-		item.Variants[index].ShippingTemplateIDs = ids
+	var template shipping.ShippingTemplate
+	err := tx.Clauses(clause.Locking{Strength: "SHARE"}).Select("id").Where("id = ?", *templateID).First(&template).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return fmt.Errorf("%w: %d", product.ErrInvalidShippingTemplateID, *templateID)
 	}
-	return nil
+	return err
 }
 
 // FindBySlug finds a product by slug. When locale is empty, it treats products
@@ -668,6 +598,11 @@ func (r *ProductRepository) Update(p *product.Product) error {
 		if err := r.lockCurrentProductAndValidateMediaMutation(tx, p, nil, false, nil, false, nil); err != nil {
 			return err
 		}
+		if p.ShippingTemplateBindingChanged {
+			if err := validateProductShippingTemplateBinding(tx, p.ShippingTemplateID); err != nil {
+				return err
+			}
+		}
 		if err := tx.Model(&product.Product{}).Where("id = ?", p.ID).Updates(productUpdateColumns(p)).Error; err != nil {
 			return err
 		}
@@ -737,6 +672,9 @@ func productUpdateColumns(p *product.Product) map[string]interface{} {
 		"featured":                          p.Featured,
 		"meta_title":                        p.MetaTitle,
 		"meta_description":                  p.MetaDesc,
+	}
+	if p.ShippingTemplateBindingChanged {
+		columns["shipping_template_id"] = p.ShippingTemplateID
 	}
 	if p.CarbonRimSpecificationDirty {
 		encodedSpecification, _ := json.Marshal(p.CarbonRimSpecification)
@@ -837,6 +775,11 @@ func (r *ProductRepository) UpdateWithSpecValuesVariantsOptionValuesAndMedia(
 			groups []product.ProductOptionGroupVariantRule
 			values []product.ProductOptionValueVariantRule
 		}, len(variants))
+		if p.ShippingTemplateBindingChanged {
+			if err := validateProductShippingTemplateBinding(tx, p.ShippingTemplateID); err != nil {
+				return err
+			}
+		}
 		if err := tx.Model(&product.Product{}).Where("id = ?", p.ID).Updates(productUpdateColumns(p)).Error; err != nil {
 			return err
 		}
@@ -916,14 +859,7 @@ func (r *ProductRepository) UpdateWithSpecValuesVariantsOptionValuesAndMedia(
 }
 
 func (r *ProductRepository) Delete(id uint) error {
-	return r.db.Transaction(func(tx *gorm.DB) error {
-		// Delete the product first to acquire its row lock. Concurrent binding
-		// replacements must then reload an active product before writing.
-		if err := tx.Delete(&product.Product{}, id).Error; err != nil {
-			return err
-		}
-		return tx.Where("product_id = ?", id).Delete(&product.ProductShippingTemplateBinding{}).Error
-	})
+	return r.db.Delete(&product.Product{}, id).Error
 }
 
 func (r *ProductRepository) IncrementViewCount(id uint) error {

@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Ana Sayfa",
+    "summary": "Mağaza ana sayfası"
+  },
+  "company-about": {
+    "title": "Hakkımızda",
+    "summary": "Şirket ve ürün felsefesi"
+  },
+  "company-about-appearance": {
+    "title": "Karbon Jant Görünümü ve Özelleştirme",
+    "summary": "UD kaplamalar, boyasız yüzeyler, lazer logolar, özel teslim süreleri ve fren yüzeyi ısı dayanımı"
+  },
+  "company-about-factory": {
+    "title": "Fabrika",
+    "summary": "Karbon jant fabrikası, üretim kapasitesi ve atölye iş akışı"
+  },
+  "company-about-hole-patterns": {
+    "title": "Özel Karbon Jant Deliği Desenleri ve Delme Açıları",
+    "summary": "Jant delme düzenleri ve tel deliği özelleştirmesi"
+  },
+  "company-certificates": {
+    "title": "Sertifikalar",
+    "summary": "Şirket sertifikaları"
+  }
+}

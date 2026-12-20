@@ -1,5 +1,5 @@
 {
-  "title": "Villkor för återbetalning och avbeställning",
+  "title": "Villkor för återbetalning, retur och avbeställning",
   "cancellation": {
     "intro": "Begäran om att avbeställa specialbeställningar hanteras utifrån hur långt betalningen och orderhanteringen har kommit.",
     "windows": {

@@ -1,10 +1,10 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="审计日志" description="追踪后台操作、资源变更和请求结果">
+    <AdminPageHeader :title="t('auditLogs.title')" :description="t('auditLogs.description')">
       <template #actions>
         <Button variant="outline" @click="refreshLogs">
           <RefreshCw class="size-4" />
-          刷新
+          {{ t('auditLogs.refresh') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -64,7 +64,9 @@ import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatsGrid from '@/components/admin/AdminStatsGrid.vue'
 import { Button } from '@/components/ui/button'
 import axios from '@/utils/axios'
+import { useAdminI18n } from '@/i18n'
 
+const { locale, t } = useAdminI18n()
 const loading = ref(false)
 const logs = ref<AuditLogRecord[]>([])
 const stats = ref<AuditLogStats>({})
@@ -75,26 +77,25 @@ const filters = reactive<AuditLogFilters>({ keyword: '', action: 'all', resource
 const pagination = reactive<AuditLogPagination>({ page: 1, pageSize: 20, total: 0 })
 
 const statItems = computed(() => [
-  { key: 'total', label: '总日志数', value: stats.value.total_count || 0, icon: ScrollText, tone: 'gray' },
-  { key: 'today', label: '今日操作', value: stats.value.today_count || 0, icon: RefreshCw, tone: 'blue' },
-  { key: 'success', label: '成功操作', value: stats.value.success_count || 0, icon: ShieldCheck, tone: 'green' },
-  { key: 'failed', label: '失败操作', value: stats.value.failed_count || 0, icon: ShieldX, tone: 'coral' }
+  { key: 'total', label: t('auditLogs.stats.total'), value: stats.value.total_count || 0, icon: ScrollText, tone: 'gray' },
+  { key: 'today', label: t('auditLogs.stats.today'), value: stats.value.today_count || 0, icon: RefreshCw, tone: 'blue' },
+  { key: 'success', label: t('auditLogs.stats.success'), value: stats.value.success_count || 0, icon: ShieldCheck, tone: 'green' },
+  { key: 'failed', label: t('auditLogs.stats.failed'), value: stats.value.failed_count || 0, icon: ShieldX, tone: 'coral' }
 ])
 
-const actionNames: Record<string, string> = { create: '创建', update: '更新', delete: '删除', view: '查看' }
 const actionTones: Record<string, AuditLogTone> = { create: 'green', update: 'amber', delete: 'coral', view: 'gray' }
-const resourceNames: Record<string, string> = {
-  user: '用户', product: '商品', order: '订单', post: '文章', ticket: '工单', faq: 'FAQ', gallery: '图库',
-  subscription: '订阅', marketing: '营销', setting: '设置'
-}
 const methodTones: Record<string, AuditLogTone> = { GET: 'gray', POST: 'green', PUT: 'amber', PATCH: 'blue', DELETE: 'coral' }
 
-const actionName = (action?: string | null): string => actionNames[action || ''] || action || '-'
+const actionName = (action?: string | null): string => action
+  ? t(`auditLogs.actions.${action}`, {}, action)
+  : '-'
 const actionTone = (action?: string | null): AuditLogTone => actionTones[action || ''] || 'gray'
-const resourceName = (resource?: string | null): string => resourceNames[resource || ''] || resource || '-'
+const resourceName = (resource?: string | null): string => resource
+  ? t(`auditLogs.resources.${resource}`, {}, resource)
+  : '-'
 const methodTone = (method?: string | null): AuditLogTone => methodTones[method || ''] || 'gray'
 const durationClass = (duration?: number | string | null): string => Number(duration || 0) >= 1000 ? 'font-medium text-destructive' : Number(duration || 0) >= 300 ? 'text-amber-700' : ''
-const formatDate = (dateString?: string | null): string => dateString ? new Date(dateString).toLocaleString('zh-CN') : '-'
+const formatDate = (dateString?: string | null): string => dateString ? new Date(dateString).toLocaleString(locale.value) : '-'
 const dateParams = (): Record<string, string> => ({
   ...(filters.start_date ? { start_date: filters.start_date } : {}),
   ...(filters.end_date ? { end_date: filters.end_date } : {})

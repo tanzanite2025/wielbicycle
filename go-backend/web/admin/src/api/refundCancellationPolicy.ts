@@ -29,10 +29,7 @@ export interface RefundCancellationPolicy {
   updated_at: string
 }
 
-export interface RefundCancellationPolicyEditorSection extends Omit<RefundCancellationPolicySection, 'image'> {
-  bulletsText: string
-  image: RefundCancellationPolicyImage
-}
+export type RefundCancellationPolicyEditorSection = Pick<RefundCancellationPolicySection, 'id' | 'title' | 'body'>
 
 export interface RefundCancellationPolicyEditor extends Omit<RefundCancellationPolicy, 'sections'> {
   sections: RefundCancellationPolicyEditorSection[]

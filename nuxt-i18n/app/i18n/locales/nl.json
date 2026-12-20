@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Ga naar winkel",
       "refresh": "Vernieuwen",
-      "retry": "Opnieuw proberen"
+      "retry": "Opnieuw proberen",
+      "chooseAvatar": "Avatar wijzigen"
     },
     "loginPrompt": {
       "featuresLabel": "Accountfuncties"
@@ -55,7 +56,11 @@
       "cart": "Winkelwagen"
     },
     "tabs": {
-      "ariaLabel": "Accountsecties"
+      "ariaLabel": "Accountsecties",
+      "cart": "Winkelwagen",
+      "points": "Punten",
+      "orders": "Bestellingen",
+      "wishlist": "Verlanglijst"
     },
     "memberTitle": "Mijn rekening",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Cookiebeleid",
     "privacy": "Privacybeleid",
-    "refundCancellation": "Terugbetalingen en annuleringen",
+    "refundCancellation": "Beleid voor terugbetaling, retourneren en annulering",
     "terms": "Gebruiksvoorwaarden"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Populaire zoekopdrachten",
     "recommendedProducts": "Aanbevolen producten",
     "recommendedProductsTitle": "Begin met populaire keuzes",
-    "recommendedCategoriesTitle": "Bladeren op type"
+    "recommendedCategoriesTitle": "Bladeren op type",
+    "loadingUrlCatalog": "URL-catalogus laden…",
+    "failedToLoadPageSearchData": "De zoekgegevens voor pagina’s konden niet worden geladen.",
+    "noMatchingPages": "Geen overeenkomende pagina’s.",
+    "noIndexedPages": "Er zijn nog geen pagina’s geïndexeerd."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Winkelcategorieën",
@@ -1637,19 +1646,23 @@
       "testReport": "Testrapporten",
       "warrantyBadge": "Garantie aanvragen",
       "shippingOverview": "Bezorgopties en tracking",
+      "shippingAndIssues": "Verzending en bezorgproblemen",
+      "shippingTabDelivery": "Bezorging",
+      "shippingTabIssues": "Problemen",
       "submitWarranty": "Garantieclaim indienen",
       "delivery-issues": "Pakket vermist, beschadigd of incompleet",
-      "afterSalesBadge": "Terugbetaling · retour",
+      "afterSalesBadge": "Terugbetaling · retour · annulering",
       "accidentalDamage": "Onopzettelijke schade en crashvervanging",
       "refundCancellationBadge": "Terugbetaling · annulering",
       "shippingBadge": "Vermist · beschadigd",
       "warrantyCheckBadge": "Status controleren",
       "warrantyPolicy": "Garantie op fabricagefouten",
+      "warrantyCoverage": "Garantiedekking",
       "afterSales": "Bestellingen en service na aankoop",
       "shipping": "Verzending en bezorging",
       "warranty": "Garantie en aanvragen",
       "warrantyCheck": "Garantiestatus controleren",
-      "refundCancellation": "Terugbetaling en annulering",
+      "refundCancellation": "Terugbetaling, retourneren en annulering",
       "returnsAndRefunds": "Retourneren en terugbetaling",
       "deliveryDelayTitle": "Bezorging vertraagd of tracking wordt niet bijgewerkt",
       "deliveryDelayContact": "Contact opnemen met klantenservice",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Converter voor bandenmaten",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Home",
+      "summary": "Homepage van de winkel"
+    },
+    "company-about": {
+      "title": "Over ons",
+      "summary": "Bedrijfs- en productfilosofie"
+    },
+    "company-about-appearance": {
+      "title": "Uiterlijk en aanpassing van carbonvelgen",
+      "summary": "UD-coatings, ongelakte oppervlakken, laserlogo’s, aangepaste levertijden en hittebestendigheid van de remrand"
+    },
+    "company-about-factory": {
+      "title": "Fabriek",
+      "summary": "Carbonvelgenfabriek, productieomvang en werkplaatsproces"
+    },
+    "company-about-hole-patterns": {
+      "title": "Aangepaste carbonvelgpatronen en boorhoeken",
+      "summary": "Boorindelingen van de velg en aanpassing van spaakgaten"
+    },
+    "company-certificates": {
+      "title": "Certificaten",
+      "summary": "Bedrijfscertificaten"
+    }
   },
   "user": {
     "memberCenter": "Ledencentrum",

@@ -19,9 +19,9 @@ import (
 )
 
 // Source sync controls, credentials, leases and primary pricing currency stay
-// read-only. Provider snapshots never become checkout rules through restore.
+// read-only. Checkout uses only explicitly configured tax rules.
 func configurationModuleMissingMarketCurrencyAndTaxWritableTableNames() []string {
-	return []string{"storefront_markets", "storefront_market_countries", "currency_exchange_rates", "tax_rates", "tax_rate_source_snapshots", "tax_rate_source_snapshot_entries"}
+	return []string{"storefront_markets", "storefront_market_countries", "currency_exchange_rates", "tax_rates"}
 }
 
 var (
@@ -29,7 +29,6 @@ var (
 	configurationModuleRestoredCountryCodePattern     = regexp.MustCompile(`^[A-Z]{2}$`)
 	configurationModuleRestoredCurrencyCodePattern    = regexp.MustCompile(`^[A-Z]{3}$`)
 	configurationModuleRestoredPositiveDecimalPattern = regexp.MustCompile(`^[0-9]+(?:\.[0-9]+)?$`)
-	configurationModuleRestoredSnapshotDigestPattern  = regexp.MustCompile(`^[a-f0-9]{64}$`)
 )
 
 func validateConfigurationModuleMissingMarketCurrencyAndTaxDomainRows(missing map[string][]json.RawMessage) error {
@@ -117,48 +116,6 @@ func validateConfigurationModuleRestoredMarketCurrencyOrTaxCompleteRow(table str
 				return errors.New("noncanonical tax location")
 			}
 		}
-	case "tax_rate_source_snapshots":
-		if field("provider_code") != taxrate.DefaultTaxRateSourceProviderCode || !configurationModuleRestoredSnapshotDigestPattern.MatchString(field("content_sha256")) || field("version") == "" || field("source_endpoint") == "" {
-			return errors.New("invalid reference snapshot identity")
-		}
-		var record struct {
-			Comments taxrate.TaxRateSourceCountryRateComments `json:"country_rate_comments"`
-		}
-		if err := json.Unmarshal(row, &record); err != nil {
-			return err
-		}
-		for country, rates := range record.Comments {
-			if !configurationModuleRestoredCountryCodePattern.MatchString(country) {
-				return errors.New("invalid comment country")
-			}
-			for decimal := range rates {
-				if err := taxrate.ValidateTaxRatePercentage(decimal); err != nil {
-					return err
-				}
-			}
-		}
-	case "tax_rate_source_snapshot_entries":
-		if !configurationModuleRestoredCountryCodePattern.MatchString(field("country_code")) || !configurationModuleRestoredCountryCodePattern.MatchString(field("source_country_code")) || strings.TrimSpace(field("country_name")) == "" {
-			return errors.New("invalid reference country")
-		}
-		if code := field("currency"); code != "" && !configurationModuleRestoredCurrencyCodePattern.MatchString(code) {
-			return errors.New("invalid reference currency")
-		}
-		if err := taxrate.ValidateTaxRatePercentage(field("rate_decimal")); err != nil {
-			return err
-		}
-		switch field("rate_type") {
-		case "standard", "reduced", "super_reduced", "parking":
-			if field("rate_category") != "" {
-				return errors.New("unexpected reference category")
-			}
-		case "product_category":
-			if strings.TrimSpace(field("rate_category")) == "" {
-				return errors.New("missing reference category")
-			}
-		default:
-			return errors.New("unknown reference rate type")
-		}
 	}
 	return nil
 }
@@ -182,7 +139,6 @@ func validateConfigurationModuleRestoredMarketCurrencyAndTaxRelationships(ctx co
 	}
 	for _, group := range []struct{ parent, child, childParentColumn string }{
 		{"storefront_markets", "storefront_market_countries", "market_id"},
-		{"tax_rate_source_snapshots", "tax_rate_source_snapshot_entries", "snapshot_id"},
 	} {
 		ids := []string{}
 		for _, row := range missing[group.parent] {
@@ -202,7 +158,7 @@ func validateConfigurationModuleRestoredMarketCurrencyAndTaxRelationships(ctx co
 		}
 		for _, row := range parents {
 			if err := validateConfigurationModuleRestoredMarketCurrencyOrTaxCompleteRow(group.parent, row); err != nil {
-				return errors.New("恢复子记录所属的市场或税率参考快照无效")
+				return errors.New("恢复子记录所属的市场无效")
 			}
 		}
 		children, err := readProductCatalogRows(ctx, tx, group.child, `r.`+pq.QuoteIdentifier(group.childParentColumn)+`::text=ANY($1)`, pq.Array(ids))
@@ -211,20 +167,18 @@ func validateConfigurationModuleRestoredMarketCurrencyAndTaxRelationships(ctx co
 		}
 		for _, row := range children {
 			if err := validateConfigurationModuleRestoredMarketCurrencyOrTaxCompleteRow(group.child, row); err != nil {
-				return errors.New("恢复后的市场国家或税率参考条目字段无效")
+				return errors.New("恢复后的市场国家字段无效")
 			}
 		}
 		var invalid bool
 		if group.parent == "storefront_markets" {
 			err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM public.storefront_markets m JOIN public.storefront_market_countries c ON c.market_id=m.id WHERE m.id::text=ANY($1) AND c.deleted_at IS NULL AND m.deleted_at IS NOT NULL)`, pq.Array(ids)).Scan(&invalid)
-		} else {
-			err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM public.tax_rate_source_snapshots s LEFT JOIN LATERAL (SELECT count(*) rates,count(DISTINCT country_code) countries FROM public.tax_rate_source_snapshot_entries e WHERE e.snapshot_id=s.id) a ON true WHERE s.id::text=ANY($1) AND (s.rate_count<>a.rates OR s.country_count<>a.countries))`, pq.Array(ids)).Scan(&invalid)
 		}
 		if err != nil {
 			return err
 		}
 		if invalid {
-			return errors.New("市场国家关联或税率参考快照的完整国家/税率数量不一致")
+			return errors.New("市场国家关联不一致")
 		}
 	}
 	// Tax scopes and direct/reverse exchange pairs lack a cross-row SQL guard.

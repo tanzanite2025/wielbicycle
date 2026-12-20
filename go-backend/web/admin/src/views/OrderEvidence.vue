@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-4">
     <AdminPageHeader
-      title="履约证据"
-      description="所有订单的配置、身份、包装、签收与条件质检记录"
+      :title="t('orderEvidencePage.title')"
+      :description="t('orderEvidencePage.description')"
     >
       <template #actions>
         <Button
@@ -13,13 +13,13 @@
           @click="returnToDispute"
         >
           <ArrowLeft class="size-3.5" />
-          返回拒付工作台
+          {{ t('orderEvidencePage.returnToDisputeWorkbench') }}
         </Button>
         <Button
           variant="outline"
           size="icon"
-          aria-label="刷新履约证据"
-          title="刷新履约证据"
+          :aria-label="t('orderEvidencePage.refresh')"
+          :title="t('orderEvidencePage.refresh')"
           :disabled="loading"
           @click="refreshCurrent"
         >
@@ -33,41 +33,41 @@
     <AdminFilterPanel>
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(220px,1fr)_180px_180px_180px_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="filter-label">SEARCH / 搜索</span>
-          <Input v-model="filters.search" placeholder="订单号、客户或 Email" />
+          <span class="filter-label">{{ t('orderEvidencePage.search') }}</span>
+          <Input v-model="filters.search" :placeholder="t('orderEvidencePage.searchPlaceholder')" />
         </label>
         <label class="block space-y-1">
-          <span class="filter-label">PACKAGE / 证据包</span>
+          <span class="filter-label">{{ t('orderEvidencePage.packageStatus') }}</span>
           <select v-model="filters.package_status" class="filter-select">
-            <option value="">全部状态</option>
-            <option value="incomplete">待补全</option>
-            <option value="ready">可锁定</option>
-            <option value="locked">已锁定</option>
-            <option value="superseded">已修订</option>
+            <option value="">{{ t('orderEvidencePage.allStatuses') }}</option>
+            <option value="incomplete">{{ t('orderEvidencePage.incomplete') }}</option>
+            <option value="ready">{{ t('orderEvidencePage.ready') }}</option>
+            <option value="locked">{{ t('orderEvidencePage.locked') }}</option>
+            <option value="superseded">{{ t('orderEvidencePage.superseded') }}</option>
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="filter-label">HIGH VALUE / 高价</span>
+          <span class="filter-label">{{ t('orderEvidencePage.highValue') }}</span>
           <select v-model="filters.high_value" class="filter-select">
-            <option value="all">全部订单</option>
-            <option value="true">订单 ≥ 750 USD</option>
-            <option value="false">低于 750 USD</option>
+            <option value="all">{{ t('orderEvidencePage.allOrders') }}</option>
+            <option value="true">{{ t('orderEvidencePage.highValueOrders') }}</option>
+            <option value="false">{{ t('orderEvidencePage.lowerValueOrders') }}</option>
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="filter-label">SPOKE QC / 张力表</span>
+          <span class="filter-label">{{ t('orderEvidencePage.tensionQc') }}</span>
           <select v-model="filters.spoke_tension_qc" class="filter-select">
-            <option value="all">全部订单</option>
-            <option value="true">需要张力表</option>
-            <option value="false">不需要张力表</option>
+            <option value="all">{{ t('orderEvidencePage.allOrdersForTension') }}</option>
+            <option value="true">{{ t('orderEvidencePage.tensionRequired') }}</option>
+            <option value="false">{{ t('orderEvidencePage.tensionNotRequired') }}</option>
           </select>
         </label>
         <div class="flex items-end gap-2">
           <Button type="submit" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider">
-            查询
+            {{ t('orderEvidencePage.query') }}
           </Button>
           <Button type="button" variant="outline" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
-            重置
+            {{ t('orderEvidencePage.reset') }}
           </Button>
         </div>
       </form>
@@ -139,6 +139,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { orderEvidenceApi, orderEvidenceAttachmentUrl } from '@/api/orderEvidence'
 import { orderEvidenceItemTypeName } from '@/lib/orderEvidencePresentation'
+import { useAdminI18n } from '@/i18n'
 import { useAuthStore } from '@/stores/auth'
 import type {
   OrderEvidenceItem,
@@ -149,6 +150,7 @@ import type {
 } from '@/modules/order/orderEvidenceTypes'
 
 const authStore = useAuthStore()
+const { t } = useAdminI18n()
 const route = useRoute()
 const router = useRouter()
 const loading = ref(false)
@@ -177,7 +179,7 @@ const confirmation = reactive<{
   action: null,
   title: '',
   description: '',
-  confirmLabel: '确定',
+  confirmLabel: t('ordersPage.confirm'),
   attachmentID: null,
 })
 
@@ -219,11 +221,11 @@ const statItems = computed(() => {
   const pending = orders.value.reduce((total, item) => total + Number(item.pending_evidence_items || 0), 0)
   const notGenerated = orders.value.filter((item) => !item.package_id).length
   return [
-    { key: 'total', label: '当前结果', value: pagination.total, icon: FileCheck2, tone: 'gray' as const },
-    { key: 'high-value', label: '当前页高价', value: highValue, icon: ShieldCheck, tone: highValue ? 'amber' as const : 'green' as const },
-    { key: 'pending', label: '待处理证据', value: pending, icon: TriangleAlert, tone: pending ? 'coral' as const : 'green' as const },
-    { key: 'spoke-qc', label: '当前页张力表', value: tension, icon: ListChecks, tone: tension ? 'blue' as const : 'gray' as const },
-    { key: 'not-generated', label: '未生成包', value: notGenerated, icon: FileCheck2, tone: notGenerated ? 'coral' as const : 'green' as const },
+    { key: 'total', label: t('orderEvidencePage.stats.currentResults'), value: pagination.total, icon: FileCheck2, tone: 'gray' as const },
+    { key: 'high-value', label: t('orderEvidencePage.stats.highValueOnPage'), value: highValue, icon: ShieldCheck, tone: highValue ? 'amber' as const : 'green' as const },
+    { key: 'pending', label: t('orderEvidencePage.stats.evidencePending'), value: pending, icon: TriangleAlert, tone: pending ? 'coral' as const : 'green' as const },
+    { key: 'spoke-qc', label: t('orderEvidencePage.stats.tensionOnPage'), value: tension, icon: ListChecks, tone: tension ? 'blue' as const : 'gray' as const },
+    { key: 'not-generated', label: t('orderEvidencePage.stats.packageMissing'), value: notGenerated, icon: FileCheck2, tone: notGenerated ? 'coral' as const : 'green' as const },
   ]
 })
 
@@ -250,7 +252,7 @@ const fetchOrders = async (): Promise<void> => {
     pagination.pageSize = result.pagination.page_size
     pagination.total = result.pagination.total
   } catch (error) {
-    toast.error(errorMessage(error, '履约证据列表加载失败'))
+    toast.error(errorMessage(error, t('orderEvidencePage.messages.listLoadFailed')))
   } finally {
     loading.value = false
   }
@@ -268,7 +270,7 @@ const fetchSelectedPackage = async (): Promise<void> => {
     detailResult.value = await orderEvidenceApi.getPackage(orderID)
   } catch (error) {
     detailResult.value = null
-    toast.error(errorMessage(error, '证据包详情加载失败'))
+    toast.error(errorMessage(error, t('orderEvidencePage.messages.packageLoadFailed')))
   } finally {
     detailLoading.value = false
   }
@@ -312,9 +314,9 @@ const uploadAttachment = async (file: File): Promise<void> => {
     const refreshedItem = detailResult.value?.package.items?.find((item) => item.id === itemID)
     if (refreshedItem) editingItem.value = refreshedItem
     await fetchOrders()
-    toast.success('证据附件已上传')
+    toast.success(t('orderEvidencePage.messages.attachmentUploaded'))
   } catch (error) {
-    toast.error(errorMessage(error, '证据附件上传失败'))
+    toast.error(errorMessage(error, t('orderEvidencePage.messages.attachmentUploadFailed')))
   } finally {
     uploadingAttachmentItemId.value = null
   }
@@ -323,9 +325,9 @@ const uploadAttachment = async (file: File): Promise<void> => {
 const requestDeleteAttachment = (attachmentID: number | string): void => {
   confirmation.action = 'delete-attachment'
   confirmation.attachmentID = attachmentID
-  confirmation.title = '移除这个证据附件？'
-  confirmation.description = '只从当前未锁定证据包移除附件引用；底层文件对象不会物理删除，便于后续审计追溯。'
-  confirmation.confirmLabel = '移除附件引用'
+  confirmation.title = t('orderEvidencePage.confirmation.removeAttachmentTitle')
+  confirmation.description = t('orderEvidencePage.confirmation.removeAttachmentDescription')
+  confirmation.confirmLabel = t('orderEvidencePage.confirmation.removeAttachment')
   confirmation.open = true
 }
 
@@ -341,9 +343,9 @@ const deleteAttachment = async (attachmentID: number | string): Promise<void> =>
     const refreshedItem = detailResult.value?.package?.items?.find((item) => String(item.id) === String(itemID))
     if (refreshedItem) editingItem.value = refreshedItem
     await fetchOrders()
-    toast.success('错误附件已从当前证据包移除')
+    toast.success(t('orderEvidencePage.messages.attachmentRemoved'))
   } catch (error) {
-    toast.error(errorMessage(error, '证据附件移除失败'))
+    toast.error(errorMessage(error, t('orderEvidencePage.messages.attachmentRemoveFailed')))
   } finally {
     deletingAttachmentID.value = null
   }
@@ -359,9 +361,11 @@ const saveItem = async (input: OrderEvidenceItemUpdateInput): Promise<void> => {
     detailResult.value = await orderEvidenceApi.updateItem(orderID, itemID, input)
     itemDialogOpen.value = false
     await fetchOrders()
-    toast.success(`${orderEvidenceItemTypeName(editingItem.value?.item_type)}已保存`)
+    toast.success(t('orderEvidencePage.messages.itemSaved', {
+      itemType: orderEvidenceItemTypeName(editingItem.value?.item_type, t),
+    }))
   } catch (error) {
-    toast.error(errorMessage(error, '证据项保存失败'))
+    toast.error(errorMessage(error, t('orderEvidencePage.messages.itemSaveFailed')))
   } finally {
     savingItemId.value = null
   }
@@ -369,17 +373,17 @@ const saveItem = async (input: OrderEvidenceItemUpdateInput): Promise<void> => {
 
 const requestLock = (): void => {
   confirmation.action = 'lock'
-  confirmation.title = '锁定当前证据包？'
-  confirmation.description = '锁定后当前版本不可覆盖修改；后续更正必须创建新的修订版本。'
-  confirmation.confirmLabel = '锁定证据包'
+  confirmation.title = t('orderEvidencePage.confirmation.lockTitle')
+  confirmation.description = t('orderEvidencePage.confirmation.lockDescription')
+  confirmation.confirmLabel = t('orderEvidencePage.detail.lockPackage')
   confirmation.open = true
 }
 
 const requestRevision = (): void => {
   confirmation.action = 'revision'
-  confirmation.title = '创建证据包修订版？'
-  confirmation.description = '旧版本将保持已锁定状态，新版本会复制当前结构化记录和附件引用。'
-  confirmation.confirmLabel = '创建修订版'
+  confirmation.title = t('orderEvidencePage.confirmation.revisionTitle')
+  confirmation.description = t('orderEvidencePage.confirmation.revisionDescription')
+  confirmation.confirmLabel = t('orderEvidencePage.detail.createRevision')
   confirmation.open = true
 }
 
@@ -399,9 +403,9 @@ const exportSnapshot = async (): Promise<void> => {
     anchor.click()
     anchor.remove()
     URL.revokeObjectURL(objectURL)
-    toast.success('锁定证据清单已导出')
+    toast.success(t('orderEvidencePage.messages.snapshotExported'))
   } catch (error) {
-    toast.error(errorMessage(error, '证据清单导出失败'))
+    toast.error(errorMessage(error, t('orderEvidencePage.messages.snapshotExportFailed')))
   } finally {
     exporting.value = false
   }
@@ -424,9 +428,9 @@ const executeConfirmation = async (): Promise<void> => {
     try {
       detailResult.value = await orderEvidenceApi.lockPackage(orderID)
       await fetchOrders()
-      toast.success('证据包已锁定')
+      toast.success(t('orderEvidencePage.messages.packageLocked'))
     } catch (error) {
-      toast.error(errorMessage(error, '证据包锁定失败'))
+      toast.error(errorMessage(error, t('orderEvidencePage.messages.packageLockFailed')))
     } finally {
       locking.value = false
     }
@@ -437,9 +441,9 @@ const executeConfirmation = async (): Promise<void> => {
   try {
     detailResult.value = await orderEvidenceApi.createRevision(orderID)
     await fetchOrders()
-    toast.success('证据包修订版已创建')
+    toast.success(t('orderEvidencePage.messages.revisionCreated'))
   } catch (error) {
-    toast.error(errorMessage(error, '证据包修订版创建失败'))
+    toast.error(errorMessage(error, t('orderEvidencePage.messages.revisionFailed')))
   } finally {
     revising.value = false
   }
@@ -489,7 +493,7 @@ const openOrderFromRoute = async (): Promise<void> => {
   await fetchOrders()
   const target = orders.value.find((order) => String(order.order_id) === orderID)
   if (!target) {
-    toast.error(`未找到订单 #${orderID} 的履约证据记录`)
+    toast.error(t('orderEvidencePage.messages.orderNotFound', { orderId: orderID }))
     return
   }
   await openOrder(target)

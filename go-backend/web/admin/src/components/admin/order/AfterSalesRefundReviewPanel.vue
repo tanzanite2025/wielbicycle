@@ -2,9 +2,9 @@
   <section v-if="isRefundReviewCase" class="space-y-3 border-t border-dashed pt-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h3 class="text-sm font-black uppercase text-foreground">退款审批</h3>
+        <h3 class="text-sm font-black uppercase text-foreground">{{ t('afterSales.refundReview.title') }}</h3>
         <p class="mt-1 text-[14px] text-muted-foreground">
-          退款审批、待处理退款与支付渠道执行分开记录。
+          {{ t('afterSales.refundReview.description') }}
         </p>
       </div>
       <span class="status-mark" :class="refundReviewStatusClass">
@@ -13,13 +13,13 @@
     </div>
 
     <div v-if="!canEditRefundReview && !canDecideRefundReview && !refundReview" class="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-      售后单进入“处理中”后才可提交退款审批。
+      {{ t('afterSales.refundReview.unavailable') }}
     </div>
 
     <div v-else class="space-y-4 rounded-lg border bg-muted/15 p-4">
       <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_140px]">
         <label class="block space-y-1.5">
-          <span class="field-label">PROPOSED AMOUNT MINOR / 申请金额（最小单位）</span>
+          <span class="field-label">{{ t('afterSales.refundReview.proposedAmount') }}</span>
           <Input
             v-model="refundForm.amount"
             type="number"
@@ -29,11 +29,11 @@
             :disabled="!canEditRefundReview || refundSubmitting"
           />
           <span class="text-[14px] text-muted-foreground">
-            可审批上限 {{ formatMoney(record?.refund_review_maximum_amount_minor, record?.refund_review_currency) }}
+            {{ t('afterSales.refundReview.maximumAmount', { amount: formatMoney(record?.refund_review_maximum_amount_minor, record?.refund_review_currency) }) }}
           </span>
         </label>
         <div class="space-y-1.5">
-          <span class="field-label">CURRENCY / 币种</span>
+          <span class="field-label">{{ t('afterSales.refundReview.currency') }}</span>
           <div class="currency-box font-mono">
             {{ record?.refund_review_currency || '-' }}
           </div>
@@ -41,26 +41,26 @@
       </div>
 
       <label v-if="canEditRefundReview" class="block space-y-1.5">
-        <span class="field-label">REQUEST NOTES / 申请说明</span>
+        <span class="field-label">{{ t('afterSales.refundReview.requestNotes') }}</span>
         <Textarea
           v-model="refundForm.requestNotes"
           rows="3"
           maxlength="2000"
           :disabled="refundSubmitting"
-          placeholder="说明退款依据、商品处理结果或客户沟通结论"
+          :placeholder="t('afterSales.refundReview.requestNotesPlaceholder')"
         />
       </label>
       <div v-else class="rounded-md border border-dashed p-3 text-[14px] text-muted-foreground">
-        <span class="font-bold text-foreground">申请说明：</span>{{ refundReview?.request_notes || '-' }}
+        <span class="font-bold text-foreground">{{ t('afterSales.refundReview.requestNotes') }}:</span> {{ refundReview?.request_notes || '-' }}
       </div>
 
       <div v-if="refundReview" class="grid gap-3 text-[14px] sm:grid-cols-2">
         <div class="rounded-md border border-dashed p-3">
-          <span class="field-label">CREATED BY / 提交人</span>
+          <span class="field-label">{{ t('afterSales.refundReview.createdBy') }}</span>
           <p class="mt-1 font-bold">{{ refundReview.creator_name || operatorFallback(refundReview.created_by) }}</p>
         </div>
         <div class="rounded-md border border-dashed p-3">
-          <span class="field-label">REVIEWED BY / 审批人</span>
+          <span class="field-label">{{ t('afterSales.refundReview.reviewedBy') }}</span>
           <p class="mt-1 font-bold">{{ refundReview.reviewer_name || operatorFallback(refundReview.reviewed_by_id) }}</p>
         </div>
       </div>
@@ -68,58 +68,58 @@
       <div v-if="canEditRefundReview" class="flex justify-end">
         <Button type="button" :disabled="refundSubmitting || !canSaveRefundReview" @click="saveRefundReview">
           <Save :class="['size-4', refundSubmitting ? 'animate-pulse' : '']" />
-          {{ refundSubmitting ? '保存中' : refundReview ? '更新审批草稿' : '提交审批草稿' }}
+          {{ refundSubmitting ? t('afterSales.refundReview.saving') : refundReview ? t('afterSales.refundReview.updateDraft') : t('afterSales.refundReview.submitDraft') }}
         </Button>
       </div>
 
       <div v-if="canDecideRefundReview" class="space-y-3 border-t border-dashed pt-4">
         <label class="block space-y-1.5">
-          <span class="field-label">DECISION NOTES / 审批说明</span>
+          <span class="field-label">{{ t('afterSales.refundReview.decisionNotes') }}</span>
           <Textarea
             v-model="refundForm.decisionNotes"
             rows="3"
             maxlength="2000"
             :disabled="refundSubmitting"
-            placeholder="填写批准、拒绝或取消的明确原因"
+            :placeholder="t('afterSales.refundReview.decisionNotesPlaceholder')"
           />
         </label>
         <div class="flex flex-wrap justify-end gap-2">
           <Button type="button" variant="outline" :disabled="refundSubmitting || !canDecide" @click="decideRefundReview('rejected')">
             <X class="size-4" />
-            拒绝退款
+            {{ t('afterSales.refundReview.reject') }}
           </Button>
           <Button type="button" variant="outline" :disabled="refundSubmitting || !canDecide" @click="decideRefundReview('cancelled')">
-            取消审批
+            {{ t('afterSales.refundReview.cancel') }}
           </Button>
           <Button type="button" :disabled="refundSubmitting || !canDecide" @click="decideRefundReview('approved')">
             <Check class="size-4" />
-            批准退款
+            {{ t('afterSales.refundReview.approve') }}
           </Button>
         </div>
       </div>
 
       <div v-if="canCreatePendingRefund" class="space-y-3 border-t border-dashed pt-4">
         <div class="rounded-md border border-dashed bg-background/70 p-3 text-[14px] text-muted-foreground">
-          审批金额 {{ formatMoney(refundReview?.proposed_amount_minor, refundReview?.currency) }} 将写入本地待处理退款单。
+          {{ t('afterSales.refundReview.pendingAmount', { amount: formatMoney(refundReview?.proposed_amount_minor, refundReview?.currency) }) }}
         </div>
         <label class="flex items-start gap-2 rounded-md border border-dashed p-3 text-[14px] font-bold text-muted-foreground">
           <input v-model="refundForm.draftConfirmed" type="checkbox" class="mt-0.5 size-4 accent-primary" :disabled="refundSubmitting" />
-          我确认仅生成本地 pending 退款，尚未调用支付渠道退款接口。
+          {{ t('afterSales.refundReview.confirmPending') }}
         </label>
         <div class="flex justify-end">
           <Button type="button" :disabled="refundSubmitting || !refundForm.draftConfirmed" @click="createPendingRefund">
             <FilePlus2 :class="['size-4', refundSubmitting ? 'animate-pulse' : '']" />
-            {{ refundSubmitting ? '创建中' : '生成待处理退款' }}
+            {{ refundSubmitting ? t('afterSales.refundReview.creating') : t('afterSales.refundReview.createPending') }}
           </Button>
         </div>
       </div>
 
       <div v-else-if="refundReview?.linked_refund_id" class="rounded-md border border-dashed bg-background/70 p-3 text-[14px] text-muted-foreground">
-        <span class="font-bold text-foreground">待处理退款：</span>#{{ refundReview.linked_refund_id }}。支付渠道退款仍需在后续步骤中单独确认执行。
+        <span class="font-bold text-foreground">{{ t('afterSales.refundReview.pendingRefund') }}:</span> #{{ refundReview.linked_refund_id }}. {{ t('afterSales.refundReview.paymentChannelNextStep') }}
       </div>
 
       <div v-if="refundReview && !canDecideRefundReview" class="rounded-md border border-dashed p-3 text-[14px] text-muted-foreground">
-        <span class="font-bold text-foreground">审批说明：</span>{{ refundReview.decision_notes || '尚未填写' }}
+        <span class="font-bold text-foreground">{{ t('afterSales.refundReview.decisionExplanation') }}:</span> {{ refundReview.decision_notes || t('afterSales.refundReview.notEntered') }}
       </div>
     </div>
   </section>
@@ -132,6 +132,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { AfterSalesCase, AfterSalesRefundReview } from '@/api/afterSales'
+import { useAdminI18n } from '@/i18n'
 import { isAfterSalesRefundType } from '@/lib/afterSalesPresentation'
 import { formatMinorMoney } from '@/lib/dashboardPresentation'
 
@@ -142,6 +143,8 @@ const props = withDefaults(defineProps<{
   record: null,
   refundSubmitting: false,
 })
+
+const { t } = useAdminI18n()
 
 const emit = defineEmits<{
   (event: 'save-refund-review', proposedAmount: number, currency: string, requestNotes: string): void
@@ -172,12 +175,11 @@ const canSaveRefundReview = computed(() => (
   Boolean(refundForm.requestNotes.trim()) &&
   Number(refundForm.amount) <= refundMaximumAmountMinor.value
 ))
-const refundReviewStatusLabel = computed(() => ({
-  pending: '待审批',
-  approved: '已批准',
-  rejected: '已拒绝',
-  cancelled: '已取消',
-}[refundReview.value?.status || ''] || '未提交'))
+const refundReviewStatusLabel = computed(() => {
+  const status = refundReview.value?.status || ''
+  const knownStatuses = ['pending', 'approved', 'rejected', 'cancelled']
+  return knownStatuses.includes(status) ? t(`afterSales.refundReview.${status}`) : t('afterSales.refundReview.notSubmitted')
+})
 const refundReviewStatusClass = computed(() => ({
   pending: 'status-amber',
   approved: 'status-green',
@@ -188,7 +190,9 @@ const refundReviewStatusClass = computed(() => ({
 const formatMoney = (amount?: number | string | null, currency?: string | null): string => (
   amount != null && currency ? formatMinorMoney(amount, currency) : '-'
 )
-const operatorFallback = (id?: string | number | null): string => Number(id || 0) > 0 ? `账号 #${id}` : '尚未处理'
+const operatorFallback = (id?: string | number | null): string => Number(id || 0) > 0
+  ? t('afterSales.refundReview.operatorAccount', { userId: id || 0 })
+  : t('afterSales.refundReview.operatorNotProcessed')
 
 const resetForm = (): void => {
   refundForm.amount = props.record?.refund_review?.proposed_amount_minor

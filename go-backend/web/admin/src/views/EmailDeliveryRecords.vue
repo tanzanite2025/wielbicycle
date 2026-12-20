@@ -1,12 +1,12 @@
 <template>
   <div class="flex h-full min-h-0 flex-col gap-4 overflow-y-auto">
-    <AdminPageHeader title="发送记录" description="查看事务邮件的发送结果和重试状态，不保存邮件正文。">
+    <AdminPageHeader :title="t('emailDeliveryRecords.title')" :description="t('emailDeliveryRecords.description')">
       <template #actions>
         <Button
           variant="outline"
           size="icon"
-          aria-label="刷新发送记录"
-          title="刷新发送记录"
+          :aria-label="t('emailDeliveryRecords.refresh')"
+          :title="t('emailDeliveryRecords.refresh')"
           :disabled="loading"
           @click="loadEmailDeliveryRecords"
         >
@@ -18,22 +18,22 @@
     <AdminFilterPanel>
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(240px,1fr)_180px_auto]" @submit.prevent="applyEmailDeliveryRecordFilters">
         <label class="block space-y-1">
-          <span class="filter-label">SEARCH / 搜索</span>
-          <Input v-model="filters.search" placeholder="主题、订单号或模板编码" />
+          <span class="filter-label">{{ t('emailDeliveryRecords.searchLabel') }}</span>
+          <Input v-model="filters.search" :placeholder="t('emailDeliveryRecords.searchPlaceholder')" />
         </label>
         <label class="block space-y-1">
-          <span class="filter-label">STATUS / 状态</span>
+          <span class="filter-label">{{ t('emailDeliveryRecords.statusLabel') }}</span>
           <select v-model="filters.status" class="filter-select">
-            <option value="">全部状态</option>
-            <option value="sending">发送中</option>
-            <option value="sent">已发送</option>
-            <option value="failed">失败</option>
-            <option value="unknown">未知</option>
+            <option value="">{{ t('emailDeliveryRecords.status.all') }}</option>
+            <option value="sending">{{ t('emailDeliveryRecords.status.sending') }}</option>
+            <option value="sent">{{ t('emailDeliveryRecords.status.sent') }}</option>
+            <option value="failed">{{ t('emailDeliveryRecords.status.failed') }}</option>
+            <option value="unknown">{{ t('emailDeliveryRecords.status.unknown') }}</option>
           </select>
         </label>
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider">查询</Button>
-          <Button type="button" variant="outline" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider" @click="resetEmailDeliveryRecordFilters">重置</Button>
+          <Button type="submit" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider">{{ t('emailDeliveryRecords.search') }}</Button>
+          <Button type="button" variant="outline" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider" @click="resetEmailDeliveryRecordFilters">{{ t('emailDeliveryRecords.reset') }}</Button>
         </div>
       </form>
     </AdminFilterPanel>
@@ -42,14 +42,14 @@
       <table class="w-full min-w-[1080px] border-collapse text-left">
         <thead class="border-b border-dashed border-border/70 bg-muted/20">
           <tr>
-            <th class="table-heading">状态</th>
-            <th class="table-heading">模板</th>
-            <th class="table-heading">收件人</th>
-            <th class="table-heading">邮件标题</th>
-            <th class="table-heading">关联单号</th>
-            <th class="table-heading">通道</th>
-            <th class="table-heading">尝试次数</th>
-            <th class="table-heading">最后尝试</th>
+            <th class="table-heading">{{ t('emailDeliveryRecords.columns.status') }}</th>
+            <th class="table-heading">{{ t('emailDeliveryRecords.columns.template') }}</th>
+            <th class="table-heading">{{ t('emailDeliveryRecords.columns.recipient') }}</th>
+            <th class="table-heading">{{ t('emailDeliveryRecords.columns.subject') }}</th>
+            <th class="table-heading">{{ t('emailDeliveryRecords.columns.reference') }}</th>
+            <th class="table-heading">{{ t('emailDeliveryRecords.columns.provider') }}</th>
+            <th class="table-heading">{{ t('emailDeliveryRecords.columns.attempts') }}</th>
+            <th class="table-heading">{{ t('emailDeliveryRecords.columns.lastAttempt') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -81,7 +81,7 @@
             <td class="table-cell whitespace-nowrap text-[14px] text-muted-foreground">{{ formatEmailDeliveryRecordDate(record.last_attempt_at) }}</td>
           </tr>
           <tr v-if="!loading && records.length === 0">
-            <td colspan="8" class="px-4 py-14 text-center text-sm text-muted-foreground">暂无发送记录</td>
+            <td colspan="8" class="px-4 py-14 text-center text-sm text-muted-foreground">{{ t('emailDeliveryRecords.empty') }}</td>
           </tr>
         </tbody>
       </table>
@@ -113,55 +113,30 @@ import emailDeliveryRecordsApi, {
   type EmailDeliveryRecord,
   type EmailDeliveryRecordStatus,
 } from '@/api/emailDeliveryRecordsApi'
+import { useAdminI18n } from '@/i18n'
+
+const { locale, t } = useAdminI18n()
 
 const records = ref<EmailDeliveryRecord[]>([])
 const loading = ref(false)
 const filters = reactive({ search: '', status: '' })
 const pagination = reactive({ page: 1, page_size: 20, total: 0, total_pages: 0 })
 
-const templateNames: Record<string, string> = {
-  order_confirmation: '订单确认',
-  order_payment_expired: '付款超时',
-  order_cancelled: '订单取消',
-  order_shipping_notification: '发货通知',
-  order_delivered: '订单送达',
-  order_completed: '订单完成',
-  order_refunded: '退款完成',
-  after_sales_requested: '售后申请',
-  after_sales_approved: '售后批准',
-  after_sales_awaiting_return: '售后寄回说明',
-  after_sales_return_in_transit: '售后运输中',
-  after_sales_received: '售后已收到',
-  after_sales_resolving: '售后处理中',
-  after_sales_completed: '售后完成',
-  after_sales_rejected: '售后拒绝',
-}
-
-const statusNames: Record<EmailDeliveryRecordStatus, string> = {
-  sending: '发送中',
-  sent: '已发送',
-  failed: '失败',
-  unknown: '未知',
-}
-
-const getEmailDeliveryRecordTemplateName = (code: string): string => templateNames[code] || code || '-'
-const getEmailDeliveryRecordLocaleName = (locale: string): string => ({
-  en: '英语',
-  zh_cn: '中文',
-  ja: '日语',
-  ko: '韩语',
-  fr: '法语',
-  de: '德语',
-  es: '西班牙语',
-}[locale] || locale || '-')
-const getEmailDeliveryRecordStatusName = (status: EmailDeliveryRecordStatus): string => statusNames[status] || status
+const getEmailDeliveryRecordTemplateName = (code: string): string => code
+  ? t(`emailDeliveryRecords.templates.${code}`, {}, code)
+  : '-'
+const getEmailDeliveryRecordLocaleName = (localeCode: string): string => localeCode
+  ? t(`emailDeliveryRecords.locales.${localeCode}`, {}, localeCode)
+  : '-'
+const getEmailDeliveryRecordStatusName = (status: EmailDeliveryRecordStatus): string =>
+  t(`emailDeliveryRecords.status.${status}`, {}, status)
 const getEmailDeliveryRecordStatusClass = (status: EmailDeliveryRecordStatus): string => ({
   sending: 'status-pending',
   sent: 'status-success',
   failed: 'status-error',
   unknown: 'status-warning',
 }[status] || 'status-pending')
-const formatEmailDeliveryRecordDate = (value?: string): string => value ? new Date(value).toLocaleString('zh-CN') : '-'
+const formatEmailDeliveryRecordDate = (value?: string): string => value ? new Date(value).toLocaleString(locale.value) : '-'
 
 const loadEmailDeliveryRecords = async (): Promise<void> => {
   loading.value = true
@@ -175,7 +150,8 @@ const loadEmailDeliveryRecords = async (): Promise<void> => {
     records.value = result.records
     Object.assign(pagination, result.pagination)
   } catch (error) {
-    toast.error(error instanceof Error ? error.message : '发送记录加载失败')
+    console.error('Failed to load email delivery records:', error)
+    toast.error(t('emailDeliveryRecords.loadFailed'))
   } finally {
     loading.value = false
   }

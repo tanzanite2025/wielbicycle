@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "가게로 이동",
       "refresh": "새로고침",
-      "retry": "재시도"
+      "retry": "재시도",
+      "chooseAvatar": "아바타 변경"
     },
     "loginPrompt": {
       "featuresLabel": "계정 기능"
@@ -55,7 +56,11 @@
       "cart": "장바구니"
     },
     "tabs": {
-      "ariaLabel": "계정 섹션"
+      "ariaLabel": "계정 섹션",
+      "cart": "장바구니",
+      "points": "포인트",
+      "orders": "주문",
+      "wishlist": "찜 목록"
     },
     "memberTitle": "내 계정",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "쿠키 정책",
     "privacy": "개인정보 처리방침",
-    "refundCancellation": "환불 및 취소 정책",
+    "refundCancellation": "환불·반품·취소 정책",
     "terms": "이용약관"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "인기 검색",
     "recommendedProducts": "추천 상품",
     "recommendedProductsTitle": "인기 상품부터 살펴보세요",
-    "recommendedCategoriesTitle": "종류별로 둘러보기"
+    "recommendedCategoriesTitle": "종류별로 둘러보기",
+    "loadingUrlCatalog": "URL 카탈로그를 불러오는 중…",
+    "failedToLoadPageSearchData": "페이지 검색 데이터를 불러오지 못했습니다.",
+    "noMatchingPages": "일치하는 페이지가 없습니다.",
+    "noIndexedPages": "아직 색인된 페이지가 없습니다."
   },
   "shopCategoryMenu": {
     "ariaLabel": "쇼핑 카테고리",
@@ -1637,19 +1646,23 @@
       "testReport": "시험 보고서",
       "warrantyBadge": "보증 신청",
       "shippingOverview": "배송 옵션 및 조회",
+      "shippingAndIssues": "배송 및 배송 문제",
+      "shippingTabDelivery": "배송",
+      "shippingTabIssues": "문제 처리",
       "submitWarranty": "보증 신청 제출",
       "delivery-issues": "분실·파손·누락 배송",
-      "afterSalesBadge": "환불 · 반품",
+      "afterSalesBadge": "환불 · 반품 · 취소",
       "accidentalDamage": "사고 손상 및 크래시 교체",
       "refundCancellationBadge": "환불 · 취소",
       "shippingBadge": "분실 · 파손",
       "warrantyCheckBadge": "상태 확인",
       "warrantyPolicy": "제조 결함 보증",
+      "warrantyCoverage": "보증 범위",
       "afterSales": "주문 및 구매 후 서비스",
       "shipping": "배송 및 조회",
       "warranty": "보증 및 신청",
       "warrantyCheck": "보증 상태 확인",
-      "refundCancellation": "환불 및 취소",
+      "refundCancellation": "환불·반품·취소",
       "returnsAndRefunds": "반품 및 환불",
       "deliveryDelayTitle": "배송 지연 또는 배송 조회가 업데이트되지 않음",
       "deliveryDelayContact": "고객 지원 문의",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "타이어 크기 표기 변환기",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "홈",
+      "summary": "스토어프론트 홈"
+    },
+    "company-about": {
+      "title": "회사 소개",
+      "summary": "회사 및 제품 철학"
+    },
+    "company-about-appearance": {
+      "title": "카본 림 외관 및 맞춤화",
+      "summary": "UD 코팅, 무도장 표면, 레이저 로고, 맞춤 납기 및 브레이크 트랙 내열성"
+    },
+    "company-about-factory": {
+      "title": "공장",
+      "summary": "카본 림 공장, 생산 규모 및 작업장 흐름"
+    },
+    "company-about-hole-patterns": {
+      "title": "맞춤형 카본 림 홀 패턴 및 드릴링 각도",
+      "summary": "림 드릴링 배치와 스포크 홀 맞춤 제작"
+    },
+    "company-certificates": {
+      "title": "인증서",
+      "summary": "회사 인증서"
+    }
   },
   "user": {
     "register": "등록",

@@ -40,6 +40,13 @@ const companyAboutSectionNavigationTabs = computed(() => companyAboutTabs.map(ta
 })))
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "about",
+    "description": "A short company introduction and entry point for visitors.",
+    "icon": "lucide:landmark",
+    "size": "wide",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'company.nav.aboutPage',
   footerLabelFallback: 'Company profile',

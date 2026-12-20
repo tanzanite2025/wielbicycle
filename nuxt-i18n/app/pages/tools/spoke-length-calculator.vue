@@ -371,6 +371,13 @@ const { data: spokeCalculatorEngineeringMetadata } = await useAsyncData<SpokeCal
 )
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "spoke-length-calculator",
+    "description": "Calculate spoke lengths through the complete rim, hub, lacing, and nipple wizard.",
+    "icon": "lucide:calculator",
+    "size": "standard",
+    "accent": "emerald"
+  },
   path: '/tools/spoke-length-calculator',
   layout: 'products',
   breadcrumbLabelKey: 'resourcesSpokeCalculator.title',

@@ -124,6 +124,13 @@ import {
 } from '~/types/brandGalleryLightbox'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "picture-warehouse",
+    "description": "Visual assets, product photos, and useful reference images.",
+    "icon": "lucide:images",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'company.nav.pictureWarehouse',
   footerLabelFallback: 'Picture Warehouse',

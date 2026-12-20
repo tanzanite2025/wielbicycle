@@ -14,6 +14,23 @@
           </SelectContent>
         </Select>
       </AdminFormField>
+      <AdminFormField label="运费模板" description="商品的所有 SKU 共用此模板。未设置时无法计算配送报价。">
+        <Select
+          :model-value="form.shipping_template_id == null ? '__none__' : String(form.shipping_template_id)"
+          @update:model-value="value => form.shipping_template_id = value === '__none__' ? null : Number(value)"
+        >
+          <SelectTrigger class="w-full"><SelectValue placeholder="未设置" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="__none__">未设置</SelectItem>
+            <SelectItem v-if="form.shipping_template_id && !shippingTemplates.some(template => String(template.id) === String(form.shipping_template_id))" :value="String(form.shipping_template_id)">
+              模板 #{{ form.shipping_template_id }}
+            </SelectItem>
+            <SelectItem v-for="template in shippingTemplates" :key="template.id" :value="String(template.id)" :disabled="template.enabled === false">
+              {{ template.name }}{{ template.enabled === false ? '（停用）' : '' }}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </AdminFormField>
       <AdminFormField label="After-sales 模板">
         <Select :model-value="afterSalesTemplateSelectValue" @update:model-value="emit('product-information-template-select', 'after_sales_template_id', $event)">
           <SelectTrigger class="w-full"><SelectValue placeholder="未设置" /></SelectTrigger>
@@ -65,12 +82,14 @@ interface TemplateRecord {
 
 const props = withDefaults(defineProps<{
   form: Record<string, any>
+  shippingTemplates?: TemplateRecord[]
   afterSalesTemplates?: TemplateRecord[]
   packagingTemplates?: TemplateRecord[]
   idPrefix?: string
   description?: string
   notice?: string
 }>(), {
+  shippingTemplates: () => [],
   afterSalesTemplates: () => [],
   packagingTemplates: () => [],
   idPrefix: 'product',

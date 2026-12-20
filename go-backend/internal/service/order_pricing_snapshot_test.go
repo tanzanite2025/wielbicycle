@@ -41,3 +41,27 @@ func TestAttachPricingSnapshotsToOrderItemsRejectsIdentityMismatch(t *testing.T)
 	_, err = attachPricingSnapshotsToOrderItems([]order.OrderItem{{ProductID: 99, Quantity: 2}}, snapshot)
 	require.ErrorIs(t, err, ErrOrderPricingSnapshotMismatch)
 }
+
+func TestAttachingLinePricingPreservesResolvedWheelsetSelectionPriceComponentStockAndAfterSalesPolicies(t *testing.T) {
+	variantID := uint(20)
+	linePricing, err := pricing.NewSnapshot([]pricing.LineInput{{
+		Key: "0:10:20", ProductID: 10, VariantID: variantID, Quantity: 2, UnitPrice: money.MustNew(1250, "USD"),
+	}})
+	require.NoError(t, err)
+	resolvedConfiguration := `{
+		"schema_version":1,"product_id":10,"variant_id":20,"currency":"USD",
+		"selections":[{"group_slug":"wheelset","group_name":"Wheelset","values":[{"value_key":"model-a","value_label":"Model A","price_delta_minor":250}]}],
+		"price_breakdown":{"base_unit_price_minor":1000,"options_unit_price_minor":250,"final_unit_price_minor":1250},
+		"inventory_allocations":[{"variant_id":30,"quantity":3,"group_slug":"wheelset","value_key":"model-a"}],
+		"cancellation_policy":"never","return_policy":"not_allowed"
+	}`
+	items, err := attachPricingSnapshotsToOrderItems([]order.OrderItem{{
+		ProductID: 10, VariantID: &variantID, Quantity: 2,
+		ConfigurationSnapshotData: []byte(resolvedConfiguration),
+	}}, linePricing)
+	require.NoError(t, err)
+	require.JSONEq(t, resolvedConfiguration, string(items[0].ConfigurationSnapshotData))
+	price, err := pricing.ParseLineSnapshot(items[0].PricingSnapshotData)
+	require.NoError(t, err)
+	require.Equal(t, int64(2500), price.NetSubtotal().AmountMinor())
+}

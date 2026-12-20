@@ -3,23 +3,23 @@
     <Table class="min-w-[1260px]">
       <TableHeader>
         <TableRow>
-          <TableHead class="w-24">渠道</TableHead>
-          <TableHead class="w-56">拒付记录</TableHead>
-          <TableHead class="w-44">订单</TableHead>
-          <TableHead>客户</TableHead>
-          <TableHead class="w-36">状态</TableHead>
-          <TableHead class="w-32 text-right">金额</TableHead>
-          <TableHead class="w-40">证据完整度</TableHead>
-          <TableHead class="w-36">误操作判断</TableHead>
-          <TableHead class="w-44">截止/提交</TableHead>
-          <TableHead class="w-36 text-right">操作</TableHead>
+          <TableHead class="w-24">{{ t('ordersPage.disputesTable.provider') }}</TableHead>
+          <TableHead class="w-56">{{ t('ordersPage.disputesTable.disputeRecord') }}</TableHead>
+          <TableHead class="w-44">{{ t('ordersPage.disputesTable.order') }}</TableHead>
+          <TableHead>{{ t('ordersPage.disputesTable.customer') }}</TableHead>
+          <TableHead class="w-36">{{ t('ordersPage.disputesTable.status') }}</TableHead>
+          <TableHead class="w-32 text-right">{{ t('ordersPage.disputesTable.amount') }}</TableHead>
+          <TableHead class="w-40">{{ t('ordersPage.disputesTable.evidenceCompleteness') }}</TableHead>
+          <TableHead class="w-36">{{ t('ordersPage.disputesTable.assessment') }}</TableHead>
+          <TableHead class="w-44">{{ t('ordersPage.disputesTable.deadlineOrSubmitted') }}</TableHead>
+          <TableHead class="w-36 text-right">{{ t('ordersPage.disputesTable.actions') }}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableEmpty v-if="disputes.length === 0" :colspan="10">
           <div class="flex flex-col items-center text-muted-foreground">
             <ShieldCheck class="mb-2 size-7 opacity-55" />
-            <span class="text-[14px]">暂无拒付订单</span>
+            <span class="text-[14px]">{{ t('ordersPage.disputesTable.empty') }}</span>
           </div>
         </TableEmpty>
 
@@ -41,7 +41,7 @@
               {{ dispute.order_number || orderIDLabel(dispute.order_id) }}
             </button>
             <div class="mt-1 text-[14px] text-muted-foreground">
-              {{ dispute.order_status || '-' }} / {{ dispute.shipping_status || '-' }}
+              {{ getOrderStatusName(dispute.order_status) }} / {{ getShippingStatusName(dispute.shipping_status) }}
             </div>
           </TableCell>
           <TableCell>
@@ -50,10 +50,10 @@
           </TableCell>
           <TableCell>
             <AdminStatusBadge :tone="statusTone(dispute)">{{ dispute.status || '-' }}</AdminStatusBadge>
-            <div v-if="dispute.needs_response" class="mt-1 text-[14px] font-bold text-rose-600">需响应</div>
+            <div v-if="dispute.needs_response" class="mt-1 text-[14px] font-bold text-rose-600">{{ t('ordersPage.disputesTable.needsResponse') }}</div>
           </TableCell>
           <TableCell class="text-right font-mono text-[14px] font-bold tabular-nums">
-            {{ formatMinorMoney(dispute.amount_minor, dispute.currency) }}
+            {{ formatMinorMoney(dispute.amount_minor, dispute.currency, locale) }}
           </TableCell>
           <TableCell>
             <div class="text-[14px] font-black">
@@ -67,12 +67,12 @@
               />
             </div>
             <div v-if="dispute.evidence_summary?.blocker_count" class="mt-1 text-[14px] font-bold text-rose-600">
-              阻断 {{ dispute.evidence_summary.blocker_count }}
+              {{ t('ordersPage.disputesTable.blockersCount', { count: dispute.evidence_summary.blocker_count }) }}
             </div>
           </TableCell>
           <TableCell>
             <AdminStatusBadge :tone="assessmentTone(dispute.mistake_assessment?.level)">
-              {{ dispute.mistake_assessment?.label || '待判断' }}
+              {{ dispute.mistake_assessment?.label || t('ordersPage.disputesTable.assessmentPending') }}
             </AdminStatusBadge>
           </TableCell>
           <TableCell class="text-[14px]" :class="deadlineClass(dispute)">
@@ -84,7 +84,7 @@
                 variant="ghost"
                 size="icon"
                 :disabled="!dispute.order_id"
-                :aria-label="`查看订单 ${dispute.order_number || dispute.order_id || ''}`"
+                :aria-label="t('ordersPage.disputesTable.viewOrder', { orderNumber: dispute.order_number || dispute.order_id || '' })"
                 @click="emit('view-order', dispute)"
               >
                 <Eye class="size-4" />
@@ -93,7 +93,7 @@
                 variant="ghost"
                 size="icon"
                 :disabled="!canContact(dispute)"
-                :aria-label="`联系客户 ${dispute.customer_email || ''}`"
+                :aria-label="t('ordersPage.disputesTable.contactCustomer', { email: dispute.customer_email || '' })"
                 @click="emit('contact-customer', dispute)"
               >
                 <Mail class="size-4" />
@@ -101,7 +101,7 @@
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="打开支付拒付工作台"
+                :aria-label="t('ordersPage.disputesTable.openWorkbench')"
                 @click="emit('open-payment-workbench', dispute)"
               >
                 <CreditCard class="size-4" />
@@ -140,6 +140,9 @@ import type {
   OrderPagination,
   OrderStatusTone,
 } from '@/modules/order/orderTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { locale, t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   loading?: boolean
@@ -162,7 +165,15 @@ const emit = defineEmits<{
 
 const providerLabel = (provider?: string | null): string => provider === 'paypal' ? 'PayPal' : 'Stripe'
 const providerTone = (provider?: string | null): OrderStatusTone => provider === 'paypal' ? 'blue' : 'gray'
-const orderIDLabel = (orderID?: OrderID | null): string => orderID ? `#${orderID}` : '未关联'
+const orderIDLabel = (orderID?: OrderID | null): string => orderID
+  ? t('ordersPage.disputesTable.orderId', { orderId: orderID })
+  : t('ordersPage.disputesTable.unlinked')
+const getOrderStatusName = (status?: string | null): string => status
+  ? t(`ordersPage.status.order.${status}`, {}, status)
+  : '-'
+const getShippingStatusName = (status?: string | null): string => status
+  ? t(`ordersPage.status.shipping.${status}`, {}, status)
+  : '-'
 const canContact = (dispute: OrderDisputeCase): boolean => Boolean(dispute.order_id && dispute.contact_draft?.can_send)
 
 const statusTone = (dispute: OrderDisputeCase): OrderStatusTone => {
@@ -206,7 +217,7 @@ const deadlineClass = (dispute: OrderDisputeCase): string => {
 }
 
 const deadlineLabel = (dispute: OrderDisputeCase): string => {
-  if (dispute.evidence_submitted_at) return `已提交 ${props.formatDate(dispute.evidence_submitted_at)}`
+  if (dispute.evidence_submitted_at) return t('ordersPage.disputesTable.submittedAt', { date: props.formatDate(dispute.evidence_submitted_at) })
   if (dispute.evidence_due_at) return props.formatDate(dispute.evidence_due_at)
   return '-'
 }

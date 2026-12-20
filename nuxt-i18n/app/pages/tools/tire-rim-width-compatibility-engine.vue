@@ -8,6 +8,13 @@ import HowToChooseGuide from '~/components/tireguides/HowToChooseGuide.vue'
 const standaloneToolRoutePath = '/tools/tire-rim-width-compatibility-engine'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "tire-rim-width-compatibility-engine",
+    "description": "Calculate tire and rim widths, inspect the fitment simulation, and compare published reference charts.",
+    "icon": "lucide:scan-line",
+    "size": "standard",
+    "accent": "emerald"
+  },
   path: '/tools/tire-rim-width-compatibility-engine',
   layout: 'products',
   footerLabelKey: 'toolsNavigation.tireRimWidthCompatibilityEngineLabel',

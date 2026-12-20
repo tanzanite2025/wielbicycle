@@ -263,6 +263,8 @@ export const getPrimaryMegaNavCardChildren = (
   card: PrimaryMegaNavCard,
   localeCodes: string[] = []
 ): PageSubNavigationChild[] => {
+  if (card.showChildrenInMegaMenu === false) return []
+
   const children: PageSubNavigationChild[] = []
 
   for (const entry of pageSubNavigationEntries) {

@@ -55,6 +55,39 @@ func TestRestoreConsumedOrderItemsToOriginalCheckoutCartUsesAtomicVariantUpsert(
 	require.Equal(t, "USD", restoredItems[0].Currency)
 }
 
+func TestRestoringConfiguredOrdersMergesMatchingWheelsetSelectionsAndKeepsDifferentModelsSeparate(t *testing.T) {
+	db := newCartRepositorySummaryTestDB(t)
+	cart := product.Cart{SessionID: "restored-wheelset-options"}
+	require.NoError(t, db.Create(&cart).Error)
+	repo := NewCartRepository(db)
+	variantID := uint(1)
+	restore := func(snapshot string) {
+		t.Helper()
+		require.NoError(t, repo.RestoreConsumedOrderItemsToOriginalCheckoutCart(cart.ID, []order.OrderItem{{
+			ProductID: 1, VariantID: &variantID, Quantity: 1, PriceMinor: 1250,
+			ConfigurationSnapshotData: []byte(snapshot),
+		}}, "USD"))
+	}
+	restore(`{"schema_version":1,"selections":[{"group_slug":"wheelset","values":[{"value_key":"a","value_label":"Model A"}]}]}`)
+	// An older snapshot can include a redundant copy. The recorded full selection wins.
+	restore(`{"schema_version":1,"selections":[{"group_slug":"wheelset","values":[{"value_key":"a"}]}],"normalized_configuration":{"schema_version":1,"selections":[{"group_slug":"wheelset","value_keys":["b"]}]}}`)
+	// The original writer also produced orders with only selection keys.
+	restore(`{"selections": [{"value_keys": ["a"], "group_slug": "wheelset"}], "schema_version": 1}`)
+	restore(`{"schema_version":1,"selections":[{"group_slug":"wheelset","values":[{"value_key":"b"}]}]}`)
+
+	var lines []product.CartItem
+	require.NoError(t, db.Where("cart_id = ?", cart.ID).Order("id").Find(&lines).Error)
+	require.Len(t, lines, 2)
+	for index, key := range []string{"a", "b"} {
+		data, hash, err := product.EncodeCartOptionSelections([]product.CartOptionSelection{{GroupSlug: "wheelset", ValueKeys: []string{key}}})
+		require.NoError(t, err)
+		require.JSONEq(t, string(data), string(lines[index].ConfigurationData))
+		require.Equal(t, hash, lines[index].ConfigurationHash)
+	}
+	require.Equal(t, 3, lines[0].Quantity)
+	require.Equal(t, 1, lines[1].Quantity)
+}
+
 func TestCartRepositoryGetSummaryUsesCurrencyMinorUnits(t *testing.T) {
 	db := newCartRepositorySummaryTestDB(t)
 	cart := product.Cart{SessionID: "summary-jpy"}

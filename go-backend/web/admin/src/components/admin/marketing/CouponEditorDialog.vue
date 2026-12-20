@@ -48,7 +48,7 @@
           </AdminFormField>
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-[14px] font-bold uppercase tracking-wider">启用优惠券 / ENABLED</span>
+              <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.enabled') }}</span>
               <p class="mt-0.5 text-[14px] text-muted-foreground">停用后无法在结账时使用。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用优惠券" />
@@ -100,6 +100,7 @@ import { Input } from '@/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
+import { translateAdmin as t } from '@/i18n'
 
 export interface CouponForm {
   code: string

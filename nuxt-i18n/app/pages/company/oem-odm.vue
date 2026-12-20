@@ -62,6 +62,13 @@ watch(locale, (nextLocale) => {
 })
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "oem-odm",
+    "description": "Custom manufacturing, private label, and wheel project cooperation.",
+    "icon": "lucide:factory",
+    "size": "feature",
+    "accent": "emerald"
+  },
   layout: 'products',
   pageShareToolbarInContent: true,
   feedbackThreadKey: 'company-oem-odm',

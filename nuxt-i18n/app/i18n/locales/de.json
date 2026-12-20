@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Gehen Sie einkaufen",
       "refresh": "Aktualisieren",
-      "retry": "Versuchen Sie es noch einmal"
+      "retry": "Versuchen Sie es noch einmal",
+      "chooseAvatar": "Avatar ändern"
     },
     "loginPrompt": {
       "featuresLabel": "Kontofunktionen"
@@ -55,7 +56,11 @@
       "cart": "Warenkorb"
     },
     "tabs": {
-      "ariaLabel": "Kontoabschnitte"
+      "ariaLabel": "Kontoabschnitte",
+      "cart": "Warenkorb",
+      "points": "Punkte",
+      "orders": "Bestellungen",
+      "wishlist": "Wunschliste"
     },
     "memberTitle": "Mein Konto",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Cookie-Richtlinie",
     "privacy": "Datenschutzerklärung",
-    "refundCancellation": "Erstattung und Stornierung",
+    "refundCancellation": "Richtlinie für Erstattung, Rückgabe und Stornierung",
     "terms": "Nutzungsbedingungen"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Beliebte Suchanfragen",
     "recommendedProducts": "Empfohlene Produkte",
     "recommendedProductsTitle": "Beginnen Sie mit beliebten Produkten",
-    "recommendedCategoriesTitle": "Nach Produkttyp stöbern"
+    "recommendedCategoriesTitle": "Nach Produkttyp stöbern",
+    "loadingUrlCatalog": "URL-Katalog wird geladen …",
+    "failedToLoadPageSearchData": "Seitensuchdaten konnten nicht geladen werden.",
+    "noMatchingPages": "Keine passenden Seiten.",
+    "noIndexedPages": "Es wurden noch keine Seiten indexiert."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Shop-Kategorien",
@@ -1637,19 +1646,23 @@
       "testReport": "Prüfberichte",
       "warrantyBadge": "Garantie beantragen",
       "shippingOverview": "Lieferoptionen und Sendungsverfolgung",
+      "shippingAndIssues": "Versand und Lieferprobleme",
+      "shippingTabDelivery": "Lieferung",
+      "shippingTabIssues": "Probleme",
       "submitWarranty": "Garantieantrag einreichen",
       "delivery-issues": "Verlorene, beschädigte oder unvollständige Sendung",
-      "afterSalesBadge": "Erstattung · Rückgabe",
+      "afterSalesBadge": "Erstattung · Rückgabe · Stornierung",
       "accidentalDamage": "Unfallschäden und Crash-Ersatz",
       "refundCancellationBadge": "Erstattung · Stornierung",
       "shippingBadge": "Verloren · beschädigt",
       "warrantyCheckBadge": "Status prüfen",
       "warrantyPolicy": "Garantie bei Herstellungsfehlern",
+      "warrantyCoverage": "Garantieumfang",
       "afterSales": "Bestellungen und Kundendienst",
       "shipping": "Versand und Lieferung",
       "warranty": "Garantie und Anträge",
       "warrantyCheck": "Garantiestatus prüfen",
-      "refundCancellation": "Erstattung und Stornierung",
+      "refundCancellation": "Erstattung, Rückgabe und Stornierung",
       "returnsAndRefunds": "Rückgabe und Erstattung",
       "deliveryDelayTitle": "Lieferung verspätet oder Sendungsverfolgung ohne Update",
       "deliveryDelayContact": "Kundendienst kontaktieren",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Umrechner für Reifenmaßangaben",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Startseite",
+      "summary": "Startseite des Shops"
+    },
+    "company-about": {
+      "title": "Über uns",
+      "summary": "Unternehmens- und Produktphilosophie"
+    },
+    "company-about-appearance": {
+      "title": "Aussehen und Anpassung der Carbonfelge",
+      "summary": "UD-Beschichtungen, lackfreie Oberflächen, Lasermarkierungen, individuelle Lieferzeiten und Hitzebeständigkeit der Bremsflanke"
+    },
+    "company-about-factory": {
+      "title": "Fabrik",
+      "summary": "Carbonfelgenfabrik, Produktionsumfang und Werkstattablauf"
+    },
+    "company-about-hole-patterns": {
+      "title": "Benutzerdefinierte Lochmuster und Bohrwinkel für Carbonfelgen",
+      "summary": "Bohrlayouts der Felge und individuelle Speichenlochkonfiguration"
+    },
+    "company-certificates": {
+      "title": "Zertifikate",
+      "summary": "Unternehmenszertifikate"
+    }
   },
   "user": {
     "register": "Registrieren",

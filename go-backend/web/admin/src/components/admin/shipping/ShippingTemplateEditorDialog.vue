@@ -3,10 +3,10 @@
     <DialogContent size="full" mobile-height="available" class="max-h-[90dvh] overflow-y-auto" @open-auto-focus.prevent>
       <form class="space-y-6" @submit.prevent="emit('submit')">
         <DialogHeader>
-          <DialogTitle>{{ mode === 'create' ? '新增线路计费模板' : '编辑线路计费模板' }}</DialogTitle>
+          <DialogTitle>{{ mode === 'create' ? '新增运费模板' : '编辑运费模板' }}</DialogTitle>
           <DialogDescription>
             <template v-if="isSystemFreeShippingTemplate">系统免邮模板独立维护国家范围，不绑定承运商线路。</template>
-            <template v-else>选择聚合线路后，独立配置向客户收取的运费。产品和 SKU 只绑定本页的计费模板。</template>
+            <template v-else>直接选择配送国家并配置向客户收取的运费。每个商品选择一个运费模板，所有 SKU 共用。</template>
           </DialogDescription>
         </DialogHeader>
 
@@ -27,18 +27,19 @@
           </AdminFormField>
 
           <AdminFormField v-if="!isSystemFreeShippingTemplate" label="运费录入币种" required :error="errors.currency">
-            <Input
-              v-model.trim="form.currency"
-              class="font-mono uppercase"
-              maxlength="3"
-              placeholder="CNY / USD"
-              @input="handleTemplateCurrencyInput"
-            />
+            <Select v-model="form.currency" :disabled="currencyCatalogLoading" @update:model-value="handleTemplateCurrencyChange">
+              <SelectTrigger class="w-full font-mono"><SelectValue placeholder="请选择运费币种" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem v-for="currency in shippingTemplateCurrencyOptions" :key="currency.code" :value="currency.code">
+                  {{ currency.code }}<span v-if="currency.name && currency.name !== currency.code"> · {{ currency.name }}</span>
+                </SelectItem>
+              </SelectContent>
+            </Select>
           </AdminFormField>
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-[14px] font-bold uppercase tracking-wider">启用模板 / ENABLED</span>
+              <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.enabled') }}</span>
               <p class="mt-0.5 text-[14px] text-muted-foreground">停用后不会参与运费规则计算。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用运费模板" />
@@ -54,7 +55,7 @@
 
           <div v-if="!isSystemFreeShippingTemplate" class="flex items-end justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-[14px] font-bold uppercase tracking-wider">开启免运 / FREE SHIPPING</span>
+              <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.freeShipping') }}</span>
               <p class="mt-0.5 text-[14px] text-muted-foreground">订单金额达到门槛时返回 0 运费。</p>
             </div>
             <Switch v-model="form.free_shipping" aria-label="开启免运" />
@@ -63,7 +64,7 @@
           <div v-if="isSystemFreeShippingTemplate" class="flex items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-2.5 lg:col-span-3">
             <Globe2 class="size-4 text-emerald-600" />
             <div>
-              <span class="text-[14px] font-bold uppercase tracking-wider">系统免邮 / SYSTEM FREE SHIPPING</span>
+              <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.systemFreeShipping') }}</span>
               <p class="mt-0.5 text-[14px] text-muted-foreground">仅下面选中的国家返回 0 运费；未选国家会被后端报价和下单校验拒绝。</p>
             </div>
           </div>
@@ -74,24 +75,19 @@
         </section>
 
         <section v-if="isSystemFreeShippingTemplate" class="space-y-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-4">
-          <ShippingFreeShippingCountrySelector v-model="form.free_shipping_countries" />
+          <ShippingCountryScopeSelector v-model="form.free_shipping_countries" title="免邮国家范围" description="只有选中的国家可以使用此系统免邮模板，其他国家无法提交订单。" />
           <p v-if="errors.free_shipping_countries" class="text-[14px] font-medium text-destructive">{{ errors.free_shipping_countries }}</p>
         </section>
 
         <section v-if="!isSystemFreeShippingTemplate" class="space-y-3 rounded-lg border p-4">
-          <AdminFormField label="聚合线路" required :error="errors.route_group_id" description="只引用线路身份和覆盖国家；客户价格由本模板独立定义。">
-            <Select :model-value="String(form.route_group_id || '')" @update:model-value="form.route_group_id = Number($event); emit('clear-error', 'route_group_id')">
-              <SelectTrigger class="w-full"><SelectValue placeholder="选择已启用的聚合线路" /></SelectTrigger>
-              <SelectContent><SelectItem v-for="aggregate in routeAggregates.filter(item => item.enabled)" :key="aggregate.id" :value="String(aggregate.id)">{{ aggregate.name }}</SelectItem></SelectContent>
-            </Select>
-          </AdminFormField>
-          <p class="font-mono text-[14px] text-muted-foreground">配送国家：{{ selectedRouteAggregate?.countries || '请先选择聚合线路' }}</p>
+          <ShippingCountryScopeSelector v-model="form.country_codes" />
+          <p v-if="errors.country_codes" class="text-[14px] font-medium text-destructive">{{ errors.country_codes }}</p>
         </section>
 
         <section v-if="!isSystemFreeShippingTemplate" class="space-y-3 rounded-lg border border-blue-500/25 bg-blue-500/5 p-4">
           <div>
-            <h3 class="text-sm font-black tracking-tight">客户线路计费</h3>
-            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">这里定义向客户收取多少；4PX 线路上的供应商成本字段不会参与 Checkout 报价。</p>
+            <h3 class="text-sm font-black tracking-tight">客户运费计费</h3>
+            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">这里定义向客户收取多少，按配置的配送国家计算 Checkout 运费。</p>
           </div>
           <div class="grid gap-3 md:grid-cols-3">
             <AdminFormField label="计费口径">
@@ -160,7 +156,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-sm font-black tracking-tighter uppercase text-foreground">规则矩阵</h3>
-              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">选择聚合线路覆盖的国家；最大值为 0 表示不设上限。</p>
+              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">为已选配送国家配置计费区间；最大值为 0 表示不设上限。</p>
             </div>
             <Button type="button" variant="outline" size="sm" @click="addRule">
               <Plus class="size-3.5" />
@@ -174,7 +170,7 @@
 
           <div v-for="(rule, index) in form.rules" :key="index" class="grid gap-3 rounded-lg border p-3 lg:grid-cols-12">
             <AdminFormField label="Region" class="lg:col-span-2">
-              <Select v-model="rule.region"><SelectTrigger class="w-full"><SelectValue placeholder="选择国家" /></SelectTrigger><SelectContent><SelectItem v-for="country in routeAggregateCountries" :key="country" :value="country">{{ country }}</SelectItem></SelectContent></Select>
+              <Select v-model="rule.region"><SelectTrigger class="w-full"><SelectValue placeholder="选择国家" /></SelectTrigger><SelectContent><SelectItem v-for="country in templateCountries" :key="country" :value="country">{{ country }}</SelectItem></SelectContent></Select>
             </AdminFormField>
             <AdminFormField label="最小值" class="lg:col-span-2">
               <Input
@@ -226,11 +222,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch, type PropType } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { Globe2, LoaderCircle, Plus, RefreshCw, Trash2 } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
-import ShippingFreeShippingCountrySelector from '@/components/admin/shipping/ShippingFreeShippingCountrySelector.vue'
+import ShippingCountryScopeSelector from '@/components/admin/shipping/ShippingCountryScopeSelector.vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -238,8 +234,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { minorUnitsForCurrency } from '@/lib/dashboardPresentation'
-import type { ShippingRouteAggregate } from '@/modules/shipping/shippingTypes'
 import axios from '@/utils/axios'
+import { translateAdmin as t } from '@/i18n'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -247,20 +243,30 @@ const props = defineProps({
   form: { type: Object, required: true },
   errors: { type: Object, required: true },
   submitting: { type: Boolean, default: false },
-  routeAggregates: { type: Array as PropType<ShippingRouteAggregate[]>, default: () => [] },
 })
 
 const emit = defineEmits(['update:open', 'submit', 'clear-error'])
 const displayPriceLoading = ref(false)
 const displayPriceError = ref('')
 const primaryPricingCurrency = ref('')
+const currencyCatalogLoading = ref(false)
+const configuredCurrencyOptions = ref<{ code: string; name: string }[]>([])
 const isSystemFreeShippingTemplate = computed(() => (
   String(props.form.template_kind || '').trim() === 'system_free_shipping'
   || String(props.form.type || '').trim() === 'free_shipping'
 ))
 const sourceBaseCurrency = computed(() => normalizeCurrencyCode(props.form.currency) || primaryPricingCurrency.value)
-const selectedRouteAggregate = computed(() => props.routeAggregates.find(item => String(item.id) === String(props.form.route_group_id)))
-const routeAggregateCountries = computed<string[]>(() => { try { return JSON.parse(String(selectedRouteAggregate.value?.countries || '[]')) } catch { return [] } })
+const shippingTemplateCurrencyOptions = computed(() => {
+  const options = [...configuredCurrencyOptions.value]
+  const currentCurrency = normalizeCurrencyCode(props.form.currency)
+  if (currentCurrency && !options.some(option => option.code === currentCurrency)) {
+    options.push({ code: currentCurrency, name: currentCurrency })
+  }
+  return options
+})
+const templateCountries = computed<string[]>(() => {
+  try { return JSON.parse(String(props.form.country_codes || '[]')) } catch { return [] }
+})
 const displayPriceRows = computed(() => shippingAmountEntries()
   .map(entry => ({
     ...entry,
@@ -300,16 +306,30 @@ const normalizeCurrencyCode = (value) => {
   return /^[A-Z]{3}$/.test(code) ? code : ''
 }
 
-const loadPrimaryPricingCurrencyForShippingDisplayPriceFill = async () => {
+const loadShippingTemplateCurrencyPolicy = async () => {
+  currencyCatalogLoading.value = true
   try {
     const response = await axios.get('/api/admin/settings/currency-policy')
     const policy = response.data?.policy || response.data?.data?.policy || {}
     primaryPricingCurrency.value = normalizeCurrencyCode(policy.primary_currency)
+    const availableCurrencies = Array.isArray(policy.available_currencies) ? policy.available_currencies : []
+    configuredCurrencyOptions.value = availableCurrencies
+      .map((currency) => ({
+        code: normalizeCurrencyCode(currency?.code),
+        name: String(currency?.name || currency?.code || '').trim(),
+      }))
+      .filter(currency => currency.code)
+    if (primaryPricingCurrency.value && !configuredCurrencyOptions.value.some(currency => currency.code === primaryPricingCurrency.value)) {
+      configuredCurrencyOptions.value.unshift({ code: primaryPricingCurrency.value, name: primaryPricingCurrency.value })
+    }
     if (!normalizeCurrencyCode(props.form.currency)) {
       props.form.currency = primaryPricingCurrency.value
     }
   } catch (error) {
     primaryPricingCurrency.value = ''
+    configuredCurrencyOptions.value = []
+  } finally {
+    currencyCatalogLoading.value = false
   }
 }
 
@@ -389,8 +409,8 @@ const clearAllDisplayPrices = () => {
   }
 }
 
-const handleTemplateCurrencyInput = () => {
-  const nextCurrency = String(props.form.currency || '').trim().toUpperCase().slice(0, 3)
+const handleTemplateCurrencyChange = (currency) => {
+  const nextCurrency = normalizeCurrencyCode(currency)
   if (props.form.currency !== nextCurrency) {
     props.form.currency = nextCurrency
   }
@@ -500,9 +520,9 @@ const formatDisplayPriceResult = (price) => {
   }
 }
 
-onMounted(loadPrimaryPricingCurrencyForShippingDisplayPriceFill)
+onMounted(loadShippingTemplateCurrencyPolicy)
 
 watch(() => props.open, (open) => {
-  if (open) loadPrimaryPricingCurrencyForShippingDisplayPriceFill()
+  if (open) loadShippingTemplateCurrencyPolicy()
 })
 </script>

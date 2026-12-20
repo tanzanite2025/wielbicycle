@@ -152,10 +152,10 @@ npm run build:analyze
 2026-10-24 的生产构建检查结果：
 
 - 前台 `app/data/checkoutStateProvinceCatalog.ts` 已经按支持的国家使用命名导入。报告中 `country-region-data` 模块的 rendered 体积为 53,599 bytes，gzip 为 22,202 bytes；并非全量引入。原有国家范围和省州代码用于地址、Stripe Express Checkout 与税率匹配，不应为了体积随意删除。
-- 后台税率页支持全球运费范围，确实需要完整的国家和省州目录。该页面原本已按路由加载，现在进一步把字典延迟到“覆盖检查”和“结算规则”页签。查看配置和快照时只加载税率页代码。
+- 后台当前在物流管理的“地区税率”页维护国家默认税率。国家名称字典随该页面按需加载，用于新增税率时选择国家；页面不再提供来源快照、采集或覆盖检查页签。这里记录的旧税率页面 chunk 数据只对应当时的独立页面实现，不能作为当前页面的构建体积基线。
 - 字典请求在页面实例内复用；加载失败会清除请求缓存，通过现有刷新操作重试。目录未就绪时不能创建或编辑规则，避免把加载失败误认为国家没有省州代码。目录使用 `shallowRef`，避免把整份字典转换为深层响应式对象。
 
-同一工作区前后两次后台构建对比：
+旧独立税率页面在同一工作区前后两次后台构建的历史对比：
 
 | 后台资源 | 原始大小 | gzip 大小 |
 | --- | ---: | ---: |
@@ -163,7 +163,7 @@ npm run build:analyze
 | 优化后税率页 chunk | 48,014 bytes | 13,567 bytes |
 | 新增按需地区字典 chunk | 95,143 bytes | 39,301 bytes |
 
-这是推迟非必要下载带来的改善。进入覆盖检查或结算规则时仍然需要加载完整目录，不能把它描述为总产物减少约 95 KB。chunk 哈希和具体体积可能随依赖、业务代码和构建环境变化。
+这些数字只记录旧独立税率页面的按需加载结果。当前物流管理中的地区税率页面已重新实现，不能用这组数字推断当前 chunk 体积。chunk 哈希和具体体积可能随依赖、业务代码和构建环境变化。
 
 ## 为什么没有照搬全局激进参数
 
@@ -181,10 +181,10 @@ npm run build:analyze
 
 - 两端 `npm run build:analyze`，包含原有构建产物检查。
 - 后台 `npm run typecheck`。
-- 后台税率适用范围注释与历史快照兼容测试。
+- 后台物流管理地区税率页面的类型检查。
 - 前台 `npm run test:checkout-state-province-catalog`。
 - 前台 `npm run scripts:typecheck`、`npm run test:footer-independent-translation-loading`。
 - 前台 `HOME_SSR_URL` 指向生产预览时的 `npm run check:home-ssr`；新增的预取检查已能复现并拦截优化前的 197 条自动预取提示。
 - 前台 `npm run test:shop-and-wheelset-guide-seo-ssr`：将 `SHOP_AND_WHEELSET_GUIDE_SSR_ORIGIN` 指向生产预览，`SHOP_AND_WHEELSET_GUIDE_BACKEND_ORIGIN` 指向本地后端，27 条路由全部通过。
 - 真实浏览器验证账户六个页签、地址表单状态保留，以及链接在用户悬停后才预取。
-- 检查生产税率页的静态依赖不包含地区字典；按需 chunk 的完整国家、省州数据与 npm 包原始导出一致。
+- 检查旧生产税率页的静态依赖不包含地区字典；历史按需 chunk 的国家、省州数据与 npm 包原始导出一致。

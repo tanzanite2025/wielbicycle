@@ -169,10 +169,10 @@
         :loading="loadingRefundCancellationPolicy"
         :saving="savingRefundCancellationPolicy"
         :can-edit="canEdit"
-        :uploading-section="uploadingRefundCancellationSection"
+        :uploading="uploadingRefundCancellationPolicy"
         @locale-change="emit('refund-cancellation-locale-change', $event)"
         @save="emit('save-refund-cancellation-policy')"
-        @upload-image="emit('upload-refund-cancellation-image', $event)"
+        @uploading-change="emit('refund-cancellation-uploading-change', $event)"
       />
     </TabsContent>
   </Tabs>
@@ -233,7 +233,7 @@ const props = defineProps({
   refundCancellationPolicyFallback: { type: Boolean, default: false },
   loadingRefundCancellationPolicy: { type: Boolean, default: false },
   savingRefundCancellationPolicy: { type: Boolean, default: false },
-  uploadingRefundCancellationSection: { type: Number as PropType<number | null>, default: null },
+  uploadingRefundCancellationPolicy: { type: Boolean, default: false },
   canEdit: { type: Boolean, default: false },
 })
 
@@ -252,7 +252,7 @@ const emit = defineEmits([
   'refresh-commercial-crawler-protection',
   'refund-cancellation-locale-change',
   'save-refund-cancellation-policy',
-  'upload-refund-cancellation-image',
+  'refund-cancellation-uploading-change',
 ])
 
 const siteLogoInput = ref<HTMLInputElement | null>(null)

@@ -5,6 +5,19 @@ export type PrimaryMegaNavCardSize = 'feature' | 'wide' | 'standard' | 'compact'
 export type PrimaryMegaNavAccent =
   | 'emerald'
 
+/** Optional card styling stored on the page route that owns the link. */
+export interface PrimaryMegaNavRoutePresentation {
+  id?: string
+  title?: string
+  description?: string
+  icon?: string
+  size?: PrimaryMegaNavCardSize
+  accent?: PrimaryMegaNavAccent
+  discoverChildPages?: boolean
+  childLabelNamespace?: string
+  showChildrenInMegaMenu?: boolean
+}
+
 export interface PrimaryMegaNavCard {
   /** stable id for rendering and analytics */
   id: string
@@ -16,6 +29,8 @@ export interface PrimaryMegaNavCard {
   title?: string
   /** discover direct child index pages under this card route automatically */
   discoverChildPages?: boolean
+  /** show registered page tabs as child links in the header mega menu */
+  showChildrenInMegaMenu?: boolean
   /** optional translation namespace for automatically discovered children */
   childLabelNamespace?: string
   /** short card description for the desktop mega menu */
@@ -89,10 +104,9 @@ export const findPrimaryMegaNavSectionByPath = (
 /**
  * Desktop header mega-menu data.
  *
- * This is the single source of truth for top-level header navigation.
- * Header panels only list concrete canonical child routes. Do not cross-list
- * routes with another section prefix here; the current route ownership and the
- * sticky section tab bar both derive from this file.
+ * This defines top-level header sections and their card presentation.
+ * The Support section takes its links from the SEO footer route list so that
+ * the same canonical links appear in both places.
  */
 export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
   {
@@ -216,77 +230,7 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
     labelKey: 'footer.menus.support',
     labelFallback: 'Support',
     routePrefixes: ['/support'],
-    cards: [
-      {
-        id: 'after-sales',
-        labelKey: 'support.nav.afterSales',
-        labelFallback: 'Orders and after-sales',
-        description: 'Returns, refunds, cancellations, and after-sales help.',
-        badgeKey: 'support.nav.afterSalesBadge',
-        badgeFallback: 'Refunds and returns',
-        to: '/support/after-sales',
-        icon: 'lucide:life-buoy',
-        size: 'standard',
-        accent: 'emerald',
-      },
-      {
-        id: 'shipping',
-        labelKey: 'support.nav.shipping',
-        labelFallback: 'Shipping and delivery',
-        description: 'Delivery and tracking help.',
-        badgeKey: 'support.nav.shippingBadge',
-        badgeFallback: 'Lost or damaged',
-        childLabelNamespace: 'support.nav',
-        to: '/support/shipping',
-        icon: 'lucide:truck',
-        size: 'standard',
-        accent: 'emerald',
-      },
-      {
-        id: 'warranty',
-        labelKey: 'support.nav.warranty',
-        labelFallback: 'Warranty and claims',
-        description: 'Coverage and claim rules.',
-        badgeKey: 'support.nav.warrantyBadge',
-        badgeFallback: 'Apply for warranty',
-        to: '/support/warranty',
-        icon: 'lucide:shield-check',
-        size: 'standard',
-        accent: 'emerald',
-      },
-      {
-        id: 'warranty-check',
-        labelKey: 'support.nav.warrantyCheck',
-        labelFallback: 'Check warranty status',
-        description: 'Look up the warranty period for your order.',
-        badgeKey: 'support.nav.warrantyCheckBadge',
-        badgeFallback: 'Check status',
-        to: '/support/warranty-check',
-        icon: 'lucide:badge-check',
-        size: 'standard',
-        accent: 'emerald',
-      },
-      {
-        id: 'faqs',
-        labelKey: 'support.nav.faqs',
-        labelFallback: 'All FAQs',
-        description: 'Quick answers by topic.',
-        to: '/support/faqs',
-        icon: 'lucide:circle-help',
-        size: 'wide',
-        accent: 'emerald',
-      },
-      {
-        id: 'payment',
-        labelKey: 'support.nav.payment',
-        labelFallback: 'Payment',
-        description: 'Payment and checkout help.',
-        to: '/support/payment',
-        icon: 'lucide:credit-card',
-        size: 'standard',
-        accent: 'emerald',
-      },
-    ],
+    cards: [],
   },
   {
     id: 'company',

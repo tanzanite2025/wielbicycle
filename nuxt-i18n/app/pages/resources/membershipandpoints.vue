@@ -22,6 +22,13 @@ import {
 import { usePageMessages } from '~/composables/usePageMessages'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "membership-and-points",
+    "description": "Membership, rewards, and points information.",
+    "icon": "lucide:gem",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'company.nav.membershipPoints',
   footerLabelFallback: 'Membership & Points',

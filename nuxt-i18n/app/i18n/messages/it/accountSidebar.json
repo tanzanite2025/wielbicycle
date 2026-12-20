@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Vai al negozio",
     "refresh": "Aggiorna",
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "chooseAvatar": "Cambia avatar"
   },
   "loginPrompt": {
     "featuresLabel": "Funzionalità dell’account"
@@ -54,7 +55,11 @@
     "cart": "Carrello"
   },
   "tabs": {
-    "ariaLabel": "Sezioni del conto"
+    "ariaLabel": "Sezioni del conto",
+    "cart": "Carrello",
+    "points": "Punti",
+    "orders": "Ordini",
+    "wishlist": "Lista dei desideri"
   },
   "memberTitle": "Il mio conto",
   "wishlist": {

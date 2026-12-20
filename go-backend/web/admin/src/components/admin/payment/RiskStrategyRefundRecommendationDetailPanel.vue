@@ -46,7 +46,7 @@
       </dl>
 
       <label class="block space-y-1">
-        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION / 处理结果</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.decision') }}</span>
         <select
           :value="decisionStatus"
           class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm"
@@ -60,7 +60,7 @@
         </select>
       </label>
       <label class="block space-y-1">
-        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION NOTES / 决策备注</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.decisionNotes') }}</span>
         <Textarea
           :model-value="decisionNotes"
           rows="5"
@@ -94,11 +94,11 @@
           </DialogHeader>
           <div class="space-y-3">
             <label class="block space-y-1">
-              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">AMOUNT / 金额</span>
+              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.amount') }}</span>
               <Input v-model="draftAmount" inputmode="decimal" :placeholder="recommendedAmountPlaceholder" />
             </label>
             <label class="block space-y-1">
-              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">REASON / 退款原因</span>
+              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.reason') }}</span>
               <Textarea v-model="draftReason" rows="4" placeholder="默认使用风险建议原因，可填写人工审核结论" />
             </label>
             <label class="flex items-start gap-2 rounded-2xl border border-dashed border-border/80 p-3 text-[14px] font-bold text-muted-foreground">
@@ -178,6 +178,9 @@
 import { computed, defineComponent, h, ref, watch } from 'vue'
 import { CheckCircle2, FilePlus2, Send } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'

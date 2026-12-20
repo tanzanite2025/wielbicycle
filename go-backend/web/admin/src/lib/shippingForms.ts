@@ -55,6 +55,7 @@ export const defaultShippingTemplateForm = () => ({
   template_kind: 'carrier',
   is_system_managed: false,
   free_shipping_countries: '[]',
+  country_codes: '[]',
   currency: '',
   free_shipping: false,
   free_threshold_minor: 0,
@@ -62,7 +63,6 @@ export const defaultShippingTemplateForm = () => ({
   display_price_snapshots: {},
   description: '',
   enabled: true,
-  route_group_id: null,
   customer_billing_mode: 'actual_weight',
   customer_first_weight_grams: 0,
   customer_additional_weight_grams: 0,
@@ -76,16 +76,6 @@ export const defaultShippingTemplateForm = () => ({
   rules: [],
 })
 
-export const defaultShippingRouteAggregateForm = () => ({
-  id: null,
-  name: '',
-  description: '',
-  countries: '[]',
-  enabled: true,
-  sort_order: 0,
-  carrier_service_ids: [],
-  published_carrier_services: [],
-})
 
 export const defaultShippingPackagingForm = () => ({
   id: null,

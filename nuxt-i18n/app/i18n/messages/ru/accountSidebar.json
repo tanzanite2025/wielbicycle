@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Перейти в магазин",
     "refresh": "Обновить",
-    "retry": "Повторить попытку"
+    "retry": "Повторить попытку",
+    "chooseAvatar": "Изменить аватар"
   },
   "loginPrompt": {
     "featuresLabel": "Функции аккаунта"
@@ -54,7 +55,11 @@
     "cart": "Корзина"
   },
   "tabs": {
-    "ariaLabel": "Разделы аккаунта"
+    "ariaLabel": "Разделы аккаунта",
+    "cart": "Корзина",
+    "points": "Баллы",
+    "orders": "Заказы",
+    "wishlist": "Список желаний"
   },
   "memberTitle": "Мой аккаунт",
   "wishlist": {

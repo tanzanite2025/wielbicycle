@@ -92,12 +92,12 @@
             @clear-error="emit('clear-error', $event)"
           />
 
-          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="carbon-spoke-sales-variants" tabindex="-1" title="销售 SKU" description="按实际销售编码、价格、履约重量、线路计费模板和库存维护 SKU。">
+          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="carbon-spoke-sales-variants" tabindex="-1" title="销售 SKU" description="按实际销售编码、价格、履约重量和库存维护 SKU。">
             <div class="min-w-0 rounded-lg border">
               <ProductVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
-                :shipping-templates="shippingTemplates"
+
                 :supplier-cost-visible="supplierCostVisible"
                 :supplier-cost-can-edit="supplierCostCanEdit"
                 :supplier-cost-loading="supplierCostLoading"
@@ -135,13 +135,13 @@
           />
 
           <ProductPublishingSection
+            :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
             id-prefix="carbon-spoke"
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
             description="控制碳纤维辐条商品的公开状态、售后资料和前台精选展示。"
-            notice="SKU 重量和线路计费模板按 SKU 维护，请在销售 SKU 中设置。"
             @product-information-template-select="(...args) => emit('product-information-template-select', ...args)"
           />
         </div>

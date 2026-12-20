@@ -41,7 +41,7 @@ func TestPrivateOrderAttachmentActualAdministratorRoutesRetainProductAndOrderRea
 			router := gin.New()
 			router.Use(func(c *gin.Context) { c.Set("user_role", role); c.Next() })
 			group := router.Group("/api/admin")
-			registerContentRoutes(group, nil, nil, nil, nil, nil, nil, nil, nil, nil, NewWarrantyHandler(warrantyService), NewShipmentRecordHandler(nil, nil), nil, nil, nil, nil, nil, nil)
+			registerContentRoutes(group, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, NewWarrantyHandler(warrantyService), NewShipmentRecordHandler(nil, nil), nil, nil, nil, nil, nil, nil)
 			registerCommerceRoutes(group, nil, NewAfterSalesHandler(nil), nil, nil, nil, nil, nil, nil)
 			for _, fixture := range []struct {
 				path       string

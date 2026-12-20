@@ -5,5 +5,9 @@
   "popularAriaLabel": "عمليات البحث الشائعة",
   "recommendedProducts": "المنتجات الموصى بها",
   "recommendedProductsTitle": "ابدأ بالاختيارات الشائعة",
-  "recommendedCategoriesTitle": "تصفح حسب النوع"
+  "recommendedCategoriesTitle": "تصفح حسب النوع",
+  "loadingUrlCatalog": "جارٍ تحميل فهرس عناوين URL…",
+  "failedToLoadPageSearchData": "تعذر تحميل بيانات البحث عن الصفحات.",
+  "noMatchingPages": "لم يتم العثور على صفحات مطابقة.",
+  "noIndexedPages": "لم تتم فهرسة أي صفحات بعد."
 }

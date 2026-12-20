@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "首页",
+    "summary": "商店首页"
+  },
+  "company-about": {
+    "title": "关于我们",
+    "summary": "公司与产品理念"
+  },
+  "company-about-appearance": {
+    "title": "碳圈外观及定制",
+    "summary": "UD 涂层、免漆表面、激光标识、定制交货时间与刹车边耐热性"
+  },
+  "company-about-factory": {
+    "title": "工厂",
+    "summary": "碳圈工厂、生产规模与车间流程"
+  },
+  "company-about-hole-patterns": {
+    "title": "定制碳圈孔位与打孔角度",
+    "summary": "轮圈打孔布局与辐条孔定制"
+  },
+  "company-certificates": {
+    "title": "资质证书",
+    "summary": "公司资质证书"
+  }
+}

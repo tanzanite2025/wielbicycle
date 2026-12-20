@@ -87,7 +87,7 @@
                     {{ field }}
                   </span>
                 </div>
-                <span v-else class="text-[14px] text-muted-foreground">HS / CN / 原产国 / 英文品名</span>
+                <span v-else class="text-[14px] text-muted-foreground">{{ t('customsProductCoverage.productSearchHint') }}</span>
               </td>
               <td class="px-3 py-3 text-right">
                 <Button variant="outline" size="sm" @click="emit('edit-product', product)">
@@ -119,6 +119,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { missingCustomsFields, type CustomsProductFilters } from '@/modules/customs/customsClassificationTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   productRows?: Record<string, any>[]

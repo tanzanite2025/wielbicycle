@@ -30,6 +30,10 @@ func (h *MediaHandler) UploadRefundCancellationPolicyImage(c *gin.Context) {
 	h.uploadMediaAssetUsingAuthorizedWorkflow(c, string(upload.SpecRefundCancellationImage), true)
 }
 
+func (h *MediaHandler) UploadShippingSupportContentImage(c *gin.Context) {
+	h.uploadMediaAssetUsingAuthorizedWorkflow(c, string(upload.SpecMediaLibraryImage), true)
+}
+
 func (h *MediaHandler) uploadAsset(c *gin.Context, forcedPurpose string, trustedOrigin ...media.MediaAssetUploadOrigin) {
 	h.uploadMediaAssetUsingAuthorizedWorkflow(c, forcedPurpose, false, trustedOrigin...)
 }

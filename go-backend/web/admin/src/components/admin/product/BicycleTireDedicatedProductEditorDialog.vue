@@ -112,7 +112,7 @@
               <ProductVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
-                :shipping-templates="shippingTemplates"
+
                 :supplier-cost-visible="supplierCostVisible"
                 :supplier-cost-can-edit="supplierCostCanEdit"
                 :supplier-cost-loading="supplierCostLoading"
@@ -150,13 +150,13 @@
           />
 
           <ProductPublishingSection
+            :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
             id-prefix="bicycle-tire"
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
             description="控制外胎商品的公开状态、售后资料和前台精选展示。"
-            notice="销售 SKU 的重量和线路计费模板在上方维护。"
             @product-information-template-select="(...args) => emit('product-information-template-select', ...args)"
           />
         </div>

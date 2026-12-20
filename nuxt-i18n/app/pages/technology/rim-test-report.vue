@@ -11,6 +11,13 @@ import SupportRimTestReportSection from '~/components/SupportRimTestReportSectio
 import { usePageMessages } from '~/composables/usePageMessages'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "rim-test-report",
+    "description": "Rim testing documents and compliance references.",
+    "icon": "lucide:file-check-2",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'supportTestReport.tabs.rim.label',
   footerLabelFallback: 'Rim Test',

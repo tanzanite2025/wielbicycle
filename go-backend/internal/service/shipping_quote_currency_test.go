@@ -18,7 +18,7 @@ func TestQuoteCartUsesConvertedCatalogPriceForFreeShippingThreshold(t *testing.T
 	require.NoError(t, db.AutoMigrate(&currency.ExchangeRate{}))
 	require.NoError(t, db.Create(&currency.ExchangeRate{BaseCurrency: "USD", QuoteCurrency: "EUR", RateDecimal: "0.9", Source: "test", FetchedAt: time.Now().UTC()}).Error)
 	shippingService.ConfigureExchangeRateService(serviceExchangeRateForTest(db))
-	template := shippingdomain.ShippingTemplate{Name: "EUR threshold", Type: "quantity", Currency: "EUR", Enabled: true, FreeShipping: true, FreeThresholdMinor: 4700, DefaultFeeMinor: 1000}
+	template := shippingdomain.ShippingTemplate{CountryCodes: `["US","DE"]`, Name: "EUR threshold", Type: "quantity", Currency: "EUR", Enabled: true, FreeShipping: true, FreeThresholdMinor: 4700, DefaultFeeMinor: 1000}
 	require.NoError(t, shippingService.CreateTemplate(&template))
 	item, variant := seedQuoteProduct(t, db, 50, 800, template.ID)
 	quote, err := shippingService.QuoteCart(ShippingQuoteInput{Country: "US", Currency: "EUR", Items: []ShippingQuoteItemInput{{ProductID: item.ID, VariantID: &variant.ID, Quantity: 1}}})
@@ -30,7 +30,7 @@ func TestQuoteCartUsesConvertedCatalogPriceForFreeShippingThreshold(t *testing.T
 
 func TestQuoteCartRejectsMissingExchangeRateForCatalogPrice(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	template := shippingdomain.ShippingTemplate{Name: "EUR billing", Type: "quantity", Currency: "EUR", Enabled: true, DefaultFeeMinor: 1000}
+	template := shippingdomain.ShippingTemplate{CountryCodes: `["US","DE"]`, Name: "EUR billing", Type: "quantity", Currency: "EUR", Enabled: true, DefaultFeeMinor: 1000}
 	require.NoError(t, shippingService.CreateTemplate(&template))
 	item, variant := seedQuoteProduct(t, db, 50, 800, template.ID)
 	quote, err := shippingService.QuoteCart(ShippingQuoteInput{Country: "US", Currency: "EUR", Items: []ShippingQuoteItemInput{{ProductID: item.ID, VariantID: &variant.ID, Quantity: 1}}})
@@ -53,6 +53,7 @@ func TestQuoteResolvedItemsConvertsTemplateCurrencyToQuoteCurrency(t *testing.T)
 	shippingService.ConfigureExchangeRateService(exchangeRates)
 
 	template := shippingdomain.ShippingTemplate{
+		CountryCodes:    `["US","DE"]`,
 		Name:            "USD source template",
 		Type:            "weight",
 		Currency:        "USD",
@@ -65,11 +66,11 @@ func TestQuoteResolvedItemsConvertsTemplateCurrencyToQuoteCurrency(t *testing.T)
 		Country:  "DE",
 		Currency: "EUR",
 		Items: []ShippingQuoteItemInput{{
-			ProductID:           1,
-			ShippingTemplateIDs: []uint{template.ID},
-			Quantity:            1,
-			UnitPriceMinor:      5000,
-			WeightGrams:         1000,
+			ProductID:          1,
+			ShippingTemplateID: template.ID,
+			Quantity:           1,
+			UnitPriceMinor:     5000,
+			WeightGrams:        1000,
 		}},
 	})
 
@@ -94,10 +95,11 @@ func TestQuoteResolvedItemsConvertsPriceRuleThresholdFromQuoteCurrency(t *testin
 	shippingService.ConfigureExchangeRateService(serviceExchangeRateForTest(db))
 
 	template := shippingdomain.ShippingTemplate{
-		Name:     "USD price template",
-		Type:     "price",
-		Currency: "USD",
-		Enabled:  true,
+		CountryCodes: `["US","DE"]`,
+		Name:         "USD price template",
+		Type:         "price",
+		Currency:     "USD",
+		Enabled:      true,
 		Rules: []shippingdomain.ShippingRule{{
 			Region: "DE", Currency: "USD", MinValueMinor: 10000, MaxValueMinor: 20000, FeeMinor: 2000,
 		}},
@@ -108,11 +110,11 @@ func TestQuoteResolvedItemsConvertsPriceRuleThresholdFromQuoteCurrency(t *testin
 		Country:  "DE",
 		Currency: "EUR",
 		Items: []ShippingQuoteItemInput{{
-			ProductID:           1,
-			ShippingTemplateIDs: []uint{template.ID},
-			Quantity:            1,
-			UnitPriceMinor:      9000,
-			WeightGrams:         1000,
+			ProductID:          1,
+			ShippingTemplateID: template.ID,
+			Quantity:           1,
+			UnitPriceMinor:     9000,
+			WeightGrams:        1000,
 		}},
 	})
 
@@ -134,6 +136,7 @@ func TestQuoteResolvedItemsConvertsFreeShippingThresholdFromQuoteCurrency(t *tes
 	shippingService.ConfigureExchangeRateService(serviceExchangeRateForTest(db))
 
 	template := shippingdomain.ShippingTemplate{
+		CountryCodes:       `["US","DE"]`,
 		Name:               "USD free-shipping threshold",
 		Type:               "weight",
 		Currency:           "USD",
@@ -148,11 +151,11 @@ func TestQuoteResolvedItemsConvertsFreeShippingThresholdFromQuoteCurrency(t *tes
 		Country:  "DE",
 		Currency: "EUR",
 		Items: []ShippingQuoteItemInput{{
-			ProductID:           1,
-			ShippingTemplateIDs: []uint{template.ID},
-			Quantity:            1,
-			UnitPriceMinor:      9000,
-			WeightGrams:         1000,
+			ProductID:          1,
+			ShippingTemplateID: template.ID,
+			Quantity:           1,
+			UnitPriceMinor:     9000,
+			WeightGrams:        1000,
 		}},
 	})
 
@@ -175,6 +178,7 @@ func TestQuoteResolvedItemsConvertsCarrierSurchargeToQuoteCurrency(t *testing.T)
 	shippingService.ConfigureExchangeRateService(serviceExchangeRateForTest(db))
 
 	template := shippingdomain.ShippingTemplate{
+		CountryCodes:    `["US","DE"]`,
 		Name:            "USD carrier template",
 		Type:            "weight",
 		Currency:        "USD",
@@ -183,7 +187,7 @@ func TestQuoteResolvedItemsConvertsCarrierSurchargeToQuoteCurrency(t *testing.T)
 	}
 	require.NoError(t, shippingService.CreateTemplate(&template))
 	carrier := seedQuoteCarrier(t, db, "Test Carrier", "test-carrier")
-	service := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
+	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
 		ServiceCode:          "test-service",
 		ServiceName:          "Test Service",
 		Countries:            `["DE"]`,
@@ -195,18 +199,18 @@ func TestQuoteResolvedItemsConvertsCarrierSurchargeToQuoteCurrency(t *testing.T)
 		Country:  "DE",
 		Currency: "EUR",
 		Items: []ShippingQuoteItemInput{{
-			ProductID:           1,
-			ShippingTemplateIDs: []uint{template.ID},
-			Quantity:            1,
-			UnitPriceMinor:      5000,
-			WeightGrams:         1000,
+			ProductID:          1,
+			ShippingTemplateID: template.ID,
+			Quantity:           1,
+			UnitPriceMinor:     5000,
+			WeightGrams:        1000,
 		}},
 	})
 
 	require.NoError(t, err)
 	require.NotNil(t, quote)
 	leg := requireSelectedQuoteLeg(t, quote)
-	assert.Equal(t, service.ID, leg.CarrierServiceID)
+	assert.Equal(t, template.ID, leg.TemplateID)
 	assert.Equal(t, "EUR", leg.Currency)
 	assert.Equal(t, "10.80", leg.ShippingFeeDecimal)
 }

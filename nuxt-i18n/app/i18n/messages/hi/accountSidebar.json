@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "दुकान पर जाओ",
     "refresh": "ताज़ा करें",
-    "retry": "पुनः प्रयास करें"
+    "retry": "पुनः प्रयास करें",
+    "chooseAvatar": "अवतार बदलें"
   },
   "loginPrompt": {
     "featuresLabel": "खाता सुविधाएँ"
@@ -54,7 +55,11 @@
     "cart": "गाड़ी"
   },
   "tabs": {
-    "ariaLabel": "खाता अनुभाग"
+    "ariaLabel": "खाता अनुभाग",
+    "cart": "कार्ट",
+    "points": "अंक",
+    "orders": "ऑर्डर",
+    "wishlist": "इच्छा सूची"
   },
   "memberTitle": "मेरा खाता",
   "wishlist": {

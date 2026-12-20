@@ -2,17 +2,17 @@
   <div class="flex h-full min-h-0 flex-col gap-3 overflow-hidden">
     <AdminPageHeader
       class="shrink-0"
-      title="拒付处理"
-      description="管理 Stripe / PayPal 拒付、证据预览、提交期限和商业发票。"
+      :title="t('riskDisputesPage.title')"
+      :description="t('riskDisputesPage.description')"
     >
       <template #actions>
         <Button variant="outline" size="sm" class="rounded-full font-black uppercase tracking-wider" @click="paypalInvoicePreviewOpen = true">
           <FileText class="size-3.5" />
-          发票样式
+          {{ t('riskDisputesPage.invoicePreview') }}
         </Button>
         <Button variant="outline" size="sm" class="rounded-full font-black uppercase tracking-wider" :disabled="loading" @click="fetchDisputes">
           <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
-          刷新
+          {{ t('common.refresh') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -23,27 +23,27 @@
     <AdminFilterPanel class="shrink-0">
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[180px_220px_1fr_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('riskDisputesPage.filters.provider') }}</span>
           <select v-model="disputeProvider" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="stripe">Stripe</option>
             <option value="paypal">PayPal</option>
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('riskDisputesPage.filters.status') }}</span>
           <select v-model="filters.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
-            <option value="">全部</option>
-            <option v-for="status in disputeStatusOptions" :key="status" :value="status">{{ status }}</option>
+            <option value="">{{ t('riskDisputesPage.filters.allStatuses') }}</option>
+            <option v-for="status in disputeStatusOptions" :key="status" :value="status">{{ disputeStatusName(status) }}</option>
           </select>
         </label>
         <div class="hidden md:block" />
         <div class="flex items-end gap-2">
           <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" :disabled="loading">
             <Search class="size-3.5" />
-            查询
+            {{ t('riskDisputesPage.filters.query') }}
           </Button>
           <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
-            重置
+            {{ t('riskDisputesPage.filters.reset') }}
           </Button>
         </div>
       </form>
@@ -54,14 +54,14 @@
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>ID</TableHead>
-              <TableHead>{{ disputeProviderLabel }} Dispute</TableHead>
-              <TableHead>状态</TableHead>
-              <TableHead>金额</TableHead>
-              <TableHead>原因</TableHead>
-              <TableHead>订单</TableHead>
-              <TableHead>{{ disputeProvider === 'paypal' ? '证据提交' : '证据截止' }}</TableHead>
-              <TableHead>更新时间</TableHead>
+              <TableHead>{{ t('riskDisputesPage.table.id') }}</TableHead>
+              <TableHead>{{ t('riskDisputesPage.table.disputeReference', { provider: disputeProviderLabel }) }}</TableHead>
+              <TableHead>{{ t('riskDisputesPage.table.status') }}</TableHead>
+              <TableHead>{{ t('riskDisputesPage.table.amount') }}</TableHead>
+              <TableHead>{{ t('riskDisputesPage.table.reason') }}</TableHead>
+              <TableHead>{{ t('riskDisputesPage.table.order') }}</TableHead>
+              <TableHead>{{ t(disputeProvider === 'paypal' ? 'riskDisputesPage.table.evidenceSubmitted' : 'riskDisputesPage.table.evidenceDue') }}</TableHead>
+              <TableHead>{{ t('riskDisputesPage.table.updatedAt') }}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -75,16 +75,16 @@
               <TableCell class="font-mono text-[14px]">#{{ dispute.id }}</TableCell>
               <TableCell class="max-w-[220px] truncate font-mono text-[14px]">{{ disputeReference(dispute) }}</TableCell>
               <TableCell><RiskStrategyStatusPill :status="dispute.status" /></TableCell>
-              <TableCell class="font-mono text-[14px]">{{ formatMinorMoney(dispute.amount_minor, dispute.currency) }}</TableCell>
+              <TableCell class="font-mono text-[14px]">{{ formatMinorMoney(dispute.amount_minor, dispute.currency, locale) }}</TableCell>
               <TableCell class="text-[14px]">{{ dispute.reason || '-' }}</TableCell>
               <TableCell class="font-mono text-[14px]">{{ dispute.order_id ? `#${dispute.order_id}` : '-' }}</TableCell>
               <TableCell class="text-[14px]" :class="isEvidenceSoon(dispute.evidence_due_at) ? 'font-semibold text-rose-600' : 'text-muted-foreground'">
-                {{ formatDate(disputeProvider === 'paypal' ? dispute.evidence_submitted_at : dispute.evidence_due_at) }}
+                {{ formatDate(disputeProvider === 'paypal' ? dispute.evidence_submitted_at : dispute.evidence_due_at, locale) }}
               </TableCell>
-              <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(dispute.updated_at) }}</TableCell>
+              <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(dispute.updated_at, locale) }}</TableCell>
             </TableRow>
             <TableRow v-if="!loading && disputes.length === 0">
-              <TableCell colspan="8" class="h-24 text-center text-sm text-muted-foreground">暂无 {{ disputeProviderLabel }} 拒付记录</TableCell>
+              <TableCell colspan="8" class="h-24 text-center text-sm text-muted-foreground">{{ t('riskDisputesPage.table.noDisputes', { provider: disputeProviderLabel }) }}</TableCell>
             </TableRow>
           </TableBody>
         </Table>
@@ -96,7 +96,7 @@
       <aside class="min-h-0 overflow-auto rounded-[24px] border border-dashed border-border/80 bg-card p-4">
         <div class="mb-4 flex items-start justify-between gap-3">
           <div>
-            <h2 class="text-sm font-black uppercase tracking-tight">拒付证据工作台</h2>
+            <h2 class="text-sm font-black uppercase tracking-tight">{{ t('riskDisputesPage.workbench.title') }}</h2>
             <p class="mt-1 text-[14px] text-muted-foreground">{{ disputeWorkbenchSubtitle }}</p>
           </div>
           <div v-if="selectedDispute" class="flex items-center gap-2">
@@ -108,7 +108,7 @@
               @click="openOrderEvidence"
             >
               <FileCheck2 class="size-3.5" />
-              打开订单证据包
+              {{ t('riskDisputesPage.workbench.openOrderEvidence') }}
             </Button>
             <Button v-if="disputeProvider === 'paypal'" variant="outline" size="sm" class="rounded-full text-[14px] font-black" @click="openPayPalInvoicePDF">
               <FileText class="size-3.5" />
@@ -116,6 +116,7 @@
             </Button>
             <Button variant="outline" size="sm" class="rounded-full text-[14px] font-black" :disabled="evidenceLoading" @click="fetchDisputeEvidence">
               <RefreshCw :class="['size-3.5', { 'animate-spin': evidenceLoading }]" />
+              <span class="sr-only">{{ t('riskDisputesPage.workbench.refreshEvidence') }}</span>
             </Button>
           </div>
         </div>
@@ -123,25 +124,25 @@
         <div v-if="selectedDispute" class="space-y-4">
           <dl class="grid grid-cols-2 gap-2 text-[14px]">
             <div class="rounded-xl bg-muted/40 p-3">
-              <dt class="font-black uppercase text-muted-foreground">Dispute</dt>
+              <dt class="font-black uppercase text-muted-foreground">{{ t('riskDisputesPage.workbench.dispute') }}</dt>
               <dd class="mt-1 break-all font-mono">{{ disputeReference(selectedDispute) }}</dd>
             </div>
             <div class="rounded-xl bg-muted/40 p-3">
-              <dt class="font-black uppercase text-muted-foreground">Status</dt>
+              <dt class="font-black uppercase text-muted-foreground">{{ t('riskDisputesPage.workbench.status') }}</dt>
               <dd class="mt-1"><RiskStrategyStatusPill :status="selectedDispute.status" /></dd>
             </div>
             <div class="rounded-xl bg-muted/40 p-3">
-              <dt class="font-black uppercase text-muted-foreground">Evidence Due</dt>
-              <dd class="mt-1">{{ formatDate(selectedDispute.evidence_due_at) }}</dd>
+              <dt class="font-black uppercase text-muted-foreground">{{ t('riskDisputesPage.workbench.evidenceDue') }}</dt>
+              <dd class="mt-1">{{ formatDate(selectedDispute.evidence_due_at, locale) }}</dd>
             </div>
             <div class="rounded-xl bg-muted/40 p-3">
-              <dt class="font-black uppercase text-muted-foreground">Submitted</dt>
-              <dd class="mt-1">{{ formatDate(selectedDispute.evidence_submitted_at) }}</dd>
+              <dt class="font-black uppercase text-muted-foreground">{{ t('riskDisputesPage.workbench.submitted') }}</dt>
+              <dd class="mt-1">{{ formatDate(selectedDispute.evidence_submitted_at, locale) }}</dd>
             </div>
           </dl>
 
           <div v-if="evidenceLoading" class="rounded-2xl border border-dashed border-border/80 p-6 text-center text-sm text-muted-foreground">
-            正在生成证据包...
+            {{ t('riskDisputesPage.workbench.loadingEvidence') }}
           </div>
 
           <div v-else-if="disputeEvidence" class="space-y-4">
@@ -154,21 +155,21 @@
             <section class="rounded-2xl border border-dashed border-border/80 p-3">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="text-[14px] font-black uppercase tracking-widest">拒付证据链（人工复核清单）</h3>
-                  <p class="mt-1 text-[14px] text-muted-foreground">这里只展示当前材料和待补充提示，不代表系统能判断照片、张力表或事实真伪。</p>
+                  <h3 class="text-[14px] font-black uppercase tracking-widest">{{ t('riskDisputesPage.checklist.title') }}</h3>
+                  <p class="mt-1 text-[14px] text-muted-foreground">{{ t('riskDisputesPage.checklist.description') }}</p>
                 </div>
                 <span class="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[14px] font-black">
-                  {{ disputeEvidence.evidence_checklist?.ready_count || 0 }}/{{ disputeEvidence.evidence_checklist?.total_count || 0 }} 已核验
+                  {{ t('riskDisputesPage.checklist.verifiedCount', { ready: disputeEvidence.evidence_checklist?.ready_count || 0, total: disputeEvidence.evidence_checklist?.total_count || 0 }) }}
                 </span>
               </div>
               <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] text-muted-foreground">
-                <span>需人工：{{ disputeEvidence.evidence_checklist?.manual_required_count || 0 }}</span>
-                <span>缺失：{{ disputeEvidence.evidence_checklist?.missing_count || 0 }}</span>
-                <span>尚未接入：{{ disputeEvidence.evidence_checklist?.unavailable_count || 0 }}</span>
+                <span>{{ t('riskDisputesPage.checklist.manualRequired') }} {{ disputeEvidence.evidence_checklist?.manual_required_count || 0 }}</span>
+                <span>{{ t('riskDisputesPage.checklist.missing') }} {{ disputeEvidence.evidence_checklist?.missing_count || 0 }}</span>
+                <span>{{ t('riskDisputesPage.checklist.unavailable') }} {{ disputeEvidence.evidence_checklist?.unavailable_count || 0 }}</span>
                 <span v-if="disputeEvidence.evidence_checklist?.complete" class="font-black text-emerald-700">
-                  {{ disputeEvidence.evidence_checklist?.total_count || 0 }} 项完整
+                  {{ t('riskDisputesPage.checklist.completeCount', { count: disputeEvidence.evidence_checklist?.total_count || 0 }) }}
                 </span>
-                <span v-else class="font-black text-amber-700">仍有待补充项</span>
+                <span v-else class="font-black text-amber-700">{{ t('riskDisputesPage.checklist.incomplete') }}</span>
               </div>
 
               <div class="mt-3 space-y-2">
@@ -182,7 +183,7 @@
                     <div class="min-w-0">
                       <div class="flex flex-wrap items-center gap-2">
                         <span class="text-[14px] font-black">{{ item.title }}</span>
-                        <span v-if="item.required" class="text-[14px] font-black uppercase tracking-widest opacity-70">必需</span>
+                        <span v-if="item.required" class="text-[14px] font-black uppercase tracking-widest opacity-70">{{ t('riskDisputesPage.checklist.required') }}</span>
                       </div>
                       <div class="mt-1 text-[14px] font-mono opacity-70">{{ item.provider_field || '-' }}</div>
                     </div>
@@ -192,11 +193,11 @@
                   </div>
                   <p class="mt-2 text-[14px] leading-5">{{ item.summary || '-' }}</p>
                   <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] opacity-75">
-                    <span>来源：{{ item.source || '-' }}</span>
-                    <span>时间：{{ formatDate(item.observed_at) }}</span>
+                    <span>{{ t('riskDisputesPage.checklist.source') }} {{ item.source || '-' }}</span>
+                    <span>{{ t('riskDisputesPage.checklist.time') }} {{ formatDate(item.observed_at, locale) }}</span>
                   </div>
                   <p v-if="item.missing_reason" class="mt-2 text-[14px] font-semibold leading-5 opacity-80">
-                    缺失说明：{{ item.missing_reason }}
+                    {{ t('riskDisputesPage.checklist.missingReason') }} {{ item.missing_reason }}
                   </p>
                 </div>
               </div>
@@ -207,10 +208,10 @@
                 :class="disputeEvidence.submission_check.ready ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-800' : 'border-rose-500/30 bg-rose-500/10 text-rose-800'"
               >
                 <div class="font-black">
-                  {{ disputeEvidence.submission_check.ready ? '渠道硬性提交条件已满足' : '当前不能提交：存在渠道硬性阻断' }}
+                  {{ t(disputeEvidence.submission_check.ready ? 'riskDisputesPage.checklist.submissionReady' : 'riskDisputesPage.checklist.submissionBlocked') }}
                 </div>
                 <p v-if="disputeEvidence.submission_check.ready" class="mt-1 leading-5">
-                  这不代表发卡行或支付渠道必然支持申诉结果；仍需确认下方人工补充项和证据文本。
+                  {{ t('riskDisputesPage.checklist.submissionReadyDescription') }}
                 </p>
                 <div v-else class="mt-1 space-y-1">
                   <p v-for="blocker in disputeEvidence.submission_check.blockers || []" :key="blocker">• {{ blocker }}</p>
@@ -219,7 +220,7 @@
                   <p v-for="warning in disputeEvidence.submission_check.warnings" :key="warning">• {{ warning }}</p>
                 </div>
                 <p v-if="disputeEvidence.submission_check.warnings?.length" class="mt-2 leading-5 opacity-80">
-                  尚未完整的非阻断项：{{ disputeEvidence.submission_check.warnings.length }} 项
+                  {{ t('riskDisputesPage.checklist.nonBlockingWarnings', { count: disputeEvidence.submission_check.warnings.length }) }}
                 </p>
               </div>
             </section>
@@ -235,87 +236,87 @@
             </section>
 
             <section class="rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground">Tracking Events</h3>
+              <h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('riskDisputesPage.trackingEvents') }}</h3>
               <div v-if="disputeEvidence.tracking_events?.length" class="max-h-44 space-y-2 overflow-auto pr-1">
                 <div v-for="event in disputeEvidence.tracking_events.slice(0, 12)" :key="event.id || `${event.event_time}-${event.status}`" class="rounded-lg bg-muted/35 p-2 text-[14px]">
-                  <div class="font-mono text-muted-foreground">{{ formatDate(event.event_time) }}</div>
+                  <div class="font-mono text-muted-foreground">{{ formatDate(event.event_time, locale) }}</div>
                   <div class="font-semibold">{{ event.status || '-' }}</div>
                   <div class="text-muted-foreground">{{ event.location || '-' }}</div>
                   <p class="mt-1 whitespace-pre-wrap">{{ event.description || '-' }}</p>
                 </div>
               </div>
-              <p v-else class="text-[14px] text-muted-foreground">暂无物流事件。</p>
+              <p v-else class="text-[14px] text-muted-foreground">{{ t('riskDisputesPage.noTrackingEvents') }}</p>
             </section>
 
             <section class="rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground">Customer Communication</h3>
+              <h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('riskDisputesPage.customerCommunication') }}</h3>
               <label v-if="disputeProvider === 'stripe'" class="mb-2 flex items-center gap-2 text-[14px] font-bold text-muted-foreground">
                 <input v-model="evidenceForm.include_customer_communication" type="checkbox" class="size-4 accent-primary" />
-                将沟通摘要放入 Uncategorized Text
+                {{ t('riskDisputesPage.includeCommunication') }}
               </label>
               <div v-if="disputeEvidence.communications?.length" class="max-h-44 space-y-2 overflow-auto pr-1">
                 <div v-for="message in disputeEvidence.communications.slice(0, 16)" :key="message.id" class="rounded-lg bg-muted/35 p-2 text-[14px]">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-semibold">{{ message.sender }}</span>
-                    <span class="font-mono text-muted-foreground">{{ formatDate(message.created_at) }}</span>
+                    <span class="font-mono text-muted-foreground">{{ formatDate(message.created_at, locale) }}</span>
                   </div>
                   <p class="mt-1 whitespace-pre-wrap">{{ message.content }}</p>
                 </div>
               </div>
-              <p v-else class="text-[14px] text-muted-foreground">没有找到可关联的客服沟通。</p>
+              <p v-else class="text-[14px] text-muted-foreground">{{ t('riskDisputesPage.noCustomerCommunication') }}</p>
             </section>
 
             <section v-if="disputeProvider === 'stripe'" class="space-y-3 rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Stripe File IDs</h3>
-              <p class="text-[14px] leading-5 text-muted-foreground">这些是 Stripe 外部文件引用，不是系统自动生成的凭证。请先打开订单证据包检查和修正材料，再填写最终 File ID。</p>
+              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('riskDisputesPage.stripeFiles.title') }}</h3>
+              <p class="text-[14px] leading-5 text-muted-foreground">{{ t('riskDisputesPage.stripeFiles.description') }}</p>
               <label class="grid gap-1">
-                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">履约 / POD</span>
-                <Input v-model="evidenceForm.shipping_documentation_file_id" placeholder="Shipping documentation File ID (file_...)" />
+                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('riskDisputesPage.stripeFiles.shippingDocumentation') }}</span>
+                <Input v-model="evidenceForm.shipping_documentation_file_id" :placeholder="t('riskDisputesPage.stripeFiles.fileIdPlaceholder', { type: t('riskDisputesPage.stripeFiles.shippingDocumentation') })" />
               </label>
               <label class="grid gap-1">
-                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">客服沟通</span>
-                <Input v-model="evidenceForm.customer_communication_file_id" placeholder="Customer communication File ID (file_...)" />
+                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('riskDisputesPage.stripeFiles.customerCommunication') }}</span>
+                <Input v-model="evidenceForm.customer_communication_file_id" :placeholder="t('riskDisputesPage.stripeFiles.fileIdPlaceholder', { type: t('riskDisputesPage.stripeFiles.customerCommunication') })" />
               </label>
               <label class="grid gap-1">
-                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">订单收据</span>
-                <Input v-model="evidenceForm.receipt_file_id" placeholder="Receipt File ID (file_...)" />
+                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('riskDisputesPage.stripeFiles.receipt') }}</span>
+                <Input v-model="evidenceForm.receipt_file_id" :placeholder="t('riskDisputesPage.stripeFiles.fileIdPlaceholder', { type: t('riskDisputesPage.stripeFiles.receipt') })" />
               </label>
               <label class="grid gap-1">
-                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">其他说明文件</span>
-                <Input v-model="evidenceForm.uncategorized_file_id" placeholder="Uncategorized File ID (file_...)" />
+                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('riskDisputesPage.stripeFiles.otherFiles') }}</span>
+                <Input v-model="evidenceForm.uncategorized_file_id" :placeholder="t('riskDisputesPage.stripeFiles.fileIdPlaceholder', { type: t('riskDisputesPage.stripeFiles.otherFiles') })" />
               </label>
-              <Textarea v-model="evidenceForm.additional_statement" rows="4" placeholder="人工补充说明，可选" />
+              <Textarea v-model="evidenceForm.additional_statement" rows="4" :placeholder="t('riskDisputesPage.additionalStatementPlaceholder')" />
               <label class="flex items-start gap-2 text-[14px] font-bold text-muted-foreground">
                 <input v-model="evidenceForm.confirm" type="checkbox" class="mt-0.5 size-4 accent-primary" />
-                我已打开并检查当前订单证据包、缺失说明、证据文本和附件，确认提交给 Stripe。
+                {{ t('riskDisputesPage.stripeFiles.confirmSubmission') }}
               </label>
               <Button class="w-full rounded-full font-black uppercase tracking-wider" :disabled="!disputeEvidence.submission_check?.ready || !evidenceForm.confirm || evidenceSubmitting" @click="submitEvidence">
                 <Send class="size-4" />
-                提交证据到 Stripe
+                {{ t('riskDisputesPage.stripeFiles.submit') }}
               </Button>
             </section>
 
             <section v-else class="space-y-3 rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">PayPal 手动提交</h3>
-              <p class="text-[14px] leading-5 text-muted-foreground">拒付发生时不会自动提交，也不会锁定证据包。提交前可反复打开订单证据包，核对、补录、修改或移除错误的物流、照片、POD、沟通记录和其他人工材料；系统只保存和组装你最终确认的内容。</p>
-              <Textarea v-model="evidenceForm.additional_statement" rows="4" placeholder="人工补充说明，可选" />
+              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('riskDisputesPage.paypalManual.title') }}</h3>
+              <p class="text-[14px] leading-5 text-muted-foreground">{{ t('riskDisputesPage.paypalManual.description') }}</p>
+              <Textarea v-model="evidenceForm.additional_statement" rows="4" :placeholder="t('riskDisputesPage.additionalStatementPlaceholder')" />
               <label class="flex items-start gap-2 text-[14px] font-bold text-muted-foreground">
                 <input v-model="evidenceForm.confirm" type="checkbox" class="mt-0.5 size-4 accent-primary" />
-                我已检查当前订单证据包和 PayPal 证据说明，确认提交。
+                {{ t('riskDisputesPage.paypalManual.confirmSubmission') }}
               </label>
               <Button class="w-full rounded-full font-black uppercase tracking-wider" :disabled="!disputeEvidence.submission_check?.ready || !evidenceForm.confirm || evidenceSubmitting" @click="submitEvidence">
                 <Send class="size-4" />
-                手动提交证据到 PayPal
+                {{ t('riskDisputesPage.paypalManual.submit') }}
               </Button>
               <Button variant="outline" class="w-full rounded-full font-black uppercase tracking-wider" @click="openPayPalInvoicePDF">
                 <FileText class="size-4" />
-                打开 PDF 预览
+                {{ t('riskDisputesPage.paypalManual.openInvoicePreview') }}
               </Button>
             </section>
           </div>
         </div>
         <div v-else class="rounded-2xl border border-dashed border-border/80 p-6 text-center text-sm text-muted-foreground">
-          选择左侧拒付记录后查看证据包。
+          {{ t('riskDisputesPage.workbench.selectDisputeHint') }}
         </div>
       </aside>
     </section>
@@ -342,6 +343,9 @@ import { paymentRiskApi as riskStrategyApi } from '@/api/paymentRisk'
 import { getPaymentChannelLabel } from '@/lib/paymentChannels'
 import { applyPaged, formatDate, isEvidenceSoon, type RiskStrategyPagination } from '@/lib/riskStrategyViewUtils'
 import { formatMinorMoney } from '@/lib/dashboardPresentation'
+import { useAdminI18n } from '@/i18n'
+
+const { locale, t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   defaultDisputeProvider?: string
@@ -377,10 +381,10 @@ const evidenceForm = reactive({
 const disputeProviderLabel = computed(() => getPaymentChannelLabel(disputeProvider.value, 'Stripe'))
 const disputeWorkbenchSubtitle = computed(() => (
   disputeProvider.value === 'paypal'
-    ? '拒付只进入人工复核；提交前可打开订单证据包修改材料。'
-    : '先预览证据，再人工确认提交到 Stripe。'
+    ? t('riskDisputesPage.workbench.paypalSubtitle')
+    : t('riskDisputesPage.workbench.stripeSubtitle')
 ))
-const disputeEvidencePreviewTitle = computed(() => disputeProvider.value === 'paypal' ? 'PayPal Evidence Preview' : 'Stripe Evidence Preview')
+const disputeEvidencePreviewTitle = computed(() => t(disputeProvider.value === 'paypal' ? 'riskDisputesPage.preview.paypalTitle' : 'riskDisputesPage.preview.stripeTitle'))
 const disputeStatusOptions = computed(() => (
   disputeProvider.value === 'paypal'
     ? ['WAITING_FOR_SELLER_RESPONSE', 'OPEN', 'UNDER_REVIEW', 'WAITING_FOR_BUYER_RESPONSE', 'RESOLVED']
@@ -399,48 +403,50 @@ const resolvedDisputes = computed(() => {
   return disputes.value.filter((item) => resolvedStatuses.includes(item.status)).length
 })
 const statItems = computed(() => [
-  { key: 'disputes', label: `${disputeProviderLabel.value} 拒付`, value: pagination.total || disputes.value.length, icon: ShieldAlert, tone: 'gray' },
-  { key: 'urgent_disputes', label: '需立即响应', value: urgentDisputes.value, icon: AlertTriangle, tone: urgentDisputes.value ? 'coral' : 'green' },
-  { key: 'resolved_disputes', label: '已结束', value: resolvedDisputes.value, icon: CheckCircle2, tone: resolvedDisputes.value ? 'green' : 'gray' },
-  { key: 'provider', label: '当前渠道', value: disputeProviderLabel.value, icon: CreditCard, tone: 'gray' },
+  { key: 'disputes', label: t('riskDisputesPage.stats.disputes', { provider: disputeProviderLabel.value }), value: pagination.total || disputes.value.length, icon: ShieldAlert, tone: 'gray' },
+  { key: 'urgent_disputes', label: t('riskDisputesPage.stats.urgent'), value: urgentDisputes.value, icon: AlertTriangle, tone: urgentDisputes.value ? 'coral' : 'green' },
+  { key: 'resolved_disputes', label: t('riskDisputesPage.stats.resolved'), value: resolvedDisputes.value, icon: CheckCircle2, tone: resolvedDisputes.value ? 'green' : 'gray' },
+  { key: 'provider', label: t('riskDisputesPage.stats.provider'), value: disputeProviderLabel.value, icon: CreditCard, tone: 'gray' },
 ])
 const evidenceFields = computed(() => {
   const evidence = disputeEvidence.value?.evidence || {}
   if (disputeProvider.value === 'paypal') {
     return [
-      { key: 'customer_name', label: 'Customer Name', value: evidence.customer_name },
-      { key: 'customer_email_address', label: 'Customer Email', value: evidence.customer_email_address },
-      { key: 'shipping_address', label: 'Shipping Address', value: evidence.shipping_address },
-      { key: 'product_description', label: 'Product Description', value: evidence.product_description },
-      { key: 'shipping_carrier', label: 'Shipping Carrier', value: evidence.shipping_carrier },
-      { key: 'shipping_date', label: 'Shipping Date', value: evidence.shipping_date },
-      { key: 'shipping_tracking_number', label: 'Tracking Number', value: evidence.shipping_tracking_number },
-      { key: 'delivered_at', label: 'Delivered At', value: evidence.delivered_at },
-      { key: 'invoice_summary', label: 'Invoice Summary', value: evidence.invoice_summary },
-      { key: 'proof_of_delivery_summary', label: 'Proof Of Delivery', value: evidence.proof_of_delivery_summary },
-      { key: 'communication_summary', label: 'Communication Summary', value: evidence.communication_summary },
-      { key: 'notes', label: 'Notes', value: evidence.notes },
+      { key: 'customer_name', label: t('riskDisputesPage.preview.fields.customerName'), value: evidence.customer_name },
+      { key: 'customer_email_address', label: t('riskDisputesPage.preview.fields.customerEmail'), value: evidence.customer_email_address },
+      { key: 'shipping_address', label: t('riskDisputesPage.preview.fields.shippingAddress'), value: evidence.shipping_address },
+      { key: 'product_description', label: t('riskDisputesPage.preview.fields.productDescription'), value: evidence.product_description },
+      { key: 'shipping_carrier', label: t('riskDisputesPage.preview.fields.shippingCarrier'), value: evidence.shipping_carrier },
+      { key: 'shipping_date', label: t('riskDisputesPage.preview.fields.shippingDate'), value: evidence.shipping_date },
+      { key: 'shipping_tracking_number', label: t('riskDisputesPage.preview.fields.trackingNumber'), value: evidence.shipping_tracking_number },
+      { key: 'delivered_at', label: t('riskDisputesPage.preview.fields.deliveredAt'), value: evidence.delivered_at },
+      { key: 'invoice_summary', label: t('riskDisputesPage.preview.fields.invoiceSummary'), value: evidence.invoice_summary },
+      { key: 'proof_of_delivery_summary', label: t('riskDisputesPage.preview.fields.proofOfDelivery'), value: evidence.proof_of_delivery_summary },
+      { key: 'communication_summary', label: t('riskDisputesPage.preview.fields.communicationSummary'), value: evidence.communication_summary },
+      { key: 'notes', label: t('riskDisputesPage.preview.fields.notes'), value: evidence.notes },
     ]
   }
   return [
-    { key: 'customer_name', label: 'Customer Name', value: evidence.customer_name },
-    { key: 'customer_email_address', label: 'Customer Email', value: evidence.customer_email_address },
-    { key: 'billing_address', label: 'Billing Address', value: evidence.billing_address },
-    { key: 'shipping_address', label: 'Shipping Address', value: evidence.shipping_address },
-    { key: 'product_description', label: 'Product Description', value: evidence.product_description },
-    { key: 'shipping_carrier', label: 'Shipping Carrier', value: evidence.shipping_carrier },
-    { key: 'shipping_date', label: 'Shipping Date', value: evidence.shipping_date },
-    { key: 'shipping_tracking_number', label: 'Tracking Number', value: evidence.shipping_tracking_number },
-    { key: 'uncategorized_text', label: 'Uncategorized Text', value: evidence.uncategorized_text },
+    { key: 'customer_name', label: t('riskDisputesPage.preview.fields.customerName'), value: evidence.customer_name },
+    { key: 'customer_email_address', label: t('riskDisputesPage.preview.fields.customerEmail'), value: evidence.customer_email_address },
+    { key: 'billing_address', label: t('riskDisputesPage.preview.fields.billingAddress'), value: evidence.billing_address },
+    { key: 'shipping_address', label: t('riskDisputesPage.preview.fields.shippingAddress'), value: evidence.shipping_address },
+    { key: 'product_description', label: t('riskDisputesPage.preview.fields.productDescription'), value: evidence.product_description },
+    { key: 'shipping_carrier', label: t('riskDisputesPage.preview.fields.shippingCarrier'), value: evidence.shipping_carrier },
+    { key: 'shipping_date', label: t('riskDisputesPage.preview.fields.shippingDate'), value: evidence.shipping_date },
+    { key: 'shipping_tracking_number', label: t('riskDisputesPage.preview.fields.trackingNumber'), value: evidence.shipping_tracking_number },
+    { key: 'uncategorized_text', label: t('riskDisputesPage.preview.fields.uncategorizedText'), value: evidence.uncategorized_text },
   ]
 })
 
-const evidenceStatusLabel = (status?: string): string => ({
-  ready: '已核验',
-  missing: '缺失',
-  manual_required: '需人工补充',
-  unavailable: '尚未接入',
-}[status || ''] || status || '未知')
+const evidenceStatusLabel = (status?: string): string => {
+  const normalizedStatus = String(status || '').toLowerCase()
+  return t(`riskDisputesPage.evidenceStatus.${normalizedStatus}`, {}, status || t('common.unknown'))
+}
+
+const disputeStatusName = (status: string): string => (
+  t(`riskDisputesPage.statuses.${String(status).toLowerCase()}`, {}, status)
+)
 
 const evidenceStatusClass = (status?: string): string => ({
   ready: 'border-emerald-500/25 bg-emerald-500/5 text-emerald-900',
@@ -531,7 +537,7 @@ const fetchDisputeEvidence = async (): Promise<void> => {
 const openOrderEvidence = async (): Promise<void> => {
   const orderID = selectedDispute.value?.order_id
   if (!orderID || !selectedDispute.value) {
-    toast.error('该拒付尚未关联订单，无法打开订单证据包')
+    toast.error(t('riskDisputesPage.messages.orderNotLinked'))
     return
   }
   await router.push({
@@ -565,7 +571,7 @@ const submitEvidence = async (): Promise<void> => {
         confirm: evidenceForm.confirm,
         additional_statement: evidenceForm.additional_statement.trim(),
       })
-      toast.success('PayPal 拒付证据已提交')
+      toast.success(t('riskDisputesPage.messages.paypalEvidenceSubmitted'))
     } else {
       await riskStrategyApi.submitDisputeEvidence(selectedDispute.value.id, {
         confirm: evidenceForm.confirm,
@@ -577,7 +583,7 @@ const submitEvidence = async (): Promise<void> => {
         uncategorized_file_id: evidenceForm.uncategorized_file_id.trim(),
         additional_statement: evidenceForm.additional_statement.trim(),
       })
-      toast.success('Stripe 拒付证据已提交')
+      toast.success(t('riskDisputesPage.messages.stripeEvidenceSubmitted'))
     }
     evidenceForm.confirm = false
     await fetchDisputes()

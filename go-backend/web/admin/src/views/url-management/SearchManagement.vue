@@ -1,24 +1,16 @@
 <template>
   <div class="space-y-4">
     <AdminPageHeader
-      title="URL 管理 / 搜索管理"
-      description="先按语言、配置状态和关键词缩小范围，再维护每条 URL 的搜索词、权重和展示文案"
+      :title="t('urlManagementTitles.search')"
+      :description="t('urlSearchManagementPage.description')"
     >
       <template #actions>
         <p v-if="!canEdit" class="text-[14px] text-muted-foreground">
-          当前账号缺少 URL 编辑权限（url:edit），请联系管理员授权后配置。
+          {{ t('urlSearchManagementPage.missingEditPermission') }}
         </p>
         <Button variant="outline" :disabled="loading || profilesLoading" @click="reloadAll">
           <RefreshCw :class="['size-4', loading || profilesLoading ? 'animate-spin' : '']" />
-          刷新
-        </Button>
-        <Button
-          variant="outline"
-          :disabled="loading || syncing || !canEdit"
-          @click="syncCatalogAndReload"
-        >
-          <RefreshCw :class="['size-4', syncing ? 'animate-spin' : '']" />
-          同步台账
+          {{ t('urlSearchManagementPage.refresh') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -35,33 +27,33 @@
     <AdminStatsGrid :items="statItems" />
 
     <AdminTablePanel :loading="loading">
-      <Table class="min-w-[1320px]">
+      <Table class="w-full min-w-[1120px] table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead class="w-[280px]">URL</TableHead>
-            <TableHead class="w-36">来源 / 语言</TableHead>
-            <TableHead class="w-32">搜索状态</TableHead>
-            <TableHead class="w-[260px]">关键词</TableHead>
-            <TableHead>展示文案</TableHead>
-            <TableHead class="w-36">更新时间</TableHead>
+            <TableHead class="w-[34%]">{{ t('urlSearchManagementPage.table.url') }}</TableHead>
+            <TableHead class="w-[10%]">{{ t('urlSearchManagementPage.table.sourceAndLanguage') }}</TableHead>
+            <TableHead class="w-[15%]">{{ t('urlSearchManagementPage.table.configuration') }}</TableHead>
+            <TableHead class="w-[13%]">{{ t('urlSearchManagementPage.table.keywords') }}</TableHead>
+            <TableHead class="w-[14%]">{{ t('urlSearchManagementPage.table.displayCopy') }}</TableHead>
+            <TableHead class="w-[14%]">{{ t('urlSearchManagementPage.table.syncStatus') }}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow v-if="items.length === 0">
             <TableCell colspan="6" class="h-40 text-center text-sm text-muted-foreground">
-              {{ loading ? '正在加载 URL 台账' : '当前筛选下没有 URL' }}
+              {{ loading ? t('urlSearchManagementPage.table.loading') : t('urlSearchManagementPage.table.empty') }}
             </TableCell>
           </TableRow>
 
           <TableRow v-for="item in items" :key="item.id">
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate font-bold">{{ item.title || '(未命名页面)' }}</p>
+                <p class="truncate font-bold">{{ item.title || t('urlSearchManagementPage.table.unnamedPage') }}</p>
                 <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">
                   {{ item.path }}
                 </p>
                 <p v-if="item.source_key" class="mt-1 truncate text-[14px] text-muted-foreground">
-                  KEY / {{ item.source_key }}
+                  {{ t('urlSearchManagementPage.table.sourceKey') }} · {{ item.source_key }}
                 </p>
               </div>
             </TableCell>
@@ -80,7 +72,7 @@
                 variant="ghost"
                 size="sm"
                 class="h-auto justify-start gap-2 rounded-md px-1 py-1"
-                :aria-label="`${item.path}，${profileFor(item) ? '编辑' : '配置'}搜索配置`"
+                :aria-label="t('urlSearchManagementPage.table.editAriaLabel', { path: item.path, action: profileFor(item) ? t('urlSearchManagementPage.table.editConfiguration') : t('urlSearchManagementPage.table.configure') })"
                 :disabled="editingRouteID === item.id"
                 @click="openEditor(item)"
               >
@@ -88,7 +80,7 @@
                   {{ searchStatusLabel(item) }}
                 </AdminStatusBadge>
                 <span class="text-[14px] font-bold text-primary">
-                  {{ profileFor(item) ? '编辑配置' : '配置' }}
+                  {{ profileFor(item) ? t('urlSearchManagementPage.table.editConfiguration') : t('urlSearchManagementPage.table.configure') }}
                 </span>
               </Button>
               <AdminStatusBadge v-else :tone="searchStatusTone(item)">
@@ -124,7 +116,7 @@
             </TableCell>
 
             <TableCell class="text-[14px] text-muted-foreground">
-              {{ formatRouteCatalogDate(profileFor(item)?.updated_at || profileFor(item)?.created_at || null) }}
+              {{ formatRouteCatalogDate(item.last_seen_at, locale, t('urlSearchManagementPage.table.noSyncDate')) }}
             </TableCell>
 
           </TableRow>
@@ -146,67 +138,67 @@
     <Dialog v-model:open="editorOpen">
       <DialogContent class="max-h-[calc(100dvh-1rem)] overflow-y-auto sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>URL 搜索配置</DialogTitle>
+          <DialogTitle>{{ t('urlManagementTitles.searchProfile') }}</DialogTitle>
           <DialogDescription class="mt-1 break-all font-mono text-[14px]">
-            {{ editingRoute?.path || '正在加载 URL 信息' }}
+            {{ editingRoute?.path || t('urlSearchManagementPage.editor.loadingUrl') }}
           </DialogDescription>
         </DialogHeader>
 
         <div v-if="editorLoading" class="py-12 text-center text-sm text-muted-foreground">
-          正在读取搜索配置
+          {{ t('urlSearchManagementPage.editor.loadingConfiguration') }}
         </div>
 
         <form v-else class="space-y-4" @submit.prevent="save">
           <div class="grid gap-3 md:grid-cols-2">
             <label class="block space-y-1.5">
-              <span class="text-[14px] font-bold">启用搜索</span>
+              <span class="text-[14px] font-bold">{{ t('urlSearchManagementPage.editor.enabled') }}</span>
               <div class="flex items-center gap-2">
                 <Switch v-model="form.enabled" />
                 <span class="text-[14px] text-muted-foreground">
-                  启用且路由有效、可搜索、可索引时进入前台搜索索引
+                  {{ t('urlSearchManagementPage.editor.enabledDescription') }}
                 </span>
               </div>
             </label>
 
             <label class="block space-y-1.5">
-              <span class="text-[14px] font-bold">权重</span>
+              <span class="text-[14px] font-bold">{{ t('urlSearchManagementPage.editor.weight') }}</span>
               <Input v-model="form.search_weight" type="number" min="0" step="1" />
             </label>
           </div>
 
           <label class="block space-y-1.5">
-            <span class="text-[14px] font-bold">展示标题</span>
-            <Input v-model="form.display_title" autocomplete="off" placeholder="默认沿用 URL 标题" />
+            <span class="text-[14px] font-bold">{{ t('urlSearchManagementPage.editor.displayTitle') }}</span>
+            <Input v-model="form.display_title" autocomplete="off" :placeholder="t('urlSearchManagementPage.editor.defaultUrlTitle')" />
           </label>
 
           <label class="block space-y-1.5">
-            <span class="text-[14px] font-bold">展示摘要</span>
+            <span class="text-[14px] font-bold">{{ t('urlSearchManagementPage.editor.displaySummary') }}</span>
             <Textarea
               v-model="form.display_summary"
               class="min-h-24"
-              placeholder="默认沿用 URL 摘要"
+              :placeholder="t('urlSearchManagementPage.editor.defaultUrlSummary')"
             />
           </label>
 
           <label class="block space-y-1.5">
-            <span class="text-[14px] font-bold">关键词</span>
+            <span class="text-[14px] font-bold">{{ t('urlSearchManagementPage.editor.keywords') }}</span>
             <Textarea
               v-model="keywordsModel"
               class="min-h-32 font-mono text-[14px]"
-              placeholder="每行一个关键词，例如：\nfaq\nsupport\nshipping"
+              :placeholder="t('urlSearchManagementPage.editor.keywordsPlaceholder')"
             />
             <p class="text-[14px] text-muted-foreground">
-              支持换行、逗号、分号分隔。前台只读索引会按这些词匹配。
+              {{ t('urlSearchManagementPage.editor.keywordMatchingDescription') }}
             </p>
           </label>
 
           <DialogFooter>
             <Button type="button" variant="outline" :disabled="saving" @click="editorOpen = false">
-              取消
+              {{ t('urlSearchManagementPage.editor.cancel') }}
             </Button>
             <Button type="submit" :disabled="saving || !canEdit">
               <PencilLine class="size-4" />
-              {{ saving ? '保存中' : '保存配置' }}
+              {{ saving ? t('common.saving') : t('urlSearchManagementPage.editor.save') }}
             </Button>
           </DialogFooter>
         </form>
@@ -216,7 +208,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { PencilLine, RefreshCw } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
@@ -241,6 +233,9 @@ import {
   type StorefrontURLSearchProfileStats,
 } from '@/modules/url-management/searchProfiles'
 import { useAuthStore } from '@/stores/auth'
+import { useAdminI18n } from '@/i18n'
+
+const { locale, t } = useAdminI18n()
 
 const authStore = useAuthStore()
 const canEdit = authStore.hasPermission('url:edit')
@@ -248,10 +243,8 @@ const supportedLanguages = useSupportedLanguages()
 const {
   items,
   loading,
-  syncing,
   pagination,
   refreshCatalogList,
-  syncCatalog,
   updatePage,
   updatePageSize,
   filters,
@@ -311,30 +304,45 @@ const isPublicSearchEntry = (entry: StorefrontRouteCatalogEntry): boolean => (
 
 const searchStatusLabel = (entry: StorefrontRouteCatalogEntry): string => {
   const profile = profileFor(entry)
-  if (!isPublicSearchEntry(entry)) return '不收录'
-  if (profile && !profile.enabled) return '已停用'
-  return profile ? '已收录 / 显式' : '已收录 / 默认'
+  if (!profile) return t('urlSearchManagementPage.table.unconfigured')
+  return profile.enabled
+    ? t('urlSearchManagementPage.table.configured')
+    : t('urlSearchManagementPage.table.disabled')
 }
 
 const searchStatusTone = (entry: StorefrontRouteCatalogEntry): AdminStatusTone => {
   const profile = profileFor(entry)
-  if (!isPublicSearchEntry(entry)) return 'gray'
-  if (profile && !profile.enabled) return 'amber'
-  return 'green'
+  if (!profile) return 'gray'
+  if (!profile.enabled) return 'amber'
+  return isPublicSearchEntry(entry) ? 'green' : 'blue'
 }
 
 const searchConfigLabel = (entry: StorefrontRouteCatalogEntry): string => {
   const profile = profileFor(entry)
-  if (!profile) return '默认规则 / 权重 0'
-  return `显式配置 / ${profile.enabled ? '已启用' : '已停用'} / 权重 ${profile.search_weight}`
+  const publicIndexLabel = isPublicSearchEntry(entry) && (profile?.enabled ?? true)
+    ? t('urlSearchManagementPage.table.publicIndexed')
+    : t('urlSearchManagementPage.table.notPublicIndexed')
+  if (!profile) {
+    return t('urlSearchManagementPage.table.defaultRuleSummary', {
+      publicIndex: publicIndexLabel,
+      weight: 0,
+    })
+  }
+  return t('urlSearchManagementPage.table.explicitConfigurationSummary', {
+    status: profile.enabled
+      ? t('urlSearchManagementPage.table.enabled')
+      : t('urlSearchManagementPage.table.disabled'),
+    publicIndex: publicIndexLabel,
+    weight: profile.search_weight,
+  })
 }
 
-const sourceLabel = (value: string): string => ({
-  static: '静态页面',
-  product: '产品',
-  blog: 'Blog',
-  alias: '兼容路由',
-}[value] || value || '-')
+const sourceLabel = (value: string): string => {
+  const source = String(value || '').toLowerCase()
+  return source
+    ? t(`urlSearchManagementFilter.sourceOptions.${source}`, {}, value)
+    : '-'
+}
 
 const sourceTone = (value: string): AdminStatusTone => {
   switch (value) {
@@ -351,17 +359,25 @@ const sourceTone = (value: string): AdminStatusTone => {
 
 const displayTitle = (entry: StorefrontRouteCatalogEntry): string => {
   const profile = profileFor(entry)
-  return profile?.display_title || entry.title || '(未命名页面)'
+  return profile?.display_title || entry.title || t('urlSearchManagementPage.table.unnamedPage')
 }
 
 const displaySummary = (entry: StorefrontRouteCatalogEntry): string => {
   const profile = profileFor(entry)
-  return profile?.display_summary || entry.summary || '暂无展示摘要'
+  return profile?.display_summary || entry.summary || t('urlSearchManagementPage.table.noSummary')
 }
 
 let profilesRequestSequence = 0
 let searchStatsRequestSequence = 0
 let editorRequestSequence = 0
+
+watch(editorOpen, (isOpen) => {
+  if (isOpen) return
+  editorRequestSequence += 1
+  editorLoading.value = false
+  editingRouteID.value = null
+  editingRoute.value = null
+})
 
 const loadProfiles = async (): Promise<void> => {
   const requestSequence = ++profilesRequestSequence
@@ -372,7 +388,7 @@ const loadProfiles = async (): Promise<void> => {
     if (requestSequence === profilesRequestSequence) profiles.value = nextProfiles
   } catch (error) {
     console.error('Failed to load storefront URL search profiles:', error)
-    if (requestSequence === profilesRequestSequence) toast.error('URL 搜索配置加载失败')
+    if (requestSequence === profilesRequestSequence) toast.error(t('urlSearchManagementPage.messages.profilesLoadFailed'))
   } finally {
     if (requestSequence === profilesRequestSequence) profilesLoading.value = false
   }
@@ -388,17 +404,12 @@ const loadSearchStats = async (): Promise<void> => {
     }
   } catch (error) {
     console.error('Failed to load storefront URL search profile stats:', error)
-    if (requestSequence === searchStatsRequestSequence) toast.error('URL 搜索统计加载失败')
+    if (requestSequence === searchStatsRequestSequence) toast.error(t('urlSearchManagementPage.messages.statsLoadFailed'))
   }
 }
 
 const reloadAll = async (): Promise<void> => {
   await Promise.all([refreshCatalogList(), loadProfiles(), loadSearchStats()])
-}
-
-const syncCatalogAndReload = async (): Promise<void> => {
-  await syncCatalog()
-  await Promise.all([loadProfiles(), loadSearchStats()])
 }
 
 const applyFilters = async (): Promise<void> => {
@@ -440,7 +451,7 @@ const openEditor = async (entry: StorefrontRouteCatalogEntry): Promise<void> => 
   } catch (error) {
     console.error('Failed to load URL search profile:', error)
     if (requestSequence === editorRequestSequence) {
-      toast.error('搜索配置读取失败')
+      toast.error(t('urlSearchManagementPage.messages.profileLoadFailed'))
       editorOpen.value = false
     }
   } finally {
@@ -459,12 +470,12 @@ const save = async (): Promise<void> => {
       display_summary: form.display_summary.trim(),
       keywords: parseKeywords(keywordsModel.value),
     })
-    toast.success('搜索配置已保存')
+    toast.success(t('urlSearchManagementPage.messages.profileSaved'))
     editorOpen.value = false
     await reloadAll()
   } catch (error) {
     console.error('Failed to save URL search profile:', error)
-    toast.error('搜索配置保存失败')
+    toast.error(t('urlSearchManagementPage.messages.profileSaveFailed'))
   } finally {
     saving.value = false
   }
@@ -472,12 +483,12 @@ const save = async (): Promise<void> => {
 
 const statItems = computed(() => {
   return [
-    { key: 'total', label: '可管理 URL', value: searchStats.value.total_routes, icon: RefreshCw, tone: 'blue' },
-    { key: 'public-indexed', label: '前台实际收录', value: searchStats.value.public_indexed, icon: RefreshCw, tone: searchStats.value.public_indexed ? 'green' : 'gray' },
-    { key: 'explicit-profiles', label: '显式配置', value: searchStats.value.explicit_profiles, icon: PencilLine, tone: searchStats.value.explicit_profiles ? 'green' : 'gray' },
-    { key: 'explicit-enabled', label: '显式启用', value: searchStats.value.explicit_enabled, icon: RefreshCw, tone: searchStats.value.explicit_enabled ? 'green' : 'gray' },
-    { key: 'keywords', label: '关键词', value: searchStats.value.keyword_count, icon: PencilLine, tone: searchStats.value.keyword_count ? 'amber' : 'gray' },
-    { key: 'unconfigured', label: '未配置', value: searchStats.value.unconfigured, icon: RefreshCw, tone: searchStats.value.unconfigured ? 'amber' : 'gray' },
+    { key: 'total', label: t('urlSearchManagementPage.stats.manageableUrls'), value: searchStats.value.total_routes, icon: RefreshCw, tone: 'blue' },
+    { key: 'public-indexed', label: t('urlSearchManagementPage.stats.publicIndexed'), value: searchStats.value.public_indexed, icon: RefreshCw, tone: searchStats.value.public_indexed ? 'green' : 'gray' },
+    { key: 'explicit-profiles', label: t('urlSearchManagementPage.stats.explicitProfiles'), value: searchStats.value.explicit_profiles, icon: PencilLine, tone: searchStats.value.explicit_profiles ? 'green' : 'gray' },
+    { key: 'explicit-enabled', label: t('urlSearchManagementPage.stats.explicitlyEnabled'), value: searchStats.value.explicit_enabled, icon: RefreshCw, tone: searchStats.value.explicit_enabled ? 'green' : 'gray' },
+    { key: 'keywords', label: t('urlSearchManagementPage.stats.keywords'), value: searchStats.value.keyword_count, icon: PencilLine, tone: searchStats.value.keyword_count ? 'amber' : 'gray' },
+    { key: 'unconfigured', label: t('urlSearchManagementPage.stats.unconfigured'), value: searchStats.value.unconfigured, icon: RefreshCw, tone: searchStats.value.unconfigured ? 'amber' : 'gray' },
   ]
 })
 

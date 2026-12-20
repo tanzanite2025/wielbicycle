@@ -4,16 +4,16 @@
       <div>
         <h2 class="flex items-center gap-2 text-sm font-black uppercase tracking-tight">
           <BarChart3 class="size-4 text-primary" />
-          客户地区分布
+          {{ t('customerService.regions.title') }}
         </h2>
         <p class="mt-1 text-[14px] text-muted-foreground">
-          只统计粗地区，用于运营盘点；不展示 IP 或精确定位
+          {{ t('customerService.regions.description') }}
         </p>
       </div>
       <div class="flex items-center gap-2 text-[14px] font-bold text-muted-foreground">
         <span>{{ analytics?.date || '—' }}</span>
         <span>·</span>
-        <span>共 {{ analytics?.total_conversations || 0 }} 个会话</span>
+        <span>{{ t('customerService.regions.totalConversations', { count: analytics?.total_conversations || 0 }) }}</span>
       </div>
     </div>
 
@@ -21,7 +21,7 @@
       <LoaderCircle class="size-5 animate-spin" />
     </div>
     <div v-else-if="!regionRows.length" class="rounded-2xl border border-dashed p-4 text-[14px] text-muted-foreground">
-      当前统计日暂无可统计的客服聊天地区数据。
+      {{ t('customerService.regions.empty') }}
     </div>
     <div v-else class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
       <article
@@ -33,7 +33,7 @@
           <div class="min-w-0">
             <p class="truncate text-sm font-black text-foreground">{{ region.region_label }}</p>
             <p class="mt-1 text-[14px] text-muted-foreground">
-              会员 {{ region.member_count || 0 }} · 游客 {{ region.visitor_count || 0 }}
+              {{ t('customerService.regions.membersAndVisitors', { members: region.member_count || 0, visitors: region.visitor_count || 0 }) }}
             </p>
           </div>
           <span class="rounded-full bg-primary/10 px-2 py-1 text-[14px] font-black text-primary">
@@ -58,6 +58,9 @@
 import { computed } from 'vue'
 import { BarChart3, LoaderCircle } from '@lucide/vue'
 import type { CustomerServiceAnalytics, CustomerServiceAnalyticsRegion } from '@/modules/customer-service/customerServiceTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   analytics?: CustomerServiceAnalytics | null

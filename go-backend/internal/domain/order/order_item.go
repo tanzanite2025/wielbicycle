@@ -44,12 +44,7 @@ type OrderItem struct {
 	// It is the source for order-time discount, tax, and net amount facts.
 	PricingSnapshotData       datatypes.JSON `gorm:"column:pricing_snapshot;type:jsonb;not null;default:'{}'" json:"-"`
 	ConfigurationSnapshotData datatypes.JSON `gorm:"column:configuration_snapshot;type:jsonb;not null;default:'{}'" json:"configuration_snapshot,omitempty"`
-	// ConfigurationData is carried from a cart/checkout request and is never
-	// persisted directly; the service writes ConfigurationSnapshotData after
-	// revalidating and normalizing it against the current catalog.
-	ConfigurationData datatypes.JSON `gorm:"-" json:"-"`
-	ConfigurationHash string         `gorm:"-" json:"-"`
-	CreatedAt         time.Time      `json:"created_at"`
+	CreatedAt                 time.Time      `json:"created_at"`
 }
 
 // TableName 指定表名

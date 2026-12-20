@@ -72,7 +72,7 @@
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-[14px] font-bold uppercase tracking-wider">启用映射 / ENABLED</span>
+              <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.enabled') }}</span>
               <p class="mt-0.5 text-[14px] text-muted-foreground">停用后不会用于追踪号注册或轨迹查询。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用承运商映射" />
@@ -120,6 +120,7 @@ import type {
   TrackingProvider,
   ShippingCarrierService
 } from '@/modules/shipping/shippingTypes'
+import { translateAdmin as t } from '@/i18n'
 
 withDefaults(defineProps<{
   open?: boolean

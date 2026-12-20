@@ -30,6 +30,13 @@ watch(locale, (nextLocale) => {
 })
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "certificates",
+    "description": "Company certificates and qualification references.",
+    "icon": "lucide:award",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   pageShareToolbarInContent: true,
   feedbackThreadKey: 'company-certificates',

@@ -167,46 +167,13 @@ export const companyAboutTabs = [
 
 export type CompanyAboutTabId = (typeof companyAboutTabs)[number]['id']
 
-export const shippingTabs = [
-  {
-    id: 'overview',
-    labelKey: 'support.nav.shippingOverview',
-    fallback: 'Shipping overview',
-    description: 'Delivery options, tracking, and international shipping.',
-  },
-  {
-    id: 'delivery-issues',
-    labelKey: 'support.nav.delivery-issues',
-    fallback: 'Lost, damaged, or missing deliveries',
-    description: 'Steps for delayed, lost, damaged, or incomplete shipments.',
-  },
-] as const satisfies readonly PageSubNavigationTab[]
-
-export type ShippingTabId = (typeof shippingTabs)[number]['id']
-
-export const ordersAndAfterSalesTabs = [
-  {
-    id: 'refund-cancellation',
-    labelKey: 'support.nav.refundCancellation',
-    fallback: 'Refund and cancellation',
-    description: 'Order cancellation, return, and refund rules.',
-    to: '/support/refund-cancellation',
-  },
-  {
-    id: 'returns-and-refunds',
-    labelKey: 'support.nav.returnsAndRefunds',
-    fallback: 'Returns and refunds',
-    description: 'Return eligibility and refund outcomes for delivered orders.',
-    to: '/support/after-sales#returns',
-  },
-] as const satisfies readonly PageSubNavigationTab[]
-
 export const warrantyTabs = [
   {
     id: 'warranty',
-    labelKey: 'support.nav.warrantyPolicy',
-    fallback: 'Manufacturing defect warranty',
+    labelKey: 'support.nav.warrantyCoverage',
+    fallback: 'Warranty coverage',
     description: 'Coverage scope, duration, and claim basics.',
+    to: '/support/warranty',
   },
   {
     id: 'accidental-damage',
@@ -295,8 +262,6 @@ export const virtualPageSubNavigationEntries = [
   { path: '/guides/tireguides', tabs: tireGuideTabs, feedbackOnLandingPage: false },
   { path: '/guides/wheelset-buyers', tabs: wheelsetBuyerTabs, feedbackOnLandingPage: false },
   { path: '/company/about', tabs: companyAboutTabs },
-  { path: '/support/after-sales', tabs: ordersAndAfterSalesTabs },
-  { path: '/support/shipping', tabs: shippingTabs },
   { path: '/support/warranty', tabs: warrantyTabs },
   { path: '/resources/membershipandpoints', tabs: membershipAndPointsTabs },
   { path: '/resources/picture-warehouse', tabs: pictureWarehouseTabs },

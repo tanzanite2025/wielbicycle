@@ -34,6 +34,7 @@ export interface ShippingTemplate {
   template_kind?: string | null
   is_system_managed?: boolean
   free_shipping_countries?: string | string[] | null
+  country_codes?: string | string[] | null
   currency?: string | null
   free_shipping?: boolean
   free_threshold_minor?: number | string | null
@@ -41,8 +42,6 @@ export interface ShippingTemplate {
   display_price_snapshots?: ShippingDisplayPriceSnapshots
   description?: string | null
   enabled?: boolean
-  route_group_id?: ShippingID | null
-  route_group?: ShippingRouteAggregate | null
   customer_billing_mode?: string | null
   customer_first_weight_grams?: number | string | null
   customer_additional_weight_grams?: number | string | null
@@ -56,33 +55,6 @@ export interface ShippingTemplate {
   rules?: ShippingTemplateRule[]
 }
 
-export interface ShippingRouteAggregate {
-  id: ShippingID
-  name?: string | null
-  description?: string | null
-  countries?: string | null
-  enabled?: boolean
-  sort_order?: number | string | null
-  carrier_services?: ShippingCarrierService[]
-}
-
-export interface ShippingRouteAggregateForm {
-  id: ShippingID | null
-  name: string
-  description: string
-  countries: string
-  enabled: boolean
-  sort_order: number
-  carrier_service_ids: ShippingID[]
-  published_carrier_services: ShippingPublishedCarrierRouteSelection[]
-}
-
-export interface ShippingPublishedCarrierRouteSelection {
-  id?: ShippingID | null
-  carrier_id: ShippingID
-  fpx_channel_id?: ShippingID | null
-  provider_code?: string
-}
 
 export interface ShippingTemplateForm {
   id: ShippingID | null
@@ -91,6 +63,7 @@ export interface ShippingTemplateForm {
   template_kind: string
   is_system_managed: boolean
   free_shipping_countries: string
+  country_codes: string
   currency: string
   free_shipping: boolean
   free_threshold_minor: number
@@ -98,7 +71,6 @@ export interface ShippingTemplateForm {
   display_price_snapshots: ShippingDisplayPriceSnapshots
   description: string
   enabled: boolean
-  route_group_id: ShippingID | null
   customer_billing_mode: string
   customer_first_weight_grams: number
   customer_additional_weight_grams: number
@@ -142,7 +114,6 @@ export interface ShippingCarrierService {
   id: ShippingID
   carrier?: ShippingCarrier | null
   carrier_id?: ShippingID | null
-  fpx_channel_id?: ShippingID | null
   provider_code?: string | null
   service_code?: string | null
   service_name?: string | null
@@ -334,7 +305,6 @@ export interface TrackingWebhookState {
 }
 
 export interface ShippingLoadingState {
-  routeAggregates: boolean
   templates: boolean
   carriers: boolean
   services: boolean
@@ -345,7 +315,6 @@ export interface ShippingLoadingState {
 }
 
 export type ShippingResource =
-  | ShippingRouteAggregate
   | ShippingTemplate
   | ShippingCarrier
   | ShippingCarrierService

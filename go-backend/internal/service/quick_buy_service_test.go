@@ -808,7 +808,7 @@ func newQuickBuyTestService(t *testing.T) (*gorm.DB, *QuickBuyService) {
 		&productdomain.ProductMedia{},
 		&productdomain.ProductSpecValue{},
 		&productdomain.ProductVariant{},
-		&productdomain.ProductShippingTemplateBinding{},
+
 		&productdomain.ProductVariantOptionValue{},
 		&quickbuy.Flow{},
 		&quickbuy.FlowTranslation{},

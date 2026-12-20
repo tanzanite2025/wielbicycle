@@ -5,5 +5,9 @@
   "popularAriaLabel": "Popüler aramalar",
   "recommendedProducts": "Önerilen ürünler",
   "recommendedProductsTitle": "Popüler ürünlerle başlayın",
-  "recommendedCategoriesTitle": "Türe göre göz atın"
+  "recommendedCategoriesTitle": "Türe göre göz atın",
+  "loadingUrlCatalog": "URL kataloğu yükleniyor…",
+  "failedToLoadPageSearchData": "Sayfa arama verileri yüklenemedi.",
+  "noMatchingPages": "Eşleşen sayfa bulunamadı.",
+  "noIndexedPages": "Henüz dizine eklenmiş sayfa yok."
 }

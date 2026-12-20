@@ -177,10 +177,6 @@
                   </div>
 
                   <p v-if="zipHint" class="text-[14px] tz-text-primary/45">{{ zipHint }}</p>
-                  <p v-if="shippingValidation.reason && form.country" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[14px] text-rose-700">
-                    {{ shippingValidation.reason }}
-                  </p>
-
                   <div v-if="checkoutQuote?.shipping_quote?.plans?.length" class="space-y-2 pt-2">
                     <p class="checkout-label">{{ t('checkout.stepper.shipping.method', 'Delivery method') }}</p>
                     <label
@@ -304,6 +300,9 @@
 
                  <p v-if="checkoutError" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[14px] text-rose-700">
                   {{ checkoutError }}
+                  <button v-if="!checkoutQuote && form.country" type="button" class="ml-2 underline" @click="refreshCheckoutQuote()">
+                    {{ t('common.retry', 'Retry') }}
+                  </button>
                 </p>
 
                 <section
@@ -436,7 +435,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { navigateTo, useI18n, useLocalePath } from '#imports'
 import { COUNTRIES, getCountryName, getZipFormatHint, validateZipFormat } from '~/data/countries'
 import {
@@ -446,19 +445,12 @@ import {
 import { useAuth } from '~/composables/useAuth'
 import { useCart } from '~/composables/useCart'
 import { usePaymentMethods } from '~/composables/usePaymentMethods'
-import { useAlipayPayment } from '~/composables/useAlipayPayment'
-import { usePayPalPayment } from '~/composables/usePayPalPayment'
-import { useWeChatPayment, type WeChatPaymentSession } from '~/composables/useWeChatPayment'
-import { useShippingValidation } from '~/composables/useShippingValidation'
-import {
-  useShippingQuote,
-  type CheckoutQuoteResult,
-  type ShippingQuotePlan,
-} from '~/composables/useShippingQuote'
+import { useCheckoutOrderPaymentProviderSession } from '~/composables/useCheckoutOrderPaymentProviderSession'
+import type { CheckoutQuoteRequest, ShippingQuotePlan } from '~/composables/useShippingQuote'
+import { useCheckoutShippingQuoteRefresh, isCheckoutShippingUnavailableError } from '~/composables/useCheckoutShippingQuoteRefresh'
 import type {
   StripeConfirmationResult,
   StripePaymentBillingDetails,
-  StripePaymentSession,
 } from '~/composables/useStripePayment'
 import { ApiRequestError } from '~/composables/useApiRequest'
 import type { CheckoutPaymentOption, PaymentGatewayFallbackMethod } from '~/types/payment'
@@ -473,16 +465,12 @@ import {
   paymentPresentation,
   type PaymentLogoAsset,
 } from '~/utils/paymentPresentation'
+import { checkoutQuotesHaveSameReviewedAmounts } from '~/utils/checkoutQuotesHaveSameReviewedAmounts'
 import { createIdempotencyKey } from '~/utils/idempotency'
-import {
-  STRIPE_RETURN_PATH,
-  clearStripeReturnSession,
-  saveStripeReturnSession,
-} from '~/utils/stripeReturn'
+import { clearStripeReturnSession } from '~/utils/stripeReturn'
 import StripePaymentElement from '~/components/StripePaymentElement.vue'
 import { formatMinorMoney, minorToMajor } from '~/utils/money'
 import { unwrapApiEnvelope, type ApiEnvelope } from '~/utils/apiEnvelope'
-
 
 interface OrderResponse {
   order_number: string
@@ -503,7 +491,6 @@ interface CheckoutAddressForm {
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const auth = useAuth()
-const shippingQuoteApi = useShippingQuote()
 const {
   cartItems,
   cartCurrency,
@@ -522,13 +509,7 @@ const {
   paymentMethodsError,
   loadPaymentMethods,
 } = usePaymentMethods()
-const { createPayPalOrder, redirectToPayPal } = usePayPalPayment()
-const { createAlipayOrder, redirectToAlipay } = useAlipayPayment()
-const { createWeChatOrder } = useWeChatPayment()
-const {
-  validateShipping,
-  getZipFormatHint: getShippingZipFormatHint,
-} = useShippingValidation()
+const { startProviderPayment, stripePaymentSession, stripeReturnUrl } = useCheckoutOrderPaymentProviderSession()
 const { displayCurrency } = useStorefrontContext()
 
 const selectedMethod = ref('card')
@@ -536,17 +517,9 @@ const checkoutError = ref('')
 const gatewayFallbackOptions = ref<CheckoutPaymentOption[]>([])
 const isSubmitting = ref(false)
 const showAuthModal = ref(false)
-const stripePaymentSession = ref<StripePaymentSession | null>(null)
-const checkoutQuote = ref<CheckoutQuoteResult | null>(null)
-const selectedQuotePlanID = ref<string | null>(null)
 const checkoutSubmissionKey = ref('')
 const policyDisclosureAcknowledged = ref(false)
 const billingSameAsShipping = ref(true)
-let quoteTimer: ReturnType<typeof setTimeout> | null = null
-
-const normalizeCheckoutPaymentMethod = (value?: string | null) => {
-  return normalizeStorefrontPaymentMethod(value)
-}
 
 const resetCheckoutSubmissionKey = () => {
   checkoutSubmissionKey.value = ''
@@ -580,6 +553,26 @@ const billingForm = ref<CheckoutAddressForm>({
   zip: '',
 })
 
+function buildCurrentCheckoutQuoteRequest(): CheckoutQuoteRequest | null {
+  if (!isCheckoutOpen.value || !cartItems.value.length || !form.value.country || !auth.isAuthenticated.value) return null
+  return {
+    shipping_address: buildShippingAddressPayload(),
+    display_currency: String(displayCurrency.value || '').trim().toUpperCase(),
+    payment_method: selectedMethod.value,
+    ...(checkoutCouponCode.value ? { coupon_code: checkoutCouponCode.value } : {}),
+  }
+}
+
+const {
+  checkoutQuote, selectedQuotePlanID, refreshCheckoutQuote, scheduleQuoteRefresh, clearCheckoutQuoteSelection,
+  shippingUnavailableMessage, taxRateUnavailableMessage, checkoutPriceReviewMessage,
+} = useCheckoutShippingQuoteRefresh({
+  buildRequest: buildCurrentCheckoutQuoteRequest,
+  checkoutError,
+  reloadCartFromBackend,
+  resetCheckoutSubmissionKey,
+})
+
 const fallbackPaymentOptions = computed<CheckoutPaymentOption[]>(() => [
   { id: 'card', code: 'card', provider: 'stripe', title: 'Credit / Debit cards', subtitle: '', description: '', enabled: true, available: false, unavailableReason: 'gateway_not_configured' },
   { id: 'paypal', code: 'paypal', provider: 'paypal', title: 'PayPal', subtitle: '', description: '', enabled: true, available: false, unavailableReason: 'gateway_not_configured' },
@@ -600,13 +593,10 @@ const selectedPaymentAvailable = computed(() =>
   Boolean(selectedOption.value && selectedOption.value.enabled !== false && selectedOption.value.available === true),
 )
 
-const shippingValidation = computed(() =>
-  validateShipping(form.value.country, form.value.zip),
-)
 const checkoutEmail = computed(() => String(auth.user.value?.email || '').trim())
 const zipHint = computed(() => {
   if (!form.value.country) return ''
-  return getShippingZipFormatHint(form.value.country)?.hint || ''
+  return getZipFormatHint(form.value.country)?.hint || ''
 })
 const zipPlaceholder = computed(() => {
   if (!form.value.country) return ''
@@ -614,7 +604,7 @@ const zipPlaceholder = computed(() => {
 })
 const billingZipHint = computed(() => {
   if (!billingForm.value.country) return ''
-  return getShippingZipFormatHint(billingForm.value.country)?.hint || ''
+  return getZipFormatHint(billingForm.value.country)?.hint || ''
 })
 const billingZipPlaceholder = computed(() => {
   if (!billingForm.value.country) return ''
@@ -723,13 +713,14 @@ const canSubmit = computed(() =>
     form.value.city.trim() &&
     form.value.zip.trim() &&
     validateZipFormat(form.value.country, form.value.zip) &&
-    shippingValidation.value.isShippable &&
+    checkoutQuote.value?.shipping_quote?.id &&
+    selectedQuotePlanID.value &&
     billingAddressComplete.value,
   ),
 )
 
 const paymentCtaLabel = computed(() => {
-  const method = normalizeCheckoutPaymentMethod(selectedMethod.value) || 'card'
+  const method = normalizeStorefrontPaymentMethod(selectedMethod.value) || 'card'
   const presentation = paymentPresentation(method)
   return t(presentation.ctaKey, presentation.cta)
 })
@@ -854,78 +845,6 @@ const stripeBillingDetails = computed<StripePaymentBillingDetails>(() => {
   }
 })
 
-const shippingUnavailableMessage = () => t(
-  'checkout.stepper.shipping.unavailableFallback',
-  'Shipping unavailable for this country.',
-)
-
-const taxRateUnavailableMessage = () => t(
-  'checkout.modal.messages.taxRateUnavailable',
-  'Tax cannot be calculated for this address. Please choose a supported address or contact support.',
-)
-
-const refreshCheckoutQuote = async () => {
-  if (!isCheckoutOpen.value || !cartItems.value.length || !form.value.country || !auth.isAuthenticated.value) {
-    checkoutQuote.value = null
-    return
-  }
-
-  try {
-    const nextQuote = await shippingQuoteApi.quoteCheckout({
-      shipping_address: buildShippingAddressPayload(),
-      display_currency: String(displayCurrency.value || '').trim().toUpperCase(),
-      payment_method: selectedMethod.value === 'card' ? 'card' : selectedMethod.value,
-      ...(checkoutCouponCode.value
-        ? { coupon_code: checkoutCouponCode.value }
-        : {}),
-      ...(selectedQuotePlanID.value && checkoutQuote.value?.shipping_quote?.id
-        ? {
-            shipping_quote_id: checkoutQuote.value.shipping_quote.id,
-            selected_quote_plan_id: selectedQuotePlanID.value,
-          }
-        : {}),
-    })
-    checkoutQuote.value = nextQuote
-    if ([shippingUnavailableMessage(), taxRateUnavailableMessage()].includes(checkoutError.value)) {
-      checkoutError.value = ''
-    }
-    const available = nextQuote?.shipping_quote?.plans || []
-    if (!selectedQuotePlanID.value || !available.some(plan => plan.id === selectedQuotePlanID.value)) {
-      selectedQuotePlanID.value = nextQuote?.shipping_quote?.selected_plan?.id || null
-    }
-  } catch (error) {
-    checkoutQuote.value = null
-    if (error instanceof ApiRequestError && (
-      error.code === 'order_total_changed'
-      || error.code === 'product_configuration_price_changed'
-    )) {
-      resetCheckoutSubmissionKey()
-      await reloadCartFromBackend()
-      checkoutError.value = t(
-        'checkout.modal.messages.priceUpdated',
-        'The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.',
-      )
-      return
-    }
-    if (error instanceof ApiRequestError && error.code === 'shipping_rate_unavailable') {
-      checkoutError.value = shippingUnavailableMessage()
-    } else if (error instanceof ApiRequestError && error.code === 'tax_rate_unavailable') {
-      checkoutError.value = taxRateUnavailableMessage()
-    }
-  }
-}
-
-const scheduleQuoteRefresh = () => {
-  if (quoteTimer) clearTimeout(quoteTimer)
-  quoteTimer = setTimeout(() => { void refreshCheckoutQuote() }, 300)
-}
-
-const ensureCheckoutData = async () => {
-  await Promise.all([
-    loadPaymentMethods(form.value.country || undefined, checkoutCurrency.value),
-  ])
-}
-
 const requireAuthenticatedUser = async () => {
   const session = await auth.ensureSession()
   if (session) return true
@@ -934,7 +853,7 @@ const requireAuthenticatedUser = async () => {
   return false
 }
 
-const createLocalOrder = async (idempotencyKey: string): Promise<OrderResponse> => {
+const createLocalOrder = async (idempotencyKey: string, paymentMethod: string): Promise<OrderResponse> => {
   const expectedTotalMinor = Number(checkoutQuote.value?.total_minor)
   if (!Number.isSafeInteger(expectedTotalMinor) || expectedTotalMinor < 0) {
     throw new Error(t('checkout.modal.messages.unableRefreshQuote', 'Unable to refresh checkout quote'))
@@ -963,7 +882,7 @@ const createLocalOrder = async (idempotencyKey: string): Promise<OrderResponse> 
         ? { coupon_code: checkoutCouponCode.value }
         : {}),
       notes: form.value.notes.trim(),
-      payment_method: selectedMethod.value === 'card' ? 'card' : selectedMethod.value,
+      payment_method: paymentMethod,
       display_currency: String(displayCurrency.value || '').trim().toUpperCase(),
       shipping_method: 'standard',
       shipping_quote_id: shippingQuoteID,
@@ -996,73 +915,6 @@ const completeSettledOrder = async (orderNumber: string) => {
   await navigateTo({
     path: localePath('/checkout/success'),
     query: { order_number: orderNumber },
-  })
-}
-
-const checkoutUrl = (path: string, orderNumber: string) => {
-  if (!import.meta.client) return ''
-  const target = new URL(localePath(path), window.location.origin)
-  target.searchParams.set('order_number', orderNumber)
-  return target.toString()
-}
-
-const stripeReturnUrl = computed(() => {
-  const orderNumber = stripePaymentSession.value?.orderNumber
-  return orderNumber ? checkoutUrl(STRIPE_RETURN_PATH, orderNumber) : ''
-})
-
-const startProviderPayment = async (orderNumber: string, idempotencyKey: string) => {
-  if (selectedMethod.value === 'paypal') {
-    const session = await createPayPalOrder({
-      orderNumber,
-      returnUrl: checkoutUrl('/checkout/paypal/return', orderNumber),
-      cancelUrl: checkoutUrl('/checkout/paypal/cancel', orderNumber),
-      idempotencyKey,
-    })
-    redirectToPayPal(session)
-    return
-  }
-
-  if (selectedMethod.value === 'alipay') {
-    const session = await createAlipayOrder({
-      orderNumber,
-      returnUrl: checkoutUrl('/checkout/alipay/return', orderNumber),
-      cancelUrl: '',
-      idempotencyKey,
-    })
-    redirectToAlipay(session)
-    return
-  }
-
-  if (selectedMethod.value === 'wechat') {
-    const session: WeChatPaymentSession = await createWeChatOrder({ orderNumber, idempotencyKey })
-    if (import.meta.client) {
-      window.sessionStorage.setItem(`checkout:wechat:${orderNumber}`, JSON.stringify(session))
-      const target = new URL(localePath('/checkout/wechat/pay'), window.location.origin)
-      target.searchParams.set('order_number', orderNumber)
-      window.location.assign(target.toString())
-    }
-    return
-  }
-
-  const response = await auth.request<ApiEnvelope<StripePaymentSession & { client_secret?: string; publishable_key?: string }>>('/payment/stripe/payment-intents', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      'Idempotency-Key': idempotencyKey,
-    },
-    body: JSON.stringify({ order_number: orderNumber }),
-  })
-  const session = unwrapApiEnvelope<StripePaymentSession & { client_secret?: string; publishable_key?: string }>(response)
-  const clientSecret = session?.clientSecret || session?.client_secret || ''
-  const publishableKey = session?.publishableKey || session?.publishable_key || ''
-  if (!clientSecret || !publishableKey) throw new Error('Stripe payment response is incomplete')
-  stripePaymentSession.value = { clientSecret, publishableKey, orderNumber }
-  saveStripeReturnSession({
-    orderNumber,
-    clientSecret,
-    publishableKey,
   })
 }
 
@@ -1124,6 +976,7 @@ const applyPaymentGatewayFallbackRecommendation = (error: unknown) => {
 
 const submitOrder = async () => {
   if (isSubmitting.value) return
+  const reviewedQuote = checkoutQuote.value
   checkoutError.value = ''
 
   if (!selectedPaymentAvailable.value) {
@@ -1154,22 +1007,29 @@ const submitOrder = async () => {
     return
   }
 
+  if (isSubmitting.value) return
   isSubmitting.value = true
   try {
-    const idempotencyKey = ensureCheckoutSubmissionKey()
-    await refreshCheckoutQuote()
-    if (!checkoutQuote.value) {
+    const confirmedQuote = await refreshCheckoutQuote()
+    if (!confirmedQuote || confirmedQuote !== checkoutQuote.value) {
       if (!checkoutError.value) {
         checkoutError.value = t('checkout.modal.messages.unableRefreshQuote', 'Unable to refresh checkout quote')
       }
       return
     }
-    const order = await createLocalOrder(idempotencyKey)
+    if (!canSubmit.value || !checkoutQuotesHaveSameReviewedAmounts(reviewedQuote, confirmedQuote)) {
+      resetCheckoutSubmissionKey()
+      checkoutError.value = checkoutPriceReviewMessage()
+      return
+    }
+    const idempotencyKey = ensureCheckoutSubmissionKey()
+    const paymentMethod = selectedMethod.value
+    const order = await createLocalOrder(idempotencyKey, paymentMethod)
     if (isSettledOrder(order)) {
       await completeSettledOrder(order.order_number)
       return
     }
-    await startProviderPayment(order.order_number, idempotencyKey)
+    await startProviderPayment(paymentMethod, order.order_number, idempotencyKey)
   } catch (error) {
     if (applyPaymentGatewayFallbackRecommendation(error)) {
       checkoutError.value = t(
@@ -1177,17 +1037,13 @@ const submitOrder = async () => {
         'The selected payment provider is temporarily unavailable. Please choose another available payment method.',
       )
     } else if (error instanceof ApiRequestError && (
-      error.code === 'order_total_changed'
-      || error.code === 'product_configuration_price_changed'
+      error.code === 'order_total_changed' || error.code === 'product_configuration_price_changed'
+      || error.code === 'shipping_quote_stale'
     )) {
       resetCheckoutSubmissionKey()
-      checkoutQuote.value = null
-      await reloadCartFromBackend()
-      await refreshCheckoutQuote()
-      checkoutError.value = t(
-        'checkout.modal.messages.priceUpdated',
-        'The price or configuration has changed. We loaded the latest total. Please review it and continue when ready.',
-      )
+      clearCheckoutQuoteSelection()
+      if (error.code !== 'shipping_quote_stale') await reloadCartFromBackend()
+      if (await refreshCheckoutQuote()) checkoutError.value = checkoutPriceReviewMessage()
     } else if (error instanceof ApiRequestError && error.code === 'checkout_cart_already_consumed') {
       await reloadCartFromBackend()
       resetCheckoutSubmissionKey()
@@ -1195,7 +1051,8 @@ const submitOrder = async () => {
         'checkout.modal.messages.checkoutAlreadySubmitted',
         'This cart was already submitted as an order. Please check your order status before trying again.',
       )
-    } else if (error instanceof ApiRequestError && error.code === 'shipping_rate_unavailable') {
+    } else if (isCheckoutShippingUnavailableError(error)) {
+      clearCheckoutQuoteSelection()
       checkoutError.value = shippingUnavailableMessage()
     } else if (error instanceof ApiRequestError && error.code === 'tax_rate_unavailable') {
       checkoutError.value = taxRateUnavailableMessage()
@@ -1272,15 +1129,16 @@ const handleAuthSuccess = async () => {
 
 watch(isCheckoutOpen, (open) => {
   if (open) {
-    const preferredMethod = normalizeCheckoutPaymentMethod(preferredCheckoutPaymentMethod.value)
+    const preferredMethod = normalizeStorefrontPaymentMethod(preferredCheckoutPaymentMethod.value)
     if (preferredMethod) {
       selectedMethod.value = preferredMethod
       stripePaymentSession.value = null
       checkoutError.value = ''
       gatewayFallbackOptions.value = []
     }
-    void ensureCheckoutData()
+    void loadPaymentMethods(form.value.country || undefined, checkoutCurrency.value)
     void auth.ensureSession()
+    scheduleQuoteRefresh()
   } else {
     stripePaymentSession.value = null
     checkoutError.value = ''
@@ -1297,13 +1155,13 @@ watch(isCheckoutOpen, (open) => {
       zip: '',
     }
     resetCheckoutSubmissionKey()
-    selectedQuotePlanID.value = null
+    clearCheckoutQuoteSelection()
   }
 }, { immediate: true })
 
 watch(preferredCheckoutPaymentMethod, (method) => {
   if (!isCheckoutOpen.value) return
-  const preferredMethod = normalizeCheckoutPaymentMethod(method)
+  const preferredMethod = normalizeStorefrontPaymentMethod(method)
   if (!preferredMethod) return
   selectedMethod.value = preferredMethod
   stripePaymentSession.value = null
@@ -1312,69 +1170,46 @@ watch(preferredCheckoutPaymentMethod, (method) => {
   resetCheckoutSubmissionKey()
 })
 
-watch(() => form.value.country, () => {
-  if (isCheckoutOpen.value) {
-    selectedQuotePlanID.value = null
-    checkoutQuote.value = null
-    resetCheckoutSubmissionKey()
-    void loadPaymentMethods(form.value.country || undefined, checkoutCurrency.value)
-    scheduleQuoteRefresh()
-  }
-})
-
-watch(selectedMethod, () => {
-  if (isCheckoutOpen.value) {
-    selectedQuotePlanID.value = null
-    checkoutQuote.value = null
-    resetCheckoutSubmissionKey()
-    scheduleQuoteRefresh()
-  }
-})
-
-watch(checkoutCouponCode, () => {
+const refreshQuoteAfterCheckoutInputsChange = () => {
   if (!isCheckoutOpen.value) return
-  selectedQuotePlanID.value = null
-  checkoutQuote.value = null
+  clearCheckoutQuoteSelection()
   resetCheckoutSubmissionKey()
   scheduleQuoteRefresh()
-})
+}
 
-watch(
-  () => [form.value.name, form.value.phone, form.value.address, form.value.city, form.value.state, form.value.zip],
-  () => {
-    if (isCheckoutOpen.value) {
-      selectedQuotePlanID.value = null
-      checkoutQuote.value = null
-      resetCheckoutSubmissionKey()
-      scheduleQuoteRefresh()
-    }
-  },
-)
+watch([
+  selectedMethod, checkoutCouponCode,
+  () => form.value.country, () => form.value.name, () => form.value.phone,
+  () => form.value.address, () => form.value.city, () => form.value.state, () => form.value.zip,
+], refreshQuoteAfterCheckoutInputsChange)
+
+watch(() => form.value.country, () => {
+  if (isCheckoutOpen.value) void loadPaymentMethods(form.value.country || undefined, checkoutCurrency.value)
+})
 
 watch(
   () => [
+    auth.user.value?.id,
+    auth.isAuthenticated.value,
     cartCurrency.value,
     displayCurrency.value,
     ...cartItems.value.map(item => [
       item.product_id || item.id,
       item.variant_id || '',
       item.quantity || 0,
+      item.price_minor,
+      item.configuration_hash,
+      JSON.stringify(item.selected_options || []),
     ].join(':')),
   ],
   () => {
     if (isCheckoutOpen.value) {
-      selectedQuotePlanID.value = null
-      checkoutQuote.value = null
-      resetCheckoutSubmissionKey()
       policyDisclosureAcknowledged.value = false
-      scheduleQuoteRefresh()
+      refreshQuoteAfterCheckoutInputsChange()
     }
   },
 )
 
-onBeforeUnmount(() => {
-  if (quoteTimer) clearTimeout(quoteTimer)
-})
 </script>
 
 <style scoped>

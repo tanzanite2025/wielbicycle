@@ -11,20 +11,20 @@
       <div class="space-y-4">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label class="block space-y-1">
-            <span class="field-label">STATUS / 状态</span>
+            <span class="field-label">{{ t('orderEvidencePage.itemDialog.status') }}</span>
             <select
               v-model="status"
               class="field-select"
               :disabled="!canEdit || saving"
             >
-              <option value="missing">缺失</option>
-              <option value="draft">草稿</option>
-              <option value="complete">已完成</option>
-              <option value="waived">已豁免</option>
+              <option value="missing">{{ t('orderEvidencePage.itemDialog.missing') }}</option>
+              <option value="draft">{{ t('orderEvidencePage.itemDialog.draft') }}</option>
+              <option value="complete">{{ t('orderEvidencePage.itemDialog.complete') }}</option>
+              <option value="waived">{{ t('orderEvidencePage.itemDialog.waived') }}</option>
             </select>
           </label>
           <label class="block space-y-1">
-            <span class="field-label">CAPTURED AT / 采集时间</span>
+            <span class="field-label">{{ t('orderEvidencePage.itemDialog.capturedAt') }}</span>
             <Input
               v-model="capturedAtInput"
               type="datetime-local"
@@ -35,7 +35,7 @@
         </div>
 
         <label class="block space-y-1">
-          <span v-if="!isStructuredEvidence" class="field-label">DATA JSON / 人工备注（可选）</span>
+          <span v-if="!isStructuredEvidence" class="field-label">{{ t('orderEvidencePage.itemDialog.dataJson') }}</span>
           <Textarea
             v-if="!isStructuredEvidence"
             v-model="dataText"
@@ -59,8 +59,8 @@
         <section class="rounded-2xl border border-dashed border-border/80 p-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="field-label">ATTACHMENTS / 附件</span>
-              <p class="mt-1 text-[14px] text-muted-foreground">{{ isPODEvidence ? '上传承运商官方签字 POD PDF，提交 PayPal 争议时会作为 documents 附件发送。' : '唯一编码照片、张力表扫描件和其他履约凭据保存在独立附件记录中。' }}</p>
+              <span class="field-label">{{ t('orderEvidencePage.itemDialog.attachments') }}</span>
+              <p class="mt-1 text-[14px] text-muted-foreground">{{ isPODEvidence ? t('orderEvidencePage.itemDialog.signedPodDescription') : t('orderEvidencePage.itemDialog.otherAttachmentsDescription') }}</p>
             </div>
             <input
               ref="fileInput"
@@ -80,7 +80,7 @@
             >
               <LoaderCircle v-if="uploadingAttachment" class="size-3.5 animate-spin" />
               <Paperclip v-else class="size-3.5" />
-              {{ uploadingAttachment ? '上传中' : '添加附件' }}
+              {{ uploadingAttachment ? t('orderEvidencePage.itemDialog.uploading') : t('orderEvidencePage.itemDialog.addAttachment') }}
             </Button>
           </div>
           <div v-if="item?.attachments?.length" class="mt-3 space-y-1.5">
@@ -96,7 +96,7 @@
                 class="flex min-w-0 flex-1 items-center gap-2"
               >
                 <FileImage class="size-3.5 shrink-0 text-primary" />
-                <span class="truncate">{{ attachment.original_filename || `附件 #${attachment.id}` }}</span>
+                <span class="truncate">{{ attachment.original_filename || t('orderEvidencePage.itemDialog.attachmentId', { attachmentId: attachment.id }) }}</span>
                 <span class="ml-auto shrink-0 text-[14px] font-mono text-muted-foreground/70">
                   {{ formatBytes(attachment.size_bytes) }}
                 </span>
@@ -106,8 +106,8 @@
                 variant="ghost"
                 size="icon"
                 class="size-7 shrink-0 text-destructive"
-                :aria-label="`移除附件 ${attachment.original_filename || attachment.id}`"
-                title="移除错误附件"
+                :aria-label="t('orderEvidencePage.itemDialog.removeAttachment', { fileName: attachment.original_filename || attachment.id })"
+                :title="t('orderEvidencePage.itemDialog.removeAttachmentTitle')"
                 :disabled="!canEdit || saving || uploadingAttachment || deletingAttachmentID === attachment.id || readOnly"
                 @click.prevent.stop="$emit('delete-attachment', attachment.id)"
               >
@@ -116,26 +116,26 @@
               </Button>
             </div>
           </div>
-          <p v-else class="mt-3 text-[14px] text-muted-foreground">暂无附件。</p>
+          <p v-else class="mt-3 text-[14px] text-muted-foreground">{{ t('orderEvidencePage.itemDialog.noAttachments') }}</p>
         </section>
 
         <p v-if="isSpokeTensionEvidence" class="text-[14px] leading-5 text-amber-700">
-          张力表请在发货时上传照片或扫描件。系统只保存人工提交的附件和备注，不判断张力是否合格，也不会根据数值自动判定。
+          {{ t('orderEvidencePage.itemDialog.tensionUploadNote') }}
         </p>
         <p class="text-[14px] leading-5 text-muted-foreground">
-          照片或扫描件类证据标记为完成前必须先上传附件；配置确认单来自下单快照，不能在此修改。
+          {{ t('orderEvidencePage.itemDialog.attachmentRequiredNote') }}
         </p>
         <p v-if="validationError" class="text-[14px] font-bold text-rose-600">{{ validationError }}</p>
       </div>
 
       <DialogFooter>
         <Button variant="outline" :disabled="saving" @click="$emit('update:open', false)">
-          取消
+          {{ t('orderEvidencePage.itemDialog.cancel') }}
         </Button>
         <Button :disabled="!canEdit || saving || readOnly" @click="submit">
           <LoaderCircle v-if="saving" class="size-3.5 animate-spin" />
           <Save v-else class="size-3.5" />
-          保存证据项
+          {{ t('orderEvidencePage.itemDialog.save') }}
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -144,7 +144,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { FileImage, LoaderCircle, Paperclip, Save } from '@lucide/vue'
+import { FileImage, LoaderCircle, Paperclip, Save, Trash2 } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
@@ -157,6 +157,7 @@ import {
   orderEvidenceItemTypeName,
   orderEvidenceRequiredReasonName,
 } from '@/lib/orderEvidencePresentation'
+import { useAdminI18n } from '@/i18n'
 import type { OrderEvidenceItem, OrderEvidenceItemStatus } from '@/modules/order/orderEvidenceTypes'
 import type { OrderID } from '@/modules/order/orderTypes'
 import type {
@@ -181,6 +182,8 @@ const props = withDefaults(defineProps<{
   deletingAttachmentID: null,
   attachmentUrl: () => '#',
 })
+
+const { t } = useAdminI18n()
 
 const emit = defineEmits<{
   (event: 'update:open', value: boolean): void
@@ -263,9 +266,9 @@ const toISOStringOrNull = (value: string): string | null => {
 const outboundRecord = ref<OrderEvidenceOutboundWeightPackagingForm>(emptyOutboundRecord())
 const podRecord = ref<OrderEvidenceSignedPODForm>(emptyPODRecord())
 
-const itemTypeName = computed(() => orderEvidenceItemTypeName(props.item?.item_type))
-const requiredReasonName = computed(() => orderEvidenceRequiredReasonName(props.item?.required_reason))
-const scopeLabel = computed(() => orderEvidenceItemScopeLabel(props.item))
+const itemTypeName = computed(() => orderEvidenceItemTypeName(props.item?.item_type, t))
+const requiredReasonName = computed(() => orderEvidenceRequiredReasonName(props.item?.required_reason, t))
+const scopeLabel = computed(() => orderEvidenceItemScopeLabel(props.item, t))
 const readOnly = computed(() => orderEvidenceItemIsReadOnly(props.item))
 const isSpokeTensionEvidence = computed(() => props.item?.item_type === 'spoke_qc_tension')
 const isOutboundEvidence = computed(() => props.item?.item_type === 'outbound_weight_packaging')
@@ -318,7 +321,7 @@ const submit = (): void => {
 
   const capturedAt = toISOStringOrNull(capturedAtInput.value)
   if (capturedAtInput.value.trim() && !capturedAt) {
-    validationError.value = '采集时间格式无效。'
+    validationError.value = t('orderEvidencePage.itemDialog.capturedAtInvalid')
     return
   }
 
@@ -336,7 +339,7 @@ const submit = (): void => {
   } else if (isPODEvidence.value) {
     const deliveredAt = toISOStringOrNull(podRecord.value.delivered_at)
     if (podRecord.value.delivered_at.trim() && !deliveredAt) {
-      validationError.value = '人工送达时间格式无效。'
+      validationError.value = t('orderEvidencePage.itemDialog.deliveredAtInvalid')
       return
     }
     data = {
@@ -357,18 +360,18 @@ const submit = (): void => {
     try {
       data = JSON.parse(dataText.value || '{}')
     } catch {
-      validationError.value = '结构化记录必须是合法 JSON。'
+      validationError.value = t('orderEvidencePage.itemDialog.invalidJson')
       return
     }
   }
 
   if (status.value === 'complete' && !capturedAtInput.value) {
-    validationError.value = '完成状态必须填写采集时间。'
+    validationError.value = t('orderEvidencePage.itemDialog.capturedAtRequired')
     return
   }
 
   if (status.value === 'complete' && (data === null || typeof data !== 'object')) {
-    validationError.value = '完成状态的结构化记录必须是 JSON 对象或数组。'
+    validationError.value = t('orderEvidencePage.itemDialog.jsonObjectRequired')
     return
   }
 

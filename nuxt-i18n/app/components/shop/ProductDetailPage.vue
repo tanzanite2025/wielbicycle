@@ -147,6 +147,7 @@
             @ready="handleStripeExpressCheckoutAvailability"
             @available-payment-methods-change="handleStripeExpressCheckoutAvailability"
             @confirm="handleStripeExpressCheckoutConfirm"
+            @cancel="clearReviewedWalletQuote"
             @shipping-address-change="handleStripeExpressCheckoutShippingAddressChange"
             @shipping-rate-change="handleStripeExpressCheckoutShippingRateChange"
             @error="handleStripeExpressCheckoutError"
@@ -288,6 +289,7 @@ const {
   addSelectedToCart,
   checkoutSelectedWithPayment,
   handleStripeExpressCheckoutAvailability,
+  clearReviewedWalletQuote,
   handleStripeExpressCheckoutShippingAddressChange,
   handleStripeExpressCheckoutShippingRateChange,
   handleStripeExpressCheckoutConfirm,

@@ -4,7 +4,7 @@
       <Info class="size-4" />
       <AlertTitle>{{ supplierCostVisible ? '价格、成本与库存按 SKU 维护' : '价格与库存按 SKU 维护' }}</AlertTitle>
       <AlertDescription>
-        {{ supplierCostVisible ? '每个 SKU 分别维护价格、成本、车圈重量、线路计费模板和库存。' : '每个 SKU 分别维护价格、车圈重量、线路计费模板和库存。' }}
+        {{ supplierCostVisible ? '每个 SKU 分别维护价格、成本、车圈重量和库存。' : '每个 SKU 分别维护价格、车圈重量和库存。' }}
       </AlertDescription>
     </Alert>
 
@@ -35,10 +35,9 @@
         <TableRow>
           <TableHead rowspan="2" class="w-16 text-center align-middle">默认</TableHead>
           <TableHead rowspan="2" class="bg-muted/30 text-center align-middle">SKU 销售与规格</TableHead>
-          <TableHead colspan="4" class="border-l border-border/70 bg-muted/30 text-center">发货与库存管理</TableHead>
+          <TableHead colspan="3" class="border-l border-border/70 bg-muted/30 text-center">发货与库存管理</TableHead>
         </TableRow>
         <TableRow>
-          <TableHead class="w-64 border-l border-border/70">线路计费模板</TableHead>
           <TableHead class="w-24">库存</TableHead>
           <TableHead class="w-20 text-center">启用</TableHead>
           <TableHead class="w-16 text-right">操作</TableHead>
@@ -101,13 +100,6 @@
                 />
               </div>
             </TableCell>
-            <TableCell class="border-l border-border/70 align-top pt-5" data-label="线路计费模板">
-              <ProductShippingBillingTemplateSelectionDialog
-                v-model="variant.shipping_template_ids"
-                :shipping-templates="shippingTemplates"
-                :selection-context="`SKU ${variant.sku || index + 1}`"
-              />
-            </TableCell>
             <TableCell class="align-top pt-5" data-label="库存"><Input v-model.number="variant.stock" type="number" min="0" step="1" /></TableCell>
             <TableCell class="text-center align-top pt-5" data-label="启用">
               <input
@@ -148,7 +140,6 @@ import { Info, Plus, Trash2 } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import CarbonRimSalesVariantSpecificationFields from '@/components/admin/product/CarbonRimSalesVariantSpecificationFields.vue'
 import CarbonRimSalesVariantExcelImportDialog from '@/components/admin/product/CarbonRimSalesVariantExcelImportDialog.vue'
-import ProductShippingBillingTemplateSelectionDialog from '@/components/admin/product/ProductShippingBillingTemplateSelectionDialog.vue'
 import ProductVariantSupplierCostDialog from '@/components/admin/product/ProductVariantSupplierCostDialog.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -156,7 +147,7 @@ import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import type { CarbonRimSelectableOptionForm } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
-import type { ProductVariantForm, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { ProductVariantForm } from '@/modules/product/productEditorTypes'
 
 const defaultRadioName = `carbon-rim-product-variant-default-${Math.random().toString(36).slice(2)}`
 
@@ -178,7 +169,6 @@ withDefaults(defineProps<{
   currency?: string
   variants: ProductVariantForm[]
   defaultIndex?: number
-  shippingTemplates?: ShippingTemplateRecord[]
 }>(), {
   draft: false,
   engineeringFactsLocked: false,
@@ -195,7 +185,6 @@ withDefaults(defineProps<{
   canAddVariants: true,
   currency: 'USD',
   defaultIndex: 0,
-  shippingTemplates: () => [],
 })
 
 const emit = defineEmits<{

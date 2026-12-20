@@ -96,7 +96,7 @@
               <HubDedicatedProductVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
-                :shipping-templates="shippingTemplates"
+
                 :engineering-facts-locked="Boolean(form.parent_id)"
                 :supplier-cost-visible="supplierCostVisible"
                 :supplier-cost-can-edit="supplierCostCanEdit"
@@ -135,6 +135,7 @@
           />
 
           <ProductPublishingSection
+            :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
             id-prefix="hub"
             :form="form"

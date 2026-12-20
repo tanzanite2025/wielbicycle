@@ -5,5 +5,9 @@
   "popularAriaLabel": "Suositut haut",
   "recommendedProducts": "Suositellut tuotteet",
   "recommendedProductsTitle": "Aloita suosituista valinnoista",
-  "recommendedCategoriesTitle": "Selaa tyypin mukaan"
+  "recommendedCategoriesTitle": "Selaa tyypin mukaan",
+  "loadingUrlCatalog": "Ladataan URL-luetteloa…",
+  "failedToLoadPageSearchData": "Sivujen hakutietoja ei voitu ladata.",
+  "noMatchingPages": "Vastaavia sivuja ei löytynyt.",
+  "noIndexedPages": "Sivuja ei ole vielä indeksoitu."
 }

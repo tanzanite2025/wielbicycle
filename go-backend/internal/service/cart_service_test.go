@@ -2,6 +2,7 @@ package service
 
 import (
 	"errors"
+	"math"
 	"sync"
 	"testing"
 
@@ -15,6 +16,25 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 )
+
+func TestCartQuantityOverflowIsRejectedByBothWalletPreviewAndPersistedAddition(t *testing.T) {
+	db, _ := newTestOrderService(t)
+	carts := NewCartService(repository.NewCartRepository(db), repository.NewProductRepository(db))
+	item := seedProductWithSKU(t, db, 0.01, 1, "QUANTITY-OVERFLOW")
+	variantID := item.Variants[0].ID
+	cart := seedCheckoutCart(t, db, 42, item.ID, variantID, 1, 0.01)
+	var existing product.CartItem
+	require.NoError(t, db.Where("cart_id = ?", cart.ID).First(&existing).Error)
+	require.NoError(t, db.Model(&existing).Update("quantity", math.MaxInt).Error)
+	require.NoError(t, db.First(&existing, existing.ID).Error)
+	_, err := carts.PreviewCartItemsAfterProductAddition([]product.CartItem{existing}, SyncCartItemReq{
+		ProductID: item.ID, VariantID: &variantID, Quantity: 1,
+	})
+	require.ErrorContains(t, err, "insufficient stock")
+	require.ErrorContains(t, carts.AddToCart(cart.ID, item.ID, &variantID, 1), "insufficient stock")
+	require.NoError(t, db.First(&existing, existing.ID).Error)
+	require.Equal(t, math.MaxInt, existing.Quantity)
+}
 
 func TestPurchasablePriceStockUsesMoneyCurrencyAndRejectsInvalidCurrency(t *testing.T) {
 	variant := &product.ProductVariant{ID: 7, PriceMinor: 101, Currency: "JPY", Stock: 3}
@@ -242,7 +262,7 @@ func newTestCartServiceWithDSN(t *testing.T, dsn string, maxOpenConns int) (*gor
 		&product.ProductMedia{},
 		&product.ProductSpecValue{},
 		&product.ProductVariant{},
-		&product.ProductShippingTemplateBinding{},
+
 		&product.Cart{},
 		&product.CartItem{},
 	))

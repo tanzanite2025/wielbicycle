@@ -17,6 +17,7 @@ export interface StorefrontRouteCatalogEntry {
   is_indexable: boolean
   entry_status: string
   duplicate_group_key?: string | null
+  last_seen_at?: string | null
   last_check_status?: string | null
   last_http_status?: number | null
   last_final_url?: string | null

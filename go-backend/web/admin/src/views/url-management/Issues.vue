@@ -1,7 +1,7 @@
 <template>
  <div class="space-y-4">
     <AdminPageHeader
-      title="URL 管理 / 问题队列"
+      :title="t('urlManagementTitles.issues')"
       description="刷新列表只读取已保存结果；重新扫描会先更新 URL 来源清单，再分批检查全部待处理 URL。重新检查确认恢复后，问题及其处理记录自动删除。"
     >
       <template #actions>
@@ -397,6 +397,7 @@ import {
 import type { SEOResourcePagination } from '@/modules/seo/types'
 import { useAuthStore } from '@/stores/auth'
 import { useURLOperationStore } from '@/stores/urlOperation'
+import { translateAdmin as t } from '@/i18n'
 
 const authStore = useAuthStore()
 const urlOperationStore = useURLOperationStore()

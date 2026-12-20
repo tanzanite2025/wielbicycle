@@ -29,6 +29,7 @@ func TestPublicCartSummaryUsesMinimalMediaContract(t *testing.T) {
 				PriceMinor: 7950,
 				Currency:   "USD",
 				Product: &productdomain.Product{
+					ShippingTemplateID:             &shippingTemplateID,
 					ID:                             7,
 					ProductSpecificationTemplateID: &productSpecificationTemplateID,
 					SKU:                            "INTERNAL-PRODUCT-SKU",
@@ -58,15 +59,15 @@ func TestPublicCartSummaryUsesMinimalMediaContract(t *testing.T) {
 					},
 				},
 				Variant: &productdomain.ProductVariant{
-					ID:                  variantID,
-					ProductID:           7,
-					ShippingTemplateIDs: []uint{shippingTemplateID},
-					SKU:                 "INTERNAL-VARIANT-SKU",
-					Title:               "700c / Black",
-					Weight:              1450,
-					IsDefault:           true,
-					IsActive:            true,
-					Stock:               4,
+					ID:        variantID,
+					ProductID: 7,
+
+					SKU:       "INTERNAL-VARIANT-SKU",
+					Title:     "700c / Black",
+					Weight:    1450,
+					IsDefault: true,
+					IsActive:  true,
+					Stock:     4,
 				},
 			},
 		},
@@ -80,7 +81,7 @@ func TestPublicCartSummaryUsesMinimalMediaContract(t *testing.T) {
 
 	for _, field := range []string{
 		`"product_specification_template_id"`,
-		`"shipping_template_ids"`,
+		`"shipping_template_id"`,
 		`"sku"`,
 		`"weight_grams"`,
 		`"media_asset_id"`,

@@ -4,14 +4,14 @@
 
 <section class="rounded-2xl tz-surface-card px-5 py-6 shadow-[0_16px_42px_rgba(15,23,42,0.12)] md:px-8 md:py-8">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div class="max-w-3xl">
+        <div class="max-w-3xl text-center">
           <p class="text-[14px] font-semibold uppercase tracking-[0.18em] text-[#059669]">
             {{ t('supportPayment.hero.eyebrow') }}
           </p>
           <h2 class="mt-2 text-xl font-semibold leading-tight tz-text-primary md:text-2xl">
             {{ t('supportPayment.hero.title') }}
           </h2>
-          <p class="mt-3 max-w-2xl text-sm leading-7 tz-text-secondary">
+          <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 tz-text-secondary">
             {{ t('supportPayment.hero.description') }}
           </p>
         </div>

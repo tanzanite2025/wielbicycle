@@ -3,12 +3,15 @@
     class="inline-flex items-center rounded-full border px-2 py-0.5 text-[14px] font-black uppercase tracking-wider"
     :class="toneClass"
   >
-    {{ status || '-' }}
+    {{ statusLabel }}
   </span>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   status?: string
@@ -28,5 +31,12 @@ const toneClass = computed(() => {
     return 'border-amber-500/25 bg-amber-500/10 text-amber-700'
   }
   return 'border-border bg-muted text-muted-foreground'
+})
+
+const statusLabel = computed(() => {
+  const status = String(props.status || '').toLowerCase()
+  return status
+    ? t(`riskDisputesPage.statuses.${status}`, {}, props.status)
+    : '-'
 })
 </script>

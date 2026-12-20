@@ -252,7 +252,7 @@
               <MapPin class="mt-0.5 size-3.5 text-muted-foreground" />
               <div class="min-w-0">
  <p class="font-bold text-foreground">{{ signalItems[0]?.value || '未采集地区'}}</p>
- <p class="text-[14px] text-muted-foreground">{{ signalItems[0]?.reason || '需要 visitor profile / GeoIP 层'}}</p>
+ <p class="text-[14px] text-muted-foreground">{{ signalItems[0]?.reason || t('customerContextPanel.geoIpUnavailable') }}</p>
               </div>
             </div>
           </div>
@@ -453,6 +453,7 @@ import type {
   CustomerSignal,
   CustomerWishlist,
 } from '@/modules/customer-service/customerServiceTypes'
+import { translateAdmin as t } from '@/i18n'
 
 const props = withDefaults(defineProps<{
   selectedConversation?: CustomerConversation | null

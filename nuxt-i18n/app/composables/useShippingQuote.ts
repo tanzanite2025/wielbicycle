@@ -21,6 +21,12 @@ export interface ShippingQuoteRequest {
 }
 
 export interface CheckoutQuoteRequest {
+  preview_product_addition?: {
+    product_id: number
+    variant_id?: number | null
+    quantity: number
+    selected_options?: CartItem['selected_options']
+  }
   shipping_address: {
     first_name?: string
     last_name?: string

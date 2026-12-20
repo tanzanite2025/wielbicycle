@@ -208,9 +208,7 @@ export function useStripeExpressCheckout() {
       availablePaymentMethods.value = toExpressCheckoutAvailablePaymentMethods(event.paymentMethods)
       handlers.onAvailablePaymentMethodsChange?.(event)
     })
-    mountedElement.on('click', (event) => {
-      handlers.onClick?.(event)
-    })
+    if (handlers.onClick) mountedElement.on('click', handlers.onClick)
     mountedElement.on('confirm', (event) => {
       void handlers.onConfirm?.(event)
     })

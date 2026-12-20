@@ -1,18 +1,26 @@
 import type { OrderEvidenceItem, OrderEvidenceItemStatus, OrderEvidenceItemType, OrderEvidencePackageStatus } from '@/modules/order/orderEvidenceTypes'
 import type { OrderStatusTone } from '@/modules/order/orderTypes'
 
-export const orderEvidencePackageStatusName = (status?: OrderEvidencePackageStatus | null): string => {
+type EvidenceTranslate = (key: string, params?: Record<string, string | number>, fallback?: string) => string
+
+const translatedEvidenceLabel = (
+  translate: EvidenceTranslate | undefined,
+  key: string,
+  fallback: string,
+): string => translate ? translate(key, {}, fallback) : fallback
+
+export const orderEvidencePackageStatusName = (status?: OrderEvidencePackageStatus | null, translate?: EvidenceTranslate): string => {
   switch (String(status || '').toLowerCase()) {
     case 'incomplete':
-      return '待补全'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.incomplete', '待补全')
     case 'ready':
-      return '可锁定'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.ready', '可锁定')
     case 'locked':
-      return '已锁定'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.locked', '已锁定')
     case 'superseded':
-      return '已修订'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.superseded', '已修订')
     case '':
-      return '未生成'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.table.packageMissing', '未生成')
     default:
       return String(status)
   }
@@ -33,35 +41,35 @@ export const orderEvidencePackageStatusTone = (status?: OrderEvidencePackageStat
   }
 }
 
-export const orderEvidenceItemTypeName = (type?: OrderEvidenceItemType | null): string => {
+export const orderEvidenceItemTypeName = (type?: OrderEvidenceItemType | null, translate?: EvidenceTranslate): string => {
   switch (String(type || '').toLowerCase()) {
     case 'configuration_confirmation':
-      return '配置确认单'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemType.configurationConfirmation', '配置确认单')
     case 'product_identity':
-      return '产品身份'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemType.productIdentity', '产品身份')
     case 'outbound_weight_packaging':
-      return '出库称重 / 包装'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemType.outboundWeightPackaging', '出库称重 / 包装')
     case 'signed_pod':
-      return '签收 / POD'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemType.signedPod', '签收 / POD')
     case 'spoke_qc_tension':
-      return '编轮张力表'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemType.spokeTension', '编轮张力表')
     default:
-      return String(type || '证据项')
+      return String(type || translatedEvidenceLabel(translate, 'orderEvidencePage.detail.evidenceItems', '证据项'))
   }
 }
 
-export const orderEvidenceItemStatusName = (status?: OrderEvidenceItemStatus | null): string => {
+export const orderEvidenceItemStatusName = (status?: OrderEvidenceItemStatus | null, translate?: EvidenceTranslate): string => {
   switch (String(status || '').toLowerCase()) {
     case 'missing':
-      return '缺失'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemDialog.missing', '缺失')
     case 'draft':
-      return '草稿'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemDialog.draft', '草稿')
     case 'complete':
-      return '已完成'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemDialog.complete', '已完成')
     case 'waived':
-      return '已豁免'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.itemDialog.waived', '已豁免')
     default:
-      return String(status || '未知')
+      return String(status || translatedEvidenceLabel(translate, 'common.unknown', '未知'))
   }
 }
 
@@ -78,18 +86,18 @@ export const orderEvidenceItemStatusTone = (status?: OrderEvidenceItemStatus | n
   }
 }
 
-export const orderEvidenceTrackingAssociationName = (status?: string | null): string => {
+export const orderEvidenceTrackingAssociationName = (status?: string | null, translate?: EvidenceTranslate): string => {
   switch (String(status || '').toLowerCase()) {
     case 'matched':
-      return '已匹配当前物流单'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.trackingAssociation.matched', '已匹配当前物流单')
     case 'mismatch':
-      return '与当前物流单不一致'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.trackingAssociation.mismatch', '与当前物流单不一致')
     case 'not_recorded':
-      return '人工 POD 未填写物流单号'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.trackingAssociation.notRecorded', '人工 POD 未填写物流单号')
     case 'shipment_unavailable':
-      return '当前暂无物流单'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.trackingAssociation.shipmentUnavailable', '当前暂无物流单')
     default:
-      return String(status || '未关联')
+      return String(status || translatedEvidenceLabel(translate, 'orderEvidencePage.trackingAssociation.unlinked', '未关联'))
   }
 }
 
@@ -107,16 +115,16 @@ export const orderEvidenceTrackingAssociationTone = (status?: string | null): Or
   }
 }
 
-export const orderEvidenceRequiredReasonName = (reason?: string | null): string => {
+export const orderEvidenceRequiredReasonName = (reason?: string | null, translate?: EvidenceTranslate): string => {
   switch (String(reason || '').toLowerCase()) {
     case 'base':
-      return '基础证据'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.requirement.base', '基础证据')
     case 'high_value':
-      return '高价策略'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.requirement.highValue', '高价策略')
     case 'spoke_tension_qc':
-      return '张力表规则'
+      return translatedEvidenceLabel(translate, 'orderEvidencePage.requirement.spokeTension', '张力表规则')
     default:
-      return String(reason || '规则')
+      return String(reason || translatedEvidenceLabel(translate, 'orderEvidencePage.requirement.default', '规则'))
   }
 }
 
@@ -124,18 +132,22 @@ export const orderEvidenceItemIsReadOnly = (item?: OrderEvidenceItem | null): bo
   item?.item_type === 'configuration_confirmation'
 )
 
-export const orderEvidenceItemScopeLabel = (item?: OrderEvidenceItem | null): string => (
-  item?.order_item_id ? `订单行 #${item.order_item_id}` : '订单级'
+export const orderEvidenceItemScopeLabel = (item?: OrderEvidenceItem | null, translate?: EvidenceTranslate): string => (
+  item?.order_item_id
+    ? translate
+      ? translate('orderEvidencePage.itemScope.orderLine', { lineId: item.order_item_id })
+      : `订单行 #${item.order_item_id}`
+    : translatedEvidenceLabel(translate, 'orderEvidencePage.itemScope.order', '订单级')
 )
 
 export const orderEvidenceCustomerName = (summary: {
   customer_first_name?: string | null
   customer_last_name?: string | null
-}): string => (
+}, translate?: EvidenceTranslate): string => (
   [summary.customer_first_name, summary.customer_last_name]
     .map((value) => String(value || '').trim())
     .filter(Boolean)
-    .join(' ') || '未填写姓名'
+    .join(' ') || translatedEvidenceLabel(translate, 'orderEvidencePage.table.customerNameMissing', '未填写姓名')
 )
 
 export const orderEvidencePercent = (summary: {

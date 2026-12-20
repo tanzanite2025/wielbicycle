@@ -57,6 +57,7 @@ func (h *Handler) CalculateTax(c *gin.Context) {
 		AmountMinor int64  `json:"amount_minor" binding:"required,gt=0"`
 		Country     string `json:"country" binding:"required"`
 		State       string `json:"state"`
+		City        string `json:"city"`
 		PostalCode  string `json:"postal_code"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -69,7 +70,7 @@ func (h *Handler) CalculateTax(c *gin.Context) {
 		apierror.RespondBadRequest(c, "invalid amount")
 		return
 	}
-	taxRateDecimal, taxMoney, err := h.taxRateService.CalculateTaxMoney(amountMoney, req.Country, req.State, req.PostalCode)
+	taxRateDecimal, taxMoney, err := h.taxRateService.CalculateTaxMoneyForLocation(amountMoney, req.Country, req.State, req.City, req.PostalCode)
 	if err != nil {
 		if errors.Is(err, service.ErrTaxRateUnavailable) {
 			apierror.RespondError(c, 422, "tax_rate_unavailable", err.Error())

@@ -12,6 +12,7 @@ import (
 func TestTemplatePricingMoneyPathUsesMinorThresholdsWithoutFloatArithmetic(t *testing.T) {
 	template := &shipping.ShippingTemplate{
 		Type:            "price",
+		CountryCodes:    `["US"]`,
 		Currency:        "USD",
 		DefaultFeeMinor: 99,
 		Rules: []shipping.ShippingRule{{

@@ -90,7 +90,7 @@
     <section v-else-if="!hasLiveCloudflareAccess" class="space-y-3 border bg-card p-4">
       <div>
         <h2 class="text-sm font-black">{{ connections.length ? 'Cloudflare 尚未完成授权' : '尚未连接 Cloudflare' }}</h2>
-        <p class="mt-1 text-[14px] text-muted-foreground">授权并成功读取后，这里才会显示 Cloudflare 实际返回的 Zone、DNS、代理 / TLS 和 Cache Rules。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">{{ t('cloudflareService.zoneDetailsDescription') }}</p>
       </div>
       <div v-if="connections.length" class="divide-y border-t border-dashed">
         <article v-for="connection in connections" :key="connection.id" class="py-3 first:pt-3 last:pb-0">
@@ -397,6 +397,7 @@ import servicesApi, {
 import type { LiveDomainZoneConfiguration, OpsEnvironment } from '@/api/ops'
 import { readOpsEnvironmentQuery, withOpsEnvironmentQuery } from '@/lib/opsEnvironment'
 import { useAuthStore } from '@/stores/auth'
+import { translateAdmin as t } from '@/i18n'
 
 const route = useRoute()
 const router = useRouter()

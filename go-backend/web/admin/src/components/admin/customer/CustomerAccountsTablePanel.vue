@@ -4,18 +4,18 @@
       <TableHeader>
         <TableRow>
           <TableHead class="w-20">ID</TableHead>
-          <TableHead>用户名</TableHead>
-          <TableHead>邮箱</TableHead>
-          <TableHead>姓名</TableHead>
-          <TableHead class="w-24">状态</TableHead>
-          <TableHead class="w-44">注册时间</TableHead>
+          <TableHead>{{ t('customers.table.username') }}</TableHead>
+          <TableHead>{{ t('customers.table.email') }}</TableHead>
+          <TableHead>{{ t('customers.table.name') }}</TableHead>
+          <TableHead class="w-24">{{ t('customers.table.status') }}</TableHead>
+          <TableHead class="w-44">{{ t('customers.table.createdAt') }}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableEmpty v-if="customers.length === 0" :colspan="6">
           <div class="flex flex-col items-center text-muted-foreground">
             <UsersRound class="mb-2 size-7 opacity-55" />
-            <span class="text-[14px]">暂无客户账户</span>
+            <span class="text-[14px]">{{ t('customers.table.empty') }}</span>
           </div>
         </TableEmpty>
 
@@ -50,6 +50,7 @@ import AdminPagination from '@/components/admin/AdminPagination.vue'
 import AdminStatusBadge from '@/components/admin/AdminStatusBadge.vue'
 import AdminTablePanel from '@/components/admin/AdminTablePanel.vue'
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { useAdminI18n } from '@/i18n'
 import type {
   CustomerAccount,
   CustomerDateFormatter,
@@ -76,5 +77,7 @@ const emit = defineEmits<{
   (event: 'update-page', page: number): void
   (event: 'update-page-size', pageSize: number): void
 }>()
+
+const { t } = useAdminI18n()
 </script>
 

@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "홈",
+    "summary": "스토어프론트 홈"
+  },
+  "company-about": {
+    "title": "회사 소개",
+    "summary": "회사 및 제품 철학"
+  },
+  "company-about-appearance": {
+    "title": "카본 림 외관 및 맞춤화",
+    "summary": "UD 코팅, 무도장 표면, 레이저 로고, 맞춤 납기 및 브레이크 트랙 내열성"
+  },
+  "company-about-factory": {
+    "title": "공장",
+    "summary": "카본 림 공장, 생산 규모 및 작업장 흐름"
+  },
+  "company-about-hole-patterns": {
+    "title": "맞춤형 카본 림 홀 패턴 및 드릴링 각도",
+    "summary": "림 드릴링 배치와 스포크 홀 맞춤 제작"
+  },
+  "company-certificates": {
+    "title": "인증서",
+    "summary": "회사 인증서"
+  }
+}

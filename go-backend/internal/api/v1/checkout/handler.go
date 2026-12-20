@@ -26,12 +26,13 @@ func NewHandler(checkoutService *service.CheckoutService, cartService *service.C
 }
 
 type QuoteRequest struct {
-	ShippingAddress     AddressRequest `json:"shipping_address"`
-	DisplayCurrency     string         `json:"display_currency"`
-	PaymentMethod       string         `json:"payment_method"`
-	ShippingQuoteID     string         `json:"shipping_quote_id"`
-	SelectedQuotePlanID string         `json:"selected_quote_plan_id"`
-	CouponCode          string         `json:"coupon_code"`
+	PreviewProductAddition *service.SyncCartItemReq `json:"preview_product_addition,omitempty"`
+	ShippingAddress        AddressRequest           `json:"shipping_address"`
+	DisplayCurrency        string                   `json:"display_currency"`
+	PaymentMethod          string                   `json:"payment_method"`
+	ShippingQuoteID        string                   `json:"shipping_quote_id"`
+	SelectedQuotePlanID    string                   `json:"selected_quote_plan_id"`
+	CouponCode             string                   `json:"coupon_code"`
 }
 
 type AddressRequest struct {
@@ -68,31 +69,22 @@ func (h *Handler) Quote(c *gin.Context) {
 		apierror.RespondInternalError(c, err)
 		return
 	}
-	if len(summary.Items) == 0 {
-		apierror.RespondBadRequest(c, "Cart is empty")
-		return
-	}
-	items := make([]order.OrderItem, len(summary.Items))
-	for i, item := range summary.Items {
-		priceMoney, priceErr := item.PriceMoney()
-		if priceErr != nil {
-			apierror.RespondBadRequest(c, priceErr.Error())
+	cartItems := summary.Items
+	if req.PreviewProductAddition != nil {
+		cartItems, err = h.cartService.PreviewCartItemsAfterProductAddition(cartItems, *req.PreviewProductAddition)
+		if err != nil {
+			apierror.RespondBadRequest(c, err.Error())
 			return
 		}
-		items[i] = order.OrderItem{
-			ProductID:         item.ProductID,
-			VariantID:         item.VariantID,
-			Quantity:          item.Quantity,
-			Currency:          priceMoney.Currency().String(),
-			PriceMinor:        priceMoney.AmountMinor(),
-			ConfigurationData: append([]byte(nil), item.ConfigurationData...),
-			ConfigurationHash: item.ConfigurationHash,
-		}
+	}
+	if len(cartItems) == 0 {
+		apierror.RespondBadRequest(c, "Cart is empty")
+		return
 	}
 
 	quote, err := h.checkoutService.Quote(service.CheckoutQuoteInput{
 		UserID:              userID,
-		Items:               items,
+		Items:               cartItems,
 		ShippingAddress:     toOrderAddress(req.ShippingAddress),
 		DisplayCurrency:     req.DisplayCurrency,
 		PaymentMethod:       req.PaymentMethod,

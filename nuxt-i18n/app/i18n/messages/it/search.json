@@ -5,5 +5,9 @@
   "popularAriaLabel": "Ricerche popolari",
   "recommendedProducts": "Prodotti consigliati",
   "recommendedProductsTitle": "Inizia dai prodotti più popolari",
-  "recommendedCategoriesTitle": "Sfoglia per tipologia"
+  "recommendedCategoriesTitle": "Sfoglia per tipologia",
+  "loadingUrlCatalog": "Caricamento del catalogo degli URL…",
+  "failedToLoadPageSearchData": "Impossibile caricare i dati di ricerca delle pagine.",
+  "noMatchingPages": "Nessuna pagina corrispondente.",
+  "noIndexedPages": "Non è ancora stata indicizzata alcuna pagina."
 }

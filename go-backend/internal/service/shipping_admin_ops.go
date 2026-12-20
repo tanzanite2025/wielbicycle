@@ -9,28 +9,6 @@ import (
 	"commerce-platform/internal/repository"
 )
 
-func (s *ShippingService) ListFpxChannels(enabledOnly bool) ([]shipping.FpxChannel, error) {
-	return s.shippingRepo.FindAllFpxChannels(enabledOnly)
-}
-
-func (s *ShippingService) ListFpxChannelsForEnvironment(environment string, enabledOnly bool) ([]shipping.FpxChannel, error) {
-	return s.shippingRepo.FindAllFpxChannelsForEnvironment(environment, enabledOnly)
-}
-
-func (s *ShippingService) GetFpxChannel(id uint) (*shipping.FpxChannel, error) {
-	return s.shippingRepo.FindFpxChannelByID(id)
-}
-
-func (s *ShippingService) UpdateFpxChannel(channel *shipping.FpxChannel) error {
-	if channel == nil {
-		return errors.New("4PX channel is required")
-	}
-	if err := channel.Validate(); err != nil {
-		return err
-	}
-	return s.shippingRepo.UpdateFpxChannel(channel)
-}
-
 func (s *ShippingService) ListCarriers(enabledOnly bool) ([]shipping.Carrier, error) {
 	return s.shippingRepo.FindAllCarriers(enabledOnly)
 }
@@ -176,11 +154,6 @@ func (s *ShippingService) CreateCarrierService(service *shipping.CarrierService)
 	if err := s.prepareCarrierServiceCurrency(service); err != nil {
 		return err
 	}
-	collectionServices := []shipping.CarrierService{*service}
-	if err := s.validateAndHydratePublishedCarrierServiceCollections(collectionServices); err != nil {
-		return err
-	}
-	*service = collectionServices[0]
 	return s.shippingRepo.CreateCarrierService(service)
 }
 
@@ -188,11 +161,6 @@ func (s *ShippingService) UpdateCarrierService(service *shipping.CarrierService)
 	if err := s.prepareCarrierServiceCurrency(service); err != nil {
 		return err
 	}
-	collectionServices := []shipping.CarrierService{*service}
-	if err := s.validateAndHydratePublishedCarrierServiceCollections(collectionServices); err != nil {
-		return err
-	}
-	*service = collectionServices[0]
 	return s.shippingRepo.UpdateCarrierService(service)
 }
 

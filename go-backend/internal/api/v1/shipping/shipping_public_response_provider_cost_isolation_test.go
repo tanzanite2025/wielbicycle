@@ -28,7 +28,7 @@ func TestPublicShippingHTTPResponsesExcludeProviderCostsAndPreserveCustomerPrici
 	sqlDB.SetMaxOpenConns(1)
 	t.Cleanup(func() { _ = sqlDB.Close() })
 	require.NoError(t, db.AutoMigrate(&shippingdomain.Carrier{}, &shippingdomain.CarrierService{},
-		&shippingdomain.ShippingRouteGroup{}, &shippingdomain.ShippingRouteGroupCarrierService{},
+
 		&shippingdomain.ShippingTemplate{}, &shippingdomain.ShippingRule{}))
 
 	carrier := shippingdomain.Carrier{Name: "Independent provider", Code: "INDEPENDENT", Enabled: true,
@@ -43,10 +43,8 @@ func TestPublicShippingHTTPResponsesExcludeProviderCostsAndPreserveCustomerPrici
 	}
 	require.NoError(t, db.Create(&route).Error)
 	shippingRepository := repository.NewShippingRepository(db)
-	aggregate := shippingdomain.ShippingRouteGroup{Name: "US routes", Enabled: true}
-	require.NoError(t, shippingRepository.CreateShippingRouteGroup(&aggregate, []uint{route.ID}))
 	template := shippingdomain.ShippingTemplate{
-		Name: "Buyer standard delivery", Type: "weight", Currency: "USD", Enabled: true, RouteGroupID: &aggregate.ID,
+		Name: "Buyer standard delivery", Type: "weight", Currency: "USD", Enabled: true, CountryCodes: `["US"]`,
 		CustomerBillingMode: "actual_weight", CustomerFirstWeightGrams: 500, CustomerAdditionalWeightGrams: 100,
 		CustomerFuelSurchargePercentDecimal: "2", CustomerRemoteSurchargeMinor: 300,
 		CustomerRemotePostalCodes: `["123*"]`, CustomerEtaMinDays: 3, CustomerEtaMaxDays: 7,
@@ -94,20 +92,18 @@ func TestPublicShippingHTTPResponsesExcludeProviderCostsAndPreserveCustomerPrici
 				rules := payload["rules"].([]interface{})
 				require.Len(t, rules, 1)
 				assert.Equal(t, float64(1200), rules[0].(map[string]interface{})["fee_minor"])
-				aggregatePayload := payload["route_group"].(map[string]interface{})
-				assert.Equal(t, `["US"]`, aggregatePayload["countries"])
-				members := aggregatePayload["carrier_services"].([]interface{})
-				require.Len(t, members, 1)
-				payload = members[0].(map[string]interface{})
-			}
-			assert.Equal(t, "ROUTE-US", payload["service_code"])
-			assert.Equal(t, `["US"]`, payload["countries"])
-			for _, providerField := range []string{
-				"currency", "billing_mode", "first_weight_grams", "additional_weight_grams",
-				"min_charge_weight_grams", "volumetric_divisor", "fuel_surcharge_percent_decimal",
-				"remote_surcharge_minor", "remote_postal_codes", "eta_min_days", "eta_max_days", "description",
-			} {
-				assert.NotContains(t, payload, providerField)
+				assert.Equal(t, `["US"]`, payload["country_codes"])
+				assert.NotContains(t, payload, "route_group")
+			} else {
+				assert.Equal(t, "ROUTE-US", payload["service_code"])
+				assert.Equal(t, `["US"]`, payload["countries"])
+				for _, providerField := range []string{
+					"currency", "billing_mode", "first_weight_grams", "additional_weight_grams",
+					"min_charge_weight_grams", "volumetric_divisor", "fuel_surcharge_percent_decimal",
+					"remote_surcharge_minor", "remote_postal_codes", "eta_min_days", "eta_max_days", "description",
+				} {
+					assert.NotContains(t, payload, providerField)
+				}
 			}
 			assert.NotContains(t, recorder.Body.String(), "private provider")
 			assert.NotContains(t, recorder.Body.String(), "provider@example.test")

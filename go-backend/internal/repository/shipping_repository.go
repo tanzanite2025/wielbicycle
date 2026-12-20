@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"sort"
 	"strings"
 	"time"
 
@@ -38,18 +37,6 @@ type TrackingShipmentFilter struct {
 	Enabled             *bool
 	DueOnly             bool
 	Limit               int
-}
-
-type FpxOverviewCounts struct {
-	ChannelTotal        int64
-	EnabledChannelTotal int64
-}
-
-type FpxChannelUpsertStats struct {
-	Scanned          int
-	Added            int
-	Updated          int
-	PreservedEnabled int
 }
 
 func NewShippingRepository(db *gorm.DB) *ShippingRepository {
@@ -140,7 +127,7 @@ func int64PointerEqual(value *int64, expected int64) bool {
 // FindTemplateByID 閺嶈宓両D閺屻儲澹樺Ο鈩冩緲
 func (r *ShippingRepository) FindTemplateByID(id uint) (*shipping.ShippingTemplate, error) {
 	var t shipping.ShippingTemplate
-	err := r.db.Preload("RouteGroup.CarrierServices.Carrier").Preload("Rules", func(db *gorm.DB) *gorm.DB {
+	err := r.db.Preload("Rules", func(db *gorm.DB) *gorm.DB {
 		return db.Order("min_value_minor ASC, min_value ASC, id ASC")
 	}).First(&t, id).Error
 	if err != nil {
@@ -161,7 +148,7 @@ func (r *ShippingRepository) FindTemplatesByIDs(ids []uint) (map[uint]*shipping.
 	}
 
 	var templates []shipping.ShippingTemplate
-	if err := r.db.Preload("RouteGroup.CarrierServices.Carrier").Preload("Rules", func(db *gorm.DB) *gorm.DB {
+	if err := r.db.Preload("Rules", func(db *gorm.DB) *gorm.DB {
 		return db.Order("min_value_minor ASC, min_value ASC, id ASC")
 	}).Where("id IN ?", ids).Find(&templates).Error; err != nil {
 		return nil, err
@@ -182,7 +169,7 @@ func (r *ShippingRepository) FindTemplatesByIDs(ids []uint) (map[uint]*shipping.
 // FindAllTemplates 閺屻儲澹橀幍鈧張澶嬆侀弶?
 func (r *ShippingRepository) FindAllTemplates() ([]shipping.ShippingTemplate, error) {
 	var templates []shipping.ShippingTemplate
-	err := r.db.Preload("RouteGroup.CarrierServices.Carrier").Preload("Rules", func(db *gorm.DB) *gorm.DB {
+	err := r.db.Preload("Rules", func(db *gorm.DB) *gorm.DB {
 		return db.Order("min_value_minor ASC, min_value ASC, id ASC")
 	}).Find(&templates).Error
 	if err == nil {
@@ -191,170 +178,11 @@ func (r *ShippingRepository) FindAllTemplates() ([]shipping.ShippingTemplate, er
 	return templates, err
 }
 
-func (r *ShippingRepository) FindAllShippingRouteGroups() ([]shipping.ShippingRouteGroup, error) {
-	var groups []shipping.ShippingRouteGroup
-	err := r.db.Preload("CarrierServices", func(db *gorm.DB) *gorm.DB {
-		return db.Order("shipping_carrier_services.sort_order ASC, shipping_carrier_services.id ASC")
-	}).Preload("CarrierServices.Carrier").Order("sort_order ASC, id ASC").Find(&groups).Error
-	return groups, err
-}
-
-func (r *ShippingRepository) FindShippingRouteGroupByID(id uint) (*shipping.ShippingRouteGroup, error) {
-	var group shipping.ShippingRouteGroup
-	err := r.db.Preload("CarrierServices").Preload("CarrierServices.Carrier").First(&group, id).Error
-	if err != nil {
-		return nil, err
-	}
-	return &group, nil
-}
-
-func (r *ShippingRepository) CreateShippingRouteGroup(group *shipping.ShippingRouteGroup, carrierServiceIDs []uint, publishedServices ...[]shipping.CarrierService) error {
-	return r.db.Transaction(func(tx *gorm.DB) error {
-		enabled := group.Enabled
-		if err := tx.Omit("CarrierServices").Create(group).Error; err != nil {
-			return err
-		}
-		if !enabled {
-			if err := tx.Model(group).Update("enabled", false).Error; err != nil {
-				return err
-			}
-			group.Enabled = false
-		}
-		ids, err := upsertPublishedRouteAggregateCarrierServiceIdentities(tx, carrierServiceIDs, publishedServices)
-		if err != nil {
-			return err
-		}
-		if err := replaceRouteGroupCarrierServiceIDs(tx, group.ID, ids); err != nil {
-			return err
-		}
-		return deriveShippingRouteAggregateCountriesFromMembers(tx, group)
-	})
-}
-
-func (r *ShippingRepository) UpdateShippingRouteGroup(group *shipping.ShippingRouteGroup, carrierServiceIDs []uint, publishedServices ...[]shipping.CarrierService) error {
-	return r.db.Transaction(func(tx *gorm.DB) error {
-		if err := tx.Model(&shipping.ShippingRouteGroup{}).Where("id = ?", group.ID).Updates(map[string]interface{}{
-			"name": group.Name, "description": group.Description, "countries": group.Countries,
-			"enabled": group.Enabled, "sort_order": group.SortOrder,
-		}).Error; err != nil {
-			return err
-		}
-		ids, err := upsertPublishedRouteAggregateCarrierServiceIdentities(tx, carrierServiceIDs, publishedServices)
-		if err != nil {
-			return err
-		}
-		if err := replaceRouteGroupCarrierServiceIDs(tx, group.ID, ids); err != nil {
-			return err
-		}
-		return deriveShippingRouteAggregateCountriesFromMembers(tx, group)
-	})
-}
-
-func (r *ShippingRepository) DeleteShippingRouteGroup(id uint) error {
-	return r.db.Transaction(func(tx *gorm.DB) error {
-		var group shipping.ShippingRouteGroup
-		if err := tx.First(&group, id).Error; err != nil {
-			return err
-		}
-		var count int64
-		if err := tx.Model(&shipping.ShippingTemplate{}).Where("route_group_id = ?", id).Count(&count).Error; err != nil {
-			return err
-		}
-		if count > 0 {
-			return errors.New("route aggregate is referenced by customer billing templates")
-		}
-		return tx.Delete(&group).Error
-	})
-}
-
-func upsertPublishedRouteAggregateCarrierServiceIdentities(tx *gorm.DB, existingIDs []uint, selections [][]shipping.CarrierService) ([]uint, error) {
-	ids := append([]uint(nil), existingIDs...)
-	for _, services := range selections {
-		for _, service := range services {
-			var existing shipping.CarrierService
-			err := tx.Where("carrier_id = ? AND service_code = ?", service.CarrierID, service.ServiceCode).First(&existing).Error
-			if errors.Is(err, gorm.ErrRecordNotFound) {
-				if err := tx.Create(&service).Error; err != nil {
-					return nil, err
-				}
-				ids = append(ids, service.ID)
-			} else if err != nil {
-				return nil, err
-			} else {
-				// Reusing a published identity never overwrites provider costs or existing quote prices.
-				if err := tx.Model(&existing).Updates(map[string]interface{}{
-					"fpx_channel_id": service.FpxChannelID,
-					"service_name":   service.ServiceName, "countries": service.Countries,
-				}).Error; err != nil {
-					return nil, err
-				}
-				ids = append(ids, existing.ID)
-			}
-		}
-	}
-	return ids, nil
-}
-
-func deriveShippingRouteAggregateCountriesFromMembers(tx *gorm.DB, group *shipping.ShippingRouteGroup) error {
-	var services []shipping.CarrierService
-	if err := tx.Joins("JOIN shipping_route_group_carrier_services membership ON membership.carrier_service_id = shipping_carrier_services.id").
-		Where("membership.route_group_id = ?", group.ID).Find(&services).Error; err != nil {
-		return err
-	}
-	countries := make(map[string]struct{})
-	for _, service := range services {
-		var codes []string
-		if err := json.Unmarshal([]byte(shipping.NormalizeShippingServiceCollectionCountryCodes(service.Countries)), &codes); err != nil {
-			return err
-		}
-		for _, code := range codes {
-			countries[code] = struct{}{}
-		}
-	}
-	codes := make([]string, 0, len(countries))
-	for code := range countries {
-		codes = append(codes, code)
-	}
-	sort.Strings(codes)
-	encoded, err := json.Marshal(codes)
-	if err != nil {
-		return err
-	}
-	group.Countries = string(encoded)
-	return tx.Model(group).Update("countries", group.Countries).Error
-}
-
-func replaceRouteGroupCarrierServiceIDs(tx *gorm.DB, routeGroupID uint, carrierServiceIDs []uint) error {
-	if err := tx.Where("route_group_id = ?", routeGroupID).Delete(&shipping.ShippingRouteGroupCarrierService{}).Error; err != nil {
-		return err
-	}
-	seen := make(map[uint]struct{}, len(carrierServiceIDs))
-	for index, carrierServiceID := range carrierServiceIDs {
-		if carrierServiceID == 0 {
-			return errors.New("carrier service id must be positive")
-		}
-		var service shipping.CarrierService
-		if err := tx.First(&service, carrierServiceID).Error; err != nil {
-			return err
-		}
-		if _, exists := seen[carrierServiceID]; exists {
-			continue
-		}
-		seen[carrierServiceID] = struct{}{}
-		if err := tx.Create(&shipping.ShippingRouteGroupCarrierService{
-			RouteGroupID: routeGroupID, CarrierServiceID: carrierServiceID, SortOrder: index,
-		}).Error; err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
 func (r *ShippingRepository) CreateTemplateWithRules(template *shipping.ShippingTemplate, rules []shipping.ShippingRule) error {
 	return r.db.Transaction(func(tx *gorm.DB) error {
 		enabled := template.Enabled
 		template.Rules = nil
-		if err := tx.Omit("RouteGroup").Create(template).Error; err != nil {
+		if err := tx.Create(template).Error; err != nil {
 			return err
 		}
 		if !enabled {
@@ -401,7 +229,6 @@ func (r *ShippingRepository) UpdateTemplateWithRules(template *shipping.Shipping
 			"type":                                    template.Type,
 			"template_kind":                           template.TemplateKind,
 			"is_system_managed":                       template.IsSystemManaged,
-			"route_group_id":                          template.RouteGroupID,
 			"customer_billing_mode":                   template.CustomerBillingMode,
 			"customer_first_weight_grams":             template.CustomerFirstWeightGrams,
 			"customer_additional_weight_grams":        template.CustomerAdditionalWeightGrams,
@@ -417,6 +244,7 @@ func (r *ShippingRepository) UpdateTemplateWithRules(template *shipping.Shipping
 			"free_threshold_minor":                    template.FreeThresholdMinor,
 			"default_fee_minor":                       template.DefaultFeeMinor,
 			"free_shipping_countries":                 template.FreeShippingCountries,
+			"country_codes":                           template.CountryCodes,
 			"description":                             template.Description,
 			"enabled":                                 template.Enabled,
 		}
@@ -470,11 +298,11 @@ func (r *ShippingRepository) DeleteTemplate(id uint) error {
 			return err
 		}
 		var bindingCount int64
-		if err := tx.Model(&product.ProductShippingTemplateBinding{}).Where("shipping_template_id = ?", id).Count(&bindingCount).Error; err != nil {
+		if err := tx.Model(&product.Product{}).Where("shipping_template_id = ?", id).Count(&bindingCount).Error; err != nil {
 			return err
 		}
 		if bindingCount > 0 {
-			return errors.New("customer billing template is referenced by SKUs")
+			return errors.New("customer billing template is referenced by products")
 		}
 		if tx.Migrator().HasTable(&shipping.ShippingDisplayPriceSnapshot{}) {
 			if err := tx.Where("template_id = ?", id).Delete(&shipping.ShippingDisplayPriceSnapshot{}).Error; err != nil {
@@ -488,156 +316,7 @@ func (r *ShippingRepository) DeleteTemplate(id uint) error {
 	})
 }
 
-// ShippingRule 閻╃鍙ч弬瑙勭《
-
-// CreateRule 閸掓稑缂撴潻鎰瀭鐟欏嫬鍨?
-func (r *ShippingRepository) FindAllFpxChannels(enabledOnly bool) ([]shipping.FpxChannel, error) {
-	return r.FindAllFpxChannelsForEnvironment(shipping.FpxChannelEnvironmentProduction, enabledOnly)
-}
-
-func (r *ShippingRepository) FindAllFpxChannelsForEnvironment(environment string, enabledOnly bool) ([]shipping.FpxChannel, error) {
-	environment, err := shipping.NormalizeFpxChannelEnvironment(environment)
-	if err != nil {
-		return nil, err
-	}
-	var channels []shipping.FpxChannel
-	query := r.db.Where("environment = ?", environment).Order("service_code ASC").Order("id ASC")
-	if enabledOnly {
-		query = query.Where("enabled = ?", true)
-	}
-	return channels, query.Find(&channels).Error
-}
-
-func (r *ShippingRepository) FindFpxChannelByID(id uint) (*shipping.FpxChannel, error) {
-	var channel shipping.FpxChannel
-	if err := r.db.First(&channel, id).Error; err != nil {
-		return nil, err
-	}
-	return &channel, nil
-}
-
-func (r *ShippingRepository) CreateFpxChannel(channel *shipping.FpxChannel) error {
-	return r.db.Create(channel).Error
-}
-
-// UpsertFpxChannels imports the official 4PX service directory without
-// changing an operator's enabled decision. Newly discovered services remain
-// disabled until they are explicitly confirmed in the service collection tab.
-func (r *ShippingRepository) UpsertFpxChannels(channels []shipping.FpxChannel) (FpxChannelUpsertStats, error) {
-	return r.UpsertFpxChannelsForEnvironment(shipping.FpxChannelEnvironmentProduction, channels)
-}
-
-func (r *ShippingRepository) UpsertFpxChannelsForEnvironment(environment string, channels []shipping.FpxChannel) (FpxChannelUpsertStats, error) {
-	environment, err := shipping.NormalizeFpxChannelEnvironment(environment)
-	if err != nil {
-		return FpxChannelUpsertStats{}, err
-	}
-	stats := FpxChannelUpsertStats{Scanned: len(channels)}
-	if len(channels) == 0 {
-		return stats, nil
-	}
-
-	prepared := make([]shipping.FpxChannel, 0, len(channels))
-	positions := make(map[string]int, len(channels))
-	for i := range channels {
-		channel := channels[i]
-		channel.Environment = environment
-		if err := channel.Validate(); err != nil {
-			return FpxChannelUpsertStats{}, err
-		}
-		// Imports may discover services, but only an operator may approve them.
-		channel.Enabled = false
-		channel.UpdatedAt = time.Now().UTC()
-		if position, exists := positions[channel.ServiceCode]; exists {
-			prepared[position].DisplayName = channel.DisplayName
-			continue
-		}
-		positions[channel.ServiceCode] = len(prepared)
-		prepared = append(prepared, channel)
-	}
-
-	err = r.db.Transaction(func(tx *gorm.DB) error {
-		serviceCodes := make([]string, 0, len(prepared))
-		for _, channel := range prepared {
-			serviceCodes = append(serviceCodes, channel.ServiceCode)
-		}
-
-		var existing []shipping.FpxChannel
-		if err := tx.Where("environment = ? AND service_code IN ? AND deleted_at IS NULL", environment, serviceCodes).Find(&existing).Error; err != nil {
-			return err
-		}
-		existingByCode := make(map[string]shipping.FpxChannel, len(existing))
-		for _, channel := range existing {
-			existingByCode[channel.ServiceCode] = channel
-		}
-		for i, channel := range prepared {
-			if existingChannel, exists := existingByCode[channel.ServiceCode]; exists {
-				stats.Updated++
-				if existingChannel.Enabled {
-					stats.PreservedEnabled++
-				}
-				if channel.Countries == "[]" && existingChannel.Countries != "" && existingChannel.Countries != "[]" {
-					prepared[i].Countries = existingChannel.Countries
-				}
-			} else {
-				stats.Added++
-			}
-		}
-
-		return tx.Clauses(clause.OnConflict{
-			Columns:     []clause.Column{{Name: "environment"}, {Name: "service_code"}},
-			TargetWhere: clause.Where{Exprs: []clause.Expression{clause.Expr{SQL: "deleted_at IS NULL"}}},
-			DoUpdates:   clause.AssignmentColumns([]string{"display_name", "countries", "updated_at"}),
-		}).Create(&prepared).Error
-	})
-	if err != nil {
-		return FpxChannelUpsertStats{}, err
-	}
-	return stats, nil
-}
-
-func (r *ShippingRepository) UpdateFpxChannel(channel *shipping.FpxChannel) error {
-	result := r.db.Model(&shipping.FpxChannel{}).
-		Where("id = ? AND deleted_at IS NULL", channel.ID).
-		UpdateColumns(map[string]interface{}{
-			"enabled":    channel.Enabled,
-			"updated_at": gorm.Expr("NOW()"),
-		})
-	if result.Error != nil {
-		return result.Error
-	}
-	if result.RowsAffected == 0 {
-		return gorm.ErrRecordNotFound
-	}
-	return nil
-}
-
-func (r *ShippingRepository) DeleteFpxChannel(id uint) error {
-	result := r.db.Delete(&shipping.FpxChannel{}, id)
-	if result.Error != nil {
-		return result.Error
-	}
-	if result.RowsAffected == 0 {
-		return gorm.ErrRecordNotFound
-	}
-	return nil
-}
-
-func (r *ShippingRepository) GetFpxOverviewCounts() (FpxOverviewCounts, error) {
-	var counts FpxOverviewCounts
-	if err := r.db.Model(&shipping.FpxChannel{}).
-		Where("environment = ?", shipping.FpxChannelEnvironmentProduction).
-		Count(&counts.ChannelTotal).Error; err != nil {
-		return counts, err
-	}
-	if err := r.db.Model(&shipping.FpxChannel{}).
-		Where("environment = ? AND enabled = ?", shipping.FpxChannelEnvironmentProduction, true).
-		Count(&counts.EnabledChannelTotal).Error; err != nil {
-		return counts, err
-	}
-
-	return counts, nil
-}
+// ShippingRule query and write operations follow.
 
 func (r *ShippingRepository) CreateRule(rule *shipping.ShippingRule) error {
 	return r.db.Transaction(func(tx *gorm.DB) error {
@@ -1648,36 +1327,6 @@ func (r *ShippingRepository) FindAllCarrierServices(enabledOnly bool) ([]shippin
 	return services, err
 }
 
-// FindEnabledCarrierServicesForRouteAggregates reads the aggregate membership
-// table. A carrier identity can be reused by multiple independent customer templates.
-type carrierServiceRouteAggregateMembershipProjection struct {
-	shipping.CarrierService
-	AggregateMembershipID uint `gorm:"column:aggregate_membership_id"`
-}
-
-func (r *ShippingRepository) FindEnabledCarrierServicesForRouteAggregates(routeGroupIDs []uint) ([]shipping.CarrierService, error) {
-	services := make([]shipping.CarrierService, 0)
-	if len(routeGroupIDs) == 0 {
-		return services, nil
-	}
-	var memberships []carrierServiceRouteAggregateMembershipProjection
-	err := r.db.Model(&shipping.CarrierService{}).Select("shipping_carrier_services.*, membership.route_group_id AS aggregate_membership_id").
-		Preload("Carrier").
-		Joins("JOIN shipping_route_group_carrier_services membership ON membership.carrier_service_id = shipping_carrier_services.id").
-		Joins("JOIN shipping_route_groups aggregates ON aggregates.id = membership.route_group_id AND aggregates.deleted_at IS NULL AND aggregates.enabled = ?", true).
-		Where("membership.route_group_id IN ? AND shipping_carrier_services.enabled = ?", routeGroupIDs, true).
-		Order("membership.sort_order ASC, shipping_carrier_services.id ASC").Find(&memberships).Error
-	if err != nil {
-		return nil, err
-	}
-	for index := range memberships {
-		service := memberships[index].CarrierService
-		service.RouteGroupID = &memberships[index].AggregateMembershipID
-		services = append(services, service)
-	}
-	return services, nil
-}
-
 func (r *ShippingRepository) FindCarrierServiceByID(id uint) (*shipping.CarrierService, error) {
 	var service shipping.CarrierService
 	err := r.db.
@@ -1706,7 +1355,6 @@ func (r *ShippingRepository) CreateCarrierService(service *shipping.CarrierServi
 func (r *ShippingRepository) UpdateCarrierService(service *shipping.CarrierService) error {
 	updates := map[string]interface{}{
 		"carrier_id":                     service.CarrierID,
-		"fpx_channel_id":                 service.FpxChannelID,
 		"service_code":                   service.ServiceCode,
 		"service_name":                   service.ServiceName,
 		"route_name":                     service.RouteName,

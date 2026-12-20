@@ -3,9 +3,9 @@
     <DialogContent size="xl">
       <form @submit.prevent="submit">
         <DialogHeader>
-          <DialogTitle>发货取证 · {{ order?.order_number || `订单 #${order?.id || '-'}` }}</DialogTitle>
+          <DialogTitle>{{ t('orderFulfillment.title') }} · {{ order?.order_number || `${t('orderFulfillment.order')} #${order?.id || '-'}` }}</DialogTitle>
           <DialogDescription>
-            发货前一次性保存产品、包装和必要的张力表照片；提交成功后才会写入发货状态。
+            {{ t('orderFulfillment.description') }}
           </DialogDescription>
         </DialogHeader>
 
@@ -17,26 +17,26 @@
           <template v-else-if="result?.package">
             <section class="grid gap-3 sm:grid-cols-3">
               <div class="summary-box">
-                <span class="field-label">ORDER / 订单金额</span>
+                <span class="field-label">{{ t('orderFulfillment.orderAmount') }}</span>
                 <strong>{{ formatMoney(result.package.order_total_usd_snapshot, 'USD') }} USD</strong>
-                <span v-if="result.package.is_high_value" class="summary-note text-amber-700">高价值订单策略</span>
+                <span v-if="result.package.is_high_value" class="summary-note text-amber-700">{{ t('orderFulfillment.highValuePolicy') }}</span>
               </div>
               <div class="summary-box">
-                <span class="field-label">EVIDENCE / 当前完整度</span>
+                <span class="field-label">{{ t('orderFulfillment.evidenceCompleteness') }}</span>
                 <strong>{{ result.completeness.percent }}%</strong>
-                <span class="summary-note">{{ result.completeness.satisfied }}/{{ result.completeness.total }} 已满足</span>
+                <span class="summary-note">{{ t('orderFulfillment.satisfiedCount', { satisfied: result.completeness.satisfied, total: result.completeness.total }) }}</span>
               </div>
               <div class="summary-box">
-                <span class="field-label">POD / 签收证据</span>
-                <strong class="text-blue-700">发货后补录</strong>
-                <span class="summary-note">不会阻塞本次发货</span>
+                <span class="field-label">{{ t('orderFulfillment.proofOfDelivery') }}</span>
+                <strong class="text-blue-700">{{ t('orderFulfillment.addAfterShipping') }}</strong>
+                <span class="summary-note">{{ t('orderFulfillment.doesNotBlockShipping') }}</span>
               </div>
             </section>
 
             <section class="space-y-3">
               <div>
-                <h3 class="section-title">产品照片 / PRODUCT IDENTITY</h3>
-                <p class="section-description">每个订单行至少上传一张发货前实物照片。没有序列号时填写批次、SKU 或人工识别备注即可。</p>
+                <h3 class="section-title">{{ t('orderFulfillment.productPhotos') }}</h3>
+                <p class="section-description">{{ t('orderFulfillment.productPhotosDescription') }}</p>
               </div>
 
               <div
@@ -45,27 +45,27 @@
                 class="evidence-row"
               >
                 <div class="min-w-0">
-                  <p class="truncate text-sm font-black">{{ orderItem.product_name || '未命名产品' }}</p>
+                  <p class="truncate text-sm font-black">{{ orderItem.product_name || t('orderFulfillment.unnamedProduct') }}</p>
                   <p class="mt-1 text-[14px] text-muted-foreground">
-                    {{ orderItem.sku || '无 SKU' }} · 数量 {{ orderItem.quantity || 0 }} · 订单行 #{{ orderItem.id || '-' }}
+                    {{ orderItem.sku || t('orderFulfillment.noSku') }} · {{ t('orderFulfillment.quantity', { quantity: orderItem.quantity || 0 }) }} · {{ t('orderFulfillment.orderLine', { lineId: orderItem.id || '-' }) }}
                   </p>
                   <p class="mt-1 text-[14px] text-muted-foreground">
-                    已有附件 {{ attachmentCount(identityItem(orderItem.id)) }} 个
+                    {{ t('orderFulfillment.existingAttachments', { count: attachmentCount(identityItem(orderItem.id)) }) }}
                   </p>
                 </div>
 
                 <div class="grid gap-3 sm:grid-cols-3">
                   <label class="block space-y-1">
-                    <span class="field-label">SERIAL / 序列号</span>
-                    <Input v-model="identityDraft(orderItem.id).serial_number" placeholder="没有可留空" />
+                    <span class="field-label">{{ t('orderFulfillment.serialNumber') }}</span>
+                    <Input v-model="identityDraft(orderItem.id).serial_number" :placeholder="t('orderFulfillment.serialNumberPlaceholder')" />
                   </label>
                   <label class="block space-y-1">
-                    <span class="field-label">BATCH / 批次</span>
-                    <Input v-model="identityDraft(orderItem.id).batch_number" placeholder="批次或生产批号" />
+                    <span class="field-label">{{ t('orderFulfillment.batchNumber') }}</span>
+                    <Input v-model="identityDraft(orderItem.id).batch_number" :placeholder="t('orderFulfillment.batchNumberPlaceholder')" />
                   </label>
                   <label class="block space-y-1">
-                    <span class="field-label">IDENTIFIER / 人工识别备注</span>
-                    <Input v-model="identityDraft(orderItem.id).capture_note" placeholder="例如 SKU + 订单行唯一标识" />
+                    <span class="field-label">{{ t('orderFulfillment.identifierNote') }}</span>
+                    <Input v-model="identityDraft(orderItem.id).capture_note" :placeholder="t('orderFulfillment.identifierNotePlaceholder')" />
                   </label>
                 </div>
 
@@ -81,14 +81,14 @@
                   >
                   <label :for="`identity-file-${orderItem.id}`" class="upload-button">
                     <Camera class="size-3.5" />
-                    添加产品照片
+                    {{ t('orderFulfillment.addProductPhoto') }}
                   </label>
                   <span v-for="file in identityDraft(orderItem.id).files" :key="fileKey(file)" class="file-chip">
                     {{ file.name }}
                     <button
                       type="button"
                       class="remove-file"
-                      :aria-label="`移除 ${file.name}`"
+                      :aria-label="t('orderFulfillment.removeFile', { fileName: file.name })"
                       @click="removeFile(orderItem.id, 'identity', file)"
                     >
                       <X class="size-3" />
@@ -100,27 +100,27 @@
 
             <section v-if="outboundItem" class="space-y-3">
               <div>
-                <h3 class="section-title">出库包装照片 / OUTBOUND PACKAGING</h3>
-                <p class="section-description">记录实际打包后的毛重、包裹数量和包装方式，并上传照片。</p>
+                <h3 class="section-title">{{ t('orderFulfillment.outboundPackagingPhotos') }}</h3>
+                <p class="section-description">{{ t('orderFulfillment.outboundPackagingDescription') }}</p>
               </div>
               <div class="evidence-row">
                 <div class="grid gap-3 sm:grid-cols-2">
                   <label class="block space-y-1">
-                    <span class="field-label">GROSS WEIGHT / 毛重（克）</span>
-                    <Input v-model="outbound.gross_weight_g" type="number" min="1" step="1" placeholder="例如 12640" />
+                    <span class="field-label">{{ t('orderFulfillment.grossWeight') }}</span>
+                    <Input v-model="outbound.gross_weight_g" type="number" min="1" step="1" :placeholder="t('orderFulfillment.grossWeightPlaceholder')" />
                   </label>
                   <label class="block space-y-1">
-                    <span class="field-label">PACKAGES / 包裹数量</span>
-                    <Input v-model="outbound.package_count" type="number" min="1" max="100" step="1" placeholder="例如 1" />
+                    <span class="field-label">{{ t('orderFulfillment.packageCount') }}</span>
+                    <Input v-model="outbound.package_count" type="number" min="1" max="100" step="1" :placeholder="t('orderFulfillment.packageCountPlaceholder')" />
                   </label>
                 </div>
                 <label class="block space-y-1">
-                  <span class="field-label">PACKAGING METHOD / 包装方式</span>
-                  <Input v-model="outbound.packaging_method" placeholder="例如双层瓦楞纸箱、木箱" />
+                  <span class="field-label">{{ t('orderFulfillment.packagingMethod') }}</span>
+                  <Input v-model="outbound.packaging_method" :placeholder="t('orderFulfillment.packagingMethodPlaceholder')" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="field-label">PACKAGING NOTE / 包装备注（可选）</span>
-                  <Textarea v-model="outbound.packaging_note" class="min-h-16" placeholder="防护、加固或分包情况" />
+                  <span class="field-label">{{ t('orderFulfillment.packagingNote') }}</span>
+                  <Textarea v-model="outbound.packaging_note" class="min-h-16" :placeholder="t('orderFulfillment.packagingNotePlaceholder')" />
                 </label>
                 <div class="flex flex-wrap items-center gap-2">
                   <input
@@ -134,17 +134,17 @@
                   >
                   <label for="outbound-files" class="upload-button">
                     <PackageOpen class="size-3.5" />
-                    添加包装照片
+                    {{ t('orderFulfillment.addPackagingPhoto') }}
                   </label>
                   <span class="text-[14px] text-muted-foreground">
-                    已有附件 {{ attachmentCount(outboundItem) }} 个
+                    {{ t('orderFulfillment.existingAttachments', { count: attachmentCount(outboundItem) }) }}
                   </span>
                   <span v-for="file in outbound.files" :key="fileKey(file)" class="file-chip">
                     {{ file.name }}
                     <button
                       type="button"
                       class="remove-file"
-                      :aria-label="`移除 ${file.name}`"
+                      :aria-label="t('orderFulfillment.removeFile', { fileName: file.name })"
                       @click="removeFile(outboundItem.id, 'outbound', file)"
                     >
                       <X class="size-3" />
@@ -156,29 +156,29 @@
 
             <section v-if="tensionItems.length" class="space-y-3">
               <div>
-                <h3 class="section-title">编轮质检张力表 / SPOKE QC TENSION</h3>
-                <p class="section-description">只对订单创建时快照明确要求的订单行显示。系统只保存人工照片、录入和备注，不判断张力合格或不合格。</p>
+                <h3 class="section-title">{{ t('orderFulfillment.wheelTensionEvidence') }}</h3>
+                <p class="section-description">{{ t('orderFulfillment.wheelTensionDescription') }}</p>
               </div>
               <div v-for="item in tensionItems" :key="String(item.id)" class="evidence-row">
                 <div>
-                  <p class="text-sm font-black">订单行 #{{ item.order_item_id }}</p>
+                  <p class="text-sm font-black">{{ t('orderFulfillment.orderLineId', { lineId: item.order_item_id }) }}</p>
                   <p class="mt-1 text-[14px] text-muted-foreground">
-                    已有附件 {{ attachmentCount(item) }} 个 · 规则已在下单时锁定
+                    {{ t('orderFulfillment.existingAttachments', { count: attachmentCount(item) }) }} · {{ t('orderFulfillment.requirementLocked') }}
                   </p>
                 </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                   <label class="block space-y-1">
-                    <span class="field-label">ASSEMBLY / 装配引用（可选）</span>
-                    <Input v-model="tensionDraft(item.id).assembly_reference" placeholder="例如 wheelset-001" />
+                    <span class="field-label">{{ t('orderFulfillment.assemblyReference') }}</span>
+                    <Input v-model="tensionDraft(item.id).assembly_reference" :placeholder="t('orderFulfillment.assemblyReferencePlaceholder')" />
                   </label>
                   <label class="block space-y-1">
-                    <span class="field-label">TOOL / 测量工具（可选）</span>
-                    <Input v-model="tensionDraft(item.id).measurement_tool" placeholder="工具编号或型号" />
+                    <span class="field-label">{{ t('orderFulfillment.measurementTool') }}</span>
+                    <Input v-model="tensionDraft(item.id).measurement_tool" :placeholder="t('orderFulfillment.measurementToolPlaceholder')" />
                   </label>
                 </div>
                 <label class="block space-y-1">
-                  <span class="field-label">NOTE / 人工备注（可选）</span>
-                  <Textarea v-model="tensionDraft(item.id).capture_note" class="min-h-16" placeholder="原样记录人工说明，不填写系统判定" />
+                  <span class="field-label">{{ t('orderFulfillment.note') }}</span>
+                  <Textarea v-model="tensionDraft(item.id).capture_note" class="min-h-16" :placeholder="t('orderFulfillment.notePlaceholder')" />
                 </label>
                 <div class="flex flex-wrap items-center gap-2">
                   <input
@@ -192,14 +192,14 @@
                   >
                   <label :for="`tension-file-${item.id}`" class="upload-button">
                     <FileImage class="size-3.5" />
-                    添加张力表照片
+                    {{ t('orderFulfillment.addTensionPhoto') }}
                   </label>
                   <span v-for="file in tensionDraft(item.id).files" :key="fileKey(file)" class="file-chip">
                     {{ file.name }}
                     <button
                       type="button"
                       class="remove-file"
-                      :aria-label="`移除 ${file.name}`"
+                      :aria-label="t('orderFulfillment.removeFile', { fileName: file.name })"
                       @click="removeFile(item.id, 'tension', file)"
                     >
                       <X class="size-3" />
@@ -211,18 +211,18 @@
 
             <section class="space-y-3">
               <div>
-                <h3 class="section-title">物流信息 / SHIPPING</h3>
-                <p class="section-description">物流信息和上述证据保存完成后，系统才会原子写入发货状态。</p>
+                <h3 class="section-title">{{ t('orderFulfillment.shippingInformation') }}</h3>
+                <p class="section-description">{{ t('orderFulfillment.shippingDescription') }}</p>
               </div>
               <div class="grid gap-3 sm:grid-cols-2">
                 <label class="block space-y-1">
-                  <span class="field-label">TRACKING / 物流单号</span>
-                  <Input v-model="trackingNumber" placeholder="填写承运商单号" />
+                  <span class="field-label">{{ t('orderFulfillment.trackingNumber') }}</span>
+                  <Input v-model="trackingNumber" :placeholder="t('orderFulfillment.trackingNumberPlaceholder')" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="field-label">PROVIDER / 追踪 Provider</span>
+                  <span class="field-label">{{ t('orderFulfillment.trackingProvider') }}</span>
                   <select v-model="trackingProviderId" class="field-select">
-                    <option value="none">请选择追踪 Provider</option>
+                    <option value="none">{{ t('orderFulfillment.chooseTrackingProvider') }}</option>
                     <option v-for="provider in trackingProviders" :key="provider.id" :value="String(provider.id)">
                       {{ provider.provider_name }} / {{ provider.provider_code }}
                     </option>
@@ -231,18 +231,18 @@
               </div>
               <div class="grid gap-3 sm:grid-cols-2">
                 <label class="block space-y-1">
-                  <span class="field-label">CARRIER / 本地承运商</span>
+                  <span class="field-label">{{ t('orderFulfillment.carrier') }}</span>
                   <select v-model="carrierId" class="field-select">
-                    <option value="none">不指定承运商</option>
+                    <option value="none">{{ t('orderFulfillment.noCarrier') }}</option>
                     <option v-for="carrier in carriers" :key="carrier.id" :value="String(carrier.id)">
                       {{ carrier.name }} / {{ carrier.code }}
                     </option>
                   </select>
                 </label>
                 <label class="block space-y-1">
-                  <span class="field-label">SERVICE / 承运商线路</span>
+                  <span class="field-label">{{ t('orderFulfillment.carrierService') }}</span>
                   <select v-model="carrierServiceId" class="field-select">
-                    <option value="none">不指定承运商线路</option>
+                    <option value="none">{{ t('orderFulfillment.noCarrierService') }}</option>
                     <option v-for="service in filteredCarrierServices" :key="service.id" :value="String(service.id)">
                       {{ service.service_name }} / {{ service.service_code }}
                     </option>
@@ -250,19 +250,19 @@
                 </label>
               </div>
               <div class="rounded-xl border border-dashed border-border/80 bg-muted/30 p-3 text-[14px] text-muted-foreground">
-                当前 Provider Carrier Code：
+                {{ t('orderFulfillment.providerCarrierCode') }}:
                 <span class="font-mono font-bold text-foreground">{{ resolvedProviderCarrierCodeLabel }}</span>
               </div>
             </section>
 
             <label v-if="order?.signature_required" class="flex items-start gap-2 rounded-xl border border-amber-300/70 bg-amber-50/70 p-3 text-[14px] text-amber-900">
               <input v-model="signatureConfirmed" type="checkbox" class="mt-0.5 size-4 accent-amber-600">
-              <span>我确认该订单达到高价签收要求，已选择需要签名的运输服务。</span>
+              <span>{{ t('orderFulfillment.signatureConfirmation') }}</span>
             </label>
           </template>
 
           <div v-else class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-[14px] text-rose-700">
-            该订单没有可用的证据包，不能从此处直接发货。请先检查订单创建时的证据快照。
+            {{ t('orderFulfillment.evidencePackageUnavailable') }}
           </div>
 
           <p v-if="validationError" class="text-[14px] font-bold text-rose-600">{{ validationError }}</p>
@@ -270,12 +270,12 @@
 
         <DialogFooter>
           <Button type="button" variant="outline" :disabled="submitting" @click="emit('update:open', false)">
-            取消
+            {{ t('orderFulfillment.cancel') }}
           </Button>
           <Button type="submit" :disabled="submitting || loading || !result?.package">
             <LoaderCircle v-if="submitting" class="size-3.5 animate-spin" />
             <Truck v-else class="size-3.5" />
-            {{ submitting ? '正在保存取证并发货' : '保存取证并发货' }}
+            {{ submitting ? t('orderFulfillment.savingAndShipping') : t('orderFulfillment.saveAndShip') }}
           </Button>
         </DialogFooter>
       </form>
@@ -290,7 +290,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { formatMoney } from '@/lib/orderPresentation'
+import { formatMoney as formatOrderMoney } from '@/lib/orderPresentation'
 import type {
   OrderEvidenceItem,
   OrderEvidencePackageResult,
@@ -304,6 +304,11 @@ import type {
   TrackingCarrierMapping,
   TrackingProvider,
 } from '@/modules/order/orderTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { locale, t } = useAdminI18n()
+const formatMoney = (amount?: number | string | null, currency?: string | null): string =>
+  formatOrderMoney(amount, currency, locale.value)
 
 type EvidenceDraftKind = 'identity' | 'outbound' | 'tension'
 
@@ -410,7 +415,7 @@ const filteredCarrierServices = computed(() => {
 
 const resolvedProviderCarrierCodeLabel = computed(() => {
   const providerID = toID(trackingProviderId.value)
-  if (!providerID) return '未匹配映射'
+  if (!providerID) return t('orderFulfillment.unmapped')
 
   const serviceID = toID(carrierServiceId.value)
   if (serviceID) {
@@ -420,19 +425,19 @@ const resolvedProviderCarrierCodeLabel = computed(() => {
       Number(mapping.carrier_service_id) === serviceID
     )
     if (serviceMapping) {
-      return `${serviceMapping.provider_carrier_code || '未匹配'}${serviceMapping.provider_carrier_name ? ` / ${serviceMapping.provider_carrier_name}` : ''}`
+      return `${serviceMapping.provider_carrier_code || t('orderFulfillment.unmatched')}${serviceMapping.provider_carrier_name ? ` / ${serviceMapping.provider_carrier_name}` : ''}`
     }
   }
 
   const carrierID = toID(carrierId.value) || Number(selectedCarrierService.value?.carrier_id || 0)
-  if (!carrierID) return '未匹配映射'
+  if (!carrierID) return t('orderFulfillment.unmapped')
   const carrierMapping = props.trackingCarrierMappings.find((mapping) =>
     Number(mapping.provider_id) === providerID &&
     mapping.scope === 'carrier' &&
     Number(mapping.carrier_id) === carrierID
   )
-  if (!carrierMapping) return '未匹配映射'
-  return `${carrierMapping.provider_carrier_code || '未匹配'}${carrierMapping.provider_carrier_name ? ` / ${carrierMapping.provider_carrier_name}` : ''}`
+  if (!carrierMapping) return t('orderFulfillment.unmapped')
+  return `${carrierMapping.provider_carrier_code || t('orderFulfillment.unmatched')}${carrierMapping.provider_carrier_name ? ` / ${carrierMapping.provider_carrier_name}` : ''}`
 })
 
 const identityDraft = (orderItemID: OrderID | null | undefined): IdentityDraft => {
@@ -577,27 +582,27 @@ const submit = (): void => {
   validationError.value = ''
   if (!props.order || !props.result?.package) return
   if (props.result.package.status === 'locked' || props.result.package.status === 'superseded') {
-    validationError.value = '当前证据包已锁定或已修订，请先在履约证据页创建可编辑修订版。'
+    validationError.value = t('orderFulfillment.validation.lockedPackage')
     return
   }
 
   if (!trackingNumber.value.trim()) {
-    validationError.value = '请填写物流单号。'
+    validationError.value = t('orderFulfillment.validation.trackingNumberRequired')
     return
   }
   const provider = toID(trackingProviderId.value)
   if (!provider) {
-    validationError.value = '请选择追踪 Provider。'
+    validationError.value = t('orderFulfillment.validation.trackingProviderRequired')
     return
   }
   const carrier = toID(carrierId.value)
   const carrierService = toID(carrierServiceId.value)
   if (!carrier && !carrierService) {
-    validationError.value = '请选择本地承运商或承运商线路。'
+    validationError.value = t('orderFulfillment.validation.carrierRequired')
     return
   }
   if (props.order.signature_required && !signatureConfirmed.value) {
-    validationError.value = '该订单需要签名运输确认。'
+    validationError.value = t('orderFulfillment.validation.signatureRequired')
     return
   }
 
@@ -605,13 +610,13 @@ const submit = (): void => {
   const evidence: OrderFulfillmentSubmitInput['evidence'] = []
   for (const orderItem of props.order.items || []) {
     if (!orderItem.id) {
-      validationError.value = '订单存在没有订单行 ID 的产品，不能安全发货。'
+      validationError.value = t('orderFulfillment.validation.orderLineIdMissing')
       return
     }
     const item = identityItem(orderItem.id)
     const draft = identityDraft(orderItem.id)
     if (!item || !hasFiles(item, draft.files)) {
-      validationError.value = `订单行 #${orderItem.id} 缺少产品照片。`
+      validationError.value = t('orderFulfillment.validation.productPhotoMissing', { lineId: orderItem.id })
       return
     }
     evidence.push({
@@ -623,17 +628,17 @@ const submit = (): void => {
   }
 
   if (!outboundItem.value) {
-    validationError.value = '证据包缺少出库称重 / 包装项。'
+    validationError.value = t('orderFulfillment.validation.outboundItemMissing')
     return
   }
   const grossWeight = toPositiveInteger(outbound.gross_weight_g)
   const packageCount = toPositiveInteger(outbound.package_count)
   if (!grossWeight || !packageCount || packageCount > 100 || !outbound.packaging_method.trim()) {
-    validationError.value = '请完整填写出库毛重、包裹数量和包装方式。'
+    validationError.value = t('orderFulfillment.validation.packageDetailsRequired')
     return
   }
   if (!hasFiles(outboundItem.value, outbound.files)) {
-    validationError.value = '请至少上传一张出库包装照片。'
+    validationError.value = t('orderFulfillment.validation.packagingPhotoRequired')
     return
   }
   evidence.push({
@@ -652,7 +657,7 @@ const submit = (): void => {
   for (const item of tensionItems.value) {
     const draft = tensionDraft(item.id)
     if (!hasFiles(item, draft.files)) {
-      validationError.value = `订单行 #${item.order_item_id} 缺少张力表照片。`
+      validationError.value = t('orderFulfillment.validation.tensionPhotoMissing', { lineId: item.order_item_id })
       return
     }
     evidence.push({

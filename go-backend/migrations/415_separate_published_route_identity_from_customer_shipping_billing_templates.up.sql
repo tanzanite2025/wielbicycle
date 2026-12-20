@@ -1,5 +1,5 @@
 -- Published route identity and customer-facing billing are separate domains.
--- Provider collections may describe 4PX/Yanwen capabilities, but never set
+-- Provider collections may describe LEGACY_CARRIER/LegacyProvider capabilities, but never set
 -- the amount Checkout charges a customer.
 
 CREATE TABLE IF NOT EXISTS shipping_route_groups (

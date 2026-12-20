@@ -4,9 +4,9 @@
       <DialogHeader>
         <div class="flex flex-wrap items-start justify-between gap-3 pr-8">
           <div>
-            <DialogTitle>履约证据包</DialogTitle>
+            <DialogTitle>{{ t('orderEvidencePage.detail.title') }}</DialogTitle>
             <DialogDescription>
-              {{ order?.order_number || `订单 #${order?.order_id || '-'}` }} · 订单域独立证据记录
+              {{ t('orderEvidencePage.detail.orderDescription', { orderNumber: order?.order_number || t('orderEvidencePage.table.orderId', { orderId: order?.order_id || '-' }) }) }}
             </DialogDescription>
           </div>
           <div v-if="result?.package" class="flex flex-wrap gap-2">
@@ -19,7 +19,7 @@
             >
               <LoaderCircle v-if="exporting" class="size-3.5 animate-spin" />
               <Download v-else class="size-3.5" />
-              导出锁定清单
+              {{ t('orderEvidencePage.detail.exportLockedList') }}
             </Button>
             <Button
               v-if="canEdit && result.package.status === 'ready'"
@@ -28,7 +28,7 @@
               @click="$emit('lock')"
             >
               <LockKeyhole class="size-3.5" />
-              锁定证据包
+              {{ t('orderEvidencePage.detail.lockPackage') }}
             </Button>
             <Button
               v-if="canEdit && result.package.status === 'locked'"
@@ -38,7 +38,7 @@
               @click="$emit('revision')"
             >
               <GitBranch class="size-3.5" />
-              创建修订版
+              {{ t('orderEvidencePage.detail.createRevision') }}
             </Button>
           </div>
         </div>
@@ -50,24 +50,24 @@
 
       <div v-else-if="!result?.package" class="flex min-h-56 flex-col items-center justify-center text-center">
         <FileWarning class="mb-2 size-8 text-amber-500" />
-        <p class="text-sm font-black">该订单尚未生成证据包</p>
+        <p class="text-sm font-black">{{ t('orderEvidencePage.detail.packageMissing') }}</p>
         <p class="mt-1 max-w-md text-[14px] leading-5 text-muted-foreground">
-          当前列表仍保留该订单，便于核对历史数据。证据包生成属于订单创建边界，不在后台凭空创建。
+          {{ t('orderEvidencePage.detail.packageMissingDescription') }}
         </p>
       </div>
 
       <div v-else class="space-y-4">
         <section class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <DetailItem label="包状态">
+          <DetailItem :label="t('orderEvidencePage.detail.packageStatus')">
             <AdminStatusBadge :tone="orderEvidencePackageStatusTone(result.package.status)">
-              {{ orderEvidencePackageStatusName(result.package.status) }}
+              {{ orderEvidencePackageStatusName(result.package.status, t) }}
             </AdminStatusBadge>
           </DetailItem>
-          <DetailItem label="版本">v{{ result.package.package_version }}</DetailItem>
-          <DetailItem label="订单 USD 快照">
-            {{ formatMoney(result.package.order_total_usd_snapshot, 'USD') }}
+          <DetailItem :label="t('orderEvidencePage.detail.version')">v{{ result.package.package_version }}</DetailItem>
+          <DetailItem :label="t('orderEvidencePage.detail.orderUsdSnapshot')">
+            {{ formatMoney(result.package.order_total_usd_snapshot, 'USD', locale) }}
           </DetailItem>
-          <DetailItem label="完整度">
+          <DetailItem :label="t('orderEvidencePage.detail.completeness')">
             {{ result.completeness.percent }}% · {{ result.completeness.satisfied }}/{{ result.completeness.total }}
           </DetailItem>
         </section>
@@ -75,13 +75,13 @@
         <section class="rounded-2xl border border-dashed border-border/80 p-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-[14px] font-black uppercase tracking-wider">证据项</h3>
+              <h3 class="text-[14px] font-black uppercase tracking-wider">{{ t('orderEvidencePage.detail.evidenceItems') }}</h3>
               <p class="mt-1 text-[14px] text-muted-foreground">
-                配置确认单是订单创建时快照；其他履约记录在此补录。
+                {{ t('orderEvidencePage.detail.evidenceItemsDescription') }}
               </p>
             </div>
             <span class="text-[14px] font-mono text-muted-foreground/70">
-              {{ result.completeness.complete }} 完成 · {{ result.completeness.waived }} 豁免 · {{ result.completeness.pending }} 待处理
+              {{ t('orderEvidencePage.detail.completeWaivedPending', { complete: result.completeness.complete, waived: result.completeness.waived, pending: result.completeness.pending }) }}
             </span>
           </div>
 
@@ -89,29 +89,29 @@
             <Table class="min-w-[800px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead>证据项</TableHead>
-                  <TableHead>范围</TableHead>
-                  <TableHead>要求来源</TableHead>
-                  <TableHead>状态</TableHead>
-                  <TableHead>附件</TableHead>
-                  <TableHead class="text-right">操作</TableHead>
+                  <TableHead>{{ t('orderEvidencePage.detail.evidenceItems') }}</TableHead>
+                  <TableHead>{{ t('orderEvidencePage.detail.scope') }}</TableHead>
+                  <TableHead>{{ t('orderEvidencePage.detail.requirementSource') }}</TableHead>
+                  <TableHead>{{ t('orderEvidencePage.detail.status') }}</TableHead>
+                  <TableHead>{{ t('orderEvidencePage.detail.attachments') }}</TableHead>
+                  <TableHead class="text-right">{{ t('orderEvidencePage.detail.actions') }}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableRow v-for="item in result.package.items || []" :key="String(item.id)">
                   <TableCell>
-                    <span class="block text-[14px] font-black">{{ orderEvidenceItemTypeName(item.item_type) }}</span>
+                    <span class="block text-[14px] font-black">{{ orderEvidenceItemTypeName(item.item_type, t) }}</span>
                     <span class="block text-[14px] text-muted-foreground/70">#{{ item.id }}</span>
                   </TableCell>
-                  <TableCell class="text-[14px]">{{ orderEvidenceItemScopeLabel(item) }}</TableCell>
-                  <TableCell class="text-[14px]">{{ orderEvidenceRequiredReasonName(item.required_reason) }}</TableCell>
+                  <TableCell class="text-[14px]">{{ orderEvidenceItemScopeLabel(item, t) }}</TableCell>
+                  <TableCell class="text-[14px]">{{ orderEvidenceRequiredReasonName(item.required_reason, t) }}</TableCell>
                   <TableCell>
                     <AdminStatusBadge :tone="orderEvidenceItemStatusTone(item.status)">
-                      {{ orderEvidenceItemStatusName(item.status) }}
+                      {{ orderEvidenceItemStatusName(item.status, t) }}
                     </AdminStatusBadge>
                   </TableCell>
                   <TableCell class="text-[14px] text-muted-foreground">
-                    {{ item.attachments?.length || 0 }} 个
+                    {{ t('orderEvidencePage.detail.attachmentCount', { count: item.attachments?.length || 0 }) }}
                   </TableCell>
                   <TableCell class="text-right">
                     <Button
@@ -124,9 +124,9 @@
                     >
                       <LoaderCircle v-if="savingItemId === item.id" class="size-3.5 animate-spin" />
                       <Pencil v-else class="size-3.5" />
-                      录入
+                      {{ t('orderEvidencePage.detail.enterEvidence') }}
                     </Button>
-                    <span v-else class="text-[14px] text-muted-foreground/70">订单快照</span>
+                    <span v-else class="text-[14px] text-muted-foreground/70">{{ t('orderEvidencePage.detail.orderSnapshot') }}</span>
                   </TableCell>
                 </TableRow>
               </TableBody>
@@ -136,7 +136,7 @@
 
         <section class="grid gap-3 sm:grid-cols-2">
           <div class="rounded-2xl border border-dashed border-border/80 p-3">
-            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DELIVERY CONTEXT / 物流上下文</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('orderEvidencePage.detail.deliveryContext') }}</span>
             <div v-if="result.tracking_context?.shipments?.length" class="mt-2 space-y-2 text-[14px]">
               <div v-for="shipment in result.tracking_context.shipments" :key="String(shipment.id)" class="rounded-lg border border-dashed p-2">
                 <p class="font-bold">
@@ -146,10 +146,10 @@
                   </span>
                 </p>
                 <p class="text-muted-foreground">
-                  同步 {{ shipment.sync_status || '-' }} · 事件 {{ shipment.event_count }}
+                  {{ t('orderEvidencePage.detail.sync') }} {{ syncStatusName(shipment.sync_status) }} · {{ t('orderEvidencePage.detail.events') }} {{ shipment.event_count }}
                 </p>
                 <p v-for="event in (result.tracking_context.latest_delivery_events || []).filter((candidate) => candidate.tracking_number === shipment.tracking_number)" :key="String(event.id)" class="text-muted-foreground">
-                  最新交付：{{ event.status || '-' }} · {{ formatDate(event.event_time) }}
+                  {{ t('orderEvidencePage.detail.latestDelivery') }}: {{ event.status || '-' }} · {{ formatDate(event.event_time, locale) }}
                   <span v-if="event.location"> · {{ event.location }}</span>
                 </p>
               </div>
@@ -161,52 +161,52 @@
                 rel="noreferrer"
                 class="inline-flex text-primary underline underline-offset-2"
               >
-                查看供应商 POD
+                {{ t('orderEvidencePage.detail.viewProviderPod') }}
               </a>
             </div>
-            <p v-else class="mt-2 text-[14px] text-muted-foreground">尚未关联物流追踪单。</p>
+            <p v-else class="mt-2 text-[14px] text-muted-foreground">{{ t('orderEvidencePage.detail.noTracking') }}</p>
           </div>
           <div class="rounded-2xl border border-dashed border-border/80 p-3">
-            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">MANUAL POD / 人工证据</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('orderEvidencePage.detail.manualPod') }}</span>
             <div v-if="result.tracking_context?.manual_pod" class="mt-2 space-y-1 text-[14px]">
               <p class="flex items-center gap-1.5">
-                <span>状态：</span>
+                <span>{{ t('orderEvidencePage.detail.deliveryStatus') }}:</span>
                 <AdminStatusBadge :tone="orderEvidenceItemStatusTone(result.tracking_context.manual_pod.status)">
-                  {{ orderEvidenceItemStatusName(result.tracking_context.manual_pod.status) }}
+                  {{ orderEvidenceItemStatusName(result.tracking_context.manual_pod.status, t) }}
                 </AdminStatusBadge>
               </p>
               <p class="text-muted-foreground">
-                附件 {{ result.tracking_context.manual_pod.attachment_count }} 个
+                {{ t('orderEvidencePage.detail.attachmentCountLabel', { count: result.tracking_context.manual_pod.attachment_count }) }}
                 <span v-if="result.tracking_context.manual_pod.captured_at">
-                  · {{ formatDate(result.tracking_context.manual_pod.captured_at) }}
+                  · {{ formatDate(result.tracking_context.manual_pod.captured_at, locale) }}
                 </span>
               </p>
               <p class="flex flex-wrap items-center gap-1.5 text-muted-foreground">
-                <span>物流关联：</span>
+                <span>{{ t('orderEvidencePage.detail.trackingAssociation') }}:</span>
                 <AdminStatusBadge :tone="orderEvidenceTrackingAssociationTone(result.tracking_context.manual_pod.tracking_association_status)">
-                  {{ orderEvidenceTrackingAssociationName(result.tracking_context.manual_pod.tracking_association_status) }}
+                  {{ orderEvidenceTrackingAssociationName(result.tracking_context.manual_pod.tracking_association_status, t) }}
                 </AdminStatusBadge>
                 <span v-if="result.tracking_context.manual_pod.tracking_number">
                   · {{ result.tracking_context.manual_pod.tracking_number }}
                 </span>
               </p>
             </div>
-            <p v-else class="mt-2 text-[14px] text-muted-foreground">未找到人工 POD 证据项。</p>
+            <p v-else class="mt-2 text-[14px] text-muted-foreground">{{ t('orderEvidencePage.detail.noManualPod') }}</p>
           </div>
           <div class="rounded-2xl border border-dashed border-border/80 p-3">
-            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">TRIGGERS / 触发条件</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('orderEvidencePage.detail.triggers') }}</span>
             <div class="mt-2 flex flex-wrap gap-2">
-              <AdminStatusBadge v-if="result.package.is_high_value" tone="amber">订单 ≥ 750 USD</AdminStatusBadge>
-              <AdminStatusBadge v-if="result.package.has_spoke_tension_qc" tone="blue">产品规则要求张力表</AdminStatusBadge>
+              <AdminStatusBadge v-if="result.package.is_high_value" tone="amber">{{ t('orderEvidencePage.detail.highValueThreshold') }}</AdminStatusBadge>
+              <AdminStatusBadge v-if="result.package.has_spoke_tension_qc" tone="blue">{{ t('orderEvidencePage.detail.tensionRule') }}</AdminStatusBadge>
               <span v-if="!result.package.is_high_value && !result.package.has_spoke_tension_qc" class="text-[14px] text-muted-foreground">
-                仅基础订单证据
+                {{ t('orderEvidencePage.detail.basicEvidenceOnly') }}
               </span>
             </div>
           </div>
           <div class="rounded-2xl border border-dashed border-border/80 p-3">
-            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">IMMUTABILITY / 版本</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('orderEvidencePage.detail.versionAndLock') }}</span>
             <p class="mt-2 text-[14px] leading-5 text-muted-foreground">
-              {{ result.package.status === 'locked' ? `已于 ${formatDate(result.package.locked_at)} 锁定；修改请创建修订版。` : '当前版本尚未锁定，可补录履约证据。' }}
+              {{ result.package.status === 'locked' ? t('orderEvidencePage.detail.lockedAt', { date: formatDate(result.package.locked_at, locale) }) : t('orderEvidencePage.detail.unlocked') }}
             </p>
           </div>
         </section>
@@ -223,6 +223,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { formatDate, formatMoney } from '@/lib/orderPresentation'
+import { useAdminI18n } from '@/i18n'
 import {
   orderEvidenceItemIsReadOnly,
   orderEvidenceItemScopeLabel,
@@ -236,6 +237,8 @@ import {
   orderEvidenceTrackingAssociationTone,
 } from '@/lib/orderEvidencePresentation'
 import type { OrderEvidenceItem, OrderEvidenceOrderSummary, OrderEvidencePackageResult } from '@/modules/order/orderEvidenceTypes'
+
+const { locale, t } = useAdminI18n()
 
 const DetailItem = defineComponent({
   inheritAttrs: false,
@@ -277,4 +280,9 @@ defineEmits<{
   (event: 'revision'): void
   (event: 'export'): void
 }>()
+
+const syncStatusName = (status?: string | null): string => {
+  const normalizedStatus = String(status || '').toLowerCase()
+  return t(`shippingTracking.status.${normalizedStatus}`, {}, status || '-')
+}
 </script>

@@ -80,6 +80,7 @@ const { openRequestCount, consumeOpenRequest } = useQuickBuyOpenRequestState()
 const { t: $t } = useI18n()
 const emit = defineEmits<{
   open: []
+  ready: []
 }>()
 let quickBuyFlowWarmup: Promise<void> | null = null
 
@@ -188,6 +189,7 @@ watch(
 
 onMounted(() => {
   window.addEventListener('quickbuy:close-all', closeQuickFromGlobalEvent)
+  emit('ready')
 })
 
 onBeforeUnmount(() => {

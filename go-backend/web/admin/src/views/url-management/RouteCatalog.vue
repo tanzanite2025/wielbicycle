@@ -83,6 +83,7 @@ import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import { type RouteCatalogMode, useStorefrontRouteCatalog } from '@/composables/url-management/useStorefrontRouteCatalog'
 import { useAuthStore } from '@/stores/auth'
 import { useURLOperationStore } from '@/stores/urlOperation'
+import { translateAdmin as t } from '@/i18n'
 
 const props = withDefaults(defineProps<{
   mode?: RouteCatalogMode
@@ -125,11 +126,11 @@ const {
 
 const pageMeta = computed(() => ({
   catalog: {
-    title: 'URL 管理 / 路由台账',
+    title: t('urlManagementTitles.routeCatalog'),
     description: '查看路由台账、筛选检查状态并批量检查 URL',
   },
   canonical: {
-    title: 'URL 管理 / Canonical 与冲突',
+    title: t('urlManagementTitles.canonicalConflicts'),
     description: '检查 Canonical 不一致与同路径来源冲突',
   },
 }[props.mode]))

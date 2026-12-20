@@ -474,6 +474,13 @@ import {
 } from '~/utils/seo/createStainlessSteelSpokeTechnicalArticleAndElongationCalculatorStructuredData'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "spoke-stress-relief-mechanics",
+    "description": "Calculate axial spoke elongation from material, section, length, and working tension inputs with the full engineering context.",
+    "icon": "lucide:atom",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   path: '/tools/spoke-stress-relief-mechanics',
   breadcrumbLabelKey: 'toolsNavigation.spokeStressReliefMechanicsLabel',

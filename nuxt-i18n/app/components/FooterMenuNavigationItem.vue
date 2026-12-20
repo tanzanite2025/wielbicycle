@@ -54,7 +54,12 @@
           v-else
           :id="navigationItemLabelId"
           class="footer-menu-navigation-item__group-label"
-        >{{ footerNavigationItemDisplayLabel }}</span>
+        >
+          <span>{{ footerNavigationItemDisplayLabel }}</span>
+          <span v-if="footerNavigationItemBadge" class="footer-menu-navigation-item__badge">
+            {{ footerNavigationItemBadge }}
+          </span>
+        </span>
 
         <button
           v-if="hasChildren && (item.to || item.external)"
@@ -101,7 +106,10 @@
         v-else
         class="footer-menu-navigation-item__group-label"
       >
-        {{ footerNavigationItemDisplayLabel }}
+        <span>{{ footerNavigationItemDisplayLabel }}</span>
+        <span v-if="footerNavigationItemBadge" class="footer-menu-navigation-item__badge">
+          {{ footerNavigationItemBadge }}
+        </span>
       </span>
     </template>
 
@@ -191,6 +199,9 @@ const getFooterMenuNavigationItemKey = (
 }
 
 .footer-menu-navigation-item__group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--tz-text-primary);
   font-weight: 700;
 }

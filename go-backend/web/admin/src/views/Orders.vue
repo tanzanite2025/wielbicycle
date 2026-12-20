@@ -1,17 +1,17 @@
 <template>
   <div class="space-y-4">
     <AdminPageHeader
-      :title="activeOrderTab === 'disputes' ? '拒付订单' : '订单管理'"
-      :description="activeOrderTab === 'disputes' ? '按订单分析 Stripe / PayPal 拒付，并在必要时联系客户' : '查看订单履约、支付和物流状态'"
+      :title="activeOrderTab === 'disputes' ? t('ordersPage.disputesTitle') : t('ordersPage.title')"
+      :description="activeOrderTab === 'disputes' ? t('ordersPage.disputesDescription') : t('ordersPage.description')"
     >
       <template #actions>
         <Button v-if="activeOrderTab === 'list'" variant="outline" @click="exportOrders">
           <Download class="size-4" />
-          导出订单
+          {{ t('ordersPage.export') }}
         </Button>
         <Button v-else variant="outline" :disabled="disputeLoading" @click="fetchOrderDisputes">
  <RefreshCw :class="['size-4', disputeLoading ? 'animate-spin': '']" />
-          刷新拒付
+          {{ t('ordersPage.refreshDisputes') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -61,27 +61,27 @@
       <AdminFilterPanel>
         <form class="grid grid-cols-1 gap-3 md:grid-cols-[180px_220px_1fr_auto]" @submit.prevent="applyDisputeFilters">
           <label class="block space-y-1">
-            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('ordersPage.provider') }}</span>
             <select v-model="disputeFilters.provider" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
-              <option value="">全部渠道</option>
+              <option value="">{{ t('ordersPage.allProviders') }}</option>
               <option value="stripe">Stripe</option>
               <option value="paypal">PayPal</option>
             </select>
           </label>
           <label class="block space-y-1">
-            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
-            <Input v-model="disputeFilters.status" placeholder="例如 needs_response / OPEN" />
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('ordersPage.disputeStatus') }}</span>
+            <Input v-model="disputeFilters.status" :placeholder="t('ordersPage.statusPlaceholder')" />
           </label>
           <label class="block space-y-1">
-            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
-            <Input v-model="disputeFilters.search" placeholder="拒付号、订单号、邮箱、物流单号" />
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('ordersPage.search') }}</span>
+            <Input v-model="disputeFilters.search" :placeholder="t('ordersPage.disputeSearchPlaceholder')" />
           </label>
           <div class="flex items-end gap-2">
             <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" :disabled="disputeLoading">
-              查询
+              {{ t('ordersPage.query') }}
             </Button>
             <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetDisputeFilters">
-              重置
+              {{ t('ordersPage.reset') }}
             </Button>
           </div>
         </form>
@@ -228,22 +228,22 @@ import type { CreateAfterSalesCaseInput } from '@/api/afterSales'
 import { ordersApi } from '@/api/orders'
 import { shippingApi } from '@/api/shipping'
 import {
-  editableOrderStatusOptions,
-  editableShippingStatusOptions,
-  formatDate,
-  formatMoney,
-  formatRevenueByCurrency,
-  getOrderStatusName,
-  getPaymentStatusName,
-  getShippingStatusName,
+  editableOrderStatusOptions as sourceEditableOrderStatusOptions,
+  editableShippingStatusOptions as sourceEditableShippingStatusOptions,
+  formatDate as formatOrderDate,
+  formatMoney as formatOrderMoney,
+  formatRevenueByCurrency as formatOrderRevenueByCurrency,
+  getOrderStatusName as resolveOrderStatusName,
+  getPaymentStatusName as resolvePaymentStatusName,
+  getShippingStatusName as resolveShippingStatusName,
   numericSelectID,
-  orderStatusOptions,
+  orderStatusOptions as sourceOrderStatusOptions,
   orderStatusTone,
-  paymentStatusOptions,
+  paymentStatusOptions as sourcePaymentStatusOptions,
   paymentStatusTone,
   shippingAddressLine,
   shippingName,
-  shippingStatusOptions,
+  shippingStatusOptions as sourceShippingStatusOptions,
   shippingStatusTone,
   trackingRegistrationStatusName,
   trackingSyncStatusName,
@@ -251,6 +251,7 @@ import {
 } from '@/lib/orderPresentation'
 import { useAuthStore } from '@/stores/auth'
 import axios from '@/utils/axios'
+import { useAdminI18n } from '@/i18n'
 import type {
   OrderConfirmation,
   OrderDisputeAnalysis,
@@ -263,6 +264,7 @@ import type {
   OrderStatItem,
   OrderStats,
   OrderStatusForm,
+  OrderStatusOption,
   OrderStatusTone,
   ShippingCarrier,
   ShippingCarrierService,
@@ -293,6 +295,7 @@ interface TrackingEventsResponse {
 }
 
 const authStore = useAuthStore()
+const { locale, t } = useAdminI18n()
 const route = useRoute()
 const router = useRouter()
 const loading = ref(false)
@@ -376,15 +379,44 @@ const confirmation = reactive<OrderConfirmation>({
   status: '',
   title: '',
   description: '',
-  confirmLabel: '确定',
+  confirmLabel: t('ordersPage.confirm'),
   destructive: false
 })
 
+const localizeOrderStatusOptions = (
+  options: OrderStatusOption[],
+  group: 'order' | 'payment' | 'shipping',
+): OrderStatusOption[] => options.map((option) => ({
+  ...option,
+  label: t(`ordersPage.status.${group}.${option.value}`, {}, option.label),
+}))
+const orderStatusOptions = computed(() => localizeOrderStatusOptions(sourceOrderStatusOptions, 'order'))
+const paymentStatusOptions = computed(() => localizeOrderStatusOptions(sourcePaymentStatusOptions, 'payment'))
+const shippingStatusOptions = computed(() => localizeOrderStatusOptions(sourceShippingStatusOptions, 'shipping'))
+const editableOrderStatusOptions = computed(() => localizeOrderStatusOptions(sourceEditableOrderStatusOptions, 'order'))
+const editableShippingStatusOptions = computed(() => localizeOrderStatusOptions(sourceEditableShippingStatusOptions, 'shipping'))
+const formatDate = (value?: string | number | Date | null): string => value
+  ? new Date(value).toLocaleString(locale.value)
+  : '-'
+const formatMoney = (amount?: number | string | null, currency?: string | null): string =>
+  formatOrderMoney(amount, currency, locale.value)
+const formatRevenueByCurrency = (values?: Parameters<typeof formatOrderRevenueByCurrency>[0]): string =>
+  formatOrderRevenueByCurrency(values, locale.value)
+const getOrderStatusName = (status?: string | null): string => status
+  ? t(`ordersPage.status.order.${status}`, {}, resolveOrderStatusName(status))
+  : '-'
+const getPaymentStatusName = (status?: string | null): string => status
+  ? t(`ordersPage.status.payment.${status}`, {}, resolvePaymentStatusName(status))
+  : '-'
+const getShippingStatusName = (status?: string | null): string => status
+  ? t(`ordersPage.status.shipping.${status}`, {}, resolveShippingStatusName(status))
+  : '-'
+
 const statItems = computed<OrderStatItem[]>(() => [
-  { key: 'total', label: '总订单数', value: stats.value.total || 0, icon: ShoppingBag, tone: 'gray' },
-  { key: 'today', label: '今日订单', value: stats.value.today || 0, icon: CalendarCheck2, tone: 'blue' },
-  { key: 'revenue', label: '总销售额', value: formatRevenueByCurrency(stats.value.total_revenue_by_currency), icon: Banknote, tone: 'green' },
-  { key: 'today-revenue', label: '今日销售额', value: formatRevenueByCurrency(stats.value.today_revenue_by_currency), icon: TrendingUp, tone: 'amber' }
+  { key: 'total', label: t('ordersPage.stats.total'), value: stats.value.total || 0, icon: ShoppingBag, tone: 'gray' },
+  { key: 'today', label: t('ordersPage.stats.today'), value: stats.value.today || 0, icon: CalendarCheck2, tone: 'blue' },
+  { key: 'revenue', label: t('ordersPage.stats.revenue'), value: formatRevenueByCurrency(stats.value.total_revenue_by_currency), icon: Banknote, tone: 'green' },
+  { key: 'today-revenue', label: t('ordersPage.stats.todayRevenue'), value: formatRevenueByCurrency(stats.value.today_revenue_by_currency), icon: TrendingUp, tone: 'amber' }
 ])
 const activeOrderTab = computed<'list' | 'disputes'>(() => route.name === 'OrdersDisputes' ? 'disputes' : 'list')
 const activeStatItems = computed<OrderStatItem[]>(() => {
@@ -393,10 +425,10 @@ const activeStatItems = computed<OrderStatItem[]>(() => {
   const likelyMistakes = disputeOrders.value.filter((item) => item.mistake_assessment?.level === 'likely_mistake').length
   const evidenceBlocked = disputeOrders.value.filter((item) => Number(item.evidence_summary?.blocker_count || 0) > 0).length
   return [
-    { key: 'disputes', label: '拒付订单', value: disputePagination.total || 0, icon: ShieldAlert, tone: 'gray' },
-    { key: 'needs-response', label: '需要响应', value: needsResponse, icon: ShieldAlert, tone: needsResponse ? 'coral' : 'green' },
-    { key: 'likely-mistakes', label: '疑似误操作', value: likelyMistakes, icon: CalendarCheck2, tone: likelyMistakes ? 'amber' : 'gray' },
-    { key: 'evidence-blocked', label: '证据阻断', value: evidenceBlocked, icon: ShoppingBag, tone: evidenceBlocked ? 'coral' : 'green' }
+    { key: 'disputes', label: t('ordersPage.stats.disputes'), value: disputePagination.total || 0, icon: ShieldAlert, tone: 'gray' },
+    { key: 'needs-response', label: t('ordersPage.stats.needsResponse'), value: needsResponse, icon: ShieldAlert, tone: needsResponse ? 'coral' : 'green' },
+    { key: 'likely-mistakes', label: t('ordersPage.stats.likelyMistakes'), value: likelyMistakes, icon: CalendarCheck2, tone: likelyMistakes ? 'amber' : 'gray' },
+    { key: 'evidence-blocked', label: t('ordersPage.stats.evidenceBlocked'), value: evidenceBlocked, icon: ShoppingBag, tone: evidenceBlocked ? 'coral' : 'green' }
   ]
 })
 const selectionState = computed(() => {
@@ -439,7 +471,7 @@ const selectedTrackingCarrierMapping = computed(() => {
 })
 const resolvedProviderCarrierCodeLabel = computed(() => {
   const mapping = selectedTrackingCarrierMapping.value
-  if (!mapping) return '未匹配映射'
+  if (!mapping) return t('orderFulfillment.unmapped')
   return `${mapping.provider_carrier_code}${mapping.provider_carrier_name ? ` / ${mapping.provider_carrier_name}` : ''}`
 })
 
@@ -639,7 +671,7 @@ const showOrderDetail = async (order: Pick<OrderRecord, 'id' | 'order_number'>):
     if (orderDetailsUnmounted || currentRequest !== orderDetailRequestSequence) return
     const loadedOrder = response.data?.order
     if (!loadedOrder || String(loadedOrder.id) !== String(order.id)) {
-      toast.error('订单详情缺失或编号不匹配，请刷新重试或联系订单负责人')
+      toast.error(t('ordersPage.messages.orderDetailsMismatch'))
       return
     }
     currentOrder.value = loadedOrder
@@ -652,7 +684,7 @@ const showOrderDetail = async (order: Pick<OrderRecord, 'id' | 'order_number'>):
   } catch (error) {
     if (orderDetailsUnmounted || currentRequest !== orderDetailRequestSequence) return
     console.error('Failed to fetch order detail:', error)
-    toast.error('订单详情暂时无法读取，请刷新重试或联系订单负责人')
+    toast.error(t('ordersPage.messages.orderDetailsLoadFailed'))
   }
 }
 
@@ -683,7 +715,7 @@ const createAfterSales = async (input: CreateAfterSalesCaseInput): Promise<void>
   afterSalesSubmitting.value = true
   try {
     const record = await afterSalesApi.create(order.id, input)
-    toast.success(`售后单 #${record.id} 已创建`)
+    toast.success(t('ordersPage.messages.afterSalesCreated', { caseId: record.id }))
     afterSalesDialogVisible.value = false
     detailDialogVisible.value = false
     await router.push({
@@ -692,7 +724,7 @@ const createAfterSales = async (input: CreateAfterSalesCaseInput): Promise<void>
     })
   } catch (error) {
     console.error('Failed to create after-sales case:', error)
-    toast.error(error?.response?.data?.error || '售后单创建失败')
+    toast.error(error?.response?.data?.error || t('ordersPage.messages.afterSalesCreateFailed'))
   } finally {
     afterSalesSubmitting.value = false
   }
@@ -730,7 +762,7 @@ const submitDisputeContactEmail = async (): Promise<void> => {
   disputeEmailSending.value = true
   try {
     await ordersApi.sendDisputeContactEmail(orderID, disputeEmailForm)
-    toast.success('客户联系邮件已进入发送队列')
+    toast.success(t('ordersPage.messages.contactEmailQueued'))
     disputeEmailDialogVisible.value = false
     if (currentOrder.value?.id === orderID) {
       await fetchOrderDisputeAnalysis(orderID)
@@ -740,7 +772,7 @@ const submitDisputeContactEmail = async (): Promise<void> => {
     }
   } catch (error) {
     console.error('Failed to send dispute contact email:', error)
-    toast.error(error?.response?.data?.error || '客户联系邮件发送失败')
+    toast.error(error?.response?.data?.error || t('ordersPage.messages.contactEmailFailed'))
   } finally {
     disputeEmailSending.value = false
   }
@@ -792,7 +824,7 @@ const showFulfillmentDialog = async (order: OrderRecord): Promise<void> => {
     fulfillmentEvidenceResult.value = evidenceResult
   } catch (error) {
     console.error('Failed to prepare order fulfillment:', error)
-    toast.error(error?.response?.data?.error || '发货取证信息加载失败')
+    toast.error(error?.response?.data?.error || t('ordersPage.messages.fulfillmentEvidenceLoadFailed'))
   } finally {
     fulfillmentEvidenceLoading.value = false
   }
@@ -863,9 +895,9 @@ const submitFulfillment = async (input: OrderFulfillmentSubmitInput): Promise<vo
     })
     const registrationError = response.data?.tracking_registration_error
     if (registrationError) {
-      toast.warning(`订单已发货，17TRACK 登记失败：${registrationError}`)
+      toast.warning(t('ordersPage.messages.trackingRegistrationFailed', { error: registrationError }))
     } else {
-      toast.success('订单已完成发货取证并建立追踪任务')
+      toast.success(t('ordersPage.messages.fulfillmentEvidenceSaved'))
     }
     fulfillmentDialogVisible.value = false
     fulfillmentUploadedFileKeys.clear()
@@ -877,7 +909,7 @@ const submitFulfillment = async (input: OrderFulfillmentSubmitInput): Promise<vo
     } catch {
       // Preserve the original error when the refresh also fails.
     }
-    toast.error(error?.response?.data?.error || '发货取证或发货失败，订单仍未发货')
+    toast.error(error?.response?.data?.error || t('ordersPage.messages.fulfillmentFailed'))
   } finally {
     fulfillmentSubmitting.value = false
   }
@@ -893,15 +925,15 @@ const submitStatus = async (): Promise<void> => {
 
     if (trackingCorrectionMode.value) {
       if (!trackingNumber) {
-        toast.error('请填写正确的物流单号')
+        toast.error(t('ordersPage.messages.validTrackingRequired'))
         return
       }
       if (!trackingProviderID) {
-        toast.error('请选择追踪 Provider')
+        toast.error(t('ordersPage.messages.trackingProviderRequired'))
         return
       }
       if (!carrierID && !carrierServiceID) {
-        toast.error('请选择本地承运商或承运商线路')
+        toast.error(t('ordersPage.messages.carrierRequired'))
         return
       }
 
@@ -911,28 +943,28 @@ const submitStatus = async (): Promise<void> => {
         carrier_id: carrierID,
         carrier_service_id: carrierServiceID
       })
-      toast.success('物流纠正已保存，原发货证据未被改写')
+      toast.success(t('ordersPage.messages.trackingCorrectionSaved'))
       statusDialogVisible.value = false
       await refreshOrders()
       return
     }
 
     if (!fulfillmentMode.value && (statusForm.status === 'shipped' || statusForm.shipping_status === 'shipped')) {
-      toast.error('发货必须通过“发货取证”流程完成')
+      toast.error(t('ordersPage.messages.shippingEvidenceRequired'))
       return
     }
 
     if (fulfillmentMode.value) {
       if (!trackingNumber) {
-        toast.error('请填写物流单号')
+        toast.error(t('ordersPage.messages.validTrackingRequired'))
         return
       }
       if (!trackingProviderID) {
-        toast.error('请选择追踪 Provider')
+        toast.error(t('ordersPage.messages.trackingProviderRequired'))
         return
       }
       if (!carrierID && !carrierServiceID) {
-        toast.error('请选择本地承运商或承运商线路')
+        toast.error(t('ordersPage.messages.carrierRequired'))
         return
       }
 
@@ -944,9 +976,9 @@ const submitStatus = async (): Promise<void> => {
       })
       const registrationError = response.data?.tracking_registration_error
       if (registrationError) {
-        toast.warning(`订单已发货，17TRACK 登记失败：${registrationError}`)
+        toast.warning(t('ordersPage.messages.trackingRegistrationFailed', { error: registrationError }))
       } else {
-        toast.success('订单已发货，17TRACK 追踪任务已建立')
+        toast.success(t('ordersPage.messages.shippingTaskCreated'))
       }
       statusDialogVisible.value = false
       await refreshOrders()
@@ -955,11 +987,11 @@ const submitStatus = async (): Promise<void> => {
 
     if (trackingNumber) {
       if (!trackingProviderID) {
-        toast.error('请选择追踪 Provider')
+        toast.error(t('ordersPage.messages.trackingProviderRequired'))
         return
       }
       if (!carrierID && !carrierServiceID) {
-        toast.error('请选择本地承运商或承运商线路')
+        toast.error(t('ordersPage.messages.carrierRequired'))
         return
       }
     }
@@ -974,12 +1006,12 @@ const submitStatus = async (): Promise<void> => {
         carrier_service_id: carrierServiceID
       })
     }
-    toast.success('订单状态已更新')
+    toast.success(t('ordersPage.messages.orderStatusUpdated'))
     statusDialogVisible.value = false
     await refreshOrders()
   } catch (error) {
     console.error('Failed to update order status:', error)
-    toast.error(error?.response?.data?.error || (fulfillmentMode.value ? '订单发货失败' : '订单状态更新失败'))
+    toast.error(error?.response?.data?.error || t(fulfillmentMode.value ? 'ordersPage.messages.shippingFailed' : 'ordersPage.messages.statusUpdateFailed'))
   } finally {
     submitting.value = false
   }
@@ -989,7 +1021,7 @@ const syncCurrentOrderTracking = async (): Promise<void> => {
   const orderID = currentOrder.value?.id
   const trackingNumber = selectedTrackingNumber.value.trim()
   if (!orderID || !trackingNumber) {
-    toast.error('请先选择要同步的包裹')
+    toast.error(t('ordersPage.messages.selectShipmentFirst'))
     return
   }
 
@@ -1004,10 +1036,10 @@ const syncCurrentOrderTracking = async (): Promise<void> => {
       const index = currentTrackingShipments.value.findIndex((shipment) => shipment.tracking_number === trackingNumber)
       if (index >= 0) currentTrackingShipments.value[index] = syncedShipment
     }
-    toast.success(`物流轨迹已同步：${currentTrackingEvents.value.length} 条`)
+    toast.success(t('ordersPage.messages.trackingSynced', { count: currentTrackingEvents.value.length }))
   } catch (error) {
     console.error('Failed to sync tracking info:', error)
-    toast.error(error.response?.data?.error || '物流轨迹同步失败')
+    toast.error(error.response?.data?.error || t('ordersPage.messages.trackingSyncFailed'))
   } finally {
     syncingTracking.value = false
   }
@@ -1018,7 +1050,7 @@ const updateAdminNote = async (): Promise<void> => {
     if (!currentOrder.value?.id) return
     await axios.patch(`/api/admin/orders/${currentOrder.value.id}/admin-note`, { admin_note: adminNoteForm.admin_note })
     if (currentOrder.value) currentOrder.value.admin_note = adminNoteForm.admin_note
-    toast.success('管理员备注已保存')
+    toast.success(t('ordersPage.messages.noteSaved'))
   } catch (error) {
     console.error('Failed to update admin note:', error)
   }
@@ -1046,10 +1078,10 @@ const updateOrderItemCustoms = async (
       item.declared_value = declaredValue
       item.declared_value_confirmed = declaredValueConfirmed && declaredValue != null
     }
-    toast.success('申报价值已保存')
+    toast.success(t('ordersPage.messages.declaredValueSaved'))
   } catch (error) {
     console.error('Failed to update order item customs:', error)
-    toast.error(error?.response?.data?.error || '申报价值保存失败')
+    toast.error(error?.response?.data?.error || t('ordersPage.messages.declaredValueSaveFailed'))
   } finally {
     savingCustomsItemID.value = null
   }
@@ -1070,10 +1102,10 @@ const exportOrderCustoms = async (): Promise<void> => {
     link.download = filename
     link.click()
     window.URL.revokeObjectURL(url)
-    toast.success('清关资料已下载')
+    toast.success(t('ordersPage.messages.customsDownloaded'))
   } catch (error) {
     console.error('Failed to export order customs:', error)
-    toast.error(error?.response?.data?.error || '清关资料下载失败')
+    toast.error(error?.response?.data?.error || t('ordersPage.messages.customsDownloadFailed'))
   } finally {
     exportingCustoms.value = false
   }
@@ -1087,14 +1119,14 @@ const toggleOrder = (order: OrderRecord, checked: boolean | 'indeterminate'): vo
 }
 
 const setConfirmation = (values: Partial<OrderConfirmation>): void => {
-  Object.assign(confirmation, { open: true, destructive: false, confirmLabel: '确定', ...values })
+  Object.assign(confirmation, { open: true, destructive: false, confirmLabel: t('ordersPage.confirm'), ...values })
 }
 const requestHideUnpaidCancelledOrPaymentExpiredOrder = (order: OrderRecord): void => setConfirmation({
   type: 'hide-unpaid-terminal',
   target: order,
-  title: '隐藏订单？',
-  description: `订单 ${order.order_number} 将从默认订单列表中隐藏。订单本身、支付/退款流水、拒付记录和证据包不会物理删除。`,
-  confirmLabel: '隐藏订单',
+  title: t('ordersPage.messages.hideOrder'),
+  description: t('ordersPage.messages.hideOrderDescription', { orderNumber: order.order_number }),
+  confirmLabel: t('ordersPage.hideOrderAction'),
   destructive: false
 })
 const requestBatchStatus = (status: string): void => {
@@ -1103,9 +1135,12 @@ const requestBatchStatus = (status: string): void => {
     type: 'batch-status',
     target: [...selectedOrders.value],
     status,
-    title: completing ? '批量完成订单？' : '批量取消订单？',
-    description: `将 ${selectedOrders.value.length} 个订单标记为${completing ? '已完成' : '已取消'}。`,
-    confirmLabel: completing ? '批量完成' : '批量取消',
+    title: t(completing ? 'ordersPage.messages.batchComplete' : 'ordersPage.messages.batchCancel'),
+    description: t('ordersPage.messages.batchStatusDescription', {
+      count: selectedOrders.value.length,
+      status: t(completing ? 'ordersPage.status.order.completed' : 'ordersPage.status.order.cancelled'),
+    }),
+    confirmLabel: t(completing ? 'ordersPage.batchCompleteAction' : 'ordersPage.batchCancelAction'),
     destructive: !completing
   })
 }
@@ -1117,14 +1152,14 @@ const executeConfirmedAction = async (): Promise<void> => {
     if (type === 'hide-unpaid-terminal') {
       if (!target || Array.isArray(target)) return
       await ordersApi.hideUnpaidCancelledOrPaymentExpiredOrderFromDefaultQueries(target.id)
-      toast.success('订单已从默认列表隐藏')
+      toast.success(t('ordersPage.messages.orderHidden'))
     } else if (type === 'batch-status') {
       if (!target || !Array.isArray(target)) return
       const response = await axios.post('/api/admin/orders/batch-status', {
         order_ids: target.map((order) => order.id),
         status
       })
-      toast.success(`批量更新成功：${response.data.updated}/${response.data.total}`)
+      toast.success(t('ordersPage.messages.batchUpdated', { updated: response.data.updated, total: response.data.total }))
     }
     await refreshOrders()
   } catch (error) {
@@ -1142,7 +1177,7 @@ const exportOrders = async (): Promise<void> => {
     link.download = `orders_${Date.now()}.csv`
     link.click()
     window.URL.revokeObjectURL(url)
-    toast.success('订单已导出')
+    toast.success(t('ordersPage.messages.orderExported'))
   } catch (error) {
     console.error('Failed to export orders:', error)
   }
@@ -1165,7 +1200,7 @@ useOrderDetailRouteQueryNavigation({
   orderIdQuery: () => route.query.order_id,
   openOrderDetailById: (orderId) => showOrderDetail({ id: orderId }),
   clearOrderDetailSelection: resetOrderDetailSelectionAndInvalidatePendingRequests,
-  reportInvalidOrderId: () => { toast.error('关联订单编号无效，请检查打开链接') },
+  reportInvalidOrderId: () => { toast.error(t('ordersPage.messages.invalidOrderReference')) },
 })
 
 watch(activeOrderTab, () => {

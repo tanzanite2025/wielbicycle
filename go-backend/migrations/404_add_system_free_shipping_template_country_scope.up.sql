@@ -1,5 +1,5 @@
 -- Keep the built-in free-shipping policy on the generic shipping template
--- aggregate. It does not reference 4PX, Yanwen, or any carrier service.
+-- aggregate. It does not reference LEGACY_CARRIER, LegacyProvider, or any carrier service.
 ALTER TABLE shipping_templates
     ADD COLUMN IF NOT EXISTS template_kind VARCHAR(40) NOT NULL DEFAULT 'carrier',
     ADD COLUMN IF NOT EXISTS is_system_managed BOOLEAN NOT NULL DEFAULT FALSE,

@@ -13,6 +13,13 @@ import { useStorefrontSeoRouteOverride } from '~/composables/seo/useStorefrontSe
 import localeManifest from '~/i18n/locales.manifest'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "schwalbe-tire-selector",
+    "description": "Search and filter the Schwalbe tire catalog with its reference explanations.",
+    "icon": "lucide:search",
+    "size": "feature",
+    "accent": "emerald"
+  },
   path: '/tools/schwalbe-tire-selector',
   middleware: ['schwalbe-selector-i18n'],
   breadcrumbLabelKey: 'guidesSchwalbeTireSelector.title',

@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Gehen Sie einkaufen",
     "refresh": "Aktualisieren",
-    "retry": "Versuchen Sie es noch einmal"
+    "retry": "Versuchen Sie es noch einmal",
+    "chooseAvatar": "Avatar ändern"
   },
   "loginPrompt": {
     "featuresLabel": "Kontofunktionen"
@@ -54,7 +55,11 @@
     "cart": "Warenkorb"
   },
   "tabs": {
-    "ariaLabel": "Kontoabschnitte"
+    "ariaLabel": "Kontoabschnitte",
+    "cart": "Warenkorb",
+    "points": "Punkte",
+    "orders": "Bestellungen",
+    "wishlist": "Wunschliste"
   },
   "memberTitle": "Mein Konto",
   "wishlist": {

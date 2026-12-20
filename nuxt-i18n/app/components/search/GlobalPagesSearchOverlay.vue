@@ -67,14 +67,14 @@
                 v-if="pending"
                 class="global-pages-search-overlay__state"
               >
-                Loading URL catalog...
+                {{ t('search.loadingUrlCatalog', 'Loading URL catalog...') }}
               </div>
 
               <div
                 v-else-if="error"
                 class="global-pages-search-overlay__state global-pages-search-overlay__state--error"
               >
-                Failed to load page search data.
+                {{ t('search.failedToLoadPageSearchData', 'Failed to load page search data.') }}
               </div>
 
               <GlobalUrlSearchResults
@@ -145,8 +145,8 @@ const sectionTitle = computed(() => (
 const searchPlaceholder = computed(() => t('search.placeholder', 'Search...'))
 const emptyLabel = computed(() => (
   hasSearchQuery.value
-    ? 'No matching pages.'
-    : 'No pages have been indexed yet.'
+    ? t('search.noMatchingPages', 'No matching pages.')
+    : t('search.noIndexedPages', 'No pages have been indexed yet.')
 ))
 
 const handleResultSelect = (_item: StorefrontURLSearchProfile) => {

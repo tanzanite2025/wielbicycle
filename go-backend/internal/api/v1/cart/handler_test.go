@@ -353,7 +353,7 @@ func newCartHandlerTestEnv(t *testing.T) (*gorm.DB, *Handler) {
 		&product.ProductMedia{},
 		&product.ProductSpecValue{},
 		&product.ProductVariant{},
-		&product.ProductShippingTemplateBinding{},
+
 		&product.Cart{},
 		&product.CartItem{},
 		&visitor.Profile{},

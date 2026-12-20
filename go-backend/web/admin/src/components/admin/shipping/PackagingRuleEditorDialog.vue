@@ -36,7 +36,7 @@
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-[14px] font-bold uppercase tracking-wider">启用规则 / ENABLED</span>
+              <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.enabled') }}</span>
               <p class="mt-0.5 text-[14px] text-muted-foreground">停用后不会参与包装匹配。</p>
             </div>
             <Switch v-model="form.is_active" aria-label="启用包装规则" />
@@ -67,6 +67,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
+import { translateAdmin as t } from '@/i18n'
 
 defineProps({
   open: { type: Boolean, default: false },

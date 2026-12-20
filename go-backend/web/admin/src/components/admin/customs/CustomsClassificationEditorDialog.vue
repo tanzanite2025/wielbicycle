@@ -76,7 +76,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p class="text-sm font-semibold">贸易救济敏感度</p>
-                <p class="mt-1 text-[14px] text-muted-foreground">标签只记录复核重点，不替代目的国当日的 TARIC / HTS 判定。</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">{{ t('customsClassificationEditor.tariffReferenceNote') }}</p>
               </div>
               <Select
                 :model-value="form.trade_remedy_risk_level"
@@ -146,6 +146,7 @@ import {
   getCustomsReviewLifecycleStatusBadgeClass,
   getCustomsReviewLifecycleStatusLabel,
 } from '@/modules/customs/customsReviewLifecycle'
+import { translateAdmin as t } from '@/i18n'
 
 withDefaults(defineProps<{
   open: boolean

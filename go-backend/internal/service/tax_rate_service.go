@@ -19,6 +19,7 @@ type TaxRateRuleInput struct {
 	Name        string `json:"name"`
 	Country     string `json:"country"`
 	State       string `json:"state"`
+	City        string `json:"city"`
 	PostalCode  string `json:"postal_code"`
 	RateDecimal string `json:"rate_decimal"`
 	Priority    int    `json:"priority"`
@@ -59,6 +60,7 @@ func (s *TaxRateService) CreateTaxRateRule(input TaxRateRuleInput) (*taxrate.Tax
 		Name:        input.Name,
 		Country:     input.Country,
 		State:       input.State,
+		City:        input.City,
 		PostalCode:  input.PostalCode,
 		RateDecimal: input.RateDecimal,
 		Priority:    input.Priority,
@@ -85,6 +87,7 @@ func (s *TaxRateService) UpdateTaxRateRule(id uint, input TaxRateRuleInput) (*ta
 	rate.Name = input.Name
 	rate.Country = input.Country
 	rate.State = input.State
+	rate.City = input.City
 	rate.PostalCode = input.PostalCode
 	rate.RateDecimal = input.RateDecimal
 	rate.Priority = input.Priority
@@ -131,7 +134,20 @@ func (s *TaxRateService) CalculateTaxMoney(
 	if s == nil || s.repository == nil {
 		return "", domainmoney.Money{}, errors.New("tax rate service is not configured")
 	}
-	return s.calculateTaxMoney(s.repository, amountMoney, country, state, postalCodes...)
+	return s.CalculateTaxMoneyForLocation(amountMoney, country, state, "", postalCodes...)
+}
+
+// CalculateTaxMoneyForLocation calculates tax with an optional city in the
+// lookup chain. Existing callers can continue using CalculateTaxMoney.
+func (s *TaxRateService) CalculateTaxMoneyForLocation(
+	amountMoney domainmoney.Money,
+	country, state, city string,
+	postalCodes ...string,
+) (string, domainmoney.Money, error) {
+	if s == nil || s.repository == nil {
+		return "", domainmoney.Money{}, errors.New("tax rate service is not configured")
+	}
+	return s.calculateTaxMoney(s.repository, amountMoney, country, state, city, postalCodes...)
 }
 
 func (s *TaxRateService) CalculateTaxMoneyInTransaction(
@@ -146,19 +162,34 @@ func (s *TaxRateService) CalculateTaxMoneyInTransaction(
 	if taxRateRepository == nil {
 		return "", domainmoney.Money{}, errors.New("transactional tax rate repository is not configured")
 	}
-	return s.calculateTaxMoney(taxRateRepository, amountMoney, country, state, postalCodes...)
+	return s.CalculateTaxMoneyInTransactionForLocation(taxRateRepository, amountMoney, country, state, "", postalCodes...)
+}
+
+func (s *TaxRateService) CalculateTaxMoneyInTransactionForLocation(
+	taxRateRepository *repository.TaxRateRepository,
+	amountMoney domainmoney.Money,
+	country, state, city string,
+	postalCodes ...string,
+) (string, domainmoney.Money, error) {
+	if s == nil {
+		return "", domainmoney.Money{}, errors.New("tax rate service is not configured")
+	}
+	if taxRateRepository == nil {
+		return "", domainmoney.Money{}, errors.New("transactional tax rate repository is not configured")
+	}
+	return s.calculateTaxMoney(taxRateRepository, amountMoney, country, state, city, postalCodes...)
 }
 
 func (s *TaxRateService) calculateTaxMoney(
 	taxRateRepository *repository.TaxRateRepository,
 	amountMoney domainmoney.Money,
-	country, state string,
+	country, state, city string,
 	postalCodes ...string,
 ) (string, domainmoney.Money, error) {
 	if err := amountMoney.Validate(); err != nil {
 		return "", domainmoney.Money{}, fmt.Errorf("invalid tax amount: %w", err)
 	}
-	taxRate, err := taxRateRepository.FindTaxRateByLocation(country, state, postalCodes...)
+	taxRate, err := taxRateRepository.FindTaxRateByLocationWithCity(country, state, city, postalCodes...)
 	if err != nil {
 		if repository.IsRecordNotFound(err) {
 			postalCode := ""
@@ -198,9 +229,13 @@ func normalizeTaxRateRuleInput(input TaxRateRuleInput) (TaxRateRuleInput, error)
 		return TaxRateRuleInput{}, fmt.Errorf("%w: country must be a two-letter country code", ErrTaxRateRuleInvalid)
 	}
 	input.State = strings.ToUpper(strings.TrimSpace(input.State))
+	input.City = strings.TrimSpace(input.City)
 	input.PostalCode = strings.ToUpper(strings.TrimSpace(input.PostalCode))
 	if len(input.State) > 100 {
 		return TaxRateRuleInput{}, fmt.Errorf("%w: state must not exceed 100 characters", ErrTaxRateRuleInvalid)
+	}
+	if utf8.RuneCountInString(input.City) > 100 {
+		return TaxRateRuleInput{}, fmt.Errorf("%w: city must not exceed 100 characters", ErrTaxRateRuleInvalid)
 	}
 	if len(input.PostalCode) > 100 {
 		return TaxRateRuleInput{}, fmt.Errorf("%w: postal code must not exceed 100 characters", ErrTaxRateRuleInvalid)

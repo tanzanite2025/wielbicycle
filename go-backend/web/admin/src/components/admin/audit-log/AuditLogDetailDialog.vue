@@ -2,37 +2,37 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent size="lg" class="max-h-[90dvh] overflow-y-auto" @open-auto-focus.prevent>
       <DialogHeader>
-        <DialogTitle>日志详情</DialogTitle>
-        <DialogDescription v-if="currentLog">审计日志 #{{ currentLog.id }}</DialogDescription>
+        <DialogTitle>{{ t('auditLogs.detail.title') }}</DialogTitle>
+        <DialogDescription v-if="currentLog">{{ t('auditLogs.detail.description', { logId: currentLog.id }) }}</DialogDescription>
       </DialogHeader>
 
       <div v-if="detailLoading" class="flex h-52 items-center justify-center">
-        <LoaderCircle class="size-5 animate-spin text-primary" aria-label="正在加载日志详情" />
+        <LoaderCircle class="size-5 animate-spin text-primary" :aria-label="t('auditLogs.detail.loading')" />
       </div>
       <div v-else-if="currentLog" class="space-y-6">
         <dl class="grid overflow-hidden rounded-lg border sm:grid-cols-2">
-          <DetailItem label="用户">{{ currentLog.username || '-' }}（ID {{ currentLog.user_id || '-' }}）</DetailItem>
-          <DetailItem label="状态"><AdminStatusBadge :tone="currentLog.status === 'success' ? 'green' : 'coral'">{{ currentLog.status === 'success' ? '成功' : '失败' }}</AdminStatusBadge></DetailItem>
-          <DetailItem label="操作"><AdminStatusBadge :tone="actionTone(currentLog.action)">{{ actionName(currentLog.action) }}</AdminStatusBadge></DetailItem>
-          <DetailItem label="资源">{{ resourceName(currentLog.resource) }} / {{ currentLog.resource_id || '-' }}</DetailItem>
-          <DetailItem label="请求方法"><AdminStatusBadge :tone="methodTone(currentLog.method)">{{ currentLog.method || '-' }}</AdminStatusBadge></DetailItem>
-          <DetailItem label="耗时">{{ currentLog.duration || 0 }} ms</DetailItem>
- <DetailItem label="IP 地址"><span class="font-mono text-[14px]">{{ currentLog.ip_address || '-'}}</span></DetailItem>
-          <DetailItem label="时间">{{ formatDate(currentLog.created_at) }}</DetailItem>
- <DetailItem label="请求路径" class="sm:col-span-2"><span class="break-all font-mono text-[14px]">{{ currentLog.path || '-'}}</span></DetailItem>
- <DetailItem label="User Agent" class="sm:col-span-2"><span class="break-all text-[14px]">{{ currentLog.user_agent || '-'}}</span></DetailItem>
+          <DetailItem :label="t('auditLogs.detail.user')">{{ t('auditLogs.detail.userValue', { name: currentLog.username || '-', userId: currentLog.user_id || '-' }) }}</DetailItem>
+          <DetailItem :label="t('auditLogs.detail.status')"><AdminStatusBadge :tone="currentLog.status === 'success' ? 'green' : 'coral'">{{ currentLog.status === 'success' ? t('auditLogs.status.success') : t('auditLogs.status.failed') }}</AdminStatusBadge></DetailItem>
+          <DetailItem :label="t('auditLogs.detail.action')"><AdminStatusBadge :tone="actionTone(currentLog.action)">{{ actionName(currentLog.action) }}</AdminStatusBadge></DetailItem>
+          <DetailItem :label="t('auditLogs.detail.resource')">{{ t('auditLogs.detail.resourceValue', { name: resourceName(currentLog.resource), resourceId: currentLog.resource_id || '-' }) }}</DetailItem>
+          <DetailItem :label="t('auditLogs.detail.method')"><AdminStatusBadge :tone="methodTone(currentLog.method)">{{ currentLog.method || '-' }}</AdminStatusBadge></DetailItem>
+          <DetailItem :label="t('auditLogs.detail.duration')">{{ currentLog.duration || 0 }} ms</DetailItem>
+          <DetailItem :label="t('auditLogs.detail.ipAddress')"><span class="font-mono text-[14px]">{{ currentLog.ip_address || '-' }}</span></DetailItem>
+          <DetailItem :label="t('auditLogs.detail.time')">{{ formatDate(currentLog.created_at) }}</DetailItem>
+          <DetailItem :label="t('auditLogs.detail.path')" class="sm:col-span-2"><span class="break-all font-mono text-[14px]">{{ currentLog.path || '-' }}</span></DetailItem>
+          <DetailItem :label="t('auditLogs.detail.userAgent')" class="sm:col-span-2"><span class="break-all text-[14px]">{{ currentLog.user_agent || '-' }}</span></DetailItem>
         </dl>
 
         <Alert v-if="currentLog.error_message" variant="destructive">
           <CircleAlert class="size-4" />
-          <AlertTitle>错误信息</AlertTitle>
+          <AlertTitle>{{ t('auditLogs.detail.error') }}</AlertTitle>
           <AlertDescription class="whitespace-pre-wrap break-words">{{ currentLog.error_message }}</AlertDescription>
         </Alert>
 
-        <JsonSection v-if="currentLog.changes" title="变更内容" :value="currentLog.changes" />
+        <JsonSection v-if="currentLog.changes" :title="t('auditLogs.detail.changes')" :value="currentLog.changes" />
         <div v-if="currentLog.old_value || currentLog.new_value" class="grid gap-4 md:grid-cols-2">
-          <JsonSection v-if="currentLog.old_value" title="变更前" :value="currentLog.old_value" />
-          <JsonSection v-if="currentLog.new_value" title="变更后" :value="currentLog.new_value" />
+          <JsonSection v-if="currentLog.old_value" :title="t('auditLogs.detail.before')" :value="currentLog.old_value" />
+          <JsonSection v-if="currentLog.new_value" :title="t('auditLogs.detail.after')" :value="currentLog.new_value" />
         </div>
       </div>
     </DialogContent>
@@ -53,6 +53,7 @@ import type {
   AuditLogRecord,
   AuditLogToneResolver
 } from '@/modules/audit-log/auditLogTypes'
+import { useAdminI18n } from '@/i18n'
 
 withDefaults(defineProps<{
   open?: boolean
@@ -72,6 +73,8 @@ withDefaults(defineProps<{
 const emit = defineEmits<{
   (event: 'update:open', value: boolean): void
 }>()
+
+const { t } = useAdminI18n()
 
 const DetailItem = defineComponent({
   props: {

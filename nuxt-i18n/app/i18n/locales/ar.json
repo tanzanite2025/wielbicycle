@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "اذهب إلى المتجر",
       "refresh": "تحديث",
-      "retry": "أعد المحاولة"
+      "retry": "أعد المحاولة",
+      "chooseAvatar": "تغيير الصورة الرمزية"
     },
     "loginPrompt": {
       "featuresLabel": "ميزات الحساب"
@@ -55,7 +56,11 @@
       "cart": "عربة"
     },
     "tabs": {
-      "ariaLabel": "أقسام الحساب"
+      "ariaLabel": "أقسام الحساب",
+      "cart": "سلة التسوق",
+      "points": "النقاط",
+      "orders": "الطلبات",
+      "wishlist": "قائمة الرغبات"
     },
     "memberTitle": "حسابي",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "سياسة ملفات تعريف الارتباط",
     "privacy": "سياسة الخصوصية",
-    "refundCancellation": "سياسة الاسترداد والإلغاء",
+    "refundCancellation": "سياسة الاسترداد والإرجاع والإلغاء",
     "terms": "شروط الخدمة"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "عمليات البحث الشائعة",
     "recommendedProducts": "المنتجات الموصى بها",
     "recommendedProductsTitle": "ابدأ بالاختيارات الشائعة",
-    "recommendedCategoriesTitle": "تصفح حسب النوع"
+    "recommendedCategoriesTitle": "تصفح حسب النوع",
+    "loadingUrlCatalog": "جارٍ تحميل فهرس عناوين URL…",
+    "failedToLoadPageSearchData": "تعذر تحميل بيانات البحث عن الصفحات.",
+    "noMatchingPages": "لم يتم العثور على صفحات مطابقة.",
+    "noIndexedPages": "لم تتم فهرسة أي صفحات بعد."
   },
   "shopCategoryMenu": {
     "ariaLabel": "فئات المتجر",
@@ -1637,19 +1646,23 @@
       "testReport": "تقارير الاختبارات",
       "warrantyBadge": "تقديم طلب ضمان",
       "shippingOverview": "خيارات التوصيل والتتبع",
+      "shippingAndIssues": "الشحن ومشكلات التوصيل",
+      "shippingTabDelivery": "التوصيل",
+      "shippingTabIssues": "المشكلات",
       "submitWarranty": "تقديم مطالبة ضمان",
       "delivery-issues": "إجراءات الطرود المفقودة أو التالفة",
-      "afterSalesBadge": "استرداد · إرجاع",
+      "afterSalesBadge": "استرداد · إرجاع · إلغاء",
       "accidentalDamage": "التلف العرضي والاستبدال بعد الحوادث",
       "refundCancellationBadge": "استرداد · إلغاء",
       "shippingBadge": "مفقود · تالف",
       "warrantyCheckBadge": "تحقق من الحالة",
       "warrantyPolicy": "ضمان عيوب التصنيع",
+      "warrantyCoverage": "نطاق الضمان",
       "afterSales": "الطلبات وخدمة ما بعد البيع",
       "shipping": "الشحن والتوصيل",
       "warranty": "الضمان والطلبات",
       "warrantyCheck": "التحقق من حالة الضمان",
-      "refundCancellation": "الاسترداد والإلغاء",
+      "refundCancellation": "الاسترداد والإرجاع والإلغاء",
       "returnsAndRefunds": "الإرجاع والاسترداد",
       "deliveryDelayTitle": "تأخر التوصيل أو توقف التتبع",
       "deliveryDelayContact": "تواصل مع دعم العملاء",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "محوّل مقاسات الإطارات",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "الرئيسية",
+      "summary": "الصفحة الرئيسية للمتجر"
+    },
+    "company-about": {
+      "title": "من نحن",
+      "summary": "فلسفة الشركة والمنتجات"
+    },
+    "company-about-appearance": {
+      "title": "مظهر وتخصيص حافة الكربون",
+      "summary": "طلاءات UD، أسطح بلا طلاء، شعارات بالليزر، مواعيد تسليم مخصصة ومقاومة حرارة مسار الفرامل"
+    },
+    "company-about-factory": {
+      "title": "المصنع",
+      "summary": "مصنع حواف الكربون وحجم الإنتاج وسير العمل في الورشة"
+    },
+    "company-about-hole-patterns": {
+      "title": "نمط حفر مخصص لحافة الكربون وزوايا الثقوب",
+      "summary": "تخطيطات حفر الحافة وتخصيص ثقوب الأسلاك"
+    },
+    "company-certificates": {
+      "title": "الشهادات",
+      "summary": "شهادات الشركة"
+    }
   },
   "user": {
     "register": "تسجيل",

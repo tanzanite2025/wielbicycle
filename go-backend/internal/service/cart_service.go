@@ -87,18 +87,17 @@ func (s *CartService) findCartByIdentity(userID *uint, sessionID string) (*produ
 }
 
 func (s *CartService) ValidateAddToCart(productID uint, variantID *uint, quantity int) error {
-	_, _, _, _, _, err := s.resolvePurchasableCartItemWithConfiguration(productID, variantID, quantity, nil)
-	return err
+	return s.ValidateAddToCartWithConfiguration(productID, variantID, quantity, nil)
 }
 
 func (s *CartService) ValidateAddToCartWithConfiguration(productID uint, variantID *uint, quantity int, selected []SelectedOption) error {
-	_, _, _, _, _, err := s.resolvePurchasableCartItemWithConfiguration(productID, variantID, quantity, selected)
+	_, err := s.resolvePurchasableCartItemWithConfiguration(productID, variantID, quantity, selected)
 	return err
 }
 
 func (s *CartService) HasPurchasableSyncItems(items []SyncCartItemReq) bool {
 	for _, item := range items {
-		if _, _, _, _, _, err := s.resolvePurchasableCartItemWithConfiguration(item.ProductID, item.VariantID, item.Quantity, item.SelectedOptions); err == nil {
+		if _, err := s.resolvePurchasableCartItemWithConfiguration(item.ProductID, item.VariantID, item.Quantity, item.SelectedOptions); err == nil {
 			return true
 		}
 	}
@@ -110,47 +109,25 @@ func (s *CartService) AddToCart(cartID, productID uint, variantID *uint, quantit
 }
 
 func (s *CartService) AddToCartWithConfiguration(cartID, productID uint, variantID *uint, quantity int, selected []SelectedOption) error {
-	priceMoney, availableStock, resolvedVariantID, requiresStock, configuration, err := s.resolvePurchasableCartItemWithConfiguration(productID, variantID, quantity, selected)
+	addition, err := s.resolvePurchasableCartItemWithConfiguration(productID, variantID, quantity, selected)
 	if err != nil {
 		return err
 	}
-	itemCurrency := priceMoney.Currency().String()
-
-	if err := s.ensureCartCurrency(cartID, itemCurrency); err != nil {
+	if err := s.ensureCartCurrency(cartID, addition.item.Currency); err != nil {
 		return err
 	}
-	existingItem, err := s.cartRepo.FindItemWithConfiguration(cartID, productID, resolvedVariantID, configuration.Hash)
-	if err == nil {
-		if requiresStock && existingItem.Quantity+quantity > availableStock {
-			return errors.New("insufficient stock")
-		}
-		if err := s.validateConfigurationInventory(configuration, existingItem.Quantity+quantity); err != nil {
-			return err
-		}
-		existingItem.Quantity += quantity
-		if err := existingItem.SetPriceMoney(priceMoney); err != nil {
-			return err
-		}
-		existingItem.ConfigurationData = configuration.Data
-		existingItem.ConfigurationHash = configuration.Hash
-		return s.cartRepo.UpdateItem(existingItem)
+	existing, err := s.cartRepo.FindItemWithConfiguration(cartID, productID, addition.item.VariantID, addition.item.ConfigurationHash)
+	if repository.IsRecordNotFound(err) {
+		addition.item.CartID = cartID
+		return s.cartRepo.AddItem(&addition.item)
 	}
-	if !repository.IsRecordNotFound(err) {
+	if err != nil {
 		return err
 	}
-
-	item := &product.CartItem{
-		CartID:            cartID,
-		ProductID:         productID,
-		VariantID:         resolvedVariantID,
-		Quantity:          quantity,
-		ConfigurationData: configuration.Data,
-		ConfigurationHash: configuration.Hash,
-	}
-	if err := item.SetPriceMoney(priceMoney); err != nil {
+	if err := s.mergeCartAdditionIntoMatchingItem(existing, addition); err != nil {
 		return err
 	}
-	return s.cartRepo.AddItem(item)
+	return s.cartRepo.UpdateItem(existing)
 }
 
 func (s *CartService) UpdateCartItem(cartID, productID uint, variantID *uint, quantity int) error {
@@ -226,25 +203,13 @@ func (s *CartService) SyncCart(cartID uint, items []SyncCartItemReq) error {
 	var cartItems []product.CartItem
 	currencySet := make(map[string]struct{})
 	for _, req := range items {
-		priceMoney, _, resolvedVariantID, _, configuration, err := s.resolvePurchasableCartItemWithConfiguration(req.ProductID, req.VariantID, req.Quantity, req.SelectedOptions)
+		addition, err := s.resolvePurchasableCartItemWithConfiguration(req.ProductID, req.VariantID, req.Quantity, req.SelectedOptions)
 		if err != nil {
 			continue
 		}
-		itemCurrency := priceMoney.Currency().String()
-		currencySet[itemCurrency] = struct{}{}
-
-		item := product.CartItem{
-			CartID:            cartID,
-			ProductID:         req.ProductID,
-			VariantID:         resolvedVariantID,
-			Quantity:          req.Quantity,
-			ConfigurationData: configuration.Data,
-			ConfigurationHash: configuration.Hash,
-		}
-		if err := item.SetPriceMoney(priceMoney); err != nil {
-			continue
-		}
-		cartItems = append(cartItems, item)
+		addition.item.CartID = cartID
+		currencySet[addition.item.Currency] = struct{}{}
+		cartItems = append(cartItems, addition.item)
 	}
 
 	if len(currencySet) > 1 {
@@ -305,43 +270,6 @@ func (s *CartService) ensureCartCurrency(cartID uint, itemCurrency string) error
 		}
 	}
 	return nil
-}
-
-func (s *CartService) resolvePurchasableCartItem(productID uint, variantID *uint, quantity int) (domainmoney.Money, int, *uint, bool, error) {
-	price, stock, resolved, requires, _, err := s.resolvePurchasableCartItemWithConfiguration(productID, variantID, quantity, nil)
-	return price, stock, resolved, requires, err
-}
-
-func (s *CartService) resolvePurchasableCartItemWithConfiguration(productID uint, variantID *uint, quantity int, selected []SelectedOption) (domainmoney.Money, int, *uint, bool, ProductConfigurationResult, error) {
-	if quantity <= 0 {
-		return domainmoney.Money{}, 0, nil, false, ProductConfigurationResult{}, errors.New("quantity must be greater than 0")
-	}
-
-	productRecord, variant, err := s.productRepo.FindPurchasableVariant(productID, variantID)
-	if err != nil || variant == nil {
-		return domainmoney.Money{}, 0, nil, false, ProductConfigurationResult{}, errors.New("product not found")
-	}
-
-	price, availableStock, resolvedVariantID, err := purchasablePriceStock(variant)
-	if err != nil {
-		return domainmoney.Money{}, 0, nil, false, ProductConfigurationResult{}, err
-	}
-	configuration, err := ResolveProductConfiguration(productRecord, variant, selected)
-	if err != nil {
-		return domainmoney.Money{}, 0, nil, false, ProductConfigurationResult{}, err
-	}
-	if err := s.validateConfigurationInventory(configuration, quantity); err != nil {
-		return domainmoney.Money{}, 0, nil, false, ProductConfigurationResult{}, err
-	}
-	price, err = price.Add(configuration.Delta)
-	if err != nil {
-		return domainmoney.Money{}, 0, nil, false, ProductConfigurationResult{}, fmt.Errorf("calculate configured price: %w", err)
-	}
-	requiresStock := productRequiresStock(productRecord)
-	if requiresStock && availableStock < quantity {
-		return domainmoney.Money{}, 0, nil, requiresStock, ProductConfigurationResult{}, errors.New("insufficient stock")
-	}
-	return price, availableStock, resolvedVariantID, requiresStock, configuration, nil
 }
 
 func (s *CartService) validateConfigurationInventory(configuration ProductConfigurationResult, quantity int) error {

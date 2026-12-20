@@ -2,28 +2,28 @@
  <section class="rounded-[24px] border border-dashed border-border/80 bg-card p-4 shadow-none">
  <div class="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
  <div class="min-w-0">
- <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Route Catalog Control</p>
- <h2 class="mt-1 text-sm font-black">URL 来源、索引与可用性筛选</h2>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('urlRouteCatalog.controlPanel') }}</p>
+          <h2 class="mt-1 text-sm font-black">{{ t('urlRouteCatalog.filterTitle') }}</h2>
         <p class="mt-1 text-[14px] text-muted-foreground">
           <template v-if="mode !== 'canonical'">当前语言 {{ localeLabel }} 显示 {{ paginationTotal }} 条。点击上方“未检查”可筛出待检查 URL，勾选后执行检查。每个 URL 只保留最近一次结果，移出清单的路径自动清理。</template>
           <template v-else>当前语言 {{ localeLabel }} 显示 {{ paginationTotal }} 条。点击“未检查”筛出待检查的冲突路由，勾选后执行检查。</template>
         </p>
       </div>
  <div class="shrink-0 text-left text-[14px] font-mono text-muted-foreground xl:text-right">
-        <p>MANIFEST / {{ stats.manifest_version || '未同步' }}</p>
-        <p class="mt-1">LAST SYNC / {{ formatRouteCatalogDate(stats.last_synced_at) }}</p>
-        <p class="mt-1">LAST CHECK / {{ formatRouteCatalogDate(stats.last_checked_at) }}</p>
+        <p>{{ t('urlRouteCatalog.manifest') }} · {{ stats.manifest_version || '未同步' }}</p>
+        <p class="mt-1">{{ t('urlRouteCatalog.lastSync') }} · {{ formatRouteCatalogDate(stats.last_synced_at) }}</p>
+        <p class="mt-1">{{ t('urlRouteCatalog.lastCheck') }} · {{ formatRouteCatalogDate(stats.last_checked_at) }}</p>
       </div>
     </div>
 
  <form class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1.5fr)_repeat(4,minmax(120px,1fr))_auto]" @submit.prevent="emit('apply')">
  <label class="block space-y-1">
- <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+ <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('urlRouteCatalog.filters.search') }}</span>
         <Input v-model="filters.search" placeholder="标题、路径、slug 或来源键" />
       </label>
 
  <label class="block space-y-1">
- <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SOURCE / 来源</span>
+ <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('urlRouteCatalog.filters.source') }}</span>
         <Select v-model="filters.source_type">
           <SelectTrigger><SelectValue placeholder="全部来源" /></SelectTrigger>
           <SelectContent>
@@ -37,7 +37,7 @@
       </label>
 
  <label class="block space-y-1">
- <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">ENTRY / 台账</span>
+ <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('urlRouteCatalog.filters.entry') }}</span>
         <Select v-model="filters.entry_status">
           <SelectTrigger><SelectValue placeholder="全部台账状态" /></SelectTrigger>
           <SelectContent>
@@ -50,7 +50,7 @@
       </label>
 
  <label class="block space-y-1">
- <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">CHECK / 检查</span>
+ <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('urlRouteCatalog.filters.check') }}</span>
         <Select v-model="filters.check_status">
           <SelectTrigger><SelectValue placeholder="全部检查状态" /></SelectTrigger>
           <SelectContent>
@@ -70,7 +70,7 @@
       </label>
 
  <label class="block space-y-1">
- <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCHABLE / 搜索</span>
+ <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('urlRouteCatalog.filters.searchable') }}</span>
         <Select v-model="filters.searchable">
           <SelectTrigger><SelectValue placeholder="全部搜索属性" /></SelectTrigger>
           <SelectContent>
@@ -114,6 +114,9 @@ import { Switch } from '@/components/ui/switch'
 import type { StorefrontRouteCatalogFilters } from '@/composables/url-management/useStorefrontRouteCatalog'
 import type { StorefrontRouteCatalogStats } from '@/modules/url-management/routeCatalogTypes'
 import { formatRouteCatalogDate } from '@/modules/url-management/routeCatalogPresentation'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 defineProps<{
   filters: StorefrontRouteCatalogFilters

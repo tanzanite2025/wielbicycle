@@ -91,6 +91,13 @@ import type {
 import { useGlobalProductDetailBottomSheet } from '~/composables/useGlobalProductDetailBottomSheet'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "workbench",
+    "description": "Short, real notes from wheel builds, repairs, measurements, and fitment work.",
+    "icon": "lucide:wrench",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'footer.links.workbenchFeed',
   footerLabelFallback: 'Workbench Feed',

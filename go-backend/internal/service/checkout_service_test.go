@@ -7,6 +7,7 @@ import (
 	"commerce-platform/internal/domain/loyalty"
 	domainmoney "commerce-platform/internal/domain/money"
 	"commerce-platform/internal/domain/order"
+	productdomain "commerce-platform/internal/domain/product"
 	shippingdomain "commerce-platform/internal/domain/shipping"
 
 	taxratedomain "commerce-platform/internal/domain/taxrate"
@@ -49,9 +50,9 @@ func TestCheckoutMemberDiscountUsesExactMinorUnitRounding(t *testing.T) {
 func TestCheckoutQuoteAppliesMerchandiseDiscountsBeforeShippingAndTax(t *testing.T) {
 	db, orderService := newTestOrderService(t)
 	productRecord := seedProduct(t, db, 1000, 5)
-	require.NotEmpty(t, productRecord.Variants[0].ShippingTemplateIDs)
+	require.NotEmpty(t, productRecord.ShippingTemplateID)
 	require.NoError(t, db.Model(&shippingdomain.ShippingTemplate{}).
-		Where("id = ?", productRecord.Variants[0].ShippingTemplateIDs[0]).
+		Where("id = ?", *productRecord.ShippingTemplateID).
 		Update("free_shipping", false).Error)
 	seedUserLoyalty(t, db, 42, 100000)
 	seedCoupon(t, db, "WATERFALL-900", "fixed", 900, 0)
@@ -66,7 +67,7 @@ func TestCheckoutQuoteAppliesMerchandiseDiscountsBeforeShippingAndTax(t *testing
 
 	quote, err := orderService.checkout.Quote(CheckoutQuoteInput{
 		UserID:          42,
-		Items:           []order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		Items:           []productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		ShippingAddress: testAddress(),
 		CouponCode:      "WATERFALL-900",
 	})
@@ -117,7 +118,7 @@ func TestCheckoutAndOrderCreationRejectAddressWithoutConfiguredTaxRule(t *testin
 
 	_, err := orderService.checkout.Quote(CheckoutQuoteInput{
 		UserID:          42,
-		Items:           []order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		Items:           []productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		ShippingAddress: unsupportedTaxAddress,
 	})
 	require.ErrorIs(t, err, ErrTaxRateUnavailable)
@@ -125,7 +126,7 @@ func TestCheckoutAndOrderCreationRejectAddressWithoutConfiguredTaxRule(t *testin
 	_, err = orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		unsupportedTaxAddress,
 		unsupportedTaxAddress,
 		"card",
@@ -142,10 +143,10 @@ func TestCheckoutAndOrderCreationRejectAddressWithoutConfiguredTaxRule(t *testin
 func TestCheckoutSystemFreeShippingPreservesTaxAndRejectsMissingTaxRule(t *testing.T) {
 	db, orderService := newTestOrderService(t)
 	item := seedProduct(t, db, 100, 5)
-	require.NotEmpty(t, item.Variants[0].ShippingTemplateIDs)
-	require.NoError(t, db.Model(&shippingdomain.ShippingTemplate{}).Where("id = ?", item.Variants[0].ShippingTemplateIDs[0]).Update("free_shipping", false).Error)
+	require.NotEmpty(t, item.ShippingTemplateID)
+	require.NoError(t, db.Model(&shippingdomain.ShippingTemplate{}).Where("id = ?", *item.ShippingTemplateID).Update("free_shipping", false).Error)
 	require.NoError(t, db.Create(&taxratedomain.TaxRate{Name: "CA tax", Country: "US", State: "CA", PostalCode: "90001", RateDecimal: "10", Enabled: true}).Error)
-	input := CheckoutQuoteInput{UserID: 42, Items: []order.OrderItem{{ProductID: item.ID, Quantity: 1}}, ShippingAddress: testAddress()}
+	input := CheckoutQuoteInput{UserID: 42, Items: []productdomain.CartItem{{ProductID: item.ID, Quantity: 1}}, ShippingAddress: testAddress()}
 	paid, err := orderService.checkout.Quote(input)
 	require.NoError(t, err)
 	assert.Positive(t, paid.ShippingFeeMinor)
@@ -153,7 +154,7 @@ func TestCheckoutSystemFreeShippingPreservesTaxAndRejectsMissingTaxRule(t *testi
 
 	freeTemplate := shippingdomain.ShippingTemplate{Name: "US system free shipping", TemplateKind: shippingdomain.ShippingTemplateKindSystemFreeShipping, Type: shippingdomain.ShippingTemplateTypeSystemFreeShipping, FreeShippingCountries: `["US"]`, Currency: "USD", Enabled: true}
 	require.NoError(t, db.Create(&freeTemplate).Error)
-	require.NoError(t, repository.NewProductRepository(db).ReplaceSkuShippingTemplateBindings(item.ID, item.Variants[0].ID, []uint{freeTemplate.ID}))
+	require.NoError(t, db.Model(&item).Update("shipping_template_id", freeTemplate.ID).Error)
 	free, err := orderService.checkout.Quote(input)
 	require.NoError(t, err)
 	assert.Zero(t, free.ShippingFeeMinor)

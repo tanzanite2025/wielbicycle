@@ -13,6 +13,7 @@ func registerContentRoutes(
 	pageFeedbackHandler *PageFeedbackHandler,
 	homeVisualTileHandler *HomeVisualTileHandler,
 	refundCancellationPolicyHandler *RefundCancellationPolicyHandler,
+	shippingSupportContentHandler *ShippingSupportContentHandler,
 	mediaHandler *MediaHandler,
 	reviewModerationHandler *ReviewModerationHandler,
 	faqHandler *FAQHandler,
@@ -94,6 +95,9 @@ func registerContentRoutes(
 			middleware.RateLimitByUserPerMinute(3, 2),
 			mediaHandler.UploadRefundCancellationPolicyImage,
 		)
+		contentGroup.GET("/shipping-support-content", shippingSupportContentHandler.Get)
+		contentGroup.PUT("/shipping-support-content", middleware.RequirePermission(auth.PermContentEdit), shippingSupportContentHandler.Update)
+		contentGroup.POST("/shipping-support-content/assets", middleware.RequirePermission(auth.PermContentEdit), middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadShippingSupportContentImage)
 	}
 
 	// 商品评价审核（独立 review 域）

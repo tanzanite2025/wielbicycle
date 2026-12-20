@@ -1,7 +1,7 @@
 <template>
  <div class="space-y-4">
     <AdminPageHeader
-      title="URL 管理 / 重定向"
+      :title="t('urlManagementTitles.redirects')"
       description="管理已退役路径的精确永久跳转规则"
     >
       <template #actions>
@@ -142,6 +142,7 @@ import {
 } from '@/modules/url-management/redirectRules'
 import { storefrontURLIssuesApi } from '@/modules/url-management/urlIssues'
 import { useAuthStore } from '@/stores/auth'
+import { translateAdmin as t } from '@/i18n'
 
 const authStore = useAuthStore()
 const route = useRoute()

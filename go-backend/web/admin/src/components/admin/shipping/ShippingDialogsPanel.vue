@@ -5,17 +5,9 @@
     :form="templateForm"
     :errors="templateErrors"
     :submitting="templateSubmitting"
-    :route-aggregates="routeAggregates"
     @update:open="emit('update:templateOpen', $event)"
     @submit="emit('save-template')"
     @clear-error="emit('clear-template-error', $event)"
-  />
-
-  <ShippingRouteAggregateEditorDialog
-    :open="routeAggregateOpen" :mode="routeAggregateMode" :form="routeAggregateForm" :errors="routeAggregateErrors"
-    :carrier-services="carrierServices" :carriers="carriers" :fpx-channels="fpxChannels"
-    :submitting="routeAggregateSubmitting" @update:open="emit('update:routeAggregateOpen', $event)"
-    @submit="emit('save-route-aggregate')" @clear-error="emit('clear-route-aggregate-error', $event)"
   />
 
   <CarrierEditorDialog
@@ -87,15 +79,12 @@
 <script setup lang="ts">
 import AdminConfirmDialog from '@/components/admin/AdminConfirmDialog.vue'
 import CarrierEditorDialog from '@/components/admin/shipping/CarrierEditorDialog.vue'
-import ShippingRouteAggregateEditorDialog from '@/components/admin/shipping/ShippingRouteAggregateEditorDialog.vue'
+
 import PackagingRuleAppliesDialog from '@/components/admin/shipping/PackagingRuleAppliesDialog.vue'
 import PackagingRuleEditorDialog from '@/components/admin/shipping/PackagingRuleEditorDialog.vue'
 import ShippingTemplateEditorDialog from '@/components/admin/shipping/ShippingTemplateEditorDialog.vue'
 import TrackingCarrierMappingEditorDialog from '@/components/admin/shipping/TrackingCarrierMappingEditorDialog.vue'
 import TrackingProviderEditorDialog from '@/components/admin/shipping/TrackingProviderEditorDialog.vue'
-import type {
-  FpxPublishedCollectionReference,
-} from '@/api/shippingServiceCollectionReferenceApi'
 import type {
   ShippingCarrier,
   ShippingCarrierForm,
@@ -103,8 +92,8 @@ import type {
   ShippingDialogMode,
   ShippingErrorMap,
   ShippingTemplate,
-  ShippingRouteAggregate,
-  ShippingRouteAggregateForm,
+
+
   ShippingTemplateForm,
   PackagingRule,
   PackagingRuleForm,
@@ -116,14 +105,7 @@ import type {
 
 withDefaults(defineProps<{
   templates?: ShippingTemplate[]
-  routeAggregates?: ShippingRouteAggregate[]
-  routeAggregateOpen?: boolean
-  routeAggregateMode?: ShippingDialogMode
-  routeAggregateSubmitting?: boolean
-  routeAggregateForm: ShippingRouteAggregateForm
-  routeAggregateErrors: ShippingErrorMap
   carriers?: ShippingCarrier[]
-  fpxChannels?: FpxPublishedCollectionReference[]
   carrierServices?: ShippingCarrierService[]
   trackingProviders?: TrackingProvider[]
   templateOpen?: boolean
@@ -159,12 +141,7 @@ withDefaults(defineProps<{
   deleteDescription?: string
 }>(), {
   templates: () => [],
-  routeAggregates: () => [],
-  routeAggregateOpen: false,
-  routeAggregateMode: 'create',
-  routeAggregateSubmitting: false,
   carriers: () => [],
-  fpxChannels: () => [],
   carrierServices: () => [],
   trackingProviders: () => [],
   templateOpen: false,
@@ -191,9 +168,6 @@ withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
-  (event: 'update:routeAggregateOpen', value: boolean): void
-  (event: 'save-route-aggregate'): void
-  (event: 'clear-route-aggregate-error', field: unknown): void
   (event: 'update:templateOpen', value: boolean): void
   (event: 'update:carrierOpen', value: boolean): void
   (event: 'update:trackingProviderOpen', value: boolean): void

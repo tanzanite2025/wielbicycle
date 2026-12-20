@@ -4,8 +4,6 @@ import (
 	domainmoney "commerce-platform/internal/domain/money"
 	"commerce-platform/internal/domain/order"
 	"commerce-platform/internal/domain/product"
-	"crypto/sha256"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -220,37 +218,23 @@ func (r *CartRepository) RestoreConsumedOrderItemsToOriginalCheckoutCart(cartID 
 			return errors.New("order item product and variant are required to restore checkout cart")
 		}
 		cartItem := &product.CartItem{
-			CartID:            cartID,
-			ProductID:         item.ProductID,
-			VariantID:         item.VariantID,
-			Quantity:          item.Quantity,
-			Currency:          currency,
-			ConfigurationData: product.DefaultConfigurationJSONBytes(),
-			ConfigurationHash: product.DefaultConfigurationHash,
+			CartID:    cartID,
+			ProductID: item.ProductID,
+			VariantID: item.VariantID,
+			Quantity:  item.Quantity,
+			Currency:  currency,
 		}
 		priceMoney, priceErr := domainmoney.New(item.PriceMinor, cartItem.Currency)
 		if priceErr != nil {
 			return fmt.Errorf("order item price: %w", priceErr)
 		}
 		cartItem.PriceMinor = priceMoney.AmountMinor()
-		if item.ConfigurationHash != "" {
-			cartItem.ConfigurationHash = item.ConfigurationHash
-		} else if len(item.ConfigurationSnapshotData) > 0 && string(item.ConfigurationSnapshotData) != "{}" {
-			var snapshot struct {
-				ConfigurationHash       string          `json:"configuration_hash"`
-				NormalizedConfiguration json.RawMessage `json:"normalized_configuration"`
-			}
-			if json.Unmarshal(item.ConfigurationSnapshotData, &snapshot) == nil && strings.TrimSpace(snapshot.ConfigurationHash) != "" {
-				cartItem.ConfigurationHash = strings.TrimSpace(snapshot.ConfigurationHash)
-				if len(snapshot.NormalizedConfiguration) > 0 {
-					cartItem.ConfigurationData = append([]byte(nil), snapshot.NormalizedConfiguration...)
-				}
-			} else {
-				cartItem.ConfigurationData = append([]byte(nil), item.ConfigurationSnapshotData...)
-				digest := sha256.Sum256(cartItem.ConfigurationData)
-				cartItem.ConfigurationHash = fmt.Sprintf("%x", digest[:])
-			}
+		configuration, hash, err := product.RestoreCartOptionSelectionsFromOrderConfiguration(item.ConfigurationSnapshotData)
+		if err != nil {
+			return fmt.Errorf("restore options for order item %d: %w", item.ID, err)
 		}
+		cartItem.ConfigurationData = configuration
+		cartItem.ConfigurationHash = hash
 
 		if err := r.db.
 			Clauses(clause.OnConflict{

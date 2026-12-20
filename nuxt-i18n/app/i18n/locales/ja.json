@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "ショップに行く",
       "refresh": "リフレッシュ",
-      "retry": "再試行"
+      "retry": "再試行",
+      "chooseAvatar": "アバターを変更"
     },
     "loginPrompt": {
       "featuresLabel": "アカウント機能"
@@ -55,7 +56,11 @@
       "cart": "カート"
     },
     "tabs": {
-      "ariaLabel": "アカウントセクション"
+      "ariaLabel": "アカウントセクション",
+      "cart": "カート",
+      "points": "ポイント",
+      "orders": "注文",
+      "wishlist": "お気に入り"
     },
     "memberTitle": "私のアカウント",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Cookie ポリシー",
     "privacy": "プライバシーポリシー",
-    "refundCancellation": "返金・キャンセルポリシー",
+    "refundCancellation": "返金・返品・キャンセルポリシー",
     "terms": "利用規約"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "人気の検索",
     "recommendedProducts": "おすすめ商品",
     "recommendedProductsTitle": "人気商品から探す",
-    "recommendedCategoriesTitle": "種類から探す"
+    "recommendedCategoriesTitle": "種類から探す",
+    "loadingUrlCatalog": "URL カタログを読み込んでいます…",
+    "failedToLoadPageSearchData": "ページ検索データを読み込めませんでした。",
+    "noMatchingPages": "一致するページがありません。",
+    "noIndexedPages": "インデックス済みのページはまだありません。"
   },
   "shopCategoryMenu": {
     "ariaLabel": "ショップカテゴリ",
@@ -1637,19 +1646,23 @@
       "testReport": "試験報告書",
       "warrantyBadge": "保証を申請",
       "shippingOverview": "配送方法と追跡",
+      "shippingAndIssues": "配送と配送トラブル",
+      "shippingTabDelivery": "配送",
+      "shippingTabIssues": "トラブル",
       "submitWarranty": "保証を申請",
       "delivery-issues": "紛失・破損・不足の配送",
-      "afterSalesBadge": "返金 · 返品",
+      "afterSalesBadge": "返金 · 返品 · キャンセル",
       "accidentalDamage": "事故による損傷とクラッシュ交換",
       "refundCancellationBadge": "返金 · キャンセル",
       "shippingBadge": "紛失 · 破損",
       "warrantyCheckBadge": "状況を確認",
       "warrantyPolicy": "製造上の欠陥に対する保証",
+      "warrantyCoverage": "保証範囲",
       "afterSales": "注文・アフターサービス",
       "shipping": "配送とお届け",
       "warranty": "保証と申請",
       "warrantyCheck": "保証状況を確認",
-      "refundCancellation": "返金・キャンセル",
+      "refundCancellation": "返金・返品・キャンセル",
       "returnsAndRefunds": "返品・返金",
       "deliveryDelayTitle": "配送遅延・追跡情報が更新されない",
       "deliveryDelayContact": "カスタマーサポートに連絡",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "タイヤサイズ表記変換ツール",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "ホーム",
+      "summary": "ストアフロントのホームページ"
+    },
+    "company-about": {
+      "title": "私たちについて",
+      "summary": "会社と製品の理念"
+    },
+    "company-about-appearance": {
+      "title": "カーボンリムの外観とカスタマイズ",
+      "summary": "UD コーティング、無塗装表面、レーザーロゴ、カスタム納期、ブレーキ面の耐熱性"
+    },
+    "company-about-factory": {
+      "title": "工場",
+      "summary": "カーボンリム工場、生産規模、作業工程"
+    },
+    "company-about-hole-patterns": {
+      "title": "カスタムカーボンリム穴パターンと穴あけ角度",
+      "summary": "リムの穴あけレイアウトとスポーク穴のカスタマイズ"
+    },
+    "company-certificates": {
+      "title": "認証・証明書",
+      "summary": "会社の証明書"
+    }
   },
   "user": {
     "register": "登録",

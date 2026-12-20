@@ -391,9 +391,6 @@ func main() {
 		logger.Info("exchange rate sync scheduler disabled")
 	}
 
-	taxRateSourceSnapshotSyncScheduler := scheduler.NewTaxRateSourceSnapshotSyncScheduler(deps.Services.TaxRateSourceSnapshot)
-	taxRateSourceSnapshotSyncScheduler.Start(context.Background())
-
 	var siteQualityWorker *scheduler.SiteQualityWorker
 	if cfg.Worker.SiteQualityEnabled {
 		siteQualityWorker = scheduler.NewSiteQualityWorker(
@@ -498,9 +495,6 @@ func main() {
 	if exchangeRateSyncScheduler != nil {
 		exchangeRateSyncScheduler.Stop()
 	}
-	if taxRateSourceSnapshotSyncScheduler != nil {
-		taxRateSourceSnapshotSyncScheduler.Stop()
-	}
 	if siteQualityWorker != nil {
 		siteQualityWorker.Stop()
 	}
@@ -540,7 +534,7 @@ func collectRecoverySigningAndEncryptionKeysFromApplicationConfiguration(cfg *co
 			keys[name] = value
 		}
 	}
-	for _, name := range []string{"EMAIL_PROVIDER_MASTER_KEY", "SECURITY_MASTER_KEY", "FPX_API_MASTER_KEY"} {
+	for _, name := range []string{"EMAIL_PROVIDER_MASTER_KEY", "SECURITY_MASTER_KEY"} {
 		if value := os.Getenv(name); value != "" {
 			keys[name] = value
 		}

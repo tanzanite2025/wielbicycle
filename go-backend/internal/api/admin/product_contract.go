@@ -26,6 +26,7 @@ type productCreateRequest struct {
 	ProductCategoryID              *uint                                          `json:"product_category_id"`
 	BrandID                        *uint                                          `json:"brand_id"`
 	AfterSalesTemplateID           *uint                                          `json:"after_sales_template_id"`
+	ShippingTemplateID             *uint                                          `json:"shipping_template_id"`
 	PackagingTemplateID            *uint                                          `json:"packaging_template_id"`
 	CustomsClassificationProfileID *uint                                          `json:"customs_classification_profile_id"`
 	HSCode                         string                                         `json:"hs_code"`
@@ -63,6 +64,7 @@ type productUpdateRequest struct {
 	ProductCategoryID              *uint                                          `json:"product_category_id"`
 	BrandID                        *uint                                          `json:"brand_id"`
 	AfterSalesTemplateID           *uint                                          `json:"after_sales_template_id"`
+	ShippingTemplateID             *uint                                          `json:"shipping_template_id"`
 	PackagingTemplateID            *uint                                          `json:"packaging_template_id"`
 	CustomsClassificationProfileID *uint                                          `json:"customs_classification_profile_id"`
 	HSCode                         *string                                        `json:"hs_code"`
@@ -90,7 +92,6 @@ type productVariantRequest struct {
 	WheelsetVariantSpecification  *productdomain.WheelsetVariantSpecification  `json:"wheelset_variant_specification,omitempty"`
 	HubVariantSpecification       *productdomain.HubVariantSpecification       `json:"hub_variant_specification"`
 	ID                            *uint                                        `json:"id"`
-	ShippingTemplateIDs           []uint                                       `json:"shipping_template_ids"`
 	SKU                           string                                       `json:"sku"`
 	Title                         string                                       `json:"title"`
 	Currency                      string                                       `json:"currency"`
@@ -158,29 +159,13 @@ func respondProductServiceError(c *gin.Context, err error, fallbackMessage strin
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrProductTranslationInvalid):
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-	case errors.Is(err, service.ErrProductInformationTemplateInvalid):
+	case errors.Is(err, productdomain.ErrInvalidShippingTemplateID), errors.Is(err, service.ErrProductInformationTemplateInvalid):
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrUnsupportedLocale):
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	default:
 		c.JSON(http.StatusInternalServerError, gin.H{"error": fallbackMessage})
 	}
-}
-
-func normalizeShippingTemplateIDs(raw []uint) []uint {
-	result := make([]uint, 0, len(raw))
-	seen := make(map[uint]struct{}, len(raw))
-	for _, id := range raw {
-		if id == 0 {
-			continue
-		}
-		if _, exists := seen[id]; exists {
-			continue
-		}
-		seen[id] = struct{}{}
-		result = append(result, id)
-	}
-	return result
 }
 
 func normalizeVariantRequests(raw []productVariantRequest) []service.ProductVariantInput {
@@ -197,7 +182,6 @@ func normalizeVariantRequests(raw []productVariantRequest) []service.ProductVari
 			WheelsetVariantSpecification:  item.WheelsetVariantSpecification,
 			HubVariantSpecification:       item.HubVariantSpecification,
 			ID:                            item.ID,
-			ShippingTemplateIDs:           normalizeShippingTemplateIDs(item.ShippingTemplateIDs),
 			SKU:                           item.SKU,
 			Title:                         item.Title,
 			Currency:                      item.Currency,

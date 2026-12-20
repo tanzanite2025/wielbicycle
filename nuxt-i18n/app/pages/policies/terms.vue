@@ -46,6 +46,12 @@
         <p class="text-sm leading-relaxed">
           {{ t('terms.sections.orders.body') }}
         </p>
+        <p class="text-sm leading-relaxed">
+          <NuxtLink
+            :to="localePath('/support/payment')"
+            class="tz-text-accent underline"
+          >{{ t('support.nav.payment') }}</NuxtLink>
+        </p>
       </section>
 
       <section>
@@ -54,6 +60,12 @@
         </h2>
         <p class="text-sm leading-relaxed">
           {{ t('terms.sections.shipping.body') }}
+        </p>
+        <p class="text-sm leading-relaxed">
+          <NuxtLink
+            :to="localePath('/support/shipping')"
+            class="tz-text-accent underline"
+          >{{ t('support.nav.shippingAndIssues') }}</NuxtLink>
         </p>
       </section>
 
@@ -64,7 +76,7 @@
         <p class="text-sm leading-relaxed">{{ t('terms.sections.returns.prefix') }}<NuxtLink
           :to="localePath('/support/refund-cancellation')"
           class="tz-text-accent underline"
-        >{{ t('terms.sections.returns.link') }}</NuxtLink>{{ t('terms.sections.returns.suffix') }}
+        >{{ t('support.nav.refundCancellation') }}</NuxtLink>{{ t('terms.sections.returns.suffix') }}
         </p>
       </section>
 
@@ -73,9 +85,9 @@
           {{ t('terms.sections.warranty.title') }}
         </h2>
         <p class="text-sm leading-relaxed">{{ t('terms.sections.warranty.prefix') }}<NuxtLink
-          :to="localePath('/support/after-sales')"
+          :to="localePath('/support/warranty')"
           class="tz-text-accent underline"
-        >{{ t('terms.sections.warranty.link') }}</NuxtLink>{{ t('terms.sections.warranty.suffix') }}
+        >{{ t('support.nav.warrantyCoverage') }}</NuxtLink>{{ t('terms.sections.warranty.suffix') }}
         </p>
       </section>
 

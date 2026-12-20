@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { allCountries } from 'country-region-data'
+import {
+  buildExpressCheckoutShippingQuoteAddress,
+  buildOrderAddressFromStripeExpressCheckoutDetails,
+} from '../app/utils/stripeExpressCheckoutShippingAndBillingAddresses'
 import { COUNTRIES } from '../app/data/countries'
 import {
   getCheckoutStateProvinceOptions,
@@ -38,13 +42,24 @@ const readStorefrontFile = (filePath: string): string => (
 const checkoutModalSource = readStorefrontFile('app/components/CheckoutModal.vue')
 assert.match(checkoutModalSource, /getCheckoutStateProvinceOptions\(form\.value\.country\)/)
 assert.match(checkoutModalSource, /state: normalizeCheckoutStateProvinceCode\(addressForm\.country, addressForm\.state\)/)
-assert.match(checkoutModalSource, /form\.value\.state, form\.value\.zip/)
 assert.doesNotMatch(checkoutModalSource, /StateProvinceLegacyValue/)
 assert.match(checkoutModalSource, /v-else[\s\S]*?disabled[\s\S]*?placeholder/)
 
-const expressCheckoutSource = readStorefrontFile('app/composables/useStripeExpressCheckoutOrder.ts')
-assert.match(expressCheckoutSource, /if \(originalValue && !normalizedValue\)/)
-assert.match(expressCheckoutSource, /normalizeStripeExpressCheckoutStateProvince\(countryCode, addressDetails\.address\.state\)/)
-assert.match(expressCheckoutSource, /normalizeStripeExpressCheckoutStateProvince\(countryCode, shippingEvent\.address\.state\)/)
+const shippingAddress = { country: 'US', state: 'California', city: 'Oakland', postal_code: '94601', line1: '10 Main St' }
+const paymentDetails = { email: 'buyer@example.test', phone: '5550100' }
+for (const state of ['California', 'CA', 'Unknown Region']) {
+  const address = { ...shippingAddress, state }
+  const quoteAddress = () => buildExpressCheckoutShippingQuoteAddress(
+    { name: 'Test Buyer', address, resolve() {}, reject() {} }, paymentDetails.email, paymentDetails.phone,
+  )
+  const orderAddress = () => buildOrderAddressFromStripeExpressCheckoutDetails({ name: 'Test Buyer', address }, paymentDetails, '')
+  if (state === 'Unknown Region') {
+    assert.throws(quoteAddress, /state or province/)
+    assert.throws(orderAddress, /state or province/)
+  } else {
+    assert.equal(quoteAddress().state, 'CA')
+    assert.equal(orderAddress().state, 'CA')
+  }
+}
 
 console.log('Checkout state and province codes resolve consistently.')

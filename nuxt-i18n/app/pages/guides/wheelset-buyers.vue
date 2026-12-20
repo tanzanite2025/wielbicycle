@@ -273,6 +273,13 @@ import GuideCategoryChildRouteNavigationCards from '~/components/GuideCategoryCh
 import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "wheelset-buyers",
+    "description": "How to think through wheel selection, components, and riding requirements.",
+    "icon": "lucide:map",
+    "size": "wide",
+    "accent": "emerald"
+  },
   layout: 'products',
   pageShareToolbarInContent: true,
   footerLabelKey: 'products.nav.wheelsetBuyersGuide',

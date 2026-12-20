@@ -13,6 +13,13 @@ import { createSeoJsonLdScript } from '~/utils/seo/jsonLd'
 import localeManifest from '~/i18n/locales.manifest'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "freehub-cassette-fitment-engine",
+    "description": "Match cassette standards, freehub bodies, spacers, and mechanical fitment rules with the complete guide.",
+    "icon": "lucide:settings-2",
+    "size": "standard",
+    "accent": "emerald"
+  },
   path: '/tools/freehub-cassette-fitment-engine',
   layout: 'products',
   footerLabelKey: 'toolsNavigation.freehubCassetteFitmentEngineLabel',

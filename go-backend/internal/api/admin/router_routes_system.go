@@ -18,7 +18,6 @@ func registerSystemRoutes(
 	siteLogoHandler *SiteLogoHandler,
 	exchangeRateHandler *ExchangeRateHandler,
 	taxRateRuleHandler *TaxRateRuleHandler,
-	taxRateSourceSnapshotHandler *TaxRateSourceSnapshotHandler,
 	websiteNameHandler *WebsiteNameHandler,
 	shippingHandler *ShippingHandler,
 	siteFaviconHandlers ...*SiteFaviconHandler,
@@ -94,19 +93,6 @@ func registerSystemRoutes(
 		settingsGroup.GET("/exchange-rates", exchangeRateHandler.GetExchangeRates)
 		settingsGroup.POST("/exchange-rates/sync", middleware.RequirePermission(auth.PermSettingsEdit), exchangeRateHandler.SyncExchangeRates)
 		settingsGroup.POST("/exchange-rates/convert", middleware.RequirePermission(auth.PermSettingsEdit), exchangeRateHandler.ConvertDisplayPrices)
-		settingsGroup.GET("/tax-rates/rules", taxRateRuleHandler.ListRules)
-		settingsGroup.POST("/tax-rates/rules", middleware.RequirePermission(auth.PermSettingsEdit), taxRateRuleHandler.CreateRule)
-		settingsGroup.PUT("/tax-rates/rules/:id", middleware.RequirePermission(auth.PermSettingsEdit), taxRateRuleHandler.UpdateRule)
-		settingsGroup.DELETE("/tax-rates/rules/:id", middleware.RequirePermission(auth.PermSettingsEdit), taxRateRuleHandler.DeleteRule)
-		settingsGroup.GET("/tax-rates/config", taxRateSourceSnapshotHandler.GetSourceConfiguration)
-		settingsGroup.PUT("/tax-rates/config", middleware.RequirePermission(auth.PermSettingsEdit), taxRateSourceSnapshotHandler.UpdateSourceConfiguration)
-		settingsGroup.GET("/tax-rates/snapshot", taxRateSourceSnapshotHandler.GetCurrentSnapshot)
-		settingsGroup.POST(
-			"/tax-rates/sync",
-			middleware.RequirePermission(auth.PermSettingsEdit),
-			middleware.RateLimitByUserPerMinute(2, 1),
-			taxRateSourceSnapshotHandler.SyncSourceSnapshot,
-		)
 		settingsGroup.PUT("/payment-gateways/:provider", middleware.RequirePermission(auth.PermSettingsEdit), paymentHandler.UpsertGatewayConfig)
 		settingsGroup.DELETE("/payment-gateways/:provider", middleware.RequirePermission(auth.PermSettingsEdit), paymentHandler.DeleteGatewayConfig)
 		settingsGroup.GET("/payment-installments/:provider", paymentHandler.GetPaymentProviderInstallments)
@@ -145,11 +131,10 @@ func registerSystemRoutes(
 		shippingGroup.POST("/templates/:id/rules", middleware.RequirePermission(auth.PermShippingEdit), shippingHandler.CreateTemplateRule)
 		shippingGroup.PUT("/templates/:id/rules/:ruleId", middleware.RequirePermission(auth.PermShippingEdit), shippingHandler.UpdateTemplateRule)
 		shippingGroup.DELETE("/templates/:id/rules/:ruleId", middleware.RequirePermission(auth.PermShippingEdit), shippingHandler.DeleteTemplateRule)
-		shippingGroup.GET("/route-aggregates", shippingHandler.ListShippingRouteGroups)
-		shippingGroup.GET("/route-aggregates/:id", shippingHandler.GetShippingRouteGroup)
-		shippingGroup.POST("/route-aggregates", middleware.RequirePermission(auth.PermShippingCreate), shippingHandler.CreateShippingRouteGroup)
-		shippingGroup.PUT("/route-aggregates/:id", middleware.RequirePermission(auth.PermShippingEdit), shippingHandler.UpdateShippingRouteGroup)
-		shippingGroup.DELETE("/route-aggregates/:id", middleware.RequirePermission(auth.PermShippingDelete), shippingHandler.DeleteShippingRouteGroup)
+		shippingGroup.GET("/tax-rates/rules", taxRateRuleHandler.ListRules)
+		shippingGroup.POST("/tax-rates/rules", middleware.RequirePermission(auth.PermShippingEdit), taxRateRuleHandler.CreateRule)
+		shippingGroup.PUT("/tax-rates/rules/:id", middleware.RequirePermission(auth.PermShippingEdit), taxRateRuleHandler.UpdateRule)
+		shippingGroup.DELETE("/tax-rates/rules/:id", middleware.RequirePermission(auth.PermShippingEdit), taxRateRuleHandler.DeleteRule)
 
 		shippingGroup.GET("/packaging-rules", shippingHandler.ListPackagingRules)
 		shippingGroup.GET("/packaging-rules/:id", shippingHandler.GetPackagingRule)

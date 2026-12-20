@@ -9,7 +9,7 @@ import (
 )
 
 func TestRecoveryKeysIncludeEffectiveOrderIdentityAndEveryConfiguredEncryptionKey(t *testing.T) {
-	for _, name := range []string{"PAYMENT_CONFIG_MASTER_KEY", "OPS_CONNECTOR_MASTER_KEY", "EMAIL_PROVIDER_MASTER_KEY", "SECURITY_MASTER_KEY", "FPX_API_MASTER_KEY"} {
+	for _, name := range []string{"PAYMENT_CONFIG_MASTER_KEY", "OPS_CONNECTOR_MASTER_KEY", "EMAIL_PROVIDER_MASTER_KEY", "SECURITY_MASTER_KEY"} {
 		t.Setenv(name, "synthetic-original-"+name)
 	}
 	cfg := &config.Config{}
@@ -25,7 +25,7 @@ func TestRecoveryKeysIncludeEffectiveOrderIdentityAndEveryConfiguredEncryptionKe
 	require.Equal(t, cfg.OrderNumber.PreviousSecret, keys["ORDER_NUMBER_PREVIOUS_SECRET"])
 	require.Equal(t, cfg.GoogleMerchant.TokenEncryptionKey, keys["GOOGLE_MERCHANT_TOKEN_ENCRYPTION_KEY"])
 	require.Equal(t, cfg.SocialOAuth.TokenEncryptionKey, keys["SOCIAL_OAUTH_TOKEN_ENCRYPTION_KEY"])
-	for _, name := range []string{"PAYMENT_CONFIG_MASTER_KEY", "OPS_CONNECTOR_MASTER_KEY", "EMAIL_PROVIDER_MASTER_KEY", "SECURITY_MASTER_KEY", "FPX_API_MASTER_KEY"} {
+	for _, name := range []string{"PAYMENT_CONFIG_MASTER_KEY", "OPS_CONNECTOR_MASTER_KEY", "EMAIL_PROVIDER_MASTER_KEY", "SECURITY_MASTER_KEY"} {
 		require.Equal(t, "synthetic-original-"+name, keys[name])
 	}
 }

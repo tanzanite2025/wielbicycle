@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Alışverişe git",
       "refresh": "Yenile",
-      "retry": "Yeniden dene"
+      "retry": "Yeniden dene",
+      "chooseAvatar": "Avatarı değiştir"
     },
     "loginPrompt": {
       "featuresLabel": "Hesap özellikleri"
@@ -55,7 +56,11 @@
       "cart": "Sepet"
     },
     "tabs": {
-      "ariaLabel": "Hesap bölümleri"
+      "ariaLabel": "Hesap bölümleri",
+      "cart": "Sepet",
+      "points": "Puanlar",
+      "orders": "Siparişler",
+      "wishlist": "İstek listesi"
     },
     "memberTitle": "Hesabım",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Çerez politikası",
     "privacy": "Gizlilik politikası",
-    "refundCancellation": "İade ve iptal politikası",
+    "refundCancellation": "İade, Geri Ödeme ve İptal Politikası",
     "terms": "Hizmet koşulları"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Popüler aramalar",
     "recommendedProducts": "Önerilen ürünler",
     "recommendedProductsTitle": "Popüler ürünlerle başlayın",
-    "recommendedCategoriesTitle": "Türe göre göz atın"
+    "recommendedCategoriesTitle": "Türe göre göz atın",
+    "loadingUrlCatalog": "URL kataloğu yükleniyor…",
+    "failedToLoadPageSearchData": "Sayfa arama verileri yüklenemedi.",
+    "noMatchingPages": "Eşleşen sayfa bulunamadı.",
+    "noIndexedPages": "Henüz dizine eklenmiş sayfa yok."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Mağaza kategorileri",
@@ -1637,19 +1646,23 @@
       "testReport": "Test raporları",
       "warrantyBadge": "Garanti başvurusu",
       "shippingOverview": "Teslimat seçenekleri ve takip",
+      "shippingAndIssues": "Kargo ve teslimat sorunları",
+      "shippingTabDelivery": "Teslimat",
+      "shippingTabIssues": "Sorunlar",
       "submitWarranty": "Garanti talebi gönder",
       "delivery-issues": "Kayıp, hasarlı veya eksik gönderi",
-      "afterSalesBadge": "Geri ödeme · iade",
+      "afterSalesBadge": "Geri ödeme · iade · iptal",
       "accidentalDamage": "Kaza kaynaklı hasar ve çarpışma değişimi",
       "refundCancellationBadge": "Geri ödeme · iptal",
       "shippingBadge": "Kayıp · hasarlı",
       "warrantyCheckBadge": "Durumu kontrol et",
       "warrantyPolicy": "Üretim kusuru garantisi",
+      "warrantyCoverage": "Garanti kapsamı",
       "afterSales": "Siparişler ve satış sonrası hizmet",
       "shipping": "Kargo ve teslimat",
       "warranty": "Garanti ve başvurular",
       "warrantyCheck": "Garanti durumunu kontrol et",
-      "refundCancellation": "İade ve iptal",
+      "refundCancellation": "İade, geri ödeme ve iptal",
       "returnsAndRefunds": "İade ve geri ödeme",
       "deliveryDelayTitle": "Teslimat gecikti veya takip bilgisi güncellenmiyor",
       "deliveryDelayContact": "Müşteri desteğine ulaşın",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Lastik ölçüsü dönüştürücü",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Ana Sayfa",
+      "summary": "Mağaza ana sayfası"
+    },
+    "company-about": {
+      "title": "Hakkımızda",
+      "summary": "Şirket ve ürün felsefesi"
+    },
+    "company-about-appearance": {
+      "title": "Karbon Jant Görünümü ve Özelleştirme",
+      "summary": "UD kaplamalar, boyasız yüzeyler, lazer logolar, özel teslim süreleri ve fren yüzeyi ısı dayanımı"
+    },
+    "company-about-factory": {
+      "title": "Fabrika",
+      "summary": "Karbon jant fabrikası, üretim kapasitesi ve atölye iş akışı"
+    },
+    "company-about-hole-patterns": {
+      "title": "Özel Karbon Jant Deliği Desenleri ve Delme Açıları",
+      "summary": "Jant delme düzenleri ve tel deliği özelleştirmesi"
+    },
+    "company-certificates": {
+      "title": "Sertifikalar",
+      "summary": "Şirket sertifikaları"
+    }
   },
   "user": {
     "memberCenter": "Üye Merkezi",

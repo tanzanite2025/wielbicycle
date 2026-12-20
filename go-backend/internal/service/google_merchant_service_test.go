@@ -412,7 +412,7 @@ func newTestGoogleMerchantService(t *testing.T) (*gorm.DB, *GoogleMerchantServic
 		&product.ProductSpecValue{},
 		&product.ProductVariant{},
 		&product.ProductDisplayPriceSnapshot{},
-		&product.ProductShippingTemplateBinding{},
+
 		&merchant.GoogleMerchantConnection{},
 		&merchant.GoogleMerchantOffer{},
 	); err != nil {

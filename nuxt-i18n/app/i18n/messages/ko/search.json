@@ -5,5 +5,9 @@
   "popularAriaLabel": "인기 검색",
   "recommendedProducts": "추천 상품",
   "recommendedProductsTitle": "인기 상품부터 살펴보세요",
-  "recommendedCategoriesTitle": "종류별로 둘러보기"
+  "recommendedCategoriesTitle": "종류별로 둘러보기",
+  "loadingUrlCatalog": "URL 카탈로그를 불러오는 중…",
+  "failedToLoadPageSearchData": "페이지 검색 데이터를 불러오지 못했습니다.",
+  "noMatchingPages": "일치하는 페이지가 없습니다.",
+  "noIndexedPages": "아직 색인된 페이지가 없습니다."
 }

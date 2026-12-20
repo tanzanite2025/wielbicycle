@@ -5,5 +5,9 @@
   "popularAriaLabel": "Popular searches",
   "recommendedProducts": "Recommended Products",
   "recommendedProductsTitle": "Start with popular picks",
-  "recommendedCategoriesTitle": "Browse by type"
+  "recommendedCategoriesTitle": "Browse by type",
+  "loadingUrlCatalog": "Loading URL catalog...",
+  "failedToLoadPageSearchData": "Failed to load page search data.",
+  "noMatchingPages": "No matching pages.",
+  "noIndexedPages": "No pages have been indexed yet."
 }

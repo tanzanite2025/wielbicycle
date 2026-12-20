@@ -1,0 +1,1 @@
+-- The removed reference-data tables are intentionally not recreated on rollback.

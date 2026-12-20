@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="text-sm font-black tracking-tighter uppercase">追踪配置</h2>
-        <p class="mt-1 text-[14px] text-muted-foreground">统一维护 17TRACK / AfterShip 等追踪 Provider 的 API 凭证、Webhook 和同步策略。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">{{ t('trackingProvidersPanel.description') }}</p>
       </div>
       <Button v-if="canCreate" size="sm" @click="emit('create')">
         <Plus class="size-3.5" />
@@ -121,6 +121,7 @@ import {
   trackingProviderHasWebhookSecret,
   trackingWebhookUrl,
 } from '@/lib/shippingPresentation'
+import { translateAdmin as t } from '@/i18n'
 import type { TrackingProvider } from '@/modules/shipping/shippingTypes'
 
 withDefaults(defineProps<{

@@ -5,5 +5,9 @@
   "popularAriaLabel": "Популярные запросы",
   "recommendedProducts": "Рекомендуемые товары",
   "recommendedProductsTitle": "Начните с популярных товаров",
-  "recommendedCategoriesTitle": "Выбрать по типу"
+  "recommendedCategoriesTitle": "Выбрать по типу",
+  "loadingUrlCatalog": "Загрузка каталога URL…",
+  "failedToLoadPageSearchData": "Не удалось загрузить данные поиска страниц.",
+  "noMatchingPages": "Подходящие страницы не найдены.",
+  "noIndexedPages": "Пока нет проиндексированных страниц."
 }

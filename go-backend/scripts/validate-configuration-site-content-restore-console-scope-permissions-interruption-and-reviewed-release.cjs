@@ -45,7 +45,7 @@ for(const scenario of ['eligible','view_only','fenced','expired','mixed_scope','
     if(scenario==='legacy_v7_policy')h.task.selected_module_restore_preview.configuration_site_content_restore_eligibility.policy='restore_missing_business_configuration_including_customer_shipping_billing_and_published_route_membership_preserve_existing_rows_and_registered_files_v7';
     if(scenario==='legacy_v9_policy')h.task.selected_module_restore_preview.configuration_site_content_restore_eligibility.policy='restore_missing_business_configuration_including_loyalty_and_referral_program_versions_preserve_existing_rows_and_registered_files_v9';
     if(scenario==='legacy_v10_policy')h.task.selected_module_restore_preview.configuration_site_content_restore_eligibility.policy='restore_missing_business_configuration_including_coupons_with_original_limits_and_usage_receipts_preserve_existing_rows_and_registered_files_v10';
-    if(scenario==='legacy_v11_policy')h.task.selected_module_restore_preview.configuration_site_content_restore_eligibility.policy='restore_missing_business_configuration_including_tracking_provider_mapping_and_tax_collection_controls_preserve_existing_rows_and_registered_files_v11';
+    if(scenario==='legacy_v11_policy')h.task.selected_module_restore_preview.configuration_site_content_restore_eligibility.policy='restore_missing_business_configuration_including_tracking_provider_mapping_preserve_existing_rows_and_registered_files_v11';
     if(scenario==='legacy_v12_policy')h.task.selected_module_restore_preview.configuration_site_content_restore_eligibility.policy='restore_missing_business_configuration_with_original_business_keys_preserve_existing_rows_and_registered_files_v12';
     if(scenario==='legacy_v13_policy')h.task.selected_module_restore_preview.configuration_site_content_restore_eligibility.policy='restore_missing_business_configuration_including_email_senders_with_original_bound_key_precedence_preserve_existing_rows_and_registered_files_v13';
     if(scenario==='already_started')h.task.configuration_site_content_restore={phase:'rows_committed',sha256:'c'.repeat(64)};
@@ -78,7 +78,7 @@ for(const scenario of ['restore','recover','release','cancel','short_review','ch
     h.context.prompt=message=>{
       prompts++;
       if(scenario==='cancel')return null;
-      if(release&&prompts===1){assert(message.includes('不会自动清理缓存'));assert(message.includes('目录与计算结果'));assert(message.includes('追踪原凭据'));assert(message.includes('放行后后台按原开关继续运行'));return scenario==='short_review'?'x':'local-review-2026-10-30';}
+      if(release&&prompts===1){assert(message.includes('不会自动清理缓存'));assert(message.includes('目录与计算结果'));assert(message.includes('追踪原凭据'));return scenario==='short_review'?'x':'local-review-2026-10-30';}
       if(scenario==='changed_task')h.task.configuration_site_content_restore.sha256='d'.repeat(64);
       if(scenario==='changed_session')h.findElement('disconnect').listeners.click();
       return `${release?'RELEASE':recover?'RECOVER':'RESTORE'} CONFIGURATION CONTENT synthetic-store/disposable/${h.task.id}`;
@@ -96,9 +96,8 @@ test('configuration preview names the bounded scope and post-commit review',()=>
   assert(h.text('selected-module-restore-preview').includes('车架/前叉/花鼓、辐条计算和轮胎适配目录'));
   assert(h.text('selected-module-restore-preview').includes('选购流程/问卷'));
   assert(h.text('selected-module-restore-preview').includes('市场/汇率/税率'));
-  assert(h.text('selected-module-restore-preview').includes('邮件模板/历史版本和会员等级、承运商/配送区域、包装规格/商品SKU绑定及报关分类、运费模板/计费规则和线路聚合、承运服务/4PX发布渠道'));
-  assert(h.text('selected-module-restore-preview').includes('追踪服务商/承运映射和税率采集配置'));
-  assert(h.text('selected-module-restore-preview').includes('4PX账号'));
+  assert(h.text('selected-module-restore-preview').includes('邮件模板/历史版本和会员等级、承运商/配送区域、包装规格/商品SKU绑定及报关分类、运费模板/计费规则和线路聚合、承运服务'));
+  assert(h.text('selected-module-restore-preview').includes('追踪服务商/承运映射'));
   assert(h.text('selected-module-restore-preview').includes('邮件发送方、支付方式/临时支付保护配置'));
   assert(h.text('selected-module-restore-preview').includes('另行核对内容、目录/计算结果与缓存'));
 });

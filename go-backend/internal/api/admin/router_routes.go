@@ -134,6 +134,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	notificationTemplateHandler := NewNotificationTemplateHandler(services.TransactionalNotificationTemplates)
 	emailDeliveryRecordHandler := NewEmailDeliveryRecordHandler(services.EmailDeliveryRecords)
 	refundCancellationPolicyHandler := NewRefundCancellationPolicyHandler(services.RefundCancellationPolicy)
+	shippingSupportContentHandler := NewShippingSupportContentHandler(services.ShippingSupportContent)
 	siteLogoHandler := NewSiteLogoHandler(services.SiteLogo)
 	siteFaviconHandler := NewSiteFaviconHandler(services.SiteFavicon, services.AdminSettings)
 	homeVisualTileHandler := NewHomeVisualTileHandler(services.HomeVisualTiles)
@@ -162,8 +163,6 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	currencyPolicyHandler.ConfigureProductService(services.Product)
 	exchangeRateHandler := NewExchangeRateHandler(services.ExchangeRate)
 	exchangeRateHandler.ConfigureAuditService(services.Audit)
-	taxRateSourceSnapshotHandler := NewTaxRateSourceSnapshotHandler(services.TaxRateSourceSnapshot)
-	taxRateSourceSnapshotHandler.ConfigureAuditService(services.Audit)
 	taxRateRuleHandler := NewTaxRateRuleHandler(services.TaxRate)
 	taxRateRuleHandler.ConfigureAuditService(services.Audit)
 	storefrontMarketHandler := NewStorefrontMarketHandler(services.StorefrontMarket)
@@ -178,8 +177,6 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	warrantyHandler := NewWarrantyHandler(warrantyService)
 	shipmentRecordHandler := NewShipmentRecordHandler(services.ShipmentRecord, deps.Storage)
 	shippingHandler := NewShippingHandler(services.Shipping)
-	fpxHandler := NewFpxHandler(services.Shipping)
-	fpxAPIHandler := NewFpxAPIHandler(services.FpxAPI)
 	liveDomainConfigurationReader := service.NewLiveDomainConfigurationReader(
 		services.OpsConnector,
 		service.NewReadOnlyServerCaddyRouteReaderFromEnvironment(),
@@ -297,6 +294,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		pageFeedbackHandler,
 		homeVisualTileHandler,
 		refundCancellationPolicyHandler,
+		shippingSupportContentHandler,
 		mediaHandler,
 		reviewModerationHandler,
 		faqHandler,
@@ -340,13 +338,10 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		siteLogoHandler,
 		exchangeRateHandler,
 		taxRateRuleHandler,
-		taxRateSourceSnapshotHandler,
 		websiteNameHandler,
 		shippingHandler,
 		siteFaviconHandler,
 	)
-	registerLogisticsDomainRoutes(authenticated, fpxHandler)
-	registerFpxAPIRoutes(authenticated, fpxAPIHandler)
 	registerOperationsRoutes(
 		authenticated,
 		adminAccountHandler,

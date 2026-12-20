@@ -29,7 +29,7 @@ func TestOrderServiceExpiresStaleUnpaidOrderForNonCardPaymentMethod(t *testing.T
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"paypal",
@@ -73,7 +73,7 @@ func TestOrderServiceDoesNotRollbackReservationsAgainWhenPaymentExpirationIsRepe
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 2}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 2}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -241,7 +241,7 @@ func TestOrderServicePaymentExpirationThenLateSuccessKeepsOrderExpiredAndRefunds
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"paypal",

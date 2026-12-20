@@ -6,7 +6,6 @@ import (
 
 	"commerce-platform/internal/domain/order"
 	productdomain "commerce-platform/internal/domain/product"
-	"commerce-platform/internal/repository"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -22,7 +21,7 @@ func TestOrderServiceHighValueUsesFinalOrderTotalAfterDiscounts(t *testing.T) {
 	belowThreshold, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -37,7 +36,7 @@ func TestOrderServiceHighValueUsesFinalOrderTotalAfterDiscounts(t *testing.T) {
 	atThreshold, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -66,7 +65,7 @@ func TestOrderServiceHighValueIsBasedOnOrderTotalAcrossMultipleItems(t *testing.
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{
+		[]productdomain.CartItem{
 			{ProductID: firstProduct.ID, Quantity: 1},
 			{ProductID: secondProduct.ID, Quantity: 1},
 		},
@@ -130,7 +129,7 @@ func TestOrderServiceHighValueIgnoresProductNameAndCategory(t *testing.T) {
 		createdOrder, err := orderService.CreateOrder(
 			context.Background(),
 			42,
-			[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+			[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 			testAddress(),
 			testAddress(),
 			"card",
@@ -196,8 +195,8 @@ func seedHighValuePolicyProductWithCategory(
 		IsActive:     true,
 	}
 	require.NoError(t, db.Create(&variant).Error)
-	variant.ShippingTemplateIDs = []uint{*shippingTemplateID}
-	require.NoError(t, repository.NewProductRepository(db).ReplaceSkuShippingTemplateBindings(record.ID, variant.ID, variant.ShippingTemplateIDs))
+	record.ShippingTemplateID = shippingTemplateID
+	require.NoError(t, db.Model(&record).Update("shipping_template_id", shippingTemplateID).Error)
 	record.Variants = []productdomain.ProductVariant{variant}
 	return record
 }

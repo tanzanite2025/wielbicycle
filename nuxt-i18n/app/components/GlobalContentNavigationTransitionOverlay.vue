@@ -68,7 +68,7 @@
                 </span>
               </span>
               <NuxtLink
-                :to="localePath('/support/after-sales')"
+                :to="localePath('/support/refund-cancellation')"
                 class="global-content-navigation-transition-overlay__after-sales-link"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="客户账户" description="前台注册客户">
+    <AdminPageHeader :title="t('customers.title')" :description="t('customers.description')">
       <template #actions>
-        <Button variant="outline" size="icon" aria-label="刷新客户账户" @click="fetchCustomers">
+        <Button variant="outline" size="icon" :aria-label="t('customers.refresh')" :title="t('customers.refresh')" @click="fetchCustomers">
           <RefreshCw class="size-4" />
         </Button>
       </template>
@@ -44,7 +44,9 @@ import type {
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import { Button } from '@/components/ui/button'
 import axios from '@/utils/axios'
+import { useAdminI18n } from '@/i18n'
 
+const { locale, t } = useAdminI18n()
 const loading = ref(false)
 const customers = ref<CustomerAccount[]>([])
 const requestSequence = ref(0)
@@ -60,24 +62,20 @@ const pagination = reactive<CustomerPagination>({
   total: 0
 })
 
-const statusNames: Record<string, string> = {
-  active: '活跃',
-  inactive: '未激活',
-  suspended: '已停用'
-}
-
 const statusTones: Record<string, CustomerStatusTone> = {
   active: 'green',
   inactive: 'gray',
   suspended: 'coral'
 }
 
-const getStatusName = (status?: string | null): string => statusNames[status || ''] || status || '-'
+const getStatusName = (status?: string | null): string => status
+  ? t(`customers.status.${status}`, {}, status)
+  : '-'
 const statusTone = (status?: string | null): CustomerStatusTone => statusTones[status || ''] || 'gray'
 
 const formatDate = (dateString?: string | null): string => {
   if (!dateString) return '-'
-  return new Date(dateString).toLocaleString('zh-CN')
+  return new Date(dateString).toLocaleString(locale.value)
 }
 
 const formatFullName = (customer: CustomerAccount): string => {
@@ -102,7 +100,7 @@ const fetchCustomers = async (): Promise<void> => {
   } catch (error) {
     if (requestID !== requestSequence.value) return
     console.error('Failed to fetch customers:', error)
-    toast.error('客户账户读取失败')
+    toast.error(t('customers.loadFailed'))
   } finally {
     if (requestID === requestSequence.value) loading.value = false
   }

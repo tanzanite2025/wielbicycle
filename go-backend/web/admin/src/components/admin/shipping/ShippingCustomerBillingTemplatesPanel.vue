@@ -2,12 +2,12 @@
   <TabsContent value="templates" class="space-y-3">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h2 class="text-sm font-black tracking-tighter uppercase">线路计费模板</h2>
-        <p class="mt-1 text-[14px] text-muted-foreground">独立定义向客户收取的运费、首续重、附加费和免邮条件。产品及 SKU 可以绑定多个计费模板，Checkout 返回可选运输方案。</p>
+        <h2 class="text-sm font-black tracking-tighter uppercase">运费模板</h2>
+        <p class="mt-1 text-[14px] text-muted-foreground">独立定义向客户收取的运费、首续重、附加费和免邮条件。每个商品选择一个模板，Checkout 按配送国家和购买明细报价。</p>
       </div>
       <Button v-if="canCreate" size="sm" @click="emit('create-template')">
         <Plus class="size-3.5" />
-        新增线路计费模板
+        新增运费模板
       </Button>
     </div>
 
@@ -29,7 +29,7 @@
           <TableEmpty v-if="templates.length === 0" :colspan="8">
             <div class="flex flex-col items-center text-muted-foreground">
               <Calculator class="mb-2 size-7 opacity-55" />
-              <span class="text-[14px]">暂无线路计费模板</span>
+              <span class="text-[14px]">暂无运费模板</span>
             </div>
           </TableEmpty>
           <TableRow v-for="template in templates" :key="template.id">
@@ -63,7 +63,7 @@
                   v-if="canEdit"
                   variant="ghost"
                   size="icon-sm"
-                  :aria-label="`编辑线路计费模板 ${template.name}`"
+                  :aria-label="`编辑运费模板 ${template.name}`"
                   @click="emit('edit-template', template)"
                 >
                   <Pencil class="size-4" />
@@ -73,7 +73,7 @@
                   variant="ghost"
                   size="icon-sm"
                   class="text-destructive hover:text-destructive"
-                  :aria-label="`删除线路计费模板 ${template.name}`"
+                  :aria-label="`删除运费模板 ${template.name}`"
                   @click="emit('delete-template', template)"
                 >
                   <Trash2 class="size-4" />

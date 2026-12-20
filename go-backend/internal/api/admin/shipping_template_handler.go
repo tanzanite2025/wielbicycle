@@ -220,8 +220,8 @@ func validateShippingTemplate(template shippingdomain.ShippingTemplate) error {
 		}
 	}
 	if !template.IsSystemFreeShippingTemplate() {
-		if template.RouteGroupID == nil || *template.RouteGroupID == 0 {
-			return errors.New("customer shipping billing template requires a route aggregate")
+		if len(template.ShippingCountryCodes()) == 0 {
+			return errors.New("customer shipping billing template requires at least one country")
 		}
 		if err := template.ValidateCustomerShippingBillingConfiguration(); err != nil {
 			return err

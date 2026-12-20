@@ -30,6 +30,7 @@ func (b *dependencyServicesBuilder) build() error {
 
 	settingService := service.NewSettingService(b.repos.Setting, b.redisCache, b.cfg.Cache.SettingsTTL)
 	refundCancellationPolicyService := service.NewRefundCancellationPolicyService(b.repos.Setting)
+	shippingSupportContentService := service.NewShippingSupportContentService(b.repos.Setting)
 	seoService := service.NewSEOService(settingService)
 	postService := service.NewPostService(b.repos.Post, b.redisCache, b.cfg.Cache.PostTTL, b.repos.BlogCategory)
 	downloadDocumentService := service.NewDownloadDocumentService(b.repos.DownloadDocument)
@@ -77,7 +78,6 @@ func (b *dependencyServicesBuilder) build() error {
 	currencyPolicyService := service.NewCurrencyPolicyService(b.repos.Setting)
 	exchangeRateService := service.NewExchangeRateService(b.repos.ExchangeRate, b.repos.Setting)
 	taxRateService := service.NewTaxRateService(b.repos.TaxRate)
-	taxRateSourceSnapshotService := service.NewTaxRateSourceSnapshotService(b.repos.TaxRateSourceSnapshot)
 	productService.ConfigureDisplayPriceRefreshLeaseRepository(b.repos.ExchangeRate)
 	shippingService.ConfigureCurrencyPolicy(currencyPolicyService)
 	orderEvidenceSnapshotService := service.NewOrderEvidenceSnapshotService()
@@ -328,6 +328,7 @@ func (b *dependencyServicesBuilder) build() error {
 		Setting:                           settingService,
 		WebsiteName:                       service.NewWebsiteNameService(settingService),
 		RefundCancellationPolicy:          refundCancellationPolicyService,
+		ShippingSupportContent:            shippingSupportContentService,
 		PayPalDisputeInvoiceSellerProfile: service.NewPayPalDisputeInvoiceSellerProfileService(settingService),
 		SEO:                               seoService,
 		SEOResources:                      seoResourceService,
@@ -336,7 +337,6 @@ func (b *dependencyServicesBuilder) build() error {
 		CurrencyPolicy:                    currencyPolicyService,
 		ExchangeRate:                      exchangeRateService,
 		TaxRate:                           taxRateService,
-		TaxRateSourceSnapshot:             taxRateSourceSnapshotService,
 		StorefrontMarket:                  storefrontMarketService,
 		OpsDomainBinding:                  opsDomainBindingService,
 		OpsDomainDiff:                     opsDomainDiffService,
@@ -407,7 +407,6 @@ func (b *dependencyServicesBuilder) build() error {
 			service.NewAuditService(b.repos.Audit),
 		),
 		Shipping:                  shippingService,
-		FpxAPI:                    service.NewFpxAPIService(b.repos.FpxAPIConfig, b.repos.Shipping),
 		Spoke:                     service.NewSpokeService(b.repos.Spoke),
 		WheelsetLacing:            service.NewWheelsetLacingService(),
 		QuickBuy:                  service.NewQuickBuyService(b.repos.QuickBuy, b.repos.Product, b.repos.ProductCategory),

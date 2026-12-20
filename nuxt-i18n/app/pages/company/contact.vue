@@ -129,6 +129,13 @@ watch(locale, (nextLocale) => {
 })
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "contact",
+    "description": "Reach us for sales, service, and business communication.",
+    "icon": "lucide:mail",
+    "size": "wide",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'company.nav.contact',
   footerLabelFallback: 'Contact Us',

@@ -1,31 +1,31 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="Analytics" description="前台访问统计与标签容器">
+    <AdminPageHeader :title="t('analyticsSettings.title')" :description="t('analyticsSettings.description')">
       <template #actions>
         <Button variant="outline" :disabled="loading || saving" @click="load">
- <RefreshCw :class="['size-4', loading ? 'animate-spin': '']" />
-          刷新
+          <RefreshCw :class="['size-4', loading ? 'animate-spin': '']" />
+          {{ t('analyticsSettings.refresh') }}
         </Button>
         <Button v-if="canEdit" :disabled="loading || saving" @click="save">
           <LoaderCircle v-if="saving" class="size-4 animate-spin" />
           <Save v-else class="size-4" />
-          {{ saving ? '保存中' : '保存 Analytics' }}
+          {{ saving ? t('analyticsSettings.saving') : t('analyticsSettings.save') }}
         </Button>
       </template>
     </AdminPageHeader>
 
     <section class="rounded-2xl border bg-muted/20 p-4">
       <div class="mb-4">
-        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Tracking</p>
-        <h2 class="mt-1 text-sm font-black">第三方统计标识</h2>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('analyticsSettings.tracking') }}</p>
+        <h2 class="mt-1 text-sm font-black">{{ t('analyticsSettings.identifiers') }}</h2>
       </div>
 
       <div class="grid gap-4 md:grid-cols-2">
-        <AdminFormField label="Google Analytics" description="例如 G-XXXXXXXXXX 或 UA-XXXXXXXX-X。">
-          <Input v-model="form.google_analytics" maxlength="128" placeholder="GA 测量 ID" :disabled="!canEdit || loading" />
+        <AdminFormField label="Google Analytics" :description="t('analyticsSettings.googleAnalyticsDescription')">
+          <Input v-model="form.google_analytics" maxlength="128" :placeholder="t('analyticsSettings.googleAnalyticsPlaceholder')" :disabled="!canEdit || loading" />
         </AdminFormField>
-        <AdminFormField label="Google Tag Manager" description="例如 GTM-XXXXXXX。">
-          <Input v-model="form.google_tag_manager" maxlength="128" placeholder="GTM 容器 ID" :disabled="!canEdit || loading" />
+        <AdminFormField label="Google Tag Manager" :description="t('analyticsSettings.tagManagerDescription')">
+          <Input v-model="form.google_tag_manager" maxlength="128" :placeholder="t('analyticsSettings.tagManagerPlaceholder')" :disabled="!canEdit || loading" />
         </AdminFormField>
       </div>
     </section>
@@ -43,7 +43,9 @@ import { Input } from '@/components/ui/input'
 import { useAuthStore } from '@/stores/auth'
 import { analyticsApi } from '@/modules/analytics/api'
 import type { AnalyticsSettings } from '@/modules/analytics/types'
+import { useAdminI18n } from '@/i18n'
 
+const { t } = useAdminI18n()
 const authStore = useAuthStore()
 const canEdit = authStore.hasPermission('analytics:edit')
 const loading = ref(false)
@@ -66,7 +68,7 @@ const load = async () => {
     applySettings(await analyticsApi.get())
   } catch (error) {
     console.error('Failed to load analytics settings:', error)
-    toast.error('Analytics 设置加载失败')
+    toast.error(t('analyticsSettings.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -77,10 +79,10 @@ const save = async () => {
   saving.value = true
   try {
     applySettings(await analyticsApi.update({ ...form, locale: 'en' }))
-    toast.success('Analytics 设置已保存')
+    toast.success(t('analyticsSettings.saved'))
   } catch (error) {
     console.error('Failed to save analytics settings:', error)
-    toast.error('Analytics 设置保存失败')
+    toast.error(t('analyticsSettings.saveFailed'))
   } finally {
     saving.value = false
   }

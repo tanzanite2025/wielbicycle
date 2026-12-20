@@ -46,14 +46,9 @@ type ShippingTemplate struct {
 	Name string `gorm:"not null" json:"name"`
 	Type string `gorm:"not null" json:"type"` // weight, quantity, price, free_shipping
 	// TemplateKind distinguishes the system-owned country-scoped free-shipping
-	// template from ordinary carrier pricing templates. It deliberately has no
-	// relation to a carrier or 4PX channel.
-	TemplateKind    string `gorm:"column:template_kind;size:40;not null;default:'carrier'" json:"template_kind"`
-	IsSystemManaged bool   `gorm:"column:is_system_managed;not null;default:false" json:"is_system_managed"`
-	// RouteGroupID links this customer-facing billing template to a published
-	// route aggregate. Route identity and provider metadata live on that
-	// aggregate; all fields below describe the amount charged to the customer.
-	RouteGroupID                        *uint  `gorm:"column:route_group_id;index" json:"route_group_id,omitempty"`
+	// template from ordinary carrier pricing templates.
+	TemplateKind                        string `gorm:"column:template_kind;size:40;not null;default:'carrier'" json:"template_kind"`
+	IsSystemManaged                     bool   `gorm:"column:is_system_managed;not null;default:false" json:"is_system_managed"`
 	Currency                            string `gorm:"size:3;not null;default:'USD';index" json:"currency"`
 	FreeShipping                        bool   `gorm:"default:false" json:"free_shipping"`
 	FreeThresholdMinor                  int64  `gorm:"column:free_threshold_minor;not null;default:0" json:"free_threshold_minor"`
@@ -71,6 +66,7 @@ type ShippingTemplate struct {
 	// FreeShippingCountries is a normalized JSON array of ISO alpha-2 country
 	// codes. It is used only by the system free-shipping template.
 	FreeShippingCountries string `gorm:"column:free_shipping_countries;type:text;not null;default:'[]'" json:"free_shipping_countries"`
+	CountryCodes          string `gorm:"column:country_codes;type:text;not null;default:'[]'" json:"country_codes"`
 	// DisplayPriceData is hydrated from ShippingDisplayPriceSnapshot. It is a
 	// storefront/read-model projection and is never persisted on the
 	// transactional shipping_templates row.
@@ -78,7 +74,6 @@ type ShippingTemplate struct {
 	DisplayPriceSnapshot *ShippingDisplayPriceSnapshot `gorm:"-" json:"-"`
 	Description          string                        `gorm:"type:text" json:"description"`
 	Enabled              bool                          `gorm:"default:true" json:"enabled"`
-	RouteGroup           *ShippingRouteGroup           `gorm:"foreignKey:RouteGroupID" json:"route_group,omitempty"`
 	Rules                []ShippingRule                `gorm:"foreignKey:TemplateID" json:"rules"`
 	CreatedAt            time.Time                     `json:"created_at"`
 	UpdatedAt            time.Time                     `json:"updated_at"`
@@ -107,6 +102,10 @@ func (t *ShippingTemplate) normalizeAndValidate() error {
 	t.ApplySystemFreeShippingTemplatePricingDefaults()
 	t.FreeShippingCountries = NormalizeShippingCountryCodes(t.FreeShippingCountries)
 	if err := ValidateShippingCountryCodes(t.FreeShippingCountries); err != nil {
+		return err
+	}
+	t.CountryCodes = NormalizeShippingCountryCodes(t.CountryCodes)
+	if err := ValidateShippingCountryCodes(t.CountryCodes); err != nil {
 		return err
 	}
 	t.ensureSourceCurrency()
@@ -246,6 +245,9 @@ func ValidateShippingCountryCodes(value string) error {
 
 // ShippingCountryCodes returns the normalized country scope of a template.
 func (t ShippingTemplate) ShippingCountryCodes() []string {
+	if !t.IsSystemFreeShippingTemplate() {
+		return parseShippingCountryCodes(t.CountryCodes)
+	}
 	return parseShippingCountryCodes(t.FreeShippingCountries)
 }
 
@@ -260,9 +262,6 @@ func (t ShippingTemplate) IsSystemFreeShippingTemplate() bool {
 // destination. System free-shipping templates intentionally deny every
 // country until an administrator explicitly selects at least one country.
 func (t ShippingTemplate) AllowsShippingCountry(country string) bool {
-	if !t.IsSystemFreeShippingTemplate() {
-		return true
-	}
 	normalizedCountry := strings.ToUpper(strings.TrimSpace(country))
 	if normalizedCountry == "" {
 		return false

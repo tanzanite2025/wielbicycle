@@ -145,9 +145,6 @@ const (
 	PermShippingDelete   Permission = "shipping:delete"
 	PermShippingTracking Permission = "shipping:tracking"
 
-	PermFPXView   Permission = "logistics:fpx:view"
-	PermFPXShip   Permission = "logistics:fpx:ship"
-	PermFPXManage Permission = "logistics:fpx:manage"
 
 	PermSettingsView  Permission = "settings:view"
 	PermSettingsEdit  Permission = "settings:edit"
@@ -206,7 +203,6 @@ var RolePermissions = map[Role][]Permission{
 		PermMarketingView, PermMarketingCreate, PermMarketingEdit, PermMarketingDelete,
 		PermMerchantView, PermMerchantEdit, PermMerchantSync,
 		PermShippingView, PermShippingCreate, PermShippingEdit, PermShippingDelete, PermShippingTracking,
-		PermFPXView, PermFPXShip, PermFPXManage,
 		PermSettingsView, PermSettingsEdit,
 		PermSEOView, PermSEOEdit, PermURLView, PermURLEdit, PermAnalyticsView, PermAnalyticsEdit,
 		PermLogsView,
@@ -237,7 +233,6 @@ var RolePermissions = map[Role][]Permission{
 		PermMarketingView, PermMarketingCreate, PermMarketingEdit, PermMarketingDelete,
 		PermMerchantView, PermMerchantEdit, PermMerchantSync,
 		PermShippingView, PermShippingCreate, PermShippingEdit, PermShippingTracking,
-		PermFPXView, PermFPXShip, PermFPXManage,
 		PermSettingsView,
 		PermSEOView, PermURLView, PermURLEdit, PermAnalyticsView,
 		PermLogsView,
@@ -253,7 +248,6 @@ var RolePermissions = map[Role][]Permission{
 		PermSupplierCostView, PermSupplierCostCreate, PermSupplierCostEdit,
 		PermFitmentCatalogView, PermFitmentCatalogCreate, PermFitmentCatalogEdit,
 		PermShippingView,
-		PermFPXView,
 		PermContentView, PermContentCreate, PermContentEdit,
 		PermReviewView, PermReviewModerate,
 		PermFAQView, PermFAQCreate, PermFAQEdit,
@@ -271,7 +265,6 @@ var RolePermissions = map[Role][]Permission{
 		PermMediaView,
 		PermSubscriptionView,
 		PermShippingView, PermShippingTracking,
-		PermFPXView,
 	},
 	RoleViewer: {
 		PermProductView,
@@ -288,7 +281,6 @@ var RolePermissions = map[Role][]Permission{
 		PermMarketingView,
 		PermSEOView, PermURLView, PermAnalyticsView,
 		PermShippingView,
-		PermFPXView,
 		PermSettingsView,
 		PermWorkbenchFeedView,
 	},

@@ -91,10 +91,8 @@ type Repositories struct {
 	PaymentRefundReview                  *repository.PaymentRefundRecommendationRepository
 	PaymentRefundExec                    *repository.PaymentRefundExecutionRepository
 	PaymentRefundIdempotency             *repository.PaymentRefundIdempotencyRepository
-	TaxRateSourceSnapshot                *repository.TaxRateSourceSnapshotRepository
 	ExchangeRate                         *repository.ExchangeRateRepository
 	Shipping                             *repository.ShippingRepository
-	FpxAPIConfig                         *repository.FpxAPIConfigRepository
 	Coupon                               *repository.CouponRepository
 	Loyalty                              *repository.LoyaltyRepository
 	LoyaltyProgram                       *repository.LoyaltyProgramRepository
@@ -167,6 +165,7 @@ type Services struct {
 	Setting                            *service.SettingService
 	WebsiteName                        *service.WebsiteNameService
 	RefundCancellationPolicy           *service.RefundCancellationPolicyService
+	ShippingSupportContent             *service.ShippingSupportContentService
 	PayPalDisputeInvoiceSellerProfile  *service.PayPalDisputeInvoiceSellerProfileService
 	AdminSettings                      *service.AdminSettingsService
 	SEO                                *service.SEOService
@@ -221,7 +220,6 @@ type Services struct {
 	DashboardBusinessFollowUpRead      *service.DashboardBusinessFollowUpReadService
 	Audit                              *service.AuditService
 	Shipping                           *service.ShippingService
-	FpxAPI                             *service.FpxAPIService
 	Spoke                              *service.SpokeService
 	WheelsetLacing                     *service.WheelsetLacingService
 	QuickBuy                           *service.QuickBuyService
@@ -243,7 +241,6 @@ type Services struct {
 	EmailProviders                     *service.EmailProviderService
 	CurrencyPolicy                     *service.CurrencyPolicyService
 	ExchangeRate                       *service.ExchangeRateService
-	TaxRateSourceSnapshot              *service.TaxRateSourceSnapshotService
 	StorefrontMarket                   *service.StorefrontMarketService
 	OpsDomainBinding                   *service.OpsDomainBindingService
 	OpsDomainDiff                      *service.OpsDomainDiffService

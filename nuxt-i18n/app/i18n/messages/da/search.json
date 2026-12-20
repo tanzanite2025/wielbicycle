@@ -5,5 +5,9 @@
   "popularAriaLabel": "Populære søgninger",
   "recommendedProducts": "Anbefalede produkter",
   "recommendedProductsTitle": "Start med populære valg",
-  "recommendedCategoriesTitle": "Gennemse efter type"
+  "recommendedCategoriesTitle": "Gennemse efter type",
+  "loadingUrlCatalog": "Indlæser URL-katalog…",
+  "failedToLoadPageSearchData": "Sidedata til søgning kunne ikke indlæses.",
+  "noMatchingPages": "Ingen matchende sider.",
+  "noIndexedPages": "Der er endnu ikke indekseret nogen sider."
 }

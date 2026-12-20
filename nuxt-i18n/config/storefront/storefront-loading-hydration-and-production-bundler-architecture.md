@@ -221,7 +221,7 @@ Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 
 
 | 顺序 | 页面目录与交付顺序 | 命名空间 |
 | --- | --- | --- |
-| 1 | `/support`。配送、支付、订单售后和退款入口集中在支持与服务下。物流配送包含配送概览及丢件、破损和缺件处理；保修与申请包含制造缺陷保修、意外损坏和提交申请三个标签页，并独立提供保修查询。FAQ 界面暂缓，后续与后台编辑和发布链路一起验收。 | `supportShipping`、`supportPayment`、`supportFaqs`、`supportAfterSales`、`supportWarranty`、`supportWarrantyCheck`、`warrantyDamagedLost`、`warrantyPolicy`、`warrantyAccidentalDamage`、`warrantySubmitClaim`、`refundCancellation` |
+| 1 | `/support`。配送、支付、订单售后和退款入口集中在支持与服务下。物流与异常处理正文由后台按语言维护；保修与申请包含制造缺陷保修、意外损坏和提交申请三个标签页，并独立提供保修查询。FAQ 界面暂缓，后续与后台编辑和发布链路一起验收。 | `supportPayment`、`supportFaqs`、`supportWarranty`、`supportWarrantyCheck`、`warrantyPolicy`、`warrantyAccidentalDamage`、`warrantySubmitClaim`、`refundCancellation` |
 | 2 | `/shop` 与 `/policies`。商城入口 SEO、服务条款和 Cookie 政策已完成。退款与取消政策入口已迁至 `/support/refund-cancellation`。隐私政策用作已覆盖 20 语言的对照。 | `shopRootCollectionPageSeo`、`terms`、`cookie` |
 | 3 | `/company`。联系方式、品牌故事、认证页、工厂介绍、外观、孔型和 OEM/ODM 页已完成；下一步处理全球合作伙伴页面。合作表单与其入口一起验收。 | `companyContact`、`companyOurStory`、`companyCertificates`、`companyAboutFactory`、`companyAboutAppearance`、`companyAboutHolePatterns`、`companyOemOdm`、`companyGlobalPartners` |
 | 4 | `/resources`。会员与积分的三个标签页、图片仓库主页面和两个图片分类页已完成 20 种语言。 | `resourcesMembershipMyInfo`、`resourcesMembershipLevers`、`resourcesMembershipReferral`、`resourcesPictureWarehouseShared`、`resourcesPictureWarehouseBrand`、`resourcesPictureWarehouseRiders` |

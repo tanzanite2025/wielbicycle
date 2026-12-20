@@ -70,7 +70,11 @@ func TestSystemManagedCarrierTemplateIsNotSystemFreeShipping(t *testing.T) {
 	if template.IsSystemFreeShippingTemplate() {
 		t.Fatal("system-managed carrier template must not be treated as system free shipping")
 	}
-	if !template.AllowsShippingCountry("US") {
-		t.Fatal("system-managed carrier template should keep ordinary country behavior")
+	if template.AllowsShippingCountry("US") {
+		t.Fatal("empty country scope should reject delivery")
+	}
+	template.CountryCodes = `["US"]`
+	if !template.AllowsShippingCountry("US") || template.AllowsShippingCountry("CA") {
+		t.Fatal("system-managed carrier template should use its configured countries")
 	}
 }

@@ -2,14 +2,14 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent size="lg" class="max-h-[90dvh] overflow-y-auto">
       <DialogHeader>
-        <DialogTitle>发起售后</DialogTitle>
-        <DialogDescription>{{ order?.order_number || '订单售后申请' }}</DialogDescription>
+        <DialogTitle>{{ t('ordersPage.afterSalesDialog.title') }}</DialogTitle>
+        <DialogDescription>{{ order?.order_number || t('ordersPage.afterSalesDialog.orderRequest') }}</DialogDescription>
       </DialogHeader>
 
       <form class="space-y-5" @submit.prevent="submit">
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="block space-y-1.5">
-            <span class="field-label">TYPE / 售后类型</span>
+            <span class="field-label">{{ t('ordersPage.afterSalesDialog.type') }}</span>
             <select v-model="form.type" class="field-select" :disabled="submitting">
               <option v-for="option in typeOptions" :key="option.value" :value="option.value">
                 {{ option.label }}
@@ -18,20 +18,20 @@
           </label>
 
           <label class="block space-y-1.5">
-            <span class="field-label">REASON / 申请原因</span>
+            <span class="field-label">{{ t('ordersPage.afterSalesDialog.reason') }}</span>
             <Input v-model="form.reason" maxlength="500" :disabled="submitting" />
           </label>
         </div>
 
         <label class="block space-y-1.5">
-          <span class="field-label">DESCRIPTION / 补充说明</span>
+          <span class="field-label">{{ t('ordersPage.afterSalesDialog.description') }}</span>
           <Textarea v-model="form.description" rows="4" maxlength="2000" :disabled="submitting" />
         </label>
 
         <section class="space-y-3">
           <div>
-            <h3 class="text-sm font-black uppercase text-foreground">申请商品</h3>
-            <p class="mt-1 text-[14px] text-muted-foreground">选择本次售后涉及的订单商品及数量。</p>
+            <h3 class="text-sm font-black uppercase text-foreground">{{ t('ordersPage.afterSalesDialog.products') }}</h3>
+            <p class="mt-1 text-[14px] text-muted-foreground">{{ t('ordersPage.afterSalesDialog.productsDescription') }}</p>
           </div>
 
           <div class="overflow-x-auto rounded-lg border">
@@ -39,11 +39,11 @@
               <TableHeader>
                 <TableRow>
                   <TableHead class="w-12">
-                    <span class="sr-only">选择</span>
+                    <span class="sr-only">{{ t('ordersPage.afterSalesDialog.select') }}</span>
                   </TableHead>
-                  <TableHead>商品</TableHead>
-                  <TableHead>SKU</TableHead>
-                  <TableHead class="w-40 text-right">申请数量</TableHead>
+                  <TableHead>{{ t('ordersPage.afterSalesDialog.product') }}</TableHead>
+                  <TableHead>{{ t('ordersPage.afterSalesDialog.sku') }}</TableHead>
+                  <TableHead class="w-40 text-right">{{ t('ordersPage.afterSalesDialog.requestedQuantity') }}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -52,7 +52,7 @@
                     <Checkbox
                       :model-value="isSelected(item)"
                       :disabled="submitting"
-                      :aria-label="`选择 ${item.product_name || '商品'}`"
+                      :aria-label="t('ordersPage.afterSalesDialog.selectProduct', { product: item.product_name || t('ordersPage.afterSalesDialog.product') })"
                       @update:model-value="toggleItem(item, $event)"
                     />
                   </TableCell>
@@ -66,13 +66,13 @@
                       :max="maxQuantity(item)"
                       class="ml-auto w-24 text-right"
                       :disabled="submitting || !isSelected(item)"
-                      :aria-label="`${item.product_name || '商品'}的申请数量`"
+                      :aria-label="t('ordersPage.afterSalesDialog.requestedQuantityForProduct', { product: item.product_name || t('ordersPage.afterSalesDialog.product') })"
                       @update:model-value="setQuantity(item, $event)"
                     />
-                    <p class="mt-1 text-right text-[14px] font-medium text-muted-foreground">最多 {{ maxQuantity(item) }} 件</p>
+                    <p class="mt-1 text-right text-[14px] font-medium text-muted-foreground">{{ t('ordersPage.afterSalesDialog.maximumQuantity', { quantity: maxQuantity(item) }) }}</p>
                   </TableCell>
                 </TableRow>
-                <TableEmpty v-if="eligibleItems.length === 0" :colspan="4">订单中没有可申请售后的商品</TableEmpty>
+                <TableEmpty v-if="eligibleItems.length === 0" :colspan="4">{{ t('ordersPage.afterSalesDialog.noEligibleProducts') }}</TableEmpty>
               </TableBody>
             </Table>
           </div>
@@ -80,11 +80,11 @@
 
         <DialogFooter>
           <Button type="button" variant="outline" :disabled="submitting" @click="emit('update:open', false)">
-            取消
+            {{ t('ordersPage.afterSalesDialog.cancel') }}
           </Button>
           <Button type="submit" :disabled="!canSubmit || submitting">
             <RotateCcw :class="['size-4', submitting ? 'animate-spin' : '']" />
-            {{ submitting ? '提交中' : '创建售后单' }}
+            {{ submitting ? t('ordersPage.afterSalesDialog.submitting') : t('ordersPage.afterSalesDialog.create') }}
           </Button>
         </DialogFooter>
       </form>
@@ -110,13 +110,13 @@ import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableR
 import { Textarea } from '@/components/ui/textarea'
 import type { CreateAfterSalesCaseInput } from '@/api/afterSales'
 import type { OrderItem, OrderRecord } from '@/modules/order/orderTypes'
+import { useAdminI18n } from '@/i18n'
 
-const typeOptions: Array<{ value: CreateAfterSalesCaseInput['type']; label: string }> = [
-  { value: 'return_refund', label: '退货退款' },
-  { value: 'exchange', label: '换货' },
-  { value: 'refund_only', label: '仅退款' },
-  { value: 'reshipment', label: '补发' },
-]
+const { t } = useAdminI18n()
+const typeOptions = computed(() => (['return_refund', 'exchange', 'refund_only', 'reshipment'] as const).map((value) => ({
+  value,
+  label: t(`afterSales.type.${value}`),
+})))
 
 const props = withDefaults(defineProps<{
   open?: boolean

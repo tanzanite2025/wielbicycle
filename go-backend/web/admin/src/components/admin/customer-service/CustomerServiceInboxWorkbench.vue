@@ -169,10 +169,10 @@ const statItems = computed(() => {
   const closed = conversations.value.filter((item) => statusDisplayValue(item.display_status || item.status) === 'closed').length
 
   return [
-    { key: 'total', label: '当前页会话', value: total, icon: MessagesSquare, tone: 'gray' },
-    { key: 'unread', label: '未读消息', value: unread, icon: Clock3, tone: unread > 0 ? 'coral' : 'gray' },
-    { key: 'active', label: '进行中', value: active, icon: Headset, tone: 'blue' },
-    { key: 'closed', label: '已关闭', value: closed, icon: UserCheck, tone: 'green' }
+    { key: 'total', label: t('customerService.stats.currentPage'), value: total, icon: MessagesSquare, tone: 'gray' },
+    { key: 'unread', label: t('customerService.stats.unread'), value: unread, icon: Clock3, tone: unread > 0 ? 'coral' : 'gray' },
+    { key: 'active', label: t('customerService.stats.active'), value: active, icon: Headset, tone: 'blue' },
+    { key: 'closed', label: t('customerService.stats.closed'), value: closed, icon: UserCheck, tone: 'green' }
   ]
 })
 

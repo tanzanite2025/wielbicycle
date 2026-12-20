@@ -21,8 +21,8 @@ import (
 func TestShippingServicePublicCatalogFiltersDisabledResources(t *testing.T) {
 	_, shippingService := newTestShippingQuoteService(t)
 
-	enabledTemplate := shippingdomain.ShippingTemplate{Name: "Enabled", Type: "weight", DefaultFeeMinor: 1000, Enabled: true}
-	disabledTemplate := shippingdomain.ShippingTemplate{Name: "Disabled", Type: "weight", DefaultFeeMinor: 2000, Enabled: false}
+	enabledTemplate := shippingdomain.ShippingTemplate{CountryCodes: `["US"]`, Name: "Enabled", Type: "weight", DefaultFeeMinor: 1000, Enabled: true}
+	disabledTemplate := shippingdomain.ShippingTemplate{CountryCodes: `["US"]`, Name: "Disabled", Type: "weight", DefaultFeeMinor: 2000, Enabled: false}
 	require.NoError(t, shippingService.CreateTemplate(&enabledTemplate))
 	require.NoError(t, shippingService.CreateTemplate(&disabledTemplate))
 
@@ -39,7 +39,9 @@ func TestShippingServicePublicCatalogFiltersDisabledResources(t *testing.T) {
 func TestQuoteCartChargesCarrierSpecificAdditionalWeightStep(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := shippingdomain.ShippingTemplate{
-		Name:            "500g carrier shipping",
+		CountryCodes:             `["US"]`,
+		Name:                     "500g shipping template",
+		CustomerFirstWeightGrams: 500, CustomerAdditionalWeightGrams: 500,
 		Type:            "weight",
 		Currency:        "USD",
 		DefaultFeeMinor: 9900,
@@ -51,7 +53,7 @@ func TestQuoteCartChargesCarrierSpecificAdditionalWeightStep(t *testing.T) {
 	require.NoError(t, shippingService.CreateTemplate(&template))
 	record, variant := seedQuoteProduct(t, db, 50, 800, template.ID)
 	carrier := seedQuoteCarrier(t, db, "International Line", "INTL")
-	service := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
+	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
 		ServiceCode:           "INTL-500G",
 		ServiceName:           "International 500g",
 		Countries:             `["US"]`,
@@ -68,51 +70,30 @@ func TestQuoteCartChargesCarrierSpecificAdditionalWeightStep(t *testing.T) {
 
 	require.NoError(t, err)
 	leg := requireSelectedQuoteLeg(t, quote)
-	assert.Equal(t, service.ID, leg.CarrierServiceID)
+	assert.Equal(t, template.ID, leg.TemplateID)
 	assert.Equal(t, 1000, leg.BillableWeightGrams)
 	assert.Equal(t, "20.00", leg.ShippingFeeDecimal)
 	assert.Equal(t, "20.00", quote.ShippingFeeDecimal)
 }
 
-func TestQuoteCartRejectsAdditionalWeightRuleWithoutCarrierScale(t *testing.T) {
-	db, shippingService := newTestShippingQuoteService(t)
-	template := shippingdomain.ShippingTemplate{
-		Name: "Unconfigured weight scale", Type: "weight", Currency: "USD", DefaultFeeMinor: 9900, Enabled: true,
-		Rules: []shippingdomain.ShippingRule{{Region: "US", MinValue: 0, MaxValue: 10, FeeMinor: 1500, AdditionalMinor: 500}},
-	}
-	require.NoError(t, shippingService.CreateTemplate(&template))
-	record, variant := seedQuoteProduct(t, db, 50, 800, template.ID)
-
-	_, err := shippingService.QuoteCart(ShippingQuoteInput{
-		Country:  "US",
-		Currency: "USD",
-		Items:    []ShippingQuoteItemInput{{ProductID: record.ID, VariantID: &variant.ID, Quantity: 1}},
-	})
-
-	require.ErrorIs(t, err, ErrShippingRateConfigurationInvalid)
+func TestShippingTemplateRejectsAdditionalWeightFeeWithoutWeightSteps(t *testing.T) {
+	_, shippingService := newTestShippingQuoteService(t)
+	template := shippingdomain.ShippingTemplate{CountryCodes: `["US"]`, Name: "Missing weight steps", Type: "weight", Currency: "USD", Enabled: true,
+		Rules: []shippingdomain.ShippingRule{{Region: "US", Currency: "USD", MinValue: 0, MaxValue: 10, FeeMinor: 1500, AdditionalMinor: 500}}}
+	require.ErrorIs(t, shippingService.CreateTemplate(&template), ErrShippingRateConfigurationInvalid)
 }
 
 func TestCarrierIdentityDoesNotRequireCustomerWeightScale(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	template := shippingdomain.ShippingTemplate{
-		Name: "Carrier scale required", Type: "weight", Currency: "USD", DefaultFeeMinor: 9900, Enabled: true,
-		Rules: []shippingdomain.ShippingRule{{Region: "US", MinValue: 0, MaxValue: 10, FeeMinor: 1500, AdditionalMinor: 500}},
-	}
-	require.NoError(t, shippingService.CreateTemplate(&template))
 	carrier := seedQuoteCarrier(t, db, "Configuration Carrier", "CONFIG")
-	service := shippingdomain.CarrierService{
-		CarrierID: carrier.ID, ServiceCode: "CONFIG-MISSING-SCALE",
-		ServiceName: "Missing scale", Currency: "USD", BillingMode: "actual_weight", Enabled: true,
-	}
-
-	err := shippingService.CreateCarrierService(&service)
-	require.NoError(t, err)
+	service := shippingdomain.CarrierService{CarrierID: carrier.ID, ServiceCode: "CONFIG-MISSING-SCALE", ServiceName: "Missing scale", Currency: "USD", BillingMode: "actual_weight", Enabled: true}
+	require.NoError(t, shippingService.CreateCarrierService(&service))
 }
 
 func TestQuoteCartRejectsUnmatchedCountryWithoutPositiveDefaultFee(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := shippingdomain.ShippingTemplate{
-		Name: "Core markets only", Type: "weight", DefaultFeeMinor: 0, Enabled: true,
+		CountryCodes: `["US"]`, Name: "Core markets only", Type: "weight", DefaultFeeMinor: 0, Enabled: true,
 		Rules: []shippingdomain.ShippingRule{{Region: "US", MinValue: 0, MaxValue: 10, FeeMinor: 2000}},
 	}
 	require.NoError(t, shippingService.CreateTemplate(&template))
@@ -132,7 +113,7 @@ func TestQuoteCartRejectsUnmatchedCountryWithoutPositiveDefaultFee(t *testing.T)
 func TestQuoteCartUsesPositiveDefaultFeeForUnmatchedCountry(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := shippingdomain.ShippingTemplate{
-		Name: "Worldwide fallback", Type: "weight", DefaultFeeMinor: 7500, Enabled: true,
+		CountryCodes: `["*"]`, Name: "Worldwide fallback", Type: "weight", DefaultFeeMinor: 7500, Enabled: true,
 		Rules: []shippingdomain.ShippingRule{{Region: "US", MinValue: 0, MaxValue: 10, FeeMinor: 2000}},
 	}
 	require.NoError(t, shippingService.CreateTemplate(&template))
@@ -153,7 +134,7 @@ func TestQuoteCartUsesPositiveDefaultFeeForUnmatchedCountry(t *testing.T) {
 func TestQuoteCartAllowsExplicitZeroFeeRule(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := shippingdomain.ShippingTemplate{
-		Name: "Explicit Brazil promotion", Type: "weight", DefaultFeeMinor: 0, Enabled: true,
+		CountryCodes: `["BR"]`, Name: "Explicit Brazil promotion", Type: "weight", DefaultFeeMinor: 0, Enabled: true,
 		Rules: []shippingdomain.ShippingRule{{Region: "BR", MinValue: 0, MaxValue: 10, FeeMinor: 0}},
 	}
 	require.NoError(t, shippingService.CreateTemplate(&template))
@@ -174,8 +155,8 @@ func TestQuoteCartAllowsExplicitZeroFeeRule(t *testing.T) {
 func TestShippingServicePublicCarrierServicesRequireVisibleAssociations(t *testing.T) {
 	_, shippingService := newTestShippingQuoteService(t)
 
-	enabledTemplate := shippingdomain.ShippingTemplate{Name: "Enabled", Type: "weight", DefaultFeeMinor: 1000, Enabled: true}
-	disabledTemplate := shippingdomain.ShippingTemplate{Name: "Disabled", Type: "weight", DefaultFeeMinor: 2000, Enabled: false}
+	enabledTemplate := shippingdomain.ShippingTemplate{CountryCodes: `["US"]`, Name: "Enabled", Type: "weight", DefaultFeeMinor: 1000, Enabled: true}
+	disabledTemplate := shippingdomain.ShippingTemplate{CountryCodes: `["US"]`, Name: "Disabled", Type: "weight", DefaultFeeMinor: 2000, Enabled: false}
 	require.NoError(t, shippingService.CreateTemplate(&enabledTemplate))
 	require.NoError(t, shippingService.CreateTemplate(&disabledTemplate))
 
@@ -222,6 +203,7 @@ func TestShippingServicePersistsDisplayPriceSnapshotsByMoneyField(t *testing.T) 
 	_, shippingService := newTestShippingQuoteService(t)
 
 	template := shippingdomain.ShippingTemplate{
+		CountryCodes:       `["US"]`,
 		Name:               "Display priced shipping",
 		Type:               "price",
 		DefaultFeeMinor:    2000,
@@ -303,6 +285,8 @@ func TestQuoteCartReturnsDisplayPriceFromStoredShippingSnapshots(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 
 	template := shippingdomain.ShippingTemplate{
+		CustomerFirstWeightGrams: 1000, CustomerAdditionalWeightGrams: 1000,
+		CountryCodes:    `["US"]`,
 		Name:            "Stored display quote template",
 		Type:            "weight",
 		Currency:        "CNY",
@@ -359,6 +343,8 @@ func TestQuoteCartOmitsIncompleteShippingDisplayPrice(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 
 	template := shippingdomain.ShippingTemplate{
+		CustomerFirstWeightGrams: 1000, CustomerAdditionalWeightGrams: 1000,
+		CountryCodes:    `["US"]`,
 		Name:            "Incomplete display quote template",
 		Type:            "weight",
 		Currency:        "CNY",
@@ -472,7 +458,7 @@ func TestQuoteResolvedItemsAddsConfiguredPackagingWeightDelta(t *testing.T) {
 	quote, err := shippingService.QuoteResolvedItems(ShippingQuoteInput{
 		Country: "US", Currency: "USD",
 		Items: []ShippingQuoteItemInput{{
-			ProductID: record.ID, VariantID: &variant.ID, ShippingTemplateIDs: []uint{template.ID},
+			ProductID: record.ID, VariantID: &variant.ID, ShippingTemplateID: template.ID,
 			Quantity: 1, UnitPriceMinor: 5000, WeightGrams: 900, PackagingWeightDeltaGrams: 75,
 		}},
 	})
@@ -482,92 +468,52 @@ func TestQuoteResolvedItemsAddsConfiguredPackagingWeightDelta(t *testing.T) {
 	assert.Equal(t, 975, quote.Items[0].ChargeWeightGrams)
 }
 
-func TestQuoteCartUsesLowestCarrierServiceOptionWhenAvailable(t *testing.T) {
+func TestLockedShippingQuoteKeepsPackagingAndFeeWithReorderedConfigurationsOfTheSameSKU(t *testing.T) {
+	db, service := newTestShippingQuoteService(t)
+	template := seedWeightQuoteTemplate(t, db)
+	item, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
+	withPackaging := ShippingQuoteItemInput{ProductID: item.ID, VariantID: &variant.ID, ShippingTemplateID: template.ID,
+		Quantity: 1, UnitPriceMinor: 5000, WeightGrams: 900, PackagingWeightDeltaGrams: 100}
+	standard := withPackaging
+	standard.PackagingWeightDeltaGrams = 0
+	input := ShippingQuoteInput{Country: "US", Currency: "USD", Items: []ShippingQuoteItemInput{withPackaging, standard}}
+	initial, err := service.QuoteResolvedItems(input)
+	require.NoError(t, err)
+	input.ShippingQuoteID = initial.ID
+	input.SelectedQuotePlanID = initial.SelectedPlan.ID
+	input.Items = []ShippingQuoteItemInput{standard, withPackaging}
+	restored, err := service.QuoteResolvedItems(input)
+	require.NoError(t, err)
+	require.Equal(t, []int{1, 0}, restored.SelectedPlan.Legs[0].ItemIndexes)
+	require.Equal(t, 0, restored.Items[0].PackagingWeightGrams)
+	require.Equal(t, 100, restored.Items[1].PackagingWeightGrams)
+	require.Equal(t, initial.Items[1].ShippingFeeMinor, restored.Items[0].ShippingFeeMinor)
+	require.Equal(t, initial.Items[0].ShippingFeeMinor, restored.Items[1].ShippingFeeMinor)
+	input.Items[0].PackagingWeightDeltaGrams++
+	_, err = service.QuoteResolvedItems(input)
+	require.ErrorIs(t, err, ErrShippingQuoteStale)
+}
+
+func TestQuoteCartChargesTemplateFuelAndRemoteSurchargesOnce(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := seedWeightQuoteTemplate(t, db)
-	record, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
-	carrier := seedQuoteCarrier(t, db, "DHL", "DHL")
-
-	expensiveService := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
-		ServiceCode:                 "DHL-EXP",
-		ServiceName:                 "DHL Express",
-		Countries:                   `["US"]`,
-		BillingMode:                 "actual_weight",
-		FirstWeightGrams:            500,
-		AdditionalWeightGrams:       500,
-		FuelSurchargePercentDecimal: "10",
-		RemoteSurchargeMinor:        100,
-		SortOrder:                   2,
-	})
-	cheapService := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
-		ServiceCode:           "DHL-STD",
-		ServiceName:           "DHL Standard",
-		Countries:             `["US"]`,
-		BillingMode:           "actual_weight",
-		FirstWeightGrams:      500,
-		AdditionalWeightGrams: 500,
-		SortOrder:             1,
-	})
-
-	quote, err := shippingService.QuoteCart(ShippingQuoteInput{
-		Country:  "US",
-		Currency: "USD",
-		Items: []ShippingQuoteItemInput{
-			{ProductID: record.ID, VariantID: &variant.ID, Quantity: 1},
-		},
-	})
-
+	require.NoError(t, db.Model(&template).Updates(map[string]interface{}{
+		"customer_fuel_surcharge_percent_decimal": "10", "customer_remote_surcharge_minor": 100,
+		"customer_remote_postal_codes": `["90001"]`,
+	}).Error)
+	item, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
+	quote, err := shippingService.QuoteCart(ShippingQuoteInput{Country: "US", PostalCode: "90001", Currency: "USD", Items: []ShippingQuoteItemInput{{ProductID: item.ID, VariantID: &variant.ID, Quantity: 1}}})
 	require.NoError(t, err)
-	require.Len(t, quote.Plans, 2)
+	require.Len(t, quote.Plans, 1)
 	leg := requireSelectedQuoteLeg(t, quote)
-	assert.Equal(t, cheapService.ID, leg.CarrierServiceID)
-	assert.Equal(t, "5.00", leg.ShippingFeeDecimal)
-	assert.Equal(t, "5.00", quote.ShippingFeeDecimal)
-	assert.Equal(t, "5.00", quote.Items[0].ShippingFeeDecimal)
-
-	require.Len(t, quote.Plans[1].Legs, 1)
-	expensiveLeg := quote.Plans[1].Legs[0]
-	assert.Equal(t, expensiveService.ID, expensiveLeg.CarrierServiceID)
-	assert.Equal(t, 1000, expensiveLeg.BillableWeightGrams)
-	assert.Equal(t, "5.00", expensiveLeg.BaseFeeDecimal)
-	assert.Equal(t, "0.50", expensiveLeg.FuelSurchargeDecimal)
-	assert.Equal(t, "1.00", expensiveLeg.RemoteSurchargeDecimal)
-	assert.Equal(t, "6.50", expensiveLeg.ShippingFeeDecimal)
+	assert.Equal(t, int64(500), leg.BaseFeeMinor)
+	assert.Equal(t, int64(50), leg.FuelSurchargeMinor)
+	assert.Equal(t, int64(100), leg.RemoteSurchargeMinor)
+	assert.Equal(t, int64(650), quote.ShippingFeeMinor)
+	assert.Equal(t, int64(650), quote.Items[0].ShippingFeeMinor)
 }
 
-func TestQuoteCartUsesRequestedCarrierServiceOption(t *testing.T) {
-	db, shippingService := newTestShippingQuoteService(t)
-	template := seedWeightQuoteTemplate(t, db)
-	record, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
-	carrier := seedQuoteCarrier(t, db, "DHL", "DHL")
-	cheapService := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
-		ServiceCode: "DHL-STD", ServiceName: "DHL Standard", Countries: `["US"]`, BillingMode: "actual_weight", FirstWeightGrams: 500, AdditionalWeightGrams: 500,
-	})
-	expressService := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
-		ServiceCode: "DHL-EXP", ServiceName: "DHL Express", Countries: `["US"]`, BillingMode: "actual_weight", FirstWeightGrams: 500, AdditionalWeightGrams: 500, RemoteSurchargeMinor: 10000,
-	})
-
-	quote, err := shippingService.QuoteCart(ShippingQuoteInput{
-		Country: "US", Currency: "USD",
-		Items: []ShippingQuoteItemInput{{ProductID: record.ID, VariantID: &variant.ID, Quantity: 1}},
-	})
-
-	require.NoError(t, err)
-	require.Len(t, quote.Plans, 2)
-	expressPlan := quote.Plans[1]
-	selectedQuote, err := shippingService.QuoteCart(ShippingQuoteInput{
-		Country: "US", Currency: "USD", ShippingQuoteID: quote.ID, SelectedQuotePlanID: expressPlan.ID,
-		Items: []ShippingQuoteItemInput{{ProductID: record.ID, VariantID: &variant.ID, Quantity: 1}},
-	})
-	require.NoError(t, err)
-	leg := requireSelectedQuoteLeg(t, selectedQuote)
-	assert.Equal(t, expressService.ID, leg.CarrierServiceID)
-	assert.Equal(t, "105.00", selectedQuote.ShippingFeeDecimal)
-	assert.Equal(t, "5.00", quote.Plans[0].ShippingFeeDecimal)
-	assert.Equal(t, cheapService.ID, quote.Plans[0].Legs[0].CarrierServiceID)
-}
-
-func TestQuoteCartRejectsUnavailableRequestedCarrierService(t *testing.T) {
+func TestQuoteCartRejectsUnknownPlanForLockedShippingQuote(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := seedWeightQuoteTemplate(t, db)
 	record, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
@@ -667,51 +613,7 @@ func TestQuoteCartRejectsExpiredSnapshot(t *testing.T) {
 	require.ErrorIs(t, err, ErrShippingQuoteExpired)
 }
 
-func TestQuoteCartBuildsCompleteCarrierPlanCombinations(t *testing.T) {
-	db, shippingService := newTestShippingQuoteService(t)
-	firstTemplate := seedWeightQuoteTemplate(t, db)
-	secondTemplate := seedWeightQuoteTemplate(t, db)
-	firstProduct, firstVariant := seedQuoteProduct(t, db, 50, 900, firstTemplate.ID)
-	secondProduct, secondVariant := seedQuoteProduct(t, db, 50, 900, secondTemplate.ID)
-	carrier := seedQuoteCarrier(t, db, "Plan Carrier", "PLAN")
-	for _, serviceInput := range []struct {
-		templateID uint
-		code       string
-		surcharge  float64
-	}{
-		{templateID: firstTemplate.ID, code: "FIRST-A", surcharge: 0},
-		{templateID: firstTemplate.ID, code: "FIRST-B", surcharge: 1},
-		{templateID: secondTemplate.ID, code: "SECOND-A", surcharge: 0},
-		{templateID: secondTemplate.ID, code: "SECOND-B", surcharge: 2},
-	} {
-		seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, serviceInput.templateID, shippingdomain.CarrierService{
-			ServiceCode: serviceInput.code, ServiceName: serviceInput.code, Countries: `["US"]`,
-			BillingMode: "actual_weight", RemoteSurchargeMinor: int64(serviceInput.surcharge * 100),
-		})
-	}
-
-	quote, err := shippingService.QuoteCart(ShippingQuoteInput{
-		Country: "US", Currency: "USD",
-		Items: []ShippingQuoteItemInput{
-			{ProductID: firstProduct.ID, VariantID: &firstVariant.ID, Quantity: 1},
-			{ProductID: secondProduct.ID, VariantID: &secondVariant.ID, Quantity: 1},
-		},
-	})
-	require.NoError(t, err)
-	require.Len(t, quote.Plans, 4)
-	assert.Equal(t, []string{"10.00", "11.00", "12.00", "13.00"}, []string{
-		quote.Plans[0].ShippingFeeDecimal,
-		quote.Plans[1].ShippingFeeDecimal,
-		quote.Plans[2].ShippingFeeDecimal,
-		quote.Plans[3].ShippingFeeDecimal,
-	})
-	for _, plan := range quote.Plans {
-		require.Len(t, plan.Legs, 2)
-		assert.NotEqual(t, plan.Legs[0].TemplateID, plan.Legs[1].TemplateID)
-	}
-}
-
-func TestQuoteCartKeepsCarrierOptionsForMultipleShippingTemplates(t *testing.T) {
+func TestQuoteCartRestoresEachTemplateGroupFeeForMixedProducts(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	largeTemplate := seedWeightQuoteTemplate(t, db)
 	largeTemplate.Name = "Large item template"
@@ -723,10 +625,10 @@ func TestQuoteCartKeepsCarrierOptionsForMultipleShippingTemplates(t *testing.T) 
 	smallProduct, smallVariant := seedQuoteProduct(t, db, 10, 100, smallTemplate.ID)
 	require.NoError(t, db.Model(&productdomain.ProductVariant{}).Where("id = ?", smallVariant.ID).Update("sku", "SKU-QUOTE-ACCESSORY").Error)
 	carrier := seedQuoteCarrier(t, db, "DHL", "DHL")
-	largeService := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, largeTemplate.ID, shippingdomain.CarrierService{
+	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, largeTemplate.ID, shippingdomain.CarrierService{
 		ServiceCode: "DHL-LARGE", ServiceName: "DHL Large", Countries: `["US"]`, BillingMode: "actual_weight", FirstWeightGrams: 500, AdditionalWeightGrams: 500, RemoteSurchargeMinor: 400,
 	})
-	smallService := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, smallTemplate.ID, shippingdomain.CarrierService{
+	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, smallTemplate.ID, shippingdomain.CarrierService{
 		ServiceCode: "DHL-SMALL", ServiceName: "DHL Small", Countries: `["US"]`, BillingMode: "actual_weight", FirstWeightGrams: 500, AdditionalWeightGrams: 500, RemoteSurchargeMinor: 100,
 	})
 
@@ -742,8 +644,8 @@ func TestQuoteCartKeepsCarrierOptionsForMultipleShippingTemplates(t *testing.T) 
 	require.Len(t, quote.Plans, 1)
 	require.NotNil(t, quote.SelectedPlan)
 	require.Len(t, quote.SelectedPlan.Legs, 2)
-	assert.Equal(t, largeService.ID, quote.SelectedPlan.Legs[0].CarrierServiceID)
-	assert.Equal(t, smallService.ID, quote.SelectedPlan.Legs[1].CarrierServiceID)
+	assert.Equal(t, largeTemplate.ID, quote.SelectedPlan.Legs[0].TemplateID)
+	assert.Equal(t, smallTemplate.ID, quote.SelectedPlan.Legs[1].TemplateID)
 	assert.Equal(t, "15.00", quote.ShippingFeeDecimal)
 	assert.Equal(t, "9.00", quote.Items[0].ShippingFeeDecimal)
 	assert.Equal(t, "6.00", quote.Items[1].ShippingFeeDecimal)
@@ -770,7 +672,8 @@ func TestQuoteCartKeepsCarrierOptionsForMultipleShippingTemplates(t *testing.T) 
 func TestQuoteCartOmitsPartialCarrierDisplayPriceAcrossTemplates(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	largeTemplate := shippingdomain.ShippingTemplate{
-		Name: "Large item display template", Type: "weight", Currency: "CNY", DefaultFeeMinor: 9900, Enabled: true,
+		CountryCodes: `["US"]`,
+		Name:         "Large item display template", Type: "weight", Currency: "CNY", DefaultFeeMinor: 9900, Enabled: true,
 		Rules: []shippingdomain.ShippingRule{{
 			Region: "US", Currency: "CNY", MinValue: 0, MaxValue: 1, FeeMinor: 500,
 			DisplayPriceData: shippingdomain.RuleDisplayPriceSnapshotsJSON(map[string][]currency.DisplayPriceSnapshot{
@@ -781,7 +684,8 @@ func TestQuoteCartOmitsPartialCarrierDisplayPriceAcrossTemplates(t *testing.T) {
 		}},
 	}
 	smallTemplate := shippingdomain.ShippingTemplate{
-		Name: "Accessory display template", Type: "weight", Currency: "CNY", DefaultFeeMinor: 9900, Enabled: true,
+		CountryCodes: `["US"]`,
+		Name:         "Accessory display template", Type: "weight", Currency: "CNY", DefaultFeeMinor: 9900, Enabled: true,
 		Rules: []shippingdomain.ShippingRule{{
 			Region: "US", Currency: "CNY", MinValue: 0, MaxValue: 1, FeeMinor: 500,
 			DisplayPriceData: shippingdomain.RuleDisplayPriceSnapshotsJSON(map[string][]currency.DisplayPriceSnapshot{
@@ -845,7 +749,7 @@ func TestQuoteCartUsesVariantPackagingRuleBeforeProductDefault(t *testing.T) {
 		IsActive:     true,
 	}
 	require.NoError(t, db.Create(&secondVariant).Error)
-	require.NoError(t, repository.NewProductRepository(db).ReplaceSkuShippingTemplateBindings(record.ID, secondVariant.ID, []uint{template.ID}))
+	require.NoError(t, db.Model(&record).Update("shipping_template_id", template.ID).Error)
 
 	defaultRule := shippingdomain.PackagingRule{RuleName: "Product default", BoxWeight: 0.1, IsActive: true}
 	variantRule := shippingdomain.PackagingRule{RuleName: "Variant carton", BoxWeight: 0.5, IsActive: true}
@@ -878,7 +782,7 @@ func TestQuoteCartAppliesRemoteSurchargeOnlyForConfiguredPostalRange(t *testing.
 	template := seedWeightQuoteTemplate(t, db)
 	record, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
 	carrier := seedQuoteCarrier(t, db, "Postal Carrier", "POSTAL")
-	service := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
+	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
 		ServiceCode: "POSTAL-REMOTE", ServiceName: "Postal Remote", Countries: `["US"]`,
 		RemoteSurchargeMinor: 700, RemotePostalCodes: `["10000-10009"]`,
 	})
@@ -889,7 +793,7 @@ func TestQuoteCartAppliesRemoteSurchargeOnlyForConfiguredPostalRange(t *testing.
 	})
 	require.NoError(t, err)
 	leg := requireSelectedQuoteLeg(t, quote)
-	assert.Equal(t, service.ID, leg.CarrierServiceID)
+	assert.Equal(t, template.ID, leg.TemplateID)
 	assert.Equal(t, "12.00", leg.ShippingFeeDecimal)
 	assert.Equal(t, "7.00", leg.RemoteSurchargeDecimal)
 
@@ -906,11 +810,13 @@ func TestQuoteCartAppliesRemoteSurchargeOnlyForConfiguredPostalRange(t *testing.
 func TestQuoteResolvedItemsKeepsFreeShippingThresholdWithinTemplateGroup(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	primaryTemplate := shippingdomain.ShippingTemplate{
-		Name: "Primary free template", Type: "weight", Currency: "USD", DefaultFeeMinor: 2000,
+		CountryCodes: `["US"]`,
+		Name:         "Primary free template", Type: "weight", Currency: "USD", DefaultFeeMinor: 2000,
 		FreeShipping: true, FreeThresholdMinor: 10000, Enabled: true,
 	}
 	accessoryTemplate := shippingdomain.ShippingTemplate{
-		Name: "Accessory free template", Type: "weight", Currency: "USD", DefaultFeeMinor: 500,
+		CountryCodes: `["US"]`,
+		Name:         "Accessory free template", Type: "weight", Currency: "USD", DefaultFeeMinor: 500,
 		FreeShipping: true, FreeThresholdMinor: 5000, Enabled: true,
 	}
 	require.NoError(t, db.Create(&primaryTemplate).Error)
@@ -952,7 +858,7 @@ func TestQuoteCartUsesPackagingDimensionsForVolumetricCarrierService(t *testing.
 		ProductID: record.ID,
 	}).Error)
 
-	service := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
+	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
 		ServiceCode:       "YUN-VOL",
 		ServiceName:       "YunExpress Volumetric",
 		Countries:         `["US"]`,
@@ -971,7 +877,7 @@ func TestQuoteCartUsesPackagingDimensionsForVolumetricCarrierService(t *testing.
 	require.NoError(t, err)
 	require.Len(t, quote.Plans, 1)
 	leg := requireSelectedQuoteLeg(t, quote)
-	assert.Equal(t, service.ID, leg.CarrierServiceID)
+	assert.Equal(t, template.ID, leg.TemplateID)
 	assert.Equal(t, 1100, leg.ActualWeightGrams)
 	assert.Equal(t, 12000, leg.VolumetricWeightGrams)
 	assert.Equal(t, 12000, leg.ChargeWeightGrams)
@@ -983,7 +889,8 @@ func TestQuoteCartUsesPackagingDimensionsForVolumetricCarrierService(t *testing.
 func TestQuoteCartKeepsKnownVolumetricWeightWhenAccessoryLacksPackagingRule(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := shippingdomain.ShippingTemplate{
-		Name: "DHL wheelset rates", Type: "weight", Currency: "USD", DefaultFeeMinor: 99900, Enabled: true,
+		CountryCodes: `["US"]`,
+		Name:         "DHL wheelset rates", Type: "weight", Currency: "USD", DefaultFeeMinor: 99900, Enabled: true,
 		Rules: []shippingdomain.ShippingRule{
 			{Region: "US", MinValue: 0, MaxValue: 2, FeeMinor: 1800},
 			{Region: "US", MinValue: 20, MaxValue: 21, FeeMinor: 16000},
@@ -1007,7 +914,7 @@ func TestQuoteCartKeepsKnownVolumetricWeightWhenAccessoryLacksPackagingRule(t *t
 		ProductID: wheelset.ID,
 	}).Error)
 
-	service := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
+	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
 		ServiceCode:       "DHL-WHEELSET",
 		ServiceName:       "DHL Wheelset Express",
 		Countries:         `["US"]`,
@@ -1027,7 +934,7 @@ func TestQuoteCartKeepsKnownVolumetricWeightWhenAccessoryLacksPackagingRule(t *t
 	require.NoError(t, err)
 	require.Len(t, quote.Plans, 1)
 	leg := requireSelectedQuoteLeg(t, quote)
-	assert.Equal(t, service.ID, leg.CarrierServiceID)
+	assert.Equal(t, template.ID, leg.TemplateID)
 	assert.Equal(t, 1370, leg.ActualWeightGrams)
 	assert.Equal(t, 20319, leg.VolumetricWeightGrams)
 	assert.Equal(t, 20339, leg.ChargeWeightGrams)
@@ -1039,7 +946,8 @@ func TestQuoteCartKeepsKnownVolumetricWeightWhenAccessoryLacksPackagingRule(t *t
 func TestQuoteCartOmitsVolumetricOnlyCarrierServiceWhenAccessoryLacksPackagingRule(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	template := shippingdomain.ShippingTemplate{
-		Name: "Volumetric-only rates", Type: "weight", Currency: "USD", DefaultFeeMinor: 99900, Enabled: true,
+		CountryCodes: `["US"]`,
+		Name:         "Volumetric-only rates", Type: "weight", Currency: "USD", DefaultFeeMinor: 99900, Enabled: true,
 		Rules: []shippingdomain.ShippingRule{{Region: "US", MinValue: 0, MaxValue: 2, FeeMinor: 1800}},
 	}
 	require.NoError(t, db.Create(&template).Error)
@@ -1085,7 +993,7 @@ func TestQuoteCartFallsBackToActualWeightWhenGreaterOfLacksVolumetricWeight(t *t
 	record, variant := seedQuoteProduct(t, db, 50, 900, template.ID)
 	carrier := seedQuoteCarrier(t, db, "DHL", "DHL")
 
-	service := seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
+	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, shippingdomain.CarrierService{
 		ServiceCode:       "DHL-GREATER-OF",
 		ServiceName:       "DHL Greater Of",
 		Countries:         `["US"]`,
@@ -1104,7 +1012,7 @@ func TestQuoteCartFallsBackToActualWeightWhenGreaterOfLacksVolumetricWeight(t *t
 	require.NoError(t, err)
 	require.Len(t, quote.Plans, 1)
 	leg := requireSelectedQuoteLeg(t, quote)
-	assert.Equal(t, service.ID, leg.CarrierServiceID)
+	assert.Equal(t, template.ID, leg.TemplateID)
 	assert.Equal(t, 900, leg.ActualWeightGrams)
 	assert.Equal(t, 0, leg.VolumetricWeightGrams)
 	assert.Equal(t, 900, leg.ChargeWeightGrams)
@@ -1136,12 +1044,12 @@ func TestCreatePackagingRuleApplyRejectsSecondRuleForProduct(t *testing.T) {
 	assert.Contains(t, err.Error(), "product already has a packaging rule")
 }
 
-func TestQuoteCartUsesUpdatedSkuShippingTemplate(t *testing.T) {
+func TestQuoteCartUsesUpdatedProductShippingTemplate(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	productTemplate := seedWeightQuoteTemplate(t, db)
 	variantTemplate := seedWeightQuoteTemplate(t, db)
 	record, variant := seedQuoteProduct(t, db, 50, 900, productTemplate.ID)
-	require.NoError(t, repository.NewProductRepository(db).ReplaceSkuShippingTemplateBindings(record.ID, variant.ID, []uint{variantTemplate.ID}))
+	require.NoError(t, db.Model(&record).Update("shipping_template_id", variantTemplate.ID).Error)
 
 	quote, err := shippingService.QuoteCart(ShippingQuoteInput{
 		Country:  "US",
@@ -1194,15 +1102,12 @@ func newTestShippingQuoteService(t *testing.T) (*gorm.DB, *ShippingService) {
 		&productdomain.ProductMedia{},
 		&productdomain.ProductSpecValue{},
 		&productdomain.ProductVariant{},
-		&productdomain.ProductShippingTemplateBinding{},
-		&shippingdomain.ShippingRouteGroup{},
-		&shippingdomain.ShippingRouteGroupCarrierService{},
+
 		&shippingdomain.ShippingTemplate{},
 		&shippingdomain.ShippingRule{},
 		&shippingdomain.ShippingDisplayPriceSnapshot{},
 		&shippingdomain.Carrier{},
 		&shippingdomain.CarrierService{},
-		&shippingdomain.FpxChannel{},
 		&shippingdomain.QuoteSnapshot{},
 		&shippingdomain.PackagingRule{},
 		&shippingdomain.PackagingRuleApply{},
@@ -1233,6 +1138,10 @@ func seedQuoteProduct(t *testing.T, db *gorm.DB, price float64, weightGrams int,
 		Stock:      10,
 		Status:     "active",
 	}
+	require.LessOrEqual(t, len(shippingTemplateIDs), 1)
+	if len(shippingTemplateIDs) == 1 {
+		record.ShippingTemplateID = &shippingTemplateIDs[0]
+	}
 	require.NoError(t, db.Create(&record).Error)
 
 	variant := productdomain.ProductVariant{
@@ -1247,9 +1156,6 @@ func seedQuoteProduct(t *testing.T, db *gorm.DB, price float64, weightGrams int,
 		IsActive:     true,
 	}
 	require.NoError(t, db.Create(&variant).Error)
-	require.NoError(t, repository.NewProductRepository(db).ReplaceSkuShippingTemplateBindings(record.ID, variant.ID, shippingTemplateIDs))
-
-	variant.ShippingTemplateIDs = append([]uint(nil), shippingTemplateIDs...)
 	record.Variants = []productdomain.ProductVariant{variant}
 	return record, variant
 }
@@ -1258,6 +1164,7 @@ func seedWeightQuoteTemplate(t *testing.T, db *gorm.DB) shippingdomain.ShippingT
 	t.Helper()
 
 	template := shippingdomain.ShippingTemplate{
+		CountryCodes:    `["US"]`,
 		Name:            "Weight quote template",
 		Type:            "weight",
 		DefaultFeeMinor: 9900,
@@ -1298,7 +1205,6 @@ func seedQuoteCustomerBillingTemplateAndCarrierRoute(t *testing.T, db *gorm.DB, 
 	shippingRepo := repository.NewShippingRepository(db)
 	template, err := shippingRepo.FindTemplateByID(templateID)
 	require.NoError(t, err)
-	hasExistingAggregate := template.RouteGroupID != nil
 	customerTemplate := *template
 	customerTemplate.CustomerBillingMode = input.BillingMode
 	if customerTemplate.CustomerBillingMode == "" {
@@ -1331,26 +1237,7 @@ func seedQuoteCustomerBillingTemplateAndCarrierRoute(t *testing.T, db *gorm.DB, 
 	}
 	input.Enabled = true
 	require.NoError(t, db.Create(&input).Error)
-	aggregate := shippingdomain.ShippingRouteGroup{Name: input.ServiceName + " published route", Enabled: true}
-	require.NoError(t, shippingRepo.CreateShippingRouteGroup(&aggregate, []uint{input.ID}))
-	customerTemplate.RouteGroupID = &aggregate.ID
-	if !hasExistingAggregate {
-		require.NoError(t, shippingRepo.UpdateTemplateWithRules(&customerTemplate, customerTemplate.Rules))
-	} else {
-		customerTemplate.ID = 0
-		customerTemplate.Name += " / " + input.ServiceName
-		customerTemplate.RouteGroup = nil
-		customerTemplate.CreatedAt = time.Time{}
-		customerTemplate.UpdatedAt = time.Time{}
-		require.NoError(t, shippingRepo.CreateTemplateWithRules(&customerTemplate, customerTemplate.Rules))
-		var variants []productdomain.ProductVariant
-		require.NoError(t, db.Where("id IN (?)", db.Model(&productdomain.ProductShippingTemplateBinding{}).Select("variant_id").Where("shipping_template_id = ?", templateID)).Find(&variants).Error)
-		productRepo := repository.NewProductRepository(db)
-		for _, variant := range variants {
-			ids, err := productRepo.FindSkuShippingTemplateIDs(variant.ProductID, variant.ID)
-			require.NoError(t, err)
-			require.NoError(t, productRepo.ReplaceSkuShippingTemplateBindings(variant.ProductID, variant.ID, append(ids, customerTemplate.ID)))
-		}
-	}
+	customerTemplate.CountryCodes = input.Countries
+	require.NoError(t, shippingRepo.UpdateTemplateWithRules(&customerTemplate, customerTemplate.Rules))
 	return input
 }

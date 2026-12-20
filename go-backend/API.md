@@ -432,16 +432,33 @@ DELETE /api/v1/cart/items/:id
 
 Customer shipping charges and buyer-facing ETA are configured in the customer
 billing template (`ShippingTemplate.customer_*`) and its `ShippingRule` fees.
-Products/SKUs bind `shipping_template_ids`; a SKU with no explicit selection
-inherits the product selection. Multiple templates are alternatives, and each
-complete quote plan covers every cart item exactly once.
+Each product owns one customer billing template through the nullable scalar
+`shipping_template_id`. All variants use that template. Admin product creation
+and updates accept this field at the product level. An omitted field on update
+preserves the binding, and an explicit null clears it. A product may be saved
+without a template, but Checkout requires an enabled template covering the
+destination. Prices, quantities, configured weights and packaging still come
+from the purchased items. Each cart line enters the existing template grouping
+and pricing calculation once.
 
-4PX published collections supply production route identity, publication
-state and destination countries to route aggregates. They do not supply buyer
-prices. Provider charges to the merchant are separate internal cost facts:
-changing those costs does not change customer templates or quotes automatically.
-The current 4PX integration reads the official service catalog, not tariff or
-settlement data.
+商品编辑页为整个商品选择一个运费模板，新增 SKU 自动共用。迁移时，所有现存 SKU
+都绑定同一个模板的商品自动转入；全部未配置的商品留空。如果遇到模板不一致、
+单 SKU 多选或部分 SKU 漏配，迁移会指出商品并中止，待核实后再执行。
+结账按模板汇总购物行。同一模板下的多个商品、SKU 和件数一起计费一次，不同模板
+分别计费后相加。重量阶梯按最终计费重量匹配，运费按最小货币单位分摊到行。
+模板调价后，新报价使用新费率。有效期内提交原报价时沿用锁定运费，调整购物行顺序
+仍保留每行的分摊。商品换绑模板、模板停用或移除目的国会使原报价无法用于下单。
+已创建订单继续使用下单时的金额及运费方案快照。
+
+Carrier services hold provider-side route identity, supported countries and
+merchant cost facts. There is no provider-specific gateway or published
+collection dependency in the logistics management API.
+
+Customer billing templates select their own destination country codes and do
+not require a carrier service, route aggregate, or external logistics gateway.
+Checkout returns the template-based shipping plan and fee for supported
+countries. Tax rates are maintained independently by destination country and
+location detail.
 
 Nuxt submits product/SKU, quantity, configuration, destination and currencies.
 The backend reloads catalog prices, weights and template bindings. Nuxt displays
@@ -451,12 +468,10 @@ data or call carrier collection APIs. Leg fee components and ETA are customer
 template results, not provider settlement values.
 
 `GET /api/v1/shipping/templates` and `/templates/:id` return an explicit customer
-configuration projection. Nested `route_group.carrier_services` and the public
-`/carrier-services` list/detail endpoints expose route identity only, excluding
-provider currency, billing mode, weight steps, surcharges, ETA and private notes.
-These metadata endpoints do not establish final cart eligibility or charges.
-`/shipping/calculate` has been removed. The complete field ownership contract is
-documented in [shipping-service-collection-data-contract.md](../docs/design/shipping-service-collection-data-contract.md).
+configuration projection. The public `/carrier-services` list/detail endpoints
+expose carrier service identity and supported countries for operational and
+tracking use. They do not establish final cart eligibility or customer charges.
+`/shipping/calculate` has been removed.
 
 ### Quote Shipping
 ```http
@@ -497,6 +512,23 @@ runtime conversion. The actual `shipping_fee_minor + currency` remains authorita
 checkout, order, payment, refund, and callbacks.
 
 ### Quote Checkout
+
+普通结账使用当前用户的购物车。商品详情页快捷支付可以在报价请求中额外传入
+`preview_product_addition`，包含 `product_id`、`quantity` 以及可选的
+`variant_id` 和 `selected_options`。后台按加入购物车时的商品价格和配置计算
+预览。预览期间购物车和库存保持原值。买家确认时，前台核对报价、运费、币种和
+应付总额，再加入选定商品并提交订单。订单仍按后台实际购物车重新核价。
+
+预览与实际加购按商品、SKU 和所选配置识别同一购物行。已有匹配行时，两条路径都用
+合并后的件数检查数量上限和适用的库存限制，超限时保留原购物行。
+普通结账按提交订单时选定的支付方式启动付款。银行卡和快捷支付创建支付意图时，
+沿用该次创建订单请求的幂等键。
+
+购物车用选项组和选项键记录买家的选择。结账核价后，每个新订单行只在
+`configuration_snapshot` 保存一份成交时的完整选配记录，其中包含选项键、名称、
+基础单价、选配差价、最终单价，以及适用的配件数量和售后规则。创建订单扣库和
+售后处理均读取这份记录。取消订单恢复购物车时，从其中提取选项键。
+
 ```http
 POST /api/v1/checkout/quote
 Content-Type: application/json

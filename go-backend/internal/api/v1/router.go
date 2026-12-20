@@ -103,6 +103,7 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 	contentHandler := content.NewHandler(postService, faqService, services.Media)
 	downloadDocumentHandler := downloaddocumentsapi.NewHandler(services.DownloadDocument, services.Media)
 	contentHandler.ConfigureRefundCancellationPolicyService(services.RefundCancellationPolicy)
+	contentHandler.ConfigureShippingSupportContentService(services.ShippingSupportContent)
 	contentHandler.ConfigureBlogCategoryService(services.BlogCategory)
 	faqHandler := faq.NewHandler(faqService)
 	productHandler := product.NewHandler(productService)
@@ -321,6 +322,7 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			contentGroup.GET("/faqs/popular", contentHandler.GetPopularFAQs)
 			contentGroup.POST("/faqs/:id/view", faqHandler.IncrementFAQView)
 			contentGroup.GET("/refund-cancellation-policy", contentHandler.GetRefundCancellationPolicy)
+			contentGroup.GET("/shipping-support-content", contentHandler.GetShippingSupportContent)
 			contentGroup.GET("/downloads", downloadDocumentHandler.List)
 			contentGroup.GET("/downloads/:id/file", downloadDocumentHandler.ServeFile)
 		}

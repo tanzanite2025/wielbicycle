@@ -16,7 +16,7 @@ type shippingTemplateRequest struct {
 	FreeShipping                        bool                                       `json:"free_shipping"`
 	FreeThresholdMinor                  int64                                      `json:"free_threshold_minor"`
 	DefaultFeeMinor                     int64                                      `json:"default_fee_minor"`
-	RouteGroupID                        *uint                                      `json:"route_group_id"`
+	CountryCodes                        json.RawMessage                            `json:"country_codes"`
 	CustomerBillingMode                 string                                     `json:"customer_billing_mode"`
 	CustomerFirstWeightGrams            int                                        `json:"customer_first_weight_grams"`
 	CustomerAdditionalWeightGrams       int                                        `json:"customer_additional_weight_grams"`
@@ -54,8 +54,6 @@ type shippingRuleRequest struct {
 // customer pricing is only accepted by shippingTemplateRequest.
 type shippingCarrierServiceRequest struct {
 	CarrierID                   uint   `json:"carrier_id" binding:"required"`
-	FpxChannelID                *uint  `json:"fpx_channel_id"`
-	ProviderCode                string `json:"provider_code"`
 	ServiceCode                 string `json:"service_code" binding:"required"`
 	ServiceName                 string `json:"service_name" binding:"required"`
 	RouteName                   string `json:"route_name"`
@@ -144,6 +142,10 @@ func (r shippingTemplateRequest) toDomain() shippingdomain.ShippingTemplate {
 	if r.FreeShippingCountries != nil {
 		freeShippingCountries = string(r.FreeShippingCountries)
 	}
+	countryCodes := ""
+	if r.CountryCodes != nil {
+		countryCodes = string(r.CountryCodes)
+	}
 	template := shippingdomain.ShippingTemplate{
 		Name:                                strings.TrimSpace(r.Name),
 		Type:                                templateType,
@@ -152,7 +154,7 @@ func (r shippingTemplateRequest) toDomain() shippingdomain.ShippingTemplate {
 		FreeShipping:                        r.FreeShipping,
 		FreeThresholdMinor:                  r.FreeThresholdMinor,
 		DefaultFeeMinor:                     r.DefaultFeeMinor,
-		RouteGroupID:                        r.RouteGroupID,
+		CountryCodes:                        countryCodes,
 		CustomerBillingMode:                 strings.TrimSpace(r.CustomerBillingMode),
 		CustomerFirstWeightGrams:            r.CustomerFirstWeightGrams,
 		CustomerAdditionalWeightGrams:       r.CustomerAdditionalWeightGrams,
@@ -261,8 +263,6 @@ func (r shippingCarrierServiceRequest) toDomain() shippingdomain.CarrierService 
 
 	return shippingdomain.CarrierService{
 		CarrierID:                   r.CarrierID,
-		FpxChannelID:                r.FpxChannelID,
-		ProviderCode:                strings.ToUpper(strings.TrimSpace(r.ProviderCode)),
 		ServiceCode:                 strings.ToUpper(strings.TrimSpace(r.ServiceCode)),
 		ServiceName:                 strings.TrimSpace(r.ServiceName),
 		RouteName:                   strings.TrimSpace(r.RouteName),

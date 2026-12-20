@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Go to shop",
     "refresh": "Refresh",
-    "retry": "Retry"
+    "retry": "Retry",
+    "chooseAvatar": "Change avatar"
   },
   "loginPrompt": {
     "featuresLabel": "Account features"
@@ -54,7 +55,11 @@
     "cart": "Cart"
   },
   "tabs": {
-    "ariaLabel": "Account sections"
+    "ariaLabel": "Account sections",
+    "cart": "Cart",
+    "points": "Points",
+    "orders": "Orders",
+    "wishlist": "Wishlist"
   },
   "memberTitle": "My account",
   "wishlist": {

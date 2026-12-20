@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Inicio",
+    "summary": "Página de inicio de la tienda"
+  },
+  "company-about": {
+    "title": "Sobre nosotros",
+    "summary": "Filosofía de la empresa y del producto"
+  },
+  "company-about-appearance": {
+    "title": "Apariencia y personalización de llantas de carbono",
+    "summary": "Recubrimientos UD, superficies sin pintura, logotipos láser, plazos personalizados y resistencia térmica de la pista de frenado"
+  },
+  "company-about-factory": {
+    "title": "Fábrica",
+    "summary": "Fábrica de llantas de carbono, escala de producción y flujo del taller"
+  },
+  "company-about-hole-patterns": {
+    "title": "Patrones de orificios y ángulos de perforación personalizados para llantas de carbono",
+    "summary": "Diseños de perforación de llantas y personalización de los orificios de los radios"
+  },
+  "company-certificates": {
+    "title": "Certificados",
+    "summary": "Certificados de la empresa"
+  }
+}

@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Alışverişe git",
     "refresh": "Yenile",
-    "retry": "Yeniden dene"
+    "retry": "Yeniden dene",
+    "chooseAvatar": "Avatarı değiştir"
   },
   "loginPrompt": {
     "featuresLabel": "Hesap özellikleri"
@@ -54,7 +55,11 @@
     "cart": "Sepet"
   },
   "tabs": {
-    "ariaLabel": "Hesap bölümleri"
+    "ariaLabel": "Hesap bölümleri",
+    "cart": "Sepet",
+    "points": "Puanlar",
+    "orders": "Siparişler",
+    "wishlist": "İstek listesi"
   },
   "memberTitle": "Hesabım",
   "wishlist": {

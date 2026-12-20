@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"commerce-platform/internal/domain/order"
+	productdomain "commerce-platform/internal/domain/product"
 	refundcancellationdomain "commerce-platform/internal/domain/refundcancellation"
 	"commerce-platform/internal/domain/setting"
 	attributionpkg "commerce-platform/internal/pkg/attribution"
@@ -39,7 +40,7 @@ func TestCreateOrderCapturesHistoricalRefundCancellationPolicyDisclosure(t *test
 	created, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",

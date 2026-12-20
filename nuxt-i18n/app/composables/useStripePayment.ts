@@ -3,6 +3,7 @@ import { shallowRef } from 'vue'
 import { useI18n } from '#imports'
 import { useApiRequest } from '~/composables/useApiRequest'
 import { storefrontFontFamilyForLocale, storefrontFontStylesheetUrl } from '~/utils/storefrontFonts'
+import { fetchStripePublishableKey } from '~/utils/stripeOrderPaymentApi'
 import { createStripeInstance } from '~/utils/security/stripeClient'
 
 export interface StripePaymentSession {
@@ -28,18 +29,6 @@ export interface StripePaymentBillingDetails {
 export interface StripeConfirmationResult {
   status: string
   paymentIntentId?: string
-}
-
-type ApiResponse<T> = T | { data?: T | { data?: T } }
-
-const unwrapApiData = <T,>(payload: ApiResponse<T> | null | undefined): T | null => {
-  let current: unknown = payload
-  for (let depth = 0; depth < 3; depth += 1) {
-    if (!current || typeof current !== 'object') return (current as T) || null
-    if (!('data' in current)) return current as T
-    current = (current as { data?: unknown }).data
-  }
-  return null
 }
 
 export function useStripePayment() {
@@ -128,19 +117,7 @@ export function useStripePayment() {
     paymentElement.value = mountedElement
   }
 
-  const loadPublishableKey = async () => {
-    const response = await request<ApiResponse<{ publishable_key?: string; publishableKey?: string }>>(
-      '/payment/stripe/express-checkout/config',
-      { method: 'GET', headers: { Accept: 'application/json' } },
-      'Stripe payment is not configured',
-    )
-    const config = unwrapApiData<{ publishable_key?: string; publishableKey?: string }>(response)
-    const publishableKey = String(config?.publishableKey || config?.publishable_key || '').trim()
-    if (!publishableKey) {
-      throw new Error('Stripe publishable key is missing')
-    }
-    return publishableKey
-  }
+  const loadPublishableKey = () => fetchStripePublishableKey(request)
 
   const retrievePaymentIntent = async (
     clientSecret: string,

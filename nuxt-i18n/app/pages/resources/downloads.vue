@@ -69,6 +69,13 @@ interface PublicDownloadDocumentsResponse {
 }
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "downloads",
+    "description": "Product catalogs, specifications, installation instructions, and technical documents.",
+    "icon": "lucide:file-down",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'resourcesDownloads.navLabel',
   footerLabelFallback: 'Downloads',

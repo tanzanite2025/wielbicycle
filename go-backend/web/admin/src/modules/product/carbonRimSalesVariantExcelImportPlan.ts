@@ -119,7 +119,6 @@ export const buildCarbonRimSalesVariantExcelImportPlan = (
       is_default: source.is_default,
       is_active: source.is_active,
       sort_order: existingVariant ? Number(existingVariant.sort_order || row.existingIndex * 10) : mergedVariants.length * 10,
-      shipping_template_ids: existingVariant ? [...(existingVariant.shipping_template_ids || [])] : [],
       carbon_rim_specification: carbonRimSpecification,
     }
 
@@ -131,7 +130,6 @@ export const buildCarbonRimSalesVariantExcelImportPlan = (
       addedSKUValues.add(skuKey)
       mergedVariants.push(rowValues)
       addedCount++
-      warnings.push(`新增 SKU ${source.sku} 尚未配置线路计费模板`)
     }
 
     const existingFinishOption = finishOptions.find(option => option.value === source.finish_code)
@@ -216,7 +214,6 @@ function normalizeCarbonRimExcelSKU(value?: string): string {
 function cloneCarbonRimVariantForm(variant: ProductVariantForm): ProductVariantForm {
   return {
     ...variant,
-    shipping_template_ids: [...(variant.shipping_template_ids || [])],
     carbon_rim_specification: variant.carbon_rim_specification
       ? { ...variant.carbon_rim_specification }
       : undefined,

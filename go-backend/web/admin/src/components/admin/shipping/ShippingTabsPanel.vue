@@ -22,10 +22,8 @@
       @delete="emit('delete', 'carrier', $event)"
     />
 
-    <ShippingRouteAggregatesPanel
-      :route-aggregates="routeAggregates" :loading="loading.routeAggregates"
-      :can-create="canCreate" :can-edit="canEdit" :can-delete="canDelete"
-      @create="emit('create-route-aggregate')" @edit="emit('edit-route-aggregate', $event)" @delete="emit('delete', 'routeAggregate', $event)"
+    <ShippingDestinationTaxRatesPanel
+      :can-edit="canEdit"
     />
 
     <ShippingPackagingPanel
@@ -76,7 +74,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import ShippingRouteAggregatesPanel from '@/components/admin/shipping/ShippingRouteAggregatesPanel.vue'
+
+import ShippingDestinationTaxRatesPanel from '@/components/admin/shipping/ShippingDestinationTaxRatesPanel.vue'
 import ShippingTrackingCarrierMappingsPanel from '@/components/admin/shipping/ShippingTrackingCarrierMappingsPanel.vue'
 import ShippingCarriersPanel from '@/components/admin/shipping/ShippingCarriersPanel.vue'
 import ShippingPackagingPanel from '@/components/admin/shipping/ShippingPackagingPanel.vue'
@@ -91,7 +90,7 @@ import type {
   ShippingLoadingState,
   ShippingResource,
   ShippingTemplate,
-  ShippingRouteAggregate,
+
   TrackingCarrierMapping,
   TrackingProvider
 } from '@/modules/shipping/shippingTypes'
@@ -99,7 +98,6 @@ import type {
 withDefaults(defineProps<{
   activeTab?: string
   templates?: ShippingTemplate[]
-  routeAggregates?: ShippingRouteAggregate[]
   carriers?: ShippingCarrier[]
   carrierServices?: ShippingCarrierService[]
   trackingProviders?: TrackingProvider[]
@@ -110,8 +108,6 @@ withDefaults(defineProps<{
   canEdit?: boolean
   canDelete?: boolean
 }>(), {
-  activeTab: 'routeAggregates',
-  routeAggregates: () => [],
   templates: () => [],
   carriers: () => [],
   carrierServices: () => [],
@@ -119,7 +115,6 @@ withDefaults(defineProps<{
   trackingCarrierMappings: () => [],
   packagingRules: () => [],
   loading: () => ({
-    routeAggregates: false,
     templates: false,
     carriers: false,
     services: false,
@@ -134,8 +129,6 @@ withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
-  (event: 'create-route-aggregate'): void
-  (event: 'edit-route-aggregate', aggregate: ShippingRouteAggregate): void
   (event: 'create-template'): void
   (event: 'edit-template', template: ShippingTemplate): void
   (event: 'create-mapping'): void

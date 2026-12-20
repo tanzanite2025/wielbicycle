@@ -57,7 +57,7 @@ func TestConfigurationShippingReferencePackagingAndCustomsRejectInvalidOriginalF
 			require.Equal(t, sample.row, string(row))
 		})
 	}
-	for _, table := range strings.Fields("shipping_tracking_shipments product_shipping_template_bindings orders shipping_quote_snapshots") {
+	for _, table := range strings.Fields("shipping_tracking_shipments products orders shipping_quote_snapshots") {
 		require.False(t, configurationModuleHasMissingSiteContentWriteContract(selectedBusinessModuleCompleteSnapshot{Modules: []string{"configuration"}}, table), table)
 	}
 }

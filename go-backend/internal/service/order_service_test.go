@@ -49,7 +49,7 @@ func TestOrderServiceCreateOrderRejectsChangedExpectedTotalMinorBeforeStockDeduc
 	createdOrder, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -79,7 +79,7 @@ func TestOrderServiceCreateOrderRejectsExpectedTotalMinorDifference(t *testing.T
 	createdOrder, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -93,49 +93,30 @@ func TestOrderServiceCreateOrderRejectsExpectedTotalMinorDifference(t *testing.T
 	assert.Nil(t, createdOrder)
 }
 
-func TestOrderServiceCreateOrderUsesRequestedCarrierServiceForExpectedTotalMinor(t *testing.T) {
+func TestOrderCreationChargesSelectedProductTemplatePlanIncludingRemoteSurcharge(t *testing.T) {
 	db, orderService := newTestOrderService(t)
 	productRecord := seedProduct(t, db, 100, 5)
-	require.NotEmpty(t, productRecord.Variants[0].ShippingTemplateIDs)
+	require.NotEmpty(t, productRecord.ShippingTemplateID)
 	require.NoError(t, db.Model(&shippingdomain.ShippingTemplate{}).
-		Where("id = ?", productRecord.Variants[0].ShippingTemplateIDs[0]).
+		Where("id = ?", *productRecord.ShippingTemplateID).
 		Update("free_shipping", false).Error)
 
-	carrier := shippingdomain.Carrier{Name: "DHL", Code: "DHL", Enabled: true}
-	require.NoError(t, db.Create(&carrier).Error)
-	standardService := shippingdomain.CarrierService{
-		CarrierID:   carrier.ID,
-		ServiceCode: "DHL-STD", ServiceName: "DHL Standard", Countries: `["US"]`,
-		Currency: "USD", BillingMode: "actual_weight", Enabled: true,
-	}
-	expressService := shippingdomain.CarrierService{
-		CarrierID:   carrier.ID,
-		ServiceCode: "DHL-EXP", ServiceName: "DHL Express", Countries: `["US"]`,
-		Currency: "USD", BillingMode: "actual_weight", RemoteSurchargeMinor: 10000, Enabled: true,
-	}
-	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, productRecord.Variants[0].ShippingTemplateIDs[0], standardService)
-	expressService = seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, productRecord.Variants[0].ShippingTemplateIDs[0], expressService)
+	require.NoError(t, db.Model(&shippingdomain.ShippingTemplate{}).Where("id = ?", *productRecord.ShippingTemplateID).Updates(map[string]interface{}{"customer_remote_surcharge_minor": 10000, "customer_remote_postal_codes": `["90001"]`}).Error)
 	checkoutQuote, err := orderService.checkout.Quote(CheckoutQuoteInput{
 		UserID:          42,
-		Items:           []order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		Items:           []product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		ShippingAddress: testAddress(),
 	})
 	require.NoError(t, err)
 	require.NotNil(t, checkoutQuote.ShippingQuote)
-	expressPlanID := ""
-	for _, plan := range checkoutQuote.ShippingQuote.Plans {
-		if len(plan.Legs) == 1 && plan.Legs[0].CarrierServiceID == expressService.ID {
-			expressPlanID = plan.ID
-			break
-		}
-	}
-	require.NotEmpty(t, expressPlanID)
+	require.Len(t, checkoutQuote.ShippingQuote.Plans, 1)
+	selectedPlanID := checkoutQuote.ShippingQuote.SelectedPlan.ID
 	expectedTotalMinor := int64(21000)
 
 	createdOrder, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -145,7 +126,7 @@ func TestOrderServiceCreateOrderUsesRequestedCarrierServiceForExpectedTotalMinor
 		OrderCreationOptions{
 			ExpectedTotalMinor:  &expectedTotalMinor,
 			ShippingQuoteID:     checkoutQuote.ShippingQuote.ID,
-			SelectedQuotePlanID: expressPlanID,
+			SelectedQuotePlanID: selectedPlanID,
 		},
 	)
 
@@ -153,18 +134,18 @@ func TestOrderServiceCreateOrderUsesRequestedCarrierServiceForExpectedTotalMinor
 	require.NotNil(t, createdOrder)
 	assert.Equal(t, int64(11000), createdOrder.ShippingFeeMinor)
 	assert.Equal(t, expectedTotalMinor, createdOrder.TotalAmountMinor)
-	assert.Contains(t, createdOrder.ShippingMethod, "DHL Express")
+	assert.Contains(t, createdOrder.ShippingMethod, "Test standard shipping")
 	assert.Equal(t, checkoutQuote.ShippingQuote.ID, createdOrder.ShippingQuoteID)
-	assert.Equal(t, expressPlanID, createdOrder.ShippingQuotePlanID)
+	assert.Equal(t, selectedPlanID, createdOrder.ShippingQuotePlanID)
 	assert.NotEmpty(t, createdOrder.ShippingPlanSnapshotData)
 }
 
 func TestOrderServiceRejectsUnavailableShippingRateBeforeStockDeduction(t *testing.T) {
 	db, orderService := newTestOrderService(t)
 	productRecord := seedProduct(t, db, 1200, 5)
-	require.NotEmpty(t, productRecord.Variants[0].ShippingTemplateIDs)
+	require.NotEmpty(t, productRecord.ShippingTemplateID)
 	require.NoError(t, db.Model(&shippingdomain.ShippingTemplate{}).
-		Where("id = ?", productRecord.Variants[0].ShippingTemplateIDs[0]).
+		Where("id = ?", *productRecord.ShippingTemplateID).
 		Updates(map[string]interface{}{"free_shipping": false, "default_fee_minor": 0}).Error)
 	shippingAddress := testAddress()
 	shippingAddress.Country = "BR"
@@ -172,7 +153,7 @@ func TestOrderServiceRejectsUnavailableShippingRateBeforeStockDeduction(t *testi
 	createdOrder, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		shippingAddress,
 		shippingAddress,
 		"card",
@@ -203,7 +184,7 @@ func TestOrderServiceCreateOrderConsumesCheckoutCartAndStoresConsumedCartReferen
 	createdOrder, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, VariantID: &variant.ID, Quantity: 99}},
+		[]product.CartItem{{ProductID: productRecord.ID, VariantID: &variant.ID, Quantity: 99}},
 		testAddress(),
 		testAddress(),
 		"paypal",
@@ -434,15 +415,12 @@ func TestOrderServiceCreateOrderPersistsPricingAndAdjustments(t *testing.T) {
 	seedUserLoyalty(t, db, userID, 1000)
 	seedCoupon(t, db, "SAVE10", "fixed", 10, 1)
 
-	incorrectDeclaredValueMinor := int64(99900)
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{
-			ProductID:              productRecord.ID,
-			Quantity:               2,
-			DeclaredValueMinor:     &incorrectDeclaredValueMinor,
-			DeclaredValueConfirmed: true,
+		[]product.CartItem{{
+			ProductID: productRecord.ID,
+			Quantity:  2,
 		}},
 		testAddress(),
 		testAddress(),
@@ -506,7 +484,7 @@ func TestOrderServiceCreateOrderSettlesZeroTotalDiscountOrder(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -555,7 +533,7 @@ func TestOrderServiceCreateOrderSnapshotsMadeToOrderFulfillment(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -598,7 +576,7 @@ func TestOrderServiceCreateOrderRejectsCouponPerUserUsageLimit(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -638,7 +616,7 @@ func TestOrderServiceCreateOrderEnforcesGuestCouponUsageLimitByNormalizedEmail(t
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		0,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		firstAddress,
 		firstAddress,
 		"card",
@@ -657,7 +635,7 @@ func TestOrderServiceCreateOrderEnforcesGuestCouponUsageLimitByNormalizedEmail(t
 	_, err = orderService.CreateOrder(
 		context.Background(),
 		0,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		secondAddress,
 		secondAddress,
 		"card",
@@ -674,7 +652,7 @@ func TestOrderServiceUpdateOrderItemCustoms(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -734,7 +712,7 @@ func TestOrderServiceUpdateOrderItemCustomsRejectsPostShipmentChanges(t *testing
 			createdOrder, err := orderService.CreateOrder(
 				context.Background(),
 				42,
-				[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+				[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 				testAddress(),
 				testAddress(),
 				"card",
@@ -796,12 +774,12 @@ func TestOrderServiceCreateOrderUsesVariantPricingAndStock(t *testing.T) {
 		IsActive:     true,
 	}
 	require.NoError(t, db.Create(&variant).Error)
-	require.NoError(t, repository.NewProductRepository(db).ReplaceSkuShippingTemplateBindings(productRecord.ID, variant.ID, []uint{*seedOrderTestShippingTemplateID(t, db)}))
+	require.NoError(t, db.Model(&productRecord).Update("shipping_template_id", *seedOrderTestShippingTemplateID(t, db)).Error)
 
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, VariantID: &variant.ID, Quantity: 2}},
+		[]product.CartItem{{ProductID: productRecord.ID, VariantID: &variant.ID, Quantity: 2}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -820,7 +798,14 @@ func TestOrderServiceCreateOrderUsesVariantPricingAndStock(t *testing.T) {
 	require.NotNil(t, savedOrder.Items[0].VariantID)
 	assert.Equal(t, variant.ID, *savedOrder.Items[0].VariantID)
 	assert.Equal(t, variant.SKU, savedOrder.Items[0].SKU)
-	assert.NotEmpty(t, savedOrder.Items[0].ConfigurationSnapshotData)
+	var savedConfiguration ProductConfigurationSnapshot
+	require.NoError(t, json.Unmarshal(savedOrder.Items[0].ConfigurationSnapshotData, &savedConfiguration))
+	require.Equal(t, productRecord.ID, savedConfiguration.ProductID)
+	require.Equal(t, variant.ID, savedConfiguration.VariantID)
+	require.Equal(t, variant.Title, savedConfiguration.VariantName)
+	require.Equal(t, savedOrder.Currency, savedConfiguration.Currency)
+	require.Equal(t, ProductConfigurationPriceBreakdown{BaseUnitPriceMinor: 9000, FinalUnitPriceMinor: 9000}, savedConfiguration.PriceBreakdown)
+	require.NotContains(t, string(savedOrder.Items[0].ConfigurationSnapshotData), `"normalized_configuration"`)
 	assert.Equal(t, int64(9000), savedOrder.Items[0].PriceMinor)
 	assert.Equal(t, int64(18000), savedOrder.Items[0].SubtotalMinor)
 
@@ -850,7 +835,7 @@ func TestOrderServiceCreateOrderInvalidatesWarmedProductDetailCache(t *testing.T
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 2}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 2}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -865,7 +850,7 @@ func TestOrderServiceCreateOrderInvalidatesWarmedProductDetailCache(t *testing.T
 	assert.Equal(t, 3, reloaded.TotalVariantStock())
 }
 
-func TestOrderServiceCreateOrderPersistsSelectedCarrierService(t *testing.T) {
+func TestOrderCreationPersistsProductShippingTemplateName(t *testing.T) {
 	db, orderService := newTestOrderService(t)
 	userID := uint(42)
 	productRecord := seedProduct(t, db, 50, 5)
@@ -873,30 +858,10 @@ func TestOrderServiceCreateOrderPersistsSelectedCarrierService(t *testing.T) {
 	var template shippingdomain.ShippingTemplate
 	require.NoError(t, db.Where("name = ?", "Test standard shipping").First(&template).Error)
 
-	carrier := shippingdomain.Carrier{
-		Name:    "DHL",
-		Code:    "DHL",
-		Enabled: true,
-	}
-	require.NoError(t, db.Create(&carrier).Error)
-
-	carrierService := shippingdomain.CarrierService{
-		CarrierID:   carrier.ID,
-		ServiceCode: "EXP-US",
-		ServiceName: "Express",
-		RouteName:   "US Express",
-		Countries:   `["US"]`,
-		Currency:    "USD",
-		BillingMode: "actual_weight",
-		Enabled:     true,
-		Description: "Default checkout route",
-	}
-	seedQuoteCustomerBillingTemplateAndCarrierRoute(t, db, carrier.ID, template.ID, carrierService)
-
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -906,11 +871,11 @@ func TestOrderServiceCreateOrderPersistsSelectedCarrierService(t *testing.T) {
 
 	require.NoError(t, err)
 	require.NotNil(t, createdOrder)
-	assert.Equal(t, "DHL / US Express / Express (EXP-US)", createdOrder.ShippingMethod)
+	assert.Equal(t, template.Name, createdOrder.ShippingMethod)
 
 	var savedOrder order.Order
 	require.NoError(t, db.First(&savedOrder, createdOrder.ID).Error)
-	assert.Equal(t, "DHL / US Express / Express (EXP-US)", savedOrder.ShippingMethod)
+	assert.Equal(t, template.Name, savedOrder.ShippingMethod)
 }
 
 func TestOrderServiceCreateOrderRollsBackWhenStockIsInsufficient(t *testing.T) {
@@ -923,7 +888,7 @@ func TestOrderServiceCreateOrderRollsBackWhenStockIsInsufficient(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 2}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 2}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -961,7 +926,7 @@ func TestOrderServiceCreateOrderPersistsImmutableEvidenceSnapshot(t *testing.T) 
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1053,7 +1018,7 @@ func TestOrderServiceCreateOrderUsesVariantRequirementOverrideAndFreezesSnapshot
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, VariantID: &variant.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, VariantID: &variant.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1117,7 +1082,7 @@ func TestOrderServiceEvidenceSeparatesHighValueFromSpokeTensionRequirement(t *te
 	highValueOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: ordinaryProduct.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: ordinaryProduct.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1140,7 +1105,7 @@ func TestOrderServiceEvidenceSeparatesHighValueFromSpokeTensionRequirement(t *te
 	lowValueOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: qcProduct.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: qcProduct.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1181,7 +1146,7 @@ func TestOrderServiceCreateOrderRollsBackWhenEvidenceRuleIsAmbiguous(t *testing.
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1212,7 +1177,7 @@ func TestOrderServiceCreateOrderRequiresCompleteEvidenceConfiguration(t *testing
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1239,7 +1204,7 @@ func TestOrderServiceCreateOrderRejectsProductWithoutVariant(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1269,7 +1234,7 @@ func TestOrderServiceExpireStalePendingPaymentsReleasesReservations(t *testing.T
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		userID,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 2}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 2}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1339,7 +1304,7 @@ func TestOrderServiceExpireStalePendingPaymentsSkipsRecentPaymentActivity(t *tes
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"stripe",
@@ -1573,7 +1538,7 @@ func TestOrderServiceCreateOrderUsesProductPriceCurrency(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -1604,7 +1569,7 @@ func TestOrderServiceCreateOrderPersistsDomesticProviderSettlementForCrossCurren
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"wechat",
@@ -1634,7 +1599,7 @@ func TestOrderServiceCreateOrderAcceptsSupportedPaymentCurrency(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"wechat",
@@ -1655,7 +1620,7 @@ func TestOrderServiceCreateOrderPersistsHistoricalFXSnapshot(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"wechat",
@@ -2104,9 +2069,7 @@ func newTestOrderService(t *testing.T) (*gorm.DB, *OrderService) {
 		&shippingdomain.TrackingCarrierMapping{},
 		&shippingdomain.TrackingShipment{},
 		&shippingdomain.TrackingEvent{},
-		&product.ProductShippingTemplateBinding{},
-		&shippingdomain.ShippingRouteGroup{},
-		&shippingdomain.ShippingRouteGroupCarrierService{},
+
 		&shippingdomain.ShippingTemplate{},
 		&shippingdomain.ShippingRule{},
 		&shippingdomain.PackagingRule{},
@@ -2221,8 +2184,8 @@ func seedProductWithCurrency(t *testing.T, db *gorm.DB, price float64, stock int
 		IsActive:     true,
 	}
 	require.NoError(t, db.Create(&variant).Error)
-	variant.ShippingTemplateIDs = []uint{*shippingTemplateID}
-	require.NoError(t, repository.NewProductRepository(db).ReplaceSkuShippingTemplateBindings(record.ID, variant.ID, variant.ShippingTemplateIDs))
+	record.ShippingTemplateID = shippingTemplateID
+	require.NoError(t, db.Model(&record).Update("shipping_template_id", shippingTemplateID).Error)
 	record.Variants = []product.ProductVariant{variant}
 	return record
 }
@@ -2269,8 +2232,8 @@ func seedProductWithSKU(t *testing.T, db *gorm.DB, price float64, stock int, sku
 		IsActive:     true,
 	}
 	require.NoError(t, db.Create(&variant).Error)
-	variant.ShippingTemplateIDs = []uint{*shippingTemplateID}
-	require.NoError(t, repository.NewProductRepository(db).ReplaceSkuShippingTemplateBindings(record.ID, variant.ID, variant.ShippingTemplateIDs))
+	record.ShippingTemplateID = shippingTemplateID
+	require.NoError(t, db.Model(&record).Update("shipping_template_id", shippingTemplateID).Error)
 	record.Variants = []product.ProductVariant{variant}
 	return record
 }
@@ -2310,6 +2273,7 @@ func seedDefaultShippingTemplate(t *testing.T, db *gorm.DB) {
 
 	template := shippingdomain.ShippingTemplate{
 		Name:               "Test standard shipping",
+		CountryCodes:       `["US"]`,
 		Type:               "weight",
 		FreeShipping:       true,
 		FreeThresholdMinor: 10000,

@@ -19,7 +19,7 @@ func TestOrderServiceCreateOrderSnapshotsHighValueSignatureRequirement(t *testin
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -96,7 +96,7 @@ func TestOrderServiceCreateMadeToOrderAllowsZeroStockAndDoesNotDeductInventory(t
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 2}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 2}},
 		testAddress(),
 		testAddress(),
 		"card",

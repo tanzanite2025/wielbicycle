@@ -55,7 +55,7 @@ func (s *ShippingService) QuoteCart(input ShippingQuoteInput) (*ShippingQuote, e
 			return nil, fmt.Errorf("shipping weight is missing for configured SKU %s", variant.SKU)
 		}
 
-		templateIDs, err := resolveRequiredSkuShippingTemplateIDs(s.productRepo, product, variant)
+		shippingTemplateID, err := requiredProductShippingTemplateID(product)
 		if err != nil {
 			return nil, err
 		}
@@ -89,7 +89,7 @@ func (s *ShippingService) QuoteCart(input ShippingQuoteInput) (*ShippingQuote, e
 			ProductID:                      product.ID,
 			VariantID:                      &resolvedVariantID,
 			ProductSpecificationTemplateID: product.ProductSpecificationTemplateID,
-			ShippingTemplateIDs:            append([]uint(nil), templateIDs...),
+			ShippingTemplateID:             shippingTemplateID,
 			Quantity:                       item.Quantity,
 			UnitPriceMinor:                 unitPriceMoney.AmountMinor(),
 			WeightGrams:                    configuredWeight,
@@ -153,11 +153,6 @@ func (s *ShippingService) QuoteResolvedItems(input ShippingQuoteInput) (*Shippin
 			return nil, fmt.Errorf("shipping weight is missing for product ID %d", item.ProductID)
 		}
 
-		templateIDsForItem := item.ShippingTemplateIDs
-		if len(templateIDsForItem) == 0 {
-			return nil, fmt.Errorf("shipping template is missing for product ID %d", item.ProductID)
-		}
-
 		unitPriceMoney, err := domainmoney.New(item.UnitPriceMinor, quoteCurrency)
 		if err != nil {
 			return nil, fmt.Errorf("invalid shipping quote item price: %w", err)
@@ -172,47 +167,38 @@ func (s *ShippingService) QuoteResolvedItems(input ShippingQuoteInput) (*Shippin
 			return nil, fmt.Errorf("packaging weight cannot be negative for product ID %d", item.ProductID)
 		}
 		chargeWeightGrams := item.WeightGrams + packagingWeightGrams
-		candidateCountBeforeItem := len(resolvedItems)
-		for _, templateID := range templateIDsForItem {
-			template := templatesByID[templateID]
-			if template == nil {
-				return nil, fmt.Errorf("shipping template ID %d is not configured", templateID)
-			}
-			if !template.Enabled {
-				continue
-			}
-			templateCurrency := currency.NormalizeCode(template.Currency)
-			if !currency.IsCatalogCode(templateCurrency) {
-				return nil, fmt.Errorf("shipping template ID %d has invalid source currency", template.ID)
-			}
-			for _, rule := range template.Rules {
-				ruleCurrency := currency.NormalizeCode(rule.Currency)
-				if !currency.IsCatalogCode(ruleCurrency) {
-					return nil, fmt.Errorf("shipping rule ID %d has invalid source currency", rule.ID)
-				}
-				if ruleCurrency != templateCurrency {
-					return nil, fmt.Errorf("shipping rule ID %d currency %s does not match template currency %s", rule.ID, ruleCurrency, templateCurrency)
-				}
-			}
-			resolvedItem := item
-			resolvedItem.ShippingTemplateIDs = []uint{templateID}
-			resolvedItems = append(resolvedItems, resolvedShippingItem{
-				ShippingQuoteItemInput: resolvedItem,
-				SourceItemIndex:        sourceItemIndex,
-				Amount:                 amount,
-				Template:               template,
-				PackagingRule:          packagingRule,
-				PackagingWeightGrams:   packagingWeightGrams,
-				ChargeWeightGrams:      chargeWeightGrams,
-			})
+		template := templatesByID[item.ShippingTemplateID]
+		if template == nil {
+			return nil, fmt.Errorf("shipping template ID %d is not configured", item.ShippingTemplateID)
 		}
-		if len(resolvedItems) == candidateCountBeforeItem {
+		if !template.Enabled {
 			return nil, fmt.Errorf("%w: product ID %d has no enabled customer shipping template", ErrShippingQuotePlanUnavailable, item.ProductID)
 		}
+		templateCurrency := currency.NormalizeCode(template.Currency)
+		if !currency.IsCatalogCode(templateCurrency) {
+			return nil, fmt.Errorf("shipping template ID %d has invalid source currency", template.ID)
+		}
+		for _, rule := range template.Rules {
+			ruleCurrency := currency.NormalizeCode(rule.Currency)
+			if !currency.IsCatalogCode(ruleCurrency) {
+				return nil, fmt.Errorf("shipping rule ID %d has invalid source currency", rule.ID)
+			}
+			if ruleCurrency != templateCurrency {
+				return nil, fmt.Errorf("shipping rule ID %d currency %s does not match template currency %s", rule.ID, ruleCurrency, templateCurrency)
+			}
+		}
+		resolvedItems = append(resolvedItems, resolvedShippingItem{
+			ShippingQuoteItemInput: item,
+			SourceItemIndex:        sourceItemIndex,
+			Amount:                 amount,
+			Template:               template,
+			PackagingRule:          packagingRule,
+			PackagingWeightGrams:   packagingWeightGrams,
+			ChargeWeightGrams:      chargeWeightGrams,
+		})
 	}
 
 	quoteItems := make([]ShippingQuoteItem, len(input.Items))
-	quoteItemInitialized := make([]bool, len(input.Items))
 	for _, item := range resolvedItems {
 		var packagingRuleID *uint
 		var packagingRuleName string
@@ -226,10 +212,6 @@ func (s *ShippingService) QuoteResolvedItems(input ShippingQuoteInput) (*Shippin
 			unitPriceDecimal, _ = value.FormatMajor()
 		}
 		amountDecimal, _ := item.Amount.FormatMajor()
-		if quoteItemInitialized[item.SourceItemIndex] {
-			continue
-		}
-		quoteItemInitialized[item.SourceItemIndex] = true
 		quoteItems[item.SourceItemIndex] = ShippingQuoteItem{
 			ProductID:                      item.ProductID,
 			VariantID:                      item.VariantID,
@@ -246,11 +228,11 @@ func (s *ShippingService) QuoteResolvedItems(input ShippingQuoteInput) (*Shippin
 			WeightGrams:                    item.WeightGrams,
 			PackagingWeightGrams:           item.PackagingWeightGrams,
 			ChargeWeightGrams:              item.ChargeWeightGrams,
-			TemplateIDs:                    append([]uint(nil), input.Items[item.SourceItemIndex].ShippingTemplateIDs...),
+			TemplateIDs:                    []uint{item.Template.ID},
 		}
 	}
 
-	plans, err := s.quoteProductShippingTemplateAlternatives(country, input.PostalCode, quoteCurrency, displayCurrency, resolvedItems)
+	plans, err := s.quoteCartItemsGroupedByProductShippingTemplate(country, input.PostalCode, quoteCurrency, displayCurrency, resolvedItems)
 	if err != nil {
 		return nil, err
 	}

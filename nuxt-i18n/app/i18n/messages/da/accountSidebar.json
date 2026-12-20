@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Gå til shoppen",
     "refresh": "Opdater",
-    "retry": "Prøv igen"
+    "retry": "Prøv igen",
+    "chooseAvatar": "Skift avatar"
   },
   "loginPrompt": {
     "featuresLabel": "Kontofunktioner"
@@ -54,7 +55,11 @@
     "cart": "Vogn"
   },
   "tabs": {
-    "ariaLabel": "Kontosektioner"
+    "ariaLabel": "Kontosektioner",
+    "cart": "Indkøbskurv",
+    "points": "Point",
+    "orders": "Ordrer",
+    "wishlist": "Ønskeliste"
   },
   "memberTitle": "Min konto",
   "wishlist": {

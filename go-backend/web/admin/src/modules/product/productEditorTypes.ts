@@ -18,6 +18,7 @@ export interface ProductFormRecord {
   } | null
   product_category_id: number | string | null
   brand_id: number | string | null
+  shipping_template_id: number | string | null
   after_sales_template_id: number | string | null
   packaging_template_id: number | string | null
   customs_classification_profile_id: number | string | null
@@ -83,7 +84,6 @@ export interface ProductVariantForm {
   price?: string
   price_minor?: number | string
   weight_grams?: number | string
-  shipping_template_ids?: Array<number | string>
   stock?: number | string
   is_default?: boolean
   is_active?: boolean

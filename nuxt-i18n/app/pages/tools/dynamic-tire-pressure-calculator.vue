@@ -10,6 +10,13 @@ import { usePageMessages } from '~/composables/usePageMessages'
 import { useTireGuidePageSearchAndSocialMetadata } from '~/composables/seo/useTireGuidePageSearchAndSocialMetadata'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "dynamic-tire-pressure-calculator",
+    "description": "Explore how load, pressure, speed, and lean change estimated tire contact area and cornering force.",
+    "icon": "lucide:gauge",
+    "size": "standard",
+    "accent": "emerald"
+  },
   path: '/tools/dynamic-tire-pressure-calculator',
   layout: 'products',
   footerLabelKey: 'toolsNavigation.dynamicTirePressureCalculatorLabel',

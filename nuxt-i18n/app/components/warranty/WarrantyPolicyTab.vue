@@ -1,7 +1,7 @@
 <template>
   <section id="warranty" class="support-section">
     <h2 class="support-section__title text-center mb-8 tz-text-primary">
-      {{ t('warrantyPolicy.title') }}
+      {{ t('support.nav.warrantyCoverage') }}
     </h2>
 
     <div class="w-full max-w-none text-left space-y-10">
@@ -100,10 +100,10 @@
                 <a :href="contactEmailHref" class="text-emerald-600 hover:text-emerald-700 transition-colors">{{ contactEmail }}</a>
               </p>
               <p>
-                  <a href="#" @click.prevent="$emit('change-tab', 'submit-warranty')" class="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-700 font-bold transition-colors">
+                  <NuxtLink :to="localePath('/support/warranty/submit-warranty')" class="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-700 font-bold transition-colors">
                  {{ t('warrantyPolicy.sections.contact.submitClaim') }}
                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
-               </a>
+               </NuxtLink>
               </p>
            </div>
          </div>
@@ -115,7 +115,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { watch } from 'vue'
-import { useI18n } from '#imports'
+import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 
 const props = defineProps<{
@@ -123,6 +123,7 @@ const props = defineProps<{
 }>()
 
 const { locale, t } = useI18n()
+const localePath = useLocalePath()
 const { loadPageMessages } = usePageMessages('warrantyPolicy')
 
 await loadPageMessages(locale.value)
@@ -130,10 +131,6 @@ await loadPageMessages(locale.value)
 watch(locale, (nextLocale) => {
   void loadPageMessages(nextLocale)
 })
-
-defineEmits<{
-  (e: 'change-tab', id: string): void
-}>()
 
 const contactEmail = computed(() => props.contactEmail?.trim() || '')
 const contactEmailHref = computed(() => `mailto:${contactEmail.value}`)

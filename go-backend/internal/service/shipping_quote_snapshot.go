@@ -10,7 +10,6 @@ import (
 	"time"
 
 	shippingdomain "commerce-platform/internal/domain/shipping"
-	shippingrating "commerce-platform/internal/domain/shipping/rating"
 	"commerce-platform/internal/repository"
 
 	"github.com/google/uuid"
@@ -91,16 +90,15 @@ func (s *ShippingService) restoreShippingQuote(input ShippingQuoteInput) (*Shipp
 	if !time.Now().UTC().Before(snapshot.ExpiresAt) {
 		return nil, fmt.Errorf("%w: quote %s expired at %s", ErrShippingQuoteExpired, quoteID, snapshot.ExpiresAt.Format(time.RFC3339))
 	}
-	if snapshot.RequestHash != shippingQuoteRequestHash(input) {
-		return nil, fmt.Errorf("%w: quote %s does not match destination, currency, or items", ErrShippingQuoteStale, quoteID)
-	}
-
 	var quote ShippingQuote
 	if err := json.Unmarshal(snapshot.QuoteData, &quote); err != nil {
 		return nil, fmt.Errorf("%w: quote %s snapshot is invalid", ErrShippingRateConfigurationInvalid, quoteID)
 	}
 	if quote.ID != snapshot.ID || quote.RateVersion != snapshot.RateVersion {
 		return nil, fmt.Errorf("%w: quote %s snapshot metadata is inconsistent", ErrShippingRateConfigurationInvalid, quoteID)
+	}
+	if err := alignShippingQuoteItemsAndLegIndexesWithCheckout(&quote, input, snapshot.RequestHash); err != nil {
+		return nil, err
 	}
 	planID := strings.TrimSpace(input.SelectedQuotePlanID)
 	if planID == "" && quote.SelectedPlan != nil {
@@ -118,9 +116,81 @@ func (s *ShippingService) restoreShippingQuote(input ShippingQuoteInput) (*Shipp
 	return nil, fmt.Errorf("%w: plan %s does not belong to quote %s", ErrShippingQuotePlanUnavailable, planID, quoteID)
 }
 
-// validateRestoredShippingQuoteTemplateScopes closes the gap between a
-// persisted quote and a later checkout when a selected template, aggregate,
-// carrier or published country scope is disabled or removed. Prices stay locked.
+// The request hash accepts a reordered cart. Leg indexes in the stored quote
+// refer to the original cart and must follow the items into checkout and orders.
+func alignShippingQuoteItemsAndLegIndexesWithCheckout(quote *ShippingQuote, input ShippingQuoteInput, requestHash string) error {
+	items := input.Items
+	type lineKey struct {
+		productID, variantID  uint
+		quantity, weightGrams int
+		priceMinor            int64
+	}
+	keyFor := func(productID uint, variantID *uint, quantity, weightGrams int, priceMinor int64) lineKey {
+		key := lineKey{productID: productID, quantity: quantity, weightGrams: weightGrams, priceMinor: priceMinor}
+		if variantID != nil {
+			key.variantID = *variantID
+		}
+		return key
+	}
+	if len(quote.Items) != len(items) {
+		return ErrShippingQuoteStale
+	}
+	originalIndexes := make(map[lineKey][]int, len(items))
+	currentIndexes := make(map[lineKey][]int, len(items))
+	for index, item := range quote.Items {
+		key := keyFor(item.ProductID, item.VariantID, item.Quantity, item.WeightGrams, item.UnitPriceMinor)
+		originalIndexes[key] = append(originalIndexes[key], index)
+	}
+	for index, item := range items {
+		key := keyFor(item.ProductID, item.VariantID, item.Quantity, item.WeightGrams, item.UnitPriceMinor)
+		currentIndexes[key] = append(currentIndexes[key], index)
+	}
+	checkoutIndexes := make([]int, len(items))
+	orderedItems := make([]ShippingQuoteItem, len(items))
+	input.Items = make([]ShippingQuoteItemInput, len(items))
+	for key, original := range originalIndexes {
+		current := currentIndexes[key]
+		if len(current) != len(original) {
+			return ErrShippingQuoteStale
+		}
+		// A SKU shares the same base packaging rule. Sorting by total packaging
+		// in the snapshot and by configuration delta in checkout pairs the same
+		// configurations even when the base packaging rule has since changed.
+		if len(original) > 1 {
+			sort.SliceStable(original, func(i, j int) bool {
+				return quote.Items[original[i]].PackagingWeightGrams < quote.Items[original[j]].PackagingWeightGrams
+			})
+			sort.SliceStable(current, func(i, j int) bool {
+				return items[current[i]].PackagingWeightDeltaGrams < items[current[j]].PackagingWeightDeltaGrams
+			})
+		}
+		for i, originalIndex := range original {
+			currentIndex := current[i]
+			checkoutIndexes[originalIndex] = currentIndex
+			input.Items[originalIndex] = items[currentIndex]
+			orderedItems[currentIndex] = quote.Items[originalIndex]
+		}
+	}
+	// Existing snapshots hash equal SKU/quantity/weight/price lines in their
+	// original order. Compare all pricing inputs, including the absolute deltas.
+	if shippingQuoteRequestHash(input) != requestHash {
+		return fmt.Errorf("%w: quote %s does not match destination, currency, or items", ErrShippingQuoteStale, quote.ID)
+	}
+	for _, plan := range quote.Plans {
+		for _, leg := range plan.Legs {
+			for i, original := range leg.ItemIndexes {
+				if original < 0 || original >= len(items) {
+					return ErrShippingRateConfigurationInvalid
+				}
+				leg.ItemIndexes[i] = checkoutIndexes[original]
+			}
+		}
+	}
+	quote.Items = orderedItems
+	return nil
+}
+
+// Recheck template availability and destination coverage while keeping the quoted price.
 func (s *ShippingService) validateRestoredShippingQuoteTemplateScopes(input ShippingQuoteInput, quote *ShippingQuote, selectedPlan ShippingQuotePlan) error {
 	if s == nil || s.shippingRepo == nil || quote == nil {
 		return nil
@@ -142,36 +212,6 @@ func (s *ShippingService) validateRestoredShippingQuoteTemplateScopes(input Ship
 			return fmt.Errorf("%w: shipping template %q does not include country %s", ErrCountryNotSupported, template.Name, input.Country)
 		}
 	}
-	routeGroupIDs := make([]uint, 0, len(templateIDs))
-	for _, template := range templatesByID {
-		if template.RouteGroupID != nil {
-			routeGroupIDs = append(routeGroupIDs, *template.RouteGroupID)
-		}
-	}
-	services, err := s.shippingRepo.FindEnabledCarrierServicesForRouteAggregates(routeGroupIDs)
-	if err != nil {
-		return err
-	}
-	services, _, err = s.projectCarrierServicesFromPublishedCollections(services)
-	if err != nil {
-		return err
-	}
-	for _, leg := range selectedPlan.Legs {
-		template := templatesByID[leg.TemplateID]
-		if template.RouteGroupID == nil {
-			continue
-		}
-		available := false
-		for _, route := range services {
-			if route.ID == leg.CarrierServiceID && route.RouteGroupID != nil && *route.RouteGroupID == *template.RouteGroupID && route.Carrier != nil && route.Carrier.Enabled && shippingrating.MatchesRegion(route.Countries, input.Country) {
-				available = true
-				break
-			}
-		}
-		if !available {
-			return fmt.Errorf("%w: selected route for template %q is no longer available in %s", ErrShippingQuoteStale, template.Name, input.Country)
-		}
-	}
 	return nil
 }
 
@@ -182,11 +222,9 @@ func shippingQuoteRequestHash(input ShippingQuoteInput) string {
 		if item.VariantID != nil {
 			variantID = *item.VariantID
 		}
-		templateIDs := append([]uint(nil), item.ShippingTemplateIDs...)
-		sort.Slice(templateIDs, func(i, j int) bool { return templateIDs[i] < templateIDs[j] })
 		unitPriceMinor := item.UnitPriceMinor
 		items = append(items, shippingQuoteHashItem{
-			ProductID: item.ProductID, VariantID: variantID, TemplateIDs: templateIDs, PackagingWeightDeltaGrams: item.PackagingWeightDeltaGrams,
+			ProductID: item.ProductID, VariantID: variantID, TemplateIDs: []uint{item.ShippingTemplateID}, PackagingWeightDeltaGrams: item.PackagingWeightDeltaGrams,
 			Quantity: item.Quantity, UnitPriceMinor: unitPriceMinor, WeightGrams: item.WeightGrams,
 		})
 	}

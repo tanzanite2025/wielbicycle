@@ -19,7 +19,6 @@ type ProductVariantInput struct {
 	WheelsetVariantSpecification  *product.WheelsetVariantSpecification
 	HubVariantSpecification       *product.HubVariantSpecification
 	ID                            *uint
-	ShippingTemplateIDs           []uint
 	SKU                           string
 	Title                         string
 	OptionValues                  map[string]string
@@ -179,7 +178,6 @@ func (s *ProductService) buildVariantsWithZeroPrice(productSpecificationTemplate
 		variant := product.ProductVariant{
 			ManufacturerProductIdentifier: strings.TrimSpace(input.ManufacturerProductIdentifier),
 			StandardProductIdentifier:     strings.TrimSpace(input.StandardProductIdentifier),
-			ShippingTemplateIDs:           append([]uint(nil), input.ShippingTemplateIDs...),
 			SKU:                           input.SKU,
 			Title:                         strings.TrimSpace(input.Title),
 			OptionValues:                  optionJSON,

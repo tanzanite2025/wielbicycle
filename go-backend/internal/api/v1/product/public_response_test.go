@@ -33,6 +33,7 @@ func TestPublicProductVariantExposesCarbonRimDecalName(t *testing.T) {
 
 func TestPublicProductFromDomainExposesPurchasableSkuFactsWithoutExactInventory(t *testing.T) {
 	item := productdomain.Product{
+		ShippingTemplateID:             pointerTo(uint(7)),
 		ID:                             11,
 		ProductSpecificationTemplateID: pointerTo(uint(3)),
 		SKU:                            "PUBLIC-PRODUCT",
@@ -43,13 +44,13 @@ func TestPublicProductFromDomainExposesPurchasableSkuFactsWithoutExactInventory(
 		ViewCount:                      146,
 		Variants: []productdomain.ProductVariant{
 			{
-				ID:                  12,
-				ProductID:           11,
-				ShippingTemplateIDs: []uint{7},
-				SKU:                 "PUBLIC-PRODUCT-DEFAULT",
-				Stock:               3,
-				Weight:              1400,
-				IsActive:            true,
+				ID:        12,
+				ProductID: 11,
+
+				SKU:      "PUBLIC-PRODUCT-DEFAULT",
+				Stock:    3,
+				Weight:   1400,
+				IsActive: true,
 			},
 		},
 	}
@@ -66,7 +67,7 @@ func TestPublicProductFromDomainExposesPurchasableSkuFactsWithoutExactInventory(
 	}
 	for _, field := range []string{
 		`"product_specification_template_id"`,
-		`"shipping_template_ids"`,
+		`"shipping_template_id"`,
 		`"sale_price_decimal"`,
 		`"sale_price_minor"`,
 		`"product_id"`,

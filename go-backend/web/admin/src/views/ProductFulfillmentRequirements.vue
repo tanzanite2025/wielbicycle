@@ -32,7 +32,7 @@
     <AdminFilterPanel>
       <form class="grid gap-3 md:grid-cols-[minmax(260px,1.5fr)_180px_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.search') }}</span>
           <div class="relative">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
             <Input v-model="filters.search" class="h-9 pl-9" placeholder="商品名称、SKU 或描述" />
@@ -149,7 +149,9 @@ import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableR
 import productApi from '@/api/products'
 import { useAuthStore } from '@/stores/auth'
 import type { ProductRecord } from '@/modules/product/productEditorTypes'
+import { useAdminI18n } from '@/i18n'
 
+const { t } = useAdminI18n()
 const authStore = useAuthStore()
 const loading = ref(false)
 const dialogOpen = ref(false)

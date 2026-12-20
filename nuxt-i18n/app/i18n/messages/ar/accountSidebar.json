@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "اذهب إلى المتجر",
     "refresh": "تحديث",
-    "retry": "أعد المحاولة"
+    "retry": "أعد المحاولة",
+    "chooseAvatar": "تغيير الصورة الرمزية"
   },
   "loginPrompt": {
     "featuresLabel": "ميزات الحساب"
@@ -54,7 +55,11 @@
     "cart": "عربة"
   },
   "tabs": {
-    "ariaLabel": "أقسام الحساب"
+    "ariaLabel": "أقسام الحساب",
+    "cart": "سلة التسوق",
+    "points": "النقاط",
+    "orders": "الطلبات",
+    "wishlist": "قائمة الرغبات"
   },
   "memberTitle": "حسابي",
   "wishlist": {

@@ -147,6 +147,7 @@ const resetExpressCheckoutPaymentState = () => {
 
 watch(
   () => [
+    isConfirming.value,
     props.publishableKey,
     props.amount,
     props.currency,
@@ -154,8 +155,8 @@ watch(
     JSON.stringify(props.shippingRates || []),
   ],
   async () => {
-    if (!hasMounted) return
     await nextTick()
+    if (!hasMounted || isConfirming.value) return
     mountRequestVersion += 1
     destroy()
     await mountExpressCheckoutElement()
@@ -168,6 +169,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  hasMounted = false
   mountRequestVersion += 1
   destroy()
 })

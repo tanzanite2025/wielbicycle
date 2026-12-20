@@ -24,7 +24,6 @@ import {
   MessageSquareText,
   Megaphone,
   Package,
-  Percent,
   Share2,
   ScrollText,
   Settings,
@@ -41,8 +40,6 @@ import {
   Zap,
 } from '@lucide/vue'
 import { LEGACY_PRODUCT_SUPPLIER_COST_VIEW_PERMISSION_CODE } from '@/lib/productSupplierCostLegacyPermissionCodes'
-import type { LogisticsTabDefinition } from '@/lib/logisticsDomainRegistry'
-import { fpxLogisticsTabs, logisticsDomains } from '@/lib/logisticsDomainRegistry'
 
 export interface AdminNavigationItem {
   id: string
@@ -62,14 +59,6 @@ export interface ActiveNavigationEntry {
 }
 
 type PermissionChecker = (permission: string) => boolean
-
-const logisticsTabNavigation = (tabs: readonly LogisticsTabDefinition[], viewPermission: string): AdminNavigationItem[] => tabs.map((tab) => ({
-  id: tab.id,
-  path: tab.path,
-  routeName: tab.routeName,
-  label: tab.label,
-  ...(tab.permission !== viewPermission ? { permission: tab.permission } : {}),
-}))
 
 export const adminNavigationItems: AdminNavigationItem[] = [
   { id: 'dashboard', path: '/', routeName: 'Dashboard', code: 'DASHBOARD', label: '仪表板', icon: LayoutDashboard },
@@ -277,19 +266,6 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     ],
   },
   {
-    id: 'tax-rate-management',
-    code: 'TAX_RATE_MANAGEMENT',
-    label: '税率管理',
-    icon: Percent,
-    permission: 'settings:view',
-    children: [
-      { id: 'tax-rate-source-config', path: '/tax-rates/config', routeName: 'TaxRateManagementConfig', label: '数据源配置' },
-      { id: 'tax-rate-source-snapshot', path: '/tax-rates/snapshot', routeName: 'TaxRateManagementSnapshot', label: '当前快照' },
-      { id: 'tax-rate-region-coverage', path: '/tax-rates/coverage', routeName: 'TaxRateManagementCoverage', label: '地区覆盖核对' },
-      { id: 'tax-rate-checkout-rules', path: '/tax-rates/rules', routeName: 'TaxRateManagementRules', label: '结算规则' },
-    ],
-  },
-  {
     id: 'risk-strategy',
     code: 'RISK_STRATEGY',
     label: '风控策略',
@@ -322,22 +298,13 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     icon: Truck,
     permission: 'shipping:view',
     children: [
-      { id: 'shipping-route-aggregates', path: '/shipping/route-aggregates', routeName: 'ShippingRouteAggregates', label: '聚合线路' },
+      { id: 'shipping-destination-tax-rates', path: '/shipping/tax-rates', routeName: 'ShippingDestinationTaxRates', label: '地区税率' },
       { id: 'shipping-carriers', path: '/shipping/carriers', routeName: 'ShippingCarriers', label: '承运商' },
-      { id: 'shipping-customer-billing-templates', path: '/shipping/customer-billing-templates', routeName: 'ShippingCustomerBillingTemplates', label: '线路计费模板' },
+      { id: 'shipping-customer-billing-templates', path: '/shipping/customer-billing-templates', routeName: 'ShippingCustomerBillingTemplates', label: '运费模板' },
       { id: 'shipping-packaging', path: '/shipping/packaging', routeName: 'ShippingPackaging', label: '包装规则' },
       { id: 'shipping-tracking', path: '/shipping/tracking', routeName: 'ShippingTracking', label: '追踪配置' },
       { id: 'shipping-tracking-shipments', path: '/shipping/trackingshipments', routeName: 'ShippingTrackingShipments', label: '追踪任务' },
     ],
-  },
-  {
-    id: logisticsDomains.fpx.id,
-    code: logisticsDomains.fpx.code,
-    label: logisticsDomains.fpx.label,
-    path: logisticsDomains.fpx.path,
-    icon: Globe2,
-    permission: logisticsDomains.fpx.permission,
-    children: logisticsTabNavigation(fpxLogisticsTabs, logisticsDomains.fpx.permission),
   },
   {
     id: 'access',
@@ -386,7 +353,16 @@ export const adminNavigationItems: AdminNavigationItem[] = [
       { id: 'content-page-feedback', path: '/content/feedback', routeName: 'ContentPageFeedback', label: '页面留言', icon: MessageSquareText, permission: 'content:view' },
       { id: 'content-faqs', path: '/content/faqs', routeName: 'ContentFAQs', label: 'FAQ 内容', permission: 'faq:view' },
       { id: 'content-visual-showcase', path: '/content/visual-showcase', routeName: 'ContentVisualShowcase', label: '首页视觉目录', icon: Images, permission: 'content:view' },
-      { id: 'content-refund-cancellation', path: '/content/refund-cancellation', routeName: 'ContentRefundCancellation', label: '退款取消政策', permission: 'content:view' },
+    ],
+  },
+  {
+    id: 'policies',
+    code: 'POLICIES',
+    label: '政策条款',
+    icon: ScrollText,
+    children: [
+      { id: 'policies-refund-cancellation', path: '/policies/refund-cancellation', routeName: 'PolicyRefundCancellation', label: '退款退货与取消政策', permission: 'content:view' },
+      { id: 'policies-shipping-support', path: '/policies/shipping-support', routeName: 'PolicyShippingSupport', label: '物流与异常处理', permission: 'content:view' },
     ],
   },
   {

@@ -18,7 +18,7 @@
     <AdminFilterPanel class="shrink-0">
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[220px_1fr_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.status') }}</span>
           <select v-model="filters.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="">全部</option>
             <option value="pending">待复核</option>
@@ -107,7 +107,7 @@
           </dl>
 
           <label class="block space-y-1">
-            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION / 处理结果</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.decision') }}</span>
             <select v-model="decision.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm" :disabled="selectedReview.status !== 'pending'">
               <option value="pending">保持待复核</option>
               <option v-if="isLatePaymentReview" value="approved">退款并结案</option>
@@ -119,7 +119,7 @@
             </select>
           </label>
           <label class="block space-y-1">
-            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">OPERATOR NOTES / 操作备注</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('riskStrategyPage.operatorNotes') }}</span>
             <Textarea v-model="decision.notes" rows="5" :disabled="selectedReview.status !== 'pending'" placeholder="记录证据、沟通结论或拒绝原因" />
           </label>
           <Button class="w-full rounded-full font-black uppercase tracking-wider" :disabled="selectedReview.status !== 'pending' || saving" @click="submitDecision">
@@ -150,6 +150,9 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 import { toast } from 'vue-sonner'
 import { CheckCircle2, CreditCard, RefreshCw, Search, AlertTriangle } from '@lucide/vue'
 import AdminFilterPanel from '@/components/admin/AdminFilterPanel.vue'

@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS shipping_legacyprovider_product_catalog_entries;

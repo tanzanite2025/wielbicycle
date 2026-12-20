@@ -70,7 +70,7 @@ func TestPublicWishlistResponseOmitsCommercialFields(t *testing.T) {
 		`"locale"`,
 		`"view_count"`,
 		`"product_specification_template_id"`,
-		`"shipping_template_ids"`,
+		`"shipping_template_id"`,
 		`"media_asset_id"`,
 		`"weight_grams"`,
 	} {

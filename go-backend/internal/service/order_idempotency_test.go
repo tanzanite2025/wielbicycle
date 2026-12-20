@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"commerce-platform/internal/domain/order"
+	productdomain "commerce-platform/internal/domain/product"
 	attributionpkg "commerce-platform/internal/pkg/attribution"
 
 	"github.com/stretchr/testify/require"
@@ -21,7 +22,7 @@ func TestCreateOrderWithIdempotencyReplaysDurableOrder(t *testing.T) {
 	first, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -35,7 +36,7 @@ func TestCreateOrderWithIdempotencyReplaysDurableOrder(t *testing.T) {
 	second, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -68,7 +69,7 @@ func TestCreateOrderWithIdempotencyRejectsDifferentPayloadHash(t *testing.T) {
 	_, err := orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -84,7 +85,7 @@ func TestCreateOrderWithIdempotencyRejectsDifferentPayloadHash(t *testing.T) {
 	_, err = orderService.CreateOrderWithAttributionAndOptions(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]productdomain.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",

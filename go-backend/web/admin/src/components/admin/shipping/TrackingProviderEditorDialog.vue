@@ -69,7 +69,7 @@
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-[14px] font-bold uppercase tracking-wider">启用配置 / ENABLED</span>
+              <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.enabled') }}</span>
               <p class="mt-0.5 text-[14px] text-muted-foreground">停用后不会参与追踪号注册和轨迹同步。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用追踪 Provider" />
@@ -117,7 +117,7 @@
         </section>
 
         <div class="rounded-lg border bg-muted/35 p-3 text-[14px] text-muted-foreground">
-          稳定规则：承运商只维护物流公司资料；聚合线路维护承运商线路身份和覆盖国家；线路计费模板维护客户运费；追踪 Provider 只维护第三方追踪 API 凭证和同步策略。
+          承运商维护物流公司资料；运费模板按国家维护客户运费；追踪 Provider 维护第三方追踪 API 凭证和同步策略。
         </div>
 
         <DialogFooter>
@@ -141,6 +141,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
+import { translateAdmin as t } from '@/i18n'
 
 defineProps({
   open: { type: Boolean, default: false },

@@ -4,6 +4,8 @@
 
 本导航前两节是当前入口；第 6 节以后按日期保留历史批次边界，不能用旧 v11/v12/v13 段落替代当前 v14。`site_content` 是沿用的 HTTP/JSON/收据协议名称，当前覆盖上述业务配置，新增规则不另建恢复生命周期。当前架构回溯与未完成项见[职责回溯第 31 节](../../../docs/design/local-computer-backup-restore-file-responsibility-boundaries-and-remaining-module-delivery-review-2026-10-28.zh-cn.md#31-全链路架构回溯与交付目标校准2026-11-07)。
 
+> **物流配置边界**：物流管理直接维护国家税率、承运商服务和运费模板。运费模板直接选择配送国家。Checkout 报价直接读取模板和税率，不依赖物流网关或发布集合。迁移 529 已物理删除历史专属物流页面、API、配置表、发布集合表、承运服务关联字段和恢复规则。迁移 525 已物理删除税率采集配置和来源快照。
+
 ## 1. 按包范围选择恢复入口
 
 上传后先由 [VerifyUploadedPackage / verifyAndPreview](uploaded_backup_package_authentication_scope_dispatch_and_whole_storefront_isolated_preview.go)认证和分派。`verify` 不是覆盖恢复：整站包演练整库恢复，商品包构造商品隔离候选，普通模块包先校验完整行和文件。之后的准入和动作由各自生命周期决定。
@@ -31,7 +33,7 @@
 | 聊天原库事务恢复 | [保存策略与一次性演练](selected_customer_service_module_snapshot_bound_saved_restore_strategy_and_complete_row_candidate_rehearsal.go)、[四表正式事务](customer_service_module_formal_restore_saved_strategy_atomic_rows_audit_and_recoverable_attachment_installation.go)；`customer_service_module_restore` | 使用 `customer-service-module-interrupted-restore-recovery`，核验同事务收据和附件；共享身份、原事件处理状态及未选业务保持 | 不接收旧逐行候选 journal；不将聊天选择记录或副本直接提升为营业库 |
 | 媒体原库事务恢复 | [媒体正式执行](media_module_formal_restore_atomic_registration_files_audit_and_verified_interruption_recovery.go)、[媒体资格](media_module_standalone_restore_eligibility_completed_uploads_shared_owners_and_cleanup_hazard_inspection.go)；`media_module_restore` | `media-module-interrupted-restore-recovery` 核对原 SQL 收据、原库/结果及新增文件；v2 字节修复未提交时还须核验恢复原字节，再恢复服务 | 仅登记一致可修复文件，不覆盖不同完整行或未登记冲突，不重新生成派生或执行清理；不使用候选切换或通用解除维护 |
 | 客户原库事务恢复 | [客户准入及事务执行](customer_profile_module_formal_restore_atomic_rows_original_credentials_and_recoverable_interruption.go)、[身份和完整账号组契约](customer_profile_module_missing_account_cohort_financial_fact_and_existing_identity_preservation_contract.go)；`customer_profile_module_restore` | 使用 `customer-profile-module-interrupted-restore-recovery`，按原提交收据核验结果；保留当前身份、密码、积分、订阅、订单和聊天 | 不调用注册/奖励服务，不用旧余额覆盖现有账号，不把补缺等同任意客户覆盖 |
-| 配置内容原库事务恢复 | [74 表准入和正常约束 writer](configuration_module_missing_site_content_scope_public_file_prerequisites_and_normal_constraint_writer.go)、[正式事务和审计](configuration_module_missing_site_content_atomic_restore_audit_and_verified_interruption_recovery.go)、[内容/缓存核对及释放](configuration_module_site_content_projection_review_bound_service_release_and_http_routes.go)；`configuration_site_content_restore` | `configuration-site-content-interrupted-restore-recovery` 按原收据核验；已提交仍保持维护，人工核对后走 reviewed-service-release；未提交核验原状态才恢复原服务 | 当前 v14 复用同一 writer、事务、收据和三项 HTTP 动作；原物流/邮件密文用已绑定的原业务密钥验证，支付费率与原保护到期时间保留，详见[范围索引](business-module-export-writable-restore-and-read-only-shared-dependency-scopes.zh-cn.md)及主架构 4.76–4.90 / 手册 4.11–4.25。未开始 v1–v13 预览须重演练，旧已开始收据继续原核验。settings、客户展示、Logo/Favicon 登记和第三方登录连接尚无配置补缺契约；不覆盖已有配置、不安装文件、不联网或重放支付/邮件/物流/奖励/原事件。普通释放和中断核验不能跳过提交后人工核对，核对声明不代表自动清缓存 |
+| 配置内容原库事务恢复 | [71 表准入和正常约束 writer](configuration_module_missing_site_content_scope_public_file_prerequisites_and_normal_constraint_writer.go)、[正式事务和审计](configuration_module_missing_site_content_atomic_restore_audit_and_verified_interruption_recovery.go)、[内容/缓存核对及释放](configuration_module_site_content_projection_review_bound_service_release_and_http_routes.go)；`configuration_site_content_restore` | `configuration-site-content-interrupted-restore-recovery` 按原收据核验；已提交仍保持维护，人工核对后走 reviewed-service-release；未提交核验原状态才恢复原服务 | 当前 v14 复用同一 writer、事务、收据和三项 HTTP 动作；原物流/邮件密文用已绑定的原业务密钥验证，支付费率与原保护到期时间保留，详见[范围索引](business-module-export-writable-restore-and-read-only-shared-dependency-scopes.zh-cn.md)及主架构 4.76–4.90 / 手册 4.11–4.25。未开始 v1–v13 预览须重演练，旧已开始收据继续原核验。settings、客户展示、Logo/Favicon 登记和第三方登录连接尚无配置补缺契约；不覆盖已有配置、不安装文件、不联网或重放支付/邮件/物流/奖励/原事件。普通释放和中断核验不能跳过提交后人工核对，核对声明不代表自动清缓存 |
 
 后五条共用[事务恢复日志、附件和提交核验](business_module_transactional_restore_shared_attachment_journal_atomic_receipt_and_verified_interruption_recovery.go)。每个任务只允许一种事务进度，且不与整站/商品切换日志、`StageDatabase` 或一次性副本身份混用。阶段为 `installing_files` → `committing_rows` → `rows_committed` → `releasing` → `released`。配置日志文件列表必须为空，不能借共用结构安装文件。最终 SQL 收据是判断提交是否发生的依据；本地阶段字段、请求成功日志或客户端超时均不能单独证明提交结果。
 
@@ -96,11 +98,11 @@ flowchart TD
 
 同日配置 v10 增加优惠券原规则/日期/额度及使用记录集合一致性，见主架构 4.85 / 手册 4.20 / 阶段 3.78。原三项动作、任务/日志字段及释放流程保持；未开始 v1–v9 预览须重新演练，旧已开始收据沿原核验路径。配置包仍只补缺失行，coupon_usage、订单、客户/积分和事件不获得新写权限。
 
-同日配置 v11 增加追踪服务商、承运映射与税率采集配置三表，见主架构 4.86 / 手册 4.21 / 阶段 3.79。未开始 v1–v10 预览须重演练，已开始旧日志仍按原收据核验；三项 HTTP 动作、任务/日志、同事务审计及人工核对释放不变。恢复与只读核查不创建默认行、注册物流、轮询或采集；放行后按原开关运行。原事件及待处理任务保持，未新增通用覆盖或组合写入。
+同日配置 v11 历史批次增加追踪服务商与承运映射两表，见主架构 4.86 / 手册 4.21 / 阶段 3.79。当前税率规则由物流管理页独立维护。税率快照和采集配置已通过迁移 525 物理删除。未开始 v1–v10 预览须重演练，已开始旧日志仍按原收据核验；三项 HTTP 动作、任务/日志、同事务审计及人工核对释放不变。现行配置恢复范围不含税率来源采集内容。原事件及待处理任务保持，未新增通用覆盖或组合写入。
 
 迁移 437 修正追踪租约正式结构缺口，见主架构 4.87 / 手册 4.22 / 阶段 3.80。只补 owner/generation/expiry 与索引，保留原租约/业务行；有同步中运单或使用过的代次时 down 拒绝。依赖登记显式接受 437，包目标同迁移版本限制、策略 v11、现有收据/重启/释放流程保持，不增加迁移前后跨版本恢复能力。真实开发库/服务器升级尚未执行。
 
-2026-11-07 配置 v12 增加物流网关凭据恢复范围；当前配置恢复只处理 4PX 账号。历史预览仍按原收据核验。每个非空密文用维护服务绑定的原业务密钥验证可解，不从未绑定进程变量补密钥；不调用 Save/Ping/Sync 或生成物流动作。原三项 HTTP 动作、任务/日志字段、审计、中断与人工核对释放保持；无新增任务生命周期。已有覆盖、图片联动、组合及实机验收保持待办。
+2026-11-07 配置 v12 曾增加 专属物流网关凭据恢复范围。迁移 529 已移除对应表及恢复校验，历史预览仍按原收据核验。已有覆盖、图片联动、组合及实机验收保持待办。
 
 2026-11-07配置v13增加邮件发送方email_provider_configs缺失行，见主架构4.89 / 手册4.24 / 阶段3.82；累计72表可补缺、7表只读兼容。密钥仅从已绑定RecoverySecrets按现行业务优先级取首个非空值，不在失败后试低级密钥或读取未绑定进程变量。原SMTP/密文/启停/默认/测试记录保持，当前默认冲突阻断，不调用SetDefault/Test或发送邮件；原发送历史和待处理事件保持。三项HTTP动作、任务/日志、审计、中断及人工核对释放不变；未开始v1–v12预览须重演练，已开始旧收据仍沿原路径核验，无新迁移或生命周期。已有覆盖、图片联动、组合及发布/实机验收继续待办。
 

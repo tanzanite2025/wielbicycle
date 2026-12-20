@@ -33,10 +33,10 @@ func TestSystemFreeShippingTemplateCountryScopeMigrationContract(t *testing.T) {
 
 	for _, forbidden := range []string{
 		"shipping_carrier_services",
-		"shipping_fpx_channels",
-		"shipping_yanwen_published_channels",
-		"fpx_channel_id",
-		"yanwen_published_channel_id",
+		"shipping_legacycarrier_channels",
+		"shipping_legacyprovider_published_channels",
+		"legacycarrier_channel_id",
+		"legacyprovider_published_channel_id",
 	} {
 		if strings.Contains(up, forbidden) {
 			t.Fatalf("system free-shipping migration must not depend on carrier collection field/table %q", forbidden)

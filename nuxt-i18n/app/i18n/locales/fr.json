@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Aller à la boutique",
       "refresh": "Actualiser",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "chooseAvatar": "Changer l’avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Fonctionnalités du compte"
@@ -55,7 +56,11 @@
       "cart": "Panier"
     },
     "tabs": {
-      "ariaLabel": "Sections du compte"
+      "ariaLabel": "Sections du compte",
+      "cart": "Panier",
+      "points": "Points",
+      "orders": "Commandes",
+      "wishlist": "Liste de souhaits"
     },
     "memberTitle": "Mon compte",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Politique relative aux cookies",
     "privacy": "Politique de confidentialité",
-    "refundCancellation": "Remboursements et annulations",
+    "refundCancellation": "Politique de remboursements, retours et annulations",
     "terms": "Conditions d’utilisation"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Recherches populaires",
     "recommendedProducts": "Produits recommandés",
     "recommendedProductsTitle": "Commencez par les articles populaires",
-    "recommendedCategoriesTitle": "Parcourir par type"
+    "recommendedCategoriesTitle": "Parcourir par type",
+    "loadingUrlCatalog": "Chargement du catalogue d’URL…",
+    "failedToLoadPageSearchData": "Impossible de charger les données de recherche des pages.",
+    "noMatchingPages": "Aucune page correspondante.",
+    "noIndexedPages": "Aucune page n’est encore indexée."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Catégories de la boutique",
@@ -1637,19 +1646,23 @@
       "testReport": "Rapports d’essai",
       "warrantyBadge": "Demander une garantie",
       "shippingOverview": "Options de livraison et suivi",
+      "shippingAndIssues": "Livraison et incidents de livraison",
+      "shippingTabDelivery": "Livraison",
+      "shippingTabIssues": "Problèmes",
       "submitWarranty": "Envoyer une demande de garantie",
       "delivery-issues": "Colis perdu, endommagé ou incomplet",
-      "afterSalesBadge": "Remboursement · retour",
+      "afterSalesBadge": "Remboursement · retour · annulation",
       "accidentalDamage": "Dommages accidentels et remplacement après accident",
       "refundCancellationBadge": "Remboursement · annulation",
       "shippingBadge": "Perdu · endommagé",
       "warrantyCheckBadge": "Vérifier le statut",
       "warrantyPolicy": "Garantie contre les défauts de fabrication",
+      "warrantyCoverage": "Couverture de garantie",
       "afterSales": "Commandes et service après-vente",
       "shipping": "Livraison et expédition",
       "warranty": "Garantie et demandes",
       "warrantyCheck": "Vérifier le statut de garantie",
-      "refundCancellation": "Remboursements et annulations",
+      "refundCancellation": "Remboursements, retours et annulations",
       "returnsAndRefunds": "Retours et remboursements",
       "deliveryDelayTitle": "Livraison retardée ou suivi sans mise à jour",
       "deliveryDelayContact": "Contacter le service client",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Convertisseur de dimensions de pneus",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Accueil",
+      "summary": "Page d’accueil de la boutique"
+    },
+    "company-about": {
+      "title": "À propos de nous",
+      "summary": "Philosophie de l’entreprise et des produits"
+    },
+    "company-about-appearance": {
+      "title": "Apparence et personnalisation des jantes en carbone",
+      "summary": "Revêtements UD, surfaces sans peinture, logos laser, délais personnalisés et résistance thermique de la piste de freinage"
+    },
+    "company-about-factory": {
+      "title": "Usine",
+      "summary": "Usine de jantes en carbone, capacité de production et organisation de l’atelier"
+    },
+    "company-about-hole-patterns": {
+      "title": "Modèles de trous et angles de perçage personnalisés pour les jantes en carbone",
+      "summary": "Géométrie des perçages de jante et personnalisation des trous de rayons"
+    },
+    "company-certificates": {
+      "title": "Certificats",
+      "summary": "Certificats de l’entreprise"
+    }
   },
   "user": {
     "register": "S'inscrire",

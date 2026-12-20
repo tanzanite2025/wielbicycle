@@ -2,7 +2,7 @@
   <div class="url-overview space-y-4">
     <AdminPageHeader
       class="url-overview-header"
-      title="URL 管理 / 概览"
+      :title="t('urlManagementTitles.overview')"
       description="查看当前前台路由及最近检查状态"
     >
       <template #actions>
@@ -41,14 +41,14 @@
     <section class="rounded-2xl border bg-muted/20 p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Sitemap Mapping</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('urlRouteCatalog.overview.sitemapMapping') }}</p>
           <h2 class="mt-1 text-sm font-black">Sitemap 映射</h2>
           <p class="mt-1 text-[14px] text-muted-foreground">
             sitemap.xml 由后台路由台账驱动。同步来源清单时会保留未变化 URL 的检查结果；公开入口指向 {{ sitemapOverview.public_path || '/sitemap.xml' }}。
           </p>
         </div>
         <div class="text-right text-[14px] font-mono text-muted-foreground">
-          <p>VERSION / {{ sitemapOverview.manifest_version || stats.manifest_version || '未同步' }}</p>
+          <p>{{ t('urlRouteCatalog.overview.version') }} · {{ sitemapOverview.manifest_version || stats.manifest_version || '未同步' }}</p>
           <p class="mt-1">台账同步 / {{ formatDate(sitemapOverview.last_synced_at || stats.last_synced_at, '未同步') }}</p>
           <p class="mt-1">最近检测 / {{ formatDate(stats.last_checked_at, '尚无检测') }}</p>
         </div>
@@ -92,6 +92,9 @@ import type { StorefrontRouteCatalogStats, StorefrontSitemapOverview } from '@/m
 import { defaultStorefrontRouteCatalogStats } from '@/modules/url-management/routeCatalogStatsDefaults'
 import { useAuthStore } from '@/stores/auth'
 import { useURLOperationStore } from '@/stores/urlOperation'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const loading = ref(false)
 const sitemapSyncing = ref(false)

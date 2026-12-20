@@ -107,12 +107,12 @@
             @clear-error="emit('clear-error', $event)"
           />
 
-          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="generic-product-sales-variants" tabindex="-1" title="SKU 与库存" description="每个 SKU 分别维护编码、价格、成本、重量、线路计费模板和库存。">
+          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="generic-product-sales-variants" tabindex="-1" title="SKU 与库存" description="每个 SKU 分别维护编码、价格、成本、重量和库存。">
             <div class="min-w-0 rounded-lg border">
               <ProductVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
-                :shipping-templates="shippingTemplates"
+
                 :supplier-cost-visible="supplierCostVisible"
                 :supplier-cost-can-edit="supplierCostCanEdit"
                 :supplier-cost-loading="supplierCostLoading"
@@ -150,6 +150,7 @@
           />
 
           <ProductPublishingSection
+            :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
             id-prefix="generic-product"
             :form="form"

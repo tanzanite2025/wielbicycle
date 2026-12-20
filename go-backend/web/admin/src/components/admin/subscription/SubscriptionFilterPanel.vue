@@ -2,17 +2,17 @@
   <AdminFilterPanel>
     <form class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(240px,1.5fr)_minmax(140px,0.7fr)_auto]" @submit.prevent="emit('apply')">
       <label class="space-y-1 block">
-        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">SEARCH / 搜索</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">{{ t('common.search') }}</span>
         <div class="relative">
           <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
           <Input v-model="filters.search" class="h-9 pl-9" placeholder="搜索 Email" />
         </div>
       </label>
 
-      <AdminFilterSelect v-model="filters.status" label="STATUS / 状态" :options="statusOptions" />
+      <AdminFilterSelect v-model="filters.status" :label="t('common.status')" :options="statusOptions" />
 
       <label class="space-y-1 block">
-        <span class="block text-[14px] font-black uppercase tracking-widest text-transparent select-none">ACTION / 操作</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-transparent select-none">{{ t('common.actions') }}</span>
         <div class="flex items-center gap-2">
           <Button type="submit" class="h-9 rounded-full px-4 font-black text-[14px] uppercase tracking-wider">
             <Search class="size-3.5" />
@@ -35,6 +35,9 @@ import AdminFilterSelect from '@/components/admin/AdminFilterSelect.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { SubscriptionFilters } from '@/modules/subscription/subscriptionTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 interface SubscriptionFilterOption {
   label: string

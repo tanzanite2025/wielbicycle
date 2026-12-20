@@ -19,7 +19,6 @@ import (
 	"gorm.io/gorm/logger"
 
 	shippingdomain "commerce-platform/internal/domain/shipping"
-	"commerce-platform/internal/repository"
 )
 
 func seedStoppedStorefrontDatabaseMarketSettingsAndWeightedProductShippingBeforeSnapshots(t *testing.T, database *sql.DB) {
@@ -36,23 +35,12 @@ UPDATE product_variants SET weight_grams=900 WHERE sku='product-backup-sku';`)
 	require.NoError(t, err)
 	bound, err := gorm.Open(postgres.New(postgres.Config{Conn: database}), &gorm.Config{DisableAutomaticPing: true, Logger: logger.Default.LogMode(logger.Silent)})
 	require.NoError(t, err)
-	template := shippingdomain.ShippingTemplate{Name: "Stopped recovery real shipping template", Type: "weight", Currency: "USD", Enabled: true, DefaultFeeMinor: 9900,
+	template := shippingdomain.ShippingTemplate{Name: "Stopped recovery real shipping template", CountryCodes: `["AQ"]`, Type: "weight", Currency: "USD", Enabled: true, DefaultFeeMinor: 9900,
 		CustomerBillingMode: "actual_weight", CustomerFirstWeightGrams: 500, CustomerAdditionalWeightGrams: 500, CustomerEtaMinDays: 3, CustomerEtaMaxDays: 7,
 		Rules: []shippingdomain.ShippingRule{{Region: "AQ", MinValue: 0, MaxValue: 2, FeeMinor: 500, Currency: "USD"}},
 	}
 	require.NoError(t, bound.Create(&template).Error)
-	carrier := shippingdomain.Carrier{Name: "Recovery fixture carrier", Code: "RECOVERY_SQL", Enabled: true}
-	require.NoError(t, bound.Create(&carrier).Error)
-	carrierService := shippingdomain.CarrierService{CarrierID: carrier.ID, ServiceCode: "RECOVERY-SQL", ServiceName: "Recovery SQL published route", Countries: `["AQ"]`, Currency: "USD", Enabled: true}
-	require.NoError(t, bound.Create(&carrierService).Error)
-	routeGroup := shippingdomain.ShippingRouteGroup{Name: "Recovery SQL published route", Enabled: true}
-	shippingRepository := repository.NewShippingRepository(bound)
-	require.NoError(t, shippingRepository.CreateShippingRouteGroup(&routeGroup, []uint{carrierService.ID}))
-	template.RouteGroupID = &routeGroup.ID
-	require.NoError(t, shippingRepository.UpdateTemplateWithRules(&template, template.Rules))
-	var productID, variantID uint
-	require.NoError(t, database.QueryRowContext(context.Background(), `SELECT product_id,id FROM product_variants WHERE sku='product-backup-sku'`).Scan(&productID, &variantID))
-	require.NoError(t, repository.NewProductRepository(bound).ReplaceSkuShippingTemplateBindings(productID, variantID, []uint{template.ID}))
+	require.NoError(t, bound.Exec("UPDATE products SET shipping_template_id = ? WHERE id = (SELECT product_id FROM product_variants WHERE sku = ?)", template.ID, "product-backup-sku").Error)
 }
 
 // Exercise newly composed dependencies before the longer backup/switch drill,

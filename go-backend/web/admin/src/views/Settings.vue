@@ -42,7 +42,7 @@
         :refund-cancellation-policy-fallback="refundCancellationPolicyFallback"
         :loading-refund-cancellation-policy="loadingRefundCancellationPolicy"
         :saving-refund-cancellation-policy="savingRefundCancellationPolicy"
-        :uploading-refund-cancellation-section="uploadingRefundCancellationSection"
+        :uploading-refund-cancellation-policy="uploadingRefundCancellationPolicy"
         :can-edit="canEditActiveTab"
         @open-agent-dialog="openPublicChatAgentDialog"
         @edit-agent="editPublicChatAgent"
@@ -57,7 +57,7 @@
         @clear-site-favicon="clearSiteFavicon"
         @refund-cancellation-locale-change="changeRefundCancellationPolicyLocale"
         @save-refund-cancellation-policy="saveRefundCancellationPolicy"
-        @upload-refund-cancellation-image="uploadRefundCancellationImage"
+        @refund-cancellation-uploading-change="uploadingRefundCancellationPolicy = $event"
       />
     </div>
 
@@ -104,8 +104,7 @@ import type {
   RefundCancellationPolicySection,
 } from '@/api/refundCancellationPolicy'
 import mediaApi from '@/api/media'
-import { assetAccessURL } from '@/lib/mediaPresentation'
-import { formatBytes, UPLOAD_SPECS, validateUploadFile } from '@/lib/uploadSpecs'
+import { validateUploadFile } from '@/lib/uploadSpecs'
 import { useAuthStore } from '@/stores/auth'
 import axios from '@/utils/axios'
 import type { ApiManagementSettings } from '@/modules/settings/types'
@@ -125,7 +124,7 @@ const activeTab = useRouteTab({
     api: 'SettingsApi',
     commercial_crawler: 'SettingsCommercialCrawler',
     public_chat: 'SupportPublicChat',
-    refund_cancellation: 'ContentRefundCancellation',
+    refund_cancellation: 'PolicyRefundCancellation',
   },
 })
 
@@ -144,7 +143,7 @@ interface SettingsGroupDefinition {
 
 const pageTitle = computed(() => {
   if (activeTab.value === 'public_chat') return t('settings.publicChatTitle')
-  if (activeTab.value === 'refund_cancellation') return t('nav.content-refund-cancellation')
+  if (activeTab.value === 'refund_cancellation') return t('nav.policies-refund-cancellation')
   return t('settings.systemTitle')
 })
 const pageDescription = computed(() => {
@@ -199,11 +198,11 @@ const refundCancellationPolicyLocale = ref('en')
 const refundCancellationPolicyFallback = ref(false)
 const loadingRefundCancellationPolicy = ref(false)
 const savingRefundCancellationPolicy = ref(false)
-const uploadingRefundCancellationSection = ref<number | null>(null)
+const uploadingRefundCancellationPolicy = ref(false)
 const refundCancellationPolicyOperationInProgress = computed(() => (
   loadingRefundCancellationPolicy.value
   || savingRefundCancellationPolicy.value
-  || uploadingRefundCancellationSection.value !== null
+  || uploadingRefundCancellationPolicy.value
 ))
 
 const loadingPublicChatAgents = ref(false)
@@ -405,26 +404,77 @@ const fetchCommercialCrawlerProtection = async () => {
   }
 }
 
-const normalizePolicySection = (section: Partial<RefundCancellationPolicySection>, index: number): RefundCancellationPolicyEditorSection => ({
-  id: String(section?.id || `section-${index + 1}`).trim(),
-  title: String(section?.title || '').trim(),
-  body: String(section?.body || '').trim(),
-  bullets: Array.isArray(section?.bullets) ? section.bullets.map((item) => String(item || '').trim()).filter(Boolean) : [],
-  bulletsText: Array.isArray(section?.bullets) ? section.bullets.map((item) => String(item || '').trim()).filter(Boolean).join('\n') : '',
-  image: {
-    url: String(section?.image?.url || '').trim(),
-    alt: String(section?.image?.alt || '').trim(),
-    caption: String(section?.image?.caption || '').trim(),
-  },
-})
+const escapePolicyHTML = (value: string): string => value
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;')
+
+const legacyPolicyTextToHTML = (value: string): string => {
+  const text = value.trim()
+  if (!text || /<\/?[a-z][^>]*>/i.test(text)) return text
+  return text.split(/\r?\n+/).map(line => line.trim()).filter(Boolean).map(line => `<p>${escapePolicyHTML(line)}</p>`).join('')
+}
+
+const hasRichTextContent = (value: string): boolean => {
+  const text = value
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/\u00a0/g, ' ')
+    .trim()
+  return Boolean(text || /<(?:img|hr)\b/i.test(value))
+}
+
+const normalizePolicySection = (section: Partial<RefundCancellationPolicySection>, index: number): RefundCancellationPolicyEditorSection => {
+  const legacyParts = [
+    ...((section.bullets || []).map(item => `<li>${escapePolicyHTML(String(item || '').trim())}</li>`)),
+  ]
+  const legacyBody = legacyPolicyTextToHTML(String(section.body || ''))
+  const legacyImage = section.image?.url
+    ? `<figure><img src="${escapePolicyHTML(section.image.url)}" alt="" loading="lazy">${section.image.caption ? `<figcaption>${escapePolicyHTML(section.image.caption)}</figcaption>` : ''}</figure>`
+    : ''
+  const body = [legacyBody, legacyParts.length ? `<ul>${legacyParts.join('')}</ul>` : '', legacyImage].filter(Boolean).join('')
+  return {
+    id: String(section?.id || `section-${index + 1}`).trim(),
+    title: String(section?.title || '').trim(),
+    body,
+  }
+}
+
+const defaultRefundCancellationSectionIds = new Set([
+  'eligibility',
+  'condition',
+  'special-orders',
+  'high-value-signature',
+  'process',
+  'refund-timing',
+  'shipping-costs',
+  'restocking-fee',
+  'other-costs',
+  'exchanges',
+])
+
+const combineDefaultPolicySections = (sections: RefundCancellationPolicyEditorSection[]): RefundCancellationPolicyEditorSection[] => {
+  if (sections.length < 2 || sections.some(section => !defaultRefundCancellationSectionIds.has(section.id))) {
+    return sections
+  }
+
+  const body = sections.map((section, index) => {
+    if (index === 0) return section.body
+    return `<h2>${escapePolicyHTML(section.title)}</h2>${section.body}`
+  }).join('')
+
+  return [{ id: 'policy-content', title: sections[0].title, body }]
+}
 
 const applyRefundCancellationPolicy = (policy: Partial<RefundCancellationPolicy> = {}) => {
   Object.assign(refundCancellationPolicy, {
     title: String(policy.title || '').trim(),
-    intro: String(policy.intro || '').trim(),
-    sections: Array.isArray(policy.sections)
+    intro: legacyPolicyTextToHTML(String(policy.intro || '')),
+    sections: combineDefaultPolicySections(Array.isArray(policy.sections)
       ? policy.sections.map((section, index) => normalizePolicySection(section, index))
-      : [],
+      : []),
     contact_label: String(policy.contact_label || '').trim(),
     contact_url: String(policy.contact_url || '/company/contact').trim(),
     updated_at: String(policy.updated_at || '').trim(),
@@ -452,22 +502,12 @@ const fetchRefundCancellationPolicy = async (requestedLocale = refundCancellatio
 
 const normalizePolicyForSave = (): RefundCancellationPolicy => ({
   title: refundCancellationPolicy.title.trim(),
-  intro: refundCancellationPolicy.intro.trim(),
+  intro: hasRichTextContent(refundCancellationPolicy.intro) ? refundCancellationPolicy.intro.trim() : '',
   sections: refundCancellationPolicy.sections.map((section, index) => ({
     id: section.id.trim() || `section-${index + 1}`,
     title: section.title.trim(),
-    body: section.body.trim(),
-    bullets: String(section.bulletsText || '')
-      .split(/\r?\n/)
-      .map((item) => item.trim())
-      .filter(Boolean),
-    image: section.image.url.trim()
-      ? {
-          url: section.image.url.trim(),
-          alt: section.image.alt.trim(),
-          caption: section.image.caption.trim(),
-        }
-      : undefined,
+    body: hasRichTextContent(section.body) ? section.body.trim() : '',
+    bullets: [],
   })),
   contact_label: refundCancellationPolicy.contact_label.trim(),
   contact_url: refundCancellationPolicy.contact_url.trim(),
@@ -502,10 +542,6 @@ const getRefundCancellationPolicySaveErrorMessage = (error: unknown): string => 
         return t('refundCancellationPolicy.errors.sectionTitleRequired', { sectionId })
       case 'must contain text, bullets, or an image':
         return t('refundCancellationPolicy.errors.sectionContentRequired', { sectionId })
-      case 'image: image URL must be an absolute HTTP(S) URL or a first-party relative path':
-        return t('refundCancellationPolicy.errors.invalidImageUrl', { sectionId })
-      case 'image: image URL must not contain credentials':
-        return t('refundCancellationPolicy.errors.imageUrlCredentials', { sectionId })
     }
   }
   return t('refundCancellationPolicy.errors.saveFailed')
@@ -531,81 +567,6 @@ const changeRefundCancellationPolicyLocale = async (locale: string) => {
   const nextLocale = locale.trim()
   if (!nextLocale || nextLocale === refundCancellationPolicyLocale.value) return
   await fetchRefundCancellationPolicy(nextLocale)
-}
-
-const refundCancellationImageValidationMessages = {
-  format: 'refundCancellationPolicy.errors.imageFormat',
-  fileSize: 'refundCancellationPolicy.errors.imageFileSize',
-  imageRead: 'refundCancellationPolicy.errors.imageRead',
-  maximumDimensions: 'refundCancellationPolicy.errors.imageDimensions',
-} as const
-
-const refundCancellationImageUploadErrorMessages = {
-  invalid_type: 'refundCancellationPolicy.errors.imageFormat',
-  invalid_dimensions: 'refundCancellationPolicy.errors.imageDimensions',
-  file_too_large: 'refundCancellationPolicy.errors.imageFileSize',
-  request_too_large: 'refundCancellationPolicy.errors.imageFileSize',
-  metadata_too_long: 'refundCancellationPolicy.errors.imageAltTooLong',
-} as const
-
-const uploadRefundCancellationImage = async ({ index, file }: { index: number; file: File }) => {
-  if (!hasPermission('content:edit') || refundCancellationPolicyOperationInProgress.value) return
-  const section = refundCancellationPolicy.sections[index]
-  if (!file || !section) return
-
-  const policyImageSpec = UPLOAD_SPECS.refund_cancellation_image
-  const imageLimits = {
-    longEdge: policyImageSpec.recommendedLongEdge ?? '-',
-    maxWidth: policyImageSpec.maxWidth ?? '-',
-    maxHeight: policyImageSpec.maxHeight ?? '-',
-    maxPixels: policyImageSpec.maxPixels?.toLocaleString(adminLocale.value) ?? '-',
-    maxFileSize: formatBytes(policyImageSpec.maxFileSizeBytes),
-  }
-  const defaultAlt = refundCancellationPolicyLocale.value === 'zh_cn'
-    ? '退款取消政策说明图片'
-    : 'Refund cancellation policy image'
-  uploadingRefundCancellationSection.value = index
-  try {
-    const validation = await validateUploadFile(file, 'refund_cancellation_image')
-    if (!validation.ok) {
-      const code = validation.errorCode
-      const message = code && code !== 'exactDimensions'
-        ? refundCancellationImageValidationMessages[code]
-        : 'refundCancellationPolicy.errors.invalidImage'
-      toast.error(t(message, imageLimits))
-      return
-    }
-    if (validation.warning) toast.warning(t('refundCancellationPolicy.smallImageWarning', imageLimits))
-
-    const formData = new FormData()
-    formData.append('file', file)
-    formData.append('media_type', 'image')
-    formData.append('image_purpose', 'refund_cancellation_image')
-    formData.append('alt', section.image.alt || section.title || defaultAlt)
-    const asset = await refundCancellationPolicyApi.uploadImage(formData)
-    const imageURL = String(assetAccessURL(asset) || asset?.url || '').trim()
-    if (!imageURL) {
-      toast.error(t('refundCancellationPolicy.errors.missingImageUrl'))
-      return
-    }
-    section.image.url = imageURL
-    if (!section.image.alt && asset.alt) {
-      section.image.alt = String(asset.alt)
-    }
-    toast.success(t('refundCancellationPolicy.imageUploaded'))
-  } catch (error) {
-    console.error('Failed to upload refund cancellation image:', error)
-    const response = isAxiosError<{ code?: keyof typeof refundCancellationImageUploadErrorMessages }>(error)
-      ? error.response
-      : undefined
-    const code = response?.data?.code
-    const message = code && Object.prototype.hasOwnProperty.call(refundCancellationImageUploadErrorMessages, code)
-      ? refundCancellationImageUploadErrorMessages[code]
-      : 'refundCancellationPolicy.errors.uploadFailed'
-    toast.error(t(response?.status === 403 ? 'refundCancellationPolicy.errors.forbidden' : message, imageLimits))
-  } finally {
-    uploadingRefundCancellationSection.value = null
-  }
 }
 
 const fetchPublicChatAgentCandidates = async () => {

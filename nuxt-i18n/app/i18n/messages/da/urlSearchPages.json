@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Hjem",
+    "summary": "Butikkens startside"
+  },
+  "company-about": {
+    "title": "Om os",
+    "summary": "Virksomheds- og produktfilosofi"
+  },
+  "company-about-appearance": {
+    "title": "Carbonfælgens udseende og tilpasning",
+    "summary": "UD-belægninger, lakeringsfri overflader, laserlogoer, tilpassede leveringstider og varmebestandighed i bremsesporet"
+  },
+  "company-about-factory": {
+    "title": "Fabrik",
+    "summary": "Carbonfælgsfabrik, produktionskapacitet og arbejdsgang i værkstedet"
+  },
+  "company-about-hole-patterns": {
+    "title": "Brugerdefinerede carbonfælghulmønstre og borevinkler",
+    "summary": "Borelayouts i fælgen og tilpasning af egerhuller"
+  },
+  "company-certificates": {
+    "title": "Certifikater",
+    "summary": "Virksomhedens certifikater"
+  }
+}

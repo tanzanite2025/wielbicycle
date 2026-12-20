@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "ホーム",
+    "summary": "ストアフロントのホームページ"
+  },
+  "company-about": {
+    "title": "私たちについて",
+    "summary": "会社と製品の理念"
+  },
+  "company-about-appearance": {
+    "title": "カーボンリムの外観とカスタマイズ",
+    "summary": "UD コーティング、無塗装表面、レーザーロゴ、カスタム納期、ブレーキ面の耐熱性"
+  },
+  "company-about-factory": {
+    "title": "工場",
+    "summary": "カーボンリム工場、生産規模、作業工程"
+  },
+  "company-about-hole-patterns": {
+    "title": "カスタムカーボンリム穴パターンと穴あけ角度",
+    "summary": "リムの穴あけレイアウトとスポーク穴のカスタマイズ"
+  },
+  "company-certificates": {
+    "title": "認証・証明書",
+    "summary": "会社の証明書"
+  }
+}

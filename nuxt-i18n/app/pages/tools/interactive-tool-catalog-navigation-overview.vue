@@ -23,6 +23,14 @@ import GuideCategoryChildRouteNavigationCards from '~/components/GuideCategoryCh
 import InteractiveToolPageHeader from '~/components/InteractiveToolPageHeader.vue'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "interactive-tool-catalog",
+    "description": "Browse the complete catalog of interactive tools for bicycle component selection.",
+    "icon": "lucide:wrench",
+    "size": "wide",
+    "accent": "emerald",
+    "discoverChildPages": false
+  },
   path: '/tools',
   layout: 'products',
   breadcrumbLabelKey: 'toolsNavigation.label',

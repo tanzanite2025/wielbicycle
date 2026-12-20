@@ -2,7 +2,7 @@
   <div class="space-y-3">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <label class="w-48 space-y-1 block">
-        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">STATUS / 状态</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">{{ t('common.status') }}</span>
         <Select v-model="filters.status" @update:model-value="emit('filter-change')">
           <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
           <SelectContent>
@@ -109,6 +109,9 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 interface CouponRecord {
   id: string | number

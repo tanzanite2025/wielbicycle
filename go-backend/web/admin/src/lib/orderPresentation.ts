@@ -80,13 +80,13 @@ export const trackingRegistrationStatusName = (status?: string | null): string =
   failed: '登记失败'
 })[status || ''] || '未建立'
 
-export const formatDate = (dateString?: string | number | Date | null): string => dateString ? new Date(dateString).toLocaleString('zh-CN') : '-'
-export const formatMoney = (amount?: number | string | null, currency?: string | null): string => {
+export const formatDate = (dateString?: string | number | Date | null, locale = 'zh-CN'): string => dateString ? new Date(dateString).toLocaleString(locale) : '-'
+export const formatMoney = (amount?: number | string | null, currency?: string | null, locale = 'zh-CN'): string => {
   const value = Number(amount || 0)
   const normalizedCurrency = String(currency || '').trim().toUpperCase()
   if (!normalizedCurrency) return value.toFixed(2)
   try {
-    return new Intl.NumberFormat('zh-CN', { style: 'currency', currency: normalizedCurrency }).format(value)
+    return new Intl.NumberFormat(locale, { style: 'currency', currency: normalizedCurrency }).format(value)
   } catch {
     return `${normalizedCurrency} ${value.toFixed(2)}`
   }

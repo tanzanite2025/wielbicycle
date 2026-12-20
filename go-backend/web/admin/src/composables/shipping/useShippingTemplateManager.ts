@@ -97,8 +97,8 @@ export const useShippingTemplateManager = (options: Record<string, any> = {}) =>
       template_kind: String(template.template_kind || (template.type === 'free_shipping' ? 'system_free_shipping' : 'carrier')).trim().toLowerCase() || 'carrier',
       is_system_managed: template.is_system_managed === true,
       free_shipping_countries: normalizeFreeShippingCountries(template.free_shipping_countries),
+      country_codes: normalizeFreeShippingCountries(template.country_codes),
       currency: normalizeCurrencyCode(template.currency) || 'USD',
-      route_group_id: template.route_group_id ?? null,
       customer_billing_mode: String(template.customer_billing_mode || 'actual_weight'),
       customer_first_weight_grams: Number(template.customer_first_weight_grams || 0),
       customer_additional_weight_grams: Number(template.customer_additional_weight_grams || 0),
@@ -151,7 +151,11 @@ export const useShippingTemplateManager = (options: Record<string, any> = {}) =>
   const validateTemplate = () => {
     clearErrors(templateErrors)
     const isSystemFreeShippingTemplate = templateForm.template_kind === 'system_free_shipping' || templateForm.type === 'free_shipping'
-    if (!isSystemFreeShippingTemplate && !Number(templateForm.route_group_id)) templateErrors.route_group_id = '请选择聚合线路'
+    if (!isSystemFreeShippingTemplate) {
+      templateForm.country_codes = normalizeFreeShippingCountries(templateForm.country_codes)
+      const selectedCountries = JSON.parse(templateForm.country_codes) as string[]
+      if (!selectedCountries.length) templateErrors.country_codes = '请至少选择一个配送国家'
+    }
     if (!templateForm.name?.trim()) templateErrors.name = '请输入模板名称'
     if (!isSystemFreeShippingTemplate && !['weight', 'quantity', 'price'].includes(templateForm.type)) templateErrors.type = '请选择计费类型'
     if (!normalizeCurrencyCode(templateForm.currency)) templateErrors.currency = '请输入运费录入币种'
@@ -187,7 +191,6 @@ export const useShippingTemplateManager = (options: Record<string, any> = {}) =>
         type: templateForm.type,
         template_kind: templateForm.template_kind === 'system_free_shipping' || templateForm.type === 'free_shipping' ? 'system_free_shipping' : 'carrier',
         currency: normalizedTemplateCurrency(),
-        route_group_id: templateForm.route_group_id ? Number(templateForm.route_group_id) : null,
         customer_billing_mode: String(templateForm.customer_billing_mode || 'actual_weight'),
         customer_first_weight_grams: Number(templateForm.customer_first_weight_grams || 0),
         customer_additional_weight_grams: Number(templateForm.customer_additional_weight_grams || 0),
@@ -202,6 +205,7 @@ export const useShippingTemplateManager = (options: Record<string, any> = {}) =>
         free_threshold_minor: Number(templateForm.free_threshold_minor || 0),
         default_fee_minor: Number(templateForm.default_fee_minor || 0),
         free_shipping_countries: normalizeFreeShippingCountries(templateForm.free_shipping_countries),
+        country_codes: normalizeFreeShippingCountries(templateForm.country_codes),
         display_price_snapshots: normalizeDisplayPriceSnapshotMap(templateForm.display_price_snapshots, TEMPLATE_DISPLAY_PRICE_FIELDS),
         description: templateForm.description || '',
         enabled: Boolean(templateForm.enabled),
@@ -211,10 +215,10 @@ export const useShippingTemplateManager = (options: Record<string, any> = {}) =>
 
       if (templateDialogMode.value === 'create') {
         await shippingApi.createTemplate(payload)
-        toast.success('线路计费模板已创建')
+        toast.success('运费模板已创建')
       } else {
         await shippingApi.updateTemplate(templateForm.id, payload)
-        toast.success('线路计费模板已更新')
+        toast.success('运费模板已更新')
       }
 
       templateDialogOpen.value = false

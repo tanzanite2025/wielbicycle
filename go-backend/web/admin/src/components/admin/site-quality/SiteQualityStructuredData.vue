@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
       <div>
         <h2 class="text-sm font-black">Schema 检查</h2>
-        <p class="mt-1 text-[14px] text-muted-foreground">只检查 JSON-LD / microdata / RDFa</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">{{ t('siteQualityStructuredData.scopeDescription') }}</p>
       </div>
       <div class="flex items-center gap-2">
         <select
@@ -107,6 +107,7 @@ import type {
   SiteQualityFindingStateFilter,
   SiteQualityStrategy,
 } from '@/api/preflight'
+import { translateAdmin as t } from '@/i18n'
 
 const props = defineProps<{
   loading: boolean

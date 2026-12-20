@@ -33,7 +33,7 @@
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-[14px] font-bold uppercase tracking-wider">启用承运商 / ENABLED</span>
+              <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.enabled') }}</span>
               <p class="mt-0.5 text-[14px] text-muted-foreground">停用后前台和后台默认不再作为可选物流公司展示。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用承运商" />
@@ -80,6 +80,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
+import { translateAdmin as t } from '@/i18n'
 import type {
   ShippingCarrierForm,
   ShippingDialogMode,

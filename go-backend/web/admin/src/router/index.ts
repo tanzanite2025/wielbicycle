@@ -9,8 +9,6 @@ import type {
 } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { LEGACY_PRODUCT_SUPPLIER_COST_VIEW_PERMISSION_CODE } from '@/lib/productSupplierCostLegacyPermissionCodes'
-import type { LogisticsTabDefinition } from '@/lib/logisticsDomainRegistry'
-import { fpxLogisticsTabs } from '@/lib/logisticsDomainRegistry'
 
 const firstQueryValue = (value: LocationQueryValue | LocationQueryValue[]): LocationQueryValue => Array.isArray(value) ? value[0] : value
 
@@ -23,27 +21,6 @@ const domainRedirect = (defaultRouteName: string, tabRoutes: Record<string, stri
   name: tabRoutes[String(firstQueryValue(to.query.tab) || '')] || defaultRouteName,
   query: stripLegacyTabQuery(to.query),
 })
-
-const logisticsTabRoutes = (
-  tabs: readonly LogisticsTabDefinition[],
-  component: RouteRecordRaw['component'],
-): RouteRecordRaw[] => {
-  const domainPath = tabs[0]?.path.replace(/\/[^/]+$/, '')
-  return tabs.map((tab, index) => ({
-    // These records are spread into the MainLayout children, so keep the full
-    // relative path instead of reducing it to a root-level `overview` route.
-    path: tab.path.replace(/^\//, ''),
-    ...(index === 0 && domainPath ? { alias: domainPath.replace(/^\//, '') } : {}),
-    name: tab.routeName,
-    component,
-    meta: { title: tab.title, permission: tab.permission },
-  }))
-}
-
-const fpxLogisticsRoutes = logisticsTabRoutes(
-  fpxLogisticsTabs,
-  () => import('@/views/logistics/FPXLogisticsHub.vue'),
-)
 
 const marketingRedirect = (to: RouteLocationNormalized): RouteLocationRaw => {
   const tab = String(firstQueryValue(to.query.tab) || '')
@@ -397,30 +374,6 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '汇率 API', permission: 'settings:view' }
       },
       {
-        path: 'tax-rates/config',
-        name: 'TaxRateManagementConfig',
-        component: () => import('@/views/TaxRateManagement.vue'),
-        meta: { title: '税率数据源配置', permission: 'settings:view' }
-      },
-      {
-        path: 'tax-rates/snapshot',
-        name: 'TaxRateManagementSnapshot',
-        component: () => import('@/views/TaxRateManagement.vue'),
-        meta: { title: '税率快照', permission: 'settings:view' }
-      },
-      {
-        path: 'tax-rates/coverage',
-        name: 'TaxRateManagementCoverage',
-        component: () => import('@/views/TaxRateManagement.vue'),
-        meta: { title: '税率地区覆盖核对', permission: 'settings:view' }
-      },
-      {
-        path: 'tax-rates/rules',
-        name: 'TaxRateManagementRules',
-        component: () => import('@/views/TaxRateManagement.vue'),
-        meta: { title: '结算税率规则', permission: 'settings:view' }
-      },
-      {
         path: 'payment-risk/overview',
         name: 'RiskStrategyOverview',
         component: () => import('@/views/RiskStrategy.vue'),
@@ -479,9 +432,9 @@ const routes: RouteRecordRaw[] = [
       },
       {
         path: 'shipping',
-        redirect: domainRedirect('ShippingRouteAggregates', {
-          overview: 'ShippingRouteAggregates',
-          routeAggregates: 'ShippingRouteAggregates',
+        redirect: domainRedirect('ShippingCustomerBillingTemplates', {
+          overview: 'ShippingCustomerBillingTemplates',
+          taxRates: 'ShippingDestinationTaxRates',
           templates: 'ShippingCustomerBillingTemplates',
           carriers: 'ShippingCarriers',
           packaging: 'ShippingPackaging',
@@ -491,22 +444,22 @@ const routes: RouteRecordRaw[] = [
         meta: { permission: 'shipping:view' }
       },
       {
-        path: 'shipping/route-aggregates',
-        name: 'ShippingRouteAggregates',
-        component: () => import('@/views/Shipping.vue'),
-        meta: { title: '聚合线路', permission: 'shipping:view' }
-      },
-      {
         path: 'shipping/carriers',
         name: 'ShippingCarriers',
         component: () => import('@/views/Shipping.vue'),
         meta: { title: '承运商', permission: 'shipping:view' }
       },
       {
+        path: 'shipping/tax-rates',
+        name: 'ShippingDestinationTaxRates',
+        component: () => import('@/views/Shipping.vue'),
+        meta: { title: '地区税率', permission: 'shipping:view' }
+      },
+      {
         path: 'shipping/customer-billing-templates',
         name: 'ShippingCustomerBillingTemplates',
         component: () => import('@/views/Shipping.vue'),
-        meta: { title: '线路计费模板', permission: 'shipping:view' }
+        meta: { title: '运费模板', permission: 'shipping:view' }
       },
       {
         path: 'shipping/packaging',
@@ -526,7 +479,6 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/Shipping.vue'),
         meta: { title: '追踪任务', permission: 'shipping:view' }
       },
-      ...fpxLogisticsRoutes,
       {
         path: 'access/admin-users',
         name: 'AccessAdminUsers',
@@ -645,10 +597,16 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '首页视觉目录', permission: 'content:view' }
       },
       {
-        path: 'content/refund-cancellation',
-        name: 'ContentRefundCancellation',
+        path: 'policies/refund-cancellation',
+        name: 'PolicyRefundCancellation',
         component: () => import('@/views/Settings.vue'),
-        meta: { title: '退款取消政策', permission: 'content:view' }
+        meta: { title: '退款退货与取消政策', permission: 'content:view' }
+      },
+      {
+        path: 'policies/shipping-support',
+        name: 'PolicyShippingSupport',
+        component: () => import('@/views/ShippingSupportContent.vue'),
+        meta: { title: '物流与异常处理', permission: 'content:view' }
       },
       {
         path: 'partnership/inquiries',

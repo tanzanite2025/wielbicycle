@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Vai al negozio",
       "refresh": "Aggiorna",
-      "retry": "Riprova"
+      "retry": "Riprova",
+      "chooseAvatar": "Cambia avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Funzionalità dell’account"
@@ -55,7 +56,11 @@
       "cart": "Carrello"
     },
     "tabs": {
-      "ariaLabel": "Sezioni del conto"
+      "ariaLabel": "Sezioni del conto",
+      "cart": "Carrello",
+      "points": "Punti",
+      "orders": "Ordini",
+      "wishlist": "Lista dei desideri"
     },
     "memberTitle": "Il mio conto",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Informativa sui cookie",
     "privacy": "Informativa sulla privacy",
-    "refundCancellation": "Rimborsi e cancellazioni",
+    "refundCancellation": "Informativa su rimborsi, resi e cancellazioni",
     "terms": "Condizioni di servizio"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Ricerche popolari",
     "recommendedProducts": "Prodotti consigliati",
     "recommendedProductsTitle": "Inizia dai prodotti più popolari",
-    "recommendedCategoriesTitle": "Sfoglia per tipologia"
+    "recommendedCategoriesTitle": "Sfoglia per tipologia",
+    "loadingUrlCatalog": "Caricamento del catalogo degli URL…",
+    "failedToLoadPageSearchData": "Impossibile caricare i dati di ricerca delle pagine.",
+    "noMatchingPages": "Nessuna pagina corrispondente.",
+    "noIndexedPages": "Non è ancora stata indicizzata alcuna pagina."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Categorie del negozio",
@@ -1637,19 +1646,23 @@
       "testReport": "Rapporti di prova",
       "warrantyBadge": "Richiedi garanzia",
       "shippingOverview": "Opzioni di consegna e tracciamento",
+      "shippingAndIssues": "Spedizioni e problemi di consegna",
+      "shippingTabDelivery": "Consegna",
+      "shippingTabIssues": "Problemi",
       "submitWarranty": "Invia una richiesta di garanzia",
       "delivery-issues": "Pacco perso, danneggiato o incompleto",
-      "afterSalesBadge": "Rimborso · reso",
+      "afterSalesBadge": "Rimborso · reso · cancellazione",
       "accidentalDamage": "Danni accidentali e sostituzione dopo incidente",
       "refundCancellationBadge": "Rimborso · annullamento",
       "shippingBadge": "Perso · danneggiato",
       "warrantyCheckBadge": "Verifica stato",
       "warrantyPolicy": "Garanzia per difetti di fabbricazione",
+      "warrantyCoverage": "Copertura della garanzia",
       "afterSales": "Ordini e assistenza post-vendita",
       "shipping": "Spedizione e consegna",
       "warranty": "Garanzia e richieste",
       "warrantyCheck": "Verifica stato garanzia",
-      "refundCancellation": "Rimborsi e cancellazioni",
+      "refundCancellation": "Rimborsi, resi e cancellazioni",
       "returnsAndRefunds": "Resi e rimborsi",
       "deliveryDelayTitle": "Consegna in ritardo o tracciamento fermo",
       "deliveryDelayContact": "Contatta l’assistenza clienti",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Convertitore delle misure degli pneumatici",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Home",
+      "summary": "Pagina iniziale del negozio"
+    },
+    "company-about": {
+      "title": "Chi siamo",
+      "summary": "Filosofia aziendale e del prodotto"
+    },
+    "company-about-appearance": {
+      "title": "Aspetto e personalizzazione del cerchio in carbonio",
+      "summary": "Rivestimenti UD, superfici senza vernice, loghi laser, tempi di consegna personalizzati e resistenza al calore della pista frenante"
+    },
+    "company-about-factory": {
+      "title": "Fabbrica",
+      "summary": "Fabbrica di cerchi in carbonio, scala produttiva e flusso dell’officina"
+    },
+    "company-about-hole-patterns": {
+      "title": "Modelli di fori e angoli di foratura personalizzati per cerchi in carbonio",
+      "summary": "Layout dei fori del cerchio e personalizzazione dei fori per i raggi"
+    },
+    "company-certificates": {
+      "title": "Certificazioni",
+      "summary": "Certificati aziendali"
+    }
   },
   "user": {
     "register": "Registrati",

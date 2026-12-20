@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Vá fazer compras",
       "refresh": "Atualizar",
-      "retry": "Tentar novamente"
+      "retry": "Tentar novamente",
+      "chooseAvatar": "Alterar avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Funcionalidades da conta"
@@ -55,7 +56,11 @@
       "cart": "Carrinho"
     },
     "tabs": {
-      "ariaLabel": "Seções da conta"
+      "ariaLabel": "Seções da conta",
+      "cart": "Carrinho",
+      "points": "Pontos",
+      "orders": "Pedidos",
+      "wishlist": "Lista de desejos"
     },
     "memberTitle": "Minha conta",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Política de cookies",
     "privacy": "Política de privacidade",
-    "refundCancellation": "Reembolsos e cancelamentos",
+    "refundCancellation": "Política de reembolsos, devoluções e cancelamentos",
     "terms": "Termos de serviço"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Pesquisas populares",
     "recommendedProducts": "Produtos recomendados",
     "recommendedProductsTitle": "Comece pelas escolhas populares",
-    "recommendedCategoriesTitle": "Explorar por tipo"
+    "recommendedCategoriesTitle": "Explorar por tipo",
+    "loadingUrlCatalog": "A carregar o catálogo de URL…",
+    "failedToLoadPageSearchData": "Não foi possível carregar os dados de pesquisa das páginas.",
+    "noMatchingPages": "Nenhuma página correspondente.",
+    "noIndexedPages": "Ainda não há páginas indexadas."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Categorias da loja",
@@ -1637,19 +1646,23 @@
       "testReport": "Relatórios de ensaio",
       "warrantyBadge": "Solicitar garantia",
       "shippingOverview": "Opções de entrega e rastreamento",
+      "shippingAndIssues": "Envio e problemas de entrega",
+      "shippingTabDelivery": "Entrega",
+      "shippingTabIssues": "Problemas",
       "submitWarranty": "Enviar uma solicitação de garantia",
       "delivery-issues": "Pacote perdido, danificado ou incompleto",
-      "afterSalesBadge": "Reembolso · devolução",
+      "afterSalesBadge": "Reembolso · devolução · cancelamento",
       "accidentalDamage": "Danos acidentais e substituição após acidente",
       "refundCancellationBadge": "Reembolso · cancelamento",
       "shippingBadge": "Perdido · danificado",
       "warrantyCheckBadge": "Consultar estado",
       "warrantyPolicy": "Garantia contra defeitos de fabricação",
+      "warrantyCoverage": "Cobertura da garantia",
       "afterSales": "Pedidos e assistência pós-venda",
       "shipping": "Envio e entrega",
       "warranty": "Garantia e solicitações",
       "warrantyCheck": "Consultar estado da garantia",
-      "refundCancellation": "Reembolsos e cancelamentos",
+      "refundCancellation": "Reembolsos, devoluções e cancelamentos",
       "returnsAndRefunds": "Devoluções e reembolsos",
       "deliveryDelayTitle": "Entrega atrasada ou rastreamento sem atualização",
       "deliveryDelayContact": "Contactar o apoio ao cliente",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Conversor de medidas de pneus",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Início",
+      "summary": "Página inicial da loja"
+    },
+    "company-about": {
+      "title": "Sobre nós",
+      "summary": "Filosofia da empresa e dos produtos"
+    },
+    "company-about-appearance": {
+      "title": "Aparência e personalização do aro de carbono",
+      "summary": "Revestimentos UD, superfícies sem pintura, logotipos a laser, prazos personalizados e resistência térmica da pista de frenagem"
+    },
+    "company-about-factory": {
+      "title": "Fábrica",
+      "summary": "Fábrica de aros de carbono, escala de produção e fluxo da oficina"
+    },
+    "company-about-hole-patterns": {
+      "title": "Padrões de furos e ângulos de perfuração de aro de carbono personalizados",
+      "summary": "Layouts de perfuração do aro e personalização dos furos dos raios"
+    },
+    "company-certificates": {
+      "title": "Certificados",
+      "summary": "Certificados da empresa"
+    }
   },
   "user": {
     "register": "Registrar",

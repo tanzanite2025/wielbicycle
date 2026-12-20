@@ -5,5 +5,9 @@
   "popularAriaLabel": "การค้นหายอดนิยม",
   "recommendedProducts": "สินค้าแนะนำ",
   "recommendedProductsTitle": "เริ่มจากสินค้ายอดนิยม",
-  "recommendedCategoriesTitle": "เลือกดูตามประเภท"
+  "recommendedCategoriesTitle": "เลือกดูตามประเภท",
+  "loadingUrlCatalog": "กำลังโหลดแค็ตตาล็อก URL…",
+  "failedToLoadPageSearchData": "ไม่สามารถโหลดข้อมูลการค้นหาหน้าได้",
+  "noMatchingPages": "ไม่พบหน้าที่ตรงกัน",
+  "noIndexedPages": "ยังไม่มีหน้าที่จัดทำดัชนี"
 }

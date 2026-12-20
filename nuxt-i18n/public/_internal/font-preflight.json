@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "wielbicycle storefront",
-  "generated_at": "2026-12-19T19:06:15.514Z",
+  "generated_at": "2026-12-20T16:56:46.516Z",
   "overall_status": "pass",
   "baseline": {
     "id": "storefront-built-in-font-shards-v1",
@@ -1299,13 +1299,13 @@
   ],
   "coverage": {
     "locale_count": 20,
-    "source_file_count": 2104,
-    "checked_characters": 6540,
+    "source_file_count": 2064,
+    "checked_characters": 6532,
     "missing_characters": 0,
     "locales": [
       {
         "locale": "ar",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 193,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1318,7 +1318,7 @@
       },
       {
         "locale": "da",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 157,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1331,7 +1331,7 @@
       },
       {
         "locale": "de",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 156,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1344,7 +1344,7 @@
       },
       {
         "locale": "en",
-        "source_files": 107,
+        "source_files": 105,
         "checked_characters": 154,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1357,7 +1357,7 @@
       },
       {
         "locale": "es",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 162,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1370,7 +1370,7 @@
       },
       {
         "locale": "fi",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 152,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1383,7 +1383,7 @@
       },
       {
         "locale": "fr",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 165,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1396,7 +1396,7 @@
       },
       {
         "locale": "hi",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 208,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1409,7 +1409,7 @@
       },
       {
         "locale": "id",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 148,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1421,7 +1421,7 @@
       },
       {
         "locale": "it",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 157,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1434,8 +1434,8 @@
       },
       {
         "locale": "ja",
-        "source_files": 105,
-        "checked_characters": 1261,
+        "source_files": 103,
+        "checked_characters": 1258,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [
@@ -1446,8 +1446,8 @@
       },
       {
         "locale": "ko",
-        "source_files": 105,
-        "checked_characters": 939,
+        "source_files": 103,
+        "checked_characters": 937,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [
@@ -1458,7 +1458,7 @@
       },
       {
         "locale": "ms",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 145,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1470,7 +1470,7 @@
       },
       {
         "locale": "nl",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 158,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1483,7 +1483,7 @@
       },
       {
         "locale": "pt",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 170,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1496,7 +1496,7 @@
       },
       {
         "locale": "ru",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 216,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1509,7 +1509,7 @@
       },
       {
         "locale": "sv",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 154,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1522,7 +1522,7 @@
       },
       {
         "locale": "th",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 212,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1535,7 +1535,7 @@
       },
       {
         "locale": "tr",
-        "source_files": 105,
+        "source_files": 103,
         "checked_characters": 162,
         "missing_characters": 0,
         "missing_sample": [],
@@ -1548,8 +1548,8 @@
       },
       {
         "locale": "zh-cn",
-        "source_files": 107,
-        "checked_characters": 1471,
+        "source_files": 105,
+        "checked_characters": 1468,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [

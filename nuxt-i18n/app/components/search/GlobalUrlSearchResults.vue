@@ -53,7 +53,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useLocalePath } from '#imports'
+import { useI18n, useLocalePath } from '#imports'
 import type { StorefrontURLSearchProfile } from '~/data/url-search/types'
 
 const props = defineProps<{
@@ -69,6 +69,7 @@ const emit = defineEmits<{
 }>()
 
 const localePath = useLocalePath()
+const { t } = useI18n()
 const sectionKicker = computed(() => props.sectionKicker || 'URL')
 const sectionTitle = computed(() => props.sectionTitle || 'URL 搜索结果')
 const emptyLabel = computed(() => props.emptyLabel || '没有找到匹配的 URL')
@@ -79,12 +80,36 @@ const routeEntryPath = (item: StorefrontURLSearchProfile): string => {
 
 const resolveTarget = (item: StorefrontURLSearchProfile) => localePath(routeEntryPath(item))
 
+const localizedSearchPageValue = (
+  item: StorefrontURLSearchProfile,
+  field: 'title' | 'summary',
+): string => {
+  // An operator-entered value is an explicit content override and keeps its
+  // configured value. Profiles that only change ranking or keywords still use
+  // the locale-owned messages.
+  const configuredValue = field === 'title' ? item.display_title : item.display_summary
+  if (item.id > 0 && configuredValue.trim()) return ''
+
+  const sourceKey = String(item.route_entry?.source_key || '').trim()
+  if (!sourceKey) return ''
+
+  const translationKey = `urlSearchPages.${sourceKey}.${field}`
+  const translatedValue = t(translationKey)
+  return translatedValue === translationKey ? '' : translatedValue
+}
+
 const titleFor = (item: StorefrontURLSearchProfile): string => {
-  return item.display_title || item.route_entry?.title || routeEntryPath(item)
+  return localizedSearchPageValue(item, 'title')
+    || item.display_title
+    || item.route_entry?.title
+    || routeEntryPath(item)
 }
 
 const summaryFor = (item: StorefrontURLSearchProfile): string => {
-  return item.display_summary || item.route_entry?.summary || ''
+  return localizedSearchPageValue(item, 'summary')
+    || item.display_summary
+    || item.route_entry?.summary
+    || ''
 }
 
 const keywordsFor = (item: StorefrontURLSearchProfile): string[] => {

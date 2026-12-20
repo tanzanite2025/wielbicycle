@@ -1,7 +1,7 @@
 <template>
  <div class="space-y-4">
     <AdminPageHeader
-      title="URL 管理 / 同步与检查"
+      :title="t('urlManagementTitles.operations')"
       description="选择语言并复制检查指令，由已连接 MCP 工具的 AI 完成检查和结果回写"
     >
       <template #actions>
@@ -58,6 +58,7 @@ import { Button } from '@/components/ui/button'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import { useStorefrontRouteCatalog } from '@/composables/url-management/useStorefrontRouteCatalog'
 import { useAuthStore } from '@/stores/auth'
+import { translateAdmin as t } from '@/i18n'
 
 const authStore = useAuthStore()
 const canEdit = authStore.hasPermission('url:view') && authStore.hasPermission('url:edit')

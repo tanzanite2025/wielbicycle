@@ -4,7 +4,7 @@
       <Info class="size-4" />
       <AlertTitle>{{ supplierCostVisible ? '价格、成本与库存按 SKU 维护' : '价格与库存按 SKU 维护' }}</AlertTitle>
       <AlertDescription>
-        {{ supplierCostVisible ? '每个 SKU 分别维护价格、成本、线路计费模板和库存。未配置运费模板的 SKU 无法计算运费。' : '每个 SKU 分别维护价格、线路计费模板和库存。未配置运费模板的 SKU 无法计算运费。' }}
+        {{ supplierCostVisible ? '每个 SKU 分别维护价格、成本和库存。' : '每个 SKU 分别维护价格和库存。' }}
       </AlertDescription>
     </Alert>
 
@@ -22,7 +22,6 @@
           <TableHead class="w-48">SKU 名称</TableHead>
           <TableHead class="w-32">价格</TableHead>
           <TableHead v-if="supplierCostVisible" class="w-36">成本（点击编辑）</TableHead>
-          <TableHead class="w-64">线路计费模板</TableHead>
           <TableHead class="w-24">库存</TableHead>
           <TableHead class="w-20 text-center">启用</TableHead>
           <TableHead class="w-16 text-right">操作</TableHead>
@@ -66,13 +65,6 @@
               />
               <span v-else class="text-sm text-muted-foreground">读取中</span>
             </TableCell>
-            <TableCell data-label="线路计费模板">
-              <HubDedicatedShippingBillingTemplateSelectionDialog
-                v-model="variant.shipping_template_ids"
-                :shipping-templates="shippingTemplates"
-                :selection-context="`SKU ${variant.sku || index + 1}`"
-              />
-            </TableCell>
             <TableCell data-label="库存">
               <Input v-model.number="variant.stock" type="number" min="0" step="1" />
             </TableCell>
@@ -105,7 +97,7 @@
             </TableCell>
           </TableRow>
           <TableRow v-if="variant.hub_variant_specification" class="hub-engineering-fields-row">
-            <TableCell :colspan="8 + (supplierCostVisible ? 1 : 0)">
+            <TableCell :colspan="7 + (supplierCostVisible ? 1 : 0)">
               <HubDedicatedProductVariantSpecificationFields
                 :specification="variant.hub_variant_specification"
                 :variant="variant"
@@ -136,7 +128,7 @@ import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
-import type { ProductVariantForm, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { ProductVariantForm } from '@/modules/product/productEditorTypes'
 
 const defaultRadioName = `hub-product-variant-default-${Math.random().toString(36).slice(2)}`
 
@@ -153,7 +145,6 @@ withDefaults(defineProps<{
   currency?: string
   variants: ProductVariantForm[]
   defaultIndex?: number
-  shippingTemplates?: ShippingTemplateRecord[]
 }>(), {
   engineeringFactsLocked: false,
   supplierCostVisible: false,
@@ -166,7 +157,6 @@ withDefaults(defineProps<{
   supplierCostDrafts: () => [],
   currency: 'USD',
   defaultIndex: 0,
-  shippingTemplates: () => [],
 })
 
 const emit = defineEmits<{

@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "दुकान पर जाओ",
       "refresh": "ताज़ा करें",
-      "retry": "पुनः प्रयास करें"
+      "retry": "पुनः प्रयास करें",
+      "chooseAvatar": "अवतार बदलें"
     },
     "loginPrompt": {
       "featuresLabel": "खाता सुविधाएँ"
@@ -55,7 +56,11 @@
       "cart": "गाड़ी"
     },
     "tabs": {
-      "ariaLabel": "खाता अनुभाग"
+      "ariaLabel": "खाता अनुभाग",
+      "cart": "कार्ट",
+      "points": "अंक",
+      "orders": "ऑर्डर",
+      "wishlist": "इच्छा सूची"
     },
     "memberTitle": "मेरा खाता",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "कुकी नीति",
     "privacy": "गोपनीयता नीति",
-    "refundCancellation": "धनवापसी और रद्दीकरण नीति",
+    "refundCancellation": "रिफंड, वापसी और रद्दीकरण नीति",
     "terms": "सेवा की शर्तें"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "लोकप्रिय खोजें",
     "recommendedProducts": "सुझाए गए उत्पाद",
     "recommendedProductsTitle": "लोकप्रिय विकल्पों से शुरुआत करें",
-    "recommendedCategoriesTitle": "प्रकार के अनुसार देखें"
+    "recommendedCategoriesTitle": "प्रकार के अनुसार देखें",
+    "loadingUrlCatalog": "URL कैटलॉग लोड हो रहा है…",
+    "failedToLoadPageSearchData": "पेज खोज डेटा लोड नहीं किया जा सका।",
+    "noMatchingPages": "कोई मिलान वाला पेज नहीं मिला।",
+    "noIndexedPages": "अभी तक कोई पेज इंडेक्स नहीं किया गया है।"
   },
   "shopCategoryMenu": {
     "ariaLabel": "दुकान श्रेणियाँ",
@@ -1637,19 +1646,23 @@
       "testReport": "परीक्षण रिपोर्ट",
       "warrantyBadge": "वारंटी के लिए आवेदन",
       "shippingOverview": "डिलीवरी विकल्प और ट्रैकिंग",
+      "shippingAndIssues": "शिपिंग और डिलीवरी संबंधी समस्याएँ",
+      "shippingTabDelivery": "डिलीवरी",
+      "shippingTabIssues": "समस्याएँ",
       "submitWarranty": "वारंटी दावा जमा करें",
       "delivery-issues": "खोया, क्षतिग्रस्त या अधूरा पैकेज",
-      "afterSalesBadge": "रिफंड · वापसी",
+      "afterSalesBadge": "रिफंड · वापसी · रद्दीकरण",
       "accidentalDamage": "दुर्घटना से नुकसान और क्रैश रिप्लेसमेंट",
       "refundCancellationBadge": "रिफंड · रद्दीकरण",
       "shippingBadge": "खोया · क्षतिग्रस्त",
       "warrantyCheckBadge": "स्थिति देखें",
       "warrantyPolicy": "निर्माण दोष की वारंटी",
+      "warrantyCoverage": "वारंटी कवरेज",
       "afterSales": "ऑर्डर और बिक्री के बाद सहायता",
       "shipping": "शिपिंग और डिलीवरी",
       "warranty": "वारंटी और आवेदन",
       "warrantyCheck": "वारंटी स्थिति देखें",
-      "refundCancellation": "रिफंड और रद्दीकरण",
+      "refundCancellation": "रिफंड, वापसी और रद्दीकरण",
       "returnsAndRefunds": "वापसी और रिफंड",
       "deliveryDelayTitle": "डिलीवरी में देरी या ट्रैकिंग अपडेट नहीं हो रही",
       "deliveryDelayContact": "ग्राहक सहायता से संपर्क करें",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "टायर आकार अंकन परिवर्तक",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "होम",
+      "summary": "स्टोरफ्रंट का होम पेज"
+    },
+    "company-about": {
+      "title": "हमारे बारे में",
+      "summary": "कंपनी और उत्पाद दर्शन"
+    },
+    "company-about-appearance": {
+      "title": "कार्बन रिम का रूप और अनुकूलन",
+      "summary": "UD कोटिंग, बिना पेंट वाली सतह, लेज़र लोगो, कस्टम डिलीवरी समय और ब्रेक ट्रैक की ऊष्मा प्रतिरोधकता"
+    },
+    "company-about-factory": {
+      "title": "फ़ैक्टरी",
+      "summary": "कार्बन रिम फ़ैक्टरी, उत्पादन क्षमता और कार्यशाला प्रक्रिया"
+    },
+    "company-about-hole-patterns": {
+      "title": "कस्टम कार्बन रिम होल पैटर्न और ड्रिलिंग कोण",
+      "summary": "रिम ड्रिलिंग लेआउट और स्पोक होल का अनुकूलन"
+    },
+    "company-certificates": {
+      "title": "प्रमाणपत्र",
+      "summary": "कंपनी के प्रमाणपत्र"
+    }
   },
   "user": {
     "memberCenter": "सदस्य केंद्र",

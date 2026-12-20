@@ -1,6 +1,5 @@
 import { useApiRequest } from '~/composables/useApiRequest'
-
-type ApiEnvelope<T> = T | { data?: T | { data?: T } }
+import { unwrapApiEnvelope, type ApiEnvelope } from '~/utils/apiEnvelope'
 
 export interface AlipayPaymentSession {
   id: string
@@ -17,22 +16,6 @@ export interface CreateAlipayOrderInput {
   returnUrl?: string
   cancelUrl?: string
   idempotencyKey?: string
-}
-
-const unwrapApiData = <T>(payload: ApiEnvelope<T> | null | undefined): T | null => {
-  let current: unknown = payload
-
-  for (let depth = 0; depth < 3; depth += 1) {
-    if (!current || typeof current !== 'object') {
-      return (current as T) || null
-    }
-    if (!('data' in current)) {
-      return current as T
-    }
-    current = (current as { data?: unknown }).data
-  }
-
-  return null
 }
 
 const assertOrderNumber = (orderNumber: string) => {
@@ -63,7 +46,7 @@ export function useAlipayPayment() {
       }),
     }, 'Unable to start Alipay payment')
 
-    const session = unwrapApiData<AlipayPaymentSession>(response)
+    const session = unwrapApiEnvelope<AlipayPaymentSession>(response)
     if (!session?.id) {
       throw new Error('Invalid Alipay payment response')
     }
@@ -87,7 +70,7 @@ export function useAlipayPayment() {
       'Unable to confirm Alipay payment',
     )
 
-    const result = unwrapApiData<AlipayPaymentSession>(response)
+    const result = unwrapApiEnvelope<AlipayPaymentSession>(response)
     if (!result?.id) {
       throw new Error('Invalid Alipay confirmation response')
     }

@@ -5,5 +5,9 @@
   "popularAriaLabel": "Populaire zoekopdrachten",
   "recommendedProducts": "Aanbevolen producten",
   "recommendedProductsTitle": "Begin met populaire keuzes",
-  "recommendedCategoriesTitle": "Bladeren op type"
+  "recommendedCategoriesTitle": "Bladeren op type",
+  "loadingUrlCatalog": "URL-catalogus laden…",
+  "failedToLoadPageSearchData": "De zoekgegevens voor pagina’s konden niet worden geladen.",
+  "noMatchingPages": "Geen overeenkomende pagina’s.",
+  "noIndexedPages": "Er zijn nog geen pagina’s geïndexeerd."
 }

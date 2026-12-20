@@ -145,7 +145,7 @@ func createWheelsetHTTPDataFlowTestRouter(t *testing.T) (*gin.Engine, *gorm.DB, 
 		&product.ProductMedia{},
 		&product.ProductSpecValue{},
 		&product.ProductVariant{},
-		&product.ProductShippingTemplateBinding{},
+
 		&product.ProductVariantOptionValue{},
 		&product.ProductCustomOptionPolicy{},
 		&product.ProductOptionGroupVariantRule{},

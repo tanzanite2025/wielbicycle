@@ -36,10 +36,9 @@ func configurationModuleMissingBusinessConfigurationWritableTableNames() []strin
 	tables = append(tables, configurationModuleMissingLoyaltyProgramVersionWritableTableNames()...)
 	tables = append(tables, configurationModuleMissingCouponWritableTableNames()...)
 	tables = append(tables, configurationModuleMissingShippingReferencePackagingAndCustomsWritableTableNames()...)
-	tables = append(tables, configurationModuleMissingShippingCarrierServicesAndPublishedChannelsWritableTableNames()...)
-	tables = append(tables, configurationModuleMissingCustomerShippingTemplatesRulesAndRouteMembershipWritableTableNames()...)
-	tables = append(tables, configurationModuleMissingTrackingProviderMappingAndTaxCollectionControlWritableTableNames()...)
-	tables = append(tables, configurationModuleMissingFpxAccountWritableTableNames()...)
+	tables = append(tables, []string{"shipping_carrier_services"}...)
+	tables = append(tables, configurationModuleMissingCustomerShippingTemplatesRulesWritableTableNames()...)
+	tables = append(tables, configurationModuleMissingTrackingProviderMappingWritableTableNames()...)
 	tables = append(tables, configurationModuleMissingEmailSenderWritableTableNames()...)
 	return append(tables, configurationModuleMissingPaymentMethodAndTimeBoundedProtectionWritableTableNames()...)
 }
@@ -110,7 +109,7 @@ func (cfg Configuration) inspectConfigurationModuleMissingSiteContentRestoreElig
 	}
 	for table, rows := range missing {
 		if len(rows) > 0 && !configurationModuleHasMissingSiteContentWriteContract(snapshot, table) {
-			record("本期只补回网站内容、目录、选购问卷、市场/汇率/税率、邮件模板/会员等级、物流基础资料/包装/报关、运费模板/规则/线路聚合及承运服务/4PX发布渠道、积分计划原版本及优惠券原规则/使用次数、追踪服务商/承运映射及税率采集配置、4PX账号及邮件发送方配置，其他配置或媒体登记缺失须另行恢复（" + table + "）")
+			record("本期只补回网站内容、目录、选购问卷、市场/汇率/税率、邮件模板/会员等级、物流基础资料/包装/报关、运费模板/规则、承运服务、积分计划原版本及优惠券原规则/使用次数、追踪服务商/承运映射、邮件发送方配置，其他配置或媒体登记缺失须另行恢复（" + table + "）")
 		}
 	}
 	if err := cfg.verifyConfigurationModuleReferencedFilesAlreadyMatchPackage(manifest); err != nil {
@@ -131,10 +130,10 @@ func (cfg Configuration) inspectConfigurationModuleMissingSiteContentRestoreElig
 	if err := validateConfigurationModuleMissingShippingReferencePackagingAndCustomsDomainRows(missing); err != nil {
 		record(err.Error())
 	}
-	if err := validateConfigurationModuleMissingCustomerShippingTemplatesRulesAndRouteMembershipDomainRows(missing); err != nil {
+	if err := validateConfigurationModuleMissingCustomerShippingTemplatesRulesDomainRows(missing); err != nil {
 		record(err.Error())
 	}
-	if err := validateConfigurationModuleMissingShippingCarrierServicesAndPublishedChannelsDomainRows(missing); err != nil {
+	if err := validateConfigurationModuleMissingShippingCarrierServiceDomainRows(missing); err != nil {
 		record(err.Error())
 	}
 	if err := validateConfigurationModuleMissingLoyaltyProgramVersionDomainRows(missing); err != nil {
@@ -143,10 +142,7 @@ func (cfg Configuration) inspectConfigurationModuleMissingSiteContentRestoreElig
 	if err := validateConfigurationModuleMissingCouponDomainRows(missing); err != nil {
 		record(err.Error())
 	}
-	if err := validateConfigurationModuleMissingTrackingProviderMappingAndTaxCollectionControlDomainRows(missing); err != nil {
-		record(err.Error())
-	}
-	if err := cfg.validateConfigurationModuleMissingFpxAccountCredentialsWithOriginalBusinessKeys(missing); err != nil {
+	if err := validateConfigurationModuleMissingTrackingProviderMappingDomainRows(missing); err != nil {
 		record(err.Error())
 	}
 	if err := cfg.validateConfigurationModuleMissingEmailSenderCredentialsWithOriginalBoundKeyPrecedence(missing); err != nil {
@@ -239,9 +235,6 @@ func restoreConfigurationModuleMissingBusinessConfigurationRowsWithNormalConstra
 	if err := validateConfigurationModuleMissingEmailSenderDomainRows(missing); err != nil {
 		return 0, err
 	}
-	if err := validateConfigurationModuleMissingFpxAccountDomainRows(missing); err != nil {
-		return 0, err
-	}
 	for table, rows := range missing {
 		if len(rows) > 0 {
 			if err := validateConfigurationModuleMissingSiteContentInsertContract(ctx, tx, snapshot, table, observation); err != nil {
@@ -320,10 +313,7 @@ func restoreConfigurationModuleMissingBusinessConfigurationRowsWithNormalConstra
 	if err := validateConfigurationModuleRestoredShippingPackagingProductVariantRelationships(ctx, tx, missing); err != nil {
 		return 0, err
 	}
-	if err := validateConfigurationModuleRestoredCustomerShippingBillingAndPublishedRouteRelationships(ctx, tx, missing); err != nil {
-		return 0, err
-	}
-	if err := validateConfigurationModuleRestoredShippingServicesAndFpxPublishedChannels(ctx, tx, missing); err != nil {
+	if err := validateConfigurationModuleRestoredCustomerShippingBillingRelationships(ctx, tx, missing); err != nil {
 		return 0, err
 	}
 	if err := validateConfigurationModuleRestoredLoyaltyProgramVersionRelationships(ctx, tx, missing); err != nil {
@@ -332,7 +322,7 @@ func restoreConfigurationModuleMissingBusinessConfigurationRowsWithNormalConstra
 	if err := validateConfigurationModuleRestoredCouponsAgainstOriginalScopeAndRetainedUsage(ctx, tx, snapshot, missing); err != nil {
 		return 0, err
 	}
-	if err := validateConfigurationModuleRestoredTrackingProviderMappingAndTaxCollectionControlRelationships(ctx, tx, missing); err != nil {
+	if err := validateConfigurationModuleRestoredTrackingProviderMappingRelationships(ctx, tx, missing); err != nil {
 		return 0, err
 	}
 	for table, contents := range snapshot.Tables {

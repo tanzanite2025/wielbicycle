@@ -1,12 +1,12 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="退换货管理" description="独立售后单工作台，订单状态与售后状态分开管理">
+    <AdminPageHeader :title="t('afterSales.title')" :description="t('afterSales.description')">
       <template #actions>
         <Button
           variant="outline"
           size="icon"
-          aria-label="刷新退换货"
-          title="刷新退换货"
+          :aria-label="t('afterSales.refresh')"
+          :title="t('afterSales.refresh')"
           :disabled="loading"
           @click="fetchCases"
         >
@@ -20,31 +20,31 @@
     <AdminFilterPanel>
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(220px,1fr)_180px_180px_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="filter-label">SEARCH / 搜索</span>
-          <Input v-model="filters.search" placeholder="订单号或申请原因" />
+          <span class="filter-label">{{ t('afterSales.searchLabel') }}</span>
+          <Input v-model="filters.search" :placeholder="t('afterSales.searchPlaceholder')" />
         </label>
         <label class="block space-y-1">
-          <span class="filter-label">STATUS / 状态</span>
+          <span class="filter-label">{{ t('afterSales.statusLabel') }}</span>
           <select v-model="filters.status" class="filter-select">
-            <option v-for="option in statusOptions" :key="option.value" :value="option.value">
+            <option v-for="option in localizedStatusOptions" :key="option.value" :value="option.value">
               {{ option.label }}
             </option>
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="filter-label">TYPE / 类型</span>
+          <span class="filter-label">{{ t('afterSales.typeLabel') }}</span>
           <select v-model="filters.type" class="filter-select">
-            <option v-for="option in typeOptions" :key="option.value" :value="option.value">
+            <option v-for="option in localizedTypeOptions" :key="option.value" :value="option.value">
               {{ option.label }}
             </option>
           </select>
         </label>
         <div class="flex items-end gap-2">
           <Button type="submit" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider">
-            查询
+            {{ t('afterSales.search') }}
           </Button>
           <Button type="button" variant="outline" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
-            重置
+            {{ t('afterSales.reset') }}
           </Button>
         </div>
       </form>
@@ -54,14 +54,14 @@
       <table class="w-full min-w-[980px] border-collapse text-left">
         <thead class="border-b border-dashed border-border/70 bg-muted/20">
           <tr>
-            <th class="table-heading">售后单</th>
-            <th class="table-heading">订单</th>
-            <th class="table-heading">类型</th>
-            <th class="table-heading">申请原因</th>
-            <th class="table-heading">商品</th>
-            <th class="table-heading">状态</th>
-            <th class="table-heading">创建时间</th>
-            <th class="table-heading text-right">处理</th>
+            <th class="table-heading">{{ t('afterSales.table.case') }}</th>
+            <th class="table-heading">{{ t('afterSales.table.order') }}</th>
+            <th class="table-heading">{{ t('afterSales.table.type') }}</th>
+            <th class="table-heading">{{ t('afterSales.table.reason') }}</th>
+            <th class="table-heading">{{ t('afterSales.table.products') }}</th>
+            <th class="table-heading">{{ t('afterSales.table.status') }}</th>
+            <th class="table-heading">{{ t('afterSales.table.createdAt') }}</th>
+            <th class="table-heading text-right">{{ t('afterSales.table.action') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -74,11 +74,11 @@
                 :to="{ name: 'OrdersList', query: record.order_number ? { search: record.order_number } : undefined }"
                 class="font-mono text-[14px] font-bold text-primary hover:underline"
               >
-                {{ record.order_number || `订单 #${record.order_id || '-'}` }}
+                {{ record.order_number || `${t('afterSales.table.order')} #${record.order_id || '-'}` }}
               </RouterLink>
             </td>
             <td class="table-cell">
-              <span class="type-mark">{{ getTypeName(record.type) }}</span>
+              <span class="type-mark">{{ getTypeName(record.type, t) }}</span>
             </td>
             <td class="table-cell max-w-[260px]">
               <p class="truncate font-semibold text-foreground" :title="record.reason || ''">{{ record.reason || '-' }}</p>
@@ -91,7 +91,7 @@
             </td>
             <td class="table-cell">
               <span class="status-mark" :class="statusClass(record.status)">
-                {{ getStatusName(record.status) }}
+                {{ getStatusName(record.status, t) }}
               </span>
             </td>
             <td class="table-cell whitespace-nowrap text-[14px] text-muted-foreground">
@@ -103,8 +103,8 @@
                   size="icon"
                   variant="outline"
                   class="size-8"
-                  :aria-label="`查看售后单 #${record.id} 详情`"
-                  :title="nextStatuses(record.status).length ? '查看详情并处理' : '查看详情'"
+                  :aria-label="t('afterSales.table.viewDetails', { caseId: record.id })"
+                  :title="nextStatuses(record.status).length ? t('afterSales.table.viewDetailsAndProcess') : t('afterSales.table.viewDetailsOnly')"
                   @click="openCaseDetail(record)"
                 >
                   <Eye class="size-3.5" />
@@ -114,7 +114,7 @@
           </tr>
           <tr v-if="!loading && records.length === 0">
             <td colspan="8" class="px-4 py-14 text-center text-sm text-muted-foreground">
-              暂无符合条件的售后单
+              {{ t('afterSales.table.empty') }}
             </td>
           </tr>
         </tbody>
@@ -160,6 +160,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { afterSalesApi } from '@/api/afterSales'
 import type { AfterSalesCase } from '@/api/afterSales'
+import { useAdminI18n } from '@/i18n'
 import {
   afterSalesStatusFilterOptions as statusOptions,
   afterSalesStatusClass as statusClass,
@@ -169,6 +170,7 @@ import {
   getAfterSalesTypeName as getTypeName,
 } from '@/lib/afterSalesPresentation'
 
+const { locale, t } = useAdminI18n()
 const loading = ref(false)
 const route = useRoute()
 const records = ref<AfterSalesCase[]>([])
@@ -183,17 +185,25 @@ const queryString = (value: unknown): string => {
 }
 const filters = reactive({ search: queryString(route.query.search), status: 'all', type: 'all' })
 const pagination = reactive({ page: 1, pageSize: 20, total: 0 })
+const localizedStatusOptions = computed(() => statusOptions.map((option) => ({
+  ...option,
+  label: option.value === 'all' ? t('afterSales.status.all') : getStatusName(option.value, t),
+})))
+const localizedTypeOptions = computed(() => typeOptions.map((option) => ({
+  ...option,
+  label: option.value === 'all' ? t('afterSales.type.all') : getTypeName(option.value, t),
+})))
 
 const itemSummary = (record: AfterSalesCase): string => {
   const items = record.items || []
   const quantity = items.reduce((total, item) => total + Number(item.quantity || 0), 0)
-  return `${items.length} 个商品 / ${quantity} 件`
+  return t('afterSales.table.itemSummary', { productCount: items.length, quantity })
 }
-const formatDate = (value?: string | null): string => value ? new Date(value).toLocaleString('zh-CN') : '-'
+const formatDate = (value?: string | null): string => value ? new Date(value).toLocaleString(locale.value) : '-'
 const statItems = computed(() => [
-  { key: 'total', label: '筛选结果', value: pagination.total, icon: RefreshCw, tone: 'blue' },
-  { key: 'reviewing', label: '本页待处理', value: records.value.filter((item) => ['requested', 'reviewing'].includes(item.status || '')).length, icon: Check, tone: 'amber' },
-  { key: 'exception', label: '本页异常', value: records.value.filter((item) => item.status === 'exception').length, icon: RefreshCw, tone: 'coral' },
+  { key: 'total', label: t('afterSales.stats.results'), value: pagination.total, icon: RefreshCw, tone: 'blue' },
+  { key: 'reviewing', label: t('afterSales.stats.pendingOnPage'), value: records.value.filter((item) => ['requested', 'reviewing'].includes(item.status || '')).length, icon: Check, tone: 'amber' },
+  { key: 'exception', label: t('afterSales.stats.exceptionsOnPage'), value: records.value.filter((item) => item.status === 'exception').length, icon: RefreshCw, tone: 'coral' },
 ])
 
 const fetchCases = async (): Promise<void> => {
@@ -212,7 +222,7 @@ const fetchCases = async (): Promise<void> => {
     pagination.total = result.pagination.total
   } catch (error) {
     console.error('Failed to fetch after-sales cases:', error)
-    toast.error('退换货列表加载失败')
+    toast.error(t('afterSales.messages.listLoadFailed'))
   } finally {
     loading.value = false
   }
@@ -250,7 +260,7 @@ const openCaseDetail = async (record: AfterSalesCase): Promise<void> => {
     selectedCase.value = await afterSalesApi.get(record.id)
   } catch (error) {
     console.error('Failed to fetch after-sales case:', error)
-    toast.error('售后单详情加载失败')
+    toast.error(t('afterSales.messages.detailLoadFailed'))
   } finally {
     detailLoading.value = false
   }
@@ -278,10 +288,10 @@ const updateStatus = async (nextStatus: string, resolution: string, shipment: {
     const index = records.value.findIndex((item) => item.id === record.id)
     if (index >= 0) records.value[index] = updated
     selectedCase.value = updated
-    toast.success(`售后单 #${record.id} 已更新`)
+    toast.success(t('afterSales.messages.caseUpdated', { caseId: record.id }))
   } catch (error) {
     console.error('Failed to update after-sales status:', error)
-    toast.error('售后状态更新失败')
+    toast.error(t('afterSales.messages.statusUpdateFailed'))
   } finally {
     submittingCaseID.value = null
   }
@@ -303,10 +313,10 @@ const saveRefundReview = async (
       request_notes: requestNotes,
     })
     selectedCase.value = { ...record, refund_review: review }
-    toast.success(`售后单 #${record.id} 的退款审批草稿已保存`)
+    toast.success(t('afterSales.messages.refundDraftSaved', { caseId: record.id }))
   } catch (error) {
     console.error('Failed to save after-sales refund review:', error)
-    toast.error('退款审批草稿保存失败')
+    toast.error(t('afterSales.messages.refundDraftSaveFailed'))
   } finally {
     refundSubmittingCaseID.value = null
   }
@@ -323,10 +333,10 @@ const decideRefundReview = async (
   try {
     const review = await afterSalesApi.decideRefundReview(record.id, status, decisionNotes)
     selectedCase.value = { ...record, refund_review: review }
-    toast.success(`售后单 #${record.id} 的退款审批已更新`)
+    toast.success(t('afterSales.messages.refundReviewUpdated', { caseId: record.id }))
   } catch (error) {
     console.error('Failed to decide after-sales refund review:', error)
-    toast.error('退款审批操作失败')
+    toast.error(t('afterSales.messages.refundReviewActionFailed'))
   } finally {
     refundSubmittingCaseID.value = null
   }
@@ -340,10 +350,10 @@ const createPendingRefund = async (): Promise<void> => {
   try {
     const result = await afterSalesApi.createPendingRefund(record.id)
     selectedCase.value = { ...record, refund_review: result.refund_review }
-    toast.success(`已生成待处理退款 #${result.refund.id}，尚未调用支付渠道`)
+    toast.success(t('afterSales.messages.pendingRefundCreated', { refundId: result.refund.id }))
   } catch (error) {
     console.error('Failed to create after-sales pending refund:', error)
-    toast.error('待处理退款创建失败')
+    toast.error(t('afterSales.messages.pendingRefundCreateFailed'))
   } finally {
     refundSubmittingCaseID.value = null
   }

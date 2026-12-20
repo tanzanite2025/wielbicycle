@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Mene kauppaan",
     "refresh": "Päivitä",
-    "retry": "Yritä uudelleen"
+    "retry": "Yritä uudelleen",
+    "chooseAvatar": "Vaihda avatar"
   },
   "loginPrompt": {
     "featuresLabel": "Tilin ominaisuudet"
@@ -54,7 +55,11 @@
     "cart": "Kärry"
   },
   "tabs": {
-    "ariaLabel": "Tiliosiot"
+    "ariaLabel": "Tiliosiot",
+    "cart": "Ostoskori",
+    "points": "Pisteet",
+    "orders": "Tilaukset",
+    "wishlist": "Toivelista"
   },
   "memberTitle": "Minun tilini",
   "wishlist": {

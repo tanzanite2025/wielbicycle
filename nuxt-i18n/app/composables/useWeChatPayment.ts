@@ -1,6 +1,5 @@
 import { useApiRequest } from '~/composables/useApiRequest'
-
-type ApiEnvelope<T> = T | { data?: T | { data?: T } }
+import { unwrapApiEnvelope, type ApiEnvelope } from '~/utils/apiEnvelope'
 
 export interface WeChatPaymentSession {
   id: string
@@ -15,22 +14,6 @@ export interface WeChatPaymentSession {
 export interface CreateWeChatOrderInput {
   orderNumber: string
   idempotencyKey?: string
-}
-
-const unwrapApiData = <T>(payload: ApiEnvelope<T> | null | undefined): T | null => {
-  let current: unknown = payload
-
-  for (let depth = 0; depth < 3; depth += 1) {
-    if (!current || typeof current !== 'object') {
-      return (current as T) || null
-    }
-    if (!('data' in current)) {
-      return current as T
-    }
-    current = (current as { data?: unknown }).data
-  }
-
-  return null
 }
 
 const assertOrderNumber = (orderNumber: string) => {
@@ -57,7 +40,7 @@ export function useWeChatPayment() {
       body: JSON.stringify({ order_number: orderNumber }),
     }, 'Unable to start WeChat Pay payment')
 
-    const session = unwrapApiData<WeChatPaymentSession>(response)
+    const session = unwrapApiEnvelope<WeChatPaymentSession>(response)
     if (!session?.id) {
       throw new Error('Invalid WeChat Pay payment response')
     }
@@ -84,7 +67,7 @@ export function useWeChatPayment() {
       'Unable to confirm WeChat Pay payment',
     )
 
-    const result = unwrapApiData<WeChatPaymentSession>(response)
+    const result = unwrapApiEnvelope<WeChatPaymentSession>(response)
     if (!result?.id) {
       throw new Error('Invalid WeChat Pay confirmation response')
     }

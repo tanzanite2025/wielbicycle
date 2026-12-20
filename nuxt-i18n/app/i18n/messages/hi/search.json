@@ -5,5 +5,9 @@
   "popularAriaLabel": "लोकप्रिय खोजें",
   "recommendedProducts": "सुझाए गए उत्पाद",
   "recommendedProductsTitle": "लोकप्रिय विकल्पों से शुरुआत करें",
-  "recommendedCategoriesTitle": "प्रकार के अनुसार देखें"
+  "recommendedCategoriesTitle": "प्रकार के अनुसार देखें",
+  "loadingUrlCatalog": "URL कैटलॉग लोड हो रहा है…",
+  "failedToLoadPageSearchData": "पेज खोज डेटा लोड नहीं किया जा सका।",
+  "noMatchingPages": "कोई मिलान वाला पेज नहीं मिला।",
+  "noIndexedPages": "अभी तक कोई पेज इंडेक्स नहीं किया गया है।"
 }

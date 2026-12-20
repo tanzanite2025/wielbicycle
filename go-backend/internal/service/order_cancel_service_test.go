@@ -20,7 +20,7 @@ func TestCancelOrderRejectsPaidOrderWithoutChangingStateOrStock(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -54,7 +54,7 @@ func TestCancelOrderByNumberRejectsPaidPaymentStatusEvenWhenOrderIsPending(t *te
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -85,7 +85,7 @@ func TestCancelOrderRestoresStockForPendingUnpaidOrder(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -117,7 +117,7 @@ func TestCancelMadeToOrderDoesNotRestoreStock(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -143,7 +143,7 @@ func TestCancelOrderReversesCouponUsageWithoutDeletingAuditRecord(t *testing.T) 
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -173,7 +173,7 @@ func TestCancelOrderReversesCouponUsageWithoutDeletingAuditRecord(t *testing.T) 
 	_, err = orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",
@@ -190,7 +190,7 @@ func TestCancelOrderConcurrentRequestsRollbackOnlyOnce(t *testing.T) {
 	createdOrder, err := orderService.CreateOrder(
 		context.Background(),
 		42,
-		[]order.OrderItem{{ProductID: productRecord.ID, Quantity: 1}},
+		[]product.CartItem{{ProductID: productRecord.ID, Quantity: 1}},
 		testAddress(),
 		testAddress(),
 		"card",

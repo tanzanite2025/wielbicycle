@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Home",
+    "summary": "Storefront home page"
+  },
+  "company-about": {
+    "title": "About Us",
+    "summary": "Company and product philosophy"
+  },
+  "company-about-appearance": {
+    "title": "Carbon Rim Appearance & Customization",
+    "summary": "UD rim coatings, paintless surfaces, laser logos, custom lead times and brake track heat resistance"
+  },
+  "company-about-factory": {
+    "title": "Factory",
+    "summary": "Carbon rim factory, production scale and workshop flow"
+  },
+  "company-about-hole-patterns": {
+    "title": "Custom Carbon Rim Hole Patterns & Drilling Angles",
+    "summary": "Rim drilling layouts and spoke hole customization"
+  },
+  "company-certificates": {
+    "title": "Certificates",
+    "summary": "Company certificates"
+  }
+}

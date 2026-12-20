@@ -190,6 +190,39 @@ const sanitizedClassName = (value: string): string | null => {
   return classes.length > 0 ? classes.join(' ') : null
 }
 
+const sanitizedTextColor = (value: string): string | null => {
+  const color = value.trim()
+  if (/^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/i.test(color)) return color.toLowerCase()
+
+  const rgbMatch = color.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*(0|1|0?\.\d+))?\s*\)$/i)
+  if (!rgbMatch) return null
+
+  const red = Number(rgbMatch[1])
+  const green = Number(rgbMatch[2])
+  const blue = Number(rgbMatch[3])
+  const alpha = rgbMatch[4] ? Number(rgbMatch[4]) : null
+  if ([red, green, blue].some(channel => channel > 255) || (alpha !== null && (alpha < 0 || alpha > 1))) return null
+  return alpha === null ? `rgb(${red}, ${green}, ${blue})` : `rgba(${red}, ${green}, ${blue}, ${alpha})`
+}
+
+const sanitizedInlineStyle = (value: string): string | null => {
+  const safeDeclarations: string[] = []
+  for (const declaration of value.split(';')) {
+    const separatorIndex = declaration.indexOf(':')
+    if (separatorIndex < 0) continue
+
+    const property = declaration.slice(0, separatorIndex).trim().toLowerCase()
+    const styleValue = declaration.slice(separatorIndex + 1).trim()
+    if (property === 'color') {
+      const color = sanitizedTextColor(styleValue)
+      if (color) safeDeclarations.push(`color: ${color}`)
+    } else if (property === 'text-align' && ['left', 'center', 'right', 'justify'].includes(styleValue.toLowerCase())) {
+      safeDeclarations.push(`text-align: ${styleValue.toLowerCase()}`)
+    }
+  }
+  return safeDeclarations.length > 0 ? safeDeclarations.join('; ') : null
+}
+
 const sanitizedUrl = (
   value: string,
   allowedProtocols: ReadonlySet<string>,
@@ -232,6 +265,7 @@ const sanitizedAttributeValue = (
 
   if (booleanAttributes.has(name)) return true
   if (name === 'class') return sanitizedClassName(value)
+  if (name === 'style') return sanitizedInlineStyle(value)
   if (name === 'href' || name === 'cite') return sanitizedUrl(normalized, allowedLinkProtocols, context)
   if (name === 'src' || name === 'poster') {
     return sanitizedUrl(
@@ -272,6 +306,7 @@ const attributesForNode = (
   for (const attribute of node.attrs || []) {
     const name = attribute.name.toLowerCase()
     const isAllowed = name === 'class'
+      || name === 'style'
       || name.startsWith('aria-')
       || globalAttributes.has(name)
       || allowedAttributes.has(name)

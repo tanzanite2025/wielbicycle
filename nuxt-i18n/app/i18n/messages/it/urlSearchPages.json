@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Home",
+    "summary": "Pagina iniziale del negozio"
+  },
+  "company-about": {
+    "title": "Chi siamo",
+    "summary": "Filosofia aziendale e del prodotto"
+  },
+  "company-about-appearance": {
+    "title": "Aspetto e personalizzazione del cerchio in carbonio",
+    "summary": "Rivestimenti UD, superfici senza vernice, loghi laser, tempi di consegna personalizzati e resistenza al calore della pista frenante"
+  },
+  "company-about-factory": {
+    "title": "Fabbrica",
+    "summary": "Fabbrica di cerchi in carbonio, scala produttiva e flusso dell’officina"
+  },
+  "company-about-hole-patterns": {
+    "title": "Modelli di fori e angoli di foratura personalizzati per cerchi in carbonio",
+    "summary": "Layout dei fori del cerchio e personalizzazione dei fori per i raggi"
+  },
+  "company-certificates": {
+    "title": "Certificazioni",
+    "summary": "Certificati aziendali"
+  }
+}

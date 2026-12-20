@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "ir a comprar",
       "refresh": "Actualizar",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "chooseAvatar": "Cambiar avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Funciones de la cuenta"
@@ -55,7 +56,11 @@
       "cart": "Carrito"
     },
     "tabs": {
-      "ariaLabel": "Secciones de cuenta"
+      "ariaLabel": "Secciones de cuenta",
+      "cart": "Carrito",
+      "points": "Puntos",
+      "orders": "Pedidos",
+      "wishlist": "Lista de deseos"
     },
     "memberTitle": "mi cuenta",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Política de cookies",
     "privacy": "Política de privacidad",
-    "refundCancellation": "Reembolsos y cancelaciones",
+    "refundCancellation": "Política de reembolsos, devoluciones y cancelaciones",
     "terms": "Condiciones de servicio"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Búsquedas populares",
     "recommendedProducts": "Productos recomendados",
     "recommendedProductsTitle": "Empieza por los más populares",
-    "recommendedCategoriesTitle": "Explorar por tipo"
+    "recommendedCategoriesTitle": "Explorar por tipo",
+    "loadingUrlCatalog": "Cargando el catálogo de URL…",
+    "failedToLoadPageSearchData": "No se pudieron cargar los datos de búsqueda de páginas.",
+    "noMatchingPages": "No hay páginas coincidentes.",
+    "noIndexedPages": "Todavía no se ha indexado ninguna página."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Categorías de la tienda",
@@ -1637,19 +1646,23 @@
       "testReport": "Informes de pruebas",
       "warrantyBadge": "Solicitar garantía",
       "shippingOverview": "Opciones de entrega y seguimiento",
+      "shippingAndIssues": "Envíos y problemas de entrega",
+      "shippingTabDelivery": "Entrega",
+      "shippingTabIssues": "Incidencias",
       "submitWarranty": "Enviar una solicitud de garantía",
       "delivery-issues": "Envío perdido, dañado o incompleto",
-      "afterSalesBadge": "Reembolso · devolución",
+      "afterSalesBadge": "Reembolso · devolución · cancelación",
       "accidentalDamage": "Daños accidentales y reemplazo por accidente",
       "refundCancellationBadge": "Reembolso · cancelación",
       "shippingBadge": "Perdido · dañado",
       "warrantyCheckBadge": "Consultar estado",
       "warrantyPolicy": "Garantía por defectos de fabricación",
+      "warrantyCoverage": "Cobertura de garantía",
       "afterSales": "Pedidos y posventa",
       "shipping": "Envío y entrega",
       "warranty": "Garantía y solicitudes",
       "warrantyCheck": "Consultar estado de garantía",
-      "refundCancellation": "Reembolsos y cancelaciones",
+      "refundCancellation": "Reembolsos, devoluciones y cancelaciones",
       "returnsAndRefunds": "Devoluciones y reembolsos",
       "deliveryDelayTitle": "Entrega retrasada o seguimiento sin actualizar",
       "deliveryDelayContact": "Contactar con soporte",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Conversor de medidas de neumáticos",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Inicio",
+      "summary": "Página de inicio de la tienda"
+    },
+    "company-about": {
+      "title": "Sobre nosotros",
+      "summary": "Filosofía de la empresa y del producto"
+    },
+    "company-about-appearance": {
+      "title": "Apariencia y personalización de llantas de carbono",
+      "summary": "Recubrimientos UD, superficies sin pintura, logotipos láser, plazos personalizados y resistencia térmica de la pista de frenado"
+    },
+    "company-about-factory": {
+      "title": "Fábrica",
+      "summary": "Fábrica de llantas de carbono, escala de producción y flujo del taller"
+    },
+    "company-about-hole-patterns": {
+      "title": "Patrones de orificios y ángulos de perforación personalizados para llantas de carbono",
+      "summary": "Diseños de perforación de llantas y personalización de los orificios de los radios"
+    },
+    "company-certificates": {
+      "title": "Certificados",
+      "summary": "Certificados de la empresa"
+    }
   },
   "user": {
     "register": "Registrarse",

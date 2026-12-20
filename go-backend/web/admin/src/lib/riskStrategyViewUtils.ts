@@ -5,8 +5,8 @@ export interface RiskStrategyPagination {
   total_pages: number
 }
 
-export const formatDate = (dateString: unknown): string => (
-  dateString ? new Date(dateString as string | number | Date).toLocaleString('zh-CN') : '-'
+export const formatDate = (dateString: unknown, locale = 'zh-CN'): string => (
+  dateString ? new Date(dateString as string | number | Date).toLocaleString(locale) : '-'
 )
 
 export const formatMoney = (amount: unknown, currency = ''): string => {

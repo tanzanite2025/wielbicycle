@@ -7,6 +7,7 @@ type Handler struct {
 	faqService                      *service.FAQService
 	mediaService                    *service.MediaService
 	refundCancellationPolicyService *service.RefundCancellationPolicyService
+	shippingSupportContentService   *service.ShippingSupportContentService
 	categoryService                 *service.BlogCategoryService
 }
 
@@ -27,6 +28,12 @@ func (h *Handler) ConfigureRefundCancellationPolicyService(policyService *servic
 		return
 	}
 	h.refundCancellationPolicyService = policyService
+}
+
+func (h *Handler) ConfigureShippingSupportContentService(contentService *service.ShippingSupportContentService) {
+	if h != nil {
+		h.shippingSupportContentService = contentService
+	}
 }
 
 func (h *Handler) ConfigureBlogCategoryService(categoryService *service.BlogCategoryService) {

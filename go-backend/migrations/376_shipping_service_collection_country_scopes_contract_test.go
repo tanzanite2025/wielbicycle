@@ -8,8 +8,8 @@ import (
 func TestShippingServiceCollectionCountryScopesMigrationContract(t *testing.T) {
 	up := strings.ToLower(readMigrationFile(t, "376_add_shipping_service_collection_country_scopes.up.sql"))
 	for _, required := range []string{
-		"alter table shipping_fpx_channels",
-		"alter table shipping_yanwen_published_channels",
+		"alter table shipping_legacycarrier_channels",
+		"alter table shipping_legacyprovider_published_channels",
 		"add column if not exists countries text not null default '[]'",
 	} {
 		if !strings.Contains(up, required) {
@@ -19,8 +19,8 @@ func TestShippingServiceCollectionCountryScopesMigrationContract(t *testing.T) {
 
 	down := strings.ToLower(readMigrationFile(t, "376_add_shipping_service_collection_country_scopes.down.sql"))
 	for _, required := range []string{
-		"alter table shipping_yanwen_published_channels",
-		"alter table shipping_fpx_channels",
+		"alter table shipping_legacyprovider_published_channels",
+		"alter table shipping_legacycarrier_channels",
 		"drop column if exists countries",
 	} {
 		if !strings.Contains(down, required) {

@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Pergi berbelanja",
       "refresh": "Segarkan",
-      "retry": "Coba lagi"
+      "retry": "Coba lagi",
+      "chooseAvatar": "Ganti avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Fitur akun"
@@ -55,7 +56,11 @@
       "cart": "Gerobak"
     },
     "tabs": {
-      "ariaLabel": "Bagian akun"
+      "ariaLabel": "Bagian akun",
+      "cart": "Keranjang",
+      "points": "Poin",
+      "orders": "Pesanan",
+      "wishlist": "Daftar keinginan"
     },
     "memberTitle": "akun saya",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Kebijakan kuki",
     "privacy": "Kebijakan privasi",
-    "refundCancellation": "Kebijakan pengembalian dana dan pembatalan",
+    "refundCancellation": "Kebijakan Pengembalian Dana, Retur, dan Pembatalan",
     "terms": "Ketentuan layanan"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Pencarian populer",
     "recommendedProducts": "Produk rekomendasi",
     "recommendedProductsTitle": "Mulai dari pilihan populer",
-    "recommendedCategoriesTitle": "Jelajahi berdasarkan jenis"
+    "recommendedCategoriesTitle": "Jelajahi berdasarkan jenis",
+    "loadingUrlCatalog": "Memuat katalog URL…",
+    "failedToLoadPageSearchData": "Data pencarian halaman gagal dimuat.",
+    "noMatchingPages": "Tidak ada halaman yang cocok.",
+    "noIndexedPages": "Belum ada halaman yang diindeks."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Kategori toko",
@@ -1637,19 +1646,23 @@
       "testReport": "Laporan pengujian",
       "warrantyBadge": "Ajukan garansi",
       "shippingOverview": "Opsi pengiriman dan pelacakan",
+      "shippingAndIssues": "Pengiriman dan masalah pengantaran",
+      "shippingTabDelivery": "Pengiriman",
+      "shippingTabIssues": "Masalah",
       "submitWarranty": "Ajukan klaim garansi",
       "delivery-issues": "Paket hilang, rusak, atau tidak lengkap",
-      "afterSalesBadge": "Pengembalian dana · retur",
+      "afterSalesBadge": "Pengembalian dana · retur · pembatalan",
       "accidentalDamage": "Kerusakan akibat kecelakaan dan penggantian",
       "refundCancellationBadge": "Pengembalian dana · pembatalan",
       "shippingBadge": "Hilang · rusak",
       "warrantyCheckBadge": "Cek status",
       "warrantyPolicy": "Garansi cacat produksi",
+      "warrantyCoverage": "Cakupan garansi",
       "afterSales": "Pesanan dan layanan purnajual",
       "shipping": "Pengiriman dan pelacakan",
       "warranty": "Garansi dan klaim",
       "warrantyCheck": "Periksa status garansi",
-      "refundCancellation": "Pengembalian dana dan pembatalan",
+      "refundCancellation": "Pengembalian dana, retur, dan pembatalan",
       "returnsAndRefunds": "Retur dan pengembalian dana",
       "deliveryDelayTitle": "Pengiriman terlambat atau pelacakan tidak diperbarui",
       "deliveryDelayContact": "Hubungi dukungan pelanggan",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Konverter ukuran ban",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Beranda",
+      "summary": "Halaman utama toko"
+    },
+    "company-about": {
+      "title": "Tentang Kami",
+      "summary": "Filosofi perusahaan dan produk"
+    },
+    "company-about-appearance": {
+      "title": "Penampilan dan Kustomisasi Pelek Karbon",
+      "summary": "Lapisan UD, permukaan tanpa cat, logo laser, waktu pengerjaan khusus, dan ketahanan panas lintasan rem"
+    },
+    "company-about-factory": {
+      "title": "Pabrik",
+      "summary": "Pabrik pelek karbon, skala produksi, dan alur kerja bengkel"
+    },
+    "company-about-hole-patterns": {
+      "title": "Pola Lubang Pelek Karbon dan Sudut Pengeboran Kustom",
+      "summary": "Tata letak pengeboran pelek dan kustomisasi lubang jari-jari"
+    },
+    "company-certificates": {
+      "title": "Sertifikat",
+      "summary": "Sertifikat perusahaan"
+    }
   },
   "user": {
     "memberCenter": "Pusat Anggota",

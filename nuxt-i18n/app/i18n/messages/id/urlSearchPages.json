@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Beranda",
+    "summary": "Halaman utama toko"
+  },
+  "company-about": {
+    "title": "Tentang Kami",
+    "summary": "Filosofi perusahaan dan produk"
+  },
+  "company-about-appearance": {
+    "title": "Penampilan dan Kustomisasi Pelek Karbon",
+    "summary": "Lapisan UD, permukaan tanpa cat, logo laser, waktu pengerjaan khusus, dan ketahanan panas lintasan rem"
+  },
+  "company-about-factory": {
+    "title": "Pabrik",
+    "summary": "Pabrik pelek karbon, skala produksi, dan alur kerja bengkel"
+  },
+  "company-about-hole-patterns": {
+    "title": "Pola Lubang Pelek Karbon dan Sudut Pengeboran Kustom",
+    "summary": "Tata letak pengeboran pelek dan kustomisasi lubang jari-jari"
+  },
+  "company-certificates": {
+    "title": "Sertifikat",
+    "summary": "Sertifikat perusahaan"
+  }
+}

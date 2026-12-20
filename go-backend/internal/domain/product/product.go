@@ -2,6 +2,7 @@ package product
 
 import (
 	"encoding/json"
+	"errors"
 	"strings"
 	"time"
 
@@ -59,6 +60,8 @@ type Product struct {
 	ProductCategoryID              *uint                            `gorm:"index" json:"product_category_id"`
 	BrandID                        *uint                            `gorm:"index" json:"brand_id,omitempty"`
 	AfterSalesTemplateID           *uint                            `gorm:"index" json:"after_sales_template_id"`
+	ShippingTemplateBindingChanged bool                             `gorm:"-" json:"-"`
+	ShippingTemplateID             *uint                            `gorm:"index" json:"shipping_template_id"`
 	PackagingTemplateID            *uint                            `gorm:"index" json:"packaging_template_id"`
 	CustomsClassificationProfileID *uint                            `gorm:"index" json:"customs_classification_profile_id,omitempty"`
 	HSCode                         string                           `gorm:"column:hs_code;size:12" json:"hs_code"`
@@ -298,3 +301,5 @@ func (p *Product) DisplayPriceDecimal() string {
 	}
 	return formatted
 }
+
+var ErrInvalidShippingTemplateID = errors.New("invalid product shipping template ID")

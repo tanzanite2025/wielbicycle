@@ -27,6 +27,13 @@ import { createSeoJsonLdScript } from '~/utils/seo/jsonLd'
 import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "wheel-building-quality-checks",
+    "description": "Wheel building, spoke tension standards, and final quality checks.",
+    "icon": "lucide:wrench",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'supportTestReport.tabs.assembly.label',
   footerLabelFallback: 'Wheel Building & Quality Checks',

@@ -57,14 +57,18 @@ const checkToneMap: Record<string, AdminStatusTone> = {
 
 export const checkTone = (status?: string | null): AdminStatusTone => checkToneMap[status || ''] || 'gray'
 
-export const formatRouteCatalogDate = (value?: string | null): string => {
-  if (!value) return '未同步'
+export const formatRouteCatalogDate = (
+  value?: string | null,
+  locale = 'zh-CN',
+  fallback = '未同步',
+): string => {
+  if (!value) return fallback
   const normalizedValue = /(?:[zZ]|[+-]\d{2}:?\d{2})$/.test(value.trim())
     ? value
     : `${value}Z`
   const date = new Date(normalizedValue)
   if (Number.isNaN(date.getTime())) return value
-  return new Intl.DateTimeFormat('zh-CN', {
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: 'short',
     timeStyle: 'medium',
     timeZone: 'Asia/Shanghai',

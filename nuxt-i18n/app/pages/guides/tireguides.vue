@@ -81,6 +81,13 @@ import GuideCategoryChildRouteNavigationCards from '~/components/GuideCategoryCh
 import { useTireGuidePageSearchAndSocialMetadata } from '~/composables/seo/useTireGuidePageSearchAndSocialMetadata'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "tire-guides",
+    "description": "Tire sizing, pressure, inner tube, and tubeless setup and installation topics.",
+    "icon": "lucide:ruler",
+    "size": "feature",
+    "accent": "emerald"
+  },
   layout: 'products',
   pageShareToolbarInContent: true,
   footerLabelKey: 'products.nav.tireSizeCharts',

@@ -1,6 +1,7 @@
 import type { RouteRecordNormalized } from 'vue-router'
 import localeManifest from '../i18n/locales.manifest.js'
 import { virtualPageSubNavigationEntries } from './pageSubNavigationData.js'
+import type { PrimaryMegaNavRoutePresentation } from './primaryMegaNav.js'
 
 export interface FooterNavigationItemLabel {
   /** Optional i18n key declared by route metadata or a virtual tab. */
@@ -21,6 +22,8 @@ export interface FooterNavigationItem extends FooterNavigationItemLabel {
   /** Optional short action label shown beside the navigation label. */
   badgeKey?: string
   badgeFallback?: string
+  /** Optional mega-menu card presentation declared by the route. */
+  primaryMegaNavCard?: PrimaryMegaNavRoutePresentation
   /** Nested route or virtual-tab entries rendered below this node. */
   children?: FooterNavigationItem[]
 }
@@ -31,6 +34,7 @@ export interface FooterLink extends FooterNavigationItemLabel {
   external?: boolean
   badgeKey?: string
   badgeFallback?: string
+  primaryMegaNavCard?: PrimaryMegaNavRoutePresentation
 }
 
 export const isFooterLink = (item: FooterNavigationItem): item is FooterLink => (
@@ -46,6 +50,8 @@ export interface FooterSection {
   fallback?: string
   /** Landing page linked by the column title, separately from its child tools. */
   titleLinkTo?: string
+  /** Route label and presentation metadata for the linked section landing page. */
+  titleLink?: FooterNavigationItem
   links: FooterNavigationItem[]
 }
 
@@ -80,6 +86,7 @@ type FooterRouteMeta = {
   footerBadgeFallback?: string
   footerGroupLabelKey?: string
   footerGroupLabelFallback?: string
+  primaryMegaNavCard?: PrimaryMegaNavRoutePresentation
 }
 
 interface StaticFooterRouteCandidate {
@@ -216,6 +223,7 @@ const routeLabel = (route: RouteRecordNormalized, path: string): FooterLink => {
     ...(meta.footerLabelKey ? { labelKey: meta.footerLabelKey } : {}),
     ...(meta.footerBadgeKey ? { badgeKey: meta.footerBadgeKey } : {}),
     ...(meta.footerBadgeFallback ? { badgeFallback: meta.footerBadgeFallback } : {}),
+    ...(meta.primaryMegaNavCard ? { primaryMegaNavCard: meta.primaryMegaNavCard } : {}),
     fallback: meta.footerLabelFallback || humanizeRouteSegment(segment),
     to: path,
   }
@@ -316,68 +324,78 @@ const createSupportFooterNavigationLinks = (
     titleKey: 'footer.menus.support',
     titleFallback: 'Support',
   })
-  const findRouteLink = (path: string) => routeLinks.find(link => link.to === path)
-  const ordersAndAfterSalesLink = findRouteLink('/support/after-sales')
+  const findRouteLink = (path: string): FooterLink | undefined => {
+    const findInItems = (items: readonly FooterNavigationItem[]): FooterLink | undefined => {
+      for (const item of items) {
+        if (item.to === path && isFooterLink(item)) return item
+        if (item.children) {
+          const childLink = findInItems(item.children)
+          if (childLink) return childLink
+        }
+      }
+      return undefined
+    }
+
+    return findInItems(routeLinks)
+  }
   const shippingAndDeliveryLink = findRouteLink('/support/shipping')
   const warrantyAndClaimsLink = findRouteLink('/support/warranty')
   const warrantyStatusLink = findRouteLink('/support/warranty-check')
   const frequentlyAskedQuestionsLink = findRouteLink('/support/faqs')
   const paymentHelpLink = findRouteLink('/support/payment')
+  const accidentalDamageLink = findRouteLink('/support/warranty/accidental-damage')
+  const submitWarrantyLink = findRouteLink('/support/warranty/submit-warranty')
 
   const groupedLinks: FooterNavigationItem[] = []
 
-  if (ordersAndAfterSalesLink) {
-    groupedLinks.push({
-      ...ordersAndAfterSalesLink,
-      children: [
-        {
-          labelKey: 'support.nav.refundCancellation',
-          fallback: 'Refund and cancellation',
-          to: '/support/refund-cancellation',
-        },
-        {
-          labelKey: 'support.nav.returnsAndRefunds',
-          fallback: 'Returns and refunds',
-          to: '/support/after-sales#returns',
-        },
-      ],
-    })
-  }
+  groupedLinks.push({
+    labelKey: 'support.nav.refundCancellation',
+    fallback: 'Refunds, returns and cancellations',
+    to: '/support/refund-cancellation',
+    badgeKey: 'support.nav.afterSales',
+    badgeFallback: 'Orders and after-sales',
+  })
 
   if (shippingAndDeliveryLink) {
     groupedLinks.push({
-      ...shippingAndDeliveryLink,
-      children: [
-        {
-          labelKey: 'support.nav.shippingOverview',
-          fallback: 'Delivery options and tracking',
-          to: '/support/shipping/overview',
-        },
-        {
-          labelKey: 'support.nav.delivery-issues',
-          fallback: 'Lost, damaged, or missing deliveries',
-          to: '/support/shipping/delivery-issues',
-        },
-      ],
+      ...(shippingAndDeliveryLink.primaryMegaNavCard
+        ? { primaryMegaNavCard: shippingAndDeliveryLink.primaryMegaNavCard }
+        : {}),
+      labelKey: 'support.nav.shippingAndIssues',
+      fallback: 'Shipping and delivery issues',
+      to: '/support/shipping',
+      badgeKey: 'support.nav.shippingBadge',
+      badgeFallback: 'Lost or damaged',
     })
   }
 
   if (warrantyAndClaimsLink) {
-    groupedLinks.push({
-      ...warrantyAndClaimsLink,
-      children: [
-        {
-          labelKey: 'support.nav.warrantyPolicy',
-          fallback: 'Manufacturing defect warranty',
-          to: '/support/warranty/warranty',
-        },
-        {
-          labelKey: 'support.nav.accidentalDamage',
-          fallback: 'Accidental damage and crash replacement',
-          to: '/support/warranty/accidental-damage',
-        },
-      ],
-    })
+    groupedLinks.push(
+      {
+        ...(warrantyAndClaimsLink.primaryMegaNavCard
+          ? { primaryMegaNavCard: warrantyAndClaimsLink.primaryMegaNavCard }
+          : {}),
+        labelKey: 'support.nav.warrantyCoverage',
+        fallback: 'Warranty coverage',
+        to: '/support/warranty',
+      },
+      {
+        ...(accidentalDamageLink?.primaryMegaNavCard
+          ? { primaryMegaNavCard: accidentalDamageLink.primaryMegaNavCard }
+          : {}),
+        labelKey: 'support.nav.accidentalDamage',
+        fallback: 'Accidental damage and crash replacement',
+        to: '/support/warranty/accidental-damage',
+      },
+      {
+        ...(submitWarrantyLink?.primaryMegaNavCard
+          ? { primaryMegaNavCard: submitWarrantyLink.primaryMegaNavCard }
+          : {}),
+        labelKey: 'support.nav.submitWarranty',
+        fallback: 'Submit a warranty claim',
+        to: '/support/warranty/submit-warranty',
+      },
+    )
   }
 
   for (const link of [warrantyStatusLink, frequentlyAskedQuestionsLink, paymentHelpLink]) {
@@ -560,6 +578,7 @@ export const createFooterMenusFromRoutes = (
         titleKey: section.titleKey,
         fallback: section.titleFallback,
         ...(titleRoute ? { titleLinkTo: titleRoute.path } : {}),
+        ...(titleRoute ? { titleLink: routeLabel(titleRoute.route, titleRoute.path) } : {}),
         links: section.id === 'shop'
           ? [...(options.shopLinks || [])]
           : links,

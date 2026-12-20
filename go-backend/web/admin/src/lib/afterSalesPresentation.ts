@@ -50,11 +50,23 @@ const afterSalesTransitionMap: Record<string, string[]> = {
   exception: ['reviewing', 'cancelled'],
 }
 
-export const getAfterSalesStatusName = (status?: string | null): string =>
-  afterSalesStatusOptions.find((option) => option.value === status)?.label || status || '-'
+export const getAfterSalesStatusName = (
+  status?: string | null,
+  translate?: (key: string) => string,
+): string => {
+  const option = afterSalesStatusOptions.find((candidate) => candidate.value === status)
+  if (option && translate) return translate(`afterSales.status.${option.value}`)
+  return option?.label || status || '-'
+}
 
-export const getAfterSalesTypeName = (type?: string | null): string =>
-  afterSalesTypeOptions.find((option) => option.value === type)?.label || type || '-'
+export const getAfterSalesTypeName = (
+  type?: string | null,
+  translate?: (key: string) => string,
+): string => {
+  const option = afterSalesTypeOptions.find((candidate) => candidate.value === type)
+  if (option && translate) return translate(`afterSales.type.${option.value}`)
+  return option?.label || type || '-'
+}
 
 export const getAfterSalesNextStatuses = (status?: string | null): string[] => [
   ...(afterSalesTransitionMap[status || ''] || []),

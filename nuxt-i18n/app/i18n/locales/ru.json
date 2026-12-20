@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Перейти в магазин",
       "refresh": "Обновить",
-      "retry": "Повторить попытку"
+      "retry": "Повторить попытку",
+      "chooseAvatar": "Изменить аватар"
     },
     "loginPrompt": {
       "featuresLabel": "Функции аккаунта"
@@ -55,7 +56,11 @@
       "cart": "Корзина"
     },
     "tabs": {
-      "ariaLabel": "Разделы аккаунта"
+      "ariaLabel": "Разделы аккаунта",
+      "cart": "Корзина",
+      "points": "Баллы",
+      "orders": "Заказы",
+      "wishlist": "Список желаний"
     },
     "memberTitle": "Мой аккаунт",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Политика использования файлов cookie",
     "privacy": "Политика конфиденциальности",
-    "refundCancellation": "Возврат средств и отмена заказа",
+    "refundCancellation": "Правила возврата средств, возврата товара и отмены",
     "terms": "Условия использования"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Популярные запросы",
     "recommendedProducts": "Рекомендуемые товары",
     "recommendedProductsTitle": "Начните с популярных товаров",
-    "recommendedCategoriesTitle": "Выбрать по типу"
+    "recommendedCategoriesTitle": "Выбрать по типу",
+    "loadingUrlCatalog": "Загрузка каталога URL…",
+    "failedToLoadPageSearchData": "Не удалось загрузить данные поиска страниц.",
+    "noMatchingPages": "Подходящие страницы не найдены.",
+    "noIndexedPages": "Пока нет проиндексированных страниц."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Категории магазина",
@@ -1637,19 +1646,23 @@
       "testReport": "Отчёты об испытаниях",
       "warrantyBadge": "Подать заявку",
       "shippingOverview": "Варианты доставки и отслеживание",
+      "shippingAndIssues": "Доставка и проблемы с доставкой",
+      "shippingTabDelivery": "Доставка",
+      "shippingTabIssues": "Проблемы",
       "submitWarranty": "Подать заявку на гарантию",
       "delivery-issues": "Утерянная, повреждённая или неполная посылка",
-      "afterSalesBadge": "Возврат · компенсация",
+      "afterSalesBadge": "Возврат средств · возврат товара · отмена",
       "accidentalDamage": "Случайные повреждения и замена после аварии",
       "refundCancellationBadge": "Возврат · отмена",
       "shippingBadge": "Утеряно · повреждено",
       "warrantyCheckBadge": "Проверить статус",
       "warrantyPolicy": "Гарантия на производственные дефекты",
+      "warrantyCoverage": "Объём гарантии",
       "afterSales": "Заказы и послепродажное обслуживание",
       "shipping": "Доставка и отслеживание",
       "warranty": "Гарантия и обращения",
       "warrantyCheck": "Проверить статус гарантии",
-      "refundCancellation": "Возврат средств и отмена",
+      "refundCancellation": "Возврат средств, возврат товара и отмена",
       "returnsAndRefunds": "Возврат товара и денег",
       "deliveryDelayTitle": "Задержка доставки или отсутствие обновлений отслеживания",
       "deliveryDelayContact": "Связаться с поддержкой",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Конвертер маркировки размеров шин",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Главная",
+      "summary": "Главная страница магазина"
+    },
+    "company-about": {
+      "title": "О нас",
+      "summary": "Философия компании и продуктов"
+    },
+    "company-about-appearance": {
+      "title": "Внешний вид и настройка карбонового обода",
+      "summary": "UD-покрытия, поверхности без окраски, лазерные логотипы, индивидуальные сроки изготовления и термостойкость тормозной дорожки"
+    },
+    "company-about-factory": {
+      "title": "Фабрика",
+      "summary": "Фабрика карбоновых ободов, производственные мощности и работа цеха"
+    },
+    "company-about-hole-patterns": {
+      "title": "Индивидуальная схема отверстий и углы сверления карбонового обода",
+      "summary": "Схемы сверления обода и настройка отверстий для спиц"
+    },
+    "company-certificates": {
+      "title": "Сертификаты",
+      "summary": "Сертификаты компании"
+    }
   },
   "user": {
     "register": "Регистрация",

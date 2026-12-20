@@ -2,12 +2,9 @@
 // requested translation without also downloading the English fallback.
 export const fullyTranslatedStorefrontPageMessageNamespaces: ReadonlySet<string> = new Set([
   'home',
-  'supportShipping',
   'supportPayment',
-  'supportAfterSales',
   'supportWarranty',
   'supportWarrantyCheck',
-  'warrantyDamagedLost',
   'warrantyPolicy',
   'warrantyAccidentalDamage',
   'warrantySubmitClaim',

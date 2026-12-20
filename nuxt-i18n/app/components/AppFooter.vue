@@ -19,7 +19,7 @@
       </div>
 
       <div class="footer-menus-wrapper">
-        <FooterMenus :menus="routeMenuSections" />
+        <FooterMenus :menus="routeMenuSections" wait-for-translations />
       </div>
 
       <div v-if="$slots.widgets" class="footer-widgets">

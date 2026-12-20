@@ -8,14 +8,11 @@ import { createServer } from 'vite'
 import { createSSRApp, defineComponent, h, type Component } from 'vue'
 import { createI18n } from 'vue-i18n'
 import type { RouteRecordNormalized } from 'vue-router'
+import type { FooterNavigationItem, FooterSection } from '../app/utils/footerMenus.js'
 
 type MobileNavigationHrefAlignmentTestContext = {
   routes: RouteRecordNormalized[]
   productCategories: Array<Record<string, unknown>>
-}
-
-type MobileNavigationHrefAlignmentSsrContext = {
-  teleports?: Record<string, string>
 }
 
 const frontendDirectory = fileURLToPath(new URL('..', import.meta.url))
@@ -120,15 +117,19 @@ const extractRenderedAnchorHrefs = (markup: string): string[] => (
   [...markup.matchAll(/\shref="([^"]+)"/g)].map(([, href]) => href || '').sort()
 )
 
+const flattenMobileNavigationMenuLinks = (items: readonly FooterNavigationItem[]): FooterNavigationItem[] => (
+  items.flatMap(({ children, ...item }) => [
+    item,
+    ...flattenMobileNavigationMenuLinks(children || []),
+  ])
+)
+
 try {
   const footerSiteOverviewComponent = (await componentCompilationServer.ssrLoadModule(
     '/app/components/FooterSiteOverview.vue',
   )).default as Component
   const footerMenusComponent = (await componentCompilationServer.ssrLoadModule(
     '/app/components/FooterMenus.vue',
-  )).default as Component
-  const mobileNavigationDialogComponent = (await componentCompilationServer.ssrLoadModule(
-    '/app/components/MobileStorefrontSiteNavigationDialog.vue',
   )).default as Component
   const { useStorefrontFooterNavigationSections } = await componentCompilationServer.ssrLoadModule(
     '/app/composables/useStorefrontFooterNavigationSections.ts',
@@ -149,11 +150,24 @@ try {
             waitForTranslations: false,
           }),
         ]),
-        h(mobileNavigationDialogComponent, {
-          open: true,
-          dialogId: 'mobile-storefront-site-navigation-dialog',
-        }),
       ])
+    },
+  })
+
+  const renderMobileNavigationMenuPages = defineComponent({
+    setup() {
+      const { allFooterNavigationSections } = useStorefrontFooterNavigationSections()
+
+      return () => h('main', (allFooterNavigationSections.value as FooterSection[]).map((section: FooterSection) => (
+        h(footerMenusComponent, {
+          key: section.id,
+          menus: [{ ...section, links: flattenMobileNavigationMenuLinks(section.links) }],
+          mobileNavigationDrilldown: true,
+          hideSectionTitles: true,
+          waitForTranslations: false,
+          idPrefix: `mobile-navigation-${section.id}`,
+        })
+      )))
     },
   })
 
@@ -177,20 +191,30 @@ try {
     setup: () => () => h('svg', { 'aria-hidden': 'true' }),
   }))
 
-  const ssrContext: MobileNavigationHrefAlignmentSsrContext = {}
-  const footerAndDialogMarkup = await renderToString(application, ssrContext)
-  const renderedFooterHrefs = extractRenderedAnchorHrefs(footerAndDialogMarkup)
-  const renderedMobileDialogHrefs = extractRenderedAnchorHrefs(ssrContext.teleports?.body || '')
+  const footerMarkup = await renderToString(application)
+  const renderedFooterHrefs = extractRenderedAnchorHrefs(footerMarkup)
+
+  const mobileNavigationApplication = createSSRApp(renderMobileNavigationMenuPages)
+  mobileNavigationApplication.use(i18n)
+  mobileNavigationApplication.component('NuxtLink', defineComponent({
+    props: ['to'],
+    setup: (props, { slots }) => () => h('a', { href: props.to }, slots.default?.()),
+  }))
+  mobileNavigationApplication.component('Icon', defineComponent({
+    setup: () => () => h('svg', { 'aria-hidden': 'true' }),
+  }))
+  const mobileNavigationMarkup = await renderToString(mobileNavigationApplication)
+  const renderedMobileMenuHrefs = extractRenderedAnchorHrefs(mobileNavigationMarkup)
 
   assert.deepEqual(
-    renderedMobileDialogHrefs,
+    renderedMobileMenuHrefs,
     renderedFooterHrefs,
-    'Mobile navigation anchor hrefs must exactly match every link rendered by the footer.',
+    'Each mobile navigation section must expose exactly the same canonical links as the footer.',
   )
-  assert.ok(renderedMobileDialogHrefs.includes('/zh_cn/shop/wheel-parts'))
-  assert.ok(renderedMobileDialogHrefs.includes('/zh_cn/shop/spokes'))
+  assert.ok(renderedMobileMenuHrefs.includes('/zh_cn/shop/wheel-parts'))
+  assert.ok(renderedMobileMenuHrefs.includes('/zh_cn/shop/spokes'))
 
-  console.log(`Mobile navigation hrefs match the server-rendered footer (${renderedFooterHrefs.length} links).`)
+  console.log(`Mobile navigation section links match the server-rendered footer (${renderedFooterHrefs.length} links).`)
 } finally {
   await componentCompilationServer.close()
   delete globalMobileNavigationHrefAlignmentTestContext.mobileNavigationHrefAlignmentTestContext

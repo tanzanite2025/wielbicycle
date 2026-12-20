@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
+  touch-action: pan-x pan-y;
 }
 
 .wheelset-standards__rail::-webkit-scrollbar {

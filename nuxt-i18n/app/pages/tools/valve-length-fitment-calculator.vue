@@ -10,6 +10,13 @@ import { usePageMessages } from '~/composables/usePageMessages'
 import { useTireGuidePageSearchAndSocialMetadata } from '~/composables/seo/useTireGuidePageSearchAndSocialMetadata'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "valve-length-fitment-calculator",
+    "description": "Match inner-tube size, valve, material, and deep-rim valve length with the complete guide and calculator.",
+    "icon": "lucide:circle-gauge",
+    "size": "standard",
+    "accent": "emerald"
+  },
   path: '/tools/valve-length-fitment-calculator',
   layout: 'products',
   footerLabelKey: 'toolsNavigation.valveLengthFitmentCalculatorLabel',

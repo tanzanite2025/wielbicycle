@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Pergi kedai",
       "refresh": "Segarkan semula",
-      "retry": "Cuba semula"
+      "retry": "Cuba semula",
+      "chooseAvatar": "Tukar avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Ciri akaun"
@@ -55,7 +56,11 @@
       "cart": "Troli"
     },
     "tabs": {
-      "ariaLabel": "Bahagian akaun"
+      "ariaLabel": "Bahagian akaun",
+      "cart": "Troli",
+      "points": "Mata",
+      "orders": "Pesanan",
+      "wishlist": "Senarai hajat"
     },
     "memberTitle": "akaun saya",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Dasar kuki",
     "privacy": "Dasar privasi",
-    "refundCancellation": "Dasar bayaran balik dan pembatalan",
+    "refundCancellation": "Dasar Bayaran Balik, Pemulangan dan Pembatalan",
     "terms": "Syarat perkhidmatan"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Carian popular",
     "recommendedProducts": "Produk disyorkan",
     "recommendedProductsTitle": "Mulakan dengan pilihan popular",
-    "recommendedCategoriesTitle": "Lihat mengikut jenis"
+    "recommendedCategoriesTitle": "Lihat mengikut jenis",
+    "loadingUrlCatalog": "Memuatkan katalog URL…",
+    "failedToLoadPageSearchData": "Data carian halaman gagal dimuatkan.",
+    "noMatchingPages": "Tiada halaman yang sepadan.",
+    "noIndexedPages": "Tiada halaman diindeks lagi."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Kategori kedai",
@@ -1637,19 +1646,23 @@
       "testReport": "Laporan ujian",
       "warrantyBadge": "Mohon waranti",
       "shippingOverview": "Pilihan penghantaran dan penjejakan",
+      "shippingAndIssues": "Penghantaran dan masalah penghantaran",
+      "shippingTabDelivery": "Penghantaran",
+      "shippingTabIssues": "Isu",
       "submitWarranty": "Hantar tuntutan waranti",
       "delivery-issues": "Bungkusan hilang, rosak atau tidak lengkap",
-      "afterSalesBadge": "Bayaran balik · pulangan",
+      "afterSalesBadge": "Bayaran balik · pemulangan · pembatalan",
       "accidentalDamage": "Kerosakan akibat kemalangan dan penggantian",
       "refundCancellationBadge": "Bayaran balik · pembatalan",
       "shippingBadge": "Hilang · rosak",
       "warrantyCheckBadge": "Semak status",
       "warrantyPolicy": "Waranti kecacatan pembuatan",
+      "warrantyCoverage": "Liputan waranti",
       "afterSales": "Pesanan dan khidmat selepas jualan",
       "shipping": "Penghantaran dan penjejakan",
       "warranty": "Waranti dan tuntutan",
       "warrantyCheck": "Semak status waranti",
-      "refundCancellation": "Bayaran balik dan pembatalan",
+      "refundCancellation": "Bayaran balik, pemulangan dan pembatalan",
       "returnsAndRefunds": "Pemulangan dan bayaran balik",
       "deliveryDelayTitle": "Penghantaran lewat atau penjejakan tidak dikemas kini",
       "deliveryDelayContact": "Hubungi sokongan pelanggan",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Penukar ukuran tayar",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Laman Utama",
+      "summary": "Halaman utama kedai"
+    },
+    "company-about": {
+      "title": "Tentang Kami",
+      "summary": "Falsafah syarikat dan produk"
+    },
+    "company-about-appearance": {
+      "title": "Penampilan dan Penyesuaian Rim Karbon",
+      "summary": "Salutan UD, permukaan tanpa cat, logo laser, tempoh penghantaran tersuai dan ketahanan haba laluan brek"
+    },
+    "company-about-factory": {
+      "title": "Kilang",
+      "summary": "Kilang rim karbon, skala pengeluaran dan aliran kerja bengkel"
+    },
+    "company-about-hole-patterns": {
+      "title": "Corak Lubang Rim Karbon Tersuai dan Sudut Penggerudian",
+      "summary": "Susun atur penggerudian rim dan penyesuaian lubang jejari"
+    },
+    "company-certificates": {
+      "title": "Sijil",
+      "summary": "Sijil syarikat"
+    }
   },
   "user": {
     "memberCenter": "Pusat Ahli",

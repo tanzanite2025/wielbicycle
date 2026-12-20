@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Gå til shoppen",
       "refresh": "Opdater",
-      "retry": "Prøv igen"
+      "retry": "Prøv igen",
+      "chooseAvatar": "Skift avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Kontofunktioner"
@@ -55,7 +56,11 @@
       "cart": "Vogn"
     },
     "tabs": {
-      "ariaLabel": "Kontosektioner"
+      "ariaLabel": "Kontosektioner",
+      "cart": "Indkøbskurv",
+      "points": "Point",
+      "orders": "Ordrer",
+      "wishlist": "Ønskeliste"
     },
     "memberTitle": "Min konto",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Cookiepolitik",
     "privacy": "Privatlivspolitik",
-    "refundCancellation": "Tilbagebetaling og annullering",
+    "refundCancellation": "Politik for refundering, returnering og annullering",
     "terms": "Brugsbetingelser"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Populære søgninger",
     "recommendedProducts": "Anbefalede produkter",
     "recommendedProductsTitle": "Start med populære valg",
-    "recommendedCategoriesTitle": "Gennemse efter type"
+    "recommendedCategoriesTitle": "Gennemse efter type",
+    "loadingUrlCatalog": "Indlæser URL-katalog…",
+    "failedToLoadPageSearchData": "Sidedata til søgning kunne ikke indlæses.",
+    "noMatchingPages": "Ingen matchende sider.",
+    "noIndexedPages": "Der er endnu ikke indekseret nogen sider."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Butikskategorier",
@@ -1637,19 +1646,23 @@
       "testReport": "Testrapporter",
       "warrantyBadge": "Ansøg om garanti",
       "shippingOverview": "Leveringsmuligheder og sporing",
+      "shippingAndIssues": "Forsendelse og leveringsproblemer",
+      "shippingTabDelivery": "Levering",
+      "shippingTabIssues": "Problemer",
       "submitWarranty": "Indsend en garantisag",
       "delivery-issues": "Mistet, beskadiget eller manglende levering",
-      "afterSalesBadge": "Refusion · retur",
+      "afterSalesBadge": "Refusion · retur · annullering",
       "accidentalDamage": "Uheldsskader og crash replacement",
       "refundCancellationBadge": "Refusion · annullering",
       "shippingBadge": "Mistet · beskadiget",
       "warrantyCheckBadge": "Kontrollér status",
       "warrantyPolicy": "Garanti ved produktionsfejl",
+      "warrantyCoverage": "Garantidækning",
       "afterSales": "Ordrer og service efter køb",
       "shipping": "Levering og forsendelse",
       "warranty": "Garanti og ansøgninger",
       "warrantyCheck": "Kontrollér garantistatus",
-      "refundCancellation": "Refundering og annullering",
+      "refundCancellation": "Refundering, returnering og annullering",
       "returnsAndRefunds": "Returnering og refundering",
       "deliveryDelayTitle": "Levering forsinket eller sporing uden opdatering",
       "deliveryDelayContact": "Kontakt kundeservice",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Omregner til dækstørrelser",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Hjem",
+      "summary": "Butikkens startside"
+    },
+    "company-about": {
+      "title": "Om os",
+      "summary": "Virksomheds- og produktfilosofi"
+    },
+    "company-about-appearance": {
+      "title": "Carbonfælgens udseende og tilpasning",
+      "summary": "UD-belægninger, lakeringsfri overflader, laserlogoer, tilpassede leveringstider og varmebestandighed i bremsesporet"
+    },
+    "company-about-factory": {
+      "title": "Fabrik",
+      "summary": "Carbonfælgsfabrik, produktionskapacitet og arbejdsgang i værkstedet"
+    },
+    "company-about-hole-patterns": {
+      "title": "Brugerdefinerede carbonfælghulmønstre og borevinkler",
+      "summary": "Borelayouts i fælgen og tilpasning af egerhuller"
+    },
+    "company-certificates": {
+      "title": "Certifikater",
+      "summary": "Virksomhedens certifikater"
+    }
   },
   "user": {
     "register": "Tilmeld",

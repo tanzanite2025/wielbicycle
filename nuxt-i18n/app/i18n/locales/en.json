@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Go to shop",
       "refresh": "Refresh",
-      "retry": "Retry"
+      "retry": "Retry",
+      "chooseAvatar": "Change avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Account features"
@@ -55,7 +56,11 @@
       "cart": "Cart"
     },
     "tabs": {
-      "ariaLabel": "Account sections"
+      "ariaLabel": "Account sections",
+      "cart": "Cart",
+      "points": "Points",
+      "orders": "Orders",
+      "wishlist": "Wishlist"
     },
     "memberTitle": "My account",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Cookie policy",
     "privacy": "Privacy policy",
-    "refundCancellation": "Refund & cancellation policy",
+    "refundCancellation": "Refunds, Returns and Cancellations Policy",
     "terms": "Terms of service"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Popular searches",
     "recommendedProducts": "Recommended Products",
     "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedCategoriesTitle": "Browse by type",
+    "loadingUrlCatalog": "Loading URL catalog...",
+    "failedToLoadPageSearchData": "Failed to load page search data.",
+    "noMatchingPages": "No matching pages.",
+    "noIndexedPages": "No pages have been indexed yet."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Shop categories",
@@ -1637,19 +1646,23 @@
       "testReport": "Test reports",
       "warrantyBadge": "Apply for warranty",
       "shippingOverview": "Delivery options and tracking",
+      "shippingAndIssues": "Shipping and delivery issues",
+      "shippingTabDelivery": "Delivery",
+      "shippingTabIssues": "Issues",
       "submitWarranty": "Submit a warranty claim",
       "delivery-issues": "Lost, damaged, or missing deliveries",
-      "afterSalesBadge": "Refunds · returns",
+      "afterSalesBadge": "Refunds · returns · cancellations",
       "accidentalDamage": "Accidental damage and crash replacement",
       "refundCancellationBadge": "Refunds · cancellations",
       "shippingBadge": "Lost · damaged",
       "warrantyCheckBadge": "Check status",
       "warrantyPolicy": "Manufacturing defect warranty",
+      "warrantyCoverage": "Warranty coverage",
       "afterSales": "Orders and after-sales",
       "shipping": "Shipping and delivery",
       "warranty": "Warranty and claims",
       "warrantyCheck": "Check warranty status",
-      "refundCancellation": "Refunds and cancellations",
+      "refundCancellation": "Refunds, returns and cancellations",
       "returnsAndRefunds": "Returns and refunds",
       "deliveryDelayTitle": "Delivery is delayed or tracking has stopped",
       "deliveryDelayContact": "Contact customer support",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Tire size marking converter",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Home",
+      "summary": "Storefront home page"
+    },
+    "company-about": {
+      "title": "About Us",
+      "summary": "Company and product philosophy"
+    },
+    "company-about-appearance": {
+      "title": "Carbon Rim Appearance & Customization",
+      "summary": "UD rim coatings, paintless surfaces, laser logos, custom lead times and brake track heat resistance"
+    },
+    "company-about-factory": {
+      "title": "Factory",
+      "summary": "Carbon rim factory, production scale and workshop flow"
+    },
+    "company-about-hole-patterns": {
+      "title": "Custom Carbon Rim Hole Patterns & Drilling Angles",
+      "summary": "Rim drilling layouts and spoke hole customization"
+    },
+    "company-certificates": {
+      "title": "Certificates",
+      "summary": "Company certificates"
+    }
   },
   "user": {
     "memberCenter": "Member Center",

@@ -2,110 +2,110 @@
   <Dialog v-model:open="dialogOpen">
     <DialogContent size="full" mobile-height="available" class="max-w-[1400px]">
       <DialogHeader>
-        <DialogTitle>PayPal 商业发票样式预览</DialogTitle>
-        <DialogDescription>填写样例数据后生成 PDF，只用于查看排版，不会上传或提交 PayPal。</DialogDescription>
+        <DialogTitle>{{ t('paypalInvoicePreview.title') }}</DialogTitle>
+        <DialogDescription>{{ t('paypalInvoicePreview.description') }}</DialogDescription>
       </DialogHeader>
 
       <div class="grid min-w-0 gap-5 lg:min-h-0 lg:grid-cols-[minmax(360px,0.8fr)_minmax(0,1.2fr)]">
         <form class="min-h-0 space-y-4 overflow-auto pr-1" @submit.prevent="renderPreview">
           <section class="space-y-3">
-            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Document</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('paypalInvoicePreview.sections.document') }}</h3>
             <div class="grid gap-3 sm:grid-cols-2">
-              <Input v-model="form.document_number" placeholder="Document number" />
+              <Input v-model="form.document_number" :placeholder="t('paypalInvoicePreview.fields.documentNumber')" />
               <Input v-model="form.document_date" type="date" />
-              <Input v-model="form.currency" placeholder="Currency" />
-              <Input v-model="form.payment_reference" placeholder="PayPal payment reference" />
-              <Input v-model="form.payment_method" placeholder="Payment method" />
-              <Input v-model="form.payment_status" placeholder="Payment status" />
+              <Input v-model="form.currency" :placeholder="t('paypalInvoicePreview.fields.currency')" />
+              <Input v-model="form.payment_reference" :placeholder="t('paypalInvoicePreview.fields.paymentReference')" />
+              <Input v-model="form.payment_method" :placeholder="t('paypalInvoicePreview.fields.paymentMethod')" />
+              <Input v-model="form.payment_status" :placeholder="t('paypalInvoicePreview.fields.paymentStatus')" />
             </div>
           </section>
 
           <section class="space-y-3">
-            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Seller</h3>
-            <Input v-model="form.seller.name" placeholder="Seller name" />
-            <Textarea v-model="form.seller.address" rows="3" placeholder="Seller address" />
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('paypalInvoicePreview.sections.seller') }}</h3>
+            <Input v-model="form.seller.name" :placeholder="t('paypalInvoicePreview.fields.sellerName')" />
+            <Textarea v-model="form.seller.address" rows="3" :placeholder="t('paypalInvoicePreview.fields.sellerAddress')" />
             <div class="grid gap-3 sm:grid-cols-2">
-              <Input v-model="form.seller.email" placeholder="Seller email" />
-              <Input v-model="form.seller.phone" placeholder="Seller phone" />
-              <Input v-model="form.seller.website" placeholder="Seller website" />
-              <Input v-model="form.seller.tax_id" placeholder="Seller tax ID / VAT ID / GST ID" />
+              <Input v-model="form.seller.email" :placeholder="t('paypalInvoicePreview.fields.sellerEmail')" />
+              <Input v-model="form.seller.phone" :placeholder="t('paypalInvoicePreview.fields.sellerPhone')" />
+              <Input v-model="form.seller.website" :placeholder="t('paypalInvoicePreview.fields.sellerWebsite')" />
+              <Input v-model="form.seller.tax_id" :placeholder="t('paypalInvoicePreview.fields.sellerTaxId')" />
             </div>
           </section>
 
           <section class="space-y-3">
-            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Bill To</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('paypalInvoicePreview.sections.billTo') }}</h3>
             <div class="grid gap-3 sm:grid-cols-2">
-              <Input v-model="form.bill_to.name" placeholder="Customer name" />
-              <Input v-model="form.bill_to.email" placeholder="Customer email" />
-              <Input v-model="form.bill_to.line1" placeholder="Address line 1" />
-              <Input v-model="form.bill_to.line2" placeholder="Address line 2" />
-              <Input v-model="form.bill_to.city" placeholder="City" />
-              <Input v-model="form.bill_to.state" placeholder="State / Province" />
-              <Input v-model="form.bill_to.postal_code" placeholder="Postal code" />
-              <Input v-model="form.bill_to.country" placeholder="Country" />
+              <Input v-model="form.bill_to.name" :placeholder="t('paypalInvoicePreview.fields.customerName')" />
+              <Input v-model="form.bill_to.email" :placeholder="t('paypalInvoicePreview.fields.customerEmail')" />
+              <Input v-model="form.bill_to.line1" :placeholder="t('paypalInvoicePreview.fields.addressLine', { number: 1 })" />
+              <Input v-model="form.bill_to.line2" :placeholder="t('paypalInvoicePreview.fields.addressLine', { number: 2 })" />
+              <Input v-model="form.bill_to.city" :placeholder="t('paypalInvoicePreview.fields.city')" />
+              <Input v-model="form.bill_to.state" :placeholder="t('paypalInvoicePreview.fields.stateProvince')" />
+              <Input v-model="form.bill_to.postal_code" :placeholder="t('paypalInvoicePreview.fields.postalCode')" />
+              <Input v-model="form.bill_to.country" :placeholder="t('paypalInvoicePreview.fields.country')" />
             </div>
           </section>
 
           <section class="space-y-3">
-            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Ship To</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('paypalInvoicePreview.sections.shipTo') }}</h3>
             <div class="grid gap-3 sm:grid-cols-2">
-              <Input v-model="form.ship_to.name" placeholder="Recipient name" />
-              <Input v-model="form.ship_to.email" placeholder="Recipient email" />
-              <Input v-model="form.ship_to.line1" placeholder="Address line 1" />
-              <Input v-model="form.ship_to.line2" placeholder="Address line 2" />
-              <Input v-model="form.ship_to.city" placeholder="City" />
-              <Input v-model="form.ship_to.state" placeholder="State / Province" />
-              <Input v-model="form.ship_to.postal_code" placeholder="Postal code" />
-              <Input v-model="form.ship_to.country" placeholder="Country" />
+              <Input v-model="form.ship_to.name" :placeholder="t('paypalInvoicePreview.fields.recipientName')" />
+              <Input v-model="form.ship_to.email" :placeholder="t('paypalInvoicePreview.fields.recipientEmail')" />
+              <Input v-model="form.ship_to.line1" :placeholder="t('paypalInvoicePreview.fields.addressLine', { number: 1 })" />
+              <Input v-model="form.ship_to.line2" :placeholder="t('paypalInvoicePreview.fields.addressLine', { number: 2 })" />
+              <Input v-model="form.ship_to.city" :placeholder="t('paypalInvoicePreview.fields.city')" />
+              <Input v-model="form.ship_to.state" :placeholder="t('paypalInvoicePreview.fields.stateProvince')" />
+              <Input v-model="form.ship_to.postal_code" :placeholder="t('paypalInvoicePreview.fields.postalCode')" />
+              <Input v-model="form.ship_to.country" :placeholder="t('paypalInvoicePreview.fields.country')" />
             </div>
           </section>
 
           <section class="space-y-3">
             <div class="flex items-center justify-between gap-3">
-              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Items</h3>
+              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('paypalInvoicePreview.sections.items') }}</h3>
               <Button type="button" variant="outline" size="sm" class="rounded-full" @click="addItem">
                 <Plus class="size-3.5" />
-                添加商品
+                {{ t('paypalInvoicePreview.addItem') }}
               </Button>
             </div>
             <div v-for="(item, index) in form.items" :key="item.key" class="space-y-2 rounded-xl border border-dashed border-border/80 p-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[14px] font-bold text-muted-foreground">商品 {{ index + 1 }}</span>
+                <span class="text-[14px] font-bold text-muted-foreground">{{ t('paypalInvoicePreview.itemNumber', { number: index + 1 }) }}</span>
                 <Button v-if="form.items.length > 1" type="button" variant="ghost" size="icon-sm" @click="removeItem(index)">
                   <Trash2 class="size-3.5" />
                 </Button>
               </div>
-              <Input v-model="item.description" placeholder="Description" />
+              <Input v-model="item.description" :placeholder="t('paypalInvoicePreview.fields.itemDescription')" />
               <div class="grid gap-2 sm:grid-cols-2">
                 <Input v-model="item.sku" placeholder="SKU" />
-                <Input v-model.number="item.quantity" type="number" min="1" placeholder="Qty" />
-                <Input v-model="item.unit_price" type="text" inputmode="decimal" placeholder="Unit price" />
-                <Input v-model="item.total" type="text" inputmode="decimal" placeholder="Line total" />
+                <Input v-model.number="item.quantity" type="number" min="1" :placeholder="t('paypalInvoicePreview.fields.quantity')" />
+                <Input v-model="item.unit_price" type="text" inputmode="decimal" :placeholder="t('paypalInvoicePreview.fields.unitPrice')" />
+                <Input v-model="item.total" type="text" inputmode="decimal" :placeholder="t('paypalInvoicePreview.fields.lineTotal')" />
               </div>
             </div>
           </section>
 
           <section class="space-y-3">
-            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Totals</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ t('paypalInvoicePreview.sections.totals') }}</h3>
             <div class="grid gap-3 sm:grid-cols-2">
-              <Input v-model="form.subtotal" type="text" inputmode="decimal" placeholder="Subtotal" />
-              <Input v-model="form.shipping" type="text" inputmode="decimal" placeholder="Shipping" />
-              <Input v-model="form.tax" type="text" inputmode="decimal" placeholder="Tax" />
-              <Input v-model="form.discount" type="text" inputmode="decimal" placeholder="Discount" />
-              <Input v-model="form.total" type="text" inputmode="decimal" placeholder="Total" />
+              <Input v-model="form.subtotal" type="text" inputmode="decimal" :placeholder="t('paypalInvoicePreview.fields.subtotal')" />
+              <Input v-model="form.shipping" type="text" inputmode="decimal" :placeholder="t('paypalInvoicePreview.fields.shipping')" />
+              <Input v-model="form.tax" type="text" inputmode="decimal" :placeholder="t('paypalInvoicePreview.fields.tax')" />
+              <Input v-model="form.discount" type="text" inputmode="decimal" :placeholder="t('paypalInvoicePreview.fields.discount')" />
+              <Input v-model="form.total" type="text" inputmode="decimal" :placeholder="t('paypalInvoicePreview.fields.total')" />
             </div>
           </section>
 
           <Button type="submit" class="w-full rounded-full font-black uppercase tracking-wider" :disabled="loading">
             <FileText class="size-4" />
-            {{ loading ? '正在生成...' : '生成 PDF 预览' }}
+            {{ loading ? t('paypalInvoicePreview.generating') : t('paypalInvoicePreview.generatePreview') }}
           </Button>
         </form>
 
         <section class="h-[min(35rem,70dvh)] overflow-hidden rounded-xl border border-dashed border-border/80 bg-muted/20 lg:h-auto lg:min-h-[560px]">
-          <iframe v-if="pdfUrl" :src="pdfUrl" title="PayPal commercial invoice preview" class="h-full w-full bg-white lg:min-h-[560px]" />
+          <iframe v-if="pdfUrl" :src="pdfUrl" :title="t('paypalInvoicePreview.frameTitle')" class="h-full w-full bg-white lg:min-h-[560px]" />
           <div v-else class="flex h-full items-center justify-center p-8 text-center text-sm text-muted-foreground lg:min-h-[560px]">
-            生成后将在这里显示 PDF。
+            {{ t('paypalInvoicePreview.emptyPreview') }}
           </div>
         </section>
       </div>
@@ -122,6 +122,9 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits<{ (event: 'update:open', value: boolean): void }>()
@@ -227,7 +230,7 @@ const renderPreview = async () => {
       : new Blob([response.data], { type: 'application/pdf' })
     pdfUrl.value = URL.createObjectURL(blob)
   } catch {
-    toast.error('PDF 预览生成失败')
+    toast.error(t('paypalInvoicePreview.messages.previewFailed'))
   } finally {
     loading.value = false
   }

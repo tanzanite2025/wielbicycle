@@ -38,7 +38,7 @@ func TestAdminRouteRegistrationHasNoDuplicateRoutes(t *testing.T) {
 		registerIntegrationRoutes(authenticated, nil, nil)
 		registerMediaAndPreflightRoutes(authenticated, nil, nil, nil, nil, nil)
 		registerCommerceRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil)
-		registerContentRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
+		registerContentRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerBusinessRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerSystemRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerOperationsRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil)
@@ -55,10 +55,10 @@ func TestAdminRouteRegistrationHasNoDuplicateRoutes(t *testing.T) {
 	for _, requiredRoute := range []string{
 		"GET /api/admin/services/github/repository-bindings/:binding_id/local-diff",
 		"POST /api/admin/services/github/repository-bindings/:binding_id/local-push",
-		"GET /api/admin/settings/tax-rates/rules",
-		"POST /api/admin/settings/tax-rates/rules",
-		"PUT /api/admin/settings/tax-rates/rules/:id",
-		"DELETE /api/admin/settings/tax-rates/rules/:id",
+		"GET /api/admin/shipping/tax-rates/rules",
+		"POST /api/admin/shipping/tax-rates/rules",
+		"PUT /api/admin/shipping/tax-rates/rules/:id",
+		"DELETE /api/admin/shipping/tax-rates/rules/:id",
 	} {
 		if _, exists := seen[requiredRoute]; !exists {
 			t.Errorf("required tax rate rule route is not registered: %s", requiredRoute)

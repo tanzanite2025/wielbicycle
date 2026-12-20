@@ -81,6 +81,7 @@ type ProductCreateInput struct {
 	ProductCategoryID              *uint
 	BrandID                        *uint
 	AfterSalesTemplateID           *uint
+	ShippingTemplateID             *uint
 	PackagingTemplateID            *uint
 	CustomsClassificationProfileID *uint
 	HSCode                         string
@@ -138,7 +139,9 @@ type ProductUpdateInput struct {
 	UpdateBrandID                        bool
 	AfterSalesTemplateID                 *uint
 	UpdateAfterSalesTemplateID           bool
+	ShippingTemplateID                   *uint
 	PackagingTemplateID                  *uint
+	UpdateShippingTemplateID             bool
 	UpdatePackagingTemplateID            bool
 	CustomsClassificationProfileID       *uint
 	UpdateCustomsClassificationProfileID bool
@@ -369,6 +372,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 		ProductCategoryID:              input.ProductCategoryID,
 		BrandID:                        input.BrandID,
 		AfterSalesTemplateID:           input.AfterSalesTemplateID,
+		ShippingTemplateID:             input.ShippingTemplateID,
 		PackagingTemplateID:            input.PackagingTemplateID,
 		CustomsClassificationProfileID: input.CustomsClassificationProfileID,
 		HSCode:                         customsInfo.HSCode,
@@ -402,11 +406,6 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 			if err := tx.Product.CreateWithSpecValuesVariantsOptionValuesAndMedia(newProduct, specValues, variants, optionValues, mediaItems); err != nil {
 				return mapProductRepositoryMutationError(err)
 			}
-			for index := range variants {
-				if err := tx.Product.ReplaceSkuShippingTemplateBindings(newProduct.ID, variants[index].ID, variants[index].ShippingTemplateIDs); err != nil {
-					return err
-				}
-			}
 			var err error
 			createdProduct, err = tx.Product.FindByID(newProduct.ID)
 			if err != nil {
@@ -431,11 +430,6 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	if err := s.productRepo.WithinTransaction(func(txProduct *repository.ProductRepository) error {
 		if err := txProduct.CreateWithSpecValuesVariantsOptionValuesAndMedia(newProduct, specValues, variants, optionValues, mediaItems); err != nil {
 			return mapProductRepositoryMutationError(err)
-		}
-		for index := range variants {
-			if err := txProduct.ReplaceSkuShippingTemplateBindings(newProduct.ID, variants[index].ID, variants[index].ShippingTemplateIDs); err != nil {
-				return err
-			}
 		}
 		return nil
 	}); err != nil {
@@ -588,6 +582,10 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	}
 	if input.UpdateAfterSalesTemplateID {
 		existingProduct.AfterSalesTemplateID = input.AfterSalesTemplateID
+	}
+	if input.UpdateShippingTemplateID {
+		existingProduct.ShippingTemplateID = input.ShippingTemplateID
+		existingProduct.ShippingTemplateBindingChanged = true
 	}
 	if input.UpdatePackagingTemplateID {
 		existingProduct.PackagingTemplateID = input.PackagingTemplateID
@@ -826,16 +824,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 			if err := tx.Product.UpdateWithSpecValuesVariantsOptionValuesAndMedia(existingProduct, specValues, input.UpdateSpecValues, variants, input.UpdateVariants, optionValues, input.UpdateVariantOptionValues, mediaItems, input.UpdateMedia, repository.ProductRichTextFieldMutation{UpdateDescription: input.Description != nil, UpdateShortDescription: input.ShortDesc != nil}); err != nil {
 				return mapProductRepositoryMutationError(err)
 			}
-			if input.UpdateVariants {
-				for index := range variants {
-					if variants[index].ID == 0 {
-						continue
-					}
-					if err := tx.Product.ReplaceSkuShippingTemplateBindings(existingProduct.ID, variants[index].ID, variants[index].ShippingTemplateIDs); err != nil {
-						return err
-					}
-				}
-			}
 			var err error
 			updatedProduct, err = tx.Product.FindByID(existingProduct.ID)
 			if err != nil {
@@ -889,16 +877,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	if err := s.productRepo.WithinTransaction(func(txProduct *repository.ProductRepository) error {
 		if err := txProduct.UpdateWithSpecValuesVariantsOptionValuesAndMedia(existingProduct, specValues, input.UpdateSpecValues, variants, input.UpdateVariants, optionValues, input.UpdateVariantOptionValues, mediaItems, input.UpdateMedia, repository.ProductRichTextFieldMutation{UpdateDescription: input.Description != nil, UpdateShortDescription: input.ShortDesc != nil}); err != nil {
 			return mapProductRepositoryMutationError(err)
-		}
-		if input.UpdateVariants {
-			for index := range variants {
-				if variants[index].ID == 0 {
-					continue
-				}
-				if err := txProduct.ReplaceSkuShippingTemplateBindings(existingProduct.ID, variants[index].ID, variants[index].ShippingTemplateIDs); err != nil {
-					return err
-				}
-			}
 		}
 		if updatesSharedTranslationFacts {
 			rootID := productTranslationRootID(existingProduct)

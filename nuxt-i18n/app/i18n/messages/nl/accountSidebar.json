@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Ga naar winkel",
     "refresh": "Vernieuwen",
-    "retry": "Opnieuw proberen"
+    "retry": "Opnieuw proberen",
+    "chooseAvatar": "Avatar wijzigen"
   },
   "loginPrompt": {
     "featuresLabel": "Accountfuncties"
@@ -54,7 +55,11 @@
     "cart": "Winkelwagen"
   },
   "tabs": {
-    "ariaLabel": "Accountsecties"
+    "ariaLabel": "Accountsecties",
+    "cart": "Winkelwagen",
+    "points": "Punten",
+    "orders": "Bestellingen",
+    "wishlist": "Verlanglijst"
   },
   "memberTitle": "Mijn rekening",
   "wishlist": {

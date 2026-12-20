@@ -35,18 +35,12 @@ func (Carrier) TableName() string {
 
 // CarrierService 承运商线路服务
 type CarrierService struct {
-	ID        uint `gorm:"primarykey" json:"id"`
-	CarrierID uint `gorm:"not null;index;uniqueIndex:idx_shipping_carrier_service_code" json:"carrier_id"`
-	// RouteGroupID is a read-only projection from aggregate membership, never
-	// persisted on a carrier identity. Customer prices belong to ShippingTemplate.
-	RouteGroupID *uint `gorm:"-" json:"route_group_id,omitempty"`
-	// FpxChannelID links a route to its selected 4PX production collection record.
-	FpxChannelID *uint  `gorm:"column:fpx_channel_id;index" json:"fpx_channel_id,omitempty"`
-	ProviderCode string `gorm:"-" json:"provider_code,omitempty"`
-	ServiceCode  string `gorm:"type:varchar(80);not null;uniqueIndex:idx_shipping_carrier_service_code" json:"service_code"`
-	ServiceName  string `gorm:"type:varchar(160);not null" json:"service_name"`
-	RouteName    string `gorm:"type:varchar(160)" json:"route_name"`
-	Countries    string `gorm:"type:text;default:'[]';not null" json:"countries"`
+	ID          uint   `gorm:"primarykey" json:"id"`
+	CarrierID   uint   `gorm:"not null;index;uniqueIndex:idx_shipping_carrier_service_code" json:"carrier_id"`
+	ServiceCode string `gorm:"type:varchar(80);not null;uniqueIndex:idx_shipping_carrier_service_code" json:"service_code"`
+	ServiceName string `gorm:"type:varchar(160);not null" json:"service_name"`
+	RouteName   string `gorm:"type:varchar(160)" json:"route_name"`
+	Countries   string `gorm:"type:text;default:'[]';not null" json:"countries"`
 	// Currency and the following billing fields describe provider-side data.
 	// Customer quotes exclusively read ShippingTemplate.Customer* and its rules.
 	Currency              string `gorm:"type:varchar(10);not null" json:"currency"`
@@ -62,17 +56,16 @@ type CarrierService struct {
 	// RemotePostalCodes is a JSON array of exact codes, prefixes ("123*"),
 	// or inclusive ranges ("10000-10099") that qualify for RemoteSurchargeMinor.
 	// These postal codes apply to provider-side data, never customer quotes.
-	RemotePostalCodes string              `gorm:"type:text;default:'[]';not null" json:"remote_postal_codes"`
-	EtaMinDays        int                 `gorm:"default:0;not null" json:"eta_min_days"`
-	EtaMaxDays        int                 `gorm:"default:0;not null" json:"eta_max_days"`
-	Enabled           bool                `gorm:"default:true;not null;index" json:"enabled"`
-	SortOrder         int                 `gorm:"default:0;not null;index" json:"sort_order"`
-	Description       string              `gorm:"type:text" json:"description"`
-	Carrier           *Carrier            `gorm:"foreignKey:CarrierID" json:"carrier,omitempty"`
-	RouteGroup        *ShippingRouteGroup `gorm:"-" json:"route_group,omitempty"`
-	CreatedAt         time.Time           `json:"created_at"`
-	UpdatedAt         time.Time           `json:"updated_at"`
-	DeletedAt         gorm.DeletedAt      `gorm:"index" json:"-"`
+	RemotePostalCodes string         `gorm:"type:text;default:'[]';not null" json:"remote_postal_codes"`
+	EtaMinDays        int            `gorm:"default:0;not null" json:"eta_min_days"`
+	EtaMaxDays        int            `gorm:"default:0;not null" json:"eta_max_days"`
+	Enabled           bool           `gorm:"default:true;not null;index" json:"enabled"`
+	SortOrder         int            `gorm:"default:0;not null;index" json:"sort_order"`
+	Description       string         `gorm:"type:text" json:"description"`
+	Carrier           *Carrier       `gorm:"foreignKey:CarrierID" json:"carrier,omitempty"`
+	CreatedAt         time.Time      `json:"created_at"`
+	UpdatedAt         time.Time      `json:"updated_at"`
+	DeletedAt         gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
 func (CarrierService) TableName() string {
@@ -83,7 +76,7 @@ func (s *CarrierService) BeforeCreate(tx *gorm.DB) error { return s.validateMone
 func (s *CarrierService) BeforeSave(tx *gorm.DB) error   { return s.validateMoneyFields() }
 
 func (s *CarrierService) validateMoneyFields() error {
-	s.Countries = NormalizeShippingServiceCollectionCountryCodes(s.Countries)
+	s.Countries = NormalizeShippingCountryCodes(s.Countries)
 	if strings.TrimSpace(s.FuelSurchargePercentDecimal) == "" {
 		s.FuelSurchargePercentDecimal = "0"
 	}

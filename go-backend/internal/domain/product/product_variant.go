@@ -20,8 +20,6 @@ type ProductVariant struct {
 	ID                            uint                                         `gorm:"primarykey" json:"id"`
 	ProductID                     uint                                         `gorm:"not null;index" json:"product_id"`
 	MasterVariantID               *uint                                        `gorm:"index" json:"master_variant_id,omitempty"`
-	ShippingTemplateIDs           []uint                                       `gorm:"-" json:"shipping_template_ids"`
-	ShippingTemplateBindings      []ProductShippingTemplateBinding             `gorm:"foreignKey:VariantID;references:ID" json:"shipping_template_bindings,omitempty"`
 	SKU                           string                                       `gorm:"type:varchar(120);uniqueIndex:idx_product_variants_sku_active,where:deleted_at IS NULL;not null" json:"sku"`
 	Title                         string                                       `gorm:"type:varchar(160)" json:"title"`
 	OptionValues                  string                                       `gorm:"type:jsonb;not null;default:'{}'" json:"-"`

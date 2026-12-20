@@ -11,6 +11,7 @@
       @ready="emit('ready', $event)"
       @available-payment-methods-change="emit('available-payment-methods-change', $event)"
       @confirm="emit('confirm', $event)"
+      @cancel="emit('cancel')"
       @shipping-address-change="emit('shipping-address-change', $event)"
       @shipping-rate-change="emit('shipping-rate-change', $event)"
       @error="emit('error', $event)"
@@ -56,6 +57,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
+  (event: 'cancel'): void
   (event: 'ready', value: StripeExpressCheckoutAvailablePaymentMethods): void
   (event: 'available-payment-methods-change', value: StripeExpressCheckoutAvailablePaymentMethods): void
   (event: 'confirm', value: StripeExpressCheckoutElementConfirmEvent): void

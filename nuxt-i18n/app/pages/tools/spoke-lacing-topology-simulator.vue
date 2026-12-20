@@ -14,6 +14,7 @@ import { fetchFaqDataByRoutePath } from '~/data/faq'
 import localeManifest from '~/i18n/locales.manifest'
 import WheelsetLacingTopologySelectionAndPreview from '~/components/WheelsetLacingTopologySelectionAndPreview.vue'
 definePageMeta({
+  primaryMegaNavCard: {"id":"spoke-lacing-topology-simulator","description":"Preview complete spoke-hole mapping and flange geometry with the full workbench and explanations.","icon":"lucide:network","size":"standard","accent":"emerald"},
   path: '/tools/spoke-lacing-topology-simulator',
   layout: 'products',
   footerLabelKey: 'toolsNavigation.spokeLacingTopologySimulatorLabel',

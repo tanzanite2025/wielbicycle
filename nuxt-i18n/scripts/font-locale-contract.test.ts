@@ -19,7 +19,7 @@ const projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'storefront-font-locale
 try {
   const localeDir = path.join(projectDir, 'app', 'i18n', 'locales')
   const messagesDir = path.join(projectDir, 'app', 'i18n', 'messages')
-  const pageMessagesDir = path.join(projectDir, 'app', 'i18n', 'page-messages', 'supportAfterSales')
+  const pageMessagesDir = path.join(projectDir, 'app', 'i18n', 'page-messages', 'supportShipping')
   fs.mkdirSync(path.join(messagesDir, 'en'), { recursive: true })
   fs.mkdirSync(path.join(messagesDir, 'ar'), { recursive: true })
   fs.mkdirSync(path.join(messagesDir, 'ru'), { recursive: true })
@@ -30,7 +30,7 @@ try {
   fs.writeFileSync(path.join(localeDir, 'ru.json'), '{"title":"Русский"}')
   fs.writeFileSync(path.join(messagesDir, 'en', 'checkout.json'), '{"button":"Pay"}')
   fs.writeFileSync(path.join(messagesDir, 'ru', 'checkout.json'), '{"button":"Оплатить"}')
-  fs.writeFileSync(path.join(pageMessagesDir, 'en.json'), '{"title":"After sales"}')
+  fs.writeFileSync(path.join(pageMessagesDir, 'en.json'), '{"title":"Shipping"}')
 
   const validSources = collectStorefrontLocaleSources(projectDir)
   assert.equal(validSources.get('en')?.length, 3)

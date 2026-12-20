@@ -202,8 +202,8 @@ func (h *ProductHandler) CreateProduct(c *gin.Context) {
 	if rejectRetiredProductSpecificationRequest(c, raw) {
 		return
 	}
-	if _, supplied := raw["shipping_template_ids"]; supplied {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "shipping_template_ids must be configured on each SKU; product-level shipping templates are not supported"})
+	if hasInvalidProductShippingTemplateFields(raw) {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "set shipping_template_id once on the product"})
 		return
 	}
 	if field, blocked := rejectProductSEORequestFields(raw); blocked {
@@ -228,6 +228,7 @@ func (h *ProductHandler) CreateProduct(c *gin.Context) {
 		ProductCategoryID:              req.ProductCategoryID,
 		BrandID:                        req.BrandID,
 		AfterSalesTemplateID:           req.AfterSalesTemplateID,
+		ShippingTemplateID:             req.ShippingTemplateID,
 		PackagingTemplateID:            req.PackagingTemplateID,
 		CustomsClassificationProfileID: req.CustomsClassificationProfileID,
 		HSCode:                         req.HSCode,
@@ -281,8 +282,8 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 	if rejectRetiredProductSpecificationRequest(c, raw) {
 		return
 	}
-	if _, supplied := raw["shipping_template_ids"]; supplied {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "shipping_template_ids must be configured on each SKU; product-level shipping templates are not supported"})
+	if hasInvalidProductShippingTemplateFields(raw) {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "set shipping_template_id once on the product"})
 		return
 	}
 	if field, blocked := rejectProductSEORequestFields(raw); blocked {
@@ -302,6 +303,7 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 	_, updateProductCategoryID := raw["product_category_id"]
 	_, updateBrandID := raw["brand_id"]
 	_, updateAfterSalesTemplateID := raw["after_sales_template_id"]
+	_, updateShippingTemplateID := raw["shipping_template_id"]
 	_, updatePackagingTemplateID := raw["packaging_template_id"]
 	_, updateCustomsClassificationProfileID := raw["customs_classification_profile_id"]
 	_, updateHSCode := raw["hs_code"]
@@ -348,7 +350,9 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 		UpdateBrandID:                        updateBrandID,
 		AfterSalesTemplateID:                 req.AfterSalesTemplateID,
 		UpdateAfterSalesTemplateID:           updateAfterSalesTemplateID,
+		ShippingTemplateID:                   req.ShippingTemplateID,
 		PackagingTemplateID:                  req.PackagingTemplateID,
+		UpdateShippingTemplateID:             updateShippingTemplateID,
 		UpdatePackagingTemplateID:            updatePackagingTemplateID,
 		CustomsClassificationProfileID:       req.CustomsClassificationProfileID,
 		UpdateCustomsClassificationProfileID: updateCustomsClassificationProfileID,
@@ -521,4 +525,21 @@ func (h *ProductHandler) GetFilterableAttributes(c *gin.Context) {
 		"success": true,
 		"data":    attrs,
 	})
+}
+
+func hasInvalidProductShippingTemplateFields(raw map[string]json.RawMessage) bool {
+	if _, exists := raw["shipping_template_ids"]; exists {
+		return true
+	}
+	var variants []map[string]json.RawMessage
+	if json.Unmarshal(raw["variants"], &variants) == nil {
+		for _, variant := range variants {
+			for _, field := range []string{"shipping_template_id", "shipping_template_ids"} {
+				if _, exists := variant[field]; exists {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }

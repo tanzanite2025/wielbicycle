@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "ไปที่ร้าน",
     "refresh": "รีเฟรช",
-    "retry": "ลองอีกครั้ง"
+    "retry": "ลองอีกครั้ง",
+    "chooseAvatar": "เปลี่ยนรูปโปรไฟล์"
   },
   "loginPrompt": {
     "featuresLabel": "ฟีเจอร์บัญชี"
@@ -54,7 +55,11 @@
     "cart": "รถเข็น"
   },
   "tabs": {
-    "ariaLabel": "ส่วนบัญชี"
+    "ariaLabel": "ส่วนบัญชี",
+    "cart": "ตะกร้าสินค้า",
+    "points": "คะแนน",
+    "orders": "คำสั่งซื้อ",
+    "wishlist": "รายการที่อยากได้"
   },
   "memberTitle": "บัญชีของฉัน",
   "wishlist": {

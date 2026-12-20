@@ -2,11 +2,13 @@ package repository
 
 import (
 	"errors"
+	"regexp"
 	"strings"
 
 	"commerce-platform/internal/domain/taxrate"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 // TaxRateRepository reads tax rules used by checkout and tax calculation.
@@ -32,56 +34,58 @@ func (r *TaxRateRepository) FindTaxRateByID(id uint) (*taxrate.TaxRate, error) {
 	return &tr, nil
 }
 
-// FindTaxRateByLocation 根据地区查找税率。
-// postalCode 是可选的；查找按精确邮编 -> 州默认 -> 全国默认（state 为空）
-// 三级回退，确保只配置全国 VAT 的国家不会被静默按零税率结算。
+// FindTaxRateByLocation 根据国家、州省和邮编查找税率，保留给没有城市字段的调用方。
 func (r *TaxRateRepository) FindTaxRateByLocation(country, state string, postalCodes ...string) (*taxrate.TaxRate, error) {
-	var tr taxrate.TaxRate
+	return r.FindTaxRateByLocationWithCity(country, state, "", postalCodes...)
+}
 
+// FindTaxRateByLocationWithCity matches the most specific enabled rule and
+// falls back from postal code to city, state, and country defaults.
+func (r *TaxRateRepository) FindTaxRateByLocationWithCity(country, state, city string, postalCodes ...string) (*taxrate.TaxRate, error) {
 	country = strings.ToUpper(strings.TrimSpace(country))
 	state = strings.ToUpper(strings.TrimSpace(state))
+	city = strings.ToUpper(strings.TrimSpace(city))
+	parent := taxrate.ParentTaxRegionForCheckoutSubdivision(country, state)
 	postalCode := ""
 	if len(postalCodes) > 0 {
 		postalCode = strings.ToUpper(strings.TrimSpace(postalCodes[0]))
 	}
-
-	if postalCode != "" {
-		err := r.db.Where("country = ? AND COALESCE(state, '') = ? AND enabled = ?", country, state, true).
-			Where("postal_code = ?", postalCode).
-			Order("priority DESC, id ASC").
-			First(&tr).Error
-		if err == nil {
-			return &tr, nil
-		}
-		if !errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, err
+	postalColumn := "UPPER(COALESCE(postal_code, ''))"
+	district := ""
+	if country == "GB" || country == "NL" {
+		postalCode = strings.ReplaceAll(postalCode, " ", "")
+		postalColumn = "REPLACE(" + postalColumn + ", ' ', '')"
+		if match := fullPostalCodeWithDistrictByCountry[country].FindStringSubmatch(postalCode); match != nil {
+			district = match[1]
 		}
 	}
 
-	if state != "" {
-		err := r.db.Where("country = ? AND state = ? AND enabled = ?", country, state, true).
-			Where("COALESCE(postal_code, '') = ''").
-			Order("priority DESC, id ASC").
-			First(&tr).Error
-		if err == nil {
-			return &tr, nil
-		}
-		if !errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, err
-		}
-	}
-
-	// National rules are represented by an empty state (and, like state
-	// defaults, an empty postal code). Keep the country predicate strict so a
-	// missing country can never borrow another country's VAT rate.
-	err := r.db.Where("country = ? AND COALESCE(state, '') = '' AND enabled = ?", country, true).
-		Where("COALESCE(postal_code, '') = ''").
-		Order("priority DESC, id ASC").
-		First(&tr).Error
+	// Empty fields are wildcards. A populated city, state or postal field must
+	// match before the rule participates in ordering, including country defaults.
+	// Rank complete postcodes above postal districts, then city and subdivision.
+	order := clause.OrderBy{Expression: clause.Expr{
+		SQL: "CASE WHEN " + postalColumn + " <> '' AND " + postalColumn + " = ? THEN 2 WHEN " + postalColumn + " <> '' THEN 1 ELSE 0 END DESC, " +
+			"CASE WHEN COALESCE(city, '') <> '' THEN 1 ELSE 0 END DESC, " +
+			"CASE WHEN COALESCE(state, '') <> '' AND state = ? THEN 2 WHEN COALESCE(state, '') <> '' THEN 1 ELSE 0 END DESC, priority DESC, id ASC",
+		Vars: []interface{}{postalCode, state},
+	}}
+	var matched taxrate.TaxRate
+	err := r.db.Where("country = ? AND enabled = ?", country, true).
+		Where("COALESCE(state, '') IN ?", []string{state, parent, ""}).
+		Where("UPPER(COALESCE(city, '')) IN ?", []string{city, ""}).
+		Where(postalColumn+" IN ?", []string{postalCode, district, ""}).
+		Clauses(order).Take(&matched).Error
 	if err != nil {
 		return nil, err
 	}
-	return &tr, nil
+	return &matched, nil
+}
+
+// These postal catalogs publish outward codes (GB) and four-digit areas (NL).
+// A full address has exactly one such district; LU10 must never match LU1.
+var fullPostalCodeWithDistrictByCountry = map[string]*regexp.Regexp{
+	"GB": regexp.MustCompile(`^([A-Z]{1,2}[0-9][A-Z0-9]?|GIR)[0-9][A-Z]{2}$`),
+	"NL": regexp.MustCompile(`^([1-9][0-9]{3})[A-Z]{2}$`),
 }
 
 // FindAllTaxRates 查找所有税率
@@ -131,6 +135,7 @@ func (r *TaxRateRepository) UpdateTaxRate(rate *taxrate.TaxRate) error {
 		savedRate.Name = rate.Name
 		savedRate.Country = rate.Country
 		savedRate.State = rate.State
+		savedRate.City = rate.City
 		savedRate.PostalCode = rate.PostalCode
 		savedRate.RateDecimal = rate.RateDecimal
 		savedRate.Priority = rate.Priority

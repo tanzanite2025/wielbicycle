@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "Mene kauppaan",
       "refresh": "Päivitä",
-      "retry": "Yritä uudelleen"
+      "retry": "Yritä uudelleen",
+      "chooseAvatar": "Vaihda avatar"
     },
     "loginPrompt": {
       "featuresLabel": "Tilin ominaisuudet"
@@ -55,7 +56,11 @@
       "cart": "Kärry"
     },
     "tabs": {
-      "ariaLabel": "Tiliosiot"
+      "ariaLabel": "Tiliosiot",
+      "cart": "Ostoskori",
+      "points": "Pisteet",
+      "orders": "Tilaukset",
+      "wishlist": "Toivelista"
     },
     "memberTitle": "Minun tilini",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "Evästekäytäntö",
     "privacy": "Tietosuojakäytäntö",
-    "refundCancellation": "Hyvitykset ja peruutukset",
+    "refundCancellation": "Hyvitys-, palautus- ja peruutusehdot",
     "terms": "Käyttöehdot"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "Suositut haut",
     "recommendedProducts": "Suositellut tuotteet",
     "recommendedProductsTitle": "Aloita suosituista valinnoista",
-    "recommendedCategoriesTitle": "Selaa tyypin mukaan"
+    "recommendedCategoriesTitle": "Selaa tyypin mukaan",
+    "loadingUrlCatalog": "Ladataan URL-luetteloa…",
+    "failedToLoadPageSearchData": "Sivujen hakutietoja ei voitu ladata.",
+    "noMatchingPages": "Vastaavia sivuja ei löytynyt.",
+    "noIndexedPages": "Sivuja ei ole vielä indeksoitu."
   },
   "shopCategoryMenu": {
     "ariaLabel": "Kaupan kategoriat",
@@ -1637,19 +1646,23 @@
       "testReport": "Testiraportit",
       "warrantyBadge": "Hae takuuta",
       "shippingOverview": "Toimitusvaihtoehdot ja seuranta",
+      "shippingAndIssues": "Toimitus ja siihen liittyvät ongelmat",
+      "shippingTabDelivery": "Toimitus",
+      "shippingTabIssues": "Ongelmat",
       "submitWarranty": "Lähetä takuuvaatimus",
       "delivery-issues": "Kadonnut, vaurioitunut tai puutteellinen lähetys",
-      "afterSalesBadge": "Hyvitys · palautus",
+      "afterSalesBadge": "Hyvitys · palautus · peruutus",
       "accidentalDamage": "Tapaturmavauriot ja crash replacement",
       "refundCancellationBadge": "Hyvitys · peruutus",
       "shippingBadge": "Kadonnut · vaurioitunut",
       "warrantyCheckBadge": "Tarkista tila",
       "warrantyPolicy": "Valmistusvirhetakuu",
+      "warrantyCoverage": "Takuun kattavuus",
       "afterSales": "Tilaukset ja asiakaspalvelu",
       "shipping": "Toimitus ja lähetys",
       "warranty": "Takuu ja hakemukset",
       "warrantyCheck": "Tarkista takuun tila",
-      "refundCancellation": "Hyvitykset ja peruutukset",
+      "refundCancellation": "Hyvitykset, palautukset ja peruutukset",
       "returnsAndRefunds": "Palautukset ja hyvitykset",
       "deliveryDelayTitle": "Toimitus viivästyy tai seuranta ei päivity",
       "deliveryDelayContact": "Ota yhteyttä asiakastukeen",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "Rengaskokomerkintöjen muunnin",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "Etusivu",
+      "summary": "Kaupan etusivu"
+    },
+    "company-about": {
+      "title": "Tietoa meistä",
+      "summary": "Yrityksen ja tuotteiden filosofia"
+    },
+    "company-about-appearance": {
+      "title": "Hiilivanteen ulkonäkö ja räätälöinti",
+      "summary": "UD-pinnoitteet, maalaamattomat pinnat, laserlogot, räätälöidyt toimitusajat ja jarrupinnan lämmönkesto"
+    },
+    "company-about-factory": {
+      "title": "Tehdas",
+      "summary": "Hiilivannetehdas, tuotantomäärät ja työpajan työnkulku"
+    },
+    "company-about-hole-patterns": {
+      "title": "Mukautetut hiilikuituvanteen reikäkuviot ja porauskulmat",
+      "summary": "Vanteen porausasettelut ja pinnojen reikien räätälöinti"
+    },
+    "company-certificates": {
+      "title": "Sertifikaatit",
+      "summary": "Yrityksen sertifikaatit"
+    }
   },
   "user": {
     "register": "Rekisteröidy",

@@ -1,4 +1,4 @@
-import type { AdminLocale } from '@/i18n'
+import type { AdminLocale } from '../i18n'
 
 export interface AdminLanguage {
   code: string

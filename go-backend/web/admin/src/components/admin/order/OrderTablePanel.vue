@@ -2,15 +2,15 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedOrders.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-[14px] font-medium">已选择 {{ selectedOrders.length }} 个订单</span>
+        <span class="text-[14px] font-medium">{{ t('ordersPage.table.selectedCount', { count: selectedOrders.length }) }}</span>
         <div class="flex flex-wrap gap-2">
           <Button v-if="canEdit" size="sm" @click="emit('batch-status', 'completed')">
             <CircleCheck class="size-3.5" />
-            批量完成
+            {{ t('ordersPage.table.batchComplete') }}
           </Button>
           <Button v-if="canEdit" variant="outline" size="sm" @click="emit('batch-status', 'cancelled')">
             <CircleX class="size-3.5" />
-            批量取消
+            {{ t('ordersPage.table.batchCancel') }}
           </Button>
         </div>
       </div>
@@ -22,26 +22,26 @@
           <TableHead class="w-11">
             <Checkbox
               :model-value="selectionState"
-              aria-label="选择当前页订单"
+              :aria-label="t('ordersPage.table.selectCurrentPage')"
               @update:model-value="emit('toggle-all-orders', $event)"
             />
           </TableHead>
-          <TableHead class="w-16">ID</TableHead>
-          <TableHead class="w-44">订单号</TableHead>
-          <TableHead>客户</TableHead>
-          <TableHead class="w-24">订单状态</TableHead>
-          <TableHead class="w-24">支付状态</TableHead>
-          <TableHead class="w-24">物流状态</TableHead>
-          <TableHead class="w-28 text-right">总金额</TableHead>
-          <TableHead class="w-44">创建时间</TableHead>
-          <TableHead class="w-16 text-right">操作</TableHead>
+          <TableHead class="w-16">{{ t('ordersPage.table.id') }}</TableHead>
+          <TableHead class="w-44">{{ t('ordersPage.table.orderNumber') }}</TableHead>
+          <TableHead>{{ t('ordersPage.table.customer') }}</TableHead>
+          <TableHead class="w-24">{{ t('ordersPage.table.orderStatus') }}</TableHead>
+          <TableHead class="w-24">{{ t('ordersPage.table.paymentStatus') }}</TableHead>
+          <TableHead class="w-24">{{ t('ordersPage.table.shippingStatus') }}</TableHead>
+          <TableHead class="w-28 text-right">{{ t('ordersPage.table.total') }}</TableHead>
+          <TableHead class="w-44">{{ t('ordersPage.table.createdAt') }}</TableHead>
+          <TableHead class="w-16 text-right">{{ t('ordersPage.table.actions') }}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableEmpty v-if="orders.length === 0" :colspan="10">
           <div class="flex flex-col items-center text-muted-foreground">
             <ShoppingBag class="mb-2 size-7 opacity-55" />
-            <span class="text-[14px]">暂无订单</span>
+            <span class="text-[14px]">{{ t('ordersPage.table.empty') }}</span>
           </div>
         </TableEmpty>
 
@@ -49,7 +49,7 @@
           <TableCell>
             <Checkbox
               :model-value="isOrderSelected(order.id)"
-              :aria-label="`选择订单 ${order.order_number}`"
+              :aria-label="t('ordersPage.table.selectOrder', { orderNumber: order.order_number })"
               @update:model-value="emit('toggle-order', order, $event)"
             />
           </TableCell>
@@ -70,25 +70,25 @@
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>
-                <Button variant="ghost" size="icon" :aria-label="`管理订单 ${order.order_number}`">
+                <Button variant="ghost" size="icon" :aria-label="t('ordersPage.table.manageOrder', { orderNumber: order.order_number })">
                   <MoreHorizontal class="size-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" class="w-40">
                 <DropdownMenuItem @select="emit('view-detail', order)">
                   <Eye class="size-4" />
-                  查看详情
+                  {{ t('ordersPage.table.viewDetails') }}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   v-if="canEdit && ['paid', 'processing'].includes(order.status || '') && order.payment_status === 'paid'"
                   @select="emit('fulfill', order)"
                 >
                   <Truck class="size-4" />
-                  发货
+                  {{ t('ordersPage.table.ship') }}
                 </DropdownMenuItem>
                 <DropdownMenuItem v-if="canEdit" @select="emit('show-status', order)">
                   <RefreshCw class="size-4" />
-                  {{ order.status === 'shipped' || order.shipping_status === 'shipped' || order.shipping_status === 'delivered' ? '纠正物流' : '状态管理' }}
+                  {{ order.status === 'shipped' || order.shipping_status === 'shipped' || order.shipping_status === 'delivered' ? t('ordersPage.table.correctTracking') : t('ordersPage.table.manageStatus') }}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator v-if="canHideUnpaidTerminal && isEligibleForUnpaidTerminalOrderDefaultQueryHide(order)" />
                 <DropdownMenuItem
@@ -96,7 +96,7 @@
                   @select="emit('hide-unpaid-terminal', order)"
                 >
                   <EyeOff class="size-4" />
-                  隐藏订单
+                  {{ t('ordersPage.table.hideOrder') }}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -143,6 +143,9 @@ import type {
   OrderStatusNameResolver,
   OrderStatusToneResolver
 } from '@/modules/order/orderTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   loading?: boolean

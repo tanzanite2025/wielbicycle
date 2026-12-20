@@ -77,7 +77,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     reloadCartFromBackend,
   } = useCart()
   const { toCartItem } = useShopProducts()
-  const { countryCode } = useStorefrontContext()
+  const { countryCode, displayCurrency } = useStorefrontContext()
   const {
     paymentMethodOptions,
     paymentMethodsLoading,
@@ -85,6 +85,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     loadPaymentMethods,
   } = usePaymentMethods()
   const {
+    reviewWalletShippingAddress, clearReviewedWalletQuote, reviewedWalletQuote, reviewedWalletLineItems, stripeExpressCheckoutError,
     loadStripeExpressCheckoutPublishableKey,
     createStripeExpressCheckoutOrderAndPaymentSession,
   } = useStripeExpressCheckoutOrder()
@@ -220,7 +221,6 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
   }
 
   const stripeExpressCheckoutPublishableKey = ref('')
-  const stripeExpressCheckoutError = ref('')
   const isStripeExpressCheckoutProcessing = ref(false)
   const isStripeExpressCheckoutWalletAvailable = ref(true)
   const stripeExpressCheckoutElementRef = ref<ProductDetailExpressCheckoutExposed | null>(null)
@@ -408,20 +408,20 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     )
   }
 
-  const handleStripeExpressCheckoutShippingAddressChange = (
-    shippingEvent: StripeExpressCheckoutElementShippingAddressChangeEvent,
-  ) => {
-    shippingEvent.resolve({
-      lineItems: stripeExpressCheckoutLineItems.value,
-    })
-  }
+  const previewWalletProductAddition = computed(() => {
+    const item = selectedExpressCheckoutCartItem.value
+    if (!item) return undefined
+    return { product_id: Number(item.product_id), variant_id: item.variant_id, quantity: item.quantity, selected_options: item.selected_options }
+  })
+  watch([previewWalletProductAddition, cartItems, cartCurrency, displayCurrency], clearReviewedWalletQuote, { deep: true })
 
-  const handleStripeExpressCheckoutShippingRateChange = (
-    shippingEvent: StripeExpressCheckoutElementShippingRateChangeEvent,
-  ) => {
-    shippingEvent.resolve({
-      lineItems: stripeExpressCheckoutLineItems.value,
-    })
+  const handleStripeExpressCheckoutShippingAddressChange = (event: StripeExpressCheckoutElementShippingAddressChangeEvent) => {
+    if (!previewWalletProductAddition.value) return event.reject()
+    return reviewWalletShippingAddress(event, stripeExpressCheckoutElementRef.value, previewWalletProductAddition.value)
+  }
+  const handleStripeExpressCheckoutShippingRateChange = (event: StripeExpressCheckoutElementShippingRateChangeEvent) => {
+    if (!reviewedWalletQuote.value) return event.reject()
+    event.resolve({ lineItems: reviewedWalletLineItems.value })
   }
 
   const handleStripeExpressCheckoutConfirm = async (
@@ -446,18 +446,19 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
 
     isStripeExpressCheckoutProcessing.value = true
     stripeExpressCheckoutError.value = ''
+    let selectedProductWasAddedToCart = false
     try {
       await expressCheckoutElement.submitExpressCheckoutPayment()
 
-      const addResult = addSelectedProductToCart()
-      if (!addResult?.success) {
-        throw new Error('The selected product could not be added to the order')
-      }
-      await addResult.syncPromise
-
       const session = await createStripeExpressCheckoutOrderAndPaymentSession(
         confirmationEvent,
-        cartItems.value,
+        async () => {
+          const addition = addSelectedProductToCart()
+          if (!addition?.success) throw new Error('The selected product could not be added to the order')
+          selectedProductWasAddedToCart = true
+          await addition.syncPromise
+        },
+        previewWalletProductAddition.value,
       )
       await expressCheckoutElement.updateExpressCheckoutPaymentAmount(session.amountMinor, session.currency)
       saveStripeReturnSession({
@@ -493,6 +494,10 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
         : t('checkout.modal.messages.orderFailed', 'Order submission failed, please try again')
       stripeExpressCheckoutError.value = message
       confirmationEvent.paymentFailed({ reason: 'fail', message })
+      if (selectedProductWasAddedToCart) {
+        await reloadCartFromBackend()
+        if (cartItems.value.length) openCart()
+      }
     } finally {
       isStripeExpressCheckoutProcessing.value = false
     }
@@ -558,6 +563,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     checkoutSelectedWithPayment,
     prepareStripeExpressCheckout,
     handleStripeExpressCheckoutAvailability,
+    clearReviewedWalletQuote,
     handleStripeExpressCheckoutShippingAddressChange,
     handleStripeExpressCheckoutShippingRateChange,
     handleStripeExpressCheckoutConfirm,

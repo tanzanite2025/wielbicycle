@@ -26,10 +26,11 @@ export const defaultWebsiteNameSettings = (locale: unknown): WebsiteNameSettings
   const defaultLocale = normalizedLocale in WEBSITE_NAME_DEFAULTS
     ? normalizedLocale as keyof typeof WEBSITE_NAME_DEFAULTS
     : 'en'
+  const defaultValues = WEBSITE_NAME_DEFAULTS[defaultLocale] ?? WEBSITE_NAME_DEFAULTS.en!
 
   return {
     locale: normalizedLocale || defaultLocale,
-    ...WEBSITE_NAME_DEFAULTS[defaultLocale],
+    ...defaultValues,
   }
 }
 

@@ -8,34 +8,33 @@ import (
 
 // PublicShippingCustomerBillingTemplateResponse exposes customer pricing only.
 // Provider settlement fields must never enter this contract, including through
-// nested route aggregates or carrier identities.
+// nested carrier identities.
 type PublicShippingCustomerBillingTemplateResponse struct {
-	ID                                  uint                                          `json:"id"`
-	Name                                string                                        `json:"name"`
-	Type                                string                                        `json:"type"`
-	TemplateKind                        string                                        `json:"template_kind"`
-	IsSystemManaged                     bool                                          `json:"is_system_managed"`
-	RouteGroupID                        *uint                                         `json:"route_group_id,omitempty"`
-	Currency                            string                                        `json:"currency"`
-	FreeShipping                        bool                                          `json:"free_shipping"`
-	FreeThresholdMinor                  int64                                         `json:"free_threshold_minor"`
-	DefaultFeeMinor                     int64                                         `json:"default_fee_minor"`
-	CustomerBillingMode                 string                                        `json:"customer_billing_mode"`
-	CustomerFirstWeightGrams            int                                           `json:"customer_first_weight_grams"`
-	CustomerAdditionalWeightGrams       int                                           `json:"customer_additional_weight_grams"`
-	CustomerMinChargeWeightGrams        int                                           `json:"customer_min_charge_weight_grams"`
-	CustomerVolumetricDivisor           int                                           `json:"customer_volumetric_divisor"`
-	CustomerFuelSurchargePercentDecimal string                                        `json:"customer_fuel_surcharge_percent_decimal"`
-	CustomerRemoteSurchargeMinor        int64                                         `json:"customer_remote_surcharge_minor"`
-	CustomerRemotePostalCodes           string                                        `json:"customer_remote_postal_codes"`
-	CustomerEtaMinDays                  int                                           `json:"customer_eta_min_days"`
-	CustomerEtaMaxDays                  int                                           `json:"customer_eta_max_days"`
-	FreeShippingCountries               string                                        `json:"free_shipping_countries"`
-	DisplayPriceSnapshots               datatypes.JSON                                `json:"display_price_snapshots,omitempty"`
-	Description                         string                                        `json:"description"`
-	Enabled                             bool                                          `json:"enabled"`
-	RouteGroup                          *PublicShippingRouteAggregateIdentityResponse `json:"route_group,omitempty"`
-	Rules                               []PublicShippingCustomerBillingRuleResponse   `json:"rules"`
+	ID                                  uint                                        `json:"id"`
+	Name                                string                                      `json:"name"`
+	Type                                string                                      `json:"type"`
+	TemplateKind                        string                                      `json:"template_kind"`
+	IsSystemManaged                     bool                                        `json:"is_system_managed"`
+	CountryCodes                        string                                      `json:"country_codes"`
+	Currency                            string                                      `json:"currency"`
+	FreeShipping                        bool                                        `json:"free_shipping"`
+	FreeThresholdMinor                  int64                                       `json:"free_threshold_minor"`
+	DefaultFeeMinor                     int64                                       `json:"default_fee_minor"`
+	CustomerBillingMode                 string                                      `json:"customer_billing_mode"`
+	CustomerFirstWeightGrams            int                                         `json:"customer_first_weight_grams"`
+	CustomerAdditionalWeightGrams       int                                         `json:"customer_additional_weight_grams"`
+	CustomerMinChargeWeightGrams        int                                         `json:"customer_min_charge_weight_grams"`
+	CustomerVolumetricDivisor           int                                         `json:"customer_volumetric_divisor"`
+	CustomerFuelSurchargePercentDecimal string                                      `json:"customer_fuel_surcharge_percent_decimal"`
+	CustomerRemoteSurchargeMinor        int64                                       `json:"customer_remote_surcharge_minor"`
+	CustomerRemotePostalCodes           string                                      `json:"customer_remote_postal_codes"`
+	CustomerEtaMinDays                  int                                         `json:"customer_eta_min_days"`
+	CustomerEtaMaxDays                  int                                         `json:"customer_eta_max_days"`
+	FreeShippingCountries               string                                      `json:"free_shipping_countries"`
+	DisplayPriceSnapshots               datatypes.JSON                              `json:"display_price_snapshots,omitempty"`
+	Description                         string                                      `json:"description"`
+	Enabled                             bool                                        `json:"enabled"`
+	Rules                               []PublicShippingCustomerBillingRuleResponse `json:"rules"`
 }
 
 type PublicShippingCustomerBillingRuleResponse struct {
@@ -48,14 +47,6 @@ type PublicShippingCustomerBillingRuleResponse struct {
 	FeeMinor              int64          `json:"fee_minor"`
 	AdditionalMinor       int64          `json:"additional_minor"`
 	DisplayPriceSnapshots datatypes.JSON `json:"display_price_snapshots,omitempty"`
-}
-
-type PublicShippingRouteAggregateIdentityResponse struct {
-	ID              uint                                           `json:"id"`
-	Name            string                                         `json:"name"`
-	Countries       string                                         `json:"countries"`
-	Enabled         bool                                           `json:"enabled"`
-	CarrierServices []PublicShippingCarrierServiceIdentityResponse `json:"carrier_services"`
 }
 
 // PublicShippingCarrierServiceIdentityResponse identifies a route. Its billing
@@ -84,7 +75,7 @@ func buildPublicShippingCustomerBillingTemplateResponse(template shippingdomain.
 	result := PublicShippingCustomerBillingTemplateResponse{
 		ID: template.ID, Name: template.Name, Type: template.Type,
 		TemplateKind: template.TemplateKind, IsSystemManaged: template.IsSystemManaged,
-		RouteGroupID: template.RouteGroupID, Currency: template.Currency,
+		CountryCodes: template.CountryCodes, Currency: template.Currency,
 		FreeShipping: template.FreeShipping, FreeThresholdMinor: template.FreeThresholdMinor,
 		DefaultFeeMinor: template.DefaultFeeMinor, CustomerBillingMode: template.CustomerBillingMode,
 		CustomerFirstWeightGrams:            template.CustomerFirstWeightGrams,
@@ -107,13 +98,6 @@ func buildPublicShippingCustomerBillingTemplateResponse(template shippingdomain.
 			FeeMinor: rule.FeeMinor, AdditionalMinor: rule.AdditionalMinor,
 			DisplayPriceSnapshots: rule.DisplayPriceData,
 		})
-	}
-	if template.RouteGroup != nil {
-		result.RouteGroup = &PublicShippingRouteAggregateIdentityResponse{
-			ID: template.RouteGroup.ID, Name: template.RouteGroup.Name,
-			Countries: template.RouteGroup.Countries, Enabled: template.RouteGroup.Enabled,
-			CarrierServices: buildPublicShippingCarrierServiceIdentityResponses(template.RouteGroup.CarrierServices),
-		}
 	}
 	return result
 }

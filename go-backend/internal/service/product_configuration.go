@@ -2,8 +2,6 @@ package service
 
 import (
 	productdomain "commerce-platform/internal/domain/product"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -14,7 +12,7 @@ import (
 )
 
 const (
-	ProductConfigurationSchemaVersion               = 1
+	ProductConfigurationSchemaVersion               = productdomain.OptionConfigurationSchemaVersion
 	ProductSpecRoleCustomOption                     = "custom_option"
 	ProductSpecSelectionSingle                      = "single"
 	ProductSpecSelectionMultiple                    = "multiple"
@@ -77,22 +75,7 @@ func cancellationPolicyRank(value string) int {
 	}
 }
 
-// SelectedOption is the only client-controlled part of a configuration. Labels,
-// prices and IDs are deliberately absent and are resolved from the catalog.
-type SelectedOption struct {
-	GroupSlug string   `json:"group_slug"`
-	ValueKeys []string `json:"value_keys"`
-}
-
-type productConfigurationSelection struct {
-	GroupSlug string   `json:"group_slug"`
-	ValueKeys []string `json:"value_keys"`
-}
-
-type productConfigurationSnapshot struct {
-	SchemaVersion int                             `json:"schema_version"`
-	Selections    []productConfigurationSelection `json:"selections"`
-}
+type SelectedOption = productdomain.CartOptionSelection
 
 type ProductConfigurationResult struct {
 	Data                      []byte
@@ -104,7 +87,6 @@ type ProductConfigurationResult struct {
 	RequiresProduction        bool
 	CancellationPolicy        string
 	ReturnPolicy              string
-	Selections                []SelectedOption
 	Snapshot                  ProductConfigurationSnapshot
 	InventoryAllocations      []ProductConfigurationInventoryAllocation
 }
@@ -133,7 +115,6 @@ type ProductConfigurationSnapshot struct {
 	ProductName                   string                                                     `json:"product_name"`
 	VariantName                   string                                                     `json:"variant_name"`
 	ConfigurationHash             string                                                     `json:"configuration_hash"`
-	NormalizedConfiguration       json.RawMessage                                            `json:"normalized_configuration"`
 	Currency                      string                                                     `json:"currency"`
 	Selections                    []ProductConfigurationGroupSnapshot                        `json:"selections"`
 	InventoryAllocations          []ProductConfigurationInventoryAllocation                  `json:"inventory_allocations,omitempty"`
@@ -447,7 +428,6 @@ func ResolveProductConfiguration(item *productdomain.Product, variant *productdo
 		groups = append(groups, group)
 	}
 	sort.Strings(groups)
-	normalized := productConfigurationSnapshot{SchemaVersion: ProductConfigurationSchemaVersion, Selections: make([]productConfigurationSelection, 0, len(groups))}
 	resultSelections := make([]SelectedOption, 0, len(groups))
 	resultSnapshotGroups := make([]ProductConfigurationGroupSnapshot, 0, len(groups))
 	for _, group := range groups {
@@ -457,15 +437,13 @@ func ResolveProductConfiguration(item *productdomain.Product, variant *productdo
 			sort.Slice(groupSnapshot.Values, func(i, j int) bool { return groupSnapshot.Values[i].ValueKey < groupSnapshot.Values[j].ValueKey })
 			snapshotGroups[group] = groupSnapshot
 		}
-		normalized.Selections = append(normalized.Selections, productConfigurationSelection{GroupSlug: group, ValueKeys: keys})
 		resultSelections = append(resultSelections, SelectedOption{GroupSlug: group, ValueKeys: keys})
 		resultSnapshotGroups = append(resultSnapshotGroups, snapshotGroups[group])
 	}
-	data, err := json.Marshal(normalized)
+	data, hash, err := productdomain.EncodeCartOptionSelections(resultSelections)
 	if err != nil {
 		return ProductConfigurationResult{}, fmt.Errorf("%w: encode normalized configuration: %v", ErrProductConfigurationInvalid, err)
 	}
-	digest := sha256.Sum256(data)
 	allocations := make([]ProductConfigurationInventoryAllocation, 0, len(allocationTotals))
 	for variantID, quantity := range allocationTotals {
 		allocation := allocationSources[variantID]
@@ -474,7 +452,7 @@ func ResolveProductConfiguration(item *productdomain.Product, variant *productdo
 	}
 	sort.Slice(allocations, func(i, j int) bool { return allocations[i].VariantID < allocations[j].VariantID })
 	return ProductConfigurationResult{
-		Data: data, Hash: hex.EncodeToString(digest[:]), Delta: zero, Selections: resultSelections,
+		Data: data, Hash: hash, Delta: zero,
 		Snapshot:             ProductConfigurationSnapshot{HubSpecification: item.HubSpecification, HubVariantSpecification: variant.HubVariantSpecification, ManufacturerProductIdentifier: variant.ManufacturerProductIdentifier, StandardProductIdentifier: variant.StandardProductIdentifier, AxleInterfaceStandards: variant.AxleInterfaceStandards, CarbonRimSpecification: item.CarbonRimSpecification, CarbonRimVariantSpecification: variant.CarbonRimSpecification, SchemaVersion: ProductConfigurationSchemaVersion, ProductID: item.ID, VariantID: variant.ID, Currency: currencyCode, Selections: resultSnapshotGroups, InventoryAllocations: allocations, WeightDeltaGrams: weightDeltaGrams, PackagingWeightDeltaGrams: packagingWeightDeltaGrams, ProductionLeadTimeDays: productionLeadTimeDays, RequiresProduction: requiresProduction, CancellationPolicy: cancellationPolicy, ReturnPolicy: returnPolicy, OptionRelations: relationSnapshots},
 		InventoryAllocations: allocations, WeightDeltaGrams: weightDeltaGrams, PackagingWeightDeltaGrams: packagingWeightDeltaGrams, ProductionLeadTimeDays: productionLeadTimeDays, RequiresProduction: requiresProduction, CancellationPolicy: cancellationPolicy, ReturnPolicy: returnPolicy,
 	}, nil
@@ -523,16 +501,12 @@ func SelectedOptionsFromConfiguration(data []byte) ([]SelectedOption, error) {
 	if len(data) == 0 || string(data) == "null" || string(data) == "{}" {
 		return nil, nil
 	}
-	var snapshot productConfigurationSnapshot
+	var snapshot productdomain.CartOptionConfiguration
 	if err := json.Unmarshal(data, &snapshot); err != nil {
 		return nil, fmt.Errorf("%w: configuration is not valid JSON", ErrProductConfigurationInvalid)
 	}
 	if snapshot.SchemaVersion != 0 && snapshot.SchemaVersion != ProductConfigurationSchemaVersion {
 		return nil, fmt.Errorf("%w: unsupported configuration schema version", ErrProductConfigurationInvalid)
 	}
-	result := make([]SelectedOption, 0, len(snapshot.Selections))
-	for _, selection := range snapshot.Selections {
-		result = append(result, SelectedOption{GroupSlug: selection.GroupSlug, ValueKeys: selection.ValueKeys})
-	}
-	return result, nil
+	return snapshot.Selections, nil
 }

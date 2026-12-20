@@ -1,0 +1,1 @@
+-- The removed shipping route aggregate domain is intentionally not recreated.

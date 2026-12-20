@@ -5,5 +5,9 @@
   "popularAriaLabel": "Pesquisas populares",
   "recommendedProducts": "Produtos recomendados",
   "recommendedProductsTitle": "Comece pelas escolhas populares",
-  "recommendedCategoriesTitle": "Explorar por tipo"
+  "recommendedCategoriesTitle": "Explorar por tipo",
+  "loadingUrlCatalog": "A carregar o catálogo de URL…",
+  "failedToLoadPageSearchData": "Não foi possível carregar os dados de pesquisa das páginas.",
+  "noMatchingPages": "Nenhuma página correspondente.",
+  "noIndexedPages": "Ainda não há páginas indexadas."
 }

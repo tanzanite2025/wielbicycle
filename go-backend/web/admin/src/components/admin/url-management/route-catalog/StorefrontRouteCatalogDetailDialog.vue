@@ -81,15 +81,15 @@
 
  <div class="grid gap-3 xl:grid-cols-2">
  <div class="rounded-xl border border-dashed border-border/80 p-3">
- <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">CANONICAL / 规范地址</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('urlRouteCatalog.detail.canonical') }}</p>
  <p class="mt-2 break-all font-mono text-[14px]">{{ selectedEntry.canonical_path || '-'}}</p>
  <p class="mt-3 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">页面声明的 Canonical</p>
  <p class="mt-2 break-all font-mono text-[14px] text-muted-foreground">{{ selectedEntry.last_canonical_url || '尚未读取'}}</p>
           </div>
  <div class="rounded-xl border border-dashed border-border/80 p-3">
- <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">FINAL URL / 最终地址</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('urlRouteCatalog.detail.finalUrl') }}</p>
  <p class="mt-2 break-all font-mono text-[14px]">{{ selectedEntry.last_final_url || '尚未检查'}}</p>
- <p class="mt-3 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">CONTENT HASH / 内容指纹</p>
+ <p class="mt-3 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('urlRouteCatalog.detail.contentHash') }}</p>
  <p class="mt-2 break-all font-mono text-[14px] text-muted-foreground">{{ latestHistoryItem?.content_hash || '尚未读取'}}</p>
           </div>
         </div>
@@ -168,6 +168,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { storefrontHref } from '@/modules/seo/routes'
+import { useAdminI18n } from '@/i18n'
 import type { SEOResourcePagination } from '@/modules/seo/types'
 import type { StorefrontRouteCatalogEntry, StorefrontRouteCheckResult } from '@/modules/url-management/routeCatalogTypes'
 import {
@@ -178,6 +179,8 @@ import {
   formatRouteCatalogDate,
   sourceLabel,
 } from '@/modules/url-management/routeCatalogPresentation'
+
+const { t } = useAdminI18n()
 
 const props = defineProps<{
   open: boolean

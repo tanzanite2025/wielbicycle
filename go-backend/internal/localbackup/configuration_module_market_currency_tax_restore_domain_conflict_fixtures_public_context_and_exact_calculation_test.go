@@ -59,15 +59,9 @@ INSERT INTO storefront_markets(id,code,name,default_locale,supported_locales,def
 INSERT INTO storefront_market_countries(id,market_id,code) VALUES(900090,900090,'NZ');
 INSERT INTO currency_exchange_rates(id,base_currency,quote_currency,rate_decimal,source,fetched_at,expires_at) VALUES(900090,'USD','NZD',1.234567891234567,'original-synthetic-rate','2026-01-01','2040-01-01'),(900091,'USD','JPY',151.123456789123456,'expired-synthetic-rate','2019-01-01','2020-01-01');
 INSERT INTO tax_rates(id,name,country,state,postal_code,rate_decimal,enabled) VALUES(900090,'Restored NZ checkout tax','NZ','','',7.500000000000000,true);
-INSERT INTO tax_rate_source_snapshots(id,provider_code,source_endpoint,version,content_sha256,captured_at,country_count,rate_count,country_rate_comments) VALUES(900090,'vatcomply','https://synthetic.invalid/reference-only','configuration-tax-reference',repeat('a',64),'2026-01-01',1,2,'{"GR":{"24":["Preserved original rate note"]}}');
-INSERT INTO tax_rate_source_snapshot_entries(id,snapshot_id,country_code,source_country_code,country_name,currency,rate_type,rate_decimal) VALUES(900090,900090,'GR','EL','Greece','EUR','standard',24),(900091,900090,'GR','EL','Greece','EUR','reduced',13);
 INSERT INTO currency_exchange_sync_leases(lease_key,owner_id,lease_expires_at) VALUES('configuration-preserved-rate-lease','original-owner','2040-01-01');
 `)
 	require.NoError(t, err)
-	if scenario == "legacy_reference_comments_not_collected" {
-		_, err = database.ExecContext(context.Background(), `UPDATE tax_rate_source_snapshots SET country_rate_comments=NULL WHERE id=900090`)
-		require.NoError(t, err)
-	}
 	mutation := map[string]string{
 		"market_invalid_locale":                  `UPDATE storefront_markets SET default_locale='xx' WHERE id=900090`,
 		"market_default_currency_not_selectable": `UPDATE storefront_markets SET display_currencies='["USD"]' WHERE id=900090`,
@@ -77,10 +71,6 @@ INSERT INTO currency_exchange_sync_leases(lease_key,owner_id,lease_expires_at) V
 		"exchange_invalid_expiry":                `UPDATE currency_exchange_rates SET expires_at='2025-01-01' WHERE id=900090`,
 		"tax_unsupported_compound":               `UPDATE tax_rates SET compound=true WHERE id=900090`,
 		"tax_invalid_location":                   `UPDATE tax_rates SET country='nz' WHERE id=900090`,
-		"reference_count_mismatch":               `UPDATE tax_rate_source_snapshots SET rate_count=3 WHERE id=900090`,
-		"reference_invalid_comment_shape":        `UPDATE tax_rate_source_snapshots SET country_rate_comments='{"GR":{"24":[123]}}' WHERE id=900090`,
-		"reference_invalid_entry_type":           `UPDATE tax_rate_source_snapshot_entries SET rate_type='unknown' WHERE id=900090`,
-		"reference_missing_entry":                `DELETE FROM tax_rate_source_snapshot_entries WHERE id=900091`,
 	}[scenario]
 	if mutation != "" {
 		_, err = database.ExecContext(context.Background(), mutation)
@@ -90,17 +80,12 @@ INSERT INTO currency_exchange_sync_leases(lease_key,owner_id,lease_expires_at) V
 
 func deleteConfigurationMarketCurrencyAndTaxFixtureRowsAndPreserveNewCurrentRules(t *testing.T, database *sql.DB, scenario string) int {
 	t.Helper()
-	statement := `DELETE FROM storefront_markets WHERE id=900090;DELETE FROM currency_exchange_rates WHERE id IN(900090,900091);DELETE FROM tax_rates WHERE id=900090;DELETE FROM tax_rate_source_snapshots WHERE id=900090;`
-	count := 8
+	statement := `DELETE FROM storefront_markets WHERE id=900090;DELETE FROM currency_exchange_rates WHERE id IN(900090,900091);DELETE FROM tax_rates WHERE id=900090;`
+	count := 5
 	switch scenario {
 	case "partial_market_country_restore":
 		statement = `DELETE FROM storefront_market_countries WHERE id=900090;`
 		count = 1
-	case "partial_reference_entry_restore", "partial_reference_target_only_extra_entry":
-		statement = `DELETE FROM tax_rate_source_snapshot_entries WHERE id=900091;`
-		count = 1
-	case "legacy_reference_comments_not_collected":
-		// Separate fixture mutation is applied before export below.
 	}
 	_, err := database.ExecContext(context.Background(), statement+`
 INSERT INTO tax_rates(id,name,country,state,postal_code,rate_decimal,enabled) VALUES(900099,'Preserved current unrelated tax','AU','','',10,true);
@@ -108,12 +93,10 @@ INSERT INTO currency_exchange_rates(id,base_currency,quote_currency,rate_decimal
 `)
 	require.NoError(t, err)
 	mutation := map[string]string{
-		"market_country_current_owner_conflict":     `INSERT INTO storefront_market_countries(id,market_id,code) SELECT 900099,id,'NZ' FROM storefront_markets WHERE code='US' AND deleted_at IS NULL`,
-		"tax_newer_current_scope_conflict":          `INSERT INTO tax_rates(id,name,country,state,postal_code,rate_decimal,priority,enabled) VALUES(900098,'Current NZ decision','NZ','','',12,100,true)`,
-		"exchange_current_reverse_pair_conflict":    `INSERT INTO currency_exchange_rates(id,base_currency,quote_currency,rate_decimal,source,fetched_at) VALUES(900098,'NZD','USD',0.8,'new-current-reverse-rate','2026-01-01')`,
-		"changed_existing_exchange_rate":            `INSERT INTO currency_exchange_rates(id,base_currency,quote_currency,rate_decimal,source,fetched_at) VALUES(900090,'USD','NZD',1.7,'newer-current-rate','2026-01-01')`,
-		"missing_tax_sync_configuration":            `DELETE FROM tax_rate_source_configs WHERE id=1`,
-		"partial_reference_target_only_extra_entry": `INSERT INTO tax_rate_source_snapshot_entries(id,snapshot_id,country_code,source_country_code,country_name,currency,rate_type,rate_decimal) VALUES(900098,900090,'GR','EL','Greece','EUR','parking',6)`,
+		"market_country_current_owner_conflict":  `INSERT INTO storefront_market_countries(id,market_id,code) SELECT 900099,id,'NZ' FROM storefront_markets WHERE code='US' AND deleted_at IS NULL`,
+		"tax_newer_current_scope_conflict":       `INSERT INTO tax_rates(id,name,country,state,postal_code,rate_decimal,priority,enabled) VALUES(900098,'Current NZ decision','NZ','','',12,100,true)`,
+		"exchange_current_reverse_pair_conflict": `INSERT INTO currency_exchange_rates(id,base_currency,quote_currency,rate_decimal,source,fetched_at) VALUES(900098,'NZD','USD',0.8,'new-current-reverse-rate','2026-01-01')`,
+		"changed_existing_exchange_rate":         `INSERT INTO currency_exchange_rates(id,base_currency,quote_currency,rate_decimal,source,fetched_at) VALUES(900090,'USD','NZD',1.7,'newer-current-rate','2026-01-01')`,
 	}[scenario]
 	if mutation != "" {
 		_, err = database.ExecContext(context.Background(), mutation)
@@ -124,7 +107,7 @@ INSERT INTO currency_exchange_rates(id,base_currency,quote_currency,rate_decimal
 
 func configurationMarketCurrencyAndTaxIntegrationScenarioRequiresRejection(scenario string) bool {
 	switch scenario {
-	case "market_invalid_locale", "market_default_currency_not_selectable", "market_country_wrong_case", "market_country_soft_deleted_parent", "exchange_unknown_currency", "exchange_invalid_expiry", "tax_unsupported_compound", "tax_invalid_location", "reference_count_mismatch", "reference_invalid_comment_shape", "reference_invalid_entry_type", "reference_missing_entry", "market_country_current_owner_conflict", "tax_newer_current_scope_conflict", "exchange_current_reverse_pair_conflict", "changed_existing_exchange_rate", "partial_reference_target_only_extra_entry":
+	case "market_invalid_locale", "market_default_currency_not_selectable", "market_country_wrong_case", "market_country_soft_deleted_parent", "exchange_unknown_currency", "exchange_invalid_expiry", "tax_unsupported_compound", "tax_invalid_location", "market_country_current_owner_conflict", "tax_newer_current_scope_conflict", "exchange_current_reverse_pair_conflict", "changed_existing_exchange_rate":
 		return true
 	}
 	return false
@@ -165,16 +148,6 @@ func verifyRestoredConfigurationMarketsPublicTaxAndExactExchangeWithoutChangingO
 	require.NoError(t, err)
 	require.Equal(t, "7.500000000000000", decimal)
 	require.Equal(t, int64(750), calculatedTax.AmountMinor())
-	reference, err := service.NewTaxRateSourceSnapshotService(repository.NewTaxRateSourceSnapshotRepository(gormDatabase)).GetCurrentSnapshot()
-	require.NoError(t, err)
-	require.NotNil(t, reference.Snapshot)
-	require.Equal(t, uint(900090), reference.Snapshot.ID)
-	require.Len(t, reference.Entries, 2)
-	if scenario == "legacy_reference_comments_not_collected" {
-		require.Nil(t, reference.Snapshot.CountryRateComments)
-	} else {
-		require.Equal(t, []string{"Preserved original rate note"}, reference.Snapshot.CountryRateComments["GR"]["24"])
-	}
 	var exactRate, expiry, owner string
 	require.NoError(t, database.QueryRowContext(context.Background(), `SELECT rate_decimal::text FROM currency_exchange_rates WHERE id=900090`).Scan(&exactRate))
 	require.Equal(t, "1.234567891234567", exactRate)
@@ -182,9 +155,6 @@ func verifyRestoredConfigurationMarketsPublicTaxAndExactExchangeWithoutChangingO
 	require.Equal(t, "2020-01-01", expiry)
 	require.NoError(t, database.QueryRowContext(context.Background(), `SELECT owner_id FROM currency_exchange_sync_leases WHERE lease_key='configuration-preserved-rate-lease'`).Scan(&owner))
 	require.Equal(t, "original-owner", owner)
-	var enabled bool
-	require.NoError(t, database.QueryRowContext(context.Background(), `SELECT enabled FROM tax_rate_source_configs WHERE id=1`).Scan(&enabled))
-	require.Equal(t, scenario == "collection_partial_enabled_tax_control_restore", enabled)
 	var originalTotal int64
 	require.NoError(t, database.QueryRowContext(context.Background(), `SELECT total_amount_minor FROM orders WHERE id=900001`).Scan(&originalTotal))
 	require.Equal(t, int64(123), originalTotal)

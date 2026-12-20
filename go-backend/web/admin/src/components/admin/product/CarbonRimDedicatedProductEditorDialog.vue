@@ -113,7 +113,7 @@
                 :currency="form.currency"
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
-                :shipping-templates="shippingTemplates"
+
                 class="min-w-0 p-3"
                 @add="emit('add-variant')"
                 @remove="emit('remove-variant', $event)"
@@ -143,13 +143,13 @@
           />
 
           <ProductPublishingSection
+            :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
             id-prefix="carbon-rim"
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
             description="控制碳纤维车圈商品的公开状态、售后资料和前台精选展示。"
-            notice="重量和线路计费模板按 SKU 维护，请在销售规格中设置。"
             @product-information-template-select="(...args) => emit('product-information-template-select', ...args)"
           />
 

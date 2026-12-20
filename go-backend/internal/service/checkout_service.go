@@ -30,7 +30,7 @@ type CheckoutService struct {
 
 type CheckoutQuoteInput struct {
 	UserID              uint
-	Items               []order.OrderItem
+	Items               []productdomain.CartItem
 	ShippingAddress     order.Address
 	DisplayCurrency     string
 	PaymentMethod       string
@@ -236,7 +236,6 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 		configuration.Snapshot.ProductName = product.Name
 		configuration.Snapshot.VariantName = variant.Title
 		configuration.Snapshot.ConfigurationHash = configuration.Hash
-		configuration.Snapshot.NormalizedConfiguration = append([]byte(nil), configuration.Data...)
 		configuration.Snapshot.Currency = quoteCurrency
 		configuration.Snapshot.PriceBreakdown.BaseUnitPriceMinor = basePriceMoney.AmountMinor()
 		configuration.Snapshot.PriceBreakdown.FinalUnitPriceMinor = priceMoney.AmountMinor()
@@ -270,11 +269,9 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 			return nil, fmt.Errorf("insufficient stock for product ID %d", item.ProductID)
 		}
 
-		items[i] = item
+		items[i] = order.OrderItem{ProductID: item.ProductID, Quantity: item.Quantity}
 		items[i].VariantID = variantID
 		items[i].Currency = quoteCurrency
-		items[i].ConfigurationData = configuration.Data
-		items[i].ConfigurationHash = configuration.Hash
 		items[i].ConfigurationSnapshotData = configurationSnapshotData
 		items[i].ProductCategoryID = product.ProductCategoryID
 		if product.ProductCategory != nil {
@@ -304,12 +301,10 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 			UnitPrice:           priceMoney,
 			Subtotal:            lineSubtotalMoney,
 		}
-		items[i].DeclaredValueMinor = nil
-		items[i].DeclaredValueConfirmed = false
 		if configuredWeightGrams <= 0 {
 			return nil, fmt.Errorf("shipping weight is missing for SKU %s", variant.SKU)
 		}
-		shippingTemplateIDs, err := resolveRequiredSkuShippingTemplateIDs(repos.productRepo, product, variant)
+		shippingTemplateID, err := requiredProductShippingTemplateID(product)
 		if err != nil {
 			return nil, err
 		}
@@ -317,7 +312,7 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 			ProductID:                      product.ID,
 			VariantID:                      variantID,
 			ProductSpecificationTemplateID: product.ProductSpecificationTemplateID,
-			ShippingTemplateIDs:            append([]uint(nil), shippingTemplateIDs...),
+			ShippingTemplateID:             shippingTemplateID,
 			Quantity:                       item.Quantity,
 			UnitPriceMinor:                 priceMoney.AmountMinor(),
 			WeightGrams:                    configuredWeightGrams,
@@ -403,11 +398,12 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 	if err != nil {
 		return nil, fmt.Errorf("validate checkout pricing pipeline: %w", err)
 	}
-	taxMoney, err := s.calculateTaxMoney(
+	taxMoney, err := s.calculateTaxMoneyForLocation(
 		repos.taxRateRepository,
 		remainingMerchandiseMoney,
 		input.ShippingAddress.Country,
 		input.ShippingAddress.State,
+		input.ShippingAddress.City,
 		input.ShippingAddress.PostalCode,
 		quoteCurrency,
 	)
@@ -979,6 +975,14 @@ func (s *CheckoutService) calculateTaxMoney(
 	amount domainmoney.Money,
 	country, state, postalCode, currencyCode string,
 ) (domainmoney.Money, error) {
+	return s.calculateTaxMoneyForLocation(taxRateRepository, amount, country, state, "", postalCode, currencyCode)
+}
+
+func (s *CheckoutService) calculateTaxMoneyForLocation(
+	taxRateRepository *repository.TaxRateRepository,
+	amount domainmoney.Money,
+	country, state, city, postalCode, currencyCode string,
+) (domainmoney.Money, error) {
 	zero, err := domainmoney.New(0, currencyCode)
 	if err != nil {
 		return domainmoney.Money{}, fmt.Errorf("initialize tax amount: %w", err)
@@ -991,9 +995,9 @@ func (s *CheckoutService) calculateTaxMoney(
 	}
 	var tax domainmoney.Money
 	if taxRateRepository != nil {
-		_, tax, err = s.taxRateService.CalculateTaxMoneyInTransaction(taxRateRepository, amount, country, state, postalCode)
+		_, tax, err = s.taxRateService.CalculateTaxMoneyInTransactionForLocation(taxRateRepository, amount, country, state, city, postalCode)
 	} else {
-		_, tax, err = s.taxRateService.CalculateTaxMoney(amount, country, state, postalCode)
+		_, tax, err = s.taxRateService.CalculateTaxMoneyForLocation(amount, country, state, city, postalCode)
 	}
 	if err != nil {
 		return domainmoney.Money{}, fmt.Errorf("failed to calculate tax for %s/%s/%s: %w", country, state, postalCode, err)

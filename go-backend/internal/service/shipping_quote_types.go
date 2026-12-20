@@ -13,7 +13,7 @@ type ShippingQuoteItemInput struct {
 	ProductID                      uint           `json:"product_id"`
 	VariantID                      *uint          `json:"variant_id,omitempty"`
 	ProductSpecificationTemplateID *uint          `json:"product_specification_template_id,omitempty"`
-	ShippingTemplateIDs            []uint         `json:"shipping_template_ids,omitempty"`
+	ShippingTemplateID             uint           `json:"-"`
 	Quantity                       int            `json:"quantity"`
 	UnitPriceMinor                 int64          `json:"unit_price_minor"`
 	WeightGrams                    int            `json:"weight_grams"`

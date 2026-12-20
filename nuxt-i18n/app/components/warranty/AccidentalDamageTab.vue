@@ -63,10 +63,10 @@
              <li>{{ t('warrantyAccidentalDamage.sections.claimProcess.items.0') }}</li>
              <li>{{ t('warrantyAccidentalDamage.sections.claimProcess.items.1') }}</li>
              <li class="list-none -ml-4 mt-2">
-               <a href="#" @click.prevent="$emit('change-tab', 'submit-warranty')" class="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-700 font-bold transition-colors">
+               <NuxtLink :to="localePath('/support/warranty/submit-warranty')" class="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-700 font-bold transition-colors">
                  {{ t('warrantyAccidentalDamage.sections.claimProcess.submitClaim') }}
                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
-               </a>
+               </NuxtLink>
              </li>
            </ul>
          </div>
@@ -77,10 +77,11 @@
 
 <script setup lang="ts">
 import { watch } from 'vue'
-import { useI18n } from '#imports'
+import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 
 const { locale, t } = useI18n()
+const localePath = useLocalePath()
 const { loadPageMessages } = usePageMessages('warrantyAccidentalDamage')
 
 await loadPageMessages(locale.value)
@@ -89,7 +90,4 @@ watch(locale, (nextLocale) => {
   void loadPageMessages(nextLocale)
 })
 
-defineEmits<{
-  (e: 'change-tab', id: string): void
-}>()
 </script>

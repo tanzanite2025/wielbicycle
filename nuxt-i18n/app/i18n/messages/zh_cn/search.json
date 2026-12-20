@@ -5,5 +5,9 @@
   "popularAriaLabel": "热门搜索",
   "recommendedProducts": "推荐商品",
   "recommendedProductsTitle": "从热门精选开始",
-  "recommendedCategoriesTitle": "按类型浏览"
+  "recommendedCategoriesTitle": "按类型浏览",
+  "loadingUrlCatalog": "正在加载 URL 目录...",
+  "failedToLoadPageSearchData": "页面搜索数据加载失败。",
+  "noMatchingPages": "没有匹配的页面。",
+  "noIndexedPages": "暂时没有已建立索引的页面。"
 }

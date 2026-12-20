@@ -2,19 +2,10 @@ package service
 
 import (
 	"fmt"
-	"strings"
 
 	"commerce-platform/internal/domain/currency"
 	domainmoney "commerce-platform/internal/domain/money"
 )
-
-const maxShippingQuotePlans = 128
-
-type shippingQuoteGroupRate struct {
-	FeeMinor      int64
-	FreeShipping  bool
-	DisplayPrices []currency.DisplayPriceSnapshot
-}
 
 func shippingQuoteGroupKey(templateID uint) string {
 	return fmt.Sprintf("template:%d", templateID)
@@ -54,14 +45,6 @@ func finalizeShippingQuotePlan(plan ShippingQuotePlan, displayCurrency string) (
 	plan.DisplayPrices = combineDisplayPriceSets(displayPriceSets)
 	plan.DisplayPrice = displayPriceForCurrency(displayCurrency, plan.DisplayPrices)
 	return plan, nil
-}
-
-func shippingQuotePlanSortKey(plan ShippingQuotePlan) string {
-	parts := make([]string, 0, len(plan.Legs))
-	for _, leg := range plan.Legs {
-		parts = append(parts, fmt.Sprintf("%010d:%010d", leg.TemplateID, leg.CarrierServiceID))
-	}
-	return strings.Join(parts, "|")
 }
 
 func applyShippingQuotePlan(quote *ShippingQuote, plan *ShippingQuotePlan) {

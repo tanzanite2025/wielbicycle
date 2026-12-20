@@ -5,5 +5,9 @@
   "popularAriaLabel": "Carian popular",
   "recommendedProducts": "Produk disyorkan",
   "recommendedProductsTitle": "Mulakan dengan pilihan popular",
-  "recommendedCategoriesTitle": "Lihat mengikut jenis"
+  "recommendedCategoriesTitle": "Lihat mengikut jenis",
+  "loadingUrlCatalog": "Memuatkan katalog URL…",
+  "failedToLoadPageSearchData": "Data carian halaman gagal dimuatkan.",
+  "noMatchingPages": "Tiada halaman yang sepadan.",
+  "noIndexedPages": "Tiada halaman diindeks lagi."
 }

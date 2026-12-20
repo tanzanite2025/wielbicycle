@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "Pergi berbelanja",
     "refresh": "Segarkan",
-    "retry": "Coba lagi"
+    "retry": "Coba lagi",
+    "chooseAvatar": "Ganti avatar"
   },
   "loginPrompt": {
     "featuresLabel": "Fitur akun"
@@ -54,7 +55,11 @@
     "cart": "Gerobak"
   },
   "tabs": {
-    "ariaLabel": "Bagian akun"
+    "ariaLabel": "Bagian akun",
+    "cart": "Keranjang",
+    "points": "Poin",
+    "orders": "Pesanan",
+    "wishlist": "Daftar keinginan"
   },
   "memberTitle": "akun saya",
   "wishlist": {

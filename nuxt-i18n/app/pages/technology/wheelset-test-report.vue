@@ -11,6 +11,13 @@ import SupportWheelsetTestReportSection from '~/components/SupportWheelsetTestRe
 import { usePageMessages } from '~/composables/usePageMessages'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "wheelset-test-report",
+    "description": "Wheelset testing reports and validation data.",
+    "icon": "lucide:circle-check",
+    "size": "standard",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'supportTestReport.tabs.wheelset.label',
   footerLabelFallback: 'Wheelset Test',

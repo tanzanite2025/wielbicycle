@@ -111,13 +111,6 @@
               <AdminFormField label="重量（克）">
                 <Input v-model.number="defaultSpokeRepairKitSalesVariant.weight_grams" type="number" min="0" step="1" />
               </AdminFormField>
-              <AdminFormField label="线路计费模板" description-on-demand description="仅用于这个 SKU，可选择一个或多个模板。">
-                <ProductShippingBillingTemplateSelectionDialog
-                  v-model="defaultSpokeRepairKitSalesVariant.shipping_template_ids"
-                  :shipping-templates="shippingTemplates"
-                  :selection-context="`SKU ${defaultSpokeRepairKitSalesVariant.sku || '修补包'}`"
-                />
-              </AdminFormField>
               <AdminFormField label="库存" required :error="errors.variants">
                 <Input v-model.number="defaultSpokeRepairKitSalesVariant.stock" type="number" min="0" step="1" @input="clearSpokeRepairKitFormError('variants')" />
               </AdminFormField>
@@ -141,6 +134,7 @@
           />
 
           <ProductPublishingSection
+            :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
             :form="form"
             :after-sales-templates="afterSalesTemplates"
@@ -180,7 +174,6 @@ import ProductDescriptionEditor from '@/components/admin/product/ProductDescript
 import ProductMediaSection from '@/components/admin/product/ProductMediaSection.vue'
 import ProductVariantSupplierCostDialog from '@/components/admin/product/ProductVariantSupplierCostDialog.vue'
 import ProductPublishingSection from '@/components/admin/product/ProductPublishingSection.vue'
-import ProductShippingBillingTemplateSelectionDialog from '@/components/admin/product/ProductShippingBillingTemplateSelectionDialog.vue'
 import SpokeRepairKitModelPicker from '@/components/admin/product/SpokeRepairKitModelPicker.vue'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { Button } from '@/components/ui/button'
@@ -278,7 +271,6 @@ const {
 
 const createEmptySpokeRepairKitSalesVariant = (overrides: Record<string, any> = {}): Record<string, any> => ({
   id: null,
-  shipping_template_ids: [],
   sku: '',
   title: '',
   currency: props.currency,
@@ -296,6 +288,7 @@ const form = reactive<any>({
   id: null,
   product_category_id: null,
   brand_id: null,
+  shipping_template_id: null,
   after_sales_template_id: null,
   packaging_template_id: null,
   customs_classification_profile_id: null,
@@ -357,6 +350,7 @@ const populateSpokeRepairKitProductForm = (product: Record<string, any> | null):
     id: product?.id || null,
     product_category_id: props.categoryId || null,
     brand_id: product?.brand_id ?? product?.brand?.id ?? null,
+    shipping_template_id: product?.shipping_template_id ?? null,
     after_sales_template_id: product?.after_sales_template_id ?? product?.after_sales_template?.id ?? null,
     packaging_template_id: product?.packaging_template_id ?? product?.packaging_template?.id ?? null,
     customs_classification_profile_id: product?.customs_classification_profile_id ?? product?.customs_classification_profile?.id ?? null,
@@ -381,7 +375,6 @@ const populateSpokeRepairKitProductForm = (product: Record<string, any> | null):
     media: buildProductMediaFormValues(product || {}),
     variants: [createEmptySpokeRepairKitSalesVariant({
       id: variant?.id || null,
-      shipping_template_ids: Array.isArray(variant.shipping_template_ids) ? [...variant.shipping_template_ids] : [],
       sku: String(variant?.sku || product?.sku || ''),
       title: String(variant?.title || ''),
       currency: String(variant?.currency || currency).toUpperCase(),
@@ -465,7 +458,6 @@ const buildSpokeRepairKitSalesVariantPayload = (): Record<string, any> => {
   const variant = defaultSpokeRepairKitSalesVariant.value
   return {
     ...(variant.id ? { id: variant.id } : {}),
-    shipping_template_ids: [...variant.shipping_template_ids],
     sku: String(variant.sku || '').trim(),
     title: String(variant.title || '').trim(),
     currency: form.currency,
@@ -511,6 +503,7 @@ const submitSpokeRepairKitProductForm = async (): Promise<void> => {
   const payload = {
     product_category_id: Number(props.categoryId),
     brand_id: form.brand_id ? Number(form.brand_id) : null,
+    shipping_template_id: form.shipping_template_id,
     after_sales_template_id: form.after_sales_template_id,
     packaging_template_id: form.packaging_template_id,
     customs_classification_profile_id: form.customs_classification_profile_id || null,

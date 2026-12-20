@@ -98,7 +98,7 @@
                     <img
                       v-if="configProduct(message).thumbnail"
                       :src="configProduct(message).thumbnail"
-                      :alt="configProduct(message).title || 'Product'"
+                      :alt="configProduct(message).title || t('customerService.detail.product')"
                       class="size-full object-cover"
                     />
                   </div>
@@ -178,7 +178,7 @@
                     </p>
                   </div>
                   <AdminStatusBadge tone="green">
-                    {{ orderPayload(message).status || 'order' }}
+                    {{ orderPayload(message).status || t('customerService.detail.order') }}
                   </AdminStatusBadge>
                 </div>
                 <div class="mt-2 flex flex-wrap gap-2 text-[14px] text-muted-foreground">
@@ -193,7 +193,7 @@
                     class="rounded-xl border border-emerald-100 bg-white/70 px-3 py-2 text-[14px]"
                   >
                     <div class="flex items-center justify-between gap-2">
- <p class="truncate font-bold text-foreground">{{ item.title || item.product_name || 'Product'}}</p>
+ <p class="truncate font-bold text-foreground">{{ item.title || item.product_name || t('customerService.detail.product') }}</p>
                       <span class="shrink-0 font-mono text-muted-foreground">x{{ item.quantity || 1 }}</span>
                     </div>
                     <p v-if="item.sku" class="mt-1 text-[14px] text-muted-foreground">SKU：{{ item.sku }}</p>
@@ -216,7 +216,7 @@
                     <img
                       v-if="productPayload(message).thumbnail"
                       :src="productPayload(message).thumbnail"
-                      :alt="productPayload(message).title || 'Product'"
+                      :alt="productPayload(message).title || t('customerService.detail.product')"
                       class="size-full object-cover"
                     />
                     <div v-else class="flex size-full items-center justify-center text-muted-foreground">
@@ -823,7 +823,7 @@ const buildProductMessageMetadata = (product: ProductRecord) => {
   return {
     kind: 'product_reference',
     product_id: toPositiveNumber(product?.id),
-    title: String(product?.name || 'Product').trim(),
+    title: String(product?.name || t('customerService.detail.product')).trim(),
     slug,
     sku: String(product?.sku || '').trim(),
     url: String(product?.url || buildProductPath(slug)).trim(),
@@ -844,7 +844,7 @@ const buildOrderMessageMetadata = (order: CustomerOrderItem) => {
 
   return {
     order_number: orderNumber,
-    title: orderNumber ? `Order #${orderNumber}` : 'Order',
+    title: orderNumber ? `${t('customerService.detail.order')} #${orderNumber}` : t('customerService.detail.order'),
     status: String(order?.status || '').trim(),
     payment_status: String(order?.payment_status || '').trim(),
     shipping_status: String(order?.shipping_status || '').trim(),
@@ -907,7 +907,7 @@ const handleProductSelect = (product: ProductRecord): void => {
   productPickerOpen.value = false
   const metadata = buildProductMessageMetadata(product)
   sendStructuredMessage({
-    message: metadata.title || 'Product',
+    message: metadata.title || t('customerService.detail.product'),
     messageType: 'product',
     metadata,
     toastLabel: '产品链接已发送',
@@ -918,7 +918,7 @@ const handleOrderSelect = (order: CustomerOrderItem): void => {
   orderPickerOpen.value = false
   const metadata = buildOrderMessageMetadata(order)
   sendStructuredMessage({
-    message: metadata.title || 'Order',
+    message: metadata.title || t('customerService.detail.order'),
     messageType: 'order',
     metadata,
     toastLabel: '订单已发送',

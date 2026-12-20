@@ -8,7 +8,8 @@
     "actions": {
       "goShop": "ไปที่ร้าน",
       "refresh": "รีเฟรช",
-      "retry": "ลองอีกครั้ง"
+      "retry": "ลองอีกครั้ง",
+      "chooseAvatar": "เปลี่ยนรูปโปรไฟล์"
     },
     "loginPrompt": {
       "featuresLabel": "ฟีเจอร์บัญชี"
@@ -55,7 +56,11 @@
       "cart": "รถเข็น"
     },
     "tabs": {
-      "ariaLabel": "ส่วนบัญชี"
+      "ariaLabel": "ส่วนบัญชี",
+      "cart": "ตะกร้าสินค้า",
+      "points": "คะแนน",
+      "orders": "คำสั่งซื้อ",
+      "wishlist": "รายการที่อยากได้"
     },
     "memberTitle": "บัญชีของฉัน",
     "wishlist": {
@@ -1270,7 +1275,7 @@
   "policyTabs": {
     "cookie": "นโยบายคุกกี้",
     "privacy": "นโยบายความเป็นส่วนตัว",
-    "refundCancellation": "นโยบายการคืนเงินและการยกเลิก",
+    "refundCancellation": "นโยบายคืนเงิน คืนสินค้า และยกเลิกคำสั่งซื้อ",
     "terms": "เงื่อนไขการใช้บริการ"
   },
   "privacy": {
@@ -1480,7 +1485,11 @@
     "popularAriaLabel": "การค้นหายอดนิยม",
     "recommendedProducts": "สินค้าแนะนำ",
     "recommendedProductsTitle": "เริ่มจากสินค้ายอดนิยม",
-    "recommendedCategoriesTitle": "เลือกดูตามประเภท"
+    "recommendedCategoriesTitle": "เลือกดูตามประเภท",
+    "loadingUrlCatalog": "กำลังโหลดแค็ตตาล็อก URL…",
+    "failedToLoadPageSearchData": "ไม่สามารถโหลดข้อมูลการค้นหาหน้าได้",
+    "noMatchingPages": "ไม่พบหน้าที่ตรงกัน",
+    "noIndexedPages": "ยังไม่มีหน้าที่จัดทำดัชนี"
   },
   "shopCategoryMenu": {
     "ariaLabel": "หมวดหมู่ร้านค้า",
@@ -1637,19 +1646,23 @@
       "testReport": "รายงานการทดสอบ",
       "warrantyBadge": "ยื่นขอรับประกัน",
       "shippingOverview": "ตัวเลือกการจัดส่งและติดตาม",
+      "shippingAndIssues": "การจัดส่งและปัญหาการจัดส่ง",
+      "shippingTabDelivery": "การจัดส่ง",
+      "shippingTabIssues": "ปัญหา",
       "submitWarranty": "ยื่นคำขอรับประกัน",
       "delivery-issues": "พัสดุสูญหาย เสียหาย หรือของไม่ครบ",
-      "afterSalesBadge": "คืนเงิน · คืนสินค้า",
+      "afterSalesBadge": "คืนเงิน · คืนสินค้า · ยกเลิก",
       "accidentalDamage": "ความเสียหายจากอุบัติเหตุและการเปลี่ยนหลังชน",
       "refundCancellationBadge": "คืนเงิน · ยกเลิก",
       "shippingBadge": "สูญหาย · เสียหาย",
       "warrantyCheckBadge": "ตรวจสอบสถานะ",
       "warrantyPolicy": "การรับประกันข้อบกพร่องจากการผลิต",
+      "warrantyCoverage": "ขอบเขตการรับประกัน",
       "afterSales": "คำสั่งซื้อและบริการหลังการขาย",
       "shipping": "การจัดส่งและติดตาม",
       "warranty": "การรับประกันและการยื่นคำขอ",
       "warrantyCheck": "ตรวจสอบสถานะการรับประกัน",
-      "refundCancellation": "คืนเงินและการยกเลิก",
+      "refundCancellation": "คืนเงิน คืนสินค้า และยกเลิก",
       "returnsAndRefunds": "การคืนสินค้าและคืนเงิน",
       "deliveryDelayTitle": "การจัดส่งล่าช้าหรือไม่มีการอัปเดตการติดตาม",
       "deliveryDelayContact": "ติดต่อฝ่ายสนับสนุนลูกค้า",
@@ -1682,6 +1695,32 @@
     "tireRimWidthCompatibilityEngineDescription": "Calculate tire and rim width fit, inspect simulations, and compare published compatibility charts",
     "tireSizeMarkingConverterLabel": "เครื่องมือแปลงขนาดยาง",
     "tireSizeMarkingConverterDescription": "Convert ETRTO, inch, and French tire markings with the complete size reference, explanations, and fitment limits."
+  },
+  "urlSearchPages": {
+    "home": {
+      "title": "หน้าแรก",
+      "summary": "หน้าแรกของร้านค้า"
+    },
+    "company-about": {
+      "title": "เกี่ยวกับเรา",
+      "summary": "ปรัชญาของบริษัทและผลิตภัณฑ์"
+    },
+    "company-about-appearance": {
+      "title": "รูปลักษณ์และการปรับแต่งขอบล้อคาร์บอน",
+      "summary": "การเคลือบ UD พื้นผิวไม่ทาสี โลโก้เลเซอร์ ระยะเวลาผลิตตามสั่ง และความทนความร้อนของผ้าเบรก"
+    },
+    "company-about-factory": {
+      "title": "โรงงาน",
+      "summary": "โรงงานขอบล้อคาร์บอน กำลังการผลิต และขั้นตอนการทำงานในโรงงาน"
+    },
+    "company-about-hole-patterns": {
+      "title": "รูปแบบรูขอบล้อคาร์บอนแบบกำหนดเองและมุมการเจาะ",
+      "summary": "รูปแบบการเจาะขอบล้อและการปรับแต่งรูซี่ลวด"
+    },
+    "company-certificates": {
+      "title": "ใบรับรอง",
+      "summary": "ใบรับรองของบริษัท"
+    }
   },
   "user": {
     "register": "ลงทะเบียน",

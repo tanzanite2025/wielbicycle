@@ -1,28 +1,28 @@
 <template>
   <section class="space-y-3 rounded-2xl border border-dashed border-border/80 p-3">
     <div>
-      <span class="field-label">OUTBOUND RECORD / 出库记录</span>
+      <span class="field-label">{{ t('orderEvidencePage.outbound.title') }}</span>
       <p class="mt-1 text-[14px] text-muted-foreground">
-        记录实际完成包装后的总毛重；照片或扫描件请通过下方附件上传。
+        {{ t('orderEvidencePage.outbound.description') }}
       </p>
     </div>
 
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <label class="block space-y-1">
-        <span class="field-label">GROSS WEIGHT / 出库毛重（克）</span>
+        <span class="field-label">{{ t('orderEvidencePage.outbound.grossWeight') }}</span>
         <Input
           type="number"
           min="1"
           step="1"
           inputmode="numeric"
           :model-value="displayNumber(modelValue.gross_weight_g)"
-          placeholder="例如 12640"
+          :placeholder="t('orderEvidencePage.outbound.grossWeightExample')"
           :disabled="disabled"
           @update:model-value="updateNumber('gross_weight_g', $event)"
         />
       </label>
       <label class="block space-y-1">
-        <span class="field-label">PACKAGES / 包裹数量</span>
+        <span class="field-label">{{ t('orderEvidencePage.outbound.packages') }}</span>
         <Input
           type="number"
           min="1"
@@ -30,7 +30,7 @@
           step="1"
           inputmode="numeric"
           :model-value="displayNumber(modelValue.package_count)"
-          placeholder="例如 2"
+          :placeholder="t('orderEvidencePage.outbound.packagesExample')"
           :disabled="disabled"
           @update:model-value="updateNumber('package_count', $event)"
         />
@@ -38,21 +38,21 @@
     </div>
 
     <label class="block space-y-1">
-      <span class="field-label">PACKAGING METHOD / 包装方式</span>
+      <span class="field-label">{{ t('orderEvidencePage.outbound.packagingMethod') }}</span>
       <Input
         :model-value="modelValue.packaging_method"
-        placeholder="例如双层瓦楞纸箱、木箱"
+        :placeholder="t('orderEvidencePage.outbound.packagingMethodExample')"
         :disabled="disabled"
         @update:model-value="updateText('packaging_method', $event)"
       />
     </label>
 
     <label class="block space-y-1">
-      <span class="field-label">PACKAGING NOTE / 包装备注（可选）</span>
+      <span class="field-label">{{ t('orderEvidencePage.outbound.packagingNote') }}</span>
       <Textarea
         :model-value="modelValue.packaging_note"
         class="min-h-20"
-        placeholder="记录防护、加固或分包情况"
+        :placeholder="t('orderEvidencePage.outbound.packagingNoteExample')"
         :disabled="disabled"
         @update:model-value="updateText('packaging_note', $event)"
       />
@@ -64,6 +64,9 @@
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { OrderEvidenceOutboundWeightPackagingForm } from '@/modules/order/orderEvidenceStructuredTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   modelValue: OrderEvidenceOutboundWeightPackagingForm

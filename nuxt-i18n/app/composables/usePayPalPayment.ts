@@ -1,6 +1,5 @@
 import { useApiRequest } from '~/composables/useApiRequest'
-
-type ApiEnvelope<T> = T | { data?: T | { data?: T } }
+import { unwrapApiEnvelope, type ApiEnvelope } from '~/utils/apiEnvelope'
 
 export interface PayPalPaymentSession {
   id: string
@@ -23,22 +22,6 @@ export interface CapturePayPalOrderInput {
   orderNumber: string
   paypalOrderId: string
   idempotencyKey?: string
-}
-
-const unwrapApiData = <T>(payload: ApiEnvelope<T> | null | undefined): T | null => {
-  let current: unknown = payload
-
-  for (let depth = 0; depth < 3; depth += 1) {
-    if (!current || typeof current !== 'object') {
-      return (current as T) || null
-    }
-    if (!('data' in current)) {
-      return current as T
-    }
-    current = (current as { data?: unknown }).data
-  }
-
-  return null
 }
 
 const assertOrderNumber = (orderNumber: string) => {
@@ -69,7 +52,7 @@ export function usePayPalPayment() {
       }),
     }, 'Unable to start PayPal payment')
 
-    const session = unwrapApiData<PayPalPaymentSession>(response)
+    const session = unwrapApiEnvelope<PayPalPaymentSession>(response)
     if (!session?.id) {
       throw new Error('Invalid PayPal payment response')
     }
@@ -99,7 +82,7 @@ export function usePayPalPayment() {
       'Unable to capture PayPal payment',
     )
 
-    const result = unwrapApiData<PayPalPaymentSession>(response)
+    const result = unwrapApiEnvelope<PayPalPaymentSession>(response)
     if (!result?.id) {
       throw new Error('Invalid PayPal capture response')
     }

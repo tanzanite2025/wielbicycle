@@ -4,7 +4,6 @@ import (
 	"commerce-platform/internal/domain/currency"
 	domainmoney "commerce-platform/internal/domain/money"
 	"commerce-platform/internal/domain/shipping"
-	shippingrating "commerce-platform/internal/domain/shipping/rating"
 	"fmt"
 	"math/big"
 	"sort"
@@ -18,43 +17,22 @@ func (s *ShippingService) quoteShipmentPlans(
 	displayCurrency string,
 	resolvedItems []resolvedShippingItem,
 	groups map[uint]*shippingQuoteGroup,
-	groupRates map[uint]shippingQuoteGroupRate,
 ) ([]ShippingQuotePlan, error) {
 	if len(groups) == 0 {
 		return nil, nil
 	}
 
-	routeGroupIDs := make([]uint, 0, len(groups))
-	for _, group := range groups {
-		if group != nil && group.Template != nil && group.Template.RouteGroupID != nil {
-			routeGroupIDs = append(routeGroupIDs, *group.Template.RouteGroupID)
-		}
+	templateIDs := make([]uint, 0, len(groups))
+	for templateID := range groups {
+		templateIDs = append(templateIDs, templateID)
 	}
-	carrierServices, err := s.shippingRepo.FindEnabledCarrierServicesForRouteAggregates(routeGroupIDs)
-	if err != nil {
-		return nil, err
-	}
-	carrierServices, aggregatesWithPublishedCollectionRoutes, err := s.projectCarrierServicesFromPublishedCollections(carrierServices)
-	if err != nil {
-		return nil, err
-	}
+	sort.Slice(templateIDs, func(i, j int) bool { return templateIDs[i] < templateIDs[j] })
 
-	legsByTemplate := make(map[uint][]ShippingQuoteLeg, len(groups))
-	for i := range carrierServices {
-		carrierService := carrierServices[i]
-		for templateID, group := range groups {
-			if group == nil || group.Template == nil {
-				continue
-			}
-			if group.Template.RouteGroupID != nil {
-				if carrierService.RouteGroupID == nil || *carrierService.RouteGroupID != *group.Template.RouteGroupID {
-					continue
-				}
-			} else {
-				continue
-			}
-			leg, ok, err := s.buildCarrierServiceQuoteLeg(
-				carrierService,
+	plan := ShippingQuotePlan{Currency: quoteCurrency}
+	for _, templateID := range templateIDs {
+		group := groups[templateID]
+		if !group.Template.IsSystemFreeShippingTemplate() {
+			leg, ok, err := s.buildCustomerShippingTemplateQuoteLeg(
 				group.Template,
 				group,
 				shippingQuoteGroupItems(group, resolvedItems),
@@ -67,39 +45,20 @@ func (s *ShippingService) quoteShipmentPlans(
 			if err != nil {
 				return nil, err
 			}
-			if ok {
-				legsByTemplate[templateID] = append(legsByTemplate[templateID], leg)
+			if !ok {
+				return nil, ErrShippingQuotePlanUnavailable
 			}
-		}
-	}
-
-	templateIDs := make([]uint, 0, len(groups))
-	for templateID := range groups {
-		templateIDs = append(templateIDs, templateID)
-	}
-	sort.Slice(templateIDs, func(i, j int) bool { return templateIDs[i] < templateIDs[j] })
-
-	legsByTemplateWithFallback := make(map[uint][]ShippingQuoteLeg, len(groups))
-	for _, templateID := range templateIDs {
-		group := groups[templateID]
-		legs := legsByTemplate[templateID]
-		if len(legs) == 0 {
-			requiresPublishedCollectionRoute := false
-			if group.Template.RouteGroupID != nil {
-				_, requiresPublishedCollectionRoute = aggregatesWithPublishedCollectionRoutes[*group.Template.RouteGroupID]
+			plan.Legs = append(plan.Legs, leg)
+		} else {
+			fee, free, displayPrices, err := s.calculateTemplateShippingFeeForQuoteMoney(group.Template, country, group.TotalWeightGrams, group.Quantity, group.Amount, group.Amount, quoteCurrency)
+			if err != nil {
+				return nil, err
 			}
-			if requiresPublishedCollectionRoute || group.Template.RouteGroupID != nil {
-				return nil, fmt.Errorf("%w: no active published logistics service for template %q in %s", ErrShippingQuotePlanUnavailable, group.Template.Name, country)
+			feeDecimal, err := fee.FormatMajor()
+			if err != nil {
+				return nil, err
 			}
-			rate := groupRates[templateID]
-			if !rate.FreeShipping {
-				if err := validateTemplateWeightBillingForValue(
-					group.Template, country, float64(group.TotalWeightGrams)/1000,
-				); err != nil {
-					return nil, err
-				}
-			}
-			legs = []ShippingQuoteLeg{{
+			plan.Legs = append(plan.Legs, ShippingQuoteLeg{
 				GroupKey:            shippingQuoteGroupKey(templateID),
 				ItemIndexes:         append([]int(nil), group.ItemIndexes...),
 				AllocationBasis:     group.Template.Type,
@@ -110,113 +69,24 @@ func (s *ShippingService) quoteShipmentPlans(
 				ActualWeightGrams:   group.TotalWeightGrams,
 				ChargeWeightGrams:   group.TotalWeightGrams,
 				BillableWeightGrams: group.TotalWeightGrams,
-				BaseFeeDecimal: func() string {
-					m, _ := domainmoney.New(rate.FeeMinor, quoteCurrency)
-					v, _ := m.FormatMajor()
-					return v
-				}(),
-				ShippingFeeDecimal: func() string {
-					m, _ := domainmoney.New(rate.FeeMinor, quoteCurrency)
-					v, _ := m.FormatMajor()
-					return v
-				}(),
-				BaseFeeMinor:     rate.FeeMinor,
-				ShippingFeeMinor: rate.FeeMinor,
-				DisplayPrices:    rate.DisplayPrices,
-				DisplayPrice:     displayPriceForCurrency(displayCurrency, rate.DisplayPrices),
-				FreeShipping:     rate.FreeShipping,
-			}}
-		}
-		sort.SliceStable(legs, func(i, j int) bool {
-			if legs[i].ShippingFeeMinor != legs[j].ShippingFeeMinor {
-				return legs[i].ShippingFeeMinor < legs[j].ShippingFeeMinor
-			}
-			if legs[i].SortOrder != legs[j].SortOrder {
-				return legs[i].SortOrder < legs[j].SortOrder
-			}
-			return legs[i].CarrierServiceID < legs[j].CarrierServiceID
-		})
-
-		legsByTemplateWithFallback[templateID] = legs
-	}
-
-	// A product may expose several billing templates. Groups sharing an item
-	// index are alternatives and must never be added to the same plan; groups
-	// covering different items remain combinable for a mixed cart.
-	allItemIndexes := make(map[int]struct{})
-	for _, group := range groups {
-		for _, itemIndex := range group.ItemIndexes {
-			allItemIndexes[itemIndex] = struct{}{}
+				BaseFeeDecimal:      feeDecimal,
+				ShippingFeeDecimal:  feeDecimal,
+				BaseFeeMinor:        fee.AmountMinor(),
+				ShippingFeeMinor:    fee.AmountMinor(),
+				DisplayPrices:       displayPrices,
+				DisplayPrice:        displayPriceForCurrency(displayCurrency, displayPrices),
+				FreeShipping:        free,
+			})
 		}
 	}
-	plans := make([]ShippingQuotePlan, 0)
-	var appendPlans func(groupPosition int, covered map[int]struct{}, plan ShippingQuotePlan) error
-	appendPlans = func(groupPosition int, covered map[int]struct{}, plan ShippingQuotePlan) error {
-		if len(covered) == len(allItemIndexes) {
-			finalized, finalizeErr := finalizeShippingQuotePlan(plan, displayCurrency)
-			if finalizeErr != nil {
-				return finalizeErr
-			}
-			plans = append(plans, finalized)
-			if len(plans) > maxShippingQuotePlans {
-				return fmt.Errorf("%w: shipment plan combinations exceed %d", ErrShippingRateConfigurationInvalid, maxShippingQuotePlans)
-			}
-			return nil
-		}
-		for position := groupPosition; position < len(templateIDs); position++ {
-			templateID := templateIDs[position]
-			group := groups[templateID]
-			if group == nil || len(legsByTemplateWithFallback[templateID]) == 0 {
-				continue
-			}
-			overlaps := false
-			for _, itemIndex := range group.ItemIndexes {
-				if _, exists := covered[itemIndex]; exists {
-					overlaps = true
-					break
-				}
-			}
-			if overlaps {
-				continue
-			}
-			nextCovered := make(map[int]struct{}, len(covered)+len(group.ItemIndexes))
-			for itemIndex := range covered {
-				nextCovered[itemIndex] = struct{}{}
-			}
-			for _, itemIndex := range group.ItemIndexes {
-				nextCovered[itemIndex] = struct{}{}
-			}
-			for _, leg := range legsByTemplateWithFallback[templateID] {
-				nextPlan := plan
-				nextPlan.Legs = append(append([]ShippingQuoteLeg(nil), plan.Legs...), leg)
-				if err := appendPlans(position+1, nextCovered, nextPlan); err != nil {
-					return err
-				}
-			}
-		}
-		return nil
-	}
-	if err := appendPlans(0, map[int]struct{}{}, ShippingQuotePlan{Currency: quoteCurrency}); err != nil {
+	finalized, err := finalizeShippingQuotePlan(plan, displayCurrency)
+	if err != nil {
 		return nil, err
 	}
-	if len(plans) == 0 {
-		return nil, ErrShippingQuotePlanUnavailable
-	}
-
-	sort.SliceStable(plans, func(i, j int) bool {
-		if plans[i].ShippingFeeMinor != plans[j].ShippingFeeMinor {
-			return plans[i].ShippingFeeMinor < plans[j].ShippingFeeMinor
-		}
-		if plans[i].EtaMaxDays != plans[j].EtaMaxDays {
-			return plans[i].EtaMaxDays < plans[j].EtaMaxDays
-		}
-		return shippingQuotePlanSortKey(plans[i]) < shippingQuotePlanSortKey(plans[j])
-	})
-	return plans, nil
+	return []ShippingQuotePlan{finalized}, nil
 }
 
-func (s *ShippingService) buildCarrierServiceQuoteLeg(
-	service shipping.CarrierService,
+func (s *ShippingService) buildCustomerShippingTemplateQuoteLeg(
 	billingTemplate *shipping.ShippingTemplate,
 	group *shippingQuoteGroup,
 	resolvedItems []resolvedShippingItem,
@@ -226,20 +96,14 @@ func (s *ShippingService) buildCarrierServiceQuoteLeg(
 	displayCurrency string,
 	groupAmount domainmoney.Money,
 ) (ShippingQuoteLeg, bool, error) {
-	if group == nil || billingTemplate == nil || !service.Enabled || !billingTemplate.Enabled {
+	if group == nil || billingTemplate == nil || !billingTemplate.Enabled {
 		return ShippingQuoteLeg{}, false, nil
 	}
 	if billingTemplate.IsSystemFreeShippingTemplate() {
 		return ShippingQuoteLeg{}, false, nil
 	}
-	if service.Carrier == nil || !service.Carrier.Enabled {
-		return ShippingQuoteLeg{}, false, nil
-	}
-	if service.RouteGroup != nil && !service.RouteGroup.Enabled {
-		return ShippingQuoteLeg{}, false, nil
-	}
-	if !shippingrating.MatchesRegion(service.Countries, country) {
-		return ShippingQuoteLeg{}, false, nil
+	if !billingTemplate.AllowsShippingCountry(country) {
+		return ShippingQuoteLeg{}, false, fmt.Errorf("%w: shipping template %q does not include country %s", ErrCountryNotSupported, billingTemplate.Name, country)
 	}
 
 	quoteCurrency := strings.ToUpper(strings.TrimSpace(quoteCurrencyInput))
@@ -332,13 +196,6 @@ func (s *ShippingService) buildCarrierServiceQuoteLeg(
 		GroupKey:               shippingQuoteGroupKey(group.Template.ID),
 		ItemIndexes:            append([]int(nil), group.ItemIndexes...),
 		AllocationBasis:        group.Template.Type,
-		CarrierID:              service.Carrier.ID,
-		CarrierName:            service.Carrier.Name,
-		CarrierCode:            service.Carrier.Code,
-		CarrierServiceID:       service.ID,
-		ServiceCode:            service.ServiceCode,
-		ServiceName:            service.ServiceName,
-		RouteName:              service.RouteName,
 		TemplateID:             billingTemplate.ID,
 		TemplateName:           billingTemplate.Name,
 		Currency:               quoteCurrency,
@@ -360,7 +217,6 @@ func (s *ShippingService) buildCarrierServiceQuoteLeg(
 		FreeShipping:           freeShipping,
 		EtaMinDays:             billingTemplate.CustomerEtaMinDays,
 		EtaMaxDays:             billingTemplate.CustomerEtaMaxDays,
-		SortOrder:              service.SortOrder,
 	}, true, nil
 }
 

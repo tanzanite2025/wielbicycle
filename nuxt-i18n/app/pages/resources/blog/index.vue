@@ -99,6 +99,14 @@ import { buildBlogPath } from '~/utils/seo/blog'
 import type { BlogCategory, BlogPostSummary } from '~/utils/blog/types'
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "blog",
+    "description": "Articles, updates, and long-form content.",
+    "icon": "lucide:newspaper",
+    "size": "standard",
+    "accent": "emerald",
+    "childLabelNamespace": "blog.nav"
+  },
   layout: 'products',
   footerLabelKey: 'footer.links.blog',
   footerLabelFallback: 'Blog',

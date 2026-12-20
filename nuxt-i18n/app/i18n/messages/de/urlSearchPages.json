@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Startseite",
+    "summary": "Startseite des Shops"
+  },
+  "company-about": {
+    "title": "Über uns",
+    "summary": "Unternehmens- und Produktphilosophie"
+  },
+  "company-about-appearance": {
+    "title": "Aussehen und Anpassung der Carbonfelge",
+    "summary": "UD-Beschichtungen, lackfreie Oberflächen, Lasermarkierungen, individuelle Lieferzeiten und Hitzebeständigkeit der Bremsflanke"
+  },
+  "company-about-factory": {
+    "title": "Fabrik",
+    "summary": "Carbonfelgenfabrik, Produktionsumfang und Werkstattablauf"
+  },
+  "company-about-hole-patterns": {
+    "title": "Benutzerdefinierte Lochmuster und Bohrwinkel für Carbonfelgen",
+    "summary": "Bohrlayouts der Felge und individuelle Speichenlochkonfiguration"
+  },
+  "company-certificates": {
+    "title": "Zertifikate",
+    "summary": "Unternehmenszertifikate"
+  }
+}

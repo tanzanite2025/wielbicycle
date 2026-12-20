@@ -6,7 +6,6 @@ import (
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/domain/shipping"
 	shippingrating "commerce-platform/internal/domain/shipping/rating"
-	"commerce-platform/internal/repository"
 	"errors"
 	"fmt"
 	"math"
@@ -115,21 +114,11 @@ func uniqueShippingQuoteTemplateIDs(items []ShippingQuoteItemInput) ([]uint, err
 	seen := make(map[uint]struct{})
 	templateIDs := make([]uint, 0, len(items))
 	for _, item := range items {
-		ids := item.ShippingTemplateIDs
-		if len(ids) == 0 {
-			if item.VariantID != nil {
-				return nil, fmt.Errorf("shipping template is missing for variant ID %d", *item.VariantID)
-			}
-			return nil, fmt.Errorf("shipping template is missing for product ID %d", item.ProductID)
+		templateID := item.ShippingTemplateID
+		if templateID == 0 {
+			return nil, fmt.Errorf("%w: shipping template is missing for product ID %d", ErrShippingQuotePlanUnavailable, item.ProductID)
 		}
-
-		for _, templateID := range ids {
-			if templateID == 0 {
-				continue
-			}
-			if _, ok := seen[templateID]; ok {
-				continue
-			}
+		if _, exists := seen[templateID]; !exists {
 			seen[templateID] = struct{}{}
 			templateIDs = append(templateIDs, templateID)
 		}
@@ -137,21 +126,11 @@ func uniqueShippingQuoteTemplateIDs(items []ShippingQuoteItemInput) ([]uint, err
 	return templateIDs, nil
 }
 
-func resolveRequiredSkuShippingTemplateIDs(productRepo *repository.ProductRepository, p *product.Product, variant *product.ProductVariant) ([]uint, error) {
-	if productRepo == nil {
-		return nil, errors.New("product shipping template binding repository is not configured")
+func requiredProductShippingTemplateID(p *product.Product) (uint, error) {
+	if p.ShippingTemplateID == nil || *p.ShippingTemplateID == 0 {
+		return 0, fmt.Errorf("%w: shipping template is missing for product ID %d", ErrShippingQuotePlanUnavailable, p.ID)
 	}
-	if variant == nil {
-		return nil, fmt.Errorf("product ID %d has no purchasable SKU", p.ID)
-	}
-	ids, err := productRepo.FindSkuShippingTemplateIDs(p.ID, variant.ID)
-	if err != nil {
-		return nil, err
-	}
-	if len(ids) == 0 {
-		return nil, fmt.Errorf("shipping template is missing for SKU %s", variant.SKU)
-	}
-	return ids, nil
+	return *p.ShippingTemplateID, nil
 }
 
 func packagingRuleWeightGrams(rule *shipping.PackagingRule) int {

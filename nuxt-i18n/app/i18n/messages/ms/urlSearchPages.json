@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Laman Utama",
+    "summary": "Halaman utama kedai"
+  },
+  "company-about": {
+    "title": "Tentang Kami",
+    "summary": "Falsafah syarikat dan produk"
+  },
+  "company-about-appearance": {
+    "title": "Penampilan dan Penyesuaian Rim Karbon",
+    "summary": "Salutan UD, permukaan tanpa cat, logo laser, tempoh penghantaran tersuai dan ketahanan haba laluan brek"
+  },
+  "company-about-factory": {
+    "title": "Kilang",
+    "summary": "Kilang rim karbon, skala pengeluaran dan aliran kerja bengkel"
+  },
+  "company-about-hole-patterns": {
+    "title": "Corak Lubang Rim Karbon Tersuai dan Sudut Penggerudian",
+    "summary": "Susun atur penggerudian rim dan penyesuaian lubang jejari"
+  },
+  "company-certificates": {
+    "title": "Sijil",
+    "summary": "Sijil syarikat"
+  }
+}

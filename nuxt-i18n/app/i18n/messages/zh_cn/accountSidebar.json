@@ -7,7 +7,8 @@
   "actions": {
     "goShop": "去商店",
     "refresh": "刷新",
-    "retry": "重试"
+    "retry": "重试",
+    "chooseAvatar": "更换头像"
   },
   "loginPrompt": {
     "featuresLabel": "账户功能"
@@ -54,7 +55,11 @@
     "cart": "购物车"
   },
   "tabs": {
-    "ariaLabel": "账户分区"
+    "ariaLabel": "账户分区",
+    "cart": "购物车",
+    "points": "积分",
+    "orders": "订单",
+    "wishlist": "心愿单"
   },
   "memberTitle": "我的帐户",
   "wishlist": {

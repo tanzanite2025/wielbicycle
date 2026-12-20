@@ -18,7 +18,7 @@
     <AdminFilterPanel class="shrink-0">
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[180px_180px_1fr_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.status') }}</span>
           <select v-model="filters.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="">全部</option>
             <option value="pending">待处理</option>
@@ -28,7 +28,7 @@
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('common.provider') }}</span>
           <select v-model="filters.provider" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="">全部</option>
             <option value="stripe">Stripe</option>
@@ -129,6 +129,9 @@ import {
   type RiskStrategyPagination,
 } from '@/lib/riskStrategyViewUtils'
 import { formatMinorMoney } from '@/lib/dashboardPresentation'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const loading = ref(false)
 const saving = ref(false)

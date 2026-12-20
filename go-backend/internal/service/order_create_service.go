@@ -150,7 +150,7 @@ func buildOrderMoneyFields(quote *CheckoutQuote, orderCurrency, paymentCurrency 
 func (s *OrderService) CreateOrder(
 	ctx context.Context,
 	userID uint,
-	items []order.OrderItem,
+	items []productdomain.CartItem,
 	shippingAddress order.Address,
 	billingAddress order.Address,
 	paymentMethod string,
@@ -173,7 +173,7 @@ func (s *OrderService) CreateOrder(
 func (s *OrderService) CreateOrderWithAttribution(
 	ctx context.Context,
 	userID uint,
-	items []order.OrderItem,
+	items []productdomain.CartItem,
 	shippingAddress order.Address,
 	billingAddress order.Address,
 	paymentMethod string,
@@ -198,7 +198,7 @@ func (s *OrderService) CreateOrderWithAttribution(
 func (s *OrderService) CreateOrderWithAttributionAndOptions(
 	ctx context.Context,
 	userID uint,
-	items []order.OrderItem,
+	items []productdomain.CartItem,
 	shippingAddress order.Address,
 	billingAddress order.Address,
 	paymentMethod string,
@@ -307,21 +307,12 @@ func (s *OrderService) CreateOrderWithAttributionAndOptions(
 			if len(cartItems) == 0 {
 				return ErrCheckoutCartAlreadyConsumed
 			}
-			quoteInput.Items = make([]order.OrderItem, len(cartItems))
+			quoteInput.Items = cartItems
 			lockedCheckoutCartItemIDs = make([]uint, len(cartItems))
 			for i, cartItem := range cartItems {
-				cartPriceMoney, priceErr := cartItem.PriceMoney()
+				_, priceErr := cartItem.PriceMoney()
 				if priceErr != nil {
 					return fmt.Errorf("cart item %d price: %w", cartItem.ID, priceErr)
-				}
-				quoteInput.Items[i] = order.OrderItem{
-					ProductID:         cartItem.ProductID,
-					VariantID:         cartItem.VariantID,
-					Quantity:          cartItem.Quantity,
-					Currency:          cartPriceMoney.Currency().String(),
-					PriceMinor:        cartItem.PriceMinor,
-					ConfigurationData: append([]byte(nil), cartItem.ConfigurationData...),
-					ConfigurationHash: cartItem.ConfigurationHash,
 				}
 				lockedCheckoutCartItemIDs[i] = cartItem.ID
 			}
@@ -649,6 +640,9 @@ func shippingQuoteLegSnapshot(option ShippingQuoteLeg) string {
 		parts = append(parts, serviceCode)
 	}
 
+	if len(parts) == 0 {
+		return strings.TrimSpace(option.TemplateName)
+	}
 	return strings.Join(parts, " / ")
 }
 

@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Home",
+    "summary": "Homepage van de winkel"
+  },
+  "company-about": {
+    "title": "Over ons",
+    "summary": "Bedrijfs- en productfilosofie"
+  },
+  "company-about-appearance": {
+    "title": "Uiterlijk en aanpassing van carbonvelgen",
+    "summary": "UD-coatings, ongelakte oppervlakken, laserlogo’s, aangepaste levertijden en hittebestendigheid van de remrand"
+  },
+  "company-about-factory": {
+    "title": "Fabriek",
+    "summary": "Carbonvelgenfabriek, productieomvang en werkplaatsproces"
+  },
+  "company-about-hole-patterns": {
+    "title": "Aangepaste carbonvelgpatronen en boorhoeken",
+    "summary": "Boorindelingen van de velg en aanpassing van spaakgaten"
+  },
+  "company-certificates": {
+    "title": "Certificaten",
+    "summary": "Bedrijfscertificaten"
+  }
+}

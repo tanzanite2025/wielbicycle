@@ -5,5 +5,9 @@
   "popularAriaLabel": "Populära sökningar",
   "recommendedProducts": "Rekommenderade produkter",
   "recommendedProductsTitle": "Börja med populära val",
-  "recommendedCategoriesTitle": "Bläddra efter typ"
+  "recommendedCategoriesTitle": "Bläddra efter typ",
+  "loadingUrlCatalog": "Läser in URL-katalogen…",
+  "failedToLoadPageSearchData": "Det gick inte att läsa in sidornas sökdata.",
+  "noMatchingPages": "Inga matchande sidor.",
+  "noIndexedPages": "Inga sidor har indexerats ännu."
 }

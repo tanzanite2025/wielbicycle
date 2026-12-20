@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Hem",
+    "summary": "Butikens startsida"
+  },
+  "company-about": {
+    "title": "Om oss",
+    "summary": "Företagets och produkternas filosofi"
+  },
+  "company-about-appearance": {
+    "title": "Utseende och anpassning av kolfälgar",
+    "summary": "UD-beläggningar, lackfria ytor, laserlogotyper, anpassade ledtider och värmetålighet i bromsbanan"
+  },
+  "company-about-factory": {
+    "title": "Fabrik",
+    "summary": "Kolfälgsfabrik, produktionsskala och arbetsflöde i verkstaden"
+  },
+  "company-about-hole-patterns": {
+    "title": "Anpassade hålmönster för kolfälg och borrvinklar",
+    "summary": "Borrningslayouter för fälgar och anpassning av ekerhål"
+  },
+  "company-certificates": {
+    "title": "Certifikat",
+    "summary": "Företagets certifikat"
+  }
+}

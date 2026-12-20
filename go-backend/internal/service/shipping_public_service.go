@@ -48,11 +48,6 @@ func (s *ShippingService) ListPublicCarrierServices() ([]shipping.CarrierService
 	if err != nil {
 		return nil, err
 	}
-	services, _, err = s.projectCarrierServicesFromPublishedCollections(services)
-	if err != nil {
-		return nil, err
-	}
-
 	publicServices := make([]shipping.CarrierService, 0, len(services))
 	for _, service := range services {
 		if publicCarrierServiceVisible(&service) {
@@ -67,14 +62,6 @@ func (s *ShippingService) GetPublicCarrierService(id uint) (*shipping.CarrierSer
 	if err != nil {
 		return nil, err
 	}
-	projectedServices, _, err := s.projectCarrierServicesFromPublishedCollections([]shipping.CarrierService{*service})
-	if err != nil {
-		return nil, err
-	}
-	if len(projectedServices) == 0 {
-		return nil, ErrShippingNotFound
-	}
-	service = &projectedServices[0]
 	if !publicCarrierServiceVisible(service) {
 		return nil, ErrShippingNotFound
 	}

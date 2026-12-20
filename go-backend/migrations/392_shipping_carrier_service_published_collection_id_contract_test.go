@@ -18,14 +18,14 @@ func TestShippingCarrierServicePublishedCollectionIDMigrationContract(t *testing
 
 	up := strings.ToLower(string(upSQL))
 	for _, required := range []string{
-		"add column if not exists fpx_channel_id bigint",
-		"add column if not exists yanwen_published_channel_id bigint",
+		"add column if not exists legacycarrier_channel_id bigint",
+		"add column if not exists legacyprovider_published_channel_id bigint",
 		"update shipping_carrier_services as service",
 		"environment = 'production'",
-		"fk_shipping_carrier_services_fpx_channel",
-		"fk_shipping_carrier_services_yanwen_channel",
+		"fk_shipping_carrier_services_legacycarrier_channel",
+		"fk_shipping_carrier_services_legacyprovider_channel",
 		"chk_shipping_carrier_services_single_published_collection",
-		"check (not (fpx_channel_id is not null and yanwen_published_channel_id is not null))",
+		"check (not (legacycarrier_channel_id is not null and legacyprovider_published_channel_id is not null))",
 	} {
 		if !strings.Contains(up, required) {
 			t.Fatalf("up migration missing %q", required)
@@ -35,10 +35,10 @@ func TestShippingCarrierServicePublishedCollectionIDMigrationContract(t *testing
 	down := strings.ToLower(string(downSQL))
 	for _, required := range []string{
 		"drop constraint if exists chk_shipping_carrier_services_single_published_collection",
-		"drop constraint if exists fk_shipping_carrier_services_fpx_channel",
-		"drop constraint if exists fk_shipping_carrier_services_yanwen_channel",
-		"drop column if exists fpx_channel_id",
-		"drop column if exists yanwen_published_channel_id",
+		"drop constraint if exists fk_shipping_carrier_services_legacycarrier_channel",
+		"drop constraint if exists fk_shipping_carrier_services_legacyprovider_channel",
+		"drop column if exists legacycarrier_channel_id",
+		"drop column if exists legacyprovider_published_channel_id",
 	} {
 		if !strings.Contains(down, required) {
 			t.Fatalf("down migration missing %q", required)

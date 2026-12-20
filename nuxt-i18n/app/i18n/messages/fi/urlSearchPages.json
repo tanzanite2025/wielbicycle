@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Etusivu",
+    "summary": "Kaupan etusivu"
+  },
+  "company-about": {
+    "title": "Tietoa meistä",
+    "summary": "Yrityksen ja tuotteiden filosofia"
+  },
+  "company-about-appearance": {
+    "title": "Hiilivanteen ulkonäkö ja räätälöinti",
+    "summary": "UD-pinnoitteet, maalaamattomat pinnat, laserlogot, räätälöidyt toimitusajat ja jarrupinnan lämmönkesto"
+  },
+  "company-about-factory": {
+    "title": "Tehdas",
+    "summary": "Hiilivannetehdas, tuotantomäärät ja työpajan työnkulku"
+  },
+  "company-about-hole-patterns": {
+    "title": "Mukautetut hiilikuituvanteen reikäkuviot ja porauskulmat",
+    "summary": "Vanteen porausasettelut ja pinnojen reikien räätälöinti"
+  },
+  "company-certificates": {
+    "title": "Sertifikaatit",
+    "summary": "Yrityksen sertifikaatit"
+  }
+}

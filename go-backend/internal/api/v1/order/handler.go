@@ -9,7 +9,6 @@ import (
 	"time"
 
 	"commerce-platform/internal/api/middleware"
-	"commerce-platform/internal/domain/order"
 	"commerce-platform/internal/pkg/antifraud"
 	"commerce-platform/internal/pkg/apierror"
 	attributionpkg "commerce-platform/internal/pkg/attribution"
@@ -81,7 +80,7 @@ func (h *Handler) ConfigureAfterSales(
 // @Accept json
 // @Produce json
 // @Param order body CreateOrderRequest true "订单信息"
-// @Success 201 {object} order.Order
+// @Success 201 {object} PublicOrderResponse
 // @Failure 400 {object} map[string]interface{}
 // @Failure 401 {object} map[string]interface{}
 // @Failure 409 {object} map[string]interface{}
@@ -158,24 +157,6 @@ func (h *Handler) CreateOrder(c *gin.Context) {
 		return
 	}
 
-	items := make([]order.OrderItem, len(summary.Items))
-	for i, item := range summary.Items {
-		priceMoney, priceErr := item.PriceMoney()
-		if priceErr != nil {
-			apierror.RespondBadRequest(c, priceErr.Error())
-			return
-		}
-		items[i] = order.OrderItem{
-			ProductID:         item.ProductID,
-			VariantID:         item.VariantID,
-			Quantity:          item.Quantity,
-			Currency:          priceMoney.Currency().String(),
-			PriceMinor:        priceMoney.AmountMinor(),
-			ConfigurationData: append([]byte(nil), item.ConfigurationData...),
-			ConfigurationHash: item.ConfigurationHash,
-		}
-	}
-
 	shippingAddr := addressFromRequest(req.ShippingAddress)
 	billingAddr := billingAddressFromRequest(shippingAddr, req.BillingAddress)
 
@@ -191,7 +172,7 @@ func (h *Handler) CreateOrder(c *gin.Context) {
 	o, err := h.orderService.CreateOrderWithAttributionAndOptions(
 		c.Request.Context(),
 		userID.(uint),
-		items,
+		summary.Items,
 		shippingAddr,
 		billingAddr,
 		req.PaymentMethod,

@@ -1,6 +1,9 @@
 <template>
   <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-muted-foreground">
-    <span>共 {{ pagination.total || 0 }} 条，第 {{ pagination.page || 1 }} / {{ pagination.total_pages || 1 }} 页</span>
+    <span>
+      {{ t('common.paginationTotal', { count: pagination.total || 0 }) }} ·
+      {{ t('riskDisputesPage.pagination.currentPage', { page: pagination.page || 1, totalPages: pagination.total_pages || 1 }) }}
+    </span>
     <div class="flex items-center gap-2">
       <button
         type="button"
@@ -8,7 +11,7 @@
         :disabled="(pagination.page || 1) <= 1"
         @click="emit('page', Math.max(1, (pagination.page || 1) - 1))"
       >
-        上一页
+        {{ t('common.previousPage') }}
       </button>
       <button
         type="button"
@@ -16,14 +19,14 @@
         :disabled="(pagination.page || 1) >= (pagination.total_pages || 1)"
         @click="emit('page', (pagination.page || 1) + 1)"
       >
-        下一页
+        {{ t('common.nextPage') }}
       </button>
       <select
         class="h-7 rounded-full border border-dashed bg-background px-2"
         :value="pagination.page_size || 20"
         @change="emitPageSize"
       >
-        <option v-for="size in pageSizes" :key="size" :value="size">{{ size }}/页</option>
+        <option v-for="size in pageSizes" :key="size" :value="size">{{ t('common.itemsPerPage', { count: size }) }}</option>
       </select>
     </div>
   </div>
@@ -36,6 +39,10 @@ interface RiskStrategyPagination {
   total?: number
   total_pages?: number
 }
+
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   pagination: RiskStrategyPagination

@@ -14,6 +14,7 @@ export default defineNuxtPlugin(() => {
   let isPageScrollLocked = false
   let savedPageScrollX = 0
   let savedPageScrollY = 0
+  let pendingPageScrollRestoreFrame: number | null = null
 
   const hasVisibleOpenModal = (): boolean => {
     if (!mobileViewport.matches) return false
@@ -84,11 +85,22 @@ export default defineNuxtPlugin(() => {
 
   const syncMobileModalPageScrollLock = (): void => {
     if (hasVisibleOpenModal()) {
+      if (pendingPageScrollRestoreFrame !== null) {
+        window.cancelAnimationFrame(pendingPageScrollRestoreFrame)
+        pendingPageScrollRestoreFrame = null
+      }
       lockPageScrollBehindMobileModal()
       return
     }
 
-    restorePageScrollAfterMobileModalCloses()
+    if (!isPageScrollLocked || pendingPageScrollRestoreFrame !== null) return
+
+    pendingPageScrollRestoreFrame = window.requestAnimationFrame(() => {
+      pendingPageScrollRestoreFrame = null
+      if (hasVisibleOpenModal()) return
+
+      restorePageScrollAfterMobileModalCloses()
+    })
   }
 
   const modalObserver = new MutationObserver((mutations) => {

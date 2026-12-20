@@ -169,7 +169,7 @@
 
             <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 lg:col-span-2">
               <div>
-                <span class="text-[14px] font-bold uppercase tracking-wider">启用市场 / ENABLED</span>
+                <span class="text-[14px] font-bold uppercase tracking-wider">{{ t('common.enabled') }}</span>
                 <p class="mt-0.5 text-[14px] text-muted-foreground">停用后公开上下文解析不会命中该市场。</p>
               </div>
               <Switch v-model="form.enabled" aria-label="启用市场" />
@@ -208,6 +208,7 @@ import type {
   StorefrontMarket,
   StorefrontMarketForm,
 } from '@/modules/settings/types'
+import { translateAdmin as t } from '@/i18n'
 
 const props = withDefaults(defineProps<{
   canEdit?: boolean

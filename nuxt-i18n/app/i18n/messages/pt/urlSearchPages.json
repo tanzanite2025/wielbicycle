@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title": "Início",
+    "summary": "Página inicial da loja"
+  },
+  "company-about": {
+    "title": "Sobre nós",
+    "summary": "Filosofia da empresa e dos produtos"
+  },
+  "company-about-appearance": {
+    "title": "Aparência e personalização do aro de carbono",
+    "summary": "Revestimentos UD, superfícies sem pintura, logotipos a laser, prazos personalizados e resistência térmica da pista de frenagem"
+  },
+  "company-about-factory": {
+    "title": "Fábrica",
+    "summary": "Fábrica de aros de carbono, escala de produção e fluxo da oficina"
+  },
+  "company-about-hole-patterns": {
+    "title": "Padrões de furos e ângulos de perfuração de aro de carbono personalizados",
+    "summary": "Layouts de perfuração do aro e personalização dos furos dos raios"
+  },
+  "company-certificates": {
+    "title": "Certificados",
+    "summary": "Certificados da empresa"
+  }
+}

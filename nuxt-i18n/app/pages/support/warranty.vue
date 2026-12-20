@@ -1,18 +1,16 @@
 <template>
   <div class="support-warranty">
     <!-- SEO-friendly hidden H1 -->
-    <h1 class="support-page__title support-page__title--sr-only">{{ t('support.nav.warranty') }}</h1>
+    <h1 class="support-page__title support-page__title--sr-only">{{ warrantyPageTitle }}</h1>
 
     <!-- Tab Components -->
     <WarrantyWarrantyPolicyTab
       v-if="activeTab === 'warranty'"
       :contact-email="supportEmail"
-      @change-tab="setActiveTab" 
     />
     
     <WarrantyAccidentalDamageTab
       v-if="activeTab === 'accidental-damage'"
-      @change-tab="setActiveTab" 
     />
     
     <WarrantySubmitClaimTab
@@ -34,27 +32,29 @@ import { useI18n } from '#imports'
 
 definePageMeta({
   layout: 'support',
-  footerLabelKey: 'support.nav.warranty',
-  footerLabelFallback: 'Warranty and claims',
-  footerBadgeKey: 'support.nav.warrantyBadge',
-  footerBadgeFallback: 'Apply for warranty',
+  footerLabelKey: 'support.nav.warrantyCoverage',
+  footerLabelFallback: 'Warranty coverage',
 })
 
 const { t } = useI18n()
-
-useHead(() => ({
-  title: t('support.nav.warranty'),
-}))
-
 const tabs = warrantyTabs
 const { siteSettings } = useSiteSettings()
 
-const { activeTab, setActiveTab } = usePageSubNavigationTab({
+const { activeTab } = usePageSubNavigationTab({
   tabs,
   basePath: '/support/warranty',
   defaultValue: 'warranty',
 })
+const warrantyPageTitle = computed(() => {
+  if (activeTab.value === 'accidental-damage') return t('support.nav.accidentalDamage')
+  if (activeTab.value === 'submit-warranty') return t('support.nav.submitWarranty')
+  return t('support.nav.warrantyCoverage')
+})
 const supportEmail = computed(() => siteSettings.value.contactEmail?.trim() || '')
+
+useHead(() => ({
+  title: warrantyPageTitle.value,
+}))
 </script>
 
 <style scoped>

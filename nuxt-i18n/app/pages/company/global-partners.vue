@@ -412,6 +412,13 @@ watch(locale, (nextLocale) => {
 })
 
 definePageMeta({
+  primaryMegaNavCard: {
+    "id": "global-partners",
+    "description": "Global cooperation, partner resources, and regional relationships.",
+    "icon": "lucide:globe-2",
+    "size": "wide",
+    "accent": "emerald"
+  },
   layout: 'products',
   footerLabelKey: 'company.nav.globalPartners',
   footerLabelFallback: 'Global Partners',

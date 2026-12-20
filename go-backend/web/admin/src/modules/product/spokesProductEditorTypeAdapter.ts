@@ -40,7 +40,6 @@ const createSpokesProductVariantForm = (currency: string, isDefault: boolean, so
   price: '0.00',
   stock: 0,
   weight_grams: 0,
-  shipping_template_ids: [],
   is_default: isDefault,
   is_active: true,
   sort_order: sortOrder,
@@ -58,7 +57,6 @@ const restoreSpokesProductVariantForm = (variant: Record<string, any>, index: nu
     price: formatSpokesProductPrice(priceMinor, variant.currency || productCurrency),
     stock: Number(variant.stock || 0),
     weight_grams: variant.weight_grams ?? variant.weight ?? 0,
-    shipping_template_ids: Array.isArray(variant.shipping_template_ids) ? [...variant.shipping_template_ids] : [],
     is_default: Boolean(variant.is_default),
     is_active: variant.is_active !== false,
     sort_order: variant.sort_order ?? index * 10,
@@ -67,9 +65,6 @@ const restoreSpokesProductVariantForm = (variant: Record<string, any>, index: nu
 
 const normalizeSpokesProductVariant = (variant: ProductVariantForm, index: number, currency: string) => ({
   id: variant.id || undefined,
-  shipping_template_ids: Array.from(new Set((Array.isArray(variant.shipping_template_ids)
-    ? variant.shipping_template_ids
-    : []).map(Number).filter(value => Number.isInteger(value) && value > 0))),
   sku: String(variant.sku || '').trim(),
   title: String(variant.title || '').trim(),
   currency: normalizeSpokesCurrency(variant.currency || currency),
@@ -136,6 +131,7 @@ export const spokesProductEditorTypeAdapter: ProductEditorTypeAdapter = {
     parent_id: null,
     product_category_id: null,
     brand_id: null,
+    shipping_template_id: null,
     after_sales_template_id: null,
     packaging_template_id: null,
     customs_classification_profile_id: null,
@@ -181,6 +177,7 @@ export const spokesProductEditorTypeAdapter: ProductEditorTypeAdapter = {
       parent_id: product.parent_id || null,
       product_category_id: product.product_category_id ?? product.product_category?.id ?? null,
       brand_id: product.brand_id ?? product.brand?.id ?? null,
+      shipping_template_id: product.shipping_template_id ?? null,
       after_sales_template_id: product.after_sales_template_id ?? product.after_sales_template?.id ?? null,
       packaging_template_id: product.packaging_template_id ?? product.packaging_template?.id ?? null,
       customs_classification_profile_id: product.customs_classification_profile_id ?? product.customs_classification_profile?.id ?? null,
@@ -226,6 +223,7 @@ export const spokesProductEditorTypeAdapter: ProductEditorTypeAdapter = {
     standard_product_identifier: String(form.standard_product_identifier || '').trim(),
     variants: form.variants.map((variant, index) => normalizeSpokesProductVariant(variant, index, form.currency)),
     media: normalizeMedia(),
+    shipping_template_id: form.shipping_template_id,
     after_sales_template_id: form.after_sales_template_id,
     packaging_template_id: form.packaging_template_id,
     status: form.status,

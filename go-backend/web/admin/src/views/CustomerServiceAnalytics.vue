@@ -2,13 +2,13 @@
   <div class="flex min-h-0 flex-col gap-4 overflow-auto pb-2">
     <AdminPageHeader
       class="shrink-0"
-      title="客服分析"
-      description="按统计日查看客户地区、回复效率与会员成交转化"
+      :title="t('customerService.analytics.title')"
+      :description="t('customerService.analytics.description')"
     >
       <template #actions>
         <div class="flex flex-wrap items-end gap-2">
           <label class="space-y-1">
-            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DATE / 统计日期</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('customerService.analytics.date') }}</span>
             <Input
               v-model="selectedDate"
               type="date"
@@ -19,7 +19,7 @@
           </label>
           <Button variant="outline" size="sm" class="h-9 rounded-full" :disabled="loading" @click="loadAnalytics">
             <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
-            刷新
+            {{ t('customerService.analytics.refresh') }}
           </Button>
         </div>
       </template>
@@ -38,14 +38,14 @@
           <div>
             <h2 class="flex items-center gap-2 text-sm font-black tracking-tight">
               <Clock3 class="size-4 text-primary" />
-              回复效率
+              {{ t('customerService.analytics.replyEfficiency') }}
             </h2>
             <p class="mt-1 text-[14px] text-muted-foreground">
-              客户发言到下一次客服回复的平均间隔
+              {{ t('customerService.analytics.replyEfficiencyDescription') }}
             </p>
           </div>
           <span class="rounded-full bg-primary/10 px-2 py-1 text-[14px] font-black text-primary">
-            {{ analytics?.reply_interval_count || 0 }} 个已匹配轮次
+            {{ t('customerService.analytics.matchedTurns', { count: analytics?.reply_interval_count || 0 }) }}
           </span>
         </div>
 
@@ -53,20 +53,20 @@
           <p class="text-4xl font-black tracking-tight text-foreground">
             {{ averageReplyLabel }}
           </p>
-          <p class="mt-1 text-[14px] font-bold text-muted-foreground">平均回复间隔</p>
+          <p class="mt-1 text-[14px] font-bold text-muted-foreground">{{ t('customerService.analytics.averageReplyInterval') }}</p>
         </div>
 
         <dl class="mt-6 divide-y divide-border/70 border-y border-border/70">
           <div class="flex items-center justify-between gap-3 py-3 text-[14px]">
-            <dt class="text-muted-foreground">已匹配回复轮次</dt>
+            <dt class="text-muted-foreground">{{ t('customerService.analytics.matchedReplyTurns') }}</dt>
             <dd class="font-black tabular-nums text-foreground">{{ analytics?.reply_interval_count || 0 }}</dd>
           </div>
           <div class="flex items-center justify-between gap-3 py-3 text-[14px]">
-            <dt class="text-muted-foreground">仍未回复客户轮次</dt>
+            <dt class="text-muted-foreground">{{ t('customerService.analytics.unansweredCustomerTurns') }}</dt>
             <dd class="font-black tabular-nums text-foreground">{{ analytics?.unanswered_customer_turns || 0 }}</dd>
           </div>
           <div class="flex items-center justify-between gap-3 py-3 text-[14px]">
-            <dt class="text-muted-foreground">统计日期</dt>
+            <dt class="text-muted-foreground">{{ t('customerService.analytics.date') }}</dt>
             <dd class="font-black tabular-nums text-foreground">{{ analytics?.date || selectedDate }}</dd>
           </div>
         </dl>
@@ -78,10 +78,10 @@
         <div>
           <h2 class="flex items-center gap-2 text-sm font-black tracking-tight">
             <ShoppingCart class="size-4 text-primary" />
-            聊天与下单转化
+            {{ t('customerService.analytics.conversion') }}
           </h2>
           <p class="mt-1 text-[14px] text-muted-foreground">
-            统计日内，完成支付的会员用户 / 当日聊过的会员用户
+            {{ t('customerService.analytics.conversionDescription') }}
           </p>
         </div>
         <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[14px] font-black text-emerald-700">
@@ -91,25 +91,25 @@
 
       <div class="mt-5 grid gap-4 sm:grid-cols-3">
         <div class="rounded-2xl border bg-muted/25 p-4">
-          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">聊天会员</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('customerService.analytics.chattingMembers') }}</p>
           <p class="mt-2 text-2xl font-black tabular-nums text-foreground">{{ analytics?.member_customer_count || 0 }}</p>
-          <p class="mt-1 text-[14px] text-muted-foreground">按用户去重</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">{{ t('customerService.analytics.uniqueCustomers') }}</p>
         </div>
         <div class="rounded-2xl border bg-muted/25 p-4">
-          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">完成支付</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('customerService.analytics.completedPayments') }}</p>
           <p class="mt-2 text-2xl font-black tabular-nums text-foreground">{{ analytics?.converted_member_customer_count || 0 }}</p>
-          <p class="mt-1 text-[14px] text-muted-foreground">统计日内产生已支付订单</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">{{ t('customerService.analytics.paidOrdersOnDate') }}</p>
         </div>
         <div class="rounded-2xl border bg-primary/5 p-4">
-          <p class="text-[14px] font-black uppercase tracking-widest text-primary/70">会员成交率</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-primary/70">{{ t('customerService.analytics.memberConversionRate') }}</p>
           <p class="mt-2 text-2xl font-black tabular-nums text-primary">{{ conversionLabel }}</p>
-          <p class="mt-1 text-[14px] text-muted-foreground">仅统计可归因的登录会员</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">{{ t('customerService.analytics.attributableMembersOnly') }}</p>
         </div>
       </div>
 
       <p class="mt-4 flex items-start gap-2 text-[14px] leading-5 text-muted-foreground">
         <Info class="mt-0.5 size-3.5 shrink-0" />
-        匿名访客目前没有稳定的订单归因键，因此不会被强行计入成交率分母。
+        {{ t('customerService.analytics.anonymousAttributionNote') }}
       </p>
     </section>
   </div>
@@ -133,6 +133,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import customerServiceApi from '@/api/customerService'
 import type { CustomerServiceAnalytics } from '@/modules/customer-service/customerServiceTypes'
+import { useAdminI18n } from '@/i18n'
 
 const todayLocalDate = () => {
   const now = new Date()
@@ -147,40 +148,41 @@ const adminTimezoneOffsetMinutes = () => -new Date().getTimezoneOffset()
 const selectedDate = ref(todayLocalDate())
 const analytics = ref<CustomerServiceAnalytics | null>(null)
 const loading = ref(false)
+const { t } = useAdminI18n()
 
 const averageReplyLabel = computed(() => formatDuration(Number(analytics.value?.average_reply_interval_seconds || 0)))
 
 const conversionLabel = computed(() => {
   const members = Number(analytics.value?.member_customer_count || 0)
-  if (!members) return '暂无'
+  if (!members) return t('customerService.analytics.noData')
   return `${Number(analytics.value?.member_conversion_rate || 0).toFixed(1)}%`
 })
 
 const statItems = computed(() => [
   {
     key: 'conversations',
-    label: '统计日会话',
+    label: t('customerService.analytics.conversationsOnDate'),
     value: Number(analytics.value?.total_conversations || 0),
     icon: MessagesSquare,
     tone: 'blue',
   },
   {
     key: 'regions',
-    label: '已知地区会话',
+    label: t('customerService.analytics.knownRegionConversations'),
     value: Number(analytics.value?.known_region_count || 0),
     icon: MapPin,
     tone: 'green',
   },
   {
     key: 'reply-interval',
-    label: '平均回复间隔',
+    label: t('customerService.analytics.averageReplyInterval'),
     value: averageReplyLabel.value,
     icon: Clock3,
     tone: 'amber',
   },
   {
     key: 'conversion',
-    label: '会员成交率',
+    label: t('customerService.analytics.memberConversionRate'),
     value: conversionLabel.value,
     icon: ShoppingCart,
     tone: 'coral',
@@ -188,16 +190,16 @@ const statItems = computed(() => [
 ])
 
 const formatDuration = (seconds: number) => {
-  if (!Number.isFinite(seconds) || seconds <= 0) return '暂无'
-  if (seconds < 60) return `${Math.round(seconds)} 秒`
+  if (!Number.isFinite(seconds) || seconds <= 0) return t('customerService.analytics.noData')
+  if (seconds < 60) return t('customerService.analytics.seconds', { count: Math.round(seconds) })
 
   const minutes = Math.floor(seconds / 60)
   const remainingSeconds = Math.round(seconds % 60)
-  if (minutes < 60) return `${minutes} 分 ${remainingSeconds} 秒`
+  if (minutes < 60) return t('customerService.analytics.minutesAndSeconds', { minutes, seconds: remainingSeconds })
 
   const hours = Math.floor(minutes / 60)
   const remainingMinutes = minutes % 60
-  return `${hours} 小时 ${remainingMinutes} 分`
+  return t('customerService.analytics.hoursAndMinutes', { hours, minutes: remainingMinutes })
 }
 
 const loadAnalytics = async () => {
@@ -210,7 +212,7 @@ const loadAnalytics = async () => {
   } catch (error) {
     console.error('Failed to fetch customer-service analytics:', error)
     analytics.value = null
-    toast.error('客服分析加载失败')
+    toast.error(t('customerService.analytics.loadFailed'))
   } finally {
     loading.value = false
   }
