@@ -1,8 +1,9 @@
 package content
 
 import (
-	"github.com/gin-gonic/gin"
 	"net/http"
+
+	"github.com/gin-gonic/gin"
 )
 
 func (h *Handler) GetShippingSupportContent(c *gin.Context) {

@@ -389,7 +389,7 @@ INSERT INTO posts(id,title,slug,content,status,author_id,locale) VALUES(900020,'
 
 			verifyRestoredLoyaltyProgramVersionsThroughReadOnlyBusinessServices(t, database)
 			verifyRestoredCouponsThroughReadOnlyBusinessValidationWithoutConsumingUsageOrReplayingRewards(t, database)
-			verifyRestoredTrackingCredentialsCarrierResolutionThroughReadOnlyQueriesWithoutReplayingPendingWork(t, database, scenario)
+			verifyRestoredTrackingCredentialsCarrierResolutionThroughReadOnlyQueriesWithoutReplayingPendingWork(t, database)
 
 			verifyRestoredEmailSenderThroughReadOnlyDefaultSMTPResolutionAndUnchangedDeliveryHistory(t, database, cfg, scenario)
 			verifyRestoredPaymentMethodsAndProtectionThroughReadOnlyBusinessServicesWithoutPaymentOrAuditReplay(t, database, scenario)

@@ -1,8 +1,6 @@
 package localbackup
 
 import (
-	"context"
-	"database/sql"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -141,7 +139,7 @@ func validateConfigurationModuleRestoredCustomerShippingCountryScope(value strin
 
 // validateConfigurationModuleRestoredCustomerShippingBillingRelationships
 // keeps the customer template and rule contract independent from carrier data.
-func validateConfigurationModuleRestoredCustomerShippingBillingRelationships(ctx context.Context, tx *sql.Tx, missing map[string][]json.RawMessage) error {
+func validateConfigurationModuleRestoredCustomerShippingBillingRelationships(missing map[string][]json.RawMessage) error {
 	for _, table := range []string{"shipping_templates", "shipping_rules"} {
 		for _, row := range missing[table] {
 			if err := validateConfigurationModuleRestoredCustomerShippingTemplateOrRuleRow(table, row); err != nil {

@@ -8,16 +8,17 @@ import (
 	"strings"
 	"testing"
 
-	"commerce-platform/internal/domain/product"
-	"commerce-platform/internal/domain/shipping"
-	"commerce-platform/internal/domain/taxrate"
-	"commerce-platform/internal/repository"
-	"commerce-platform/internal/service"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
+
+	"commerce-platform/internal/domain/product"
+	"commerce-platform/internal/domain/shipping"
+	"commerce-platform/internal/domain/taxrate"
+	"commerce-platform/internal/repository"
+	"commerce-platform/internal/service"
 )
 
 func TestCheckoutHTTPQuotesProductAdditionUsingCatalogAmountsAndLeavesTheCartEmpty(t *testing.T) {
@@ -43,7 +44,7 @@ func TestCheckoutHTTPQuotesProductAdditionUsingCatalogAmountsAndLeavesTheCartEmp
 	router := gin.New()
 	router.POST("/checkout/quote", func(c *gin.Context) { c.Set("user_id", uint(42)); handler.Quote(c) })
 	postQuote := func(body string) *httptest.ResponseRecorder {
-		request := httptest.NewRequest(http.MethodPost, "/checkout/quote", strings.NewReader(body))
+		request := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/checkout/quote", strings.NewReader(body))
 		request.Header.Set("Content-Type", "application/json")
 		response := httptest.NewRecorder()
 		router.ServeHTTP(response, request)

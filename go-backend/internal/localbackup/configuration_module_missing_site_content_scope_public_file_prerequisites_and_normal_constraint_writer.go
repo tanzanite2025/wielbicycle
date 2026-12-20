@@ -313,7 +313,7 @@ func restoreConfigurationModuleMissingBusinessConfigurationRowsWithNormalConstra
 	if err := validateConfigurationModuleRestoredShippingPackagingProductVariantRelationships(ctx, tx, missing); err != nil {
 		return 0, err
 	}
-	if err := validateConfigurationModuleRestoredCustomerShippingBillingRelationships(ctx, tx, missing); err != nil {
+	if err := validateConfigurationModuleRestoredCustomerShippingBillingRelationships(missing); err != nil {
 		return 0, err
 	}
 	if err := validateConfigurationModuleRestoredLoyaltyProgramVersionRelationships(ctx, tx, missing); err != nil {

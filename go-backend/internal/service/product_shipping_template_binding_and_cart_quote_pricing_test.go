@@ -12,20 +12,20 @@ import (
 	"commerce-platform/internal/repository"
 )
 
-func createIndependentCustomerShippingTemplateForTest(t *testing.T, db *gorm.DB, name string, fee int64, countries string) shippingdomain.ShippingTemplate {
+func createIndependentCustomerShippingTemplateForTest(t *testing.T, db *gorm.DB, name string, fee int64) shippingdomain.ShippingTemplate {
 	t.Helper()
 	carrier := seedQuoteCarrier(t, db, name+" carrier", name)
-	route := shippingdomain.CarrierService{CarrierID: carrier.ID, ServiceCode: name, ServiceName: name, Countries: countries, Currency: "CNY", BillingMode: "volumetric_weight", FirstWeightGrams: 9999, AdditionalWeightGrams: 9999, MinChargeWeightGrams: 99999, VolumetricDivisor: 1, FuelSurchargePercentDecimal: "95", RemoteSurchargeMinor: 99999, Enabled: true}
+	route := shippingdomain.CarrierService{CarrierID: carrier.ID, ServiceCode: name, ServiceName: name, Countries: `["US"]`, Currency: "CNY", BillingMode: "volumetric_weight", FirstWeightGrams: 9999, AdditionalWeightGrams: 9999, MinChargeWeightGrams: 99999, VolumetricDivisor: 1, FuelSurchargePercentDecimal: "95", RemoteSurchargeMinor: 99999, Enabled: true}
 	require.NoError(t, db.Create(&route).Error)
 	repo := repository.NewShippingRepository(db)
-	template := shippingdomain.ShippingTemplate{Name: name, Type: "quantity", Currency: "USD", Enabled: true, CountryCodes: countries, CustomerBillingMode: "actual_weight", DefaultFeeMinor: fee}
+	template := shippingdomain.ShippingTemplate{Name: name, Type: "quantity", Currency: "USD", Enabled: true, CountryCodes: `["US"]`, CustomerBillingMode: "actual_weight", DefaultFeeMinor: fee}
 	require.NoError(t, repo.CreateTemplateWithRules(&template, nil))
 	return template
 }
 
 func TestCustomerShippingPriceNeverReadsCarrierInternalCosts(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	template := createIndependentCustomerShippingTemplateForTest(t, db, "independent", 1200, `["US"]`)
+	template := createIndependentCustomerShippingTemplateForTest(t, db, "independent", 1200)
 	item, variant := seedQuoteProduct(t, db, 50, 800, template.ID)
 	input := ShippingQuoteInput{Country: "US", Currency: "USD", Items: []ShippingQuoteItemInput{{ProductID: item.ID, VariantID: &variant.ID, Quantity: 1}}}
 	first, err := shippingService.QuoteCart(input)
@@ -41,7 +41,7 @@ func TestCustomerShippingPriceNeverReadsCarrierInternalCosts(t *testing.T) {
 
 func TestAllVariantsUseTheirProductsSingleBillingTemplate(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	template := createIndependentCustomerShippingTemplateForTest(t, db, "standard", 1000, `["US"]`)
+	template := createIndependentCustomerShippingTemplateForTest(t, db, "standard", 1000)
 	item, firstVariant := seedQuoteProduct(t, db, 50, 800, template.ID)
 	secondVariant := productdomain.ProductVariant{ProductID: item.ID, SKU: "SECOND-SKU", Currency: "USD", PriceMinor: 500, Weight: 100, Stock: 10, IsActive: true}
 	require.NoError(t, db.Create(&secondVariant).Error)
@@ -64,8 +64,8 @@ func TestAllVariantsUseTheirProductsSingleBillingTemplate(t *testing.T) {
 
 func TestMixedCartUsesEachProductsTemplateExactlyOnce(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	firstTemplate := createIndependentCustomerShippingTemplateForTest(t, db, "first", 1000, `["US"]`)
-	secondTemplate := createIndependentCustomerShippingTemplateForTest(t, db, "second", 2200, `["US"]`)
+	firstTemplate := createIndependentCustomerShippingTemplateForTest(t, db, "first", 1000)
+	secondTemplate := createIndependentCustomerShippingTemplateForTest(t, db, "second", 2200)
 	first, firstVariant := seedQuoteProduct(t, db, 50, 800, firstTemplate.ID)
 	second, secondVariant := seedQuoteProduct(t, db, 10, 200, secondTemplate.ID)
 	input := ShippingQuoteInput{Country: "US", Currency: "USD", Items: []ShippingQuoteItemInput{
@@ -84,7 +84,7 @@ func TestMixedCartUsesEachProductsTemplateExactlyOnce(t *testing.T) {
 
 func TestProductShippingTemplateDeterminesAvailableCountries(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	allowed := createIndependentCustomerShippingTemplateForTest(t, db, "allowed", 1000, `["US"]`)
+	allowed := createIndependentCustomerShippingTemplateForTest(t, db, "allowed", 1000)
 	item, variant := seedQuoteProduct(t, db, 50, 800, allowed.ID)
 	input := ShippingQuoteInput{Country: "US", Currency: "USD", Items: []ShippingQuoteItemInput{{ProductID: item.ID, VariantID: &variant.ID, Quantity: 1}}}
 	quote, err := shippingService.QuoteCart(input)
@@ -100,7 +100,7 @@ func TestProductShippingTemplateReportsPricingConfigurationFailures(t *testing.T
 	for _, failure := range []string{"exchange_rate", "currency", "weight_scale", "billing_mode"} {
 		t.Run(failure, func(t *testing.T) {
 			db, shippingService := newTestShippingQuoteService(t)
-			broken := createIndependentCustomerShippingTemplateForTest(t, db, "broken", 2200, `["US"]`)
+			broken := createIndependentCustomerShippingTemplateForTest(t, db, "broken", 2200)
 			switch failure {
 			case "exchange_rate":
 				require.NoError(t, db.Exec("UPDATE shipping_templates SET currency = 'EUR' WHERE id = ?", broken.ID).Error)
@@ -125,7 +125,7 @@ func TestProductShippingTemplateReportsPricingConfigurationFailures(t *testing.T
 
 func TestInvalidProductShippingTemplateUpdatePreservesExistingSelection(t *testing.T) {
 	db, _ := newTestShippingQuoteService(t)
-	first := createIndependentCustomerShippingTemplateForTest(t, db, "existing", 1000, `["US"]`)
+	first := createIndependentCustomerShippingTemplateForTest(t, db, "existing", 1000)
 	item, _ := seedQuoteProduct(t, db, 50, 800, first.ID)
 	invalidID := uint(999999)
 	item.ShippingTemplateID = &invalidID
@@ -139,7 +139,7 @@ func TestInvalidProductShippingTemplateUpdatePreservesExistingSelection(t *testi
 
 func TestDeletingCustomerShippingTemplateRequiresRemovingProductBindings(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	template := createIndependentCustomerShippingTemplateForTest(t, db, "referenced", 1000, `["US"]`)
+	template := createIndependentCustomerShippingTemplateForTest(t, db, "referenced", 1000)
 	item, _ := seedQuoteProduct(t, db, 50, 800, template.ID)
 	require.ErrorContains(t, shippingService.DeleteTemplate(template.ID), "referenced by products")
 	require.NoError(t, db.Model(&item).Update("shipping_template_id", nil).Error)
@@ -148,7 +148,7 @@ func TestDeletingCustomerShippingTemplateRequiresRemovingProductBindings(t *test
 
 func TestRemovingVariantsPreservesProductShippingTemplateUntilProductDeletion(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	template := createIndependentCustomerShippingTemplateForTest(t, db, "shared", 1000, `["US"]`)
+	template := createIndependentCustomerShippingTemplateForTest(t, db, "shared", 1000)
 	item, _ := seedQuoteProduct(t, db, 50, 800, template.ID)
 	repo := repository.NewProductRepository(db)
 	require.NoError(t, repo.UpdateWithSpecValuesAndVariants(&item, nil, false, nil, true))
@@ -159,8 +159,8 @@ func TestRemovingVariantsPreservesProductShippingTemplateUntilProductDeletion(t 
 
 func TestRebindingProductRequiresNewCheckoutQuote(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	first := createIndependentCustomerShippingTemplateForTest(t, db, "first", 1000, `["US"]`)
-	second := createIndependentCustomerShippingTemplateForTest(t, db, "second", 2200, `["US"]`)
+	first := createIndependentCustomerShippingTemplateForTest(t, db, "first", 1000)
+	second := createIndependentCustomerShippingTemplateForTest(t, db, "second", 2200)
 	item, variant := seedQuoteProduct(t, db, 50, 800, first.ID)
 	input := ShippingQuoteInput{Country: "US", Currency: "USD", Items: []ShippingQuoteItemInput{{ProductID: item.ID, VariantID: &variant.ID, Quantity: 1}}}
 	firstQuote, err := shippingService.QuoteCart(input)
@@ -211,7 +211,7 @@ func TestAdminProductCreateNewSKUUpdateAndTranslationCopyPreserveShippingSelecti
 
 func TestSavingWeightRulesRequiresCustomerWeightStepsAtEveryWriteEntry(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
-	template := createIndependentCustomerShippingTemplateForTest(t, db, "rule-validation", 1000, `["US"]`)
+	template := createIndependentCustomerShippingTemplateForTest(t, db, "rule-validation", 1000)
 	template.Type = "weight"
 	require.NoError(t, shippingService.UpdateTemplate(&template))
 	rule := shippingdomain.ShippingRule{Region: "US", Currency: "USD", FeeMinor: 1000, AdditionalMinor: 100}

@@ -159,7 +159,7 @@ func configurationTrackingProviderMappingIntegrationScenarioRequiresRejection(sc
 	return strings.HasPrefix(scenario, "tracking_") && !strings.HasSuffix(scenario, "_restore")
 }
 
-func verifyRestoredTrackingCredentialsCarrierResolutionThroughReadOnlyQueriesWithoutReplayingPendingWork(t *testing.T, database *sql.DB, scenario string) {
+func verifyRestoredTrackingCredentialsCarrierResolutionThroughReadOnlyQueriesWithoutReplayingPendingWork(t *testing.T, database *sql.DB) {
 	t.Helper()
 	tx, err := database.BeginTx(context.Background(), &sql.TxOptions{ReadOnly: true})
 	require.NoError(t, err)

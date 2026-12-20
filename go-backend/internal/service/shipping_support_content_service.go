@@ -6,9 +6,10 @@ import (
 	"strings"
 	"time"
 
+	"gorm.io/gorm"
+
 	"commerce-platform/internal/domain/setting"
 	"commerce-platform/internal/repository"
-	"gorm.io/gorm"
 )
 
 const shippingSupportContentKey = "shipping_support_content"
