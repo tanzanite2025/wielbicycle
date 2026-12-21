@@ -96,6 +96,7 @@ const buildStripeExpressCheckoutElementOptions = (
       googlePay: 'buy',
     },
     emailRequired: true,
+    billingAddressRequired: true,
     phoneNumberRequired: true,
     shippingAddressRequired: true,
     allowedShippingCountries: session.allowedShippingCountries,

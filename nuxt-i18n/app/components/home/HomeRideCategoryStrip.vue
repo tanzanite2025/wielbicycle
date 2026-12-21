@@ -4,7 +4,7 @@
     class="bg-transparent py-6 lg:py-8 tz-text-primary"
     :aria-busy="showCategoryLoadingSkeleton || undefined"
   >
-    <div class="page-content-shell px-0">
+    <div class="page-content-shell px-0 lg:px-6">
       <div v-if="props.allCategoriesLabel" class="home-ride-category-strip__navigation">
         <NuxtLink
           class="home-ride-category-strip__all-categories"

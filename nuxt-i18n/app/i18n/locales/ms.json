@@ -749,7 +749,7 @@
       "copyFailed": "Tidak dapat menyalin secara automatik. Pilih pautan di atas dan salin secara manual.",
       "dismiss": "Tutup mesej pelayar"
     },
-    "close": "Close",
+    "close": "Tutup",
     "share": "Kongsi",
     "previous": "Previous",
     "next": "Next",
@@ -758,7 +758,7 @@
     "viewAll": "View all",
     "explore": "Explore",
     "currentPage": "Current page",
-    "retry": "Retry",
+    "retry": "Cuba lagi",
     "yes": "Yes",
     "no": "No",
     "decrease": "Decrease",

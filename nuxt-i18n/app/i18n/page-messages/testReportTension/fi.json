@@ -1,8 +1,8 @@
 {
-  "title": "Pyörän pinnan kireys standardi",
+  "title": "Pinnojen kireysohje tilaustyönä koottaville kiekoille",
   "intro": {
     "before": "Jännitys on pyörän sielu. Räätälöimme jännityksen sen perusteella",
-    "riderWeight": "Ratsastajan paino",
+    "riderWeight": "pyöräilijän paino",
     "betweenRiderAndUsage": ",",
     "usage": "Käyttö",
     "betweenUsageAndRim": ", ja",
@@ -13,9 +13,9 @@
     "alt": "Pyörän pinnan jännityksen jakautuminen",
     "caption": "Työpaja: Jännitteen jakautumisen viite"
   },
-  "assemblyLink": "Tarkista pyöräkerran asennusopas",
+  "assemblyLink": "Katso kiekon kasausohje",
   "weight": {
-    "title": "Ratsastajan painon vaikutus",
+    "title": "Pyöräilijän painon vaikutus",
     "items": [
       {
         "label": "Staattinen kuormitus:",
@@ -31,8 +31,8 @@
     "title": "Vakiokäytön mukaan",
     "items": [
       {
-        "label": "Road Racing",
-        "body": "Korkean jäykkyyden tarkennus. 120-130kgf (Drive Side)."
+        "label": "Maantieajo",
+        "body": "Tavoitteena on suuri jäykkyys. Vetopuolen pinnojen kireys on 120–130 kgf."
       },
       {
         "label": "MTB / sora",
@@ -48,10 +48,10 @@
     "title": "Suositeltu vetopuolen kireys (kgf)",
     "unit": "Yksikkö: kgf",
     "headers": {
-      "riderWeight": "Ratsastajan paino",
-      "road": "Road Racing",
+      "riderWeight": "Pyöräilijän paino",
+      "road": "Maantieajo",
       "mtb": "MTB",
-      "touring": "Touring"
+      "touring": "Retkipyöräily"
     },
     "rows": [
       {

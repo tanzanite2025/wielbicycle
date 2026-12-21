@@ -30,9 +30,7 @@ export const useCartCalculation = () => {
   }
 
   return {
-    appliedCoupon: discount.appliedCoupon,
+    ...discount,
     calculateSubtotal,
-    applyCoupon: discount.applyCoupon,
-    removeCoupon: discount.removeCoupon,
   }
 }

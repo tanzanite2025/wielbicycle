@@ -1,5 +1,16 @@
 {
   "title": "휠셋 조립 지침",
+  "brandStandard": {
+    "title": "브랜드 휠셋 통일 출고 기준",
+    "intro": "브랜드 완성 휠셋은 모두 동일한 레이스 기준에 따라 조립하고 검사합니다.",
+    "sameSideTensionDifference": "같은 쪽 스포크의 최대 장력 차이",
+    "stressRelief": "응력 제거",
+    "stressReliefBody": "장력과 흔들림 측정값이 안정될 때까지 응력 제거와 재측정을 반복합니다.",
+    "lateralRadialRunout": "좌우 및 상하 흔들림",
+    "dishOffset": "림 센터 편차",
+    "specialRequest": "브랜드 휠셋의 장력이나 구성에 개별 조정이 필요하면 주문 전에 문의해 주세요.",
+    "contact": "문의하기"
+  },
   "homePreview": {
     "viewGuide": "풀휠 조립 가이드 보기",
     "opensInNewTab": "(새 탭에서 열림)",
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "다양한 휠 세트의 장력 범위를 확인하세요.",
+    "tensionLink": "맞춤 조립 장력 안내",
     "tolerances": {
       "title": "공차",
       "lateralRadial": "측면/방사형 런아웃:",

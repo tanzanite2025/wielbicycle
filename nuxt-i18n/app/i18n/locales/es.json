@@ -749,7 +749,7 @@
       "copyFailed": "No se pudo copiar automáticamente. Selecciona el enlace de arriba y cópialo manualmente.",
       "dismiss": "Cerrar aviso del navegador"
     },
-    "close": "Close",
+    "close": "Cerrar",
     "share": "Compartir",
     "previous": "Previous",
     "next": "Next",
@@ -758,7 +758,7 @@
     "viewAll": "View all",
     "explore": "Explore",
     "currentPage": "Current page",
-    "retry": "Retry",
+    "retry": "Volver a intentar",
     "yes": "Yes",
     "no": "No",
     "decrease": "Decrease",

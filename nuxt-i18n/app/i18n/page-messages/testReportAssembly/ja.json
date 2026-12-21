@@ -1,5 +1,16 @@
 {
   "title": "ホイールセット組立説明書",
+  "brandStandard": {
+    "title": "ブランドホイールセットの統一出荷基準",
+    "intro": "当社ブランドの完成ホイールセットは、すべて統一されたレース基準で組み立て、検査します。",
+    "sameSideTensionDifference": "同じ側のスポーク張力差の上限",
+    "stressRelief": "応力除去",
+    "stressReliefBody": "張力と振れの測定値が安定するまで、応力除去と再測定を繰り返します。",
+    "lateralRadialRunout": "横振れと縦振れ",
+    "dishOffset": "リムのセンターずれ",
+    "specialRequest": "ブランドホイールセットの張力や仕様に個別調整をご希望の場合は、ご注文前にお問い合わせください。",
+    "contact": "お問い合わせ"
+  },
   "homePreview": {
     "viewGuide": "ホイール構築ガイド全体を見る",
     "opensInNewTab": "(新しいタブで開きます)",
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "。"
     },
-    "tensionLink": "各種ホイールセットの張力範囲を確認する",
+    "tensionLink": "カスタム組みの張力ガイド",
     "tolerances": {
       "title": "公差",
       "lateralRadial": "横振れ/ラジアル振れ:",

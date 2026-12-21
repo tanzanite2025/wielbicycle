@@ -233,7 +233,6 @@
           :openWhatsAppChat="openWhatsAppChat"
           :openQuickBuy="openQuickBuy"
           :ctaNotes="ctaNotes"
-          :goToHolePatterns="goToHolePatterns"
         />
       </section>
 
@@ -358,8 +357,7 @@ const ctaNotes = computed(() => ({
   freehubGuideNewTab: t('guidesWheelsetBuyersOverview.ctaNotes.freehubGuideNewTab'),
   sampleAssemblyTab: t('guidesWheelsetBuyersOverview.ctaNotes.sampleAssemblyTab'),
   safetyInstructionsTab: t('guidesWheelsetBuyersOverview.ctaNotes.safetyInstructionsTab'),
-  mulletQuickBuyEntry: t('guidesWheelsetBuyersOverview.ctaNotes.mulletQuickBuyEntry'),
-  singleWheelChat: t('guidesWheelsetBuyersOverview.ctaNotes.singleWheelChat'),
+  customBuildsExpertChat: t('guidesWheelsetBuyersOverview.ctaNotes.customBuildsExpertChat'),
 }))
 
 watch(locale, (nextLocale) => {
@@ -382,15 +380,11 @@ const goToWarranty = async () => {
 }
 
 const goToTechnicalTension = async () => {
-  await router.push(`${localePath('/technology/wheel-building-quality-checks')}#spoke-tension`)
+  await router.push(`${localePath('/guides/wheelset-buyers/sample-assembly')}#wheelset-custom-tension-guidance`)
 }
 
 const goToSampleAssembly = () => {
   setActiveTab('sample-assembly')
-}
-
-const goToHolePatterns = async () => {
-  await router.push(localePath('/company/about/hole-patterns'))
 }
 
 const openQuickBuy = () => {
@@ -560,11 +554,11 @@ const goToAboutAppearance = async () => {
 
 .wheelset-guide-panel,
 .wheelset-page :deep(.wheelset-guide-panel) {
-  border: none;
+  border: 1px solid var(--tz-border-subtle);
   border-radius: 0.5rem;
   background: var(--tz-card-surface);
   padding: 1rem;
-  box-shadow: none;
+  box-shadow: 0 6px 14px -9px rgb(15 23 42 / 0.22);
 }
 
 .wheelset-page :deep(.wheelset-guide-panel--notice) {

@@ -1,5 +1,16 @@
 {
   "title": "Pyöräsarjan asennusohjeet",
+  "brandStandard": {
+    "title": "Merkkikiekkoparien yhtenäinen toimitusstandardi",
+    "intro": "Kaikki merkkimme valmiit kiekkoparit kasataan ja tarkastetaan saman kilpatason standardin mukaan.",
+    "sameSideTensionDifference": "Saman puolen pinnojen suurin kireysero",
+    "stressRelief": "Jännitysten poisto",
+    "stressReliefBody": "Jännitysten poisto ja mittaus toistetaan, kunnes kireys- ja heittolukemat pysyvät vakaina.",
+    "lateralRadialRunout": "Sivu- ja säteisheitto",
+    "dishOffset": "Vanteen keskityspoikkeama",
+    "specialRequest": "Jos haluat merkkikiekkoihin yksilöllisen kireys- tai kokoonpanomuutoksen, ota yhteyttä ennen tilaamista.",
+    "contact": "Ota yhteyttä"
+  },
   "homePreview": {
     "viewGuide": "Katso koko pyöränrakennusopas",
     "opensInNewTab": "(avautuu uuteen välilehteen)",
@@ -51,12 +62,12 @@
       "title": "Valmistelu",
       "items": [
         "Tarkasta kaikki osat varmistaaksesi, että ne ovat ehjät (vanne, napa, pinnat, nännit).",
-        "Käytämme itse kehitettyä puoliautomaattista pyörän säätötelinettä, joka mahdollistaa keskityssäädöt ilman tiskityökalua, yhdessä Xieda-puolakireysmittarin ja useiden muiden itse suunnittelemiemme työkalujen kanssa."
+        "Itse kehittämällämme puoliautomaattisella rihtauspukilla vanne voidaan keskittää napaan nähden ilman erillistä keskitysmittaa. Käytämme myös Xiedan pinnankireysmittaria ja muita itse suunnittelemiamme työkaluja."
       ],
       "images": [
         {
           "alt": "Itsekehitetty pyörän tukijalusta",
-          "caption": "Truing Stand"
+          "caption": "Rihtauspukki"
         },
         {
           "alt": "Pyöränrakennustyökalut",
@@ -127,7 +138,7 @@
           "alt": "Itse kehitetyt pyöränrakennuslaitteet"
         },
         {
-          "alt": "Kireyden säätö ja tarkistus"
+          "alt": "Kiekon rihtaus ja pinnojen kireyden mittaus"
         }
       ]
     },
@@ -162,14 +173,14 @@
   "notes": {
     "title": "Tärkeitä teknisiä huomautuksia",
     "spokeTension": {
-      "title": "Puhujen jännitys",
+      "title": "Pinnojen kireys",
       "bodyBefore": "Jännitysarvot vaihtelevat tietyn kokoonpanon mukaan. Tyypilliset vaihteluvälit ovat",
       "range": "100-135 KGF",
       "bodyMiddle": ". Saman puolen jännityserojen tulisi yleensä olla sisällä",
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Tarkista eri pyöräsarjojen kireysalue",
+    "tensionLink": "Tilauskiekkojen kireysohje",
     "tolerances": {
       "title": "Toleranssit",
       "lateralRadial": "sivusuuntainen/säteittäinen juoksu:",

@@ -17,14 +17,14 @@
     "assembly": {
       "label": "Çark Yapımı ve Kalite Kontrolleri",
       "authorByline": "{author} tarafından",
-      "description": "Bağlama ve gerdirmeden düzeltme, gerilim giderme ve son incelemeye kadar her tekerlek oluşturma adımını izleyin. Jant teli gerginliğinin, salgısının ve çanağının nasıl kontrol edildiğini görün.",
-      "searchTitle": "Jant Yapımı, Tel Gerginliği ve Kalite Kontrolleri",
+      "description": "Marka jant setleri için ortak yarış sevkiyat standardını, örüm sürecini ve gerginlik, salgı ve merkezleme son kontrollerini inceleyin.",
+      "searchTitle": "Marka jant seti sevkiyat standardı ve kalite kontrolleri",
       "searchImageAlt": "Tekerlek oluşturma ve düzeltme sırasında jant teli gerginliğini kontrol etme",
       "breadcrumbHome": "Ana Sayfa",
       "structuredDataAssemblyName": "Tekerlek Seti Montaj Talimatları",
       "structuredDataAssemblyDescription": "Bileşen hazırlığını, jant teli bağlamayı ve nipel montajını, aşamalı gerdirmeyi, düzeltmeyi, gerilim gidermeyi ve salgı ve tekerlek çanağının son muayenesini kapsar.",
-      "structuredDataTensionName": "Tekerlek Tel Gerginliği Standardı",
-      "structuredDataTensionDescription": "Sürücü tarafı gerilim referans aralıklarını sürücünün ağırlığına ve kullanımına göre, taraflar arasındaki tipik farkı ve atölyenin gerilim sınırlarını ve stabiliteyi nasıl kontrol ettiğini açıklar."
+      "structuredDataTensionName": "Özel jant örümü için tel gerginliği rehberi",
+      "structuredDataTensionDescription": "Gerilim bir tekerleğin ruhudur. Gerginliği temel alarak özelleştiriyoruzSürücü Ağırlığı,Kullanım, VeJant Malzemesisertliği, dayanıklılığı ve konforu dengelemek için."
     }
   }
 }

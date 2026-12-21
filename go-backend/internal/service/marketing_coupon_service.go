@@ -50,8 +50,8 @@ type CouponUpdateInput struct {
 }
 
 // ValidateCoupon validates a coupon against an amount expressed in the
-// coupon's canonical minor unit. No major-unit float is accepted in the
-// transactional coupon path.
+// coupon's canonical minor unit. Storefront callers use PreviewCouponForCheckoutCart
+// to include product restrictions, membership allocation and order currency.
 func (s *MarketingService) ValidateCoupon(code string, userID uint, amountMinor int64, emails ...string) (*coupon.Coupon, int64, error) {
 	c, err := s.couponRepo.FindCouponByCode(code)
 	if err != nil {

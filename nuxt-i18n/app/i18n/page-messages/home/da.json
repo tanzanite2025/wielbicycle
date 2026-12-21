@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5 års garanti",
+      "description": "Garantien på omfattede hjul og fælge gælder i fem år fra købsdatoen."
+    },
+    "crashReplacement": {
+      "title": "3 års erstatning ved styrt",
+      "description": "Den oprindelige køber kan efter gældende vilkår få 10 % rabat på en erstatning efter styrt inden for tre år fra købet."
+    },
+    "claimResponse": {
+      "title": "Kontakt inden for 24 timer",
+      "description": "Når du har anmeldt en uheldsskade, kontakter vi dig inden for 24 timer for at bekræfte detaljerne."
+    }
+  },
   "meta": {
     "title": "Carbonfælge og hjulsæt, fremstillet med omhu",
     "description": "Intern opbygning af carbonfiberlag og kvalitetskontrol – udviklet til hastighed, stivhed og pålidelighed."

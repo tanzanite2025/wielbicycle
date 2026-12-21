@@ -8,7 +8,7 @@
     "copyFailed": "Det gick inte att kopiera automatiskt. Markera länken ovan och kopiera den manuellt.",
     "dismiss": "Stäng webbläsarmeddelandet"
   },
-  "close": "Close",
+  "close": "Stäng",
   "share": "Dela",
   "previous": "Previous",
   "next": "Next",
@@ -17,7 +17,7 @@
   "viewAll": "View all",
   "explore": "Explore",
   "currentPage": "Current page",
-  "retry": "Retry",
+  "retry": "Försök igen",
   "yes": "Yes",
   "no": "No",
   "decrease": "Decrease",

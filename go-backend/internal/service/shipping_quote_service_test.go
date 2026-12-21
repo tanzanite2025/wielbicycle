@@ -807,6 +807,27 @@ func TestQuoteCartAppliesRemoteSurchargeOnlyForConfiguredPostalRange(t *testing.
 	assert.Equal(t, "0.00", leg.RemoteSurchargeDecimal)
 }
 
+func TestCustomerRemoteSurchargeMatchesEquivalentPostalFormatsAndOnlyConfiguredAreas(t *testing.T) {
+	for _, example := range []struct {
+		country, postalCode, rules string
+		expectedMinor              int64
+	}{
+		{"JP", "1200001", `["120-0001"]`, 700},
+		{"JP", "120-0002", `["120-0001"]`, 0},
+		{"US", "10005-1200", `["10000-10009"]`, 700},
+		{"US", "10020-1200", `["10000-10009"]`, 0},
+		{"US", "90210-1000", `["90210-1001"]`, 0},
+		{"CA", "K1A 0B1", `[{"prefix":"K1A"}]`, 700},
+	} {
+		t.Run(example.country+"/"+example.postalCode, func(t *testing.T) {
+			template := shippingdomain.ShippingTemplate{Currency: "USD", CustomerRemoteSurchargeMinor: 700, CustomerRemotePostalCodes: example.rules}
+			fee, err := customerTemplateRemoteSurchargeMoney(&template, example.country, example.postalCode)
+			require.NoError(t, err)
+			require.Equal(t, example.expectedMinor, fee.AmountMinor())
+		})
+	}
+}
+
 func TestQuoteResolvedItemsKeepsFreeShippingThresholdWithinTemplateGroup(t *testing.T) {
 	db, shippingService := newTestShippingQuoteService(t)
 	primaryTemplate := shippingdomain.ShippingTemplate{

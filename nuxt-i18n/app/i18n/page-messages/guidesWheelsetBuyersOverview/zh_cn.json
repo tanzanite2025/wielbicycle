@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "在新标签页打开轮胎系统指南，查看内胎、无内胎、无钩和管胎说明。",
     "freehubGuideNewTab": "在新标签页打开选择塔基标签页，查看塔基兼容性说明。",
     "safetyInstructionsTab": "切换到安全说明标签页，查看轮组安装和骑行前安全检查。",
-    "mulletQuickBuyEntry": "从大小轮配置章节打开 QUICKBUY 入口弹窗，进入混合尺寸轮组购买路径。",
-    "singleWheelChat": "打开聊天工具，咨询单独前轮或后轮替换及定制需求。",
+    "customBuildsExpertChat": "打开聊天工具，咨询轮组搭配和定制方案。",
     "sampleAssemblyTab": "切换到轮组组装与定制服务标签页，查看大小轮、单轮定制和混合车圈轮廓。"
   }
 }

@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5 yıl garanti",
+      "description": "Koşulları karşılayan tekerlek ve jantlar satın alma tarihinden itibaren beş yıl garantilidir."
+    },
+    "crashReplacement": {
+      "title": "3 yıl kazada değişim",
+      "description": "Koşulları karşılayan ilk alıcı, satın alma tarihinden itibaren üç yıl içinde kaza nedeniyle değişimde %10 indirim alır."
+    },
+    "claimResponse": {
+      "title": "24 saat içinde dönüş",
+      "description": "Kaza sonucu hasar başvurunuzu ilettikten sonra ayrıntıları doğrulamak için 24 saat içinde sizinle iletişime geçeriz."
+    }
+  },
   "meta": {
     "title": "Karbon jantlar ve tekerlek setleri, ustalıkla üretildi",
     "description": "Şirket içinde karbon katmanlama ve kalite kontrol; hız, rijitlik ve güvenilirlik için tasarlandı."

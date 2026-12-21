@@ -4,6 +4,7 @@ import { parse, parseFragment, type DefaultTreeAdapterMap } from 'parse5'
 const faqStorefrontOrigin = process.env.COMPANY_ABOUT_SSR_ORIGIN || 'http://127.0.0.1:23440'
 const faqBackendOrigin = process.env.COMPANY_ABOUT_FAQ_BACKEND_ORIGIN || 'http://127.0.0.1:23441'
 const wheelBuildingFaqRoutePath = '/technology/wheel-building-quality-checks'
+const wheelsetSampleAssemblyFaqRoutePath = '/guides/wheelset-buyers/sample-assembly'
 
 type BackendConfiguredFaqRenderedNode = DefaultTreeAdapterMap['node']
 type BackendConfiguredFaqRenderedElement = DefaultTreeAdapterMap['element']
@@ -45,6 +46,7 @@ for (const locale of ['en', 'zh_cn']) {
     '/technology/rim-test-report',
     '/technology/wheelset-test-report',
     wheelBuildingFaqRoutePath,
+    wheelsetSampleAssemblyFaqRoutePath,
   ]) {
     const backendFaqUrl = new URL('/api/v1/content/faq-pages/by-route', faqBackendOrigin)
     backendFaqUrl.searchParams.set('route_path', routePath)
@@ -85,9 +87,9 @@ for (const locale of ['en', 'zh_cn']) {
       assert.equal(readBackendConfiguredFaqRenderedText(faqTitle!).trim(), backendPage.title)
     }
     if (routePath === wheelBuildingFaqRoutePath) {
-      const spokeTensionSection = elements.find(element => readBackendConfiguredFaqRenderedAttribute(element, 'id') === 'spoke-tension')
-      assert.ok(spokeTensionSection, `${localizedRoutePath}: spoke tension section is present`)
-      assert.ok(elements.indexOf(spokeTensionSection) < elements.indexOf(faqSections[0]!), `${localizedRoutePath}: FAQ follows the wheel building and tension sections`)
+      const wheelBuildingGuide = elements.find(element => readBackendConfiguredFaqRenderedAttribute(element, 'id') === 'wheel-building-guide')
+      assert.ok(wheelBuildingGuide, `${localizedRoutePath}: wheel building guide is present`)
+      assert.ok(elements.indexOf(wheelBuildingGuide) < elements.indexOf(faqSections[0]!), `${localizedRoutePath}: FAQ follows the wheel building guide`)
     }
     const faqSectionElements = collectBackendConfiguredFaqRenderedElements(faqSections[0]!)
     const serverRenderedAnswers = faqSectionElements.filter(element => readBackendConfiguredFaqRenderedAttribute(element, 'class').split(/\s+/).includes('page-faq__answer'))

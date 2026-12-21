@@ -17,14 +17,14 @@
     "assembly": {
       "label": "编轮与质检",
       "authorByline": "作者 {author}",
-      "description": "了解自行车轮组从备料、编装、上张力到校正、去应力和出厂终检的流程，以及如何测量辐条张力、侧向与径向跳动和轮圈居中量。",
-      "searchTitle": "自行车轮组编轮流程、辐条张力与质检",
+      "description": "了解品牌系列成品轮组统一执行的竞赛级出货标准，以及编轮流程和张力平衡、跳动与车圈居中量的终检方法。",
+      "searchTitle": "品牌轮组出货标准、编轮流程与质检",
       "searchImageAlt": "编轮与校正过程中检查辐条张力",
       "breadcrumbHome": "首页",
       "structuredDataAssemblyName": "轮组组装说明",
       "structuredDataAssemblyDescription": "涵盖零件准备、辐条编装、辐条帽安装、逐步上张力、校正、去应力，以及终检时的侧向与径向跳动和轮圈居中量检查。",
-      "structuredDataTensionName": "轮组辐条张力标准",
-      "structuredDataTensionDescription": "说明不同骑行者体重和使用场景下的驱动侧张力参考值、驱动侧与非驱动侧张力差异，以及车间如何检查张力上限和去应力后的稳定性。"
+      "structuredDataTensionName": "订制组轮辐条张力参考",
+      "structuredDataTensionDescription": "张力是轮组的灵魂。我们会根据骑行者体重、使用场景和轮圈材料定制张力，在刚度、耐久性和舒适性之间取得平衡。"
     }
   }
 }

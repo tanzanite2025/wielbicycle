@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Opens the tire system guide in a new tab for tube, tubeless, hookless, and tubular guidance.",
     "freehubGuideNewTab": "Opens the Choose freehub tab in a new tab for freehub compatibility guidance.",
     "safetyInstructionsTab": "Switches to the Safety instructions tab for wheelset installation and pre-ride safety checks.",
-    "mulletQuickBuyEntry": "Opens the QUICKBUY entry popover from the Mullet Wheelsets section for a mixed-size wheelset order path.",
-    "singleWheelChat": "Opens the chat widget for a single front or rear wheel replacement or customization inquiry.",
+    "customBuildsExpertChat": "Opens chat to discuss wheelset options and customization with an expert.",
     "sampleAssemblyTab": "Switches to the Wheel building & custom builds tab for mullet wheelsets, single-wheel customization, and mixed rim profiles."
   }
 }

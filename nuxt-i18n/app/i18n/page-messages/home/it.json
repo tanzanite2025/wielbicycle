@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "Garanzia di 5 anni",
+      "description": "Le ruote e i cerchi idonei sono coperti per cinque anni dalla data di acquisto."
+    },
+    "crashReplacement": {
+      "title": "3 anni di sostituzione dopo una caduta",
+      "description": "Gli acquirenti originali idonei hanno il 10% di sconto sulla sostituzione dopo una caduta entro tre anni dall’acquisto."
+    },
+    "claimResponse": {
+      "title": "Riscontro entro 24 ore",
+      "description": "Dopo la richiesta per danni accidentali ti contatteremo entro 24 ore per verificare i dettagli."
+    }
+  },
   "meta": {
     "title": "Cerchi e set di ruote in carbonio, realizzati con maestria",
     "description": "Laminazione del carbonio e controllo di qualità interni, progettati per velocità, rigidità e affidabilità."

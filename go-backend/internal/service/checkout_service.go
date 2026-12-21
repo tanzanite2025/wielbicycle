@@ -101,14 +101,18 @@ func (s *CheckoutService) ConfigureExchangeRateRepository(repo *repository.Excha
 }
 
 func (s *CheckoutService) Quote(input CheckoutQuoteInput) (*CheckoutQuote, error) {
-	return s.quote(input, checkoutRepositories{
+	return s.quote(input, s.checkoutQuoteRepositories())
+}
+
+func (s *CheckoutService) checkoutQuoteRepositories() checkoutRepositories {
+	return checkoutRepositories{
 		productRepo:     s.productRepo,
 		couponRepo:      s.couponRepo,
 		loyaltyRepo:     s.loyaltyRepo,
 		shippingService: s.shippingService,
 		currencyPolicy:  s.currencyPolicy,
 		exchangeRates:   s.exchangeRates,
-	})
+	}
 }
 
 func (s *CheckoutService) QuoteWithRepositories(input CheckoutQuoteInput, repos repository.TxRepositories) (*CheckoutQuote, error) {
@@ -132,7 +136,40 @@ func (s *CheckoutService) QuoteWithRepositories(input CheckoutQuoteInput, repos 
 	})
 }
 
-func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutRepositories) (*CheckoutQuote, error) {
+type checkoutMerchandisePricing struct {
+	items          []order.OrderItem
+	shippingItems  []ShippingQuoteItemInput
+	snapshot       domainpricing.Snapshot
+	fxSnapshot     currency.OrderFXSnapshot
+	memberDiscount domainmoney.Money
+	couponDiscount domainmoney.Money
+	coupon         *coupon.Coupon
+}
+
+type CartCouponPreview struct {
+	Valid         bool           `json:"valid"`
+	Coupon        *coupon.Coupon `json:"coupon"`
+	DiscountMinor int64          `json:"discount_minor"`
+	Currency      string         `json:"currency"`
+}
+
+func (s *CheckoutService) PreviewCouponForCheckoutCart(input CheckoutQuoteInput) (*CartCouponPreview, error) {
+	if strings.TrimSpace(input.CouponCode) == "" || strings.TrimSpace(input.DisplayCurrency) == "" {
+		return nil, errors.New("coupon code and order currency are required")
+	}
+	merchandise, err := s.priceCheckoutMerchandise(input, s.checkoutQuoteRepositories())
+	if err != nil {
+		return nil, err
+	}
+	return &CartCouponPreview{
+		Valid:         true,
+		Coupon:        merchandise.coupon,
+		DiscountMinor: merchandise.couponDiscount.AmountMinor(),
+		Currency:      merchandise.snapshot.Currency().String(),
+	}, nil
+}
+
+func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, repos checkoutRepositories) (*checkoutMerchandisePricing, error) {
 	if len(input.Items) == 0 {
 		return nil, errors.New("cart is empty")
 	}
@@ -327,25 +364,6 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 		return nil, err
 	}
 
-	if repos.shippingService == nil {
-		return nil, errors.New("shipping quote service is not configured")
-	}
-	shippingQuote, err := repos.shippingService.QuoteResolvedItems(ShippingQuoteInput{
-		Country:             input.ShippingAddress.Country,
-		PostalCode:          input.ShippingAddress.PostalCode,
-		Currency:            quoteCurrency,
-		DisplayCurrency:     input.DisplayCurrency,
-		ShippingQuoteID:     input.ShippingQuoteID,
-		SelectedQuotePlanID: input.SelectedQuotePlanID,
-		Items:               shippingItems,
-	})
-	if err != nil {
-		return nil, err
-	}
-	shippingFeeMoney, err := domainmoney.New(shippingQuote.ShippingFeeMinor, quoteCurrency)
-	if err != nil {
-		return nil, fmt.Errorf("invalid shipping fee: %w", err)
-	}
 	memberDiscountMoney, err := s.calculateMemberDiscountMoney(repos.loyaltyRepo, input.UserID, subtotalMoney)
 	if err != nil {
 		return nil, fmt.Errorf("calculate member discount: %w", err)
@@ -357,50 +375,67 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 	if err != nil {
 		return nil, fmt.Errorf("calculate remaining merchandise after member discount: %w", err)
 	}
-	var targetCoupon *coupon.Coupon
-	couponDiscountMoney, err := domainmoney.New(0, quoteCurrency)
-	if err != nil {
-		return nil, fmt.Errorf("initialize coupon discount: %w", err)
-	}
-	couponCode := strings.TrimSpace(input.CouponCode)
-	if couponCode != "" {
-		targetCoupon, couponDiscountMoney, err = s.validateCouponWithFXMoney(
-			repos.couponRepo,
-			couponCode,
-			input.UserID,
-			input.ShippingAddress.Email,
-			remainingMerchandiseMoney,
-			pricingItems,
-			fxSnapshot,
-			repos.lockCoupon,
-		)
-		if err != nil {
-			return nil, fmt.Errorf("failed to apply coupon %s: %w", couponCode, err)
-		}
-		if couponDiscountMoney.AmountMinor() > remainingMerchandiseMoney.AmountMinor() {
-			couponDiscountMoney = remainingMerchandiseMoney
-		}
-		remainingMerchandiseMoney, err = remainingMerchandiseMoney.Subtract(couponDiscountMoney)
-		if err != nil {
-			return nil, fmt.Errorf("calculate remaining merchandise after coupon discount: %w", err)
-		}
-	}
-
-	pricingSnapshot, err := buildCheckoutPricingSnapshot(checkoutPricingInput{
+	pricingSnapshot, err := buildCheckoutMemberDiscountPricingSnapshot(checkoutPricingInput{
 		Items:               pricingItems,
 		Currency:            quoteCurrency,
 		Subtotal:            subtotalMoney,
 		MemberDiscount:      memberDiscountMoney,
-		CouponDiscount:      couponDiscountMoney,
-		Coupon:              targetCoupon,
 		MerchandiseNetTotal: remainingMerchandiseMoney,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("validate checkout pricing pipeline: %w", err)
 	}
+	merchandise := &checkoutMerchandisePricing{
+		items:          items,
+		shippingItems:  shippingItems,
+		snapshot:       pricingSnapshot,
+		fxSnapshot:     fxSnapshot,
+		memberDiscount: memberDiscountMoney,
+		couponDiscount: domainmoney.MustNew(0, quoteCurrency),
+	}
+	if code := strings.TrimSpace(input.CouponCode); code != "" {
+		c, err := findAvailableCheckoutCoupon(repos, code, input.UserID, input.ShippingAddress.Email)
+		if err != nil {
+			return nil, fmt.Errorf("failed to apply coupon %s: %w", code, err)
+		}
+		merchandise.snapshot, merchandise.couponDiscount, err = applyCouponToMemberDiscountedCheckoutLines(pricingSnapshot, pricingItems, c, fxSnapshot)
+		if err != nil {
+			return nil, fmt.Errorf("failed to apply coupon %s: %w", code, err)
+		}
+		merchandise.coupon = c
+	}
+	return merchandise, nil
+}
+
+func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutRepositories) (*CheckoutQuote, error) {
+	merchandise, err := s.priceCheckoutMerchandise(input, repos)
+	if err != nil {
+		return nil, err
+	}
+	pricingSnapshot := merchandise.snapshot
+	quoteCurrency := pricingSnapshot.Currency().String()
+	if repos.shippingService == nil {
+		return nil, errors.New("shipping quote service is not configured")
+	}
+	shippingQuote, err := repos.shippingService.QuoteResolvedItems(ShippingQuoteInput{
+		Country:             input.ShippingAddress.Country,
+		PostalCode:          input.ShippingAddress.PostalCode,
+		Currency:            quoteCurrency,
+		DisplayCurrency:     input.DisplayCurrency,
+		ShippingQuoteID:     input.ShippingQuoteID,
+		SelectedQuotePlanID: input.SelectedQuotePlanID,
+		Items:               merchandise.shippingItems,
+	})
+	if err != nil {
+		return nil, err
+	}
+	shippingFeeMoney, err := domainmoney.New(shippingQuote.ShippingFeeMinor, quoteCurrency)
+	if err != nil {
+		return nil, fmt.Errorf("invalid shipping fee: %w", err)
+	}
 	taxMoney, err := s.calculateTaxMoneyForLocation(
 		repos.taxRateRepository,
-		remainingMerchandiseMoney,
+		pricingSnapshot.NetTotal(),
 		input.ShippingAddress.Country,
 		input.ShippingAddress.State,
 		input.ShippingAddress.City,
@@ -414,35 +449,13 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 	if err != nil {
 		return nil, fmt.Errorf("allocate checkout tax across pricing lines: %w", err)
 	}
-	grossMoney, err := subtotalMoney.Add(shippingFeeMoney)
+	totalMoney, err := pricingSnapshot.NetTotal().Add(shippingFeeMoney)
 	if err != nil {
-		return nil, fmt.Errorf("calculate checkout gross amount: %w", err)
+		return nil, fmt.Errorf("add checkout shipping: %w", err)
 	}
-	grossMoney, err = grossMoney.Add(taxMoney)
+	totalMoney, err = totalMoney.Add(taxMoney)
 	if err != nil {
-		return nil, fmt.Errorf("calculate checkout gross amount: %w", err)
-	}
-	remainingAmountMoney, err := grossMoney.Subtract(memberDiscountMoney)
-	if err != nil {
-		return nil, fmt.Errorf("calculate remaining checkout amount: %w", err)
-	}
-	remainingAmountMoney, err = remainingAmountMoney.Subtract(couponDiscountMoney)
-	if err != nil {
-		return nil, fmt.Errorf("calculate remaining checkout amount: %w", err)
-	}
-	discountAmountMoney, err := memberDiscountMoney.Add(couponDiscountMoney)
-	if err != nil {
-		return nil, fmt.Errorf("calculate checkout discount total: %w", err)
-	}
-	totalMoney, err := grossMoney.Subtract(discountAmountMoney)
-	if err != nil {
-		return nil, fmt.Errorf("calculate checkout total: %w", err)
-	}
-	if totalMoney.AmountMinor() < 0 {
-		totalMoney, err = domainmoney.New(0, quoteCurrency)
-		if err != nil {
-			return nil, fmt.Errorf("clamp checkout total: %w", err)
-		}
+		return nil, fmt.Errorf("add checkout tax: %w", err)
 	}
 	paymentCurrency := quoteCurrency
 	paymentAmountMinor := totalMoney.AmountMinor()
@@ -463,21 +476,21 @@ func (s *CheckoutService) quote(input CheckoutQuoteInput, repos checkoutReposito
 	}
 
 	return &CheckoutQuote{
-		Items:               items,
-		SubtotalMinor:       subtotalMoney.AmountMinor(),
+		Items:               merchandise.items,
+		SubtotalMinor:       pricingSnapshot.BaseTotal().AmountMinor(),
 		ShippingFeeMinor:    shippingFeeMoney.AmountMinor(),
 		TaxMinor:            taxMoney.AmountMinor(),
-		MemberDiscountMinor: memberDiscountMoney.AmountMinor(),
-		CouponDiscountMinor: couponDiscountMoney.AmountMinor(),
-		DiscountMinor:       discountAmountMoney.AmountMinor(),
+		MemberDiscountMinor: merchandise.memberDiscount.AmountMinor(),
+		CouponDiscountMinor: merchandise.couponDiscount.AmountMinor(),
+		DiscountMinor:       pricingSnapshot.DiscountTotal().AmountMinor(),
 		TotalMinor:          totalMoney.AmountMinor(),
 		ShippingQuote:       shippingQuote,
-		CouponCode:          couponCode,
-		Coupon:              targetCoupon,
+		CouponCode:          strings.TrimSpace(input.CouponCode),
+		Coupon:              merchandise.coupon,
 		Currency:            quoteCurrency,
 		PaymentCurrency:     paymentCurrency,
 		PaymentAmountMinor:  paymentAmountMinor,
-		FXSnapshot:          fxSnapshot,
+		FXSnapshot:          merchandise.fxSnapshot,
 		PricingSnapshot:     pricingSnapshot,
 	}, nil
 }
@@ -647,161 +660,115 @@ func (s *CheckoutService) calculateMemberDiscountMoney(
 	return subtotal.MultiplyRat(rate)
 }
 
-func (s *CheckoutService) validateCouponWithFXMoney(
-	couponRepo *repository.CouponRepository,
-	code string,
-	userID uint,
-	email string,
-	amountMoney domainmoney.Money,
-	items []checkoutPricingLineInput,
-	fxSnapshot currency.OrderFXSnapshot,
-	lockForUpdate bool,
-) (*coupon.Coupon, domainmoney.Money, error) {
-	zero, err := domainmoney.New(0, amountMoney.Currency().String())
-	if err != nil {
-		return nil, domainmoney.Money{}, err
-	}
+func findAvailableCheckoutCoupon(repos checkoutRepositories, code string, userID uint, email string) (*coupon.Coupon, error) {
+	var err error
 	var c *coupon.Coupon
-	if lockForUpdate {
-		c, err = couponRepo.FindCouponByCodeForUpdate(code)
+	if repos.lockCoupon {
+		c, err = repos.couponRepo.FindCouponByCodeForUpdate(code)
 	} else {
-		c, err = couponRepo.FindCouponByCode(code)
+		c, err = repos.couponRepo.FindCouponByCode(code)
 	}
 	if err != nil {
-		return nil, domainmoney.Money{}, errors.New("coupon not found")
+		return nil, errors.New("coupon not found")
 	}
 	if !c.Enabled {
-		return nil, domainmoney.Money{}, errors.New("coupon is disabled")
+		return nil, errors.New("coupon is disabled")
 	}
 	now := time.Now()
 	if now.Before(c.StartDate) || now.After(c.EndDate) {
-		return nil, domainmoney.Money{}, errors.New("coupon is expired")
+		return nil, errors.New("coupon is expired")
 	}
 	if c.UsageLimit > 0 && c.UsedCount >= c.UsageLimit {
-		return nil, domainmoney.Money{}, errors.New("coupon usage limit reached")
+		return nil, errors.New("coupon usage limit reached")
 	}
-	if err := validateCouponPerUserUsageLimit(couponRepo, c, userID, email); err != nil {
-		return nil, domainmoney.Money{}, err
+	if err := validateCouponPerUserUsageLimit(repos.couponRepo, c, userID, email); err != nil {
+		return nil, err
 	}
-	applicableProducts, err := parseCouponProductIDs(c.ApplicableProducts)
-	if err != nil {
-		return nil, domainmoney.Money{}, fmt.Errorf("invalid applicable_products: %w", err)
-	}
-	excludedProducts, err := parseCouponProductIDs(c.ExcludedProducts)
-	if err != nil {
-		return nil, domainmoney.Money{}, fmt.Errorf("invalid excluded_products: %w", err)
-	}
-	applicableCategories, err := parseCouponCategoryValues(c.ApplicableCategories)
-	if err != nil {
-		return nil, domainmoney.Money{}, fmt.Errorf("invalid applicable_categories: %w", err)
-	}
-	if len(items) == 0 && (len(applicableProducts) > 0 || len(excludedProducts) > 0 || len(applicableCategories.IDs) > 0 || len(applicableCategories.Slugs) > 0) {
-		return nil, domainmoney.Money{}, errors.New("cart items are required to validate coupon product restrictions")
-	}
+	return c, nil
+}
 
-	pricingCurrency := amountMoney.Currency().String()
-	qualifiedAmountMoney := amountMoney
-	if len(items) > 0 {
-		qualifiedSubtotalMoney, totalSubtotalMoney, subtotalErr := couponQualifiedSubtotalMoneyWithCategories(items, applicableProducts, excludedProducts, applicableCategories, pricingCurrency)
-		if subtotalErr != nil {
-			return nil, domainmoney.Money{}, subtotalErr
-		}
-		if qualifiedSubtotalMoney.AmountMinor() <= 0 {
-			return nil, domainmoney.Money{}, errors.New("coupon does not apply to cart items")
-		}
-		// `amount` is merchandise after earlier discounts (for example member
-		// discount). Allocate those discounts pro-rata so excluded products do
-		// not indirectly increase the coupon's taxable/discountable base.
-		qualifiedAmountMoney = qualifiedSubtotalMoney
-		if totalSubtotalMoney.AmountMinor() > 0 && amountMoney.AmountMinor() < totalSubtotalMoney.AmountMinor() {
-			qualifiedAmountMoney, err = amountMoney.MultiplyRatio(
-				qualifiedSubtotalMoney.AmountMinor(),
-				totalSubtotalMoney.AmountMinor(),
-			)
-			if err != nil {
-				return nil, domainmoney.Money{}, fmt.Errorf("allocate coupon merchandise amount: %w", err)
-			}
-		}
-		if qualifiedAmountMoney.AmountMinor() > amountMoney.AmountMinor() {
-			qualifiedAmountMoney = amountMoney
-		}
+func applyCouponToMemberDiscountedCheckoutLines(snapshot domainpricing.Snapshot, items []checkoutPricingLineInput, c *coupon.Coupon, fxSnapshot currency.OrderFXSnapshot) (domainpricing.Snapshot, domainmoney.Money, error) {
+	keys, err := checkoutCouponEligibleLineKeys(items, c)
+	if err != nil {
+		return domainpricing.Snapshot{}, domainmoney.Money{}, err
 	}
+	eligibleNet, err := snapshot.EligibleNetSubtotal(keys)
+	if err != nil {
+		return domainpricing.Snapshot{}, domainmoney.Money{}, err
+	}
+	discount, err := calculateCheckoutCouponDiscountWithFX(c, eligibleNet, fxSnapshot)
+	if err != nil {
+		return domainpricing.Snapshot{}, domainmoney.Money{}, err
+	}
+	snapshot, err = snapshot.AllocateDiscount(domainpricing.DiscountInput{
+		Kind: domainpricing.DiscountKindCoupon, Reference: c.Code, Amount: discount, EligibleLineKeys: keys,
+	})
+	return snapshot, discount, err
+}
+
+func calculateCheckoutCouponDiscountWithFX(c *coupon.Coupon, qualifiedAmountMoney domainmoney.Money, fxSnapshot currency.OrderFXSnapshot) (domainmoney.Money, error) {
+	pricingCurrency := qualifiedAmountMoney.Currency().String()
 	conversionRate, err := couponConversionRateRat(c, fxSnapshot, pricingCurrency)
 	if err != nil {
-		return nil, domainmoney.Money{}, err
+		return domainmoney.Money{}, err
 	}
 	couponCurrency := couponCurrencyForSnapshot(c, fxSnapshot)
 	minimumMoney, err := couponMoneyFromMinor(c.MinAmountMinor, couponCurrency)
 	if err != nil {
-		return nil, domainmoney.Money{}, fmt.Errorf("invalid coupon minimum amount: %w", err)
+		return domainmoney.Money{}, fmt.Errorf("invalid coupon minimum amount: %w", err)
 	}
 	if couponCurrency != pricingCurrency {
 		minimumMoney, err = minimumMoney.ConvertAtRat(conversionRate, pricingCurrency)
 		if err != nil {
-			return nil, domainmoney.Money{}, fmt.Errorf("convert coupon minimum amount: %w", err)
+			return domainmoney.Money{}, fmt.Errorf("convert coupon minimum amount: %w", err)
 		}
 	}
 	if qualifiedAmountMoney.AmountMinor() < minimumMoney.AmountMinor() {
 		minimumMajor, _ := minimumMoney.FormatMajor()
-		return nil, domainmoney.Money{}, fmt.Errorf("minimum amount %s required", minimumMajor)
+		return domainmoney.Money{}, fmt.Errorf("minimum amount %s required", minimumMajor)
 	}
-	discount := zero
+	var discount domainmoney.Money
 	if c.Type == "percentage" {
 		rate, ok := new(big.Rat).SetString(strings.TrimSpace(c.ValueRateDecimal))
 		if !ok || rate.Sign() < 0 {
-			return nil, domainmoney.Money{}, errors.New("invalid coupon percentage")
+			return domainmoney.Money{}, errors.New("invalid coupon percentage")
 		}
 		rate.Quo(rate, big.NewRat(100, 1))
 		discount, err = qualifiedAmountMoney.MultiplyRat(rate)
 		if err != nil {
-			return nil, domainmoney.Money{}, fmt.Errorf("calculate coupon percentage discount: %w", err)
-		}
-		if c.MaxDiscountMinor > 0 {
-			maxMoney, maxErr := couponMoneyFromMinor(c.MaxDiscountMinor, couponCurrency)
-			if maxErr != nil {
-				return nil, domainmoney.Money{}, fmt.Errorf("invalid coupon max discount: %w", maxErr)
-			}
-			if couponCurrency != pricingCurrency {
-				maxMoney, maxErr = maxMoney.ConvertAtRat(conversionRate, pricingCurrency)
-				if maxErr != nil {
-					return nil, domainmoney.Money{}, fmt.Errorf("convert coupon max discount: %w", maxErr)
-				}
-			}
-			if discount.AmountMinor() > maxMoney.AmountMinor() {
-				discount = maxMoney
-			}
+			return domainmoney.Money{}, fmt.Errorf("calculate coupon percentage discount: %w", err)
 		}
 	} else {
 		discount, err = couponMoneyFromMinor(c.ValueMinor, couponCurrency)
 		if err != nil {
-			return nil, domainmoney.Money{}, fmt.Errorf("invalid coupon value: %w", err)
+			return domainmoney.Money{}, fmt.Errorf("invalid coupon value: %w", err)
 		}
 		if couponCurrency != pricingCurrency {
 			discount, err = discount.ConvertAtRat(conversionRate, pricingCurrency)
 			if err != nil {
-				return nil, domainmoney.Money{}, fmt.Errorf("convert coupon value: %w", err)
+				return domainmoney.Money{}, fmt.Errorf("convert coupon value: %w", err)
 			}
 		}
-		if c.MaxDiscountMinor > 0 {
-			maxMoney, maxErr := couponMoneyFromMinor(c.MaxDiscountMinor, couponCurrency)
+	}
+	if c.MaxDiscountMinor > 0 {
+		maxMoney, maxErr := couponMoneyFromMinor(c.MaxDiscountMinor, couponCurrency)
+		if maxErr != nil {
+			return domainmoney.Money{}, fmt.Errorf("invalid coupon max discount: %w", maxErr)
+		}
+		if couponCurrency != pricingCurrency {
+			maxMoney, maxErr = maxMoney.ConvertAtRat(conversionRate, pricingCurrency)
 			if maxErr != nil {
-				return nil, domainmoney.Money{}, fmt.Errorf("invalid coupon max discount: %w", maxErr)
+				return domainmoney.Money{}, fmt.Errorf("convert coupon max discount: %w", maxErr)
 			}
-			if couponCurrency != pricingCurrency {
-				maxMoney, maxErr = maxMoney.ConvertAtRat(conversionRate, pricingCurrency)
-				if maxErr != nil {
-					return nil, domainmoney.Money{}, fmt.Errorf("convert coupon max discount: %w", maxErr)
-				}
-			}
-			if discount.AmountMinor() > maxMoney.AmountMinor() {
-				discount = maxMoney
-			}
+		}
+		if discount.AmountMinor() > maxMoney.AmountMinor() {
+			discount = maxMoney
 		}
 	}
 	if discount.AmountMinor() > qualifiedAmountMoney.AmountMinor() {
 		discount = qualifiedAmountMoney
 	}
-	return c, discount, nil
+	return discount, nil
 }
 
 func parseCouponProductIDs(raw string) (map[uint]struct{}, error) {
@@ -839,60 +806,6 @@ func parseCouponIDs(raw, label string) (map[uint]struct{}, error) {
 type couponCategoryValues struct {
 	IDs   map[uint]struct{}
 	Slugs map[string]struct{}
-}
-
-func couponQualifiedSubtotalMoneyWithCategories(items []checkoutPricingLineInput, applicable, excluded map[uint]struct{}, applicableCategories couponCategoryValues, currencyCode string) (domainmoney.Money, domainmoney.Money, error) {
-	zero, err := domainmoney.New(0, currencyCode)
-	if err != nil {
-		return domainmoney.Money{}, domainmoney.Money{}, err
-	}
-	qualified, total := zero, zero
-	for _, line := range items {
-		if err := validateCheckoutPricingMoney(line.UnitPrice, currencyCode, "coupon line unit price"); err != nil {
-			return domainmoney.Money{}, domainmoney.Money{}, err
-		}
-		if err := validateCheckoutPricingMoney(line.Subtotal, currencyCode, "coupon line subtotal"); err != nil {
-			return domainmoney.Money{}, domainmoney.Money{}, err
-		}
-		lineAmount := line.Subtotal
-		if lineAmount.AmountMinor() == 0 {
-			var err error
-			lineAmount, err = line.UnitPrice.MultiplyInt(int64(line.Quantity))
-			if err != nil {
-				return domainmoney.Money{}, domainmoney.Money{}, fmt.Errorf("calculate coupon line amount: %w", err)
-			}
-		}
-		total, err = total.Add(lineAmount)
-		if err != nil {
-			return domainmoney.Money{}, domainmoney.Money{}, err
-		}
-		if _, blocked := excluded[line.ProductID]; blocked {
-			continue
-		}
-		if len(applicable) > 0 {
-			if _, ok := applicable[line.ProductID]; !ok {
-				continue
-			}
-		}
-		if len(applicableCategories.IDs) > 0 || len(applicableCategories.Slugs) > 0 {
-			if line.ProductCategoryID == nil {
-				if _, ok := applicableCategories.Slugs[strings.ToLower(strings.TrimSpace(line.ProductCategorySlug))]; !ok {
-					continue
-				}
-			} else {
-				_, idOK := applicableCategories.IDs[*line.ProductCategoryID]
-				_, slugOK := applicableCategories.Slugs[strings.ToLower(strings.TrimSpace(line.ProductCategorySlug))]
-				if !idOK && !slugOK {
-					continue
-				}
-			}
-		}
-		qualified, err = qualified.Add(lineAmount)
-		if err != nil {
-			return domainmoney.Money{}, domainmoney.Money{}, err
-		}
-	}
-	return qualified, total, nil
 }
 
 func parseCouponCategoryValues(raw string) (couponCategoryValues, error) {

@@ -49,6 +49,36 @@ type AddressRequest struct {
 	Email      string `json:"email"`
 }
 
+func (h *Handler) ValidateCouponForCurrentCart(c *gin.Context) {
+	userID := c.GetUint("user_id")
+	if userID == 0 {
+		apierror.RespondUnauthorized(c)
+		return
+	}
+	var req struct {
+		Code     string `json:"code" binding:"required"`
+		Currency string `json:"currency" binding:"required"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil {
+		apierror.RespondValidationError(c, err.Error())
+		return
+	}
+	sessionID, _ := c.Cookie("session_id")
+	cart, err := h.cartService.GetCartSummary(&userID, sessionID)
+	if err != nil {
+		apierror.RespondInternalError(c, err)
+		return
+	}
+	preview, err := h.checkoutService.PreviewCouponForCheckoutCart(service.CheckoutQuoteInput{
+		UserID: userID, Items: cart.Items, CouponCode: req.Code, DisplayCurrency: req.Currency,
+	})
+	if err != nil {
+		apierror.RespondBadRequest(c, err.Error())
+		return
+	}
+	c.JSON(http.StatusOK, preview)
+}
+
 func (h *Handler) Quote(c *gin.Context) {
 	userIDValue, exists := c.Get("user_id")
 	if !exists {

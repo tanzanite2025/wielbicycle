@@ -1,5 +1,16 @@
 {
   "title": "Instrucciones de montaje del juego de ruedas",
+  "brandStandard": {
+    "title": "Estándar unificado de entrega para ruedas de nuestra marca",
+    "intro": "Todos los juegos de ruedas completos de nuestra marca se montan y revisan según un único estándar de competición.",
+    "sameSideTensionDifference": "Diferencia máxima de tensión entre radios del mismo lado",
+    "stressRelief": "Alivio de tensiones",
+    "stressReliefBody": "Se repite el alivio de tensiones y la medición hasta que se estabilizan la tensión y las desviaciones.",
+    "lateralRadialRunout": "Descentramiento lateral y radial",
+    "dishOffset": "Desviación del centrado de la llanta",
+    "specialRequest": "Para solicitar un ajuste individual de tensión o configuración, contacta con nosotros antes de realizar el pedido.",
+    "contact": "Contacto"
+  },
   "homePreview": {
     "viewGuide": "Ver la guía completa de construcción de ruedas",
     "opensInNewTab": "(se abre en una nueva pestaña)",
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Verifique el rango de tensión de diferentes juegos de ruedas",
+    "tensionLink": "Tensión para montajes personalizados",
     "tolerances": {
       "title": "Tolerancias",
       "lateralRadial": "Desviación lateral/radial :",

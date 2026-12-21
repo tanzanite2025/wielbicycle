@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5 års garanti",
+      "description": "Garantin för hjul och fälgar som omfattas gäller i fem år från köpet."
+    },
+    "crashReplacement": {
+      "title": "3 års kraschersättning",
+      "description": "Den ursprungliga köparen kan enligt villkoren få 10 % rabatt på en ersättningsprodukt efter en krasch inom tre år från köpet."
+    },
+    "claimResponse": {
+      "title": "Kontakt inom 24 timmar",
+      "description": "När du anmält en olycksskada kontaktar vi dig inom 24 timmar för att stämma av uppgifterna."
+    }
+  },
   "meta": {
     "title": "Kolfälgar och hjulsatser, tillverkade med omsorg",
     "description": "Intern kolfiberlaminering och kvalitetskontroll – utvecklad för hastighet, styvhet och tillförlitlighet."

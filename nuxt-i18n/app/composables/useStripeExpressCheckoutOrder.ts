@@ -1,3 +1,4 @@
+import type { Ref } from 'vue'
 import { useI18n } from '#imports'
 import { checkoutQuotesHaveSameReviewedAmounts } from '~/utils/checkoutQuotesHaveSameReviewedAmounts'
 import type { StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js'
@@ -20,12 +21,12 @@ export interface StripeExpressCheckoutOrderSession {
 
 type PreviewProductAddition = CheckoutQuoteRequest['preview_product_addition']
 
-export function useStripeExpressCheckoutOrder() {
+export function useStripeExpressCheckoutOrder(couponCode?: Readonly<Ref<string>>) {
   const { t } = useI18n()
   const auth = useAuth()
   const { quoteCheckout } = useShippingQuote()
   const { displayCurrency } = useStorefrontContext()
-  const walletReview = useStripeWalletShippingQuoteReview({ ensureSession: auth.ensureSession, quoteCheckout, displayCurrency })
+  const walletReview = useStripeWalletShippingQuoteReview({ ensureSession: auth.ensureSession, quoteCheckout, displayCurrency, couponCode })
 
   const loadStripeExpressCheckoutPublishableKey = () => fetchStripePublishableKey(auth.request)
 
@@ -48,21 +49,14 @@ export function useStripeExpressCheckoutOrder() {
       String(session.email || ''),
     )
     const billingDetails = confirmationEvent.billingDetails
-    let billingAddress = shippingAddress
-    if (billingDetails?.address) {
-      try {
-        billingAddress = buildOrderAddressFromStripeExpressCheckoutDetails(
-          {
-            name: billingDetails.name,
-            address: billingDetails.address,
-          },
+    const billingAddress = billingDetails?.address
+      ? buildOrderAddressFromStripeExpressCheckoutDetails(
+          { name: billingDetails.name, address: billingDetails.address },
           billingDetails,
           shippingAddress.email,
+          'billing',
         )
-      } catch {
-        billingAddress = shippingAddress
-      }
-    }
+      : shippingAddress
 
     const quote = await quoteCheckout({
       shipping_address: shippingAddress,
@@ -98,6 +92,9 @@ export function useStripeExpressCheckoutOrder() {
     const quotedItems = quote.shipping_quote?.items
     if (!quotedItems?.length) throw new Error('Express Checkout quote has no items')
     if (ensureCartReady) await ensureCartReady()
+    if ((couponCode?.value || '') !== (quote.coupon_code || '')) {
+      throw new Error(t('checkout.modal.messages.priceUpdated', 'The price or configuration has changed. Please review the latest total.'))
+    }
     const response = await auth.request<ApiEnvelope<{ order_number?: string }>>('/orders', {
       method: 'POST',
       headers: {

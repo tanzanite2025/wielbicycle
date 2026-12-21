@@ -42,7 +42,7 @@ interface BackendProductCategory {
 let verifiedRouteCount = 0
 for (const locale of ['en', 'zh_cn', 'fr']) {
   const localePrefix = locale === 'en' ? '' : `/${locale}`
-  const pageContentLocale = locale === 'zh_cn' ? 'zh_cn' : 'en'
+  const pageContentLocale = locale
   const guideMessages: WheelsetGuidePageMessages = JSON.parse(await readFile(
     new URL(`../app/i18n/page-messages/guidesWheelsetBuyers/${pageContentLocale}.json`, import.meta.url), 'utf8',
   ))

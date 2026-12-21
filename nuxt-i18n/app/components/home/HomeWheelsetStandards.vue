@@ -242,6 +242,16 @@ onBeforeUnmount(() => {
   touch-action: pan-x pan-y;
 }
 
+@media (min-width: 1280px) {
+  .wheelset-standards__rail {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-inline: 0;
+    overflow-x: visible;
+    padding-inline: 0;
+  }
+}
+
 .wheelset-standards__rail::-webkit-scrollbar {
   display: none;
 }
@@ -256,6 +266,12 @@ onBeforeUnmount(() => {
   border: 1px solid var(--tz-border-subtle);
   border-radius: 0.5rem;
   background: var(--tz-card-surface);
+}
+
+@media (min-width: 1280px) {
+  .wheelset-standards__card {
+    width: 100%;
+  }
 }
 
 .wheelset-standards__visual {

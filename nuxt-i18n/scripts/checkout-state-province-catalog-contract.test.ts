@@ -14,9 +14,12 @@ import {
 
 for (const country of ['HK', 'AE', 'MO', 'QA']) assert.equal(validateZipFormat(country, ''), true)
 assert.equal(validateZipFormat('US', ''), false)
+assert.equal(validateZipFormat('TW', '521001'), true)
 const unitedStatesOptions = getCheckoutStateProvinceOptions('US')
 assert.ok(unitedStatesOptions.some(option => option.code === 'CA' && option.name === 'California'))
 assert.equal(normalizeCheckoutStateProvinceCode('US', 'CA'), 'CA')
+assert.equal(normalizeCheckoutStateProvinceCode('US', 'US-CA'), 'CA')
+assert.equal(normalizeCheckoutStateProvinceCode('US', 'CA-ON'), '')
 assert.equal(normalizeCheckoutStateProvinceCode('US', 'California'), 'CA')
 assert.equal(normalizeCheckoutStateProvinceCode('US', ' california '), 'CA')
 assert.equal(normalizeCheckoutStateProvinceCode('CA', 'Ontario'), 'ON')
@@ -49,6 +52,9 @@ assert.match(checkoutModalSource, /v-else[\s\S]*?disabled[\s\S]*?placeholder/)
 
 const shippingAddress = { country: 'US', state: 'California', city: 'Oakland', postal_code: '94601', line1: '10 Main St' }
 const paymentDetails = { email: 'buyer@example.test', phone: '5550100' }
+assert.throws(() => buildOrderAddressFromStripeExpressCheckoutDetails({ name: 'Test Buyer', address: {
+  ...shippingAddress, state: '',
+} }, paymentDetails, ''), /state or province/)
 for (const state of ['California', 'CA', 'Unknown Region']) {
   const address = { ...shippingAddress, state }
   const quoteAddress = () => buildExpressCheckoutShippingQuoteAddress(

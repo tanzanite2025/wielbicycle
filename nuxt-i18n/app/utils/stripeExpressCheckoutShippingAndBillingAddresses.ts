@@ -1,6 +1,6 @@
 import type { StripeExpressCheckoutElementShippingAddressChangeEvent } from '@stripe/stripe-js'
 import { validateZipFormat } from '~/data/countries'
-import { normalizeCheckoutStateProvinceCode } from '~/data/checkoutStateProvinceCatalog'
+import { getCheckoutStateProvinceOptions, normalizeCheckoutStateProvinceCode } from '~/data/checkoutStateProvinceCatalog'
 
 interface StripeExpressCheckoutAddress {
   name: string
@@ -31,6 +31,7 @@ const splitCustomerName = (value: string) => {
 const normalizeCountryCode = (value: unknown) => String(value || '').trim().toUpperCase()
 
 const normalizeStripeExpressCheckoutStateProvince = (countryCode: string, stateProvinceValue: unknown): string => {
+  if (!getCheckoutStateProvinceOptions(countryCode).length) return ''
   const originalValue = String(stateProvinceValue || '').trim()
   const normalizedValue = normalizeCheckoutStateProvinceCode(countryCode, originalValue)
   if (originalValue && !normalizedValue) {
@@ -43,13 +44,21 @@ export const buildOrderAddressFromStripeExpressCheckoutDetails = (
   addressDetails: StripeExpressCheckoutAddress | undefined,
   paymentDetails: StripeExpressCheckoutPaymentDetails | undefined,
   fallbackEmail: string,
+  addressType: 'shipping' | 'billing' = 'shipping',
 ) => {
-  if (!addressDetails?.address?.line1 || !addressDetails.address.city || !addressDetails.address.country) {
-    throw new Error('Apple Pay or Google Pay did not return a complete shipping address')
+  if (!addressDetails?.address?.line1?.trim() || !addressDetails.address.city?.trim() || !addressDetails.address.country?.trim()) {
+    throw new Error(`Apple Pay or Google Pay did not return a complete ${addressType} address`)
   }
 
   const name = splitCustomerName(addressDetails.name)
   const countryCode = normalizeCountryCode(addressDetails.address.country)
+  const suppliedState = String(addressDetails.address.state || '').trim()
+  const state = addressType === 'billing'
+    ? normalizeCheckoutStateProvinceCode(countryCode, suppliedState) || suppliedState
+    : normalizeStripeExpressCheckoutStateProvince(countryCode, suppliedState)
+  if (addressType === 'shipping' && !state && getCheckoutStateProvinceOptions(countryCode).length) {
+    throw new Error('Please select a state or province in your wallet shipping address.')
+  }
   if (!validateZipFormat(countryCode, String(addressDetails.address.postal_code || ''))) {
     throw new Error('Please check the postal code in your wallet address.')
   }
@@ -65,7 +74,7 @@ export const buildOrderAddressFromStripeExpressCheckoutDetails = (
     address1: addressDetails.address.line1.trim(),
     address2: String(addressDetails.address.line2 || '').trim(),
     city: addressDetails.address.city.trim(),
-    state: normalizeStripeExpressCheckoutStateProvince(countryCode, addressDetails.address.state),
+    state,
     postal_code: String(addressDetails.address.postal_code || '').trim(),
     country: countryCode,
     phone,

@@ -87,7 +87,12 @@ func UniqueAdministrativeTaxLocalityForPostalCode(country, region, postal string
 	if localities == nil {
 		return "", nil
 	}
-	return localities.uniqueTaxLocalityByPostalCode[normalizePostalCodeForLocalityLookup(postal)], nil
+	for _, equivalent := range EquivalentCheckoutPostalCodeFormats(country, postal) {
+		if locality, found := localities.uniqueTaxLocalityByPostalCode[normalizePostalCodeForLocalityLookup(equivalent)]; found {
+			return locality, nil
+		}
+	}
+	return "", nil
 }
 
 func CheckoutCitySuggestions(country, region, search string) ([]string, error) {

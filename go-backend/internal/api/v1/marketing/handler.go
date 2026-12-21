@@ -35,37 +35,6 @@ func (h *Handler) ListCoupons(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": coupons})
 }
 
-func (h *Handler) ValidateCoupon(c *gin.Context) {
-	userID, exists := c.Get("user_id")
-	if !exists {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "unauthorized"})
-		return
-	}
-
-	var req struct {
-		Code        string `json:"code" binding:"required"`
-		AmountMinor int64  `json:"amount_minor" binding:"required,gt=0"`
-	}
-	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-		return
-	}
-
-	customerEmail, _ := c.Get("email")
-	email, _ := customerEmail.(string)
-	coupon, discountMinor, err := h.marketingService.ValidateCoupon(req.Code, userID.(uint), req.AmountMinor, email)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-		return
-	}
-
-	c.JSON(http.StatusOK, gin.H{
-		"valid":          true,
-		"coupon":         coupon,
-		"discount_minor": discountMinor,
-	})
-}
-
 func (h *Handler) GetPoints(c *gin.Context) {
 	userID, exists := c.Get("user_id")
 	if !exists {

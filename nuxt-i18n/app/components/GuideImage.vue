@@ -27,9 +27,9 @@
     </figcaption>
   </figure>
 
-  <Teleport to="body" v-if="props.zoomOnClick && isOpen">
+  <Teleport :to="lightboxHost || 'body'" v-if="props.zoomOnClick && isOpen">
     <div class="guide-image__overlay" data-mobile-page-scroll-lock="true" @click.self="close">
-      <button type="button" class="tz-global-close-btn guide-image__close" @click="close">
+      <button type="button" class="tz-global-close-btn guide-image__close" :aria-label="t('common.close')" @click="close">
         <Icon name="lucide:x" aria-hidden="true" />
       </button>
       <StorefrontImage
@@ -43,7 +43,8 @@
   </Teleport>
 </template>
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, inject, onMounted, ref, type Ref } from 'vue'
+import { useI18n } from '#imports'
 import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 
 defineOptions({
@@ -58,6 +59,7 @@ interface Props {
   aspectRatio?: string
 }
 
+const { t } = useI18n()
 const props = withDefaults(defineProps<Props>(), {
   zoomOnClick: false,
 })
@@ -77,6 +79,7 @@ onMounted(() => {
 
 const isOpen = ref(false)
 
+const lightboxHost = inject<Ref<HTMLElement | null> | null>('guideImageLightboxHost', null)
 const handleClick = () => {
   if (!props.zoomOnClick) return
   isOpen.value = true

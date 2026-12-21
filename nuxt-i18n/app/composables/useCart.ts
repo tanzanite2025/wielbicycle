@@ -23,6 +23,7 @@ const preferredCheckoutPaymentMethod = ref('')
 const isLoadingCart = ref(false)
 const cartShippingQuote = ref<ShippingQuoteResult | null>(null)
 const isRefreshingCartShippingQuote = ref(false)
+const pendingCartWrites = ref(0)
 let cartShippingQuoteRevision = 0
 let cartShippingQuoteRefreshTimer: ReturnType<typeof setTimeout> | null = null
 let cartShippingQuoteExpiryTimer: ReturnType<typeof setTimeout> | null = null
@@ -287,6 +288,7 @@ export const useCart = () => {
     selectedOptions: CartSelectedOption[] = [],
     configurationHash = '',
   ) => {
+    pendingCartWrites.value++
     try {
       if (action === 'add') {
         await auth.request('/cart/add', {
@@ -310,6 +312,8 @@ export const useCart = () => {
     } catch (e) {
       console.error('Cart sync failed', e)
       await loadCartFromBackend()
+    } finally {
+      pendingCartWrites.value--
     }
   }
 
@@ -353,6 +357,8 @@ export const useCart = () => {
     const firstCurrency = cartItems.value.map(item => normalizeCurrencyCode(item.currency)).find(Boolean)
     return firstCurrency || baseCurrency.value || 'USD'
   })
+  const couponOrderCurrency = computed(() => displayCurrency.value || cartCurrency.value)
+  const cartCouponInputsLoading = computed(() => pendingCartWrites.value > 0 || isLoadingCart.value)
   const shipping = computed(() => Number(
     cartShippingQuote.value?.selected_plan?.shipping_fee_minor
       ?? cartShippingQuote.value?.shipping_fee_minor
@@ -398,6 +404,17 @@ export const useCart = () => {
   if (import.meta.client && !cartShippingQuoteWatchScope) {
     cartShippingQuoteWatchScope = effectScope(true)
     cartShippingQuoteWatchScope.run(() => {
+      watch(() => auth.user.value?.id, calculation.removeCoupon)
+      watch([
+        () => JSON.stringify(cartItems.value.map(item => [item.id, item.quantity, item.price_minor, item.currency, item.configuration_hash, item.selected_options])),
+        couponOrderCurrency, cartCouponInputsLoading,
+      ], () => {
+        if (!cartItems.value.length) return calculation.removeCoupon()
+        calculation.invalidateCouponPreview()
+        if (!cartCouponInputsLoading.value && calculation.selectedCouponCode.value) {
+          void calculation.applyCoupon(calculation.selectedCouponCode.value, couponOrderCurrency.value)
+        }
+      })
       watch(
         [cartItems, countryCode, displayCurrency, cartCurrency],
         scheduleShippingQuoteRefresh,
@@ -628,6 +645,8 @@ export const useCart = () => {
     subtotal,
     shipping,
     cartCurrency,
+    couponOrderCurrency,
+    cartCouponInputsLoading,
     cartShippingQuote,
     isRefreshingCartShippingQuote,
     refreshShippingQuote,

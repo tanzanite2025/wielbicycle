@@ -17,14 +17,14 @@
     "assembly": {
       "label": "Hjulbyggnad och kvalitetskontroller",
       "authorByline": "Av {author}",
-      "description": "Följ varje hjulbyggande steg från snörning och spänning till trimning, avspänning och slutinspektion. Se hur ekerspänning, utlopp och tallrik kontrolleras.",
-      "searchTitle": "Hjulbyggnad, ekerspänning och kvalitetskontroller",
+      "description": "Se den gemensamma tävlingsstandarden för färdiga hjulset från vårt varumärke och läs om byggprocessen samt slutkontrollen av spänning, kast och centrering.",
+      "searchTitle": "Leveransstandard för märkeshjul och kvalitetskontroll",
       "searchImageAlt": "Kontrollera ekerspänningen under hjulbyggande och justering",
       "breadcrumbHome": "Hem",
       "structuredDataAssemblyName": "Monteringsanvisningar för hjulset",
       "structuredDataAssemblyDescription": "Täcker komponentförberedelse, ekersnörning och montering av nippel, progressiv spänning, trimning, avspänningsavlastning och slutinspektion av utlopp och hjulskål.",
-      "structuredDataTensionName": "Hjulekrarnas spänning standard",
-      "structuredDataTensionDescription": "Förklarar spänningsreferensintervall på drivsidan efter förarens vikt och användning, den typiska skillnaden mellan sidorna och hur verkstaden kontrollerar spänningsgränser och stabilitet."
+      "structuredDataTensionName": "Ekerspänningsguide för specialbyggda hjul",
+      "structuredDataTensionDescription": "Spänningen är själen i ett hjul. Vi skräddarsyr spänning utifrånRyttare Vikt,Användande, ochFälgmaterialför att balansera styvhet, hållbarhet och komfort."
     }
   }
 }

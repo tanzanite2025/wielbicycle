@@ -146,7 +146,7 @@ func (s *ShippingService) buildCustomerShippingTemplateQuoteLeg(
 		return ShippingQuoteLeg{}, false, err
 	}
 
-	remoteSurcharge, err := customerTemplateRemoteSurchargeMoney(billingTemplate, postalCode)
+	remoteSurcharge, err := customerTemplateRemoteSurchargeMoney(billingTemplate, country, postalCode)
 	if err != nil {
 		return ShippingQuoteLeg{}, false, err
 	}

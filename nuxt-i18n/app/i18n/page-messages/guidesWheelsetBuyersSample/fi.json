@@ -1,16 +1,31 @@
 {
   "serviceArea": {
     "title": "Palvelualue: vain Manner-Kiina (pois lukien Hongkong, Macao ja Taiwan)",
+    "mobileTitle": "Katso palvelualue",
     "body": "Ammattimainen pyöränrakennus on tällä hetkellä saatavilla vain Manner-Kiinassa sijaitseville osoitteille. Komponentit tulee lähettää Manner-Kiinan osoitteesta vahvistettuun korjaamoosoitteeseen, ja valmiit pyörät voidaan palauttaa vain Manner-Kiinan osoitteeseen. Ulkomailla, Hongkongissa, Macaossa, Taiwanissa ja muita rajat ylittäviä lähetyksiä ei tueta. Vahvista osoite, hyväksytyt osat ja toimituskulut chatissa ennen kuin lähetät mitään."
   },
   "professional": {
-    "title": "Ammattimainen pyöränrakennuspalvelu",
-    "body": "Tarjoamme ammattimaista pyöränrakennusta asiakkaille, jotka tarvitsevat yhteensopivia napoja, vanteita ja pinnoja, jotka on valmistettu korjaamolla. Teknikkomme tarkistavat saapuvat osat ja suorittavat sitten kokoonpanon, asennuksen ja perustarkastuksen.",
-    "feeTitle": "Kokoonpanomaksu",
-    "feeBody": "USD 30 per sarja vakiopyörän rakentamiseen; palautuslähetys, varaosat, erikoistyöt ja epätyypilliset korjaukset eivät sisälly hintaan. Vahvistettu tarjous on lopullinen.",
+    "title": "Kiekkojen kasaus asiakkaan omista osista",
+    "body": "Voit lähettää omat vanteesi, napasi, pinnasi ja muut osat. Työpaja tarkistaa yhteensopivuuden ennen kasausta. Jos tarvitset lisäosia, voit valita SAPIMin, DT Swissin ja PILLARin koko pinnavalikoimasta, DT Swissin, Chris Kingin ja Carbon Ti:n navoista sekä oman merkkimme vanteista.",
+    "feeTitle": "Tilauskiekkojen tarkastusrajat",
+    "feeBody": "Asiakas maksaa rahdin molempiin suuntiin. Lisäosista, erikoistöistä ja ylimääräisistä korjaustöistä annetaan erillinen tarjous.",
     "bestForTitle": "Paras",
     "bestForBody": "Asiakkaille, jotka voivat toimittaa täydelliset tekniset tiedot ja pakkausluettelon ja lähettää samalla yhteensopivia napoja, vanteita, pinnoja ja niihin liittyviä osia ammattimaiseen rakentamiseen.",
-    "button": "Pyydä tarjous pyörän rakentamisesta chatin kautta."
+    "button": "Pyydä tarjous pyörän rakentamisesta chatin kautta.",
+    "comparison": {
+      "service": "Palvelu",
+      "professionalGrade": "Ammattilaistaso",
+      "raceGrade": "Kilpataso",
+      "labor": "Etukiekon ja takakiekon yhteinen kasaushinta",
+      "sameSideTensionDifference": "Saman puolen pinnojen suurin kireysero",
+      "stressRelief": "Jännitysten poisto",
+      "threeCycles": "3 kierrosta",
+      "untilStable": "Käsittely ja mittaus toistetaan, kunnes pinnojen kireys ja vanteen heitto eivät enää muutu",
+      "centerOffset": "Vanteen poikkeama navan keskilinjasta",
+      "sharedChecks": "Käytetään kierrelukitetta. Ennen toimitusta mitataan sivuttais- ja säteisheitto, joiden kummankin on oltava enintään {limit} mm.",
+      "workshopReference": "Nämä ovat korjaamon yleisohjeita. Tilauskiekkojen kireysero, jännitysten poisto ja keskitys tarkistetaan valitun palvelutason mukaan."
+    },
+    "finishedWheelsetStandard": "Kaikki merkkimme valmiit kiekkoparit kasataan ja tarkastetaan kilpatason vaatimusten mukaisesti. Alla olevat kaksi palvelutasoa koskevat vain asiakkaan toimittamista osista kasattavia kiekkoja. Hinnat kattavat etu- ja takakiekon kasaustyön."
   },
   "process": {
     "title": "Huoltoprosessi",
@@ -23,8 +38,9 @@
       "body": "Tarkistamme mallin, määrän, kunnon ja vauriot. Jos jotain puuttuu tai yhteensopimatonta, otamme sinuun yhteyttä ennen rakentamisen aloittamista."
     },
     "assembly": {
-      "title": "Kokoaminen ja testaus",
-      "body": "Kokoamme ja rihtaamme kiekot vahvistetun pinnan pituuden ja pinnauksen mukaan. Sen jälkeen tarkistamme pinnojen kireyden ja perusasiat turvallisuuden kannalta. Erityistoiveet on vahvistettava etukäteen."
+      "title": "Kiekon kasaus ja tarkastus ennen toimitusta",
+      "body": "Käytämme sovittua pinnapituutta ja puolaustapaa. Vertaamme saman puolen pinnojen kireyttä mittarilla ja tarkistamme sivu- ja pystyheiton sekä vanteen keskityksen napaan nähden. Sovi erityistoiveista ennen kasausta. Tarkistamme myös, että jännityksenpoisto on tehty loppuun, lähetämme sinulle videon tai muun päivityksen ja toimitamme vasta hyväksyntäsi jälkeen.",
+      "viewAssemblySteps": "Katso kiekon kokoamis- ja tarkastusvaiheet"
     },
     "delivery": {
       "title": "Toimitus",
@@ -47,18 +63,23 @@
   },
   "ownBuild": {
     "title": "Omien pyörien rakentaminen?",
-    "body": "Jos haluat mieluummin koota itsesi käyttämällä näitä osia, tuemme sinua. Tutustu alla oleviin teknisiin oppaihimme ja mukautusvaihtoehtoihimme.",
-    "holeButton": "Avovanteen reikäkuviovaihtoehdot"
+    "body": "Kun valitset vannetta, vertaa {holePatterns}. Kun olet valinnut osat, tarkista kiekollesi sopivat {tensionRanges}.",
+    "holePatterns": "vanteiden reikäkuvioita",
+    "tensionRanges": "pinnojen kireysalueet"
   },
   "customBuilds": {
+    "title": "Kiekkosetin mukautusvaihtoehdot",
+    "pairedWheelset": {
+      "title": "Kokonaisen kiekkosarjan räätälöinti"
+    },
     "mullet": {
-      "title": "Mullet-kiekkosarja (erikokoiset kiekot)",
+      "title": "Kiekkosarja eri rengashalkaisijoilla",
       "body": "Käytännöllinen kokoonpano nykyaikaisille MTB-rakenteille: edessä 29 tuumaa + takana 27.5 tuumaa tai edessä 27.5 tuumaa + takana 26 tuumaa. Käytä tätä, kun esteiden ylitys, pito ja takaosan ketteryys ovat tärkeämpiä kuin saman halkaisijan pyörät.",
       "frontTitle": "Etupyörä",
       "frontBody": "priorisoi kaatumiskyvyn, ohjauspitoa ja vakautta suuressa nopeudessa.",
       "rearTitle": "Takapyörä",
       "rearBody": "Parantaa kiihtyvyyttä, pyörän käsittelyä ja takarungon välystä.",
-      "button": "QUICKBUY erikokoiselle kiekkosarjalle"
+      "button": "QUICKBUY eri rengashalkaisijoiden kiekkosarjalle"
     },
     "singleWheel": {
       "title": "yhden pyörän räätälöinti",
@@ -68,38 +89,17 @@
       "button": "Keskustele yhdestä pyörästä"
     },
     "mixedRim": {
-      "title": "Sekavanneprofiilit",
-      "body": "Esimerkkejä ajotapauksista, joissa yhdistetyt vanneprofiilit eri etu- ja takaominaisuuksilla tarjoavat taktisen edun. Tämä lähestymistapa tasapainottaa aerodynamiikkaa, käsiteltävyyttä ja kestävyyttä.",
-      "builderButton": "Avaa nopea räätälöity pyöräsarjojen rakentaja",
-      "expertButton": "Ota yhteyttä pyöräparin asiantuntijaan",
-      "differentModels": {
-        "title": "Eri mallit",
-        "body": "Täysin erilaisten vannemallien käyttäminen, kuten kevyiden ja raskaiden tarpeiden tasapainossa."
+      "title": "Etu- ja takakiekon erilaiset vanneominaisuudet",
+      "body": "Etu- ja takakiekkoon voi valita eri vanneprofiilin korkeuden tai ulkoleveyden.",
+      "builderButton": "Avaa QUICKBUY",
+      "expertButton": "Kysy neuvoa kiekkosetin asiantuntijalta",
+      "mixedDepth": {
+        "title": "Eri vanneprofiilin korkeudet",
+        "body": "Esimerkiksi edessä 45 mm ja takana 50 mm korkea vanneprofiili käyttötarpeen mukaan."
       },
-      "differentHeights": {
-        "title": "Eri korkeudet",
-        "body": "Esimerkiksi 50 mm etuosa käsittelyä varten sekä 60 mm takaosa aerodynamiikkaa ja jäykkyyttä varten. Tämä on yleinen sekoitettu asetus sivutuulen vakaudelle ja nopeudelle."
-      },
-      "cheatsheet": "Konfigurointilehti",
-      "climbing": {
-        "title": "Kiipeily",
-        "sizes": "Etu: 30-40 mm. Taka: 40-50mm.",
-        "body": "Etu käsittelee ja paino, taka jäykkyys."
-      },
-      "aero": {
-        "title": "Aerodynamiikka",
-        "sizes": "Etu: 50-60 mm. Taka: 60-80mm.",
-        "body": "Edessä tasapainottaa sivutuulea, takana maksimoi nopeuden."
-      },
-      "training": {
-        "title": "Koulutus / Kestävyys",
-        "sizes": "Etuosa: keskiseos/hiili. Takaosa: korkea/leveä profiili.",
-        "body": "Taka kestää kuorman, etu säilyttää mukavuuden."
-      },
-      "versatile": {
-        "title": "Sekoitettu / monipuolinen",
-        "sizes": "Etu: 40-50 mm. Taka: 55-65mm.",
-        "body": "Tasapainoinen valinta kilpailuun ja harjoitteluun."
+      "mixedExternalWidth": {
+        "title": "Eri ulkoleveydet",
+        "body": "Esimerkiksi molemmissa vanteissa on 50 mm profiili, edessä 28 mm ja takana 35 mm ulkoleveys."
       }
     }
   }

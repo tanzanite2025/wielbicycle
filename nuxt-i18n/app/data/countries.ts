@@ -168,7 +168,7 @@ export const ZIP_FORMAT_HINTS: Record<string, ZipFormatHint> = {
   VN: { placeholder: '100000', pattern: '^\\d{6}$', hint: '6 digits (e.g., 100000)' },
   PH: { placeholder: '1000', pattern: '^\\d{4}$', hint: '4 digits (e.g., 1000)' },
   ID: { placeholder: '10110', pattern: '^\\d{5}$', hint: '5 digits (e.g., 10110)' },
-  TW: { placeholder: '100', pattern: '^\\d{3,5}$', hint: '3-5 digits (e.g., 100)' },
+  TW: { placeholder: '100', pattern: '^\\d{3,6}$', hint: 'e.g., 100 or 521001' },
   HK: { placeholder: '', pattern: '', hint: 'No postal code required' },
   AE: { placeholder: '', pattern: '', hint: 'No postal code required' },
   QA: { placeholder: '', pattern: '', hint: 'No postal code required' },

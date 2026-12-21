@@ -749,7 +749,7 @@
       "copyFailed": "Automatisch kopiëren mislukt. Selecteer de link hierboven en kopieer deze handmatig.",
       "dismiss": "Browsermelding sluiten"
     },
-    "close": "Close",
+    "close": "Sluiten",
     "share": "Delen",
     "previous": "Previous",
     "next": "Next",
@@ -758,7 +758,7 @@
     "viewAll": "View all",
     "explore": "Explore",
     "currentPage": "Current page",
-    "retry": "Retry",
+    "retry": "Opnieuw proberen",
     "yes": "Yes",
     "no": "No",
     "decrease": "Decrease",

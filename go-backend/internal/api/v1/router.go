@@ -518,7 +518,7 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			authMarketing.Use(middleware.AuthMiddleware(authService))
 			{
 				// 优惠券
-				authMarketing.POST("/coupons/validate", middleware.RateLimitByUser(3), marketingHandler.ValidateCoupon)
+				authMarketing.POST("/coupons/validate", middleware.RateLimitByUser(3), checkoutHandler.ValidateCouponForCurrentCart)
 
 				// 积分和会员
 				authMarketing.GET("/loyalty/points", marketingHandler.GetPoints)

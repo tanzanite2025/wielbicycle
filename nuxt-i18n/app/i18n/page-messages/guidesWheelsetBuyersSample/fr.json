@@ -1,16 +1,31 @@
 {
   "serviceArea": {
     "title": "Zone de service : Chine continentale uniquement (à l'exclusion de Hong Kong, Macao et Taiwan)",
+    "mobileTitle": "Voir la zone desservie",
     "body": "La construction professionnelle de roues est actuellement disponible uniquement pour les adresses en Chine continentale. Les composants doivent être envoyés depuis une adresse de Chine continentale à l'adresse confirmée de l'atelier, et les roues finies ne peuvent être retournées qu'à une adresse de Chine continentale. Les expéditions à l'étranger, à Hong Kong, à Macao, à Taiwan et autres expéditions transfrontalières ne sont pas prises en charge. Confirmez l'adresse, les pièces acceptées et les frais d'expédition dans le chat avant d'envoyer quoi que ce soit."
   },
   "professional": {
-    "title": "Service professionnel de construction de roues",
-    "body": "Nous fournissons une construction de roues professionnelle aux clients qui ont besoin de moyeux, jantes et rayons compatibles construits en atelier. Nos techniciens vérifient les pièces entrantes, puis effectuent la construction, le réglage et l'inspection de base.",
-    "feeTitle": "Frais de montage",
-    "feeBody": "USD 30 par jeu pour la construction de roues standard ; les frais de retour, les pièces de rechange, les travaux spéciaux et les retouches non standard ne sont pas inclus. Le devis confirmé est définitif.",
+    "title": "Montage de roues avec vos composants",
+    "body": "Vous pouvez envoyer vos propres jantes, moyeux, rayons et autres composants. L’atelier vérifiera leur compatibilité avant le montage. Pour compléter votre commande, choisissez parmi toute la gamme de rayons SAPIM, DT Swiss et PILLAR, les moyeux DT Swiss, Chris King et Carbon Ti, ainsi que les jantes de notre marque.",
+    "feeTitle": "Tolérances du montage avec vos composants",
+    "feeBody": "Les frais de port aller-retour sont à votre charge. Les pièces supplémentaires, travaux spéciaux et reprises supplémentaires font l’objet d’un devis séparé.",
     "bestForTitle": "Idéal pour les clients",
     "bestForBody": "qui peuvent fournir des spécifications complètes et une liste de colisage tout en envoyant des moyeux, jantes, rayons et pièces connexes compatibles pour une construction professionnelle.",
-    "button": "Obtenez un devis de construction de roues via Chat"
+    "button": "Obtenez un devis de construction de roues via Chat",
+    "comparison": {
+      "service": "Prestation",
+      "professionalGrade": "Professionnel",
+      "raceGrade": "Compétition",
+      "labor": "Main-d’œuvre pour la paire avant et arrière",
+      "sameSideTensionDifference": "Écart maximal de tension entre rayons du même côté",
+      "stressRelief": "Détente des contraintes",
+      "threeCycles": "3 cycles",
+      "untilStable": "Répétition et contrôle jusqu’à stabilisation de la tension, du voile et du saut",
+      "centerOffset": "Décalage de la jante par rapport au centre du moyeu",
+      "sharedChecks": "Un frein-filet est appliqué. Avant la livraison, les voiles latéral et radial sont mesurés et doivent chacun rester dans la limite de {limit} mm.",
+      "workshopReference": "Ces indications décrivent la pratique générale de l’atelier. Pour un montage sur mesure, l’écart de tension, la détente des contraintes et le centrage sont contrôlés selon la formule choisie."
+    },
+    "finishedWheelsetStandard": "Toutes les roues complètes de notre marque sont montées et contrôlées selon le standard Compétition. Les deux formules ci-dessous concernent uniquement le montage avec les composants que vous nous confiez. Les tarifs couvrent la main-d’œuvre pour la paire avant et arrière."
   },
   "process": {
     "title": "Processus de service",
@@ -23,8 +38,9 @@
       "body": "Nous vérifions le modèle, la quantité, l'état et les dommages. Si quelque chose manque ou est incompatible, nous vous contactons avant de commencer la construction."
     },
     "assembly": {
-      "title": "Assemblage et tests",
-      "body": "Nous construisons et réalisons les roues selon la longueur de rayon et le modèle de laçage confirmés, puis effectuons la tension des rayons et des contrôles de sécurité de base. Les demandes spéciales doivent être confirmées à l'avance."
+      "title": "Montage et contrôles avant livraison",
+      "body": "Nous respectons la longueur de rayon et le rayonnage convenus, puis comparons au tensiomètre les tensions des rayons d’un même côté. Nous contrôlons le voile, le saut et le centrage de la jante par rapport au moyeu. Toute demande particulière est à confirmer avant le montage. Nous vérifions aussi que la détente des contraintes est terminée, vous envoyons une vidéo ou un autre compte rendu et expédions après votre accord.",
+      "viewAssemblySteps": "Voir les étapes de montage et de contrôle de la roue"
     },
     "delivery": {
       "title": "Livraison",
@@ -47,18 +63,23 @@
   },
   "ownBuild": {
     "title": "Construire vos propres roues ?",
-    "body": "Si vous préférez assembler vous-même à l'aide de ces pièces, nous vous accompagnons. Accédez à nos guides techniques et options de personnalisation ci-dessous.",
-    "holeButton": "Options de motif de trou de jante ouverte"
+    "body": "Pour choisir une jante, comparez les {holePatterns}. Une fois les composants choisis, consultez les {tensionRanges} adaptées à votre roue.",
+    "holePatterns": "options de perçage",
+    "tensionRanges": "plages de tension des rayons"
   },
   "customBuilds": {
+    "title": "Options de personnalisation des roues",
+    "pairedWheelset": {
+      "title": "Personnalisation d’une paire de roues"
+    },
     "mullet": {
-      "title": "Paire de roues Mullet (diamètres mixtes)",
+      "title": "Paire de roues de diamètres différents",
       "body": "Une configuration pratique pour les constructions VTT modernes : 29 pouces à l’avant + 27.5 pouces à l’arrière ou 27.5 pouces à l’avant + 26 pouces à l’arrière. Utilisez-la lorsque la capacité à franchir les obstacles, l’adhérence et l’agilité de l’arrière comptent plus qu’un diamètre de roue identique.",
       "frontTitle": "Roue avant",
       "frontBody": "Donne la priorité à la capacité de retournement, à l'adhérence de la direction et à la stabilité à grande vitesse.",
       "rearTitle": "Roue arrière",
       "rearBody": "Améliore l'accélération, la maniabilité du vélo et le dégagement du cadre arrière.",
-      "button": "QUICKBUY pour une paire de roues Mullet"
+      "button": "QUICKBUY pour une paire de roues de diamètres différents"
     },
     "singleWheel": {
       "title": "Personnalisation d'une seule roue",
@@ -68,38 +89,17 @@
       "button": "Discutez d'une roue"
     },
     "mixedRim": {
-      "title": "Profils de jantes mixtes",
-      "body": "Exemples de scénarios de conduite dans lesquels des profils de jantes mixtes, avec des spécifications avant et arrière différentes, offrent un avantage tactique. Cette approche équilibre l'aérodynamisme, la maniabilité et la durabilité.",
-      "builderButton": "Ouvrir rapidement le constructeur de paires de roues personnalisées",
-      "expertButton": "Consulter un expert en paires de roues",
-      "differentModels": {
-        "title": "Différents modèles",
-        "body": "L'utilisation de modèles de jantes complètement différents, tels qu'un avant léger et un arrière robuste, est courant dans les constructions personnalisées pour équilibrer les besoins de performances spécifiques."
+      "title": "Caractéristiques de jante différentes à l’avant et à l’arrière",
+      "body": "Les jantes avant et arrière peuvent avoir des hauteurs de profil ou des largeurs extérieures différentes.",
+      "builderButton": "Ouvrir QUICKBUY",
+      "expertButton": "Consulter un spécialiste des roues",
+      "mixedDepth": {
+        "title": "Hauteurs de profil différentes",
+        "body": "Par exemple, un profil de 45 mm à l’avant et de 50 mm à l’arrière, selon les besoins de chaque roue."
       },
-      "differentHeights": {
-        "title": "Différentes hauteurs",
-        "body": "Par exemple, un avant de 50 mm pour la maniabilité plus un arrière de 60 mm pour l'aérodynamisme et la rigidité. Il s’agit d’une configuration mixte courante pour la stabilité et la vitesse par vent traversier."
-      },
-      "cheatsheet": "Configuration Cheatsheet",
-      "climbing": {
-        "title": "Escalade",
-        "sizes": "Avant : 30-40 mm. Arrière : 40-50 mm.",
-        "body": "Avant pour la maniabilité et le poids, arrière pour la rigidité."
-      },
-      "aero": {
-        "title": "Aérodynamique",
-        "sizes": "Avant : 50-60 mm. Arrière : 60-80 mm.",
-        "body": "L'avant équilibre les vents latéraux, l'arrière maximise la vitesse."
-      },
-      "training": {
-        "title": "Entraînement / Durabilité",
-        "sizes": "Avant : alliage intermédiaire/carbone. Arrière : profil haut/large.",
-        "body": "L'arrière supporte la charge, l'avant préserve le confort."
-      },
-      "versatile": {
-        "title": "Mixte / Polyvalent",
-        "sizes": "Avant : 40-50 mm. Arrière : 55-65 mm.",
-        "body": "Un choix équilibré pour la course et l'entraînement."
+      "mixedExternalWidth": {
+        "title": "Largeurs extérieures différentes",
+        "body": "Par exemple, un profil de 50 mm sur les deux roues, avec 28 mm de largeur extérieure à l’avant et 35 mm à l’arrière."
       }
     }
   }

@@ -8,7 +8,7 @@
     "copyFailed": "Automaattinen kopiointi ei onnistunut. Valitse yllä oleva linkki ja kopioi se käsin.",
     "dismiss": "Sulje selainilmoitus"
   },
-  "close": "Close",
+  "close": "Sulje",
   "share": "Jaa",
   "previous": "Previous",
   "next": "Next",
@@ -17,7 +17,7 @@
   "viewAll": "View all",
   "explore": "Explore",
   "currentPage": "Current page",
-  "retry": "Retry",
+  "retry": "Yritä uudelleen",
   "yes": "Yes",
   "no": "No",
   "decrease": "Decrease",

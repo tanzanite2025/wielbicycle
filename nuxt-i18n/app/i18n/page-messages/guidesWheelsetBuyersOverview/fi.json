@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Avaa rengasjärjestelmän ohjaimen uuteen välilehteen putki-, sisärenkaattomille, koukkuttomille ja putkimaisille ohjauksille.",
     "freehubGuideNewTab": "Avaa Valitse freehub -välilehden uudella välilehdellä saadaksesi ohjeita freehub-yhteensopivuuden suhteen.",
     "safetyInstructionsTab": "Vaihtaa Turvaohjeet-välilehdelle pyöräkertojen asennusta ja ajoa edeltäviä turvallisuustarkastuksia varten.",
-    "mulletQuickBuyEntry": "Avaa QUICKBUY-merkinnän ponnahdusikkunan Mullet-pyöräsarjat-osiosta erikokoisille pyöräsarjoille.",
-    "singleWheelChat": "Avaa chat-widgetin yksittäistä etu- tai takapyörän vaihtoa tai mukauttamista varten.",
+    "customBuildsExpertChat": "Avaa chatin, jossa voit kysyä asiantuntijalta kiekkosetin vaihtoehdoista ja mukautuksesta.",
     "sampleAssemblyTab": "Vaihtaa Wheel building & custom builds -välilehdelle kelttipyöräkerroille, yhden pyörän mukauttamiseen ja sekoitettuihin vanneprofiileihin."
   }
 }

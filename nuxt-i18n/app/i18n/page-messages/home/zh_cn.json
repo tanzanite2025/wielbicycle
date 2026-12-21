@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5 年质保",
+      "description": "符合条件的轮组和轮圈，自购买日起享 5 年质保。"
+    },
+    "crashReplacement": {
+      "title": "3 年撞车替换",
+      "description": "符合条件的原购买者可在购入后 3 年内申请九折替换。"
+    },
+    "claimResponse": {
+      "title": "24 小时内联系",
+      "description": "提交意外损坏申请后，售后团队将在 24 小时内联系你核实详情。"
+    }
+  },
   "meta": {
     "title": "匠心制造｜碳纤维轮圈与轮组",
     "description": "内部碳纤维铺层和质量控制——专为速度、刚度和可靠性而设计。"

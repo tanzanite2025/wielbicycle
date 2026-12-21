@@ -73,6 +73,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     openCheckout,
     cartItems,
     cartCurrency,
+    calculation,
     clearCart,
     reloadCartFromBackend,
   } = useCart()
@@ -88,7 +89,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     reviewWalletShippingAddress, clearReviewedWalletQuote, reviewedWalletQuote, reviewedWalletLineItems, stripeExpressCheckoutError,
     loadStripeExpressCheckoutPublishableKey,
     createStripeExpressCheckoutOrderAndPaymentSession,
-  } = useStripeExpressCheckoutOrder()
+  } = useStripeExpressCheckoutOrder(calculation.selectedCouponCode)
 
   const maxProductQuantity = 99
   const selectedQuantity = ref(1)

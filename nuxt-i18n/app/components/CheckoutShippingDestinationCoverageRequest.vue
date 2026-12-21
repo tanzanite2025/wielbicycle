@@ -1,10 +1,10 @@
 <template>
-  <details class="sm:col-span-2" @toggle="prefillDestinationRequest">
+  <details class="sm:col-span-2">
     <summary class="cursor-pointer underline">{{ t('checkout.destination.request') }}</summary>
     <form class="mt-3 grid gap-3 sm:grid-cols-2" @submit.prevent="submitDestinationCoverageRequest">
       <p class="sm:col-span-2">{{ t('checkout.destination.description') }}</p>
       <label>{{ t('checkout.stepper.shipping.countryRegion') }}
-        <select v-model="destination.country" required class="checkout-input">
+        <select v-model="destination.country" required class="checkout-input" @change="clearRequestLocalityAfterCountryChange">
           <option disabled value="">{{ t('checkout.stepper.shipping.selectCountry') }}</option>
           <option v-for="country in countries" :key="country.code" :value="country.code">{{ country.label }}</option>
         </select>
@@ -33,6 +33,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import { useApiRequest } from '~/composables/useApiRequest'
 import { checkoutAddressCountryCodes } from '~/data/checkoutStateProvinceCatalog'
+import { createCheckoutRequestUuid } from '~/utils/idempotency'
 
 const props = defineProps<{ country: string; region: string; city: string; postalCode: string; email: string; cartKey: string }>()
 const { t, locale } = useI18n()
@@ -42,17 +43,24 @@ const countries = computed(() => {
   return checkoutAddressCountryCodes.map(code => ({ code, label: labels.of(code) || code }))
     .sort((a, b) => a.label.localeCompare(b.label))
 })
-const destination = reactive({ country: '', region: '', city: '', postal_code: '', reply_email: '' })
+const shippingLocality = computed(() => ({ country: props.country, region: props.region, city: props.city, postal_code: props.postalCode }))
+const destination = reactive({ ...shippingLocality.value, reply_email: props.email })
 const pending = ref(false)
 const submitted = ref(false)
 const failed = ref(false)
 let requestId = ''
-let initialized = false
-function prefillDestinationRequest(event: Event) {
-  if (initialized || !(event.currentTarget as HTMLDetailsElement).open) return
-  Object.assign(destination, { country: props.country, region: props.region, city: props.city, postal_code: props.postalCode, reply_email: props.email })
-  initialized = true
+function clearRequestLocalityAfterCountryChange() {
+  Object.assign(destination, { region: '', city: '', postal_code: '' })
 }
+watch(shippingLocality, (current, previous) => {
+  if (destination.country === previous.country && destination.region === previous.region &&
+      destination.city === previous.city && destination.postal_code === previous.postal_code) {
+    Object.assign(destination, current)
+  }
+})
+watch(() => props.email, (current, previous) => {
+  if (destination.reply_email === previous) destination.reply_email = current
+})
 watch([destination, () => props.cartKey], () => {
   requestId = ''
   submitted.value = false
@@ -60,11 +68,12 @@ watch([destination, () => props.cartKey], () => {
 }, { deep: true, flush: 'sync' })
 async function submitDestinationCoverageRequest() {
   if (pending.value || submitted.value) return
-  requestId ||= crypto.randomUUID()
-  const submittedId = requestId
+  let submittedId = requestId
   pending.value = true
   failed.value = false
   try {
+    requestId ||= createCheckoutRequestUuid()
+    submittedId = requestId
     await request('/checkout/shipping-destination-requests', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...destination, request_id: submittedId }),

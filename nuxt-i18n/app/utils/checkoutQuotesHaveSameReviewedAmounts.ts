@@ -7,6 +7,8 @@ export function checkoutQuotesHaveSameReviewedAmounts(
   if (!reviewed?.shipping_quote?.id || !reviewed.shipping_quote.selected_plan?.id) return false
   return reviewed.shipping_quote.id === confirmed.shipping_quote?.id
     && reviewed.shipping_quote.selected_plan.id === confirmed.shipping_quote.selected_plan?.id
+    && (reviewed.coupon_code || '') === (confirmed.coupon_code || '')
+    && String(reviewed.coupon_discount_minor) === String(confirmed.coupon_discount_minor)
     && reviewed.currency === confirmed.currency
     && reviewed.payment_currency === confirmed.payment_currency
     && String(reviewed.subtotal_minor) === String(confirmed.subtotal_minor)

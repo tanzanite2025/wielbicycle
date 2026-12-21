@@ -1,16 +1,31 @@
 {
   "serviceArea": {
     "title": "Servicegebiet: Nur Festlandchina (außer Hongkong, Macau und Taiwan)",
+    "mobileTitle": "Servicegebiet anzeigen",
     "body": "Professioneller Radbau ist derzeit nur für Adressen auf dem chinesischen Festland verfügbar. Komponenten müssen von einer Adresse auf dem chinesischen Festland an die bestätigte Werkstattadresse gesendet werden, und fertige Räder können nur an eine Adresse auf dem chinesischen Festland zurückgesandt werden. Übersee-, Hongkong-, Macao-, Taiwan- und andere grenzüberschreitende Sendungen werden nicht unterstützt. Bestätigen Sie die Adresse, die akzeptierten Teile und die Versandkosten im Chat, bevor Sie etwas senden."
   },
   "professional": {
-    "title": "Professioneller Radbau-Service",
-    "body": "Wir bieten professionellen Radbau für Kunden, die kompatible Naben, Felgen und Speichen benötigen, die in der Werkstatt hergestellt werden. Unsere Techniker prüfen die eingehenden Teile und schließen dann den Aufbau, das Ausrichten und die Grundinspektion ab.",
-    "feeTitle": "Montagegebühr",
-    "feeBody": "USD 30 pro Satz für den Standard-Laufradbau; Rückversand, Ersatzteile, Sonderarbeiten und nicht standardmäßige Nacharbeiten sind nicht inbegriffen. Das bestätigte Angebot ist endgültig.",
+    "title": "Individueller Laufradbau mit eingesandten Teilen",
+    "body": "Sie können Ihre eigenen Felgen, Naben, Speichen und weitere Teile einsenden. Die Werkstatt prüft die Kompatibilität und baut das Laufrad anschließend auf. Benötigen Sie zusätzliche Teile, stehen das gesamte Speichensortiment von SAPIM, DT Swiss und PILLAR, Naben von DT Swiss, Chris King und Carbon Ti sowie Felgen unserer eigenen Marke zur Auswahl.",
+    "feeTitle": "Toleranzen beim individuellen Laufradbau",
+    "feeBody": "Die Versandkosten für Hin- und Rückweg tragen Sie. Zusätzliche Teile, Sonderarbeiten und zusätzlicher Nacharbeitsaufwand werden gesondert angeboten.",
     "bestForTitle": "Am besten geeignet für",
     "bestForBody": "Kunden, die vollständige Spezifikationen und eine Packliste bereitstellen und gleichzeitig kompatible Naben, Felgen, Speichen und zugehörige Teile für einen professionellen Aufbau einsenden können.",
-    "button": "Angebot für den Radbau per Chat einholen"
+    "button": "Angebot für den Radbau per Chat einholen",
+    "comparison": {
+      "service": "Leistung",
+      "professionalGrade": "Profi",
+      "raceGrade": "Rennsport",
+      "labor": "Aufbaukosten für ein Vorder- und Hinterrad zusammen",
+      "sameSideTensionDifference": "Maximale Spannungsdifferenz zwischen Speichen derselben Seite",
+      "stressRelief": "Abdrücken",
+      "threeCycles": "3 Durchgänge",
+      "untilStable": "Wiederholt abdrücken und nachmessen, bis sich Spannung und Rundlauf nicht mehr ändern",
+      "centerOffset": "Abweichung der Felge von der Nabenmitte",
+      "sharedChecks": "Es wird Gewindesicherung verwendet. Vor der Lieferung werden Seiten- und Höhenschlag gemessen. Beide Werte müssen höchstens {limit} mm betragen.",
+      "workshopReference": "Dies sind allgemeine Werkstatthinweise. Bei individuellen Aufbauten richten sich Spannungsdifferenz, Abdrücken und Mittigkeit nach der gewählten Leistungsstufe."
+    },
+    "finishedWheelsetStandard": "Alle fertigen Laufradsätze unserer Marke werden nach dem Rennsportstandard aufgebaut und geprüft. Die beiden folgenden Stufen gelten ausschließlich für den Aufbau mit eingesandten Teilen. Die Preise sind Arbeitskosten für ein Vorder- und Hinterrad zusammen."
   },
   "process": {
     "title": "Serviceprozess",
@@ -23,8 +38,9 @@
       "body": "Wir prüfen Modell, Menge, Zustand und Beschädigung. Sollte etwas fehlen oder nicht kompatibel sein, kontaktieren wir Sie, bevor wir mit dem Build beginnen."
     },
     "assembly": {
-      "title": "Montage und Prüfung",
-      "body": "Wir bauen und richten die Räder auf die bestätigte Speichenlänge und das Speichenmuster aus und führen dann Speichenspannung und grundlegende Sicherheitsprüfungen durch. Sonderwünsche müssen vorab bestätigt werden."
+      "title": "Laufradbau und Prüfung vor der Auslieferung",
+      "body": "Wir verwenden die vereinbarte Speichenlänge und Einspeichart und vergleichen die Spannung auf jeder Seite mit einem Tensiometer. Wir prüfen Seiten- und Höhenschlag sowie die mittige Lage der Felge zur Nabe. Bitte klären Sie Sonderwünsche vor der Montage. Außerdem prüfen wir, ob der Spannungsabbau abgeschlossen ist, informieren Sie mit einem Video oder auf anderem Weg und versenden erst nach Ihrer Freigabe.",
+      "viewAssemblySteps": "Schritte zum Laufradbau und zur Prüfung ansehen"
     },
     "delivery": {
       "title": "Lieferung",
@@ -47,18 +63,23 @@
   },
   "ownBuild": {
     "title": "Eigene Räder bauen?",
-    "body": "Wenn Sie lieber selbst aus diesen Teilen zusammenbauen möchten, unterstützen wir Sie. Greifen Sie unten auf unsere technischen Leitfäden und Anpassungsoptionen zu.",
-    "holeButton": "Optionen für offene Felgenlochmuster"
+    "body": "Vergleichen Sie bei der Felgenwahl die {holePatterns}. Stehen die Bauteile fest, finden Sie hier die {tensionRanges} für Ihr Laufrad.",
+    "holePatterns": "Bohrungsoptionen der Felge",
+    "tensionRanges": "Spannungsbereiche der Speichen"
   },
   "customBuilds": {
+    "title": "Optionen für individuelle Laufräder",
+    "pairedWheelset": {
+      "title": "Komplettes Laufradset nach Maß"
+    },
     "mullet": {
-      "title": "Mullet-Laufradsatz (gemischte Laufradgrößen)",
+      "title": "Laufradsatz mit unterschiedlichen Raddurchmessern",
       "body": "Ein praktisches Setup für moderne MTB-Builds: 29 Zoll vorne + 27.5 Zoll hinten oder 27.5 Zoll vorne + 26 Zoll hinten. Verwenden Sie dies, wenn Überrollfähigkeit, Grip und Agilität am Heck wichtiger sind als ein passender Raddurchmesser.",
       "frontTitle": "Vorderrad",
       "frontBody": "Priorisiert Überschlagfähigkeit, Lenkhaftung und Stabilität bei hoher Geschwindigkeit.",
       "rearTitle": "Hinterrad",
       "rearBody": "Verbessert die Beschleunigung, das Fahrverhalten des Fahrrads und den Abstand zum Hinterrahmen.",
-      "button": "QUICKBUY für Mullet-Laufradsatz"
+      "button": "QUICKBUY für Laufräder mit unterschiedlichen Durchmessern"
     },
     "singleWheel": {
       "title": "Einzelrad-Anpassung",
@@ -68,38 +89,17 @@
       "button": "Chat über ein Rad"
     },
     "mixedRim": {
-      "title": "Gemischte Felgenprofile",
-      "body": "Beispielhafte Fahrszenarien, in denen gemischte Felgenprofile mit unterschiedlichen Spezifikationen vorne und hinten einen taktischen Vorteil bieten. Dieser Ansatz bringt Aerodynamik, Handling und Haltbarkeit in Einklang.",
-      "builderButton": "Öffnen Sie Quick Custom Wheelset Builder.",
-      "expertButton": "Wenden Sie sich an einen Radsatzexperten.",
-      "differentModels": {
-        "title": "Verschiedene Modelle",
-        "body": "Die Verwendung völlig unterschiedlicher Felgenmodelle, wie z. B. eine leichte Vorderrad- und eine Hochleistungs-Hinterradsatzkonstruktion, ist bei Sonderanfertigungen üblich, um bestimmte Leistungsanforderungen in Einklang zu bringen."
+      "title": "Unterschiedliche Felgenspezifikationen vorne und hinten",
+      "body": "Felgenhöhe oder Außenbreite können vorne und hinten unterschiedlich gewählt werden.",
+      "builderButton": "QUICKBUY öffnen",
+      "expertButton": "Radsatzexperten konsultieren",
+      "mixedDepth": {
+        "title": "Unterschiedliche Felgenhöhen",
+        "body": "Zum Beispiel 45 mm Felgenhöhe vorne und 50 mm hinten, passend zum jeweiligen Einsatzzweck."
       },
-      "differentHeights": {
-        "title": "Verschiedene Höhen",
-        "body": "Zum Beispiel eine 50-mm-Front für das Handling und eine 60-mm-Hinterachse für Aerodynamik und Steifigkeit. Dies ist ein übliches gemischtes Setup für Seitenwindstabilität und Geschwindigkeit."
-      },
-      "cheatsheet": "Konfigurations-Spickzettel",
-      "climbing": {
-        "title": "Klettern",
-        "sizes": "Vorderseite: 30–40 mm. Hinten: 40–50 mm.",
-        "body": "Vorne für Handling und Gewicht, hinten für Steifigkeit."
-      },
-      "aero": {
-        "title": "Aerodynamik",
-        "sizes": "Vorne: 50–60 mm. Hinten: 60–80 mm.",
-        "body": "Vorne gleicht Seitenwind aus, hinten maximiert die Geschwindigkeit."
-      },
-      "training": {
-        "title": "Training / Haltbarkeit",
-        "sizes": "Vorderseite: Mittellegierung/Carbon. Hinten: hohes/breites Profil.",
-        "body": "Hinten trägt die Last, vorne sorgt für Komfort."
-      },
-      "versatile": {
-        "title": "Gemischt / Vielseitig",
-        "sizes": "Vorne: 40–50 mm. Hinten: 55-65 mm.",
-        "body": "Eine ausgewogene Wahl für Rennen und Training."
+      "mixedExternalWidth": {
+        "title": "Unterschiedliche Außenbreiten",
+        "body": "Zum Beispiel 50 mm Felgenhöhe an beiden Rädern, mit 28 mm Außenbreite vorne und 35 mm hinten."
       }
     }
   }

@@ -17,14 +17,14 @@
     "assembly": {
       "label": "Construção de rodas e verificações de qualidade",
       "authorByline": "Por {author}",
-      "description": "Siga cada etapa de construção da roda, desde a amarração e tensionamento até a retificação, alívio de tensão e inspeção final. Veja como a tensão dos raios, o desvio e o prato são verificados.",
-      "searchTitle": "Construção de rodas, tensão dos raios e verificações de qualidade",
+      "description": "Consulte o padrão único de expedição de nível competitivo para rodas da nossa marca e as verificações finais de tensão, empeno e centragem.",
+      "searchTitle": "Padrão de expedição de rodas de marca e controlo de qualidade",
       "searchImageAlt": "Verificação da tensão dos raios durante a construção e retificação da roda",
       "breadcrumbHome": "Página inicial",
       "structuredDataAssemblyName": "Instruções de montagem do rodado",
       "structuredDataAssemblyDescription": "Abrange a preparação de componentes, amarração de raios e instalação de niple, tensionamento progressivo, retificação, alívio de tensão e inspeção final de excentricidade e prato de roda.",
-      "structuredDataTensionName": "Padrão de tensão do raio da roda",
-      "structuredDataTensionDescription": "Explica as faixas de referência de tensão do lado da transmissão por peso e uso do ciclista, a diferença típica entre os lados e como a oficina verifica os limites de tensão e a estabilidade."
+      "structuredDataTensionName": "Referência de tensão dos raios para montagem personalizada",
+      "structuredDataTensionDescription": "A tensão é a alma de uma roda. Personalizamos a tensão com base emPeso do piloto,Uso, eMaterial do aropara equilibrar rigidez, durabilidade e conforto."
     }
   }
 }

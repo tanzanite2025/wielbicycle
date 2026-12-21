@@ -8,7 +8,7 @@
     "copyFailed": "تعذّر النسخ تلقائيًا. حدّد الرابط أعلاه وانسخه يدويًا.",
     "dismiss": "إغلاق رسالة المتصفح"
   },
-  "close": "Close",
+  "close": "إغلاق",
   "share": "مشاركة",
   "previous": "Previous",
   "next": "Next",
@@ -17,7 +17,7 @@
   "viewAll": "View all",
   "explore": "Explore",
   "currentPage": "Current page",
-  "retry": "Retry",
+  "retry": "إعادة المحاولة",
   "yes": "Yes",
   "no": "No",
   "decrease": "Decrease",

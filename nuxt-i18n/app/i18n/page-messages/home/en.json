@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5-year warranty",
+      "description": "Eligible wheels and rims are covered for five years from purchase."
+    },
+    "crashReplacement": {
+      "title": "3-year crash replacement",
+      "description": "Eligible original buyers get 10% off a crash replacement within three years of purchase."
+    },
+    "claimResponse": {
+      "title": "24-hour claim follow-up",
+      "description": "After you file an accidental damage claim, we’ll contact you within 24 hours to confirm the details."
+    }
+  },
   "meta": {
     "title": "Carbon Rims & Wheelsets, Crafted with Care",
     "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."

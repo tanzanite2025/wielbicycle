@@ -17,14 +17,14 @@
     "assembly": {
       "label": "Wheel Building & Quality Checks",
       "authorByline": "By {author}",
-      "description": "Follow each wheel-building step from lacing and tensioning to truing, stress relief, and final inspection. See how spoke tension, runout, and dish are checked.",
-      "searchTitle": "Wheel Building, Spoke Tension & Quality Checks",
+      "description": "See the unified race-level dispatch standard for branded wheelsets, then review wheel building and final checks for tension, runout, and centering.",
+      "searchTitle": "Branded Wheelset Dispatch Standard & Quality Checks",
       "searchImageAlt": "Checking spoke tension during wheel building and truing",
       "breadcrumbHome": "Home",
       "structuredDataAssemblyName": "Wheelset Assembly Instructions",
       "structuredDataAssemblyDescription": "Covers component preparation, spoke lacing and nipple installation, progressive tensioning, truing, stress relief, and final inspection of runout and wheel dish.",
-      "structuredDataTensionName": "Wheel Spoke Tension Standard",
-      "structuredDataTensionDescription": "Explains drive-side tension reference ranges by rider weight and use, the typical difference between sides, and how the workshop checks tension limits and stability."
+      "structuredDataTensionName": "Spoke tension guidance for custom wheel builds",
+      "structuredDataTensionDescription": "Tension is the soul of a wheel. We customize tension based onRider Weight,Usage, andRim Materialto balance stiffness, durability, and comfort."
     }
   }
 }

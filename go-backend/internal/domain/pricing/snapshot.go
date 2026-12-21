@@ -259,6 +259,31 @@ func (s Snapshot) AllocateDiscount(input DiscountInput) (Snapshot, error) {
 	return result, nil
 }
 
+// EligibleNetSubtotal sums the remaining minor units on the lines selected for a discount.
+func (s Snapshot) EligibleNetSubtotal(keys []string) (money.Money, error) {
+	if err := s.validate(); err != nil {
+		return money.Money{}, err
+	}
+	if len(keys) == 0 {
+		return s.NetTotal(), nil
+	}
+	indexes, err := s.eligibleLineIndexes(keys)
+	if err != nil {
+		return money.Money{}, err
+	}
+	total, err := money.New(0, s.Currency().String())
+	if err != nil {
+		return money.Money{}, err
+	}
+	for _, i := range indexes {
+		total, err = total.Add(s.lines[i].netSubtotal)
+		if err != nil {
+			return money.Money{}, err
+		}
+	}
+	return total, nil
+}
+
 func (s Snapshot) eligibleLineIndexes(keys []string) ([]int, error) {
 	if len(keys) == 0 {
 		indexes := make([]int, len(s.lines))

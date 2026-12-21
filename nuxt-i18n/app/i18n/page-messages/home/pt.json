@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "Garantia de 5 anos",
+      "description": "As rodas e os aros elegíveis têm cobertura de cinco anos a partir da compra."
+    },
+    "crashReplacement": {
+      "title": "3 anos de substituição por acidente",
+      "description": "Nos três anos após a compra, o comprador original elegível tem 10% de desconto na substituição por acidente."
+    },
+    "claimResponse": {
+      "title": "Contacto em 24 horas",
+      "description": "Após recebermos o pedido por danos acidentais, entraremos em contacto em até 24 horas para confirmar os detalhes."
+    }
+  },
   "meta": {
     "title": "Aros e conjuntos de rodas em carbono, feitos com maestria",
     "description": "Laminação de carbono e controlo de qualidade internos - concebidos para velocidade, rigidez e fiabilidade."

@@ -1,5 +1,16 @@
 {
   "title": "montage-instructies voor wielsets",
+  "brandStandard": {
+    "title": "Eenduidige uitleveringsnorm voor merk wielsets",
+    "intro": "Alle complete wielsets uit ons eigen merkassortiment worden volgens één vaste wedstrijdnorm gebouwd en gecontroleerd.",
+    "sameSideTensionDifference": "Maximaal spanningsverschil tussen spaken aan dezelfde kant",
+    "stressRelief": "Spanningsontlasting",
+    "stressReliefBody": "Spanningsontlasting en metingen worden herhaald totdat spanning en slag stabiel blijven.",
+    "lateralRadialRunout": "Zijdelingse en radiale slag",
+    "dishOffset": "Afwijking van de velgcentrering",
+    "specialRequest": "Neem vóór het bestellen contact met ons op voor een persoonlijke aanpassing van spanning of configuratie.",
+    "contact": "Contact"
+  },
   "homePreview": {
     "viewGuide": "Bekijk de volledige wielbouwgids",
     "opensInNewTab": "(opent in een nieuw tabblad)",
@@ -51,7 +62,7 @@
       "title": "Voorbereiding",
       "items": [
         "Inspecteer alle componenten om er zeker van te zijn dat ze intact zijn (velg, naaf, spaken, nippels).",
-        "We gebruiken onze zelfontwikkelde semi-automatische wielrichtstandaard, waarmee centreringsaanpassingen mogelijk zijn zonder dat er een schotelgereedschap nodig is, samen met de Xieda-spaakspanningsmeter en verschillende andere gereedschappen die we zelf hebben ontworpen."
+        "Met onze zelfontwikkelde halfautomatische richtstandaard centreren we de velg boven de naaf zonder aparte centreerboog. We gebruiken ook een spaakspanningsmeter van Xieda en ander gereedschap dat we zelf hebben ontworpen."
       ],
       "images": [
         {
@@ -127,7 +138,7 @@
           "alt": "Zelf ontwikkelde wielbouwapparatuur"
         },
         {
-          "alt": "Uitlijnen en controleren van de spanning"
+          "alt": "Het wiel richten en de spaakspanning meten"
         }
       ]
     },
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Controleer het spanningsbereik van verschillende wielstellen",
+    "tensionLink": "Spanning bij maatwerkwielen",
     "tolerances": {
       "title": "Toleranties",
       "lateralRadial": "Laterale/radiale slingering:",

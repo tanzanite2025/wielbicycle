@@ -1,6 +1,6 @@
 <template>
   <section id="home-store-picks-guide" class="home-store-picks-guide bg-transparent tz-text-primary">
-    <div class="page-content-shell px-0 md:px-6">
+    <div class="page-content-shell px-1 sm:px-2 md:px-6">
       <h2 class="home-store-picks-guide__heading">
         <Icon name="lucide:route" aria-hidden="true" />
         {{ tt('home.storePicksGuide.heading') }}
@@ -288,6 +288,10 @@ const handleCardAction = (card: HomeStorePicksGuideCard) => {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .home-store-picks-guide__card:last-child {
+    grid-column: 1 / -1;
+  }
+
   .home-store-picks-guide__card {
     min-height: 9.25rem;
     padding: 0.875rem;
@@ -308,7 +312,7 @@ const handleCardAction = (card: HomeStorePicksGuideCard) => {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .home-store-picks-guide__grid {
     grid-template-columns: minmax(0, 1fr);
   }

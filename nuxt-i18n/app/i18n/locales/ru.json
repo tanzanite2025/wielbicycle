@@ -749,7 +749,7 @@
       "copyFailed": "Не удалось скопировать автоматически. Выделите ссылку выше и скопируйте её вручную.",
       "dismiss": "Закрыть сообщение браузера"
     },
-    "close": "Close",
+    "close": "Закрыть",
     "share": "Поделиться",
     "previous": "Previous",
     "next": "Next",
@@ -758,7 +758,7 @@
     "viewAll": "View all",
     "explore": "Explore",
     "currentPage": "Current page",
-    "retry": "Retry",
+    "retry": "Повторить попытку",
     "yes": "Yes",
     "no": "No",
     "decrease": "Decrease",

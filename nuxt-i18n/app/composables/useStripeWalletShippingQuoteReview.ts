@@ -1,4 +1,4 @@
-import { ref, type Ref } from 'vue'
+import { ref, watch, type Ref } from 'vue'
 import { useI18n } from '#imports'
 import type { StripeExpressCheckoutElementShippingAddressChangeEvent } from '@stripe/stripe-js'
 import type { useAuth } from '~/composables/useAuth'
@@ -11,10 +11,11 @@ type WalletAmountControl = { updateExpressCheckoutPaymentAmount: (minor: number,
 interface WalletShippingQuoteDependencies {
   ensureSession: ReturnType<typeof useAuth>['ensureSession']
   quoteCheckout: (request: CheckoutQuoteRequest) => Promise<CheckoutQuoteResult>
+  couponCode?: Readonly<Ref<string>>
   displayCurrency: Readonly<Ref<string>>
 }
 
-export function useStripeWalletShippingQuoteReview({ ensureSession, quoteCheckout, displayCurrency }: WalletShippingQuoteDependencies) {
+export function useStripeWalletShippingQuoteReview({ ensureSession, quoteCheckout, displayCurrency, couponCode }: WalletShippingQuoteDependencies) {
   const { t } = useI18n()
   const reviewedWalletQuote = ref<CheckoutQuoteResult | null>(null)
   const reviewedWalletLineItems = ref<Array<{ name: string; amount: number }>>([])
@@ -26,6 +27,8 @@ export function useStripeWalletShippingQuoteReview({ ensureSession, quoteCheckou
     reviewedWalletQuote.value = null
     reviewedWalletLineItems.value = []
   }
+
+  if (couponCode) watch(couponCode, clearReviewedWalletQuote, { flush: 'sync' })
 
   const reviewWalletShippingAddress = async (
     shippingEvent: StripeExpressCheckoutElementShippingAddressChangeEvent,
@@ -42,6 +45,7 @@ export function useStripeWalletShippingQuoteReview({ ensureSession, quoteCheckou
         shipping_address: buildExpressCheckoutShippingQuoteAddress(shippingEvent, String(session.email || ''), String(session.profile?.phone || '')),
         display_currency: String(displayCurrency.value || '').trim().toUpperCase(),
         payment_method: 'card',
+        ...(couponCode?.value ? { coupon_code: couponCode.value } : {}),
         ...(previewProductAddition ? { preview_product_addition: previewProductAddition } : {}),
       })
       if (revision !== addressRevision) return shippingEvent.reject()

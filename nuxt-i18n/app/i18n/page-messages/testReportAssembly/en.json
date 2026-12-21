@@ -1,5 +1,16 @@
 {
   "title": "Wheelset Assembly Instructions",
+  "brandStandard": {
+    "title": "Unified dispatch standard for branded wheelsets",
+    "intro": "Every complete wheelset in our brand range is built and inspected to one unified race standard.",
+    "sameSideTensionDifference": "Maximum same-side spoke tension difference",
+    "stressRelief": "Stress relief",
+    "stressReliefBody": "Repeat stress relief and remeasure until tension and runout readings stabilize.",
+    "lateralRadialRunout": "Lateral and radial runout",
+    "dishOffset": "Rim centering offset",
+    "specialRequest": "For an individual adjustment to a branded wheelset's tension or setup, contact us before ordering.",
+    "contact": "Contact us"
+  },
   "homePreview": {
     "viewGuide": "View the full wheel building guide",
     "opensInNewTab": "(opens in a new tab)",
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Check the tension range of different wheel sets",
+    "tensionLink": "Custom-build tension guide",
     "tolerances": {
       "title": "Tolerances",
       "lateralRadial": "Lateral/Radial runout:",

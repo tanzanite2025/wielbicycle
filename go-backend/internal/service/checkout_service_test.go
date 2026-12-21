@@ -2,8 +2,10 @@ package service
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
+	"commerce-platform/internal/domain/coupon"
 	"commerce-platform/internal/domain/loyalty"
 	domainmoney "commerce-platform/internal/domain/money"
 	"commerce-platform/internal/domain/order"
@@ -264,4 +266,39 @@ func mustFormatTestMoney(value domainmoney.Money) string {
 		panic(err)
 	}
 	return formatted
+}
+
+func TestCartCouponPreviewAndCheckoutUseIdenticalMemberDiscountedLineBalances(t *testing.T) {
+	db, orders := newTestOrderService(t)
+	first := seedProductWithSKU(t, db, 10.10, 2, "FIRST")
+	second := seedProductWithSKU(t, db, 10.10, 2, "SECOND")
+	seedUserLoyalty(t, db, 42, 100000)
+	seedCoupon(t, db, "FIRST-ONLY", "fixed", 10, 1)
+	require.NoError(t, db.Model(&coupon.Coupon{}).Where("code = ?", "FIRST-ONLY").UpdateColumn("applicable_products", fmt.Sprintf("[%d]", first.ID)).Error)
+	input := CheckoutQuoteInput{UserID: 42, CouponCode: "FIRST-ONLY", DisplayCurrency: "USD", ShippingAddress: testAddress(),
+		Items: []productdomain.CartItem{{ProductID: first.ID, Quantity: 1}, {ProductID: second.ID, Quantity: 1}},
+	}
+	preview, err := orders.checkout.PreviewCouponForCheckoutCart(input)
+	require.NoError(t, err)
+	require.EqualValues(t, 959, preview.DiscountMinor)
+	quote, err := orders.checkout.Quote(input)
+	require.NoError(t, err)
+	require.EqualValues(t, 101, quote.MemberDiscountMinor)
+	require.Equal(t, preview.DiscountMinor, quote.CouponDiscountMinor)
+	require.EqualValues(t, 0, quote.PricingSnapshot.Lines()[0].NetSubtotal().AmountMinor())
+	require.EqualValues(t, 960, quote.PricingSnapshot.Lines()[1].NetSubtotal().AmountMinor())
+	placed, err := orders.CreateOrder(context.Background(), input.UserID, input.Items, input.ShippingAddress, input.ShippingAddress, "card", "standard", input.CouponCode)
+	require.NoError(t, err)
+	var receipt coupon.CouponUsage
+	require.NoError(t, db.Where("order_id = ?", placed.ID).First(&receipt).Error)
+	require.EqualValues(t, 959, receipt.DiscountMinor)
+	require.NoError(t, orders.CancelOrder(placed.ID, input.UserID))
+	input.DisplayCurrency = "EUR"
+	eurPreview, err := orders.checkout.PreviewCouponForCheckoutCart(input)
+	require.NoError(t, err)
+	require.Equal(t, "EUR", eurPreview.Currency)
+	require.EqualValues(t, 863, eurPreview.DiscountMinor) // €9.09 less €0.46 allocated to the first item.
+	input.Items = input.Items[1:]
+	_, err = orders.checkout.PreviewCouponForCheckoutCart(input)
+	require.ErrorContains(t, err, "does not apply")
 }

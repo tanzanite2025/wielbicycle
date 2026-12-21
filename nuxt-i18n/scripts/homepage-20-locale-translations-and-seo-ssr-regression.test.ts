@@ -8,7 +8,13 @@ import { createHomePurchasePathSection } from '../app/utils/homePurchasePath.ts'
 const storefrontOrigin = process.env.HOMEPAGE_TRANSLATION_SSR_ORIGIN
   || 'http://127.0.0.1:23440'
 const homepageMessagesDirectory = path.resolve(process.cwd(), 'app/i18n/page-messages/home')
+const tireSelectionGuideMessagesDirectory = path.resolve(process.cwd(), 'app/i18n/page-messages/guidesTireSelectionGuide')
 const englishMessages = readHomepageMessages('en')
+
+function readTireSelectionGuideMessages(locale: string): Record<string, unknown> {
+  const filePath = path.join(tireSelectionGuideMessagesDirectory, `${locale}.json`)
+  return JSON.parse(fs.readFileSync(filePath, 'utf8')) as Record<string, unknown>
+}
 
 type ServerRenderedNode = DefaultTreeAdapterMap['node']
 type ServerRenderedElement = DefaultTreeAdapterMap['element']
@@ -78,9 +84,11 @@ function assertCompleteHomepageTranslations(): void {
   for (const locale of localeManifest) {
     const localeMessages = readHomepageMessages(locale.code)
     const localeMessagesByKey = flattenHomepageMessages(localeMessages)
-    const localizedPurchasePath = createHomePurchasePathSection((key) => (
-      localeMessagesByKey.get(key.replace(/^home\./, '')) || key
-    ))
+    const tireSelectionGuideMessages = readTireSelectionGuideMessages(locale.code)
+    const localizedPurchasePath = createHomePurchasePathSection(
+      (key) => localeMessagesByKey.get(key.replace(/^home\./, '')) || key,
+      (key) => readHomepageMessage(tireSelectionGuideMessages, key.replace(/^guidesTireSelectionGuide\./, '')),
+    )
     const expectedPurchasePathMessages = [
       ['eyebrow', localizedPurchasePath.eyebrow],
       ['title', localizedPurchasePath.title],
@@ -96,11 +104,13 @@ function assertCompleteHomepageTranslations(): void {
       ['cards.quickBuy.actions.findBikeSpecs', localizedPurchasePath.cards[2]?.quickBuyActions?.[1]?.label],
     ] as const
 
-    assert.equal(localizedPurchasePath.cards.length, 3, `${locale.code} retains three purchase path cards`)
+    assert.equal(localizedPurchasePath.cards.length, 4, `${locale.code} renders four purchase path cards`)
     assert.equal(localizedPurchasePath.cards[0]?.kind, 'route', `${locale.code} keeps the guide route action`)
     assert.equal(localizedPurchasePath.cards[0]?.route, '/guides/wheelset-buyers')
     assert.equal(localizedPurchasePath.cards[1]?.kind, 'contact-service')
     assert.equal(localizedPurchasePath.cards[2]?.kind, 'quickbuy-options')
+    assert.equal(localizedPurchasePath.cards[3]?.kind, 'route')
+    assert.equal(localizedPurchasePath.cards[3]?.route, '/guides/tireguides/how-to-choose-tire')
 
     for (const [key, message] of expectedPurchasePathMessages) {
       assert.ok(message, `${locale.code} home.purchasePath.${key} is a string`)
@@ -110,6 +120,22 @@ function assertCompleteHomepageTranslations(): void {
         `${locale.code} purchase path uses its homepage translation for ${key}`,
       )
     }
+
+    assert.equal(
+      localizedPurchasePath.cards[3]?.title,
+      readHomepageMessage(tireSelectionGuideMessages, 'title'),
+      `${locale.code} tire card uses its localized guide title`,
+    )
+    assert.equal(
+      localizedPurchasePath.cards[3]?.description,
+      readHomepageMessage(tireSelectionGuideMessages, 'summary'),
+      `${locale.code} tire card uses its localized guide summary`,
+    )
+    assert.equal(
+      localizedPurchasePath.cards[3]?.actionLabel,
+      readHomepageMessage(localeMessages, 'purchasePath.cards.fitGuide.action'),
+      `${locale.code} tire card uses its localized guide action`,
+    )
   }
   const heroSource = fs.readFileSync(
     path.resolve(process.cwd(), 'app/components/home/HomeHero.vue'),
@@ -134,7 +160,7 @@ function assertCompleteHomepageTranslations(): void {
     path.resolve(process.cwd(), 'app/components/home/HomePurchasePath.vue'),
     'utf8',
   )
-  assert.match(purchasePathComponentSource, /createHomePurchasePathSection\(t\)/)
+  assert.match(purchasePathComponentSource, /createHomePurchasePathSection\(t, t\)/)
   assert.match(purchasePathSource, /home\.purchasePath\.cards\.fitGuide\.description/)
   assert.match(purchasePathSource, /home\.purchasePath\.cards\.contactSupport\.description/)
   assert.match(purchasePathSource, /home\.purchasePath\.cards\.quickBuy\.actions\.findBikeSpecs/)
@@ -190,6 +216,13 @@ async function assertLocalizedHomepageServerRendering(): Promise<number> {
       assert.ok(renderedText.includes(expectedCallToAction), `${routePath} renders localized ${key}`)
     }
 
+    for (const card of ['warranty', 'crashReplacement', 'claimResponse']) {
+      for (const field of ['title', 'description']) {
+        const key = `wheelsetCoverage.${card}.${field}`
+        assert.ok(renderedText.includes(readHomepageMessage(localizedMessages, key)), `${routePath} renders localized ${key}`)
+      }
+    }
+
     for (const key of [
       'purchasePath.eyebrow',
       'purchasePath.title',
@@ -206,6 +239,12 @@ async function assertLocalizedHomepageServerRendering(): Promise<number> {
     ]) {
       const expectedPurchasePathCopy = readHomepageMessage(localizedMessages, key)
       assert.ok(renderedText.includes(expectedPurchasePathCopy), `${routePath} renders localized ${key}`)
+    }
+
+    const tireSelectionGuideMessages = readTireSelectionGuideMessages(locale.code)
+    for (const key of ['title', 'summary']) {
+      const expectedTireGuideCopy = readHomepageMessage(tireSelectionGuideMessages, key)
+      assert.ok(renderedText.includes(expectedTireGuideCopy), `${routePath} renders localized tire guide ${key}`)
     }
 
     const canonicalElement = elements.find(element => element.tagName === 'link'

@@ -17,14 +17,14 @@
     "assembly": {
       "label": "Pembuatan Roda & Pemeriksaan Kualitas",
       "authorByline": "Oleh {author}",
-      "description": "Ikuti setiap langkah pembuatan roda mulai dari pengikatan tali dan pengencangan hingga pemasangan, penghilangan tegangan, dan pemeriksaan akhir. Lihat bagaimana ketegangan jari-jari, runout, dan piringan diperiksa.",
-      "searchTitle": "Pembuatan Roda, Ketegangan Jari-jari & Pemeriksaan Kualitas",
+      "description": "Lihat standar pengiriman tingkat balap yang seragam untuk wheelset bermerek, lalu pelajari perakitan dan pemeriksaan akhir tegangan, kelurusan, serta posisi tengah.",
+      "searchTitle": "Standar Pengiriman Wheelset Bermerek dan Pemeriksaan Kualitas",
       "searchImageAlt": "Memeriksa ketegangan jari-jari selama pembuatan dan pemasangan roda",
       "breadcrumbHome": "Beranda",
       "structuredDataAssemblyName": "Petunjuk Perakitan Roda",
       "structuredDataAssemblyDescription": "Meliputi persiapan komponen, pemasangan pengikat jari-jari dan nipel, pengencangan progresif, truing, penghilangan tegangan, dan pemeriksaan akhir runout dan piringan roda.",
-      "structuredDataTensionName": "Standar Ketegangan Jari-jari Roda",
-      "structuredDataTensionDescription": "Menjelaskan rentang referensi tegangan sisi penggerak berdasarkan berat dan penggunaan pengendara, perbedaan umum antar sisi, dan cara bengkel memeriksa batas tegangan dan stabilitas."
+      "structuredDataTensionName": "Panduan tegangan jari-jari untuk wheelset rakitan khusus",
+      "structuredDataTensionDescription": "Ketegangan adalah jiwa dari sebuah roda. Kami menyesuaikan ketegangan berdasarkanBerat Pengendara,Penggunaan, DanBahan Pelekuntuk menyeimbangkan kekakuan, daya tahan, dan kenyamanan."
     }
   }
 }

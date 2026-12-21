@@ -17,14 +17,14 @@
     "assembly": {
       "label": "휠 제작 및 품질 검사",
       "authorByline": "By {author}",
-      "description": "레이싱과 인장부터 트루잉, 응력 완화, 최종 검사까지 휠 제작의 각 단계를 따르세요. 스포크 장력, 런아웃 및 접시가 어떻게 확인되는지 확인하십시오.",
-      "searchTitle": "휠 빌딩, 스포크 장력 및 품질 점검",
+      "description": "브랜드 완성 휠셋에 공통 적용되는 레이스 등급 출고 기준과 조립 과정, 장력·런아웃·센터링 최종 검사를 확인하세요.",
+      "searchTitle": "브랜드 휠셋 출고 기준 및 품질 검사",
       "searchImageAlt": "휠 제작 및 트루잉 중 스포크 장력 확인",
       "breadcrumbHome": "홈",
       "structuredDataAssemblyName": "휠셋 조립 지침",
       "structuredDataAssemblyDescription": "구성품 준비, 스포크 레이싱 및 니플 설치, 점진적 인장, 트루잉, 응력 완화, 런아웃 및 휠 접시의 최종 검사를 다룹니다.",
-      "structuredDataTensionName": "휠 스포크 장력 표준",
-      "structuredDataTensionDescription": "라이더 체중 및 사용에 따른 드라이브측 장력 참조 범위, 측면 간의 일반적인 차이, 작업장에서 장력 한계 및 안정성을 확인하는 방법을 설명합니다."
+      "structuredDataTensionName": "맞춤 휠 조립 스포크 장력 안내",
+      "structuredDataTensionDescription": "긴장은 바퀴의 영혼이다. 우리는 다음을 기반으로 장력을 맞춤화합니다.라이더 무게,사용법, 그리고림 소재강성, 내구성 및 편안함의 균형을 유지합니다."
     }
   }
 }

@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Lastik sistemi kılavuzunu iç lastikli, iç lastiksiz, kancasız ve boru şeklinde kılavuz için yeni bir sekmede açar.",
     "freehubGuideNewTab": "Freehub uyumluluğu kılavuzu için Freehub seç sekmesini yeni bir sekmede açar.",
     "safetyInstructionsTab": "Tekerlek takımı kurulumu ve sürüş öncesi güvenlik kontrolleri için Güvenlik talimatları sekmesine geçiş yapar.",
-    "mulletQuickBuyEntry": "Karışık boyutlu bir tekerlek takımı sipariş yolu için Kefal Tekerlek Takımları bölümünden QUICKBUY giriş penceresini açar.",
-    "singleWheelChat": "Tek bir ön veya arka tekerlek değişimi veya özelleştirme sorgusu için sohbet widget'ını açar.",
+    "customBuildsExpertChat": "Jant seti seçenekleri ve özelleştirme hakkında uzmanla görüşmek için sohbeti açar.",
     "sampleAssemblyTab": "Kefal tekerlek takımları, tek tekerlek özelleştirmesi ve karışık jant profilleri için Tekerlek oluşturma ve özel yapılar sekmesine geçiş yapar."
   }
 }

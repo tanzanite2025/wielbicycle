@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "Garansi 5 tahun",
+      "description": "Roda dan pelek yang memenuhi syarat mendapat garansi lima tahun sejak tanggal pembelian."
+    },
+    "crashReplacement": {
+      "title": "3 tahun penggantian akibat kecelakaan",
+      "description": "Pembeli pertama yang memenuhi syarat mendapat diskon 10% untuk penggantian akibat kecelakaan dalam tiga tahun sejak pembelian."
+    },
+    "claimResponse": {
+      "title": "Dihubungi dalam 24 jam",
+      "description": "Setelah Anda mengajukan klaim kerusakan akibat kecelakaan, kami akan menghubungi Anda dalam 24 jam untuk memastikan rinciannya."
+    }
+  },
   "meta": {
     "title": "Pelek dan wheelset karbon, dibuat dengan keahlian",
     "description": "Penyusunan lapisan karbon dan kontrol kualitas internal—dirancang untuk kecepatan, kekakuan, dan keandalan."

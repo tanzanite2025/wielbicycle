@@ -113,6 +113,8 @@ import {
   formatDate,
   formatMoney,
   formatRate,
+  majorToMinor,
+  minorToMajorDecimal,
   loyaltyTypeName,
   toDateTimeLocal,
   toISO
@@ -283,9 +285,6 @@ const clearLoyaltyError = (field: keyof LoyaltyAdjustmentForm) => { delete loyal
 const clearLevelError = (field: keyof MemberLevelForm) => { delete levelErrors[field] }
 
 const normalizeCurrencyCode = (currency: unknown) => String(currency || '').trim().toUpperCase()
-const minorToMajor = (minor: unknown, currency: unknown) => Number(minor || 0) / (['JPY', 'KRW', 'CLP'].includes(normalizeCurrencyCode(currency)) ? 1 : 100)
-const majorToMinor = (major: unknown, currency: unknown) => Math.round(Number(major || 0) * (['JPY', 'KRW', 'CLP'].includes(normalizeCurrencyCode(currency)) ? 1 : 100))
-
 const fetchStats = async () => {
   try {
     const response = await axios.get('/api/admin/marketing/stats')
@@ -356,10 +355,16 @@ const showEditCouponDialog = async (coupon: CouponRecord) => {
   try {
     const response = await axios.get(`/api/admin/marketing/coupons/${coupon.id}`)
     const data = apiData(response).coupon || coupon
+    const minimum = minorToMajorDecimal(data.min_amount_minor ?? 0, data.currency)
+    const maximum = minorToMajorDecimal(data.max_discount_minor ?? 0, data.currency)
+    const value = data.type === 'percentage' ? String(data.value_rate_decimal ?? '') : minorToMajorDecimal(data.value_minor, data.currency)
+    if (!minimum || !maximum || !value) {
+      toast.error('无法精确读取优惠券金额')
+      return
+    }
     Object.assign(couponForm, {
       id: data.id, code: data.code || '', type: data.type || 'fixed', currency: data.currency || 'USD',
-      value: String(data.type === 'percentage' ? Number(data.value_rate_decimal || 0) : minorToMajor(data.value_minor, data.currency)),
-      description: data.description || '', min_amount: String(minorToMajor(data.min_amount_minor, data.currency)), max_discount: String(minorToMajor(data.max_discount_minor, data.currency)),
+      value, description: data.description || '', min_amount: minimum, max_discount: maximum,
       usage_limit: Number(data.usage_limit || 0), usage_limit_per_user: Number(data.usage_limit_per_user || 0),
       start_date: toDateTimeLocal(data.start_date), end_date: toDateTimeLocal(data.end_date),
       applicable_products: data.applicable_products || '', excluded_products: data.excluded_products || '',
@@ -374,22 +379,30 @@ const showEditCouponDialog = async (coupon: CouponRecord) => {
 const validateCoupon = () => {
   clearErrors(couponErrors)
   if (!couponForm.code.trim()) couponErrors.code = '请输入优惠码'
-  if (Number(couponForm.value) <= 0) couponErrors.value = '折扣值必须大于 0'
+  const fixedValueMinor = couponForm.type === 'fixed' ? majorToMinor(couponForm.value, couponForm.currency) : undefined
+  const minAmountMinor = majorToMinor(couponForm.min_amount.trim() || '0', couponForm.currency)
+  const maxDiscountMinor = majorToMinor(couponForm.max_discount.trim() || '0', couponForm.currency)
+  const invalidAmount = '请输入符合该币种精度的非负金额'
+  if (minAmountMinor === null) couponErrors.min_amount = invalidAmount
+  if (maxDiscountMinor === null) couponErrors.max_discount = invalidAmount
+  if (fixedValueMinor === null) couponErrors.value = invalidAmount
+  else if (!Number.isFinite(Number(couponForm.value)) || Number(couponForm.value) <= 0) couponErrors.value = '折扣值必须大于 0'
   else if (couponForm.type === 'percentage' && Number(couponForm.value) > 100) couponErrors.value = '百分比不能大于 100'
   if (!couponForm.start_date) couponErrors.start_date = '请选择开始时间'
   if (!couponForm.end_date) couponErrors.end_date = '请选择结束时间'
   else if (couponForm.start_date && new Date(couponForm.end_date) <= new Date(couponForm.start_date)) couponErrors.end_date = '结束时间必须晚于开始时间'
-  if (Object.keys(couponErrors).length) { toast.error('请检查优惠券表单'); return false }
-  return true
+  if (Object.keys(couponErrors).length) { toast.error('请检查优惠券表单'); return null }
+  return { value_minor: fixedValueMinor, min_amount_minor: minAmountMinor, max_discount_minor: maxDiscountMinor }
 }
 const submitCouponForm = async () => {
-  if (!validateCoupon()) return
+  const amounts = validateCoupon()
+  if (!amounts) return
   couponSubmitting.value = true
   const payload = {
     code: couponForm.code.trim().toUpperCase(), type: couponForm.type, currency: couponForm.currency.trim().toUpperCase(),
-    value_minor: couponForm.type === 'fixed' ? majorToMinor(couponForm.value, couponForm.currency) : 0,
-    value_rate_decimal: couponForm.type === 'percentage' ? String(couponForm.value) : '',
-    description: couponForm.description, min_amount_minor: majorToMinor(couponForm.min_amount, couponForm.currency), max_discount_minor: majorToMinor(couponForm.max_discount, couponForm.currency),
+    ...amounts,
+    value_rate_decimal: couponForm.type === 'percentage' ? String(couponForm.value) : '0',
+    description: couponForm.description,
     usage_limit: Number(couponForm.usage_limit || 0), usage_limit_per_user: Number(couponForm.usage_limit_per_user || 0),
     start_date: toISO(couponForm.start_date), end_date: toISO(couponForm.end_date), applicable_products: couponForm.applicable_products,
     excluded_products: couponForm.excluded_products, applicable_categories: couponForm.applicable_categories, enabled: couponForm.enabled

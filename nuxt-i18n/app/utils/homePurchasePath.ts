@@ -27,6 +27,7 @@ export interface HomePurchasePathSection {
 
 export function createHomePurchasePathSection(
   translateHomePurchasePathMessage: (key: string) => string,
+  translateTireSelectionGuideMessage: (key: string) => string,
 ): HomePurchasePathSection {
   return {
     eyebrow: translateHomePurchasePathMessage('home.purchasePath.eyebrow'),
@@ -67,6 +68,15 @@ export function createHomePurchasePathSection(
         ],
         icon: 'lucide:zap',
         kind: 'quickbuy-options',
+      },
+      {
+        id: 'compatible-tire-guide',
+        title: translateTireSelectionGuideMessage('guidesTireSelectionGuide.title'),
+        description: translateTireSelectionGuideMessage('guidesTireSelectionGuide.summary'),
+        actionLabel: translateHomePurchasePathMessage('home.purchasePath.cards.fitGuide.action'),
+        icon: 'lucide:circle-help',
+        kind: 'route',
+        route: '/guides/tireguides/how-to-choose-tire',
       },
     ],
   }

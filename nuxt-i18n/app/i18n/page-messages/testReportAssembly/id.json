@@ -1,5 +1,16 @@
 {
   "title": "Petunjuk Perakitan Roda",
+  "brandStandard": {
+    "title": "Standar pengiriman seragam untuk wheelset merek kami",
+    "intro": "Semua wheelset lengkap dalam jajaran merek kami dirakit dan diperiksa dengan satu standar balap yang sama.",
+    "sameSideTensionDifference": "Selisih tegangan maksimum jari-jari pada sisi yang sama",
+    "stressRelief": "Pelepasan tegangan",
+    "stressReliefBody": "Pelepasan tegangan dan pengukuran diulang sampai pembacaan tegangan dan runout stabil.",
+    "lateralRadialRunout": "Runout lateral dan radial",
+    "dishOffset": "Penyimpangan pemusatan rim",
+    "specialRequest": "Untuk penyesuaian khusus pada tegangan atau konfigurasi wheelset merek kami, hubungi kami sebelum memesan.",
+    "contact": "Hubungi kami"
+  },
   "homePreview": {
     "viewGuide": "Lihat panduan pembuatan roda lengkap",
     "opensInNewTab": "(terbuka di tab baru)",
@@ -51,12 +62,12 @@
       "title": "Persiapan",
       "items": [
         "Periksa semua komponen untuk memastikan semuanya utuh (pelek, hub, jari-jari, nipel).",
-        "Kami menggunakan dudukan truing roda semi-otomatis yang kami kembangkan sendiri, yang memungkinkan penyesuaian pemusatan tanpa memerlukan alat pencuci piring, bersama dengan pengukur tegangan jari-jari Xieda dan beberapa alat lain yang telah kami rancang sendiri."
+        "Dengan dudukan semiotomatis buatan kami, pelek dapat dipusatkan terhadap hub tanpa alat ukur posisi tengah terpisah. Kami juga menggunakan tensiometer jari-jari Xieda dan peralatan lain yang kami rancang sendiri."
       ],
       "images": [
         {
           "alt": "Dudukan pemasangan roda yang dikembangkan sendiri",
-          "caption": "Dudukan Truing"
+          "caption": "Dudukan penyetel kelurusan roda"
         },
         {
           "alt": "Alat pembuat roda",
@@ -127,7 +138,7 @@
           "alt": "Peralatan pembuat roda yang dikembangkan sendiri"
         },
         {
-          "alt": "Benar dan memeriksa ketegangan"
+          "alt": "Penyetelan kelurusan roda dan pengukuran tegangan jari-jari"
         }
       ]
     },
@@ -162,14 +173,14 @@
   "notes": {
     "title": "Catatan Teknis Penting",
     "spokeTension": {
-      "title": "Berbicara Ketegangan",
+      "title": "Tegangan jari-jari",
       "bodyBefore": "Nilai tegangan bervariasi menurut konfigurasi tertentu. Rentang yang umum adalah",
       "range": "100-135 KGF",
       "bodyMiddle": ". Perbedaan tegangan pada sisi yang sama umumnya harus berada dalam batasnya",
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Periksa rentang tegangan set roda yang berbeda",
+    "tensionLink": "Panduan tegangan rakitan khusus",
     "tolerances": {
       "title": "Toleransi",
       "lateralRadial": "Kehabisan lateral/radial:",

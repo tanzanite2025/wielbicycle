@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Ouvre le guide du système de pneus dans un nouvel onglet pour le guidage avec chambre à air, tubeless, sans crochet et tubulaire.",
     "freehubGuideNewTab": "Ouvre dans un nouvel onglet le guide de compatibilité des corps de roue libre.",
     "safetyInstructionsTab": "Passe à l'onglet Consignes de sécurité pour l'installation des essieux et les contrôles de sécurité avant le départ.",
-    "mulletQuickBuyEntry": "Ouvre le popover d'entrée QUICKBUY de la section Mullet Wheelsets pour un chemin de commande d'essieux de tailles mixtes.",
-    "singleWheelChat": "Ouvre le widget de chat pour une seule demande de remplacement ou de personnalisation de roue avant ou arrière.",
+    "customBuildsExpertChat": "Ouvre le chat pour échanger avec un spécialiste sur les options et la personnalisation des roues.",
     "sampleAssemblyTab": "Affiche l'onglet Montage de roues et services sur mesure pour les configurations mullet, le remplacement d'une roue et les jantes de profils différents."
   }
 }

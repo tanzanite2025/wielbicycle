@@ -8,7 +8,7 @@
     "copyFailed": "Otomatik olarak kopyalanamadı. Yukarıdaki bağlantıyı seçip elle kopyalayın.",
     "dismiss": "Tarayıcı mesajını kapat"
   },
-  "close": "Close",
+  "close": "Kapat",
   "share": "Paylaş",
   "previous": "Previous",
   "next": "Next",
@@ -17,7 +17,7 @@
   "viewAll": "View all",
   "explore": "Explore",
   "currentPage": "Current page",
-  "retry": "Retry",
+  "retry": "Tekrar dene",
   "yes": "Yes",
   "no": "No",
   "decrease": "Decrease",

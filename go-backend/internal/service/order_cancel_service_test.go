@@ -157,10 +157,11 @@ func TestCancelOrderReversesCouponUsageWithoutDeletingAuditRecord(t *testing.T) 
 	assert.Equal(t, coupon.CouponUsageStatusApplied, usage.Status)
 	assert.Equal(t, int64(1000), usage.DiscountMinor)
 
+	require.NoError(t, db.Model(&coupon.Coupon{}).Where("id = ?", usage.CouponID).UpdateColumn("code", "RENAMED-CANCEL10").Error)
 	require.NoError(t, orderService.CancelOrder(createdOrder.ID, 42))
 
 	var savedCoupon coupon.Coupon
-	require.NoError(t, db.Where("code = ?", "CANCEL10").First(&savedCoupon).Error)
+	require.NoError(t, db.Where("code = ?", "RENAMED-CANCEL10").First(&savedCoupon).Error)
 	assert.Equal(t, 0, savedCoupon.UsedCount)
 
 	var reversedUsage coupon.CouponUsage
@@ -178,7 +179,7 @@ func TestCancelOrderReversesCouponUsageWithoutDeletingAuditRecord(t *testing.T) 
 		testAddress(),
 		"card",
 		"standard",
-		"CANCEL10",
+		"RENAMED-CANCEL10",
 	)
 	require.NoError(t, err)
 }

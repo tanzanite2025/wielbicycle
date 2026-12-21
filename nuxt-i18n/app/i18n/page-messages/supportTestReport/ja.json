@@ -17,14 +17,14 @@
     "assembly": {
       "label": "ホイールの製造と品質チェック",
       "authorByline": "作成者: {author}",
-      "description": "組み方から張力調整、ツルーイング、応力除去、最終検査まで、ホイール製造の各ステップに従います。スポークの張力、振れ、ディッシュがどのようにチェックされるかをご覧ください。",
-      "searchTitle": "ホイール構築、スポーク張力、品質チェック",
+      "description": "ブランド完成ホイールに共通する競技グレードの出荷基準と、組み立て工程、張力・振れ・センター位置の最終検査を紹介します。",
+      "searchTitle": "ブランドホイールの出荷基準と品質検査",
       "searchImageAlt": "ホイール組立ておよびツルーイング中のスポーク張力のチェック",
       "breadcrumbHome": "ホーム",
       "structuredDataAssemblyName": "ホイールセット組立説明書",
       "structuredDataAssemblyDescription": "コンポーネントの準備、スポークの組み付けとニップルの取り付け、段階的な張力調整、ツルーイング、応力除去、振れとホイール ディッシュの最終検査をカバーします。",
-      "structuredDataTensionName": "ホイールスポークテンション標準",
-      "structuredDataTensionDescription": "ライダーの体重と用途別のドライブ側の張力の基準範囲、両側の一般的な違い、およびワークショップが張力の制限と安定性をチェックする方法について説明します。"
+      "structuredDataTensionName": "カスタムホイール組み用スポーク張力ガイド",
+      "structuredDataTensionDescription": "テンションはホイールの魂です。に基づいてテンションをカスタマイズしますライダーの体重、使用法、そしてリム材質剛性、耐久性、快適性のバランスをとるために。"
     }
   }
 }

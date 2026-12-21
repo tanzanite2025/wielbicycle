@@ -52,7 +52,7 @@ func (r *TaxRateRepository) FindTaxRateByLocationWithCity(country, state, city s
 		postalCode = strings.ToUpper(strings.TrimSpace(postalCodes[0]))
 	}
 	postalColumn := "UPPER(COALESCE(postal_code, ''))"
-	district := ""
+	district := checkoutaddress.FiveDigitUSPostalDistrict(country, postalCode)
 	if country == "GB" || country == "NL" {
 		postalCode = strings.ReplaceAll(postalCode, " ", "")
 		postalColumn = "REPLACE(" + postalColumn + ", ' ', '')"
@@ -61,6 +61,7 @@ func (r *TaxRateRepository) FindTaxRateByLocationWithCity(country, state, city s
 		}
 	}
 
+	exactPostalCodes := checkoutaddress.EquivalentCheckoutPostalCodeFormats(country, postalCode)
 	lookupPostal := postalCode
 	if district != "" {
 		lookupPostal = district
@@ -73,16 +74,16 @@ func (r *TaxRateRepository) FindTaxRateByLocationWithCity(country, state, city s
 	// match before the rule participates in ordering, including country defaults.
 	// Rank complete postcodes above postal districts, then city and subdivision.
 	order := clause.OrderBy{Expression: clause.Expr{
-		SQL: "CASE WHEN " + postalColumn + " <> '' AND " + postalColumn + " = ? THEN 2 WHEN " + postalColumn + " <> '' THEN 1 ELSE 0 END DESC, " +
+		SQL: "CASE WHEN " + postalColumn + " <> '' AND " + postalColumn + " IN ? THEN 2 WHEN " + postalColumn + " <> '' THEN 1 ELSE 0 END DESC, " +
 			"CASE WHEN COALESCE(city, '') <> '' AND UPPER(city) = ? THEN 2 WHEN COALESCE(city, '') <> '' THEN 1 ELSE 0 END DESC, " +
 			"CASE WHEN COALESCE(state, '') <> '' AND state = ? THEN 2 WHEN COALESCE(state, '') <> '' THEN 1 ELSE 0 END DESC, priority DESC, id ASC",
-		Vars: []interface{}{postalCode, city, state},
+		Vars: []interface{}{exactPostalCodes, city, state},
 	}}
 	var matched taxrate.TaxRate
 	err = r.db.Where("country = ? AND enabled = ?", country, true).
 		Where("COALESCE(state, '') IN ?", []string{state, parent, ""}).
 		Where("UPPER(COALESCE(city, '')) IN ?", []string{city, strings.ToUpper(taxLocality), ""}).
-		Where(postalColumn+" IN ?", []string{postalCode, district, ""}).
+		Where(postalColumn+" IN ?", append(exactPostalCodes, district, "")).
 		Clauses(order).Take(&matched).Error
 	if err != nil {
 		return nil, err

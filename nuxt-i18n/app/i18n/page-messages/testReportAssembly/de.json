@@ -1,5 +1,16 @@
 {
-  "title": "-Laufradsatz-Montageanleitung",
+  "title": "Anleitung zum Laufradbau",
+  "brandStandard": {
+    "title": "Einheitlicher Auslieferungsstandard für Marken-Laufradsätze",
+    "intro": "Alle fertigen Laufradsätze unserer Marke werden nach demselben Rennstandard aufgebaut und geprüft.",
+    "sameSideTensionDifference": "Maximale Spannungsdifferenz der Speichen auf derselben Seite",
+    "stressRelief": "Spannungsabbau",
+    "stressReliefBody": "Spannungen werden wiederholt abgebaut und gemessen, bis sich Spannung und Rundlauf stabilisieren.",
+    "lateralRadialRunout": "Seiten- und Höhenschlag",
+    "dishOffset": "Zentrierabweichung der Felge",
+    "specialRequest": "Für eine individuelle Anpassung von Spannung oder Aufbau eines Marken-Laufradsatzes kontaktieren Sie uns bitte vor der Bestellung.",
+    "contact": "Kontakt"
+  },
   "homePreview": {
     "viewGuide": "Sehen Sie sich die vollständige Anleitung zum Laufradbau an",
     "opensInNewTab": "(öffnet sich in einem neuen Tab)",
@@ -51,7 +62,7 @@
       "title": "Vorbereitung",
       "items": [
         "Überprüfen Sie alle Komponenten, um sicherzustellen, dass sie intakt sind (Felge, Nabe, Speichen, Nippel).",
-        "Wir verwenden unseren selbst entwickelten halbautomatischen Radzentrierständer, der Zentrierungseinstellungen ohne die Notwendigkeit eines Tellerwerkzeugs ermöglicht, zusammen mit dem Xieda-Speichenspannungsmesser und mehreren anderen Werkzeugen, die wir selbst entwickelt haben."
+        "Mit unserem selbst entwickelten halbautomatischen Zentrierständer richten wir die Felge mittig zur Nabe aus, ohne eine separate Zentrierlehre zu benötigen. Dazu verwenden wir ein Xieda-Speichentensiometer und weitere selbst entwickelte Werkzeuge."
       ],
       "images": [
         {
@@ -127,7 +138,7 @@
           "alt": "Eigenentwickelte Radbauausrüstung"
         },
         {
-          "alt": "Richten und Prüfen der Spannung"
+          "alt": "Zentrieren des Laufrads und Messen der Speichenspannung"
         }
       ]
     },
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Überprüfen Sie den Spannungsbereich verschiedener Radsätze",
+    "tensionLink": "Spannungsrichtlinie für individuelle Laufräder",
     "tolerances": {
       "title": "Toleranzen",
       "lateralRadial": "Seiten-/Radialschlag:",

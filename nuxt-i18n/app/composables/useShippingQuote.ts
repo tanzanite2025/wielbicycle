@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { useApiRequest } from '~/composables/useApiRequest'
 import type { CartItem } from '~~/types/cart'
 import { unwrapApiEnvelope, type ApiEnvelope } from '~/utils/apiEnvelope'
 

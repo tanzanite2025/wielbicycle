@@ -1,5 +1,16 @@
 {
   "title": "Arahan Pemasangan Set Roda",
+  "brandStandard": {
+    "title": "Standard penghantaran seragam untuk wheelset berjenama",
+    "intro": "Semua wheelset lengkap dalam rangkaian jenama kami dipasang dan diperiksa mengikut satu standard perlumbaan yang sama.",
+    "sameSideTensionDifference": "Perbezaan ketegangan maksimum jejari pada sisi yang sama",
+    "stressRelief": "Pelepasan tegasan",
+    "stressReliefBody": "Pelepasan tegasan dan pengukuran diulang sehingga bacaan ketegangan dan olengan stabil.",
+    "lateralRadialRunout": "Olengan sisi dan jejari",
+    "dishOffset": "Sisihan pemusatan rim",
+    "specialRequest": "Untuk pelarasan khas pada ketegangan atau konfigurasi wheelset berjenama, hubungi kami sebelum membuat pesanan.",
+    "contact": "Hubungi kami"
+  },
   "homePreview": {
     "viewGuide": "Lihat panduan pembinaan roda penuh",
     "opensInNewTab": "(dibuka dalam tab baharu)",
@@ -51,12 +62,12 @@
       "title": "Persediaan",
       "items": [
         "Periksa semua komponen untuk memastikan ia utuh (rim, hab, jejari, puting).",
-        "Kami menggunakan dirian penyalur roda separa automatik kami yang dibangunkan sendiri, yang membolehkan pelarasan pemusatan tanpa memerlukan alat pinggan mangkuk, bersama dengan meter ketegangan jejari Xieda dan beberapa alatan lain yang kami reka sendiri."
+        "Alat penjajaran separa automatik yang kami bangunkan membolehkan rim dipusatkan pada hab tanpa tolok pemusatan berasingan. Kami turut menggunakan meter ketegangan jejari Xieda dan alat lain yang kami reka sendiri."
       ],
       "images": [
         {
           "alt": "Pendirian roda yang dibangunkan sendiri",
-          "caption": "Truing Stand"
+          "caption": "Alat penjajaran roda"
         },
         {
           "alt": "Alat binaan roda",
@@ -127,7 +138,7 @@
           "alt": "Peralatan binaan roda yang dibangunkan sendiri"
         },
         {
-          "alt": "Membetulkan dan menyemak ketegangan"
+          "alt": "Penjajaran roda dan pengukuran ketegangan jejari"
         }
       ]
     },
@@ -162,17 +173,17 @@
   "notes": {
     "title": "Nota Teknikal Penting",
     "spokeTension": {
-      "title": "Ketegangan Bercakap",
+      "title": "Ketegangan jejari",
       "bodyBefore": "Nilai ketegangan berbeza mengikut konfigurasi tertentu. Julat biasa ialah",
       "range": "100-135 KGF",
       "bodyMiddle": ". Perbezaan ketegangan pada bahagian yang sama biasanya berada di dalam",
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Periksa julat ketegangan set roda yang berbeza",
+    "tensionLink": "Panduan ketegangan wheelset tersuai",
     "tolerances": {
       "title": "Toleransi",
-      "lateralRadial": "Lateral/Radial runout:",
+      "lateralRadial": "Sisihan sisi dan jejari:",
       "dishOffset": "dish offset:",
       "maximum02": "≤ 0.2 mm",
       "maximum05": "≤ 0.5 mm"

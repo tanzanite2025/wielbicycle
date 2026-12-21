@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Abre la guía del sistema de neumáticos en una nueva pestaña para guía con cámara, sin cámara, sin gancho y tubular.",
     "freehubGuideNewTab": "Abre la pestaña Elegir freehub en una nueva pestaña para obtener orientación sobre la compatibilidad de freehub.",
     "safetyInstructionsTab": "Cambia a la pestaña Instrucciones de seguridad para la instalación del juego de ruedas y las comprobaciones de seguridad previas a la conducción.",
-    "mulletQuickBuyEntry": "Abre la ventana emergente de entrada QUICKBUY de la sección Mullet Wheelsets para obtener una ruta de pedido de juegos de ruedas de tamaños mixtos.",
-    "singleWheelChat": "Abre el widget de chat para una consulta de personalización o reemplazo de una sola rueda delantera o trasera.",
+    "customBuildsExpertChat": "Abre el chat para consultar con un experto sobre opciones y personalización de ruedas.",
     "sampleAssemblyTab": "Cambia a la pestaña Construcción de ruedas y construcciones personalizadas para juegos de ruedas mullet, personalización de una sola rueda y perfiles de llantas mixtas."
   }
 }

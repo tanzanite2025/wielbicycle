@@ -749,7 +749,7 @@
       "copyFailed": "Automatisches Kopieren fehlgeschlagen. Markiere den Link oben und kopiere ihn manuell.",
       "dismiss": "Browserhinweis schließen"
     },
-    "close": "Close",
+    "close": "Schließen",
     "share": "Teilen",
     "previous": "Previous",
     "next": "Next",
@@ -758,7 +758,7 @@
     "viewAll": "View all",
     "explore": "Explore",
     "currentPage": "Current page",
-    "retry": "Retry",
+    "retry": "Erneut versuchen",
     "yes": "Yes",
     "no": "No",
     "decrease": "Decrease",

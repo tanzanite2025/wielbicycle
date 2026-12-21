@@ -150,18 +150,8 @@ func rollbackOrderReservationsInTx(repos repository.TxRepositories, o *order.Ord
 	}
 
 	if o.CouponCode != "" {
-		cp, err := repos.Coupon.FindCouponByCode(o.CouponCode)
-		if err != nil {
-			return nil, fmt.Errorf("[CRITICAL] Failed to find coupon during refund: %w", err)
-		}
-		if cp != nil {
-			if err := repos.Coupon.DecrementUsedCount(cp.ID); err != nil {
-				return nil, fmt.Errorf("[CRITICAL] Failed to restore coupon usage limit: %w", err)
-			}
-
-			if err := repos.Coupon.ReverseCouponUsageByOrderID(o.ID, time.Now().UTC(), reason); err != nil {
-				return nil, fmt.Errorf("[CRITICAL] Failed to reverse coupon usage log: %w", err)
-			}
+		if err := repos.Coupon.ReleaseCouponUsageForOrder(o.ID, time.Now().UTC(), reason); err != nil {
+			return nil, fmt.Errorf("release coupon usage for order %d: %w", o.ID, err)
 		}
 	}
 

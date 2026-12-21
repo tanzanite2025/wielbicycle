@@ -1,5 +1,5 @@
 {
-  "title": "Hjul ekerspänning standard",
+  "title": "Ekerspänningsguide för specialbyggda hjul",
   "intro": {
     "before": "Spänningen är själen i ett hjul. Vi skräddarsyr spänning utifrån",
     "riderWeight": "Ryttare Vikt",
@@ -31,7 +31,7 @@
     "title": "Standard efter användning",
     "items": [
       {
-        "label": "Road Racing",
+        "label": "Landsvägstävling",
         "body": "Hög styvhet fokus. 120-130kgf (Drive Side)."
       },
       {
@@ -49,9 +49,9 @@
     "unit": "Enhet: kgf",
     "headers": {
       "riderWeight": "Ryttare Vikt",
-      "road": "Road Racing",
+      "road": "Landsvägstävling",
       "mtb": "MTB",
-      "touring": "Touring"
+      "touring": "Långfärd"
     },
     "rows": [
       {

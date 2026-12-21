@@ -22,7 +22,7 @@ const normalizeCheckoutStateProvinceValueForComparison = (value: string): string
   value
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z\d]/gi, '')
+    .replace(/[^\p{L}\p{N}]/gu, '')
     .toUpperCase()
 )
 
@@ -37,7 +37,13 @@ export const normalizeCheckoutStateProvinceCode = (countryCode: string, statePro
   const options = getCheckoutStateProvinceOptions(countryCode)
   if (!options.length) return ''
 
+  const countryPrefix = countryCode.trim().toUpperCase() + '-'
+  if (originalValue.toUpperCase().startsWith(countryPrefix)) {
+    const subdivision = originalValue.slice(countryPrefix.length).toUpperCase()
+    return options.find(option => option.code.toUpperCase() === subdivision)?.code || ''
+  }
   const comparableValue = normalizeCheckoutStateProvinceValueForComparison(originalValue)
+  if (!comparableValue) return ''
   const matchingOption = options.find(option => (
     normalizeCheckoutStateProvinceValueForComparison(option.code) === comparableValue ||
     normalizeCheckoutStateProvinceValueForComparison(option.name) === comparableValue

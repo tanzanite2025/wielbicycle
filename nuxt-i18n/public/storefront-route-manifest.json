@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-20",
+  "version": "2026-12-21",
   "routes": [
     {
       "key": "tools",
@@ -239,6 +239,37 @@
       "path": "/guides/wheelset-buyers",
       "label": "Wheelset Buyers Guide",
       "description": "Wheelset buying guide",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
+      "key": "guides-wheelset-buyers-sample-assembly",
+      "path": "/guides/wheelset-buyers/sample-assembly",
+      "label": "Wheel Building & Custom Builds",
+      "description": "Custom wheel building from supplied parts, component matching, service levels, and final approval before shipping",
+      "faq_locales": [
+        "en",
+        "zh_cn",
+        "fr",
+        "de",
+        "es",
+        "ja",
+        "ko",
+        "it",
+        "pt",
+        "ru",
+        "ar",
+        "nl",
+        "tr",
+        "id",
+        "th",
+        "sv",
+        "da",
+        "fi",
+        "hi",
+        "ms"
+      ],
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true

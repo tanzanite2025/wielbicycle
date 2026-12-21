@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Apre la guida del sistema di pneumatici in una nuova scheda per la guida con camera d'aria, tubeless, hookless e tubolare.",
     "freehubGuideNewTab": "Apre la scheda Scegli freehub in una nuova scheda per indicazioni sulla compatibilità della freehub.",
     "safetyInstructionsTab": "Passa alla scheda Istruzioni di sicurezza per l'installazione delle ruote e i controlli di sicurezza prima della partenza.",
-    "mulletQuickBuyEntry": "Apre il popover di ingresso QUICKBUY dalla sezione Mullet Wheelsets per un percorso di ordine di ruote di dimensioni miste.",
-    "singleWheelChat": "Apre il widget della chat per una richiesta di sostituzione o personalizzazione di una singola ruota anteriore o posteriore.",
+    "customBuildsExpertChat": "Apre la chat per consultare un esperto sulle opzioni e la personalizzazione delle ruote.",
     "sampleAssemblyTab": "Passa alla scheda Costruzione ruote e costruzioni personalizzate per sale montate mullet, personalizzazione di ruote singole e profili di cerchi misti."
   }
 }

@@ -104,16 +104,21 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useI18n, useLocalePath } from '#imports'
+import { computed, ref, watch, useI18n, useLocalePath } from '#imports'
+import { usePageMessages } from '~/composables/usePageMessages'
 import {
   createHomePurchasePathSection,
   type HomePurchasePathCard,
 } from '~/utils/homePurchasePath'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const contactServiceOpen = ref(false)
-const section = computed(() => createHomePurchasePathSection(t))
+const { loadPageMessages: loadTireSelectionGuideMessages } = usePageMessages('guidesTireSelectionGuide')
+await loadTireSelectionGuideMessages(locale.value)
+watch(locale, nextLocale => { void loadTireSelectionGuideMessages(nextLocale) })
+
+const section = computed(() => createHomePurchasePathSection(t, t))
 
 const handleCardAction = (card: HomePurchasePathCard) => {
   if (card.kind === 'contact-service') {

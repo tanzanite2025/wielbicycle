@@ -4,14 +4,67 @@
       {{ t('testReportAssembly.title') }}
     </h2>
 
-    <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:h-full before:w-0.5 before:-translate-x-px before:bg-slate-300 md:before:mx-auto md:before:translate-x-0">
+    <section v-if="props.showBrandStandard" id="brand-wheelset-shipping-standard" class="mb-8 rounded-2xl border tz-border-subtle bg-[var(--tz-card-surface)] p-5 shadow-md md:p-6" aria-labelledby="brand-wheelset-shipping-standard-heading">
+      <h3 id="brand-wheelset-shipping-standard-heading" class="mb-2 text-lg font-bold tz-text-primary">
+        {{ t('testReportAssembly.brandStandard.title') }}
+      </h3>
+      <p class="mb-5 text-sm leading-relaxed tz-text-secondary">
+        {{ t('testReportAssembly.brandStandard.intro') }}
+      </p>
+
+      <dl class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-lg tz-surface-panel p-4">
+          <dt class="mb-1 font-semibold tz-text-primary">
+            {{ t('testReportAssembly.brandStandard.sameSideTensionDifference') }}
+          </dt>
+          <dd class="m-0 tz-text-secondary"><bdi dir="ltr">≤ 10 kgf</bdi></dd>
+        </div>
+        <div class="rounded-lg tz-surface-panel p-4">
+          <dt class="mb-1 font-semibold tz-text-primary">
+            {{ t('testReportAssembly.brandStandard.stressRelief') }}
+          </dt>
+          <dd class="m-0 tz-text-secondary">
+            {{ t('testReportAssembly.brandStandard.stressReliefBody') }}
+          </dd>
+        </div>
+        <div class="rounded-lg tz-surface-panel p-4">
+          <dt class="mb-1 font-semibold tz-text-primary">
+            {{ t('testReportAssembly.brandStandard.lateralRadialRunout') }}
+          </dt>
+          <dd class="m-0 tz-text-secondary"><bdi dir="ltr">≤ 0.2 mm</bdi></dd>
+        </div>
+        <div class="rounded-lg tz-surface-panel p-4">
+          <dt class="mb-1 font-semibold tz-text-primary">
+            {{ t('testReportAssembly.brandStandard.dishOffset') }}
+          </dt>
+          <dd class="m-0 tz-text-secondary"><bdi dir="ltr">≤ 0.2 mm</bdi></dd>
+        </div>
+      </dl>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm tz-text-secondary">
+        <p class="m-0 min-w-0 flex-1">
+          {{ t('testReportAssembly.brandStandard.specialRequest') }}
+          <NuxtLink :to="localePath('/company/contact')" class="font-semibold text-emerald-700 underline underline-offset-2">
+            {{ t('testReportAssembly.brandStandard.contact') }}
+          </NuxtLink>
+        </p>
+        <NuxtLink
+          :to="`${localePath('/guides/wheelset-buyers/sample-assembly')}#wheelset-custom-tension-guidance`"
+          class="premium-button"
+        >
+          {{ t('testReportAssembly.notes.tensionLink') }}
+        </NuxtLink>
+      </div>
+    </section>
+
+    <div class="relative space-y-8 before:absolute before:inset-0 before:ms-5 before:h-full before:w-0.5 before:bg-slate-300 md:before:mx-auto">
       <div
         v-for="step in assemblySteps"
         :key="step.id"
         class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active"
       >
         <div
-          class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[var(--tz-card-surface)] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2"
+          class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-[var(--tz-card-surface)] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 rtl:md:group-odd:translate-x-1/2 rtl:md:group-even:-translate-x-1/2"
           :class="step.number === 0
             ? 'tz-surface-panel tz-text-secondary'
             : 'bg-emerald-500 tz-text-primary'"
@@ -25,8 +78,8 @@
           </h3>
           <div class="tz-text-secondary text-sm leading-relaxed space-y-4">
             <ul
-              class="space-y-3 pl-4 marker:text-emerald-600"
-              :class="step.number === 0 ? 'list-none pl-0 space-y-4' : 'list-disc'"
+              class="space-y-3 marker:text-emerald-600"
+              :class="step.number === 0 ? 'list-none ps-0 space-y-4' : 'list-disc ps-4'"
             >
               <li
                 v-for="index in step.itemCount"
@@ -109,66 +162,6 @@
       </div>
     </div>
 
-    <div class="rounded-2xl bg-[var(--tz-card-surface)] border tz-border-subtle p-6 md:p-8 mt-12">
-      <h3 class="text-lg font-bold tz-text-primary mb-4 flex items-center gap-2">
-        <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-        {{ t('testReportAssembly.notes.title') }}
-      </h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm tz-text-secondary">
-        <div class="tz-surface-panel p-4 rounded-lg">
-          <h4 class="tz-text-primary font-bold mb-2">
-            {{ t('testReportAssembly.notes.spokeTension.title') }}
-          </h4>
-          <p class="leading-relaxed">
-            {{ t('testReportAssembly.notes.spokeTension.bodyBefore') }}
-            <strong class="tz-text-primary">{{ t('testReportAssembly.notes.spokeTension.range') }}</strong>
-            {{ t('testReportAssembly.notes.spokeTension.bodyMiddle') }}
-            <strong class="tz-text-primary">{{ t('testReportAssembly.notes.spokeTension.difference') }}</strong>
-            {{ t('testReportAssembly.notes.spokeTension.bodyAfter') }}
-          </p>
-          <div class="mt-4">
-            <NuxtLink
-              :to="`${localePath('/technology/wheel-building-quality-checks')}#spoke-tension`"
-              class="premium-button"
-            >
-              {{ t('testReportAssembly.notes.tensionLink') }}
-            </NuxtLink>
-          </div>
-        </div>
-
-        <div class="tz-surface-panel p-4 rounded-lg">
-          <h4 class="tz-text-primary font-bold mb-2">
-            {{ t('testReportAssembly.notes.tolerances.title') }}
-          </h4>
-          <ul class="list-none space-y-1">
-            <li>
-              {{ t('testReportAssembly.notes.tolerances.lateralRadial') }}
-              <strong class="tz-text-primary">
-                {{ t('testReportAssembly.notes.tolerances.maximum02') }}
-              </strong>
-            </li>
-            <li>
-              {{ t('testReportAssembly.notes.tolerances.dishOffset') }}
-              <strong class="tz-text-primary">
-                {{ t('testReportAssembly.notes.tolerances.maximum05') }}
-              </strong>
-            </li>
-          </ul>
-        </div>
-
-        <div class="md:col-span-2 tz-surface-panel p-4 rounded-lg">
-          <h4 class="tz-text-primary font-bold mb-2">
-            {{ t('testReportAssembly.notes.measurementStandards.title') }}
-          </h4>
-          <p class="leading-relaxed">
-            {{ t('testReportAssembly.notes.measurementStandards.body') }}
-          </p>
-        </div>
-      </div>
-    </div>
-
     <div
       v-if="showStressReliefVideo"
       class="support-video-modal"
@@ -207,6 +200,9 @@ import { usePageMessages } from '~/composables/usePageMessages'
 const localePath = useLocalePath()
 const { locale, t } = useI18n()
 const { loadPageMessages } = usePageMessages('testReportAssembly')
+const props = withDefaults(defineProps<{ showBrandStandard?: boolean }>(), {
+  showBrandStandard: true,
+})
 
 await loadPageMessages(locale.value)
 

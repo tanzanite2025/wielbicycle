@@ -30,6 +30,7 @@
         || faqLookupRoutePath === '/company/about/hole-patterns'
         || faqLookupRoutePath === '/company/global-partners'
         || faqLookupRoutePath === '/technology/wheel-building-quality-checks'
+        || faqLookupRoutePath === '/guides/wheelset-buyers/sample-assembly'
         || faqLookupRoutePath === '/tools/freehub-cassette-fitment-engine'
         ? 'h2'
         : 'h3'"

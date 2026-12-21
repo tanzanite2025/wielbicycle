@@ -17,14 +17,14 @@
     "assembly": {
       "label": "Hjulbygning og kvalitetstjek",
       "authorByline": "Af {author}",
-      "description": "Følg hvert hjulbygningstrin fra snøring og spænding til trimning, afspænding og endelig inspektion. Se, hvordan egerspænding, udløb og parabol kontrolleres.",
-      "searchTitle": "Hjulbygning, egerspænding og kvalitetstjek",
+      "description": "Se den fælles racestandard for færdige mærkehjul, og gennemgå derefter hjulbygning og slutkontrol af spænding, kast og centrering.",
+      "searchTitle": "Leveringsstandard for mærkehjul og kvalitetskontrol",
       "searchImageAlt": "Kontrol af egerspændingen under hjulopbygning og justering af",
       "breadcrumbHome": "Hjem",
       "structuredDataAssemblyName": "Hjulsæt monteringsvejledning",
       "structuredDataAssemblyDescription": "Dækker komponentforberedelse, eger-snøring og montering af nippel, progressiv spænding, trimning, afspænding og endelig inspektion af udløb og hjulskål.",
-      "structuredDataTensionName": "Hjul-egerspænding standard",
-      "structuredDataTensionDescription": "Forklarer spændingsreferenceområder på drivsiden efter rytterens vægt og brug, den typiske forskel mellem siderne, og hvordan værkstedet kontrollerer spændingsgrænser og stabilitet."
+      "structuredDataTensionName": "Vejledning i egerstramning ved specialbyg",
+      "structuredDataTensionDescription": "Spænding er sjælen i et hjul. Vi tilpasser spænding ud fraRytterens vægt,Brug, ogFælgematerialeat balancere stivhed, holdbarhed og komfort."
     }
   }
 }

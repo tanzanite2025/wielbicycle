@@ -1,16 +1,31 @@
 {
   "serviceArea": {
     "title": "Área de servicio: solo China continental (excepto Hong Kong, Macao y Taiwán)",
+    "mobileTitle": "Ver zona de servicio",
     "body": "Actualmente, la fabricación de ruedas profesional solo está disponible para direcciones dentro de China continental. Los componentes deben enviarse desde una dirección de China continental a la dirección del taller confirmada, y las ruedas terminadas solo se pueden devolver a una dirección de China continental. No se admiten envíos al extranjero, Hong Kong, Macao, Taiwán y otros envíos transfronterizos. Confirme la dirección, las piezas aceptadas y el costo de envío en el chat antes de enviar cualquier cosa."
   },
   "professional": {
-    "title": "Servicio profesional de construcción de ruedas",
-    "body": "Proporcionamos construcción de ruedas profesional para clientes que necesitan mazas, llantas y radios compatibles fabricados en el taller. Nuestros técnicos verifican las piezas entrantes y luego completan la construcción, el rectificado y la inspección básica.",
-    "feeTitle": "Tarifa de montaje",
-    "feeBody": "USD 30 por juego para la construcción de ruedas estándar; Los gastos de envío de devolución, piezas de repuesto, trabajos especiales y retrabajos no estándar no están incluidos. La cotización confirmada es definitiva.",
+    "title": "Montaje de ruedas con tus componentes",
+    "body": "Puedes enviar tus propias llantas, bujes, radios y otros componentes. El taller comprobará su compatibilidad antes de montarlos. Si necesitas componentes adicionales, puedes elegir entre toda la gama de radios de SAPIM, DT Swiss y PILLAR, bujes de DT Swiss, Chris King y Carbon Ti, y llantas de nuestra marca.",
+    "feeTitle": "Tolerancias del montaje con tus componentes",
+    "feeBody": "El cliente asume los portes de ida y vuelta. Las piezas adicionales, los trabajos especiales y los repasos adicionales se presupuestan aparte.",
     "bestForTitle": "Lo mejor para",
     "bestForBody": "Clientes que pueden proporcionar especificaciones completas y una lista de empaque mientras envían mazas, llantas, radios y piezas relacionadas compatibles para una construcción profesional.",
-    "button": "Obtenga una cotización de construcción de ruedas a través del chat"
+    "button": "Obtenga una cotización de construcción de ruedas a través del chat",
+    "comparison": {
+      "service": "Servicio",
+      "professionalGrade": "Profesional",
+      "raceGrade": "Competición",
+      "labor": "Mano de obra por pareja delantera y trasera",
+      "sameSideTensionDifference": "Diferencia máxima de tensión entre radios del mismo lado",
+      "stressRelief": "Alivio de tensiones",
+      "threeCycles": "3 ciclos",
+      "untilStable": "Repetimos y medimos hasta que la tensión y las desviaciones de la llanta dejan de variar",
+      "centerOffset": "Desplazamiento de la llanta respecto al centro del buje",
+      "sharedChecks": "Se aplica fijador de roscas. Antes de la entrega se miden el descentramiento lateral y radial, y ambos deben ser como máximo de {limit} mm.",
+      "workshopReference": "Estas indicaciones describen el proceso general del taller. En los montajes a medida, la diferencia de tensión, el alivio de tensiones y el centrado se verifican según el nivel elegido."
+    },
+    "finishedWheelsetStandard": "Todos los juegos de ruedas completos de nuestra marca se montan y se revisan según el estándar de Competición. Los dos niveles siguientes se aplican solo al montaje con piezas que nos envías. Los precios cubren la mano de obra de la pareja delantera y trasera."
   },
   "process": {
     "title": "Proceso de servicio",
@@ -23,8 +38,9 @@
       "body": "Comprobamos el modelo, cantidad, estado y daños. Si falta algo o es incompatible, nos comunicaremos con usted antes de comenzar la compilación."
     },
     "assembly": {
-      "title": "Montaje y prueba",
-      "body": "Construimos y rectificamos las ruedas según la longitud de los radios y el patrón de entrelazado confirmados, luego realizamos comprobaciones básicas de seguridad y la tensión de los radios. Las solicitudes especiales deben confirmarse con antelación."
+      "title": "Montaje y revisión antes de la entrega",
+      "body": "Usamos la longitud de radio y el patrón de radiado acordados. Comparamos la tensión de los radios de cada lado con un tensiómetro y comprobamos el salto lateral y radial y el centrado de la llanta respecto al buje. Confirma cualquier petición especial antes del montaje. También comprobamos que el alivio de tensiones se haya completado, te enviamos un vídeo u otra actualización y solo enviamos el pedido tras tu aprobación.",
+      "viewAssemblySteps": "Ver pasos de montaje e inspección de la rueda"
     },
     "delivery": {
       "title": "Entrega",
@@ -47,18 +63,23 @@
   },
   "ownBuild": {
     "title": "¿Construyendo tus propias ruedas?",
-    "body": "Si prefiere ensamblarlo usted mismo usando estas piezas, lo apoyamos. Acceda a nuestras guías técnicas y opciones de personalización a continuación.",
-    "holeButton": "Opciones de patrón de orificios de llanta abierta"
+    "body": "Al elegir una llanta, compara las {holePatterns}. Una vez elegidas las piezas, consulta los {tensionRanges} para tu rueda.",
+    "holePatterns": "opciones de perforación",
+    "tensionRanges": "rangos de tensión de los radios"
   },
   "customBuilds": {
+    "title": "Opciones de personalización de ruedas",
+    "pairedWheelset": {
+      "title": "Personalización de un juego de ruedas completo"
+    },
     "mullet": {
-      "title": "Juego de ruedas Mullet (diámetros mixtos)",
+      "title": "Juego de ruedas con diámetros diferentes",
       "body": "Una configuración práctica para modelos modernos de MTB: 29 pulgadas delanteras + 27.5 pulgadas traseras o 27.5 pulgadas delanteras + 26 pulgadas traseras. Úsela cuando la capacidad de superar obstáculos, el agarre y la agilidad trasera sean más importantes que un diámetro de rueda coincidente.",
       "frontTitle": "Rueda delantera",
       "frontBody": "Prioriza la capacidad de vuelco, el agarre de la dirección y la estabilidad a alta velocidad.",
       "rearTitle": "Rueda trasera",
       "rearBody": "Mejora la aceleración, el manejo de la bicicleta y el espacio libre del cuadro trasero.",
-      "button": "QUICKBUY para juego de ruedas Mullet"
+      "button": "QUICKBUY para un juego de ruedas de diámetros diferentes"
     },
     "singleWheel": {
       "title": "Personalización de una sola rueda",
@@ -68,38 +89,17 @@
       "button": "Charla sobre una rueda"
     },
     "mixedRim": {
-      "title": "Perfiles de llantas mixtas",
-      "body": "Ejemplos de escenarios de conducción en los que perfiles de llantas mixtos, con diferentes especificaciones delanteras y traseras, proporcionan una ventaja táctica. Este enfoque equilibra la aerodinámica, el manejo y la durabilidad.",
-      "builderButton": "Abrir Quick Custom Wheelset Builder",
-      "expertButton": "Consulte a un experto en juegos de ruedas",
-      "differentModels": {
-        "title": "Diferentes modelos",
-        "body": "El uso de modelos de llantas completamente diferentes, como una delantera liviana y una trasera resistente, es común en construcciones personalizadas para equilibrar las necesidades de rendimiento específicas."
+      "title": "Especificaciones distintas de llanta delante y detrás",
+      "body": "Se pueden combinar perfiles o anchuras exteriores diferentes entre la rueda delantera y la trasera.",
+      "builderButton": "Abrir QUICKBUY",
+      "expertButton": "Consultar a un experto en ruedas",
+      "mixedDepth": {
+        "title": "Perfiles de distinta altura",
+        "body": "Por ejemplo, una llanta delantera de 45 mm y una trasera de 50 mm, según las necesidades de cada rueda."
       },
-      "differentHeights": {
-        "title": "Diferentes alturas",
-        "body": "Por ejemplo, un frente de 50 mm para manejo más un trasero de 60 mm para aerodinámica y rigidez. Esta es una configuración mixta común para la estabilidad y la velocidad del viento cruzado."
-      },
-      "cheatsheet": "Hoja de referencia de configuración",
-      "climbing": {
-        "title": "Escalada",
-        "sizes": "Delantero: 30-40 mm. Trasera: 40-50 mm.",
-        "body": "Delantero para manejo y peso, trasero para rigidez."
-      },
-      "aero": {
-        "title": "Aerodinámica",
-        "sizes": "Delantero: 50-60 mm. Trasera: 60-80 mm.",
-        "body": "La parte delantera equilibra los vientos cruzados, la trasera maximiza la velocidad."
-      },
-      "training": {
-        "title": "Entrenamiento / Durabilidad",
-        "sizes": "Delantero: aleación media/carbono. Trasera: perfil alto/ancho.",
-        "body": "La parte trasera soporta la carga, la parte delantera preserva la comodidad."
-      },
-      "versatile": {
-        "title": "Mixto / Versátil",
-        "sizes": "Delantero: 40-50 mm. Trasero: 55-65 mm.",
-        "body": "Una elección equilibrada para carreras y entrenamiento."
+      "mixedExternalWidth": {
+        "title": "Anchuras exteriores diferentes",
+        "body": "Por ejemplo, ambas llantas tienen 50 mm de perfil, con 28 mm de anchura exterior delante y 35 mm detrás."
       }
     }
   }

@@ -1,16 +1,31 @@
 {
   "serviceArea": {
     "title": "Serviceområde: Endast fastlandet (exklusive Hongkong, Macao och Taiwan)",
+    "mobileTitle": "Visa serviceområde",
     "body": "Professionell hjulbyggnad är för närvarande endast tillgängligt för adresser inom fastlandet. Komponenter måste skickas från en adress i Kina till den bekräftade verkstadsadressen, och färdiga hjul kan endast returneras till en adress på det kinesiska fastlandet. Utomlands, Hongkong, Macao, Taiwan och andra gränsöverskridande försändelser stöds inte. Bekräfta adressen, godkända delar och fraktkostnad i chatten innan du skickar något."
   },
   "professional": {
-    "title": "Professionell hjulbyggnadsservice",
-    "body": "Vi tillhandahåller professionell hjulbyggnad för kunder som behöver kompatibla nav, fälgar och ekrar byggda på verkstaden. Våra tekniker kontrollerar de inkommande delarna och slutför sedan konstruktionen, justeringen och den grundläggande inspektionen.",
-    "feeTitle": "Monteringsavgift",
-    "feeBody": "USD 30 per set för standard hjulbyggnad; returfrakt, reservdelar, specialarbete och icke-standardiserad omarbetning ingår inte. Den bekräftade offerten är slutgiltig.",
+    "title": "Hjulbygge med dina egna delar",
+    "body": "Du kan skicka in dina egna fälgar, nav, ekrar och andra delar. Verkstaden kontrollerar kompatibiliteten innan hjulen byggs. Om du behöver fler delar kan du välja bland hela ekersortimentet från SAPIM, DT Swiss och PILLAR, nav från DT Swiss, Chris King och Carbon Ti samt fälgar av vårt eget märke.",
+    "feeTitle": "Toleranser för hjulbygge med egna delar",
+    "feeBody": "Du betalar frakten åt båda håll. Extra delar, specialarbete och ytterligare omarbetning offereras separat.",
     "bestForTitle": "Bäst för",
     "bestForBody": "-kunder som kan tillhandahålla fullständiga specifikationer och en packlista samtidigt som de skickar kompatibla nav, fälgar, ekrar och relaterade delar för en professionell konstruktion.",
-    "button": "Få offert för hjulbyggande via chatt"
+    "button": "Få offert för hjulbyggande via chatt",
+    "comparison": {
+      "service": "Moment",
+      "professionalGrade": "Professionell",
+      "raceGrade": "Tävling",
+      "labor": "Arbetskostnad för ett framhjul och ett bakhjul",
+      "sameSideTensionDifference": "Största skillnad i spänning mellan ekrar på samma sida",
+      "stressRelief": "Spänningsavlastning",
+      "threeCycles": "3 omgångar",
+      "untilStable": "Vi upprepar och mäter igen tills ekerspänning och kast inte längre förändras",
+      "centerOffset": "Fälgens avvikelse från navets mitt",
+      "sharedChecks": "Gänglåsning används. Före leverans mäts både sidokast och radialkast, och båda ska vara högst {limit} mm.",
+      "workshopReference": "Det här är verkstadens allmänna riktlinjer. Vid specialbyggen gäller den valda nivåns krav på spänningsskillnad, spänningsavlastning och centrering."
+    },
+    "finishedWheelsetStandard": "Alla kompletta hjulset av vårt märke byggs och kontrolleras enligt tävlingsstandarden. De två nivåerna nedan gäller endast byggen med delar som du skickar till oss. Priserna avser arbetet för ett framhjul och ett bakhjul tillsammans."
   },
   "process": {
     "title": "Serviceprocess",
@@ -23,8 +38,9 @@
       "body": "Vi kontrollerar modell, kvantitet, skick och skada. Om något saknas eller är inkompatibelt kontaktar vi dig innan bygget påbörjas."
     },
     "assembly": {
-      "title": "Montering och testning",
-      "body": "Vi bygger och anpassar hjulen till den bekräftade ekerlängden och snörningsmönstret, och utför sedan ekerspänningen och grundläggande säkerhetskontroller. Särskilda önskemål måste bekräftas i förväg."
+      "title": "Hjulbygge och kontroll före leverans",
+      "body": "Vi använder den överenskomna ekerlängden och ekringen och jämför ekerspänningen på samma sida med en spänningsmätare. Vi kontrollerar sidokast, höjdkast och att fälgen är centrerad över navet. Bekräfta särskilda önskemål före monteringen. Vi kontrollerar också att spänningsavlastningen är klar, skickar en video eller annan uppdatering och skickar först efter ditt godkännande.",
+      "viewAssemblySteps": "Visa steg för hjulbygge och kontroll"
     },
     "delivery": {
       "title": "Leverans",
@@ -47,18 +63,23 @@
   },
   "ownBuild": {
     "title": "Bygga dina egna hjul?",
-    "body": "Om du föredrar att montera själv med dessa delar, stödjer vi dig. Få tillgång till våra tekniska guider och anpassningsalternativ nedan.",
-    "holeButton": "Öppet fälghålsmönsteralternativ"
+    "body": "Jämför {holePatterns} när du väljer fälg. När du har valt delar kan du se vilka {tensionRanges} som gäller för ditt hjul.",
+    "holePatterns": "fälgarnas hålmönster",
+    "tensionRanges": "intervall för ekerspänning"
   },
   "customBuilds": {
+    "title": "Alternativ för anpassade hjulset",
+    "pairedWheelset": {
+      "title": "Anpassning av ett komplett hjulset"
+    },
     "mullet": {
-      "title": "Mullet-hjulset (blandade hjulstorlekar)",
+      "title": "Hjulset med olika hjuldiametrar",
       "body": "En praktisk uppsättning för moderna MTB-byggen: 29 tum fram + 27.5 tum bak eller 27.5 tum fram + 26 tum bak. Använd den när framkomlighet, grepp och smidighet baktill är viktigare än samma hjuldiameter.",
       "frontTitle": "Framhjul",
       "frontBody": "Prioriterar vältförmåga, styrgrepp och höghastighetsstabilitet.",
       "rearTitle": "Bakhjul",
       "rearBody": "Förbättrar acceleration, cykelhantering och bakramsavstånd.",
-      "button": "QUICKBUY för Mullet-hjulset"
+      "button": "QUICKBUY för hjulset med olika diametrar"
     },
     "singleWheel": {
       "title": "Enkelhjulsanpassning",
@@ -68,38 +89,17 @@
       "button": "Chatta om ett hjul"
     },
     "mixedRim": {
-      "title": "Blandade fälgprofiler",
-      "body": "Exempel på körscenarier där blandade fälgprofiler, med olika fram- och bakspecifikationer, ger en taktisk fördel. Detta tillvägagångssätt balanserar aerodynamik, hantering och hållbarhet.",
-      "builderButton": "Öppna Quick Custom Wheelset Builder",
-      "expertButton": "Konsultera en hjulsetsexpert",
-      "differentModels": {
-        "title": "Olika modeller",
-        "body": "Att använda helt olika fälgmodeller, såsom en lättviktsfront till specialbyggda, är vanligt med speciella prestandabehov och balanseringsbehov."
+      "title": "Olika fälgspecifikationer fram och bak",
+      "body": "Välj olika fälghöjd eller ytterbredd för framhjulet och bakhjulet.",
+      "builderButton": "Öppna QUICKBUY",
+      "expertButton": "Rådgör med en hjulsetsexpert",
+      "mixedDepth": {
+        "title": "Olika fälghöjd",
+        "body": "Till exempel 45 mm fälghöjd fram och 50 mm bak, anpassat efter varje hjuls användning."
       },
-      "differentHeights": {
-        "title": "Olika höjder",
-        "body": "Till exempel en 50 mm front för hantering plus en 60 mm bak för aerodynamik och styvhet. Detta är en vanlig blandad uppsättning för sidvindsstabilitet och hastighet."
-      },
-      "cheatsheet": "Konfiguration Cheatsheet",
-      "climbing": {
-        "title": "Klättring",
-        "sizes": "Fram: 30-40mm. Bak: 40-50mm.",
-        "body": "Fram för hantering och vikt, bak för styvhet."
-      },
-      "aero": {
-        "title": "Aerodynamik",
-        "sizes": "Fram: 50-60mm. Bak: 60-80mm.",
-        "body": "Front balanserar sidvind, bak maximerar hastighet."
-      },
-      "training": {
-        "title": "Träning / Hållbarhet",
-        "sizes": "Fram: mellanlegering/kol. Bak: hög/bred profil.",
-        "body": "Bak tål belastning, front bevarar komfort."
-      },
-      "versatile": {
-        "title": "Blandad / mångsidig",
-        "sizes": "Fram: 40-50mm. Bak: 55-65mm.",
-        "body": "Ett balanserat val för racing och träning."
+      "mixedExternalWidth": {
+        "title": "Olika ytterbredd",
+        "body": "Till exempel 50 mm fälghöjd på båda hjulen, med 28 mm ytterbredd fram och 35 mm bak."
       }
     }
   }

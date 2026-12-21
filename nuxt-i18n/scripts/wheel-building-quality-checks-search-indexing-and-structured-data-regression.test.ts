@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { parse, type DefaultTreeAdapterMap } from 'parse5'
+import localeManifest from '../app/i18n/locales.manifest'
 
 type HtmlNode = DefaultTreeAdapterMap['node']
 type HtmlElement = DefaultTreeAdapterMap['element']
@@ -41,11 +43,14 @@ async function fetchStorefrontResource(path: string): Promise<Response> {
   return response
 }
 
-for (const { localePath, siteLanguage, contentLanguage, title, firstStep, indexable } of [
-  { localePath: '', siteLanguage: 'en-US', contentLanguage: 'en-US', title: 'Wheel Building & Quality Checks', firstStep: 'Preparation', indexable: true },
-  { localePath: '/zh_cn', siteLanguage: 'zh-CN', contentLanguage: 'zh-CN', title: '编轮与质检', firstStep: '准备工作', indexable: true },
-  { localePath: '/fr', siteLanguage: 'fr-FR', contentLanguage: 'en-US', title: 'Wheel Building & Quality Checks', firstStep: 'Preparation', indexable: false },
-]) {
+for (const { code, iso: siteLanguage } of localeManifest) {
+  const localePath = code === 'en' ? '' : '/' + code
+  const indexable = code === 'en' || code === 'zh_cn'
+  const readLocalizedGuideMessages = (namespace: string) => JSON.parse(readFileSync(
+    new URL('../app/i18n/page-messages/' + namespace + '/' + code + '.json', import.meta.url), 'utf8',
+  ))
+  const title = readLocalizedGuideMessages('supportTestReport').tabs.assembly.label
+  const firstStep = readLocalizedGuideMessages('testReportAssembly').steps.preparation.title
   const routePath = `${localePath}${wheelBuildingPath}`
   const [pageResponse, sitemapResponse] = await Promise.all([
     fetchStorefrontResource(`${routePath}?utm_source=seo-check`),
@@ -77,7 +82,7 @@ for (const { localePath, siteLanguage, contentLanguage, title, firstStep, indexa
   const article = elements.find(element => readHtmlAttribute(element, 'id') === 'wheel-building-guide')
   assert.ok(article)
   assert.equal(article.tagName, 'article')
-  assert.equal(readHtmlAttribute(article, 'lang'), contentLanguage)
+  assert.equal(readHtmlAttribute(article, 'lang'), siteLanguage)
   const articleElements = collectHtmlElements(article)
   assert.deepEqual(elements.filter(element => element.tagName === 'h1').map(element => readHtmlText(element).trim()), [title])
   const publication = articleElements.find(element => readHtmlAttribute(element, 'class').split(/\s+/).includes('wheel-building-publication'))
@@ -85,7 +90,8 @@ for (const { localePath, siteLanguage, contentLanguage, title, firstStep, indexa
   const publicationDate = collectHtmlElements(publication).find(element => element.tagName === 'time')
   assert.ok(publicationDate)
   assert.equal(readHtmlAttribute(publicationDate, 'datetime'), '2026-12-06')
-  assert.equal(readHtmlText(publicationDate).trim(), contentLanguage === 'zh-CN' ? '2026年12月6日' : 'December 6, 2026')
+  const expectedPublicationDate = new Intl.DateTimeFormat(siteLanguage, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-12-06T12:00:00Z'))
+  assert.equal(readHtmlText(publicationDate).trim(), expectedPublicationDate)
   assert.match(readHtmlText(publication), /wangguangen/)
   assert.deepEqual(metadata('author'), ['wangguangen'])
   assert.deepEqual(metadata('article:published_time'), ['2026-12-06'])
@@ -109,7 +115,7 @@ for (const { localePath, siteLanguage, contentLanguage, title, firstStep, indexa
     assert.equal(articleSchema.headline, title)
     assert.deepEqual(articleSchema.author, { '@type': 'Person', name: 'wangguangen' })
     assert.equal(articleSchema.datePublished, readHtmlAttribute(publicationDate, 'datetime'))
-    assert.equal(articleSchema.inLanguage, contentLanguage)
+    assert.equal(articleSchema.inLanguage, siteLanguage)
     assert.deepEqual(metadata('description'), [articleSchema.description])
     assert.equal(articleSchema['@id'], `${canonicalUrl.href}#wheel-building-guide`)
     const webPage = schemas.find(entity => isStructuredDataType(entity, 'WebPage'))
@@ -129,7 +135,7 @@ for (const { localePath, siteLanguage, contentLanguage, title, firstStep, indexa
       assert.ok(sectionSchema)
       assert.equal(sectionSchema.url, sectionUrl)
       assert.equal(sectionSchema.name, readHtmlText(heading).trim())
-      assert.equal(sectionSchema.inLanguage, contentLanguage)
+      assert.equal(sectionSchema.inLanguage, siteLanguage)
       assert.ok(typeof sectionSchema.description === 'string' && sectionSchema.description.trim().length > 30)
     }
     const breadcrumbs = schemas.find(entity => isStructuredDataType(entity, 'BreadcrumbList'))

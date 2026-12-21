@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5 años de garantía",
+      "description": "Las ruedas y llantas que cumplan los requisitos tienen cobertura durante cinco años desde la compra."
+    },
+    "crashReplacement": {
+      "title": "3 años de sustitución por accidente",
+      "description": "Durante los tres años posteriores a la compra, el comprador original que cumpla los requisitos obtiene un 10 % de descuento en la sustitución."
+    },
+    "claimResponse": {
+      "title": "Contacto en 24 horas",
+      "description": "Tras recibir tu solicitud por daños accidentales, te contactaremos en un plazo de 24 horas para confirmar los detalles."
+    }
+  },
   "meta": {
     "title": "Llantas y juegos de ruedas de carbono hechos con esmero",
     "description": "Laminado de carbono y control de calidad propios, diseñados para ofrecer velocidad, rigidez y fiabilidad."

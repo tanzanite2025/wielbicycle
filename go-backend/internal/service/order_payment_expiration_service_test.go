@@ -82,6 +82,7 @@ func TestOrderServiceDoesNotRollbackReservationsAgainWhenPaymentExpirationIsRepe
 	)
 	require.NoError(t, err)
 
+	require.NoError(t, db.Model(&coupon.Coupon{}).Where("code = ?", "EXPIRE-ONCE").UpdateColumn("code", "RENAMED-EXPIRE").Error)
 	oldActivity := now.Add(-45 * time.Minute)
 	require.NoError(t, db.Model(&order.Order{}).Where("id = ?", createdOrder.ID).Updates(map[string]interface{}{
 		"created_at": oldActivity,
@@ -102,8 +103,14 @@ func TestOrderServiceDoesNotRollbackReservationsAgainWhenPaymentExpirationIsRepe
 	require.Equal(t, 0, savedLoyalty.UsedPoints)
 
 	var savedCoupon coupon.Coupon
-	require.NoError(t, db.Where("code = ?", "EXPIRE-ONCE").First(&savedCoupon).Error)
+	require.NoError(t, db.Where("code = ?", "RENAMED-EXPIRE").First(&savedCoupon).Error)
 	require.Equal(t, 0, savedCoupon.UsedCount)
+
+	var releasedUsage coupon.CouponUsage
+	require.NoError(t, db.Where("order_id = ?", createdOrder.ID).First(&releasedUsage).Error)
+	require.Equal(t, savedCoupon.ID, releasedUsage.CouponID)
+	require.Equal(t, coupon.CouponUsageStatusReversed, releasedUsage.Status)
+	require.NotNil(t, releasedUsage.ReversedAt)
 
 	secondExpiredTransactions, secondExpired, err := orderService.expirePaymentOrderIfStillEligible(
 		createdOrder.ID,
@@ -120,7 +127,7 @@ func TestOrderServiceDoesNotRollbackReservationsAgainWhenPaymentExpirationIsRepe
 	require.NoError(t, db.Where("user_id = ?", userID).First(&savedLoyalty).Error)
 	require.Equal(t, 1000, savedLoyalty.AvailablePoints)
 	require.Equal(t, 0, savedLoyalty.UsedPoints)
-	require.NoError(t, db.Where("code = ?", "EXPIRE-ONCE").First(&savedCoupon).Error)
+	require.NoError(t, db.Where("code = ?", "RENAMED-EXPIRE").First(&savedCoupon).Error)
 	require.Equal(t, 0, savedCoupon.UsedCount)
 }
 

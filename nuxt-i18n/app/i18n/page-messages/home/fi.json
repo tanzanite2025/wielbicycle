@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5 vuoden takuu",
+      "description": "Takuun piiriin kuuluvilla kiekoilla ja vanteilla on viiden vuoden takuu ostopäivästä."
+    },
+    "crashReplacement": {
+      "title": "3 vuoden vaihtoturva kolarissa",
+      "description": "Ehdot täyttävä alkuperäinen ostaja saa 10 % alennuksen kolarissa vaurioituneen tuotteen korvaajasta kolmen vuoden ajan ostosta."
+    },
+    "claimResponse": {
+      "title": "Yhteydenotto 24 tunnissa",
+      "description": "Kun ilmoitat tapaturmaisesta vauriosta, otamme yhteyttä 24 tunnin kuluessa tietojen vahvistamiseksi."
+    }
+  },
   "meta": {
     "title": "Hiilikuituvanteet ja kiekkosetit huolella valmistettuna",
     "description": "Talon sisäinen hiilirakenne ja laadunvalvonta – suunniteltu nopeutta, jäykkyyttä ja luotettavuutta varten."

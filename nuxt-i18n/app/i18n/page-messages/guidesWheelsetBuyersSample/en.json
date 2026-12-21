@@ -1,16 +1,31 @@
 {
   "serviceArea": {
     "title": "Service area: mainland China only (excluding Hong Kong, Macao, and Taiwan)",
+    "mobileTitle": "View service area",
     "body": "Professional wheel building is currently available only for addresses within mainland China. Components must be sent from a mainland China address to the confirmed workshop address, and finished wheels can only be returned to a mainland China address. Overseas, Hong Kong, Macao, Taiwan, and other cross-border shipments are not supported. Confirm the address, accepted parts, and shipping cost in chat before sending anything."
   },
   "professional": {
-    "title": "Professional Wheel Building Service",
-    "body": "We provide professional wheel building for customers who need compatible hubs, rims, and spokes built at the workshop. Our technicians check the incoming parts, then complete the build, truing, and basic inspection.",
-    "feeTitle": "Assembly fee",
-    "feeBody": "USD 30 per set for standard wheel building; return shipping, replacement parts, special work, and non-standard rework are not included. The confirmed quote is final.",
+    "title": "Custom wheel builds with customer-supplied parts",
+    "body": "You can send your own rims, hubs, spokes, and other parts for the workshop to check for compatibility and assemble. If you need additional parts, choose from the full spoke ranges of SAPIM, DT Swiss, and PILLAR, hubs from DT Swiss, Chris King, and Carbon Ti, and rims from our own brand.",
+    "feeTitle": "Custom wheel build tolerances",
+    "feeBody": "Customers cover shipping both ways. Additional parts, special work and extra rework are quoted separately.",
     "bestForTitle": "Best for",
     "bestForBody": "Customers who can provide complete specifications and a packing list while sending compatible hubs, rims, spokes, and related parts for a professional build.",
-    "button": "Get Wheel Building Quote via Chat"
+    "button": "Get Wheel Building Quote via Chat",
+    "comparison": {
+      "service": "Service detail",
+      "professionalGrade": "Professional",
+      "raceGrade": "Race",
+      "labor": "Custom build labor per front and rear pair",
+      "sameSideTensionDifference": "Maximum tension difference on the same side",
+      "stressRelief": "Stress relief",
+      "threeCycles": "3 cycles",
+      "untilStable": "Repeat and remeasure until tension and runout readings stop changing",
+      "centerOffset": "Rim offset from hub center",
+      "sharedChecks": "Threadlocker is used. Before delivery, lateral and radial runout are measured, and each must be within {limit} mm.",
+      "workshopReference": "These are general workshop guidelines. Custom builds are checked against the tension difference, stress relief and centering limits of the selected grade."
+    },
+    "finishedWheelsetStandard": "Every complete wheelset in our brand range is built and inspected to the Race standard. The two service levels below apply only to builds with customer-supplied parts. Prices cover labor for a front and rear pair."
   },
   "process": {
     "title": "Service Process",
@@ -23,8 +38,9 @@
       "body": "We check the model, quantity, condition, and damage. If anything is missing or incompatible, we contact you before starting the build."
     },
     "assembly": {
-      "title": "Assembly & testing",
-      "body": "We build and true the wheels to the confirmed spoke length and lacing pattern, then perform spoke-tension and basic safety checks. Special requests must be confirmed in advance."
+      "title": "Wheel building and pre-delivery checks",
+      "body": "We use the agreed spoke length and lacing pattern, then compare tension on the same side with a tension meter. We check for side-to-side and up-and-down movement and make sure the rim is centered over the hub. Confirm special requests before assembly. We also verify that stress relief is complete, share a video or another update with you, and ship only after your approval.",
+      "viewAssemblySteps": "View wheel-building and inspection steps"
     },
     "delivery": {
       "title": "Delivery",
@@ -47,18 +63,23 @@
   },
   "ownBuild": {
     "title": "Building Your Own Wheels?",
-    "body": "If you prefer to assemble yourself using these parts, we support you. Access our technical guides and customization options below.",
-    "holeButton": "Open Rim Hole Pattern Options"
+    "body": "When choosing a rim, compare the {holePatterns}. Once you have selected your parts, check the {tensionRanges} for your build.",
+    "holePatterns": "rim drilling options",
+    "tensionRanges": "spoke tension ranges"
   },
   "customBuilds": {
+    "title": "Custom wheelset options",
+    "pairedWheelset": {
+      "title": "Paired wheelset customization"
+    },
     "mullet": {
-      "title": "Mullet Wheelsets (Mixed Size)",
+      "title": "Wheelset with different wheel diameters",
       "body": "A practical setup for modern MTB builds: 29 inch front + 27.5 inch rear or 27.5 inch front + 26 inch rear. Use this when rollover, grip, and rear-end agility matter more than a matched wheel diameter.",
       "frontTitle": "Front wheel",
       "frontBody": "Prioritizes rollover capability, steering grip, and high-speed stability.",
       "rearTitle": "Rear wheel",
       "rearBody": "Improves acceleration, bike handling, and rear-frame clearance.",
-      "button": "Mullet QUICKBUY"
+      "button": "QUICKBUY for a different-diameter wheelset"
     },
     "singleWheel": {
       "title": "Single Wheel Customization",
@@ -68,38 +89,17 @@
       "button": "Chat about one wheel"
     },
     "mixedRim": {
-      "title": "Mixed Rim Profiles",
-      "body": "Example riding scenarios where mixed rim profiles, with different front and rear specifications, provide a tactical advantage. This approach balances aerodynamics, handling, and durability.",
-      "builderButton": "Open Quick Custom Wheelset Builder",
-      "expertButton": "Consult a Wheelset Expert",
-      "differentModels": {
-        "title": "Different models",
-        "body": "Using completely different rim models, such as a lightweight front and heavy-duty rear, is common in custom builds to balance specific performance needs."
+      "title": "Different front and rear rim specifications",
+      "body": "Choose different rim depths or external widths for the front and rear wheels.",
+      "builderButton": "Open QUICKBUY",
+      "expertButton": "Consult a wheelset expert",
+      "mixedDepth": {
+        "title": "Mixed rim depths",
+        "body": "For example, a 45 mm deep front rim and a 50 mm deep rear rim, selected for each wheel's needs."
       },
-      "differentHeights": {
-        "title": "Different heights",
-        "body": "For example, a 50mm front for handling plus a 60mm rear for aerodynamics and stiffness. This is a common mixed setup for crosswind stability and speed."
-      },
-      "cheatsheet": "Configuration Cheatsheet",
-      "climbing": {
-        "title": "Climbing",
-        "sizes": "Front: 30-40mm. Rear: 40-50mm.",
-        "body": "Front for handling and weight, rear for stiffness."
-      },
-      "aero": {
-        "title": "Aerodynamics",
-        "sizes": "Front: 50-60mm. Rear: 60-80mm.",
-        "body": "Front balances crosswinds, rear maximizes speed."
-      },
-      "training": {
-        "title": "Training / Durability",
-        "sizes": "Front: mid alloy/carbon. Rear: high/wide profile.",
-        "body": "Rear bears load, front preserves comfort."
-      },
-      "versatile": {
-        "title": "Mixed / Versatile",
-        "sizes": "Front: 40-50mm. Rear: 55-65mm.",
-        "body": "A balanced choice for racing and training."
+      "mixedExternalWidth": {
+        "title": "Mixed external widths",
+        "body": "For example, both rims are 50 mm deep, with a 28 mm external width in front and 35 mm at the rear."
       }
     }
   }

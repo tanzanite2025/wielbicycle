@@ -294,3 +294,20 @@ func TestPromotionRiskMemberRateKeepsExactDecimalFraction(t *testing.T) {
 
 	require.Equal(t, "33333333333333333/100000000000000000", rate.RatString())
 }
+
+func TestCouponDescriptionEditPreservesUsageRecordedAfterAdminRead(t *testing.T) {
+	db, marketing := newTestMarketingService(t)
+	seedCoupon(t, db, "LAST-SLOT", "fixed", 10, 1)
+	repo := repository.NewCouponRepository(db)
+	edited, err := repo.FindCouponByCode("LAST-SLOT")
+	require.NoError(t, err)
+	require.NoError(t, marketing.UseCoupon(edited.ID, 42, 1001, 1000))
+	edited.Description = "Updated description"
+	require.NoError(t, repo.UpdateCoupon(edited))
+	require.Equal(t, 1, edited.UsedCount)
+	stored, err := repo.FindCouponByID(edited.ID)
+	require.NoError(t, err)
+	require.Equal(t, edited.Description, stored.Description)
+	require.Equal(t, 1, stored.UsedCount)
+	require.ErrorIs(t, repo.IncrementUsedCount(stored.ID), repository.ErrCouponUsageLimitReached)
+}

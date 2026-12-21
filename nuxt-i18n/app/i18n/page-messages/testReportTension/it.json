@@ -1,5 +1,5 @@
 {
-  "title": "Standard di tensione dei raggi delle ruote",
+  "title": "Guida alla tensione dei raggi per ruote personalizzate",
   "intro": {
     "before": "La tensione è l'anima di una ruota. Personalizziamo la tensione in base a",
     "riderWeight": "Peso del ciclista",
@@ -51,7 +51,7 @@
       "riderWeight": "Peso del ciclista",
       "road": "Corse su strada",
       "mtb": "MTB",
-      "touring": "Touring"
+      "touring": "Cicloturismo"
     },
     "rows": [
       {

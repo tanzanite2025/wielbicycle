@@ -267,7 +267,8 @@ func (r *CartRepository) GetSummary(cartID uint) (*product.CartSummary, error) {
 	query := r.db.Preload("Product.Media", func(db *gorm.DB) *gorm.DB {
 		return db.Order("product_media.sort_order ASC, product_media.id ASC")
 	}).Preload("Variant")
-	err := query.Where("cart_id = ?", cartID).Find(&items).Error
+	// Match the locked order-creation query so remainder cents go to the same lines.
+	err := query.Where("cart_id = ?", cartID).Order("id ASC").Find(&items).Error
 	if err != nil {
 		return nil, err
 	}

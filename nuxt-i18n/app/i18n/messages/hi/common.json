@@ -8,7 +8,7 @@
     "copyFailed": "अपने आप कॉपी नहीं हो सका। ऊपर दिए गए लिंक को चुनकर मैन्युअल रूप से कॉपी करें।",
     "dismiss": "ब्राउज़र का संदेश बंद करें"
   },
-  "close": "Close",
+  "close": "बंद करें",
   "share": "साझा करें",
   "previous": "Previous",
   "next": "Next",
@@ -17,7 +17,7 @@
   "viewAll": "View all",
   "explore": "Explore",
   "currentPage": "Current page",
-  "retry": "Retry",
+  "retry": "फिर से कोशिश करें",
   "yes": "Yes",
   "no": "No",
   "decrease": "Decrease",

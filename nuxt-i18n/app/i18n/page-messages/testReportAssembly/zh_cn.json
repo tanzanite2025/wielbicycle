@@ -1,5 +1,16 @@
 {
   "title": "轮组组装说明",
+  "brandStandard": {
+    "title": "品牌轮组统一出货标准",
+    "intro": "品牌系列成品轮组统一按竞赛级标准组装和质检。",
+    "sameSideTensionDifference": "同侧辐条最大张力差",
+    "stressRelief": "应力释放",
+    "stressReliefBody": "反复释放并复测，直至张力和跳动读数稳定。",
+    "lateralRadialRunout": "轴向与径向跳动",
+    "dishOffset": "车圈中心偏移",
+    "specialRequest": "如需调整品牌轮组的张力或配置，请在下单前联系客服单独确认。",
+    "contact": "联系我们"
+  },
   "homePreview": {
     "viewGuide": "查看完整编轮与质检流程",
     "opensInNewTab": "（在新标签页打开）",
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "以内。"
     },
-    "tensionLink": "查看不同轮组的张力范围",
+    "tensionLink": "查看订制组轮张力参考",
     "tolerances": {
       "title": "公差",
       "lateralRadial": "侧向 / 径向跳动：",

@@ -1,5 +1,16 @@
 {
   "title": "Tekerlek Seti Montaj Talimatları",
+  "brandStandard": {
+    "title": "Marka jant setleri için ortak sevkiyat standardı",
+    "intro": "Marka ürün yelpazemizdeki tüm hazır jant setleri aynı yarış standardına göre örülür ve kontrol edilir.",
+    "sameSideTensionDifference": "Aynı taraftaki teller arasındaki en yüksek gerginlik farkı",
+    "stressRelief": "Gerilim giderme",
+    "stressReliefBody": "Gerginlik ve salgı ölçümleri sabitlenene kadar gerilim giderme ve ölçüm tekrarlanır.",
+    "lateralRadialRunout": "Yanal ve radyal salgı",
+    "dishOffset": "Jant merkezleme sapması",
+    "specialRequest": "Marka jant setinde gerginlik veya donanım için özel ayar istiyorsanız siparişten önce bizimle iletişime geçin.",
+    "contact": "İletişim"
+  },
   "homePreview": {
     "viewGuide": "Tam tekerlek oluşturma kılavuzunu görüntüleyin",
     "opensInNewTab": "(yeni bir sekmede açılır)",
@@ -51,12 +62,12 @@
       "title": "Hazırlık",
       "items": [
         "Sağlam olduklarından emin olmak için tüm bileşenleri inceleyin (jant, göbek, jant telleri, nipeller).",
-        "Xieda jant teli gerilim ölçer ve kendi tasarladığımız diğer birkaç aletle birlikte, bir bombeleme aletine ihtiyaç duymadan merkezleme ayarlamalarına olanak tanıyan, kendi geliştirdiğimiz yarı otomatik tekerlek düzeltme standımızı kullanıyoruz."
+        "Kendi geliştirdiğimiz yarı otomatik akort sehpasında jantı ayrı bir merkezleme mastarı kullanmadan göbeğe göre ortalıyoruz. Ayrıca Xieda tel gerginliği ölçer ve kendi tasarladığımız diğer aletleri kullanıyoruz."
       ],
       "images": [
         {
           "alt": "Kendi geliştirdiği tekerlek düzeltme standı",
-          "caption": "Düzeltme Standı"
+          "caption": "Akort sehpası"
         },
         {
           "alt": "Tekerlek oluşturma araçları",
@@ -127,7 +138,7 @@
           "alt": "Kendi geliştirdiği tekerlek yapım ekipmanı"
         },
         {
-          "alt": "Gerginliği düzeltme ve kontrol etme"
+          "alt": "Tekerlek akordu ve tel gerginliğinin ölçülmesi"
         }
       ]
     },
@@ -162,14 +173,14 @@
   "notes": {
     "title": "Önemli Teknik Notlar",
     "spokeTension": {
-      "title": "Gerginliği Konuştu",
+      "title": "Tel gerginliği",
       "bodyBefore": "Gerilim değerleri belirli konfigürasyonlara göre değişir. Tipik aralıklar şunlardır:",
       "range": "100-135 KGF",
       "bodyMiddle": ". Aynı taraftaki gerilim farklılıkları genellikle şu aralıkta olmalıdır:",
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Farklı tekerlek setlerinin gerginlik aralığını kontrol edin",
+    "tensionLink": "Özel örüm için gerginlik rehberi",
     "tolerances": {
       "title": "Toleranslar",
       "lateralRadial": "Yanal/Radyal salgı:",

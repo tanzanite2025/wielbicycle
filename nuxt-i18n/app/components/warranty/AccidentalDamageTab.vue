@@ -56,7 +56,7 @@
 
          <div class="relative pl-12">
            <div class="absolute left-0 top-0 w-8 h-8 rounded-full tz-surface-panel border tz-border-subtle flex items-center justify-center tz-text-secondary font-bold text-sm shadow-md">5</div>
-           <h3 class="tz-text-secondary font-bold text-lg mb-2 pt-0.5">
+           <h3 id="crash-replacement-claim-process" class="scroll-mt-[calc(var(--tz-site-header-spacer-height)+1rem)] tz-text-secondary font-bold text-lg mb-2 pt-0.5">
              {{ t('warrantyAccidentalDamage.sections.claimProcess.title') }}
            </h3>
            <ul class="space-y-3 tz-text-secondary text-sm leading-relaxed list-disc pl-4 marker:text-emerald-600/60">

@@ -1,5 +1,16 @@
 {
-  "title": "Monteringsanvisningar för  hjulset",
+  "title": "Anvisningar för hjulbygge",
+  "brandStandard": {
+    "title": "Enhetlig leveransstandard för märkeshjul",
+    "intro": "Alla kompletta hjulset i vårt eget sortiment byggs och kontrolleras enligt samma tävlingsstandard.",
+    "sameSideTensionDifference": "Största spänningsskillnad mellan ekrar på samma sida",
+    "stressRelief": "Spänningsavlastning",
+    "stressReliefBody": "Spänningsavlastning och mätning upprepas tills ekerspänning och kast är stabila.",
+    "lateralRadialRunout": "Sidokast och radialkast",
+    "dishOffset": "Avvikelse i fälgens centrering",
+    "specialRequest": "Kontakta oss före beställning för en individuell justering av spänning eller utförande på ett märkeshjul.",
+    "contact": "Kontakta oss"
+  },
   "homePreview": {
     "viewGuide": "Se hela hjulbyggarguiden",
     "opensInNewTab": "(öppnas i en ny flik)",
@@ -51,12 +62,12 @@
       "title": "Förberedelse",
       "items": [
         "Inspektera alla komponenter för att säkerställa att de är intakta (fälg, nav, ekrar, nipplar).",
-        "Vi använder vårt egenutvecklade halvautomatiska hjulstativ, som tillåter centreringsjusteringar utan behov av diskverktyg, tillsammans med Xieda ekerspänningsmätare och flera andra verktyg som vi har designat själva."
+        "Med vårt egenutvecklade halvautomatiska riktställ kan vi centrera fälgen över navet utan separat centreringsverktyg. Vi använder också en ekerspänningsmätare från Xieda och andra verktyg som vi själva har konstruerat."
       ],
       "images": [
         {
           "alt": "Egenutvecklat hjulstativ",
-          "caption": "Truing Stand"
+          "caption": "Riktställ"
         },
         {
           "alt": "Hjulbyggnadsverktyg",
@@ -127,7 +138,7 @@
           "alt": "Egenutvecklad hjulbyggnadsutrustning"
         },
         {
-          "alt": "Trua och kontrollera spänningen"
+          "alt": "Riktning av hjulet och mätning av ekerspänningen"
         }
       ]
     },
@@ -169,11 +180,11 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Kontrollera spänningsintervallet för olika hjulsatser",
+    "tensionLink": "Spänning för specialbyggda hjul",
     "tolerances": {
       "title": "Toleranser",
-      "lateralRadial": "Lateral/Radial runout:",
-      "dishOffset": "Dish offset:",
+      "lateralRadial": "Sidokast och höjdkast:",
+      "dishOffset": "Avvikelse från mittläget:",
       "maximum02": "≤ 0.2 mm",
       "maximum05": "≤ 0.5 mm"
     },

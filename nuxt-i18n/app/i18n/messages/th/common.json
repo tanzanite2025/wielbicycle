@@ -8,7 +8,7 @@
     "copyFailed": "ไม่สามารถคัดลอกอัตโนมัติได้ โปรดเลือกลิงก์ด้านบนแล้วคัดลอกด้วยตนเอง",
     "dismiss": "ปิดข้อความเบราว์เซอร์"
   },
-  "close": "Close",
+  "close": "ปิด",
   "share": "แชร์",
   "previous": "Previous",
   "next": "Next",
@@ -17,7 +17,7 @@
   "viewAll": "View all",
   "explore": "Explore",
   "currentPage": "Current page",
-  "retry": "Retry",
+  "retry": "ลองอีกครั้ง",
   "yes": "Yes",
   "no": "No",
   "decrease": "Decrease",

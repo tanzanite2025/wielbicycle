@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5 jaar garantie",
+      "description": "De garantie op in aanmerking komende wielen en velgen geldt vijf jaar vanaf de aankoop."
+    },
+    "crashReplacement": {
+      "title": "3 jaar vervanging na een val",
+      "description": "De oorspronkelijke koper krijgt onder de voorwaarden binnen drie jaar na aankoop 10% korting op vervanging na een val."
+    },
+    "claimResponse": {
+      "title": "Contact binnen 24 uur",
+      "description": "Na je melding van ongevalsschade nemen we binnen 24 uur contact op om de details te controleren."
+    }
+  },
   "meta": {
     "title": "Carbonvelgen en wielsets, gemaakt met vakmanschap",
     "description": "Eigen carbonlaminering en kwaliteitscontrole, ontworpen voor snelheid, stijfheid en betrouwbaarheid."

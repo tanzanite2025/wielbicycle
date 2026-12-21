@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "Waranti 5 tahun",
+      "description": "Roda dan rim yang layak dilindungi selama lima tahun dari tarikh pembelian."
+    },
+    "crashReplacement": {
+      "title": "3 tahun penggantian akibat kemalangan",
+      "description": "Pembeli asal yang layak mendapat diskaun 10% untuk penggantian akibat kemalangan dalam tempoh tiga tahun dari tarikh pembelian."
+    },
+    "claimResponse": {
+      "title": "Dihubungi dalam 24 jam",
+      "description": "Selepas anda membuat tuntutan kerosakan akibat kemalangan, kami akan menghubungi anda dalam masa 24 jam untuk mengesahkan butirannya."
+    }
+  },
   "meta": {
     "title": "Rim dan set roda karbon, dihasilkan dengan teliti",
     "description": "Susunan karbon dalaman dan QC—dicipta untuk kelajuan, kekakuan dan kebolehpercayaan."

@@ -17,14 +17,14 @@
     "assembly": {
       "label": "Laufradbau und Qualitätskontrollen",
       "authorByline": "Von {author}",
-      "description": "Befolgen Sie jeden Laufradbauschritt vom Schnüren und Spannen bis zum Zentrieren, Spannungsabbau und Endkontrolle. Sehen Sie, wie Speichenspannung, Rundlauf und Speichenteller überprüft werden.",
-      "searchTitle": "Laufradbau, Speichenspannung und Qualitätsprüfungen",
+      "description": "Sehen Sie den einheitlichen Rennstandard für fertige Marken-Laufräder sowie den Aufbau und die Endkontrolle von Spannung, Rundlauf und Zentrierung.",
+      "searchTitle": "Auslieferungsstandard für Marken-Laufräder und Qualitätsprüfung",
       "searchImageAlt": "Überprüfung der Speichenspannung beim Laufradbau und Zentrieren",
       "breadcrumbHome": "Startseite",
       "structuredDataAssemblyName": "Montageanleitung für Radsätze",
       "structuredDataAssemblyDescription": "Umfasst die Komponentenvorbereitung, Speichenschnürung und Nippelinstallation, progressives Spannen, Zentrieren, Spannungsabbau und Endkontrolle von Rundlauf und Radschüssel.",
-      "structuredDataTensionName": "Radspeichenspannungsstandard",
-      "structuredDataTensionDescription": "Erklärt die Spannungsreferenzbereiche der Antriebsseite nach Fahrergewicht und Nutzung, den typischen Unterschied zwischen den Seiten und wie die Werkstatt Spannungsgrenzen und Stabilität prüft."
+      "structuredDataTensionName": "Speichenspannung bei individuellen Laufradaufbauten",
+      "structuredDataTensionDescription": "Spannung ist die Seele eines Rades. Wir passen die Spannung basierend auf anFahrergewicht,Nutzung, undFelgenmaterialum Steifigkeit, Haltbarkeit und Komfort in Einklang zu bringen."
     }
   }
 }

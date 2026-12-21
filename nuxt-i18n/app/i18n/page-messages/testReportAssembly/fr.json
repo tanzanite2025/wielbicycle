@@ -1,5 +1,16 @@
 {
   "title": "Instructions d'assemblage de la paire de roues",
+  "brandStandard": {
+    "title": "Norme de livraison commune pour les roues de notre marque",
+    "intro": "Toutes les paires de roues complètes de notre marque sont montées et contrôlées selon le même standard de compétition.",
+    "sameSideTensionDifference": "Écart maximal de tension entre les rayons d’un même côté",
+    "stressRelief": "Détente des contraintes",
+    "stressReliefBody": "La détente et les mesures sont répétées jusqu’à stabilisation de la tension et du voile.",
+    "lateralRadialRunout": "Voiles latéral et radial",
+    "dishOffset": "Écart de centrage de la jante",
+    "specialRequest": "Pour un réglage particulier de la tension ou de la configuration d’une roue de notre marque, contactez-nous avant la commande.",
+    "contact": "Nous contacter"
+  },
   "homePreview": {
     "viewGuide": "Voir le guide complet de construction de roues",
     "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
@@ -51,12 +62,12 @@
       "title": "Préparation",
       "items": [
         "Inspectez tous les composants pour vous assurer qu'ils sont intacts (jante, moyeu, rayons, écrous).",
-        "Nous utilisons notre support de dressage de roues semi-automatique développé par nos soins, qui permet des réglages de centrage sans avoir besoin d'un outil de bombage, ainsi que le tensiomètre à rayons Xieda et plusieurs autres outils que nous avons conçus nous-mêmes."
+        "Notre banc de dévoilage semi-automatique permet de centrer la jante par rapport au moyeu sans jauge de centrage séparée. Nous utilisons aussi un tensiomètre Xieda et d’autres outils conçus à l’atelier."
       ],
       "images": [
         {
           "alt": "Support de dressage de roues auto-développé",
-          "caption": "Support de dressage"
+          "caption": "Banc de dévoilage"
         },
         {
           "alt": "Outils de construction de roues",
@@ -118,7 +129,7 @@
     "truing": {
       "title": "Régler le voile de la roue",
       "items": [
-        "Placez l'essieu monté dans le support de dressage (notre station de dressage exclusive assure un centrage précis).",
+        "Placez la roue sur le banc de dévoilage pour contrôler son centrage par rapport au moyeu.",
         "Ajustez la tension des rayons pour corriger les écarts latéraux (d'un côté à l'autre) et les écarts radiaux (de haut en bas).",
         "Vérifiez le centrage de la jante par rapport au moyeu (parapluie de la roue) pour assurer un alignement correct."
       ],
@@ -127,7 +138,7 @@
           "alt": "Équipement de construction de roues auto-développé"
         },
         {
-          "alt": "Vérification et vérification de la tension"
+          "alt": "Dévoilage de la roue et mesure de la tension des rayons"
         }
       ]
     },
@@ -141,7 +152,7 @@
     "finalInspection": {
       "title": "Inspection finale",
       "items": [
-        "Confirmez la tension uniforme des rayons et appliquez un frein-filet à faible résistance pour garantir la stabilité à long terme de l'essieu.",
+        "Vérifiez que les rayons d’un même côté ont une tension homogène, puis appliquez un frein-filet de faible résistance pour stabiliser le montage dans la durée.",
         "Faites tourner la roue pour vérifier la rotation fluide et le centrage correct.",
         "Installez le fond de jante et, si nécessaire, montez le pneu."
       ],
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Vérifier la plage de tension des différents essieux",
+    "tensionLink": "Tension pour montage personnalisé",
     "tolerances": {
       "title": "Tolérances",
       "lateralRadial": "Voile latéral/radial :",

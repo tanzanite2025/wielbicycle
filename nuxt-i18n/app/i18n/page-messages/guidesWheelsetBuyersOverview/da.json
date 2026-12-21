@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Åbner dæksystemguiden i en ny fane til slange-, slangeløs-, krogløs- og rørføring.",
     "freehubGuideNewTab": "Åbner fanen Vælg freehub i en ny fane for freehub-kompatibilitetsvejledning.",
     "safetyInstructionsTab": "Skifter til fanen Sikkerhedsinstruktioner for montering af hjulsæt og sikkerhedstjek før kørsel.",
-    "mulletQuickBuyEntry": "Åbner QUICKBUY post-popover fra Mullet Wheelsets-sektionen for en bestilling af hjulsæt i blandet størrelse.",
-    "singleWheelChat": "Åbner chat-widgetten for en enkelt for- eller baghjulsudskiftning eller tilpasningsforespørgsel.",
+    "customBuildsExpertChat": "Åbner chatten, så du kan få rådgivning om hjulsæt og tilpasning.",
     "sampleAssemblyTab": "Skifter til fanen Hjulbygning og brugerdefinerede konstruktioner for mullet-hjulsæt, enkelthjulstilpasning og blandede fælgprofiler."
   }
 }

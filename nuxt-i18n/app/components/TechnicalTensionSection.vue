@@ -17,12 +17,14 @@
           :caption="t('testReportTension.image.caption')"
           class="tension-image rounded-xl max-w-lg w-full"
         />
-        <NuxtLink
-          :to="localePath('/technology/wheel-building-quality-checks')"
-          class="premium-button tension-link"
-        >
-          {{ t('testReportTension.assemblyLink') }}
-        </NuxtLink>
+        <slot name="assembly-navigation" :label="t('testReportTension.assemblyLink')">
+          <NuxtLink
+            :to="localePath('/technology/wheel-building-quality-checks')"
+            class="premium-button tension-link"
+          >
+            {{ t('testReportTension.assemblyLink') }}
+          </NuxtLink>
+        </slot>
       </div>
     </div>
 
@@ -73,10 +75,10 @@
         <span class="tension-unit text-[14px] font-mono">{{ t('testReportTension.table.unit') }}</span>
       </div>
       <div class="overflow-x-auto">
-        <table class="tension-table min-w-full text-left text-sm">
+        <table class="tension-table min-w-full text-start text-sm">
           <thead>
             <tr>
-              <th>{{ t('testReportTension.table.headers.riderWeight') }}</th>
+              <th class="tension-table__row-label-heading">{{ t('testReportTension.table.headers.riderWeight') }}</th>
               <th>{{ t('testReportTension.table.headers.road') }}</th>
               <th>{{ t('testReportTension.table.headers.mtb') }}</th>
               <th>{{ t('testReportTension.table.headers.touring') }}</th>
@@ -100,30 +102,6 @@
       </div>
     </div>
 
-    <div class="tension-panel tension-panel--process p-5 md:p-6">
-      <h3 class="tension-title tension-title--section mb-6">
-        {{ t('testReportTension.process.title') }}
-      </h3>
-
-      <div class="tension-timeline relative pl-6 space-y-8">
-        <div
-          v-for="index in 4"
-          :key="`process-${index}`"
-          class="tension-step relative"
-          :class="`tension-step--${['one', 'two', 'three', 'four'][index - 1]}`"
-        >
-          <span class="tension-step__marker absolute">
-            <span class="tension-step__dot block" />
-          </span>
-          <h4 class="text-sm font-bold tz-text-primary">
-            {{ t(`testReportTension.process.steps.${index - 1}.title`) }}
-          </h4>
-          <p class="text-[14px] tz-text-secondary mt-1">
-            {{ t(`testReportTension.process.steps.${index - 1}.body`) }}
-          </p>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -182,10 +160,6 @@ watch(locale, (nextLocale) => {
   margin-bottom: 1rem;
 }
 
-.tension-panel--process .tension-title--section {
-  margin-bottom: 1.5rem;
-}
-
 .tension-title--section::before {
   width: 0.4rem;
   height: 0.4rem;
@@ -238,7 +212,7 @@ watch(locale, (nextLocale) => {
 
 .tension-option {
   border: 1px solid var(--tension-border);
-  border-left: 2px solid var(--tension-accent);
+  border-inline-start: 2px solid var(--tension-accent);
   background: var(--tension-soft-surface);
 }
 
@@ -286,6 +260,15 @@ watch(locale, (nextLocale) => {
   font-weight: 600;
 }
 
+.tension-table__row-label-heading {
+  text-align: start;
+}
+
+.tension-table th:not(:first-child),
+.tension-table td:not(:first-child) {
+  text-align: center;
+}
+
 .tension-table tbody tr {
   transition: background-color 0.18s ease;
 }
@@ -314,37 +297,6 @@ watch(locale, (nextLocale) => {
 .tension-note strong {
   color: var(--tension-accent);
   font-weight: 600;
-}
-
-.tension-timeline {
-  border-left: 1px solid rgba(5, 150, 105, 0.22);
-}
-
-.tension-step__marker {
-  top: 0.05rem;
-  left: -1.9rem;
-  padding: 0.35rem;
-  background: var(--tz-card-surface);
-}
-
-.tension-step__dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 9999px;
-  background: var(--tension-accent);
-  box-shadow: 0 0 0 3px var(--tension-accent-soft);
-}
-
-.tension-step--two .tension-step__dot {
-  opacity: 0.82;
-}
-
-.tension-step--three .tension-step__dot {
-  opacity: 0.64;
-}
-
-.tension-step--four .tension-step__dot {
-  opacity: 0.46;
 }
 
 @media (max-width: 640px) {

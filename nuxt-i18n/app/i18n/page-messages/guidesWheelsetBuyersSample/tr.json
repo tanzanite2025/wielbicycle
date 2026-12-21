@@ -1,16 +1,31 @@
 {
   "serviceArea": {
     "title": "Hizmet alanı: yalnızca Çin ana karası (Hong Kong, Makao ve Tayvan hariç)",
+    "mobileTitle": "Hizmet bölgesini görüntüle",
     "body": "Profesyonel tekerlek oluşturma özelliği şu anda yalnızca Çin ana karasındaki adresler için mevcuttur. Bileşenler Çin ana karasındaki bir adresten onaylanmış atölye adresine gönderilmelidir ve tamamlanmış jantlar yalnızca Çin anakarasındaki bir adrese iade edilebilir. Denizaşırı, Hong Kong, Makao, Tayvan ve diğer sınır ötesi gönderiler desteklenmemektedir. Herhangi bir şey göndermeden önce sohbette adresi, kabul edilen parçaları ve nakliye ücretini onaylayın."
   },
   "professional": {
-    "title": "Profesyonel Tekerlek Yapma Hizmeti",
-    "body": "Atölyede uyumlu göbekler, jantlar ve jant tellerine ihtiyaç duyan müşteriler için profesyonel jant yapımı sağlıyoruz. Teknisyenlerimiz gelen parçaları kontrol eder, ardından yapım, düzeltme ve temel incelemeyi tamamlar.",
-    "feeTitle": "Montaj ücreti",
-    "feeBody": "USD Standart tekerlek yapımı için set başına 30; iade nakliyesi, yedek parçalar, özel işler ve standart dışı yeniden işlemeler dahil değildir. Onaylanan teklif nihaidir.",
+    "title": "Gönderdiğiniz parçalarla özel tekerlek örümü",
+    "body": "Kendi jantınızı, göbeğinizi, tellerinizi ve diğer parçalarınızı gönderebilirsiniz. Atölye uyumluluğu kontrol ettikten sonra montajı yapar. Ek parça gerektiğinde SAPIM, DT Swiss ve PILLAR’ın tüm tel serilerinden, DT Swiss, Chris King ve Carbon Ti göbeklerinden ve kendi markamızın jantlarından seçim yapabilirsiniz.",
+    "feeTitle": "Müşteri parçalarıyla örülen tekerleklerin kontrol sınırları",
+    "feeBody": "Gidiş ve dönüş kargosunu müşteri karşılar. Ek parçalar, özel işlemler ve ilave düzeltmeler ayrıca fiyatlandırılır.",
     "bestForTitle": "Şunun için en iyisi:",
     "bestForBody": "Profesyonel bir yapı için uyumlu göbekler, jantlar, jant telleri ve ilgili parçaları gönderirken tüm özellikleri ve paketleme listesini sunabilen müşteriler.",
-    "button": "Sohbet yoluyla Tekerlek Yapım Teklifi Alın"
+    "button": "Sohbet yoluyla Tekerlek Yapım Teklifi Alın",
+    "comparison": {
+      "service": "Hizmet",
+      "professionalGrade": "Profesyonel",
+      "raceGrade": "Yarış",
+      "labor": "Ön ve arka tekerlek çifti için örüm ücreti",
+      "sameSideTensionDifference": "Aynı taraftaki teller arasında en yüksek gerginlik farkı",
+      "stressRelief": "Gerilim giderme",
+      "threeCycles": "3 tur",
+      "untilStable": "Tel gerginliği ve salgı ölçümleri artık değişmeyene kadar işlem ve ölçüm tekrarlanır",
+      "centerOffset": "Jantın göbek merkezine göre sapması",
+      "sharedChecks": "Vida sabitleyici kullanılır. Teslimattan önce yanal ve radyal salgı ölçülür; her biri {limit} mm içinde olmalıdır.",
+      "workshopReference": "Burada genel atölye uygulamaları açıklanır. Özel örümde tel gerginliği farkı, gerilim giderme ve merkezleme seçilen seviyeye göre kontrol edilir."
+    },
+    "finishedWheelsetStandard": "Markamızın tüm hazır tekerlek setleri Yarış standardına göre örülür ve kontrol edilir. Aşağıdaki iki seviye yalnızca müşterinin gönderdiği parçalarla yapılan örüm için geçerlidir. Fiyatlar ön ve arka tekerlek çiftinin işçilik ücretidir."
   },
   "process": {
     "title": "Hizmet Süreci",
@@ -23,8 +38,9 @@
       "body": "Modelini, miktarını, durumunu ve hasarını kontrol ediyoruz. Eksik veya uyumsuz bir şey varsa yapıya başlamadan önce sizinle iletişime geçiyoruz."
     },
     "assembly": {
-      "title": "Montaj ve test",
-      "body": "Tekerlekleri onaylanan jant teli uzunluğuna ve örüm düzenine göre örüp akordunu yapıyoruz. Ardından tel gerginliğini ve temel güvenlik koşullarını kontrol ediyoruz. Özel istekler önceden onaylanmalıdır."
+      "title": "Tekerlek örümü ve teslimat öncesi kontroller",
+      "body": "Tekerleği kararlaştırılan tel uzunluğu ve örüm düzeniyle örer, aynı taraftaki tellerin gerginliğini ölçüm cihazıyla karşılaştırırız. Yanal ve radyal salgıyı ve jantın göbeğe göre merkezde olduğunu kontrol ederiz. Özel isteklerinizi montajdan önce teyit edin. Gerilim giderme işleminin tamamlandığını da kontrol eder, video veya başka bir bilgilendirme paylaşır ve yalnızca onayınızdan sonra göndeririz.",
+      "viewAssemblySteps": "Jant yapımı ve kontrol adımlarını görüntüle"
     },
     "delivery": {
       "title": "Teslimat",
@@ -47,18 +63,23 @@
   },
   "ownBuild": {
     "title": "Kendi Tekerleklerinizi mi Yapıyorsunuz?",
-    "body": "Bu parçaları kullanarak montajı kendiniz yapmayı tercih ederseniz size destek oluyoruz. Aşağıdaki teknik kılavuzlarımıza ve özelleştirme seçeneklerimize erişin.",
-    "holeButton": "Açık Jant Deliği Desen Seçenekleri"
+    "body": "Jant seçerken {holePatterns} karşılaştırın. Parçalarınızı seçtikten sonra tekerleğiniz için {tensionRanges} inceleyin.",
+    "holePatterns": "jant delik düzenlerini",
+    "tensionRanges": "tel gerginliği aralıklarını"
   },
   "customBuilds": {
+    "title": "Özel jant seti seçenekleri",
+    "pairedWheelset": {
+      "title": "Komple jant seti özelleştirme"
+    },
     "mullet": {
-      "title": "Mullet jant seti (farklı tekerlek çapları)",
+      "title": "Farklı tekerlek çaplarına sahip jant seti",
       "body": "Modern MTB kurulumları için pratik bir seçenek: önde 29 inç + arkada 27.5 inç veya önde 27.5 inç + arkada 26 inç. Bunu, engelleri aşma, kavrama ve arka tarafın çevikliğinin eşleşen tekerlek çapından daha önemli olduğu durumlarda kullanın.",
       "frontTitle": "Ön tekerlek",
       "frontBody": "Devrilme kabiliyetine, direksiyon tutuşuna ve yüksek hızda stabiliteye öncelik verir.",
       "rearTitle": "Arka tekerlek",
       "rearBody": "Hızlanmayı, bisiklet kullanımını ve arka çerçeve açıklığını artırır.",
-      "button": "Mullet jant seti için QUICKBUY"
+      "button": "Farklı çaplı jant seti için QUICKBUY"
     },
     "singleWheel": {
       "title": "Tek Tekerlek Özelleştirme",
@@ -68,38 +89,17 @@
       "button": "Bir tekerlek hakkında sohbet edin"
     },
     "mixedRim": {
-      "title": "Karışık Jant Profilleri",
-      "body": "Farklı ön ve arka özelliklere sahip karışık jant profillerinin taktiksel avantaj sağladığı örnek sürüş senaryoları. Bu yaklaşım aerodinamiği, yol tutuşunu ve dayanıklılığı dengeler.",
-      "builderButton": "Hızlı Özel Tekerlek Seti Oluşturucuyu Aç",
-      "expertButton": "Bir Tekerlek Seti Uzmanına Danışın",
-      "differentModels": {
-        "title": "Farklı modeller",
-        "body": "Hafif ön ve ağır hizmet tipi arka gibi tamamen farklı jant modellerinin kullanılması, özel performans ihtiyaçlarını dengelemek için özel yapımlarda yaygındır."
+      "title": "Ön ve arka jant için farklı özellikler",
+      "body": "Ön ve arka tekerlek için farklı jant yüksekliği veya dış genişlik seçilebilir.",
+      "builderButton": "QUICKBUY’ı aç",
+      "expertButton": "Jant seti uzmanına danış",
+      "mixedDepth": {
+        "title": "Farklı jant yükseklikleri",
+        "body": "Örneğin, her tekerleğin kullanımına göre önde 45 mm, arkada 50 mm jant yüksekliği."
       },
-      "differentHeights": {
-        "title": "Farklı yükseklikler",
-        "body": "Örneğin, yol tutuşu için 50 mm'lik bir ön kısım ve aerodinamik ve sertlik için 60 mm'lik bir arka kısım. Bu, yan rüzgar stabilitesi ve hızı için yaygın olarak kullanılan bir karma kurulumdur."
-      },
-      "cheatsheet": "Yapılandırma Kopya Sayfası",
-      "climbing": {
-        "title": "Tırmanma",
-        "sizes": "Ön: 30-40mm. Arka: 40-50 mm.",
-        "body": "Taşıma ve ağırlık için ön, sertlik için arka."
-      },
-      "aero": {
-        "title": "Aerodinamik",
-        "sizes": "Ön: 50-60mm. Arka: 60-80 mm.",
-        "body": "Ön yan rüzgarları dengeler, arka ise hızı maksimuma çıkarır."
-      },
-      "training": {
-        "title": "Eğitim / Dayanıklılık",
-        "sizes": "Ön: orta alaşım/karbon. Arka: yüksek/geniş profil.",
-        "body": "Arka kısım yükü taşır, ön kısım ise konforu korur."
-      },
-      "versatile": {
-        "title": "Karışık / Çok Yönlü",
-        "sizes": "Ön: 40-50mm. Arka: 55-65 mm.",
-        "body": "Yarış ve antrenman için dengeli bir seçim."
+      "mixedExternalWidth": {
+        "title": "Farklı dış genişlikler",
+        "body": "Örneğin, her iki jantın yüksekliği 50 mm; öndeki dış genişlik 28 mm, arkadaki 35 mm."
       }
     }
   }

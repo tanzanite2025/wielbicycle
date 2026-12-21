@@ -166,7 +166,12 @@ func (r *CouponRepository) FindCouponsForRiskAnalysis(limit int) ([]coupon.Coupo
 
 // UpdateCoupon 更新优惠券
 func (r *CouponRepository) UpdateCoupon(c *coupon.Coupon) error {
-	return r.db.Save(c).Error
+	result := r.db.Model(c).Select("*").Omit("ID", "UsedCount", "CreatedAt", "DeletedAt").
+		Clauses(clause.Returning{}).Updates(c)
+	if result.Error == nil && result.RowsAffected == 0 {
+		return gorm.ErrRecordNotFound
+	}
+	return result.Error
 }
 
 // IncrementUsedCount 增加使用次数
@@ -181,11 +186,6 @@ func (r *CouponRepository) IncrementUsedCount(id uint) error {
 		return ErrCouponUsageLimitReached
 	}
 	return nil
-}
-
-func (r *CouponRepository) DecrementUsedCount(id uint) error {
-	return r.db.Model(&coupon.Coupon{}).Where("id = ? AND used_count > 0", id).
-		UpdateColumn("used_count", gorm.Expr("used_count - ?", 1)).Error
 }
 
 // DeleteCoupon 删除优惠券
@@ -220,18 +220,23 @@ func (r *CouponRepository) FindCouponUsageByOrderID(orderID uint) (*coupon.Coupo
 	return &usage, nil
 }
 
-func (r *CouponRepository) ReverseCouponUsageByOrderID(orderID uint, reversedAt time.Time, reason string) error {
-	if reversedAt.IsZero() {
-		reversedAt = time.Now().UTC()
+// ReleaseCouponUsageForOrder runs inside the order cancellation or expiration transaction.
+func (r *CouponRepository) ReleaseCouponUsageForOrder(orderID uint, reversedAt time.Time, reason string) error {
+	usage, err := r.FindCouponUsageByOrderID(orderID)
+	if err != nil {
+		return err
 	}
-
-	return r.db.Model(&coupon.CouponUsage{}).
-		Where("order_id = ? AND status = ?", orderID, coupon.CouponUsageStatusApplied).
+	result := r.db.Model(usage).Where("status = ?", coupon.CouponUsageStatusApplied).
 		Updates(map[string]interface{}{
 			"status":          coupon.CouponUsageStatusReversed,
 			"reversed_at":     reversedAt,
 			"reversal_reason": reason,
-		}).Error
+		})
+	if result.Error != nil || result.RowsAffected == 0 {
+		return result.Error
+	}
+	return r.db.Unscoped().Model(&coupon.Coupon{}).Where("id = ? AND used_count > 0", usage.CouponID).
+		UpdateColumn("used_count", gorm.Expr("used_count - ?", 1)).Error
 }
 
 // CountUserCouponUsage 统计用户使用某优惠券的次数

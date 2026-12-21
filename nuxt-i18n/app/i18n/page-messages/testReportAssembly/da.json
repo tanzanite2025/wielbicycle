@@ -1,5 +1,16 @@
 {
   "title": "Hjulsæt monteringsvejledning",
+  "brandStandard": {
+    "title": "Fælles leveringsstandard for mærkehjulsæt",
+    "intro": "Alle komplette hjulsæt i vores mærkesortiment bygges og kontrolleres efter én fælles konkurrencesstandard.",
+    "sameSideTensionDifference": "Maksimal spændingsforskel mellem eger på samme side",
+    "stressRelief": "Spændingsaflastning",
+    "stressReliefBody": "Spændingen aflastes og måles igen, indtil spænding og kast er stabile.",
+    "lateralRadialRunout": "Sideværts og radialt kast",
+    "dishOffset": "Fælgens centrering",
+    "specialRequest": "Kontakt os før bestilling for at aftale en individuel justering af et mærkehjulsæt.",
+    "contact": "Kontakt os"
+  },
   "homePreview": {
     "viewGuide": "Se hele hjulbygningsvejledningen",
     "opensInNewTab": "(åbner i en ny fane)",
@@ -51,12 +62,12 @@
       "title": "Forberedelse",
       "items": [
         "Efterse alle komponenter for at sikre, at de er intakte (fælg, nav, eger, nipler).",
-        "Vi bruger vores egenudviklede semi-automatiske hjulstativ, som tillader centreringsjusteringer uden behov for et opvaskeværktøj, sammen med Xieda egerspændingsmåleren og flere andre værktøjer, vi selv har designet."
+        "Med vores egen halvautomatiske opretningsstander kan vi centrere fælgen over navet uden en separat centreringsmåler. Vi bruger også en Xieda-egerspændingsmåler og andre værktøjer, som vi selv har udviklet."
       ],
       "images": [
         {
           "alt": "Selvudviklet hjulstativ",
-          "caption": "Truing Stand"
+          "caption": "Opretningsstativ"
         },
         {
           "alt": "Hjulbygningsværktøj",
@@ -127,7 +138,7 @@
           "alt": "Selvudviklet hjulbyggeudstyr"
         },
         {
-          "alt": "True og kontrollere spænding"
+          "alt": "Opretning af hjulet og måling af egerspændingen"
         }
       ]
     },
@@ -145,7 +156,7 @@
         "Drej hjulet for at kontrollere jævn rotation og korrekt centrering.",
         "Monter fælgtape og monter dækket om nødvendigt."
       ],
-      "complete": "Process Complete",
+      "complete": "Kontrollen er afsluttet",
       "images": [
         {
           "alt": "Tubeless fælgtape installation"
@@ -169,11 +180,11 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Kontroller spændingsområdet for forskellige hjulsæt",
+    "tensionLink": "Spændingsvejledning til specialbyggede hjul",
     "tolerances": {
       "title": "Tolerancer",
-      "lateralRadial": "Lateral/Radial runout:",
-      "dishOffset": "skål offset:",
+      "lateralRadial": "Sidekast og højdekast:",
+      "dishOffset": "Afvigelse fra midten:",
       "maximum02": "≤ 0.2 mm",
       "maximum05": "≤ 0.5 mm"
     },

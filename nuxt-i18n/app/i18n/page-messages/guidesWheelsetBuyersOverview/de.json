@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Öffnet die Reifensystem-Anleitung in einer neuen Registerkarte für Schlauch-, Tubeless-, Hookless- und Schlauchführung.",
     "freehubGuideNewTab": "Öffnet die Registerkarte „Freilaufnabe auswählen“ in einem neuen Tab mit Anleitungen zur Freilaufkompatibilität.",
     "safetyInstructionsTab": "Wechselt zur Registerkarte „Sicherheitshinweise“ für den Radsatzeinbau und Sicherheitsüberprüfungen vor der Fahrt.",
-    "mulletQuickBuyEntry": "Öffnet das QUICKBUY-Eingabe-Popover aus dem Abschnitt „Mulet-Radsätze“ für einen Bestellpfad für Radsätze mit gemischten Größen.",
-    "singleWheelChat": "Öffnet das Chat-Widget für eine einzelne Anfrage zum Austausch oder zur Anpassung eines Vorder- oder Hinterrads.",
+    "customBuildsExpertChat": "Öffnet den Chat für eine Beratung zu Laufradkonfiguration und Anpassung.",
     "sampleAssemblyTab": "Wechselt zur Registerkarte „Radbau & Sonderanfertigungen“ für Mullet-Radsätze, Einzelrad-Anpassungen und gemischte Felgenprofile."
   }
 }

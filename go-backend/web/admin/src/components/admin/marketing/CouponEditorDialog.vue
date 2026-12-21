@@ -34,11 +34,11 @@
               </span>
             </div>
           </AdminFormField>
-          <AdminFormField label="最低消费">
-            <Input v-model="form.min_amount" type="text" inputmode="decimal" />
+          <AdminFormField label="最低消费" :error="errors.min_amount">
+            <Input v-model="form.min_amount" type="text" inputmode="decimal" @input="emit('clear-error', 'min_amount')" />
           </AdminFormField>
-          <AdminFormField label="最大折扣" description="0 表示不限制">
-            <Input v-model="form.max_discount" type="text" inputmode="decimal" />
+          <AdminFormField label="最大折扣" :error="errors.max_discount" description="0 表示不限制">
+            <Input v-model="form.max_discount" type="text" inputmode="decimal" @input="emit('clear-error', 'max_discount')" />
           </AdminFormField>
           <AdminFormField label="总使用次数" description="0 表示不限制">
             <Input v-model.number="form.usage_limit" type="number" min="0" step="1" />

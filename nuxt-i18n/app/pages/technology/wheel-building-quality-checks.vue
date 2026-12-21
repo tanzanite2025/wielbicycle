@@ -9,9 +9,6 @@
       </p>
     </header>
     <SupportWheelsetAssemblySection />
-    <section id="spoke-tension" class="wheel-building-spoke-tension-section" aria-labelledby="wheel-building-spoke-tension-heading">
-      <TechnicalTensionSection />
-    </section>
   </article>
 </template>
 
@@ -19,7 +16,6 @@
 import { computed, watch } from 'vue'
 import { definePageMeta, useHead, useI18n, useLocalePath, useRoute } from '#imports'
 import SupportWheelsetAssemblySection from '~/components/SupportWheelsetAssemblySection.vue'
-import TechnicalTensionSection from '~/components/TechnicalTensionSection.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { useSiteTitle } from '~/composables/useSiteTitle'
 import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
@@ -29,7 +25,7 @@ import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 definePageMeta({
   primaryMegaNavCard: {
     "id": "wheel-building-quality-checks",
-    "description": "Wheel building, spoke tension standards, and final quality checks.",
+    "description": "Branded wheelset dispatch standards, wheel building process, and final quality checks.",
     "icon": "lucide:wrench",
     "size": "standard",
     "accent": "emerald"
@@ -72,7 +68,6 @@ useHead(() => {
   const pageId = `${pageUrl}#${route.meta.structuredDataPageIdFragment}`
   const articleId = `${pageUrl}#wheel-building-guide`
   const assemblySectionId = `${pageUrl}#wheelset-assembly-instructions`
-  const spokeTensionSectionId = `${pageUrl}#spoke-tension`
   const breadcrumbId = `${pageUrl}#breadcrumbs`
   const imageId = `${pageUrl}#wheel-building-photo`
   const imageWidth = 1280
@@ -130,7 +125,7 @@ useHead(() => {
             author: { '@type': 'Person', name: wheelBuildingArticleAuthorName },
             datePublished: wheelBuildingArticlePublicationDate,
             image: { '@id': imageId },
-            hasPart: [{ '@id': assemblySectionId }, { '@id': spokeTensionSectionId }],
+            hasPart: [{ '@id': assemblySectionId }],
             ...(publisherName ? { publisher: { '@type': 'Organization', name: publisherName } } : {}),
             isAccessibleForFree: true,
           },
@@ -140,14 +135,6 @@ useHead(() => {
             url: assemblySectionId,
             name: t('supportTestReport.tabs.assembly.structuredDataAssemblyName'),
             description: t('supportTestReport.tabs.assembly.structuredDataAssemblyDescription'),
-            inLanguage: contentLanguage.value,
-          },
-          {
-            '@type': 'WebPageElement',
-            '@id': spokeTensionSectionId,
-            url: spokeTensionSectionId,
-            name: t('supportTestReport.tabs.assembly.structuredDataTensionName'),
-            description: t('supportTestReport.tabs.assembly.structuredDataTensionDescription'),
             inLanguage: contentLanguage.value,
           },
           {
@@ -174,10 +161,3 @@ useHead(() => {
   }
 })
 </script>
-
-<style scoped>
-.wheel-building-spoke-tension-section {
-  margin-top: 2rem;
-  scroll-margin-top: calc(var(--tz-site-header-spacer-height, 120px) + 1rem);
-}
-</style>

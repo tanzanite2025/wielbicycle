@@ -31,14 +31,11 @@ type checkoutPricingInput struct {
 	Currency            string
 	Subtotal            domainmoney.Money
 	MemberDiscount      domainmoney.Money
-	CouponDiscount      domainmoney.Money
-	Coupon              *coupon.Coupon
 	MerchandiseNetTotal domainmoney.Money
 }
 
-func buildCheckoutPricingSnapshot(input checkoutPricingInput) (domainpricing.Snapshot, error) {
+func buildCheckoutMemberDiscountPricingSnapshot(input checkoutPricingInput) (domainpricing.Snapshot, error) {
 	lineInputs := make([]domainpricing.LineInput, len(input.Items))
-	lineKeys := make([]string, len(input.Items))
 	for i, item := range input.Items {
 		if err := validateCheckoutPricingMoney(item.UnitPrice, input.Currency, fmt.Sprintf("line %d unit price", i)); err != nil {
 			return domainpricing.Snapshot{}, err
@@ -47,7 +44,6 @@ func buildCheckoutPricingSnapshot(input checkoutPricingInput) (domainpricing.Sna
 			return domainpricing.Snapshot{}, err
 		}
 		key := checkoutPricingLineKey(i, item.ProductID, item.VariantID)
-		lineKeys[i] = key
 		lineInputs[i] = domainpricing.LineInput{
 			Key:       key,
 			ProductID: item.ProductID,
@@ -57,7 +53,7 @@ func buildCheckoutPricingSnapshot(input checkoutPricingInput) (domainpricing.Sna
 		}
 	}
 
-	stages := make([]domainpricing.DiscountInput, 0, 3)
+	stages := make([]domainpricing.DiscountInput, 0, 1)
 	if err := validateCheckoutPricingMoney(input.Subtotal, input.Currency, "subtotal"); err != nil {
 		return domainpricing.Snapshot{}, err
 	}
@@ -70,26 +66,6 @@ func buildCheckoutPricingSnapshot(input checkoutPricingInput) (domainpricing.Sna
 			Kind:      domainpricing.DiscountKindMember,
 			Reference: "membership",
 			Amount:    memberDiscount,
-		})
-	}
-
-	couponDiscount := input.CouponDiscount
-	if err := validateCheckoutPricingMoney(couponDiscount, input.Currency, "coupon discount"); err != nil {
-		return domainpricing.Snapshot{}, err
-	}
-	if input.Coupon != nil || couponDiscount.AmountMinor() > 0 {
-		if input.Coupon == nil {
-			return domainpricing.Snapshot{}, fmt.Errorf("%w: coupon discount has no coupon", ErrCheckoutPricingSnapshotInvalid)
-		}
-		eligibleKeys, scopeErr := checkoutCouponEligibleLineKeys(input.Items, lineKeys, input.Coupon)
-		if scopeErr != nil {
-			return domainpricing.Snapshot{}, scopeErr
-		}
-		stages = append(stages, domainpricing.DiscountInput{
-			Kind:             domainpricing.DiscountKindCoupon,
-			Reference:        input.Coupon.Code,
-			Amount:           couponDiscount,
-			EligibleLineKeys: eligibleKeys,
 		})
 	}
 
@@ -147,7 +123,7 @@ func validateCheckoutPricingParity(snapshot domainpricing.Snapshot, input checko
 	return nil
 }
 
-func checkoutCouponEligibleLineKeys(items []checkoutPricingLineInput, lineKeys []string, appliedCoupon *coupon.Coupon) ([]string, error) {
+func checkoutCouponEligibleLineKeys(items []checkoutPricingLineInput, appliedCoupon *coupon.Coupon) ([]string, error) {
 	applicable, err := parseCouponProductIDs(appliedCoupon.ApplicableProducts)
 	if err != nil {
 		return nil, fmt.Errorf("coupon applicable products: %w", err)
@@ -160,12 +136,11 @@ func checkoutCouponEligibleLineKeys(items []checkoutPricingLineInput, lineKeys [
 	if err != nil {
 		return nil, fmt.Errorf("coupon applicable categories: %w", err)
 	}
-	if len(applicable) == 0 && len(excluded) == 0 && len(applicableCategories.IDs) == 0 && len(applicableCategories.Slugs) == 0 {
-		return nil, nil
-	}
-
 	eligible := make([]string, 0, len(items))
 	for i, item := range items {
+		if item.Subtotal.AmountMinor() == 0 {
+			continue
+		}
 		if _, blocked := excluded[item.ProductID]; blocked {
 			continue
 		}
@@ -187,10 +162,10 @@ func checkoutCouponEligibleLineKeys(items []checkoutPricingLineInput, lineKeys [
 				}
 			}
 		}
-		eligible = append(eligible, lineKeys[i])
+		eligible = append(eligible, checkoutPricingLineKey(i, item.ProductID, item.VariantID))
 	}
 	if len(eligible) == 0 {
-		return nil, fmt.Errorf("%w: coupon has no eligible pricing lines", ErrCheckoutPricingSnapshotInvalid)
+		return nil, errors.New("coupon does not apply to cart items")
 	}
 	return eligible, nil
 }

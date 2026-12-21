@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Abre o guia do sistema de pneus em uma nova guia para orientação com câmara, sem câmara, sem gancho e tubular.",
     "freehubGuideNewTab": "Abre a guia Escolher freehub em uma nova guia para orientação de compatibilidade de freehub.",
     "safetyInstructionsTab": "Muda para a guia Instruções de segurança para instalação do rodado e verificações de segurança antes da viagem.",
-    "mulletQuickBuyEntry": "Abre o popover de entrada QUICKBUY da seção Mullet Wheelsets para um caminho de pedido de rodados de tamanho misto.",
-    "singleWheelChat": "Abre o widget de bate-papo para uma única consulta de substituição ou personalização de roda dianteira ou traseira.",
+    "customBuildsExpertChat": "Abre o chat para falar com um especialista sobre opções e personalização de rodas.",
     "sampleAssemblyTab": "Muda para a guia Construção de rodas e construções personalizadas para conjuntos de rodas tainhas, personalização de roda única e perfis de aro mistos."
   }
 }

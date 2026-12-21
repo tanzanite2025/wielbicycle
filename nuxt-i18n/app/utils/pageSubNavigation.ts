@@ -186,20 +186,23 @@ export const getPageSubNavigationTabFromPath = <Tabs extends readonly PageSubNav
     localeCodes
   )
 
+  let closestParentTab: Tabs[number] | undefined
+  let closestParentPathLength = 0
   for (const tab of tabs) {
     const tabPath = tab.to || pageSubNavigationChildPath(basePath, tab.id)
     const normalizedTabPath = normalizePrimaryMegaNavPath(
       routePathFromTo(tabPath),
       localeCodes
     )
-    const matches = match === 'exact'
-      ? normalizedPath === normalizedTabPath
-      : primaryMegaNavPathMatches(normalizedPath, normalizedTabPath, localeCodes)
-
-    if (matches) return tab.id
+    if (normalizedPath === normalizedTabPath) return tab.id
+    if (match === 'nested' && normalizedTabPath.length > closestParentPathLength
+      && primaryMegaNavPathMatches(normalizedPath, normalizedTabPath, localeCodes)) {
+      closestParentTab = tab
+      closestParentPathLength = normalizedTabPath.length
+    }
   }
 
-  return null
+  return closestParentTab?.id ?? null
 }
 
 export const getPageSubNavigationBreadcrumbMatch = (

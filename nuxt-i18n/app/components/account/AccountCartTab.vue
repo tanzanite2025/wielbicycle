@@ -50,6 +50,8 @@
         </article>
       </div>
 
+      <CartCouponCodeEntry :discount="calculation" :currency="couponOrderCurrency" :signed-in="isAuthenticated"
+        :disabled="cartCouponInputsLoading" show-discount />
       <div class="account-cart-summary">
         <div>
           <span>{{ t('cartDrawer.summary.subtotal', 'Subtotal') }}</span>
@@ -73,16 +75,22 @@
 import { useI18n, useLocalePath } from '#imports'
 import type { CartItem } from '~~/types/cart'
 import { useCart } from '~/composables/useCart'
+import { useAuth } from '~/composables/useAuth'
+import CartCouponCodeEntry from '~/components/CartCouponCodeEntry.vue'
 import { formatMinorMoney } from '~/utils/money'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const { isAuthenticated } = useAuth()
 
 const {
   cartItems,
   cartCount,
   subtotal,
   cartCurrency,
+  calculation,
+  couponOrderCurrency,
+  cartCouponInputsLoading,
   isLoadingCart,
   incrementQuantity,
   decrementQuantity,

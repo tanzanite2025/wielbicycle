@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "5 Jahre Garantie",
+      "description": "Für berechtigte Laufräder und Felgen gilt die Garantie fünf Jahre ab Kauf."
+    },
+    "crashReplacement": {
+      "title": "3 Jahre Sturzersatz",
+      "description": "Berechtigte Erstkäufer erhalten in den ersten drei Jahren nach Kauf 10 % Rabatt auf Ersatz nach einem Sturz."
+    },
+    "claimResponse": {
+      "title": "Rückmeldung binnen 24 Stunden",
+      "description": "Nach deiner Unfallmeldung kontaktieren wir dich innerhalb von 24 Stunden, um die Details zu klären."
+    }
+  },
   "meta": {
     "title": "Carbonfelgen und Laufradsätze, mit Sorgfalt gefertigt",
     "description": "Interner Carbon-Layup und QC – entwickelt für Geschwindigkeit, Steifigkeit und Zuverlässigkeit."

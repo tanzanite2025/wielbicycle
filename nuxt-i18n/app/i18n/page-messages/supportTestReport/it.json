@@ -17,14 +17,14 @@
     "assembly": {
       "label": "Costruzione di ruote e controlli di qualità",
       "authorByline": "Di {author}",
-      "description": "Segui ogni fase di costruzione della ruota, dall'allacciatura e tensionamento alla centratura, alla distensione e all'ispezione finale. Guarda come vengono controllati la tensione, il runout e la parabola dei raggi.",
-      "searchTitle": "Costruzione ruote, tensione raggi e controlli qualità",
+      "description": "Scopri lo standard di consegna unico di livello gara per le ruote del nostro marchio e i controlli finali di tensione, eccentricità e centratura.",
+      "searchTitle": "Standard di consegna delle ruote di marca e controlli qualità",
       "searchImageAlt": "Controllo della tensione dei raggi durante la costruzione e la centratura della ruota",
       "breadcrumbHome": "Casa",
       "structuredDataAssemblyName": "Istruzioni di montaggio delle ruote",
       "structuredDataAssemblyDescription": "Copre la preparazione dei componenti, l'allacciatura dei raggi e l'installazione dei nippli, il tensionamento progressivo, la centratura, la distensione e l'ispezione finale del runout e della coppa della ruota.",
-      "structuredDataTensionName": "Standard tensione raggi ruota",
-      "structuredDataTensionDescription": "Spiega gli intervalli di riferimento della tensione sul lato guida in base al peso e all'utilizzo del ciclista, la differenza tipica tra i lati e il modo in cui l'officina controlla i limiti di tensione e la stabilità."
+      "structuredDataTensionName": "Guida alla tensione dei raggi per ruote personalizzate",
+      "structuredDataTensionDescription": "La tensione è l'anima di una ruota. Personalizziamo la tensione in base aPeso del ciclista,Utilizzo, eMateriale del cerchioper bilanciare rigidità, durata e comfort."
     }
   }
 }

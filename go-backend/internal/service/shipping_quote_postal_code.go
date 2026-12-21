@@ -4,6 +4,7 @@ import (
 	"commerce-platform/internal/domain/currency"
 	domainmoney "commerce-platform/internal/domain/money"
 	"commerce-platform/internal/domain/shipping"
+	"commerce-platform/internal/pkg/checkoutaddress"
 	"encoding/json"
 	"errors"
 	"strings"
@@ -38,7 +39,7 @@ func carrierServiceRemoteSurchargeMoney(service shipping.CarrierService, postalC
 	return domainmoney.New(0, currency.NormalizeCode(service.Currency))
 }
 
-func customerTemplateRemoteSurchargeMoney(template *shipping.ShippingTemplate, postalCode string) (domainmoney.Money, error) {
+func customerTemplateRemoteSurchargeMoney(template *shipping.ShippingTemplate, country, postalCode string) (domainmoney.Money, error) {
 	if template == nil {
 		return domainmoney.Money{}, errors.New("customer shipping template is required")
 	}
@@ -57,14 +58,20 @@ func customerTemplateRemoteSurchargeMoney(template *shipping.ShippingTemplate, p
 	if postalCode == "" {
 		return domainmoney.New(0, currency.NormalizeCode(template.Currency))
 	}
-	matched, ok := remotePostalCodeRulesMatch(postalCode, rulesValue)
-	if !ok {
-		return domainmoney.Money{}, errors.New("invalid customer remote postal code rules")
+	candidates := checkoutaddress.EquivalentCheckoutPostalCodeFormats(country, postalCode)
+	if district := checkoutaddress.FiveDigitUSPostalDistrict(country, postalCode); district != "" {
+		candidates = append(candidates, district)
 	}
-	if !matched {
-		return domainmoney.New(0, currency.NormalizeCode(template.Currency))
+	for _, candidate := range candidates {
+		matched, ok := remotePostalCodeRulesMatch(normalizeShippingPostalCode(candidate), rulesValue)
+		if !ok {
+			return domainmoney.Money{}, errors.New("invalid customer remote postal code rules")
+		}
+		if matched {
+			return surchargeMoney, nil
+		}
 	}
-	return surchargeMoney, nil
+	return domainmoney.New(0, currency.NormalizeCode(template.Currency))
 }
 
 func normalizeShippingPostalCode(value string) string {
@@ -106,7 +113,10 @@ func remotePostalCodeRulesMatch(postalCode string, raw string) (bool, bool) {
 		if err := json.Unmarshal(entry, &object); err != nil {
 			return false, false
 		}
-		for _, key := range []string{"postal_code", "postalCode", "code", "pattern", "prefix"} {
+		if prefix := firstRemotePostalCodeObjectValue(object, "prefix"); prefix != "" && strings.HasPrefix(postalCode, strings.TrimSuffix(prefix, "*")) {
+			return true, true
+		}
+		for _, key := range []string{"postal_code", "postalCode", "code", "pattern"} {
 			if value, ok := object[key].(string); ok && remotePostalCodePatternMatches(postalCode, value) {
 				return true, true
 			}
@@ -136,7 +146,7 @@ func remotePostalCodePatternMatches(postalCode string, pattern string) bool {
 	if pattern == "" {
 		return false
 	}
-	if pattern == "*" {
+	if pattern == "*" || postalCode == pattern {
 		return true
 	}
 	if strings.HasSuffix(pattern, "*") {
@@ -146,7 +156,7 @@ func remotePostalCodePatternMatches(postalCode string, pattern string) bool {
 	if len(parts) == 2 && parts[0] != "" && parts[1] != "" {
 		return remotePostalCodeRangeMatches(postalCode, parts[0], parts[1])
 	}
-	return postalCode == pattern
+	return false
 }
 
 func remotePostalCodeRangeMatches(postalCode, from, to string) bool {

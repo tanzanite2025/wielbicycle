@@ -71,8 +71,7 @@
     "tireSystemGuideNewTab": "Öppnar däcksystemguiden i en ny flik för slang-, slanglös-, kroklös- och slangstyrning.",
     "freehubGuideNewTab": "Öppnar fliken Välj freehub i en ny flik för vägledning om freehub-kompatibilitet.",
     "safetyInstructionsTab": "Växlar till fliken Säkerhetsinstruktioner för montering av hjulset och säkerhetskontroller före körning.",
-    "mulletQuickBuyEntry": "Öppnar QUICKBUY-posten popover från Mullet Wheelset-sektionen för en beställningsväg för hjulset av blandad storlek.",
-    "singleWheelChat": "Öppnar chattwidgeten för en enda fram- eller bakhjulsbyte eller anpassningsförfrågan.",
+    "customBuildsExpertChat": "Öppnar chatten för rådgivning om hjulset och anpassning.",
     "sampleAssemblyTab": "Växlar till fliken Hjulbyggnad & anpassade konstruktioner för mullethjulset, enkelhjulsanpassning och blandade fälgprofiler."
   }
 }

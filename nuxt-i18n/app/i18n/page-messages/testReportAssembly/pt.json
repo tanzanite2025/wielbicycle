@@ -1,5 +1,16 @@
 {
   "title": "Instruções de montagem do rodado",
+  "brandStandard": {
+    "title": "Padrão único de expedição para rodas da nossa marca",
+    "intro": "Todos os conjuntos de rodas completos da nossa marca são montados e inspecionados segundo um único padrão de competição.",
+    "sameSideTensionDifference": "Diferença máxima de tensão entre raios do mesmo lado",
+    "stressRelief": "Alívio de tensões",
+    "stressReliefBody": "O alívio de tensões e as medições são repetidos até que a tensão e os desvios estabilizem.",
+    "lateralRadialRunout": "Desvio lateral e radial",
+    "dishOffset": "Desvio de centragem do aro",
+    "specialRequest": "Para um ajuste individual da tensão ou configuração de rodas da nossa marca, contacte-nos antes de encomendar.",
+    "contact": "Contacte-nos"
+  },
   "homePreview": {
     "viewGuide": "Veja o guia completo de construção de rodas",
     "opensInNewTab": "(abre em uma nova guia)",
@@ -51,12 +62,12 @@
       "title": "Preparação",
       "items": [
         "Inspecione todos os componentes para garantir que estejam intactos (aro, cubo, raios, niples).",
-        "Usamos nosso suporte de retificação de rodas semiautomático desenvolvido por nós mesmos, que permite ajustes de centralização sem a necessidade de uma ferramenta de corte, juntamente com o medidor de tensão de raios Xieda e várias outras ferramentas que nós mesmos projetamos."
+        "O centrador semiautomático que desenvolvemos permite centrar o aro em relação ao cubo sem um medidor de centragem separado. Utilizamos também um tensiómetro de raios Xieda e outras ferramentas de conceção própria."
       ],
       "images": [
         {
           "alt": "Suporte de alinhamento de roda autodesenvolvido",
-          "caption": "Suporte de alinhamento"
+          "caption": "Centrador de rodas"
         },
         {
           "alt": "Ferramentas de construção de rodas",
@@ -127,7 +138,7 @@
           "alt": "Equipamento de construção de rodas autodesenvolvido"
         },
         {
-          "alt": "Ajustando e verificando a tensão"
+          "alt": "Alinhamento da roda e medição da tensão dos raios"
         }
       ]
     },
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Verifique a faixa de tensão de diferentes conjuntos de rodas",
+    "tensionLink": "Tensão para montagem personalizada",
     "tolerances": {
       "title": "Tolerâncias",
       "lateralRadial": "Excentricidade lateral/radial :",

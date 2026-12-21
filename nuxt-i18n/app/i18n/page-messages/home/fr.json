@@ -1,4 +1,18 @@
 {
+  "wheelsetCoverage": {
+    "warranty": {
+      "title": "Garantie de 5 ans",
+      "description": "Les roues et jantes éligibles sont couvertes pendant cinq ans à compter de l’achat."
+    },
+    "crashReplacement": {
+      "title": "3 ans de remplacement après chute",
+      "description": "Pendant les trois ans suivant l’achat, l’acheteur initial éligible bénéficie de 10 % de remise sur le remplacement après chute."
+    },
+    "claimResponse": {
+      "title": "Suivi sous 24 heures",
+      "description": "Après votre déclaration de dommage accidentel, nous vous contactons sous 24 heures pour vérifier les détails."
+    }
+  },
   "meta": {
     "title": "Jantes et roues en carbone, fabriquées avec savoir-faire",
     "description": "Stratification du carbone et contrôle qualité réalisés en interne, conçus pour la vitesse, la rigidité et la fiabilité."

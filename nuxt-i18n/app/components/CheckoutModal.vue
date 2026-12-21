@@ -126,7 +126,7 @@
                     </div>
                     <p v-else-if="destinationStatus === 'ready' && !shippingCountries.length" role="status">{{ t('checkout.destination.noCoverage') }}</p>
                     <p v-else-if="destinationStatus === 'ready' && form.country && !selectedDestination" role="status">{{ shippingUnavailableMessage() }}</p>
-                    <CheckoutShippingDestinationCoverageRequest v-if="auth.isAuthenticated.value" :country="form.country" :region="form.state"
+                    <CheckoutShippingDestinationCoverageRequest v-if="auth.isAuthenticated.value" :key="auth.user.value?.id" :country="form.country" :region="form.state"
                       :city="form.city" :postal-code="form.zip" :email="checkoutEmail" :cart-key="cartContentsForCoverageRequest" />
                     <button v-else type="button" class="underline" @click="showAuthModal = true">{{ t('checkout.modal.messages.loginRequired') }}</button>
                     <label class="sm:col-span-2">
@@ -394,6 +394,9 @@
                   <span>{{ t('checkout.fulfillment.confirmation', 'I understand the production, cancellation, delivery, and signature requirements for this order.') }}</span>
                 </label>
 
+                <CartCouponCodeEntry :discount="calculation" :currency="couponOrderCurrency" :signed-in="auth.isAuthenticated.value"
+                  :disabled="cartCouponInputsLoading || isSubmitting || Boolean(stripePaymentSession)" />
+
                 <div class="space-y-2 border-t tz-border-subtle pt-4 text-sm">
                   <div class="flex justify-between gap-3 tz-text-muted">
                     <span>{{ t('checkout.stepper.summary.subtotal', 'Subtotal') }}</span>
@@ -406,6 +409,10 @@
                   <div class="flex justify-between gap-3 tz-text-muted">
                     <span>{{ t('checkout.stepper.summary.tax', 'Tax') }}</span>
                     <span>{{ checkoutAmountLabel(orderTotals.taxMinor) }}</span>
+                  </div>
+                  <div v-if="orderTotals.memberDiscountMinor > 0" class="flex justify-between gap-3 tz-text-muted">
+                    <span>{{ t('checkout.stepper.summary.memberDiscount', 'Member discount') }}</span>
+                    <span>-{{ formatMinorPrice(orderTotals.memberDiscountMinor, checkoutCurrency) }}</span>
                   </div>
                   <div v-if="orderTotals.couponDiscountMinor > 0" class="flex justify-between gap-3 tz-text-muted">
                     <span>{{ t('checkout.stepper.summary.couponDiscount', 'Coupon discount') }}</span>
@@ -455,6 +462,7 @@ import CheckoutShippingDestinationCoverageRequest from '~/components/CheckoutShi
 import CheckoutCityInputWithRegionalSuggestions from '~/components/CheckoutCityInputWithRegionalSuggestions.vue'
 import { useAuth } from '~/composables/useAuth'
 import { useCart } from '~/composables/useCart'
+import CartCouponCodeEntry from '~/components/CartCouponCodeEntry.vue'
 import { usePaymentMethods } from '~/composables/usePaymentMethods'
 import { useCheckoutOrderPaymentProviderSession } from '~/composables/useCheckoutOrderPaymentProviderSession'
 import type { CheckoutQuoteRequest, ShippingQuotePlan } from '~/composables/useShippingQuote'
@@ -513,6 +521,8 @@ const {
   closeCheckout,
   backToCart,
   calculation,
+  couponOrderCurrency,
+  cartCouponInputsLoading,
 } = useCart()
 const {
   paymentMethodOptions,
@@ -565,7 +575,7 @@ const billingForm = ref<CheckoutAddressForm>({
 })
 
 function buildCurrentCheckoutQuoteRequest(): CheckoutQuoteRequest | null {
-  if (!isCheckoutOpen.value || !cartItems.value.length || !auth.isAuthenticated.value ||
+  if (!isCheckoutOpen.value || !cartItems.value.length || cartCouponInputsLoading.value || !auth.isAuthenticated.value ||
     !shippingDestinationValid.value || !form.value.city.trim() || !validateZipFormat(form.value.country, form.value.zip)) return null
   return {
     shipping_address: buildShippingAddressPayload(),
@@ -663,6 +673,7 @@ const orderTotals = computed(() => {
       : subtotal.value,
     shippingMinor: quote ? Number(quote.shipping_fee_minor ?? 0) : null,
     taxMinor: quote ? Number(quote.tax_minor ?? 0) : null,
+    memberDiscountMinor: quote ? Number(quote.member_discount_minor ?? 0) : 0,
     couponDiscountMinor: quote ? Number(quote.coupon_discount_minor ?? 0) : 0,
     totalMinor: quote ? Number(quote.total_minor ?? 0) : null,
   }
@@ -672,9 +683,7 @@ const checkoutCurrency = computed(() => String(
   checkoutQuote.value?.currency || cartCurrency.value || displayCurrency.value || 'USD',
 ).trim().toUpperCase())
 
-const checkoutCouponCode = computed(() => String(
-  calculation.appliedCoupon.value?.code || checkoutQuote.value?.coupon_code || '',
-).trim())
+const checkoutCouponCode = calculation.selectedCouponCode
 
 const formatMinorPrice = (minor: number | string | null | undefined, currency: string) => (
   formatMinorMoney(minor, currency)
@@ -732,6 +741,7 @@ const fulfillmentDisclosureRequired = computed(() => (
 
 const canSubmit = computed(() =>
   cartItems.value.length > 0 &&
+  !cartCouponInputsLoading.value && !calculation.isApplyingCoupon.value &&
   selectedPaymentAvailable.value &&
   (!fulfillmentDisclosureRequired.value || policyDisclosureAcknowledged.value) &&
   Boolean(
@@ -744,6 +754,7 @@ const canSubmit = computed(() =>
     shippingDestinationValid.value &&
     validateZipFormat(form.value.country, form.value.zip) &&
     checkoutQuote.value?.shipping_quote?.id &&
+    (checkoutQuote.value.coupon_code || '') === checkoutCouponCode.value &&
     selectedQuotePlanID.value &&
     billingAddressComplete.value,
   ),
@@ -905,8 +916,8 @@ const createLocalOrder = async (idempotencyKey: string, paymentMethod: string): 
       })),
       shipping_address: buildShippingAddressPayload(),
       billing_address: buildBillingAddressPayload(),
-      ...(checkoutCouponCode.value
-        ? { coupon_code: checkoutCouponCode.value }
+      ...(checkoutQuote.value?.coupon_code
+        ? { coupon_code: checkoutQuote.value.coupon_code }
         : {}),
       notes: form.value.notes.trim(),
       payment_method: paymentMethod,
@@ -1205,7 +1216,7 @@ const refreshQuoteAfterCheckoutInputsChange = () => {
 }
 
 watch([
-  selectedMethod, checkoutCouponCode, shippingDestinationValid,
+  selectedMethod, checkoutCouponCode, cartCouponInputsLoading, shippingDestinationValid,
   () => form.value.country, () => form.value.name, () => form.value.phone,
   () => form.value.address, () => form.value.city, () => form.value.state, () => form.value.zip,
 ], refreshQuoteAfterCheckoutInputsChange)

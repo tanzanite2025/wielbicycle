@@ -1,5 +1,16 @@
 {
   "title": "Istruzioni per il montaggio delle ruote",
+  "brandStandard": {
+    "title": "Standard di consegna unico per le ruote del nostro marchio",
+    "intro": "Tutte le coppie di ruote complete della nostra gamma sono assemblate e controllate secondo un unico standard da gara.",
+    "sameSideTensionDifference": "Differenza massima di tensione tra i raggi dello stesso lato",
+    "stressRelief": "Scarico delle tensioni",
+    "stressReliefBody": "Lo scarico delle tensioni e le misurazioni vengono ripetuti finché tensione e oscillazioni non si stabilizzano.",
+    "lateralRadialRunout": "Oscillazione laterale e radiale",
+    "dishOffset": "Scostamento di centratura del cerchio",
+    "specialRequest": "Per una regolazione personalizzata della tensione o della configurazione, contattaci prima dell'ordine.",
+    "contact": "Contattaci"
+  },
   "homePreview": {
     "viewGuide": "Visualizza la guida completa alla costruzione della ruota",
     "opensInNewTab": "(si apre in una nuova scheda)",
@@ -169,7 +180,7 @@
       "difference": "15 KGF",
       "bodyAfter": "."
     },
-    "tensionLink": "Controllare la gamma di tensione di diversi set di ruote",
+    "tensionLink": "Tensione per ruote personalizzate",
     "tolerances": {
       "title": "Tolleranze",
       "lateralRadial": "Runout laterale/radiale:",

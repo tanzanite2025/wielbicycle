@@ -2,6 +2,7 @@
   <main class="min-h-[100dvh] tz-text-primary">
     <div class="site-header-layout-spacer" aria-hidden="true"></div>
     <HomeHero />
+    <HomeWheelsetWarrantyAndCrashReplacementCards />
 
     <div class="lg:mt-4">
       <HomeDeferredSection
@@ -103,6 +104,7 @@ import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.
 import HomeDeferredSection from '~/components/home/HomeDeferredSection.vue'
 import HomeWheelsetStandardsAndBrandPhotosSkeleton from '~/components/home/HomeWheelsetStandardsAndBrandPhotosSkeleton.vue'
 import HomeHero from '~/components/home/HomeHero.vue'
+import HomeWheelsetWarrantyAndCrashReplacementCards from '~/components/home/HomeWheelsetWarrantyAndCrashReplacementCards.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { STOREFRONT_NEAR_FOLD_HYDRATION_OPTIONS } from '~/utils/storefrontLoadingPolicy'
 

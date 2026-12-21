@@ -1,5 +1,5 @@
 {
-  "title": "Norme de tension des rayons de roue",
+  "title": "Repères de tension des rayons pour un montage personnalisé",
   "intro": {
     "before": "La tension est l'âme d'une roue. Nous personnalisons la tension en fonction de",
     "riderWeight": "Poids du cycliste",
@@ -13,7 +13,7 @@
     "alt": "Répartition de la tension des rayons de roue",
     "caption": "Atelier : Référence de distribution de tension"
   },
-  "assemblyLink": "Consultez le guide de montage des essieux",
+  "assemblyLink": "Voir le guide de montage des roues",
   "weight": {
     "title": "Effet du poids du cycliste",
     "items": [

@@ -749,7 +749,7 @@
       "copyFailed": "自動でコピーできませんでした。上のリンクを選択し、手動でコピーしてください。",
       "dismiss": "ブラウザーの案内を閉じる"
     },
-    "close": "Close",
+    "close": "閉じる",
     "share": "共有",
     "previous": "Previous",
     "next": "Next",
@@ -758,7 +758,7 @@
     "viewAll": "View all",
     "explore": "Explore",
     "currentPage": "Current page",
-    "retry": "Retry",
+    "retry": "再試行",
     "yes": "Yes",
     "no": "No",
     "decrease": "Decrease",

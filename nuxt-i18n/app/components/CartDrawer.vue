@@ -146,6 +146,8 @@
 
         <!-- 底部汇总 -->
         <div v-if="cartItems.length > 0" class="cart-drawer-summary border-t tz-border-subtle px-6 py-4 tz-surface-subtle relative z-10">
+          <CartCouponCodeEntry class="mb-3" :discount="calculation" :currency="couponOrderCurrency" :signed-in="auth.isAuthenticated.value"
+            :disabled="cartCouponInputsLoading || isStripeExpressCheckoutProcessing" show-discount />
           <div class="space-y-2 mb-4">
             <div class="flex justify-between text-sm">
               <span class="tz-text-secondary">{{ t('cartDrawer.summary.subtotal') }}</span>
@@ -186,7 +188,7 @@
               :currency="cartCurrency"
               :line-items="stripeExpressCheckoutLineItems"
               :allowed-shipping-countries="stripeExpressCheckoutAllowedShippingCountries"
-              :disabled="isStripeExpressCheckoutProcessing"
+              :disabled="isStripeExpressCheckoutProcessing || calculation.isApplyingCoupon.value || cartCouponInputsLoading"
               @ready="handleStripeExpressCheckoutAvailability"
               @available-payment-methods-change="handleStripeExpressCheckoutAvailability"
               @confirm="handleStripeExpressCheckoutConfirm"
@@ -237,6 +239,7 @@ import type {
 import { setSidebarHandlesHidden } from '~/utils/sidebarHandles'
 import { useWishlist } from '~/composables/useWishlist'
 import { useCart } from '~/composables/useCart'
+import CartCouponCodeEntry from '~/components/CartCouponCodeEntry.vue'
 import { useAuth } from '~/composables/useAuth'
 import { usePaymentMethods } from '~/composables/usePaymentMethods'
 import { useStripeExpressCheckoutOrder } from '~/composables/useStripeExpressCheckoutOrder'
@@ -248,6 +251,9 @@ import StripeExpressCheckoutElement from '~/components/StripeExpressCheckoutElem
 
 const {
   cartItems,
+  calculation,
+  couponOrderCurrency,
+  cartCouponInputsLoading,
   isCartOpen,
   cartVariant,
   cartCount,
@@ -278,7 +284,7 @@ const {
   loadStripeExpressCheckoutPublishableKey,
   createStripeExpressCheckoutOrderAndPaymentSession,
   reviewWalletShippingAddress, clearReviewedWalletQuote, reviewedWalletQuote, reviewedWalletLineItems, stripeExpressCheckoutError,
-} = useStripeExpressCheckoutOrder()
+} = useStripeExpressCheckoutOrder(calculation.selectedCouponCode)
 
 const SIDEBAR_TOKEN_CART = 'cart-drawer'
 const stripeExpressCheckoutPublishableKey = ref('')

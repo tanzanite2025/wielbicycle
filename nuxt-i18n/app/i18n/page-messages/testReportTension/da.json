@@ -1,5 +1,5 @@
 {
-  "title": "Hjul-egerspænding Standard",
+  "title": "Vejledning i egerstramning ved specialbyg",
   "intro": {
     "before": "Spænding er sjælen i et hjul. Vi tilpasser spænding ud fra",
     "riderWeight": "Rytterens vægt",
@@ -31,7 +31,7 @@
     "title": "Standard efter brug",
     "items": [
       {
-        "label": "Road Racing",
+        "label": "Landevejsløb",
         "body": "Høj stivhed fokus. 120-130kgf (Drive Side)."
       },
       {
@@ -49,9 +49,9 @@
     "unit": "Enhed: kgf",
     "headers": {
       "riderWeight": "Rytterens vægt",
-      "road": "Road Racing",
+      "road": "Landevejsløb",
       "mtb": "MTB",
-      "touring": "Touring"
+      "touring": "Turkørsel"
     },
     "rows": [
       {
@@ -79,7 +79,7 @@
         "touring": "105–115"
       }
     ],
-    "noteLabel": "Note:",
+    "noteLabel": "Bemærk:",
     "note": "Disse er basisværdier for Drive-Side eger. Non-Drive Sidespænding er typisk 60-70% for Drive Side, bestemt af navgeometri. Max spænding for Carbon fælge er normalt ~135kgf; Alufælge ~125kgf."
   },
   "process": {
