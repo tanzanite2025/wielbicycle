@@ -1,12 +1,13 @@
 package service
 
 import (
-	"commerce-platform/internal/domain/product"
-	"commerce-platform/internal/domain/shipping"
-	"commerce-platform/internal/domain/taxrate"
 	"context"
 	"slices"
 	"strings"
+
+	"commerce-platform/internal/domain/product"
+	"commerce-platform/internal/domain/shipping"
+	"commerce-platform/internal/domain/taxrate"
 )
 
 type CheckoutDestinationCoverage struct {

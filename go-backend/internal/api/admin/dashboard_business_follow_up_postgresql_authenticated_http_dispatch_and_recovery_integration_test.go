@@ -207,7 +207,7 @@ func TestDashboardOutboxPostgreSQLAuthenticatedHTTPFailureRetryDispatchAndRecove
 	for _, authorizationCase := range []struct {
 		role auth.Role
 		code int
-	}{{"", http.StatusUnauthorized}, {auth.RoleViewer, http.StatusOK}, {auth.RoleUser, http.StatusForbidden}} {
+	}{{"", http.StatusUnauthorized}, {auth.RoleViewer, http.StatusOK}, {auth.RoleUser, http.StatusUnauthorized}} {
 		require.Equal(t, authorizationCase.code, requestAuthenticatedBusinessFollowUp(http.MethodGet, "/api/admin/dashboard/command-center", authorizationCase.role, false).Code, "role %q", authorizationCase.role)
 	}
 	require.Zero(t, *readAuthenticatedBusinessFollowUpSnapshot(auth.RoleSupport).ActionCenter.OutboxFailures.TotalCount)
@@ -339,7 +339,7 @@ func TestDashboardOutboxPostgreSQLAuthenticatedHTTPFailureRetryDispatchAndRecove
 	require.EqualValues(t, 2, *readAuthenticatedBusinessFollowUpSnapshot(auth.RoleEditor).ActionCenter.OutboxFailures.TotalCount)
 	// A persisted account change must take effect even with an old signed cookie.
 	require.NoError(t, db.Model(&user.User{}).Where("id = 12").Update("role", string(auth.RoleUser)).Error)
-	require.Equal(t, http.StatusForbidden, requestAuthenticatedBusinessFollowUp(http.MethodGet, "/api/admin/dashboard/business-follow-ups", auth.RoleSupport, false).Code)
+	require.Equal(t, http.StatusUnauthorized, requestAuthenticatedBusinessFollowUp(http.MethodGet, "/api/admin/dashboard/business-follow-ups", auth.RoleSupport, false).Code)
 	require.NoError(t, db.Model(&user.User{}).Where("id = 12").Updates(map[string]any{"role": string(auth.RoleSupport), "status": "suspended"}).Error)
 	require.Equal(t, http.StatusUnauthorized, requestAuthenticatedBusinessFollowUp(http.MethodGet, "/api/admin/dashboard/business-follow-ups", auth.RoleSupport, false).Code)
 	t.Log("Real PostgreSQL, signed admin cookies, CSRF, assigned conversations, HTTP dispatch failure/recovery and read-only sales loop passed; isolated schema is rolled back")

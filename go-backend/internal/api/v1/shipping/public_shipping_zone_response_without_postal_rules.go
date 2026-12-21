@@ -1,8 +1,9 @@
 package shipping
 
 import (
-	shippingdomain "commerce-platform/internal/domain/shipping"
 	"time"
+
+	shippingdomain "commerce-platform/internal/domain/shipping"
 )
 
 type publicShippingZone struct {

@@ -18,7 +18,8 @@ type receivedCheckoutSupportEmail struct {
 // Accept one message over SMTP on loopback, without an external mailbox or relay.
 func startCheckoutDestinationRequestTestMailbox(t *testing.T) (int, <-chan receivedCheckoutSupportEmail) {
 	t.Helper()
-	listener, err := net.Listen("tcp4", "127.0.0.1:0")
+	var listenConfig net.ListenConfig
+	listener, err := listenConfig.Listen(t.Context(), "tcp4", "127.0.0.1:0")
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = listener.Close() })
 	delivered := make(chan receivedCheckoutSupportEmail, 1)
@@ -28,7 +29,7 @@ func startCheckoutDestinationRequestTestMailbox(t *testing.T) (int, <-chan recei
 		if err != nil {
 			return
 		}
-		defer conn.Close()
+		defer func() { _ = conn.Close() }()
 		_ = conn.SetDeadline(time.Now().Add(10 * time.Second))
 		smtp := textproto.NewConn(conn)
 		if smtp.PrintfLine("220 localhost ready") != nil {

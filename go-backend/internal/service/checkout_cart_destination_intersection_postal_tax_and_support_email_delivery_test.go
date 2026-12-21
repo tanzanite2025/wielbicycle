@@ -5,6 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/stretchr/testify/require"
+
 	"commerce-platform/internal/domain/outbox"
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/domain/setting"
@@ -12,7 +14,6 @@ import (
 	"commerce-platform/internal/domain/taxrate"
 	"commerce-platform/internal/pkg/checkoutaddress"
 	"commerce-platform/internal/repository"
-	"github.com/stretchr/testify/require"
 )
 
 func TestCheckoutDestinationsIntersectEveryProductTemplateWithEnabledTaxRegions(t *testing.T) {

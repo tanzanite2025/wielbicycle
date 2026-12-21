@@ -1,10 +1,11 @@
 package repository
 
 import (
+	"context"
+
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/domain/shipping"
 	"commerce-platform/internal/domain/taxrate"
-	"context"
 )
 
 // Each product must have an enabled template. A missing row therefore disqualifies the whole cart.
