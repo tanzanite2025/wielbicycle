@@ -13,6 +13,7 @@ import (
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/repository"
 	"commerce-platform/internal/service"
+
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/require"

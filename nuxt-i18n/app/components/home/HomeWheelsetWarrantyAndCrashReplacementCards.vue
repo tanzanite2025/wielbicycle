@@ -1,5 +1,5 @@
 <template>
-  <section class="page-content-shell py-3 lg:py-4" aria-labelledby="home-wheelset-warranty-heading">
+  <section class="page-content-shell py-3 lg:px-6 lg:py-4" aria-labelledby="home-wheelset-warranty-heading">
     <h2 id="home-wheelset-warranty-heading" class="sr-only">{{ t('support.nav.warrantyCoverage') }}</h2>
     <div class="grid gap-3 lg:grid-cols-3">
       <NuxtLink
