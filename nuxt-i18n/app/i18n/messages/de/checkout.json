@@ -1,4 +1,13 @@
 {
+  "destination": {
+    "request": "Lieferung in meine Region anfragen",
+    "description": "Wir erweitern unser Liefergebiet. Senden Sie uns Ihr Ziel. Wir informieren Sie per E-Mail über die Lieferung dieser Artikel.",
+    "send": "Anfrage an den Kundenservice senden",
+    "received": "Anfrage eingegangen. Wir prüfen die Lieferung und melden uns per E-Mail.",
+    "failed": "Die Anfrage konnte nicht gesendet werden. Bitte erneut versuchen.",
+    "manualCity": "Stadt fehlt oder unklar? Manuell eingeben",
+    "noCoverage": "Derzeit gibt es kein gemeinsames Lieferziel für alle Artikel im Warenkorb."
+  },
   "modal": {
     "title": "Checkout",
     "closeAriaLabel": "Close checkout",

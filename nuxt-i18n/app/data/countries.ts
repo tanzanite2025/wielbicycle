@@ -171,6 +171,8 @@ export const ZIP_FORMAT_HINTS: Record<string, ZipFormatHint> = {
   TW: { placeholder: '100', pattern: '^\\d{3,5}$', hint: '3-5 digits (e.g., 100)' },
   HK: { placeholder: '', pattern: '', hint: 'No postal code required' },
   AE: { placeholder: '', pattern: '', hint: 'No postal code required' },
+  QA: { placeholder: '', pattern: '', hint: 'No postal code required' },
+  MO: { placeholder: '', pattern: '', hint: 'No postal code required' },
   SA: { placeholder: '11564', pattern: '^\\d{5}$', hint: '5 digits (e.g., 11564)' },
   NZ: { placeholder: '1010', pattern: '^\\d{4}$', hint: '4 digits (e.g., 1010)' },
   ZA: { placeholder: '0001', pattern: '^\\d{4}$', hint: '4 digits (e.g., 0001)' },
@@ -191,6 +193,7 @@ export function getZipFormatHint(countryCode: string): ZipFormatHint {
  * 验证邮编格式
  */
 export function validateZipFormat(countryCode: string, zipCode: string): boolean {
+  if (!zipCode.trim()) return ['HK', 'AE', 'MO', 'QA'].includes(countryCode.toUpperCase())
   const hint = ZIP_FORMAT_HINTS[countryCode.toUpperCase()]
   if (!hint || !hint.pattern) {
     return true // 没有格式要求的国家，任何值都有效

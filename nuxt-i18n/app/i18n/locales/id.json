@@ -405,6 +405,15 @@
     }
   },
   "checkout": {
+    "destination": {
+      "request": "Ajukan pengiriman ke wilayah saya",
+      "description": "Kami sedang memperluas jangkauan pengiriman. Kirim tujuan Anda dan kami akan membalas melalui email tentang pengiriman barang ini.",
+      "send": "Kirim permintaan ke layanan pelanggan",
+      "received": "Permintaan diterima. Kami akan memeriksa pengiriman dan membalas melalui email.",
+      "failed": "Permintaan gagal dikirim. Silakan coba lagi.",
+      "manualCity": "Kota tidak ditemukan atau ragu? Masukkan sendiri",
+      "noCoverage": "Belum ada tujuan yang dapat menerima semua barang di keranjang ini."
+    },
     "modal": {
       "title": "Checkout",
       "closeAriaLabel": "Close checkout",

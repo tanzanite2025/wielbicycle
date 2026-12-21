@@ -63,6 +63,7 @@ const { activeTab, setActiveTab } = usePageSubNavigationTab({
   tabs: shippingTabs,
   basePath: '/support/shipping',
   defaultValue: 'overview',
+  syncWithUrl: false,
 })
 const localizedShippingTabs = computed(() => shippingTabs.map(tab => ({
   id: tab.id,

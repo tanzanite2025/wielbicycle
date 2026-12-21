@@ -405,6 +405,15 @@
     }
   },
   "checkout": {
+    "destination": {
+      "request": "Request delivery to my area",
+      "description": "We are expanding delivery coverage. Send your destination and we will email you about shipping these items.",
+      "send": "Send request to support",
+      "received": "Request received. Our team will check delivery and email you.",
+      "failed": "Could not submit the request. Please try again.",
+      "manualCity": "City missing or unsure? Enter it manually",
+      "noCoverage": "No destination is currently available for all items in this cart."
+    },
     "modal": {
       "title": "Checkout",
       "closeAriaLabel": "Close checkout",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "wielbicycle storefront",
-  "generated_at": "2026-12-20T16:56:46.516Z",
+  "generated_at": "2026-12-21T01:41:00.422Z",
   "overall_status": "pass",
   "baseline": {
     "id": "storefront-built-in-font-shards-v1",
@@ -1300,7 +1300,7 @@
   "coverage": {
     "locale_count": 20,
     "source_file_count": 2064,
-    "checked_characters": 6532,
+    "checked_characters": 6535,
     "missing_characters": 0,
     "locales": [
       {
@@ -1435,7 +1435,7 @@
       {
         "locale": "ja",
         "source_files": 103,
-        "checked_characters": 1258,
+        "checked_characters": 1260,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [
@@ -1447,7 +1447,7 @@
       {
         "locale": "ko",
         "source_files": 103,
-        "checked_characters": 937,
+        "checked_characters": 938,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [

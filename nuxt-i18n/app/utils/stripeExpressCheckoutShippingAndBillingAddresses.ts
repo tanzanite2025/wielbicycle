@@ -1,4 +1,5 @@
 import type { StripeExpressCheckoutElementShippingAddressChangeEvent } from '@stripe/stripe-js'
+import { validateZipFormat } from '~/data/countries'
 import { normalizeCheckoutStateProvinceCode } from '~/data/checkoutStateProvinceCatalog'
 
 interface StripeExpressCheckoutAddress {
@@ -49,6 +50,9 @@ export const buildOrderAddressFromStripeExpressCheckoutDetails = (
 
   const name = splitCustomerName(addressDetails.name)
   const countryCode = normalizeCountryCode(addressDetails.address.country)
+  if (!validateZipFormat(countryCode, String(addressDetails.address.postal_code || ''))) {
+    throw new Error('Please check the postal code in your wallet address.')
+  }
   const email = String(paymentDetails?.email || fallbackEmail || '').trim()
   const phone = String(paymentDetails?.phone || '').trim()
   if (!email || !phone) {

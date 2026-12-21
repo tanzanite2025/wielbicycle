@@ -242,7 +242,7 @@ import { usePaymentMethods } from '~/composables/usePaymentMethods'
 import { useStripeExpressCheckoutOrder } from '~/composables/useStripeExpressCheckoutOrder'
 import { formatMinorMoney, minorToMajor } from '~/utils/money'
 import { type StripeExpressCheckoutAvailablePaymentMethods } from '~/composables/useStripeExpressCheckout'
-import { COUNTRIES } from '~/data/countries'
+import { useCartShippingDestinationsWithEnabledTaxRules } from '~/composables/useCartShippingDestinationsWithEnabledTaxRules'
 import BrowsingHistoryDark from '~/components/BrowsingHistoryDark.vue'
 import StripeExpressCheckoutElement from '~/components/StripeExpressCheckoutElement.vue'
 
@@ -297,8 +297,8 @@ const stripeExpressCheckoutLineItems = computed(() =>
     amount: Number(item.price_minor || 0) * Math.max(1, Number(item.quantity || 1)),
   })),
 )
-const stripeExpressCheckoutAllowedShippingCountries = computed(() =>
-  COUNTRIES.map(country => country.code),
+const { countryCodes: stripeExpressCheckoutAllowedShippingCountries } = useCartShippingDestinationsWithEnabledTaxRules(
+  () => isCartOpen.value && auth.isAuthenticated.value ? cartItems.value.map(item => item.product_id || item.id).join(',') : '',
 )
 const stripeCardPaymentAvailable = computed(() =>
   paymentMethodOptions.value.some((option) => {
@@ -317,6 +317,7 @@ const shouldPrepareStripeExpressCheckout = computed(() =>
       && stripeCardPaymentAvailable.value
       && stripeExpressCheckoutPublishableKey.value
       && stripeExpressCheckoutAmount.value > 0
+      && stripeExpressCheckoutAllowedShippingCountries.value.length > 0
       && isStripeExpressCheckoutWalletAvailable.value,
   ),
 )

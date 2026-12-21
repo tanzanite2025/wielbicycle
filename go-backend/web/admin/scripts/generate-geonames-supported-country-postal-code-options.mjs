@@ -14,7 +14,7 @@ if (countryFileArguments.length === 0) {
   throw new Error('Pass one or more country file arguments in the form US=C:\\data\\US.txt.')
 }
 
-const outputFilePath = resolve(adminDirectory, 'public/data/geonames-supported-country-postal-code-options.json')
+const outputFilePath = resolve(adminDirectory, '../../internal/pkg/checkoutaddress/geonames-supported-country-postal-code-options.json')
 // Allow refreshing just CN.txt (or any other input) without dropping the other catalogs.
 let postalDataByCountry = {}
 try {
@@ -82,6 +82,10 @@ for (const countryFileArgument of countryFileArguments) {
 }
 
 
+const checkoutRegionMappings = JSON.parse(await readFile(resolve(adminDirectory, 'src/data/checkoutRegionCodesByGeoNamesPostalRegion.json'), 'utf8'))
+for (const [country, catalog] of Object.entries(postalDataByCountry)) {
+  catalog.checkoutRegionCodes = checkoutRegionMappings[country] || {}
+}
 await mkdir(dirname(outputFilePath), { recursive: true })
 await writeFile(outputFilePath, `${JSON.stringify(postalDataByCountry)}\n`)
 process.stdout.write(`Wrote GeoNames postal code options for ${Object.keys(postalDataByCountry).length} countries.\n`)

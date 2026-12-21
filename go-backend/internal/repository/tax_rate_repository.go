@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"commerce-platform/internal/domain/taxrate"
+	"commerce-platform/internal/pkg/checkoutaddress"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -60,19 +61,27 @@ func (r *TaxRateRepository) FindTaxRateByLocationWithCity(country, state, city s
 		}
 	}
 
+	lookupPostal := postalCode
+	if district != "" {
+		lookupPostal = district
+	}
+	taxLocality, err := checkoutaddress.UniqueAdministrativeTaxLocalityForPostalCode(country, state, lookupPostal)
+	if err != nil {
+		return nil, err
+	}
 	// Empty fields are wildcards. A populated city, state or postal field must
 	// match before the rule participates in ordering, including country defaults.
 	// Rank complete postcodes above postal districts, then city and subdivision.
 	order := clause.OrderBy{Expression: clause.Expr{
 		SQL: "CASE WHEN " + postalColumn + " <> '' AND " + postalColumn + " = ? THEN 2 WHEN " + postalColumn + " <> '' THEN 1 ELSE 0 END DESC, " +
-			"CASE WHEN COALESCE(city, '') <> '' THEN 1 ELSE 0 END DESC, " +
+			"CASE WHEN COALESCE(city, '') <> '' AND UPPER(city) = ? THEN 2 WHEN COALESCE(city, '') <> '' THEN 1 ELSE 0 END DESC, " +
 			"CASE WHEN COALESCE(state, '') <> '' AND state = ? THEN 2 WHEN COALESCE(state, '') <> '' THEN 1 ELSE 0 END DESC, priority DESC, id ASC",
-		Vars: []interface{}{postalCode, state},
+		Vars: []interface{}{postalCode, city, state},
 	}}
 	var matched taxrate.TaxRate
-	err := r.db.Where("country = ? AND enabled = ?", country, true).
+	err = r.db.Where("country = ? AND enabled = ?", country, true).
 		Where("COALESCE(state, '') IN ?", []string{state, parent, ""}).
-		Where("UPPER(COALESCE(city, '')) IN ?", []string{city, ""}).
+		Where("UPPER(COALESCE(city, '')) IN ?", []string{city, strings.ToUpper(taxLocality), ""}).
 		Where(postalColumn+" IN ?", []string{postalCode, district, ""}).
 		Clauses(order).Take(&matched).Error
 	if err != nil {
@@ -86,6 +95,13 @@ func (r *TaxRateRepository) FindTaxRateByLocationWithCity(country, state, city s
 var fullPostalCodeWithDistrictByCountry = map[string]*regexp.Regexp{
 	"GB": regexp.MustCompile(`^([A-Z]{1,2}[0-9][A-Z0-9]?|GIR)[0-9][A-Z]{2}$`),
 	"NL": regexp.MustCompile(`^([1-9][0-9]{3})[A-Z]{2}$`),
+}
+
+func (r *TaxRateRepository) ListPublicTaxRatesWithoutPostalConditions() ([]taxrate.TaxRate, error) {
+	var rates []taxrate.TaxRate
+	err := r.db.Where("enabled = ? AND COALESCE(postal_code, '') = ''", true).
+		Order("country, state, priority DESC, id").Find(&rates).Error
+	return rates, err
 }
 
 // FindAllTaxRates 查找所有税率

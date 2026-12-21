@@ -219,6 +219,7 @@ func (b *dependencyServicesBuilder) wire() error {
 	services.Outbox.RegisterHandler(outbox.EventTypeOrderDelivered, canonicalDomainEventHandler.Handle)
 	services.Outbox.RegisterHandler(outbox.EventTypeOrderRefunded, canonicalDomainEventHandler.Handle)
 	services.Outbox.RegisterHandler(outbox.EventTypeAfterSalesStatusChanged, canonicalDomainEventHandler.Handle)
+	services.Outbox.RegisterHandler(service.CheckoutShippingDestinationEmailRequested, service.NewCheckoutShippingDestinationEmailDeliveryHandler(services.Setting, support.EmailSvc))
 	orderDisputeContactEmailHandler := service.NewOrderDisputeContactEmailOutboxHandler(support.EmailSvc)
 	services.Outbox.RegisterHandler(outbox.EventTypeOrderDisputeContactEmail, orderDisputeContactEmailHandler.Handle)
 	emailChallengeDeliveryHandler := service.NewEmailChallengeDeliveryOutboxHandler(support.EmailSvc, support.AntiBotService, cfg.JWT.Secret)

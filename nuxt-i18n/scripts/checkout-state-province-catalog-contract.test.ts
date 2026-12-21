@@ -6,12 +6,14 @@ import {
   buildExpressCheckoutShippingQuoteAddress,
   buildOrderAddressFromStripeExpressCheckoutDetails,
 } from '../app/utils/stripeExpressCheckoutShippingAndBillingAddresses'
-import { COUNTRIES } from '../app/data/countries'
+import { COUNTRIES, validateZipFormat } from '../app/data/countries'
 import {
   getCheckoutStateProvinceOptions,
   normalizeCheckoutStateProvinceCode,
 } from '../app/data/checkoutStateProvinceCatalog'
 
+for (const country of ['HK', 'AE', 'MO', 'QA']) assert.equal(validateZipFormat(country, ''), true)
+assert.equal(validateZipFormat('US', ''), false)
 const unitedStatesOptions = getCheckoutStateProvinceOptions('US')
 assert.ok(unitedStatesOptions.some(option => option.code === 'CA' && option.name === 'California'))
 assert.equal(normalizeCheckoutStateProvinceCode('US', 'CA'), 'CA')

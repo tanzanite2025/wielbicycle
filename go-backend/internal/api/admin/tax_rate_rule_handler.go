@@ -5,6 +5,7 @@ import (
 	"net/http"
 
 	"commerce-platform/internal/pkg/apierror"
+	"commerce-platform/internal/pkg/checkoutaddress"
 	"commerce-platform/internal/pkg/response"
 	"commerce-platform/internal/repository"
 	"commerce-platform/internal/service"
@@ -26,6 +27,11 @@ func (h *TaxRateRuleHandler) ConfigureAuditService(recorder adminAuditRecorder) 
 		return
 	}
 	h.auditService = recorder
+}
+
+func (h *TaxRateRuleHandler) GetAdministrativePostalCatalog(c *gin.Context) {
+	c.Header("Cache-Control", "private, no-store")
+	c.Data(http.StatusOK, "application/json", checkoutaddress.AdministrativePostalCatalog)
 }
 
 func (h *TaxRateRuleHandler) ListRules(c *gin.Context) {

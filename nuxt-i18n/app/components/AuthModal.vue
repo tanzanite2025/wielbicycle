@@ -325,6 +325,7 @@ onBeforeUnmount(() => {
 const resetForms = () => {
   loginForm.value = { username: '', password: '', remember: false, corporate_website: '', loading: false, error: '' }
   registerForm.value = { username: '', email: '', password: '', corporate_website: '', loading: false, error: '' }
+  googleAuthError.value = null
   completionState.value = null
 }
 
@@ -361,7 +362,7 @@ const handleGoogleCredentialResponse = async (response: { credential: string }) 
       ctaLabel: t('authModal.completion.loginCta')
     }
   } catch (err) {
-    googleAuthError.value = err instanceof Error ? err.message : t('authModal.errors.googleLoginFailed')
+    googleAuthError.value = t('authModal.errors.googleLoginFailed')
     console.error('[AuthModal] Google login failed:', err)
   } finally {
     googleAuthLoading.value = false
@@ -375,14 +376,12 @@ const handleGoogleLogin = async () => {
   
   try {
     const initialized = await googleAuth.initialize(handleGoogleCredentialResponse)
-    if (initialized) {
-      googleAuth.prompt()
-    } else {
-      googleAuthError.value = googleAuth.error.value || t('authModal.errors.googleInitFailed')
+    if (!initialized) {
+      googleAuthError.value = t('authModal.errors.googleInitFailed')
+      googleAuthLoading.value = false
+      return
     }
-  } catch (err) {
-    googleAuthError.value = err instanceof Error ? err.message : t('authModal.errors.googleInitFailed')
-  } finally {
+    googleAuth.prompt()
     // 注意：loading 状态将在 handleGoogleCredentialResponse 中关闭
     // 如果用户关闭弹窗，需要手动关闭 loading
     setTimeout(() => {
@@ -390,6 +389,9 @@ const handleGoogleLogin = async () => {
         googleAuthLoading.value = false
       }
     }, 10000) // 10 秒超时
+  } catch {
+    googleAuthError.value = t('authModal.errors.googleInitFailed')
+    googleAuthLoading.value = false
   }
 }
 

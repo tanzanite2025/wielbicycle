@@ -44,7 +44,9 @@ const auth = {
     return { order_number: 'test-order' }
   },
 }
+const destinations = ref([{ country: 'US', all_subdivisions: true, subdivisions: [] as string[] }])
 const dependencies = {
+  useCartShippingDestinationsWithEnabledTaxRules: () => ({ destinations, status: ref('ready'), retryDestinationLookup: () => {} }),
   useAuth: () => auth,
   useI18n: () => ({ locale: ref('en'), t: (key: string, fallback: string) => fallback || key }),
   useLocalePath: () => (url: string) => url, navigateTo: () => {},
@@ -70,7 +72,9 @@ const server = await createServer({
     ...[...mockedExports.filter(name => name.startsWith('use')), 'useApiRequest'].map(name => ({
       find: '~/composables/' + name, replacement: virtualDependencies,
     })),
-    { find: '~/components/StripePaymentElement.vue', replacement: '/test-payment-element.ts' },
+    ...['StripePaymentElement', 'CheckoutCityInputWithRegionalSuggestions', 'CheckoutShippingDestinationCoverageRequest'].map(name => ({
+      find: '~/components/' + name + '.vue', replacement: '/test-payment-element.ts',
+    })),
     { find: '~', replacement: path.join(root, 'app') },
   ] },
   optimizeDeps: { noDiscovery: true },
@@ -166,6 +170,26 @@ try {
     await checkout.refreshCheckoutQuote()
     assert.equal(checkout.canSubmit, false)
     assert.match(checkout.checkoutError, /shipping unavailable/i)
+    requestQuote = async () => { throw new ApiRequestError('exchange_rate_unavailable') }
+    await checkout.refreshCheckoutQuote()
+    assert.match(checkout.checkoutError, /refresh checkout quote/i)
+    destinations.value = [{ country: 'US', all_subdivisions: false, subdivisions: ['CA'] }]
+    await nextTick()
+    const requestsBeforeUncoveredState = requests.length
+    await checkout.refreshCheckoutQuote()
+    assert.equal(requests.length, requestsBeforeUncoveredState)
+    assert.equal(checkout.form.state, 'NY')
+    destinations.value = []
+    await nextTick()
+    assert.equal(checkout.canSubmit, false)
+    assert.equal(checkout.form.country, 'US', 'preserve the address for the coverage request')
+    destinations.value = [{ country: 'US', all_subdivisions: false, subdivisions: ['NY'] }]
+    checkout.form.city = 'Locally spelled village'
+    requestQuote = async () => checkoutQuoteResponse('manually-entered-city', 300)
+    await nextTick()
+    await checkout.refreshCheckoutQuote()
+    assert.equal(checkout.canSubmit, true)
+    assert.equal(requests.at(-1)?.shipping_address.city, 'Locally spelled village')
   } finally { app.unmount() }
   const { useStripeExpressCheckoutOrder } = await server.ssrLoadModule('/app/composables/useStripeExpressCheckoutOrder.ts')
   const wallet = useStripeExpressCheckoutOrder()

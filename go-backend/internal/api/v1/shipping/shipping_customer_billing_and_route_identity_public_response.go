@@ -27,7 +27,6 @@ type PublicShippingCustomerBillingTemplateResponse struct {
 	CustomerVolumetricDivisor           int                                         `json:"customer_volumetric_divisor"`
 	CustomerFuelSurchargePercentDecimal string                                      `json:"customer_fuel_surcharge_percent_decimal"`
 	CustomerRemoteSurchargeMinor        int64                                       `json:"customer_remote_surcharge_minor"`
-	CustomerRemotePostalCodes           string                                      `json:"customer_remote_postal_codes"`
 	CustomerEtaMinDays                  int                                         `json:"customer_eta_min_days"`
 	CustomerEtaMaxDays                  int                                         `json:"customer_eta_max_days"`
 	FreeShippingCountries               string                                      `json:"free_shipping_countries"`
@@ -84,7 +83,6 @@ func buildPublicShippingCustomerBillingTemplateResponse(template shippingdomain.
 		CustomerVolumetricDivisor:           template.CustomerVolumetricDivisor,
 		CustomerFuelSurchargePercentDecimal: template.CustomerFuelSurchargePercentDecimal,
 		CustomerRemoteSurchargeMinor:        template.CustomerRemoteSurchargeMinor,
-		CustomerRemotePostalCodes:           template.CustomerRemotePostalCodes,
 		CustomerEtaMinDays:                  template.CustomerEtaMinDays, CustomerEtaMaxDays: template.CustomerEtaMaxDays,
 		FreeShippingCountries: template.FreeShippingCountries,
 		DisplayPriceSnapshots: template.DisplayPriceData,

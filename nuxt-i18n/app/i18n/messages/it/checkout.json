@@ -1,4 +1,13 @@
 {
+  "destination": {
+    "request": "Richiedi la consegna nella mia zona",
+    "description": "Stiamo ampliando le zone servite. Indicaci la destinazione e ti risponderemo via email sulla spedizione di questi articoli.",
+    "send": "Invia la richiesta all’assistenza",
+    "received": "Richiesta ricevuta. Verificheremo la consegna e ti risponderemo via email.",
+    "failed": "Invio non riuscito. Riprova.",
+    "manualCity": "Città assente o incerta? Inseriscila manualmente",
+    "noCoverage": "Nessuna destinazione disponibile per tutti gli articoli nel carrello."
+  },
   "modal": {
     "title": "Checkout",
     "closeAriaLabel": "Close checkout",

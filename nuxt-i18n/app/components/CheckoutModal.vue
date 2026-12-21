@@ -112,13 +112,23 @@
                   <div class="grid gap-3 sm:grid-cols-2">
                     <label class="sm:col-span-2">
                       <span class="checkout-label">{{ t('checkout.stepper.shipping.countryRegion', 'Country / region') }}</span>
-                      <select v-model="form.country" class="checkout-input" @change="clearShippingStateProvinceAfterCountryChange">
+                      <select v-model="form.country" autocomplete="shipping country" :disabled="destinationStatus !== 'ready'" class="checkout-input" @change="clearShippingStateProvinceAfterCountryChange">
                         <option value="" disabled>{{ t('checkout.stepper.shipping.selectCountry', 'Select country') }}</option>
-                        <option v-for="country in COUNTRIES" :key="country.code" :value="country.code">
-                          {{ countryLabel(country) }}
+                        <option v-for="country in shippingCountries" :key="country.code" :value="country.code">
+                          {{ country.name }}
                         </option>
                       </select>
                     </label>
+                    <p v-if="destinationStatus === 'loading'" role="status">{{ t('common.loading') }}</p>
+                    <div v-else-if="destinationStatus === 'error'" role="alert">
+                      {{ t('checkout.modal.messages.unableRefreshQuote') }}
+                      <button type="button" class="underline" @click="retryDestinationLookup">{{ t('common.retry') }}</button>
+                    </div>
+                    <p v-else-if="destinationStatus === 'ready' && !shippingCountries.length" role="status">{{ t('checkout.destination.noCoverage') }}</p>
+                    <p v-else-if="destinationStatus === 'ready' && form.country && !selectedDestination" role="status">{{ shippingUnavailableMessage() }}</p>
+                    <CheckoutShippingDestinationCoverageRequest v-if="auth.isAuthenticated.value" :country="form.country" :region="form.state"
+                      :city="form.city" :postal-code="form.zip" :email="checkoutEmail" :cart-key="cartContentsForCoverageRequest" />
+                    <button v-else type="button" class="underline" @click="showAuthModal = true">{{ t('checkout.modal.messages.loginRequired') }}</button>
                     <label class="sm:col-span-2">
                       <span class="checkout-label">{{ t('checkout.stepper.shipping.recipient', 'Recipient') }}</span>
                       <input v-model.trim="form.name" class="checkout-input" type="text" autocomplete="name" />
@@ -126,10 +136,6 @@
                     <label>
                       <span class="checkout-label">{{ t('checkout.stepper.shipping.phone', 'Phone') }}</span>
                       <input v-model.trim="form.phone" class="checkout-input" type="tel" autocomplete="tel" />
-                    </label>
-                    <label>
-                      <span class="checkout-label">{{ t('checkout.stepper.shipping.city', 'City') }}</span>
-                      <input v-model.trim="form.city" class="checkout-input" type="text" autocomplete="address-level2" />
                     </label>
                     <label>
                       <span class="checkout-label">{{ t('checkout.stepper.shipping.stateLabel', 'State / province') }}</span>
@@ -156,6 +162,7 @@
                           : t('checkout.stepper.shipping.selectCountry', 'Select country first')"
                       />
                     </label>
+                    <CheckoutCityInputWithRegionalSuggestions v-model="form.city" :country="form.country" :state="form.state" />
                     <label class="sm:col-span-2">
                       <span class="checkout-label">{{ t('checkout.stepper.shipping.address', 'Address') }}</span>
                       <input v-model.trim="form.address" class="checkout-input" type="text" autocomplete="street-address" />
@@ -214,10 +221,10 @@
                   <div v-if="!billingSameAsShipping" class="mt-4 grid gap-3 sm:grid-cols-2">
                     <label class="sm:col-span-2">
                       <span class="checkout-label">{{ t('checkout.stepper.billing.countryRegion', 'Billing country / region') }}</span>
-                      <select v-model="billingForm.country" class="checkout-input" @change="clearBillingStateProvinceAfterCountryChange">
+                      <select v-model="billingForm.country" autocomplete="billing country" class="checkout-input" @change="clearBillingStateProvinceAfterCountryChange">
                         <option value="" disabled>{{ t('checkout.stepper.shipping.selectCountry', 'Select country') }}</option>
-                        <option v-for="country in COUNTRIES" :key="`billing-${country.code}`" :value="country.code">
-                          {{ countryLabel(country) }}
+                        <option v-for="code in checkoutAddressCountryCodes" :key="code" :value="code">
+                          {{ destinationLabels.of(code) || code }}
                         </option>
                       </select>
                     </label>
@@ -437,11 +444,15 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { navigateTo, useI18n, useLocalePath } from '#imports'
-import { COUNTRIES, getCountryName, getZipFormatHint, validateZipFormat } from '~/data/countries'
+import { getZipFormatHint, validateZipFormat } from '~/data/countries'
 import {
+  checkoutAddressCountryCodes,
   getCheckoutStateProvinceOptions,
   normalizeCheckoutStateProvinceCode,
 } from '~/data/checkoutStateProvinceCatalog'
+import { useCartShippingDestinationsWithEnabledTaxRules } from '~/composables/useCartShippingDestinationsWithEnabledTaxRules'
+import CheckoutShippingDestinationCoverageRequest from '~/components/CheckoutShippingDestinationCoverageRequest.vue'
+import CheckoutCityInputWithRegionalSuggestions from '~/components/CheckoutCityInputWithRegionalSuggestions.vue'
 import { useAuth } from '~/composables/useAuth'
 import { useCart } from '~/composables/useCart'
 import { usePaymentMethods } from '~/composables/usePaymentMethods'
@@ -554,7 +565,8 @@ const billingForm = ref<CheckoutAddressForm>({
 })
 
 function buildCurrentCheckoutQuoteRequest(): CheckoutQuoteRequest | null {
-  if (!isCheckoutOpen.value || !cartItems.value.length || !form.value.country || !auth.isAuthenticated.value) return null
+  if (!isCheckoutOpen.value || !cartItems.value.length || !auth.isAuthenticated.value ||
+    !shippingDestinationValid.value || !form.value.city.trim() || !validateZipFormat(form.value.country, form.value.zip)) return null
   return {
     shipping_address: buildShippingAddressPayload(),
     display_currency: String(displayCurrency.value || '').trim().toUpperCase(),
@@ -610,7 +622,26 @@ const billingZipPlaceholder = computed(() => {
   if (!billingForm.value.country) return ''
   return getZipFormatHint(billingForm.value.country)?.placeholder || ''
 })
-const shippingStateProvinceOptions = computed(() => getCheckoutStateProvinceOptions(form.value.country))
+const cartDestinationRequestKey = computed(() => isCheckoutOpen.value && auth.isAuthenticated.value
+  ? cartItems.value.map(item => item.product_id || item.id).join(',') : '')
+const cartContentsForCoverageRequest = computed(() => JSON.stringify(cartItems.value.map(item => [
+  item.product_id || item.id, item.variant_id, item.configuration_hash, item.quantity,
+])))
+const { destinations, status: destinationStatus, retryDestinationLookup } =
+  useCartShippingDestinationsWithEnabledTaxRules(() => cartDestinationRequestKey.value)
+const destinationLabels = computed(() => new Intl.DisplayNames([String(locale.value).replace('_', '-')], { type: 'region' }))
+const shippingCountries = computed(() => destinations.value.map(({ country }) => ({
+  code: country, name: destinationLabels.value.of(country) || country,
+})).sort((a, b) => a.name.localeCompare(b.name)))
+const selectedDestination = computed(() => destinations.value.find(entry => entry.country === form.value.country))
+const shippingStateProvinceOptions = computed(() => getCheckoutStateProvinceOptions(form.value.country)
+  .filter(option => selectedDestination.value?.all_subdivisions || selectedDestination.value?.subdivisions.includes(option.code)))
+const shippingDestinationValid = computed(() => {
+  const destination = selectedDestination.value
+  if (destinationStatus.value !== 'ready' || !destination) return false
+  if (shippingStateProvinceOptions.value.length) return shippingStateProvinceOptions.value.some(region => region.code === form.value.state)
+  return destination.all_subdivisions
+})
 const billingStateProvinceOptions = computed(() => getCheckoutStateProvinceOptions(billingForm.value.country))
 const billingAddressComplete = computed(() => {
   if (billingSameAsShipping.value) return true
@@ -620,7 +651,6 @@ const billingAddressComplete = computed(() => {
     billingForm.value.phone.trim() &&
     billingForm.value.address.trim() &&
     billingForm.value.city.trim() &&
-    billingForm.value.zip.trim() &&
     validateZipFormat(billingForm.value.country, billingForm.value.zip),
   )
 })
@@ -711,7 +741,7 @@ const canSubmit = computed(() =>
     form.value.phone.trim() &&
     form.value.address.trim() &&
     form.value.city.trim() &&
-    form.value.zip.trim() &&
+    shippingDestinationValid.value &&
     validateZipFormat(form.value.country, form.value.zip) &&
     checkoutQuote.value?.shipping_quote?.id &&
     selectedQuotePlanID.value &&
@@ -769,9 +799,6 @@ const paymentOptionClass = (option: CheckoutPaymentOption) => {
     ? 'tz-border-strong/60 bg-white/[0.10]'
     : 'tz-border-subtle tz-surface-subtle hover:tz-border-strong/30 hover:tz-surface-subtle'
 }
-
-const countryLabel = (country: { code: string; name: string }) =>
-  getCountryName(country.code, String(locale.value || 'en'))
 
 const clearShippingStateProvinceAfterCountryChange = (): void => {
   form.value.state = ''
@@ -1178,7 +1205,7 @@ const refreshQuoteAfterCheckoutInputsChange = () => {
 }
 
 watch([
-  selectedMethod, checkoutCouponCode,
+  selectedMethod, checkoutCouponCode, shippingDestinationValid,
   () => form.value.country, () => form.value.name, () => form.value.phone,
   () => form.value.address, () => form.value.city, () => form.value.state, () => form.value.zip,
 ], refreshQuoteAfterCheckoutInputsChange)
@@ -1263,14 +1290,14 @@ watch(
   accent-color: var(--tz-site-accent);
 }
 
-.checkout-label {
+:deep(.checkout-label) {
   display: block;
   margin-bottom: 0.35rem;
   color: var(--tz-text-secondary);
   font-size: 14px;
 }
 
-.checkout-input {
+:deep(.checkout-input) {
   width: 100%;
   min-height: 2.65rem;
   border: 1px solid var(--tz-form-control-border);
@@ -1282,12 +1309,12 @@ watch(
   outline: none;
 }
 
-.checkout-input:focus {
+:deep(.checkout-input:focus) {
   border-color: var(--tz-form-control-focus-border);
   box-shadow: 0 0 0 1px var(--tz-form-control-focus-ring);
 }
 
-.checkout-input option {
+:deep(.checkout-input option) {
   background: var(--tz-form-control-surface);
   color: var(--tz-text-primary);
 }

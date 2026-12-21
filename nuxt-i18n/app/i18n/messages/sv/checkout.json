@@ -1,4 +1,13 @@
 {
+  "destination": {
+    "request": "Begär leverans till mitt område",
+    "description": "Vi utökar vårt leveransområde. Ange destinationen så svarar vi via e-post om leverans av dessa varor.",
+    "send": "Skicka förfrågan till kundtjänst",
+    "received": "Förfrågan mottagen. Vi kontrollerar leveransen och svarar via e-post.",
+    "failed": "Förfrågan kunde inte skickas. Försök igen.",
+    "manualCity": "Saknas staden eller är du osäker? Ange den själv",
+    "noCoverage": "Ingen destination är tillgänglig för alla varor i kundvagnen."
+  },
   "modal": {
     "title": "Checkout",
     "closeAriaLabel": "Close checkout",

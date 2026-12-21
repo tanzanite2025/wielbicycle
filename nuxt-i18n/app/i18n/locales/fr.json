@@ -405,6 +405,15 @@
     }
   },
   "checkout": {
+    "destination": {
+      "request": "Demander la livraison dans ma région",
+      "description": "Nous étendons nos zones de livraison. Indiquez votre destination et nous vous répondrons par e-mail pour ces articles.",
+      "send": "Envoyer la demande au service client",
+      "received": "Demande reçue. Nous vérifierons la livraison et vous répondrons par e-mail.",
+      "failed": "Envoi impossible. Veuillez réessayer.",
+      "manualCity": "Ville absente ou incertaine ? Saisissez-la",
+      "noCoverage": "Aucune destination ne couvre tous les articles de ce panier."
+    },
     "modal": {
       "title": "Checkout",
       "closeAriaLabel": "Close checkout",

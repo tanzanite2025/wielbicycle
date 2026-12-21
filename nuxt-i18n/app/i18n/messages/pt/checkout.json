@@ -1,4 +1,13 @@
 {
+  "destination": {
+    "request": "Solicitar entrega na minha região",
+    "description": "Estamos a ampliar a cobertura. Indique o destino e responderemos por e-mail sobre o envio destes artigos.",
+    "send": "Enviar pedido ao apoio ao cliente",
+    "received": "Pedido recebido. Vamos verificar a entrega e responder por e-mail.",
+    "failed": "Não foi possível enviar o pedido. Tente novamente.",
+    "manualCity": "Não encontra a cidade? Introduza-a manualmente",
+    "noCoverage": "Nenhum destino disponível para todos os artigos do carrinho."
+  },
   "modal": {
     "title": "Checkout",
     "closeAriaLabel": "Close checkout",

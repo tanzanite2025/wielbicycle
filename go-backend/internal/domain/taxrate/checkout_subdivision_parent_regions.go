@@ -32,6 +32,10 @@ var checkoutSubdivisionsByParentRegion = map[string]map[string]string{
 	},
 }
 
+func CheckoutSubdivisionsCoveredByTaxRegion(country, region string) []string {
+	return append([]string{region}, strings.Fields(checkoutSubdivisionsByParentRegion[country][region])...)
+}
+
 // ParentTaxRegionForCheckoutSubdivision returns the broader postal region when the address uses a county or province.
 func ParentTaxRegionForCheckoutSubdivision(country, subdivision string) string {
 	if subdivision == "" {

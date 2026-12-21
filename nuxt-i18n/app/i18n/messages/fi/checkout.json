@@ -1,4 +1,13 @@
 {
+  "destination": {
+    "request": "Pyydä toimitusta alueelleni",
+    "description": "Laajennamme toimitusaluettamme. Ilmoita kohde, niin vastaamme sähköpostitse näiden tuotteiden toimituksesta.",
+    "send": "Lähetä pyyntö asiakaspalveluun",
+    "received": "Pyyntö vastaanotettu. Selvitämme toimituksen ja vastaamme sähköpostitse.",
+    "failed": "Pyynnön lähetys epäonnistui. Yritä uudelleen.",
+    "manualCity": "Puuttuuko kaupunki tai oletko epävarma? Kirjoita se itse",
+    "noCoverage": "Kaikille ostoskorin tuotteille ei ole yhteistä toimituskohdetta."
+  },
   "modal": {
     "title": "Checkout",
     "closeAriaLabel": "Close checkout",

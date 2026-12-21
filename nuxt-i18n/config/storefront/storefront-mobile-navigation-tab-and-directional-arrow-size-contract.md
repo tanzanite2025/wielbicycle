@@ -14,7 +14,7 @@ Desktop controls keep their existing component and size variant rules.
 
 The two shop tabs use single-line labels. The tab list scrolls horizontally when the labels need more space than the drawer provides.
 
-On mobile, category page numbers are hidden. The previous and next buttons sit over the left and right sides of the category image. The homepage and mobile navigation dialog use the same layout.
+Below 768 CSS pixels, the homepage and the navigation drawer’s Categories tab show one full category card and about half of the next card. Swiping scrolls the row and snaps cards into place. A single card fills the row. Pagination arrows and page numbers are hidden on mobile.
 
 ## Verification basis
 

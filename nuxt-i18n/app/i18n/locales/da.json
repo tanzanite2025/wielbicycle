@@ -405,6 +405,15 @@
     }
   },
   "checkout": {
+    "destination": {
+      "request": "Anmod om levering til mit område",
+      "description": "Vi udvider vores leveringsområde. Send din destination, så svarer vi via e-mail om levering af disse varer.",
+      "send": "Send anmodning til kundeservice",
+      "received": "Anmodning modtaget. Vi undersøger leveringen og sender dig en e-mail.",
+      "failed": "Anmodningen kunne ikke sendes. Prøv igen.",
+      "manualCity": "Mangler byen, eller er du i tvivl? Indtast den selv",
+      "noCoverage": "Ingen destination er tilgængelig for alle varer i kurven."
+    },
     "modal": {
       "title": "Checkout",
       "closeAriaLabel": "Close checkout",

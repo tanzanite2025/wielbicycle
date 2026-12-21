@@ -405,6 +405,15 @@
     }
   },
   "checkout": {
+    "destination": {
+      "request": "Bezorging in mijn regio aanvragen",
+      "description": "We breiden ons bezorggebied uit. Geef je bestemming door en we mailen je over de bezorging van deze artikelen.",
+      "send": "Verzoek naar de klantenservice sturen",
+      "received": "Verzoek ontvangen. We controleren de bezorging en mailen je.",
+      "failed": "Verzenden mislukt. Probeer het opnieuw.",
+      "manualCity": "Stad ontbreekt of niet zeker? Vul deze zelf in",
+      "noCoverage": "Er is geen bestemming beschikbaar voor alle artikelen in deze winkelwagen."
+    },
     "modal": {
       "title": "Checkout",
       "closeAriaLabel": "Close checkout",

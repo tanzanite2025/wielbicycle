@@ -1,4 +1,13 @@
 {
+  "destination": {
+    "request": "Bölgeme teslimat talep et",
+    "description": "Teslimat bölgelerimizi genişletiyoruz. Varış yerini bildirin, bu ürünlerin gönderimi hakkında e-postayla yanıt verelim.",
+    "send": "Talebi desteğe gönder",
+    "received": "Talep alındı. Teslimatı kontrol edip e-postayla yanıt vereceğiz.",
+    "failed": "Talep gönderilemedi. Tekrar deneyin.",
+    "manualCity": "Şehri bulamadınız mı? Elle girin",
+    "noCoverage": "Sepetteki tüm ürünler için ortak bir teslimat yeri yok."
+  },
   "modal": {
     "title": "Checkout",
     "closeAriaLabel": "Close checkout",

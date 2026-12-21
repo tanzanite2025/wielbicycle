@@ -56,7 +56,7 @@ jwt:
   refresh_expire_hours: 168
 
 oauth:
-  google_client_id: ${GOOGLE_CLIENT_ID}
+  google_client_id: "" # Set via GOOGLE_CLIENT_ID.
 
 google_merchant:
   # Set the OAuth credentials with GOOGLE_MERCHANT_* environment variables.

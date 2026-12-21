@@ -473,6 +473,9 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 		checkoutGroup.Use(middleware.AuthMiddleware(authService))
 		{
 			checkoutGroup.POST("/quote", checkoutHandler.Quote)
+			checkoutGroup.GET("/shipping-destinations", checkoutHandler.ListCartShippingDestinations)
+			checkoutGroup.GET("/city-suggestions", checkoutHandler.ListCheckoutCitySuggestions)
+			checkoutGroup.POST("/shipping-destination-requests", middleware.RateLimitByUserPerMinute(3, 2), checkoutHandler.SubmitShippingDestinationRequest(deps.Repositories.Outbox))
 		}
 
 		// 订单路由（需要认证）

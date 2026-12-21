@@ -405,6 +405,15 @@
     }
   },
   "checkout": {
+    "destination": {
+      "request": "Mohon penghantaran ke kawasan saya",
+      "description": "Kami sedang meluaskan kawasan penghantaran. Beritahu kami destinasi anda dan kami akan membalas melalui e-mel tentang penghantaran barangan ini.",
+      "send": "Hantar permohonan kepada khidmat pelanggan",
+      "received": "Permohonan diterima. Kami akan menyemak penghantaran dan membalas melalui e-mel.",
+      "failed": "Permohonan tidak dapat dihantar. Cuba lagi.",
+      "manualCity": "Bandar tiada atau tidak pasti? Masukkan sendiri",
+      "noCoverage": "Tiada destinasi yang tersedia untuk semua barangan dalam troli ini."
+    },
     "modal": {
       "title": "Checkout",
       "closeAriaLabel": "Close checkout",

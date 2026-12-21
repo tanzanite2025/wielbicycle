@@ -13,11 +13,8 @@
       <span v-else class="home-ride-category-strip__skeleton-heading motion-safe:animate-pulse" />
 
       <div
-        v-if="childCategories.length > 1"
-        class="home-ride-category-strip__page-controls home-ride-category-strip__page-controls--hide-on-mobile"
-        :class="{
-          'home-ride-category-strip__page-controls--mobile-only': childCategories.length <= 3,
-        }"
+        v-if="childCategories.length > 3"
+        class="home-ride-category-strip__page-controls"
         role="group"
         :aria-labelledby="categoryHeadingId"
       >
@@ -98,33 +95,6 @@
         </li>
       </ul>
 
-      <div
-        v-if="childCategories.length > 1"
-        class="home-ride-category-strip__page-controls home-ride-category-strip__page-controls--mobile-image-overlay"
-        role="group"
-        :aria-labelledby="categoryHeadingId"
-      >
-        <button
-          type="button"
-          class="tz-directional-arrow tz-directional-arrow--compact"
-          :aria-controls="categoryCardRowId"
-          :aria-label="t('header.mobilePrimaryNavigation.previousCategories')"
-          :disabled="!canGoToPreviousCategoryPage"
-          @click="goToAdjacentCategoryPage(-1)"
-        >
-          <Icon name="lucide:chevron-left" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          class="tz-directional-arrow tz-directional-arrow--compact"
-          :aria-controls="categoryCardRowId"
-          :aria-label="t('header.mobilePrimaryNavigation.nextCategories')"
-          :disabled="!canGoToNextCategoryPage"
-          @click="goToAdjacentCategoryPage(1)"
-        >
-          <Icon name="lucide:chevron-right" aria-hidden="true" />
-        </button>
-      </div>
     </div>
 
     <div v-if="!parentCategory" class="home-ride-category-strip__cards home-ride-category-strip__cards--skeleton">
@@ -365,7 +335,7 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
 
 .home-ride-category-strip__cards {
   --home-category-card-gap: 0.5rem;
-  --home-category-visible-cards: 1;
+  --home-category-visible-cards: 1.5;
   --home-category-card-step: calc((100% + var(--home-category-card-gap)) / var(--home-category-visible-cards));
   display: flex;
   flex-wrap: nowrap;
@@ -382,10 +352,6 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
 .home-ride-category-strip__cards-viewport {
   position: relative;
   min-width: 0;
-}
-
-.home-ride-category-strip__page-controls--mobile-image-overlay {
-  display: none;
 }
 
 .home-ride-category-strip__cards::-webkit-scrollbar {
@@ -499,56 +465,19 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
   }
 
   .home-ride-category-strip__page-controls {
-    flex: 0 1 auto;
-    min-width: 0;
-    margin-inline-start: auto;
-    gap: 0.5rem;
-  }
-
-  .home-ride-category-strip__page-controls--hide-on-mobile {
-    display: none;
-  }
-
-  .home-ride-category-strip__page-controls--mobile-image-overlay {
-    position: absolute;
-    z-index: 1;
-    inset-inline: 0.25rem;
-    top: calc(50% - 2.25rem);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0;
-    margin: 0;
-    pointer-events: none;
-  }
-
-  .home-ride-category-strip__page-controls--mobile-image-overlay .tz-directional-arrow {
-    --tz-directional-arrow-icon-size: 1.125rem;
-    pointer-events: auto;
-  }
-
-  .home-ride-category-strip__page-numbers {
-    display: flex;
-    min-width: 0;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.1875rem;
-  }
-
-  .home-ride-category-strip__cards--skeleton .home-ride-category-strip__item:not(:first-child) {
     display: none;
   }
 
   .home-ride-category-strip__item {
     scroll-snap-align: start;
   }
+
+  .home-ride-category-strip__item:only-child {
+    flex-basis: 100%;
+  }
 }
 
 @media (min-width: 768px) {
-  .home-ride-category-strip__page-controls--mobile-only {
-    display: none;
-  }
-
   .home-ride-category-strip__cards {
     --home-category-card-gap: 0.75rem;
     --home-category-visible-cards: 3;

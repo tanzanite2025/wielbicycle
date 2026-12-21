@@ -405,6 +405,15 @@
     }
   },
   "checkout": {
+    "destination": {
+      "request": "Solicitar entrega en mi zona",
+      "description": "Estamos ampliando la cobertura. Indica tu destino y te informaremos por correo sobre el envío de estos artículos.",
+      "send": "Enviar solicitud a atención al cliente",
+      "received": "Solicitud recibida. Revisaremos el envío y te responderemos por correo.",
+      "failed": "No se pudo enviar la solicitud. Inténtalo de nuevo.",
+      "manualCity": "¿No encuentras tu ciudad? Escríbela",
+      "noCoverage": "No hay ningún destino disponible para todos los artículos de esta cesta."
+    },
     "modal": {
       "title": "Checkout",
       "closeAriaLabel": "Close checkout",

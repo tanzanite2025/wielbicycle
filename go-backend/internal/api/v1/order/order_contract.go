@@ -45,10 +45,19 @@ type AddressRequest struct {
 	Address2   string `json:"address2"`
 	City       string `json:"city" binding:"required"`
 	State      string `json:"state"`
-	PostalCode string `json:"postal_code" binding:"required"`
+	PostalCode string `json:"postal_code"`
 	Country    string `json:"country" binding:"required"`
 	Phone      string `json:"phone" binding:"required"`
 	Email      string `json:"email" binding:"required,email"`
+}
+
+func (address AddressRequest) hasRequiredDestinationPostalCode() bool {
+	switch strings.ToUpper(strings.TrimSpace(address.Country)) {
+	case "HK", "AE", "MO", "QA":
+		return true
+	default:
+		return strings.TrimSpace(address.PostalCode) != ""
+	}
 }
 
 // PublicOrderResponse is the customer-facing order contract. It deliberately

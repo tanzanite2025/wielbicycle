@@ -21,7 +21,11 @@ func (h *Handler) ListZones(c *gin.Context) {
 		return
 	}
 
-	response.Success(c, gin.H{"data": zones})
+	publicZones := make([]publicShippingZone, 0, len(zones))
+	for _, zone := range zones {
+		publicZones = append(publicZones, buildPublicShippingZone(zone))
+	}
+	response.Success(c, gin.H{"data": publicZones})
 }
 
 // GetZone 閼惧嘲褰囬柊宥夆偓浣稿隘閸╃喕顕涢幆?// @Summary 閼惧嘲褰囬柊宥夆偓浣稿隘閸╃喕顕涢幆?// @Tags Shipping
@@ -42,5 +46,5 @@ func (h *Handler) GetZone(c *gin.Context) {
 		return
 	}
 
-	response.Success(c, zone)
+	response.Success(c, buildPublicShippingZone(*zone))
 }

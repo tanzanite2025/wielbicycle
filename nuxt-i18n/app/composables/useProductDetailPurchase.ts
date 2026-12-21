@@ -12,7 +12,7 @@ import type {
   StripeExpressCheckoutElementShippingRateChangeEvent,
 } from '@stripe/stripe-js'
 import { navigateTo, useI18n, useLocalePath, useRequestURL } from '#imports'
-import { COUNTRIES } from '~/data/countries'
+import { useCartShippingDestinationsWithEnabledTaxRules } from '~/composables/useCartShippingDestinationsWithEnabledTaxRules'
 import { useAuth } from '~/composables/useAuth'
 import { useCart } from '~/composables/useCart'
 import { usePaymentMethods } from '~/composables/usePaymentMethods'
@@ -296,9 +296,10 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     }))
   ))
 
-  const stripeExpressCheckoutAllowedShippingCountries = computed(() => (
-    COUNTRIES.map(country => country.code)
-  ))
+  const { countryCodes: stripeExpressCheckoutAllowedShippingCountries } = useCartShippingDestinationsWithEnabledTaxRules(
+    () => auth.isAuthenticated.value && selectedExpressCheckoutCartItem.value ? 'preview:' + cartItems.value.map(item => item.product_id || item.id).join(',') : '',
+    () => selectedExpressCheckoutCartItem.value?.product_id,
+  )
 
   const stripeCardPaymentAvailable = computed(() => (
     paymentMethodOptions.value.some((option) => {
@@ -319,6 +320,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     && stripeExpressCheckoutPublishableKey.value
     && stripeExpressCheckoutAmount.value > 0
     && canAddToCart.value
+    && stripeExpressCheckoutAllowedShippingCountries.value.length > 0
     && isStripeExpressCheckoutWalletAvailable.value,
   ))
 

@@ -33,7 +33,7 @@ for checkout_code, iso_code in russian_iso_codes_by_checkout_code.items():
     if label:
         iso_labels["RU"][checkout_code] = label
 custom_labels = {"RU": {"08":"拜科努尔"}, "CN":{"HK":"香港特别行政区","MO":"澳门特别行政区"}, "TW":{"HSQ":"新竹","CYQ":"嘉义"}}
-postal_catalog = json.loads((admin_directory / "public/data/geonames-supported-country-postal-code-options.json").read_text(encoding="utf-8"))
+postal_catalog = json.loads((admin_directory / "../../internal/pkg/checkoutaddress/geonames-supported-country-postal-code-options.json").read_text(encoding="utf-8"))
 postal_labels = {}
 for country, data in postal_catalog.items():
     names = {}

@@ -5,7 +5,7 @@ import regionMappings from './checkoutRegionCodesByGeoNamesPostalRegion.json'
 import { getPostalCitiesForCheckoutRegion } from './getPostalCitiesForCheckoutRegion'
 
 const catalog = JSON.parse(readFileSync(
-  new URL('../../public/data/geonames-supported-country-postal-code-options.json', import.meta.url),
+  new URL('../../../../internal/pkg/checkoutaddress/geonames-supported-country-postal-code-options.json', import.meta.url),
   'utf8',
 )) as Record<string, { citiesByState: Record<string, { code: string; postalCodes: string[] }[]> }>
 

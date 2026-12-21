@@ -131,6 +131,7 @@ func registerSystemRoutes(
 		shippingGroup.POST("/templates/:id/rules", middleware.RequirePermission(auth.PermShippingEdit), shippingHandler.CreateTemplateRule)
 		shippingGroup.PUT("/templates/:id/rules/:ruleId", middleware.RequirePermission(auth.PermShippingEdit), shippingHandler.UpdateTemplateRule)
 		shippingGroup.DELETE("/templates/:id/rules/:ruleId", middleware.RequirePermission(auth.PermShippingEdit), shippingHandler.DeleteTemplateRule)
+		shippingGroup.GET("/tax-rates/postal-catalog", taxRateRuleHandler.GetAdministrativePostalCatalog)
 		shippingGroup.GET("/tax-rates/rules", taxRateRuleHandler.ListRules)
 		shippingGroup.POST("/tax-rates/rules", middleware.RequirePermission(auth.PermShippingEdit), taxRateRuleHandler.CreateRule)
 		shippingGroup.PUT("/tax-rates/rules/:id", middleware.RequirePermission(auth.PermShippingEdit), taxRateRuleHandler.UpdateRule)

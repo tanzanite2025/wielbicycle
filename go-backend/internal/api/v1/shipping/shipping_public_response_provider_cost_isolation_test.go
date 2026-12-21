@@ -29,7 +29,7 @@ func TestPublicShippingHTTPResponsesExcludeProviderCostsAndPreserveCustomerPrici
 	t.Cleanup(func() { _ = sqlDB.Close() })
 	require.NoError(t, db.AutoMigrate(&shippingdomain.Carrier{}, &shippingdomain.CarrierService{},
 
-		&shippingdomain.ShippingTemplate{}, &shippingdomain.ShippingRule{}))
+		&shippingdomain.ShippingTemplate{}, &shippingdomain.ShippingRule{}, &shippingdomain.ShippingZone{}))
 
 	carrier := shippingdomain.Carrier{Name: "Independent provider", Code: "INDEPENDENT", Enabled: true,
 		Contact: "private provider contact", Email: "provider@example.test"}
@@ -83,6 +83,8 @@ func TestPublicShippingHTTPResponsesExcludeProviderCostsAndPreserveCustomerPrici
 				payload = entries[0].(map[string]interface{})
 			}
 			if testCase.isTemplate {
+				assert.NotContains(t, payload, "customer_remote_postal_codes")
+				assert.NotContains(t, recorder.Body.String(), "123*")
 				assert.Equal(t, "USD", payload["currency"])
 				assert.Equal(t, "actual_weight", payload["customer_billing_mode"])
 				assert.Equal(t, float64(500), payload["customer_first_weight_grams"])
@@ -108,6 +110,18 @@ func TestPublicShippingHTTPResponsesExcludeProviderCostsAndPreserveCustomerPrici
 			assert.NotContains(t, recorder.Body.String(), "private provider")
 			assert.NotContains(t, recorder.Body.String(), "provider@example.test")
 		})
+	}
+	zone := shippingdomain.ShippingZone{Name: "North zone", Countries: `["US"]`, PostalCodes: `["97217"]`, Enabled: true}
+	require.NoError(t, db.Create(&zone).Error)
+	router.GET("/zones", handler.ListZones)
+	router.GET("/zones/:id", handler.GetZone)
+	for _, path := range []string{"/zones", fmt.Sprintf("/zones/%d", zone.ID)} {
+		recorder := httptest.NewRecorder()
+		router.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil))
+		require.Equal(t, http.StatusOK, recorder.Code)
+		require.Contains(t, recorder.Body.String(), "North zone")
+		require.NotContains(t, recorder.Body.String(), "97217")
+		require.NotContains(t, recorder.Body.String(), "postal_codes")
 	}
 	// Public response construction must not alter the provider's persisted facts.
 	var storedRoute shippingdomain.CarrierService

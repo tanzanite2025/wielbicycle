@@ -112,7 +112,7 @@ func (s *TaxRateService) ListPublicTaxRates() ([]taxrate.TaxRate, error) {
 	if s == nil || s.repository == nil {
 		return nil, errors.New("tax rate service is not configured")
 	}
-	return s.repository.FindAllTaxRates(true)
+	return s.repository.ListPublicTaxRatesWithoutPostalConditions()
 }
 
 func (s *TaxRateService) GetPublicTaxRate(id uint) (*taxrate.TaxRate, error) {
@@ -120,7 +120,7 @@ func (s *TaxRateService) GetPublicTaxRate(id uint) (*taxrate.TaxRate, error) {
 	if err != nil {
 		return nil, err
 	}
-	if !rate.Enabled {
+	if !rate.Enabled || rate.PostalCode != "" {
 		return nil, taxrate.ErrTaxRateNotFound
 	}
 	return rate, nil

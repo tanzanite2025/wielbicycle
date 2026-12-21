@@ -15,6 +15,20 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+func TestOrderRequiresPostalCodeAccordingToAddressCountry(t *testing.T) {
+	for _, country := range []string{"HK", "AE", "MO", "QA"} {
+		if !(AddressRequest{Country: country}).hasRequiredDestinationPostalCode() {
+			t.Errorf("an empty postal code should be accepted for %s", country)
+		}
+	}
+	if (AddressRequest{Country: "US", PostalCode: " "}).hasRequiredDestinationPostalCode() {
+		t.Error("a US address requires a postal code")
+	}
+	if !(AddressRequest{Country: "US", PostalCode: "02108"}).hasRequiredDestinationPostalCode() {
+		t.Error("a leading zero is valid in a US postal code")
+	}
+}
+
 func TestCreateOrderRequestRequiresExpectedTotalMinor(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	context, _ := gin.CreateTestContext(httptest.NewRecorder())

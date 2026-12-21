@@ -99,6 +99,11 @@ func (h *Handler) CreateOrder(c *gin.Context) {
 		return
 	}
 
+	if !req.ShippingAddress.hasRequiredDestinationPostalCode() || (req.BillingAddress != nil && !req.BillingAddress.hasRequiredDestinationPostalCode()) {
+		apierror.RespondValidationError(c, "postal code is required for this country")
+		return
+	}
+
 	if !h.authorizeOrderCreation(c, userID.(uint)) {
 		return
 	}
@@ -233,16 +238,16 @@ func respondCreateOrderError(c *gin.Context, err error) {
 		apierror.RespondInternalError(c, err)
 		return
 	}
+	if strings.Contains(err.Error(), "exchange rate unavailable") {
+		apierror.RespondError(c, http.StatusUnprocessableEntity, "exchange_rate_unavailable", err.Error())
+		return
+	}
 	if errors.Is(err, service.ErrShippingRateUnavailable) {
 		apierror.RespondError(c, http.StatusUnprocessableEntity, "shipping_rate_unavailable", err.Error())
 		return
 	}
 	if errors.Is(err, service.ErrTaxRateUnavailable) {
 		apierror.RespondError(c, http.StatusUnprocessableEntity, "tax_rate_unavailable", err.Error())
-		return
-	}
-	if strings.Contains(err.Error(), "exchange rate unavailable") {
-		apierror.RespondError(c, http.StatusUnprocessableEntity, "exchange_rate_unavailable", err.Error())
 		return
 	}
 	if errors.Is(err, service.ErrCheckoutCartAlreadyConsumed) ||

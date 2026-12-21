@@ -153,6 +153,7 @@ watch(
     props.currency,
     JSON.stringify(props.lineItems),
     JSON.stringify(props.shippingRates || []),
+    JSON.stringify(props.allowedShippingCountries || []),
   ],
   async () => {
     await nextTick()

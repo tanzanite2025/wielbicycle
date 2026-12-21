@@ -408,9 +408,8 @@ const loadGeoNamesPostalCodes = async (): Promise<void> => {
   if (Object.keys(geoNamesPostalData.value).length > 0 || postalCodesLoading.value) return
   postalCodesLoading.value = true
   try {
-    const response = await fetch('/data/geonames-supported-country-postal-code-options.json')
-    if (!response.ok) throw new Error(`GeoNames postal code data returned HTTP ${response.status}`)
-    geoNamesPostalData.value = await response.json() as Record<string, GeoNamesCountryPostalData>
+    const response = await axios.get<Record<string, GeoNamesCountryPostalData>>('/api/admin/shipping/tax-rates/postal-catalog')
+    geoNamesPostalData.value = response.data
   } catch (error) {
     console.error('Failed to load GeoNames postal code options:', error)
     toast.error('邮编数据读取失败，可手动填写邮编')
