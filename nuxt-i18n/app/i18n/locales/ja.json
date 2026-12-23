@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "クイック購入の手順",
+    "selectionMissingSku": "選択した商品にSKUがありません。もう一度選択してください。",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

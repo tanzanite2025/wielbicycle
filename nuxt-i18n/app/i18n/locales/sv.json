@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "Steg för snabbköp",
+    "selectionMissingSku": "En vald produkt saknar SKU. Välj den igen.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

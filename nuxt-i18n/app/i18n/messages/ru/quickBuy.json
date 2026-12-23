@@ -76,5 +76,6 @@
     "finish": "Отделка"
   },
   "allStepsComplete": "Все шаги выполнены.",
-  "editLastStep": "Проверить последний шаг"
+  "editLastStep": "Проверить последний шаг",
+  "selectionMissingSku": "У выбранного товара нет SKU. Выберите его ещё раз."
 }

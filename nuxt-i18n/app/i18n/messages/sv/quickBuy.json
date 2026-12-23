@@ -76,5 +76,6 @@
     "finish": "Ytbehandling"
   },
   "allStepsComplete": "Alla steg är slutförda.",
-  "editLastStep": "Granska det sista steget"
+  "editLastStep": "Granska det sista steget",
+  "selectionMissingSku": "En vald produkt saknar SKU. Välj den igen."
 }

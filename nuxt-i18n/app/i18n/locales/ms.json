@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "Langkah beli pantas",
+    "selectionMissingSku": "Produk yang dipilih tiada SKU. Sila pilih semula.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

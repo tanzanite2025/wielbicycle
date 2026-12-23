@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "Passaggi acquisto rapido",
+    "selectionMissingSku": "A un prodotto selezionato manca lo SKU. Selezionalo di nuovo.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

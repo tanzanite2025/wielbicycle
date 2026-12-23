@@ -76,5 +76,6 @@
     "finish": "Finish"
   },
   "allStepsComplete": "Alle trin er gennemført.",
-  "editLastStep": "Gennemgå sidste trin"
+  "editLastStep": "Gennemgå sidste trin",
+  "selectionMissingSku": "Et valgt produkt mangler et SKU. Vælg det igen."
 }

@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "ขั้นตอนซื้อด่วน",
+    "selectionMissingSku": "สินค้าที่เลือกไม่มี SKU โปรดเลือกอีกครั้ง",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

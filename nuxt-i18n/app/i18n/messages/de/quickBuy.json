@@ -76,5 +76,6 @@
     "finish": "Oberfläche"
   },
   "allStepsComplete": "Alle Schritte sind abgeschlossen.",
-  "editLastStep": "Letzten Schritt überprüfen"
+  "editLastStep": "Letzten Schritt überprüfen",
+  "selectionMissingSku": "Einem ausgewählten Produkt fehlt eine SKU. Bitte wähle es erneut aus."
 }

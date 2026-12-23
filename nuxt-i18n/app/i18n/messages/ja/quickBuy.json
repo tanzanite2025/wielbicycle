@@ -76,5 +76,6 @@
     "finish": "仕上げ"
   },
   "allStepsComplete": "すべての手順が完了しました。",
-  "editLastStep": "最後の手順を確認"
+  "editLastStep": "最後の手順を確認",
+  "selectionMissingSku": "選択した商品にSKUがありません。もう一度選択してください。"
 }

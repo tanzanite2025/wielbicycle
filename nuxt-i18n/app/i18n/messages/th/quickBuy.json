@@ -76,5 +76,6 @@
     "finish": "การตกแต่งผิว"
   },
   "allStepsComplete": "ทำครบทุกขั้นตอนแล้ว",
-  "editLastStep": "ตรวจสอบขั้นตอนสุดท้าย"
+  "editLastStep": "ตรวจสอบขั้นตอนสุดท้าย",
+  "selectionMissingSku": "สินค้าที่เลือกไม่มี SKU โปรดเลือกอีกครั้ง"
 }

@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "Шаги быстрой покупки",
+    "selectionMissingSku": "У выбранного товара нет SKU. Выберите его ещё раз.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

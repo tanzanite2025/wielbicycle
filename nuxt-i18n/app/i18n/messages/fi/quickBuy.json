@@ -76,5 +76,6 @@
     "finish": "Pintakäsittely"
   },
   "allStepsComplete": "Kaikki vaiheet on suoritettu.",
-  "editLastStep": "Tarkista viimeinen vaihe"
+  "editLastStep": "Tarkista viimeinen vaihe",
+  "selectionMissingSku": "Valitulta tuotteelta puuttuu SKU. Valitse se uudelleen."
 }

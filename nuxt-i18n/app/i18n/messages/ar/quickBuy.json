@@ -76,5 +76,6 @@
     "finish": "التشطيب"
   },
   "allStepsComplete": "اكتملت جميع الخطوات.",
-  "editLastStep": "راجع الخطوة الأخيرة"
+  "editLastStep": "راجع الخطوة الأخيرة",
+  "selectionMissingSku": "أحد المنتجات المحددة لا يحتوي على رمز SKU. يُرجى تحديده مرة أخرى."
 }

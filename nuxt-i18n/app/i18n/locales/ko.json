@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "빠른 구매 단계",
+    "selectionMissingSku": "선택한 상품에 SKU가 없습니다. 다시 선택해 주세요.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

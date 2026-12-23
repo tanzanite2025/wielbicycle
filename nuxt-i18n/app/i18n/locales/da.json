@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "Trin for hurtig køb",
+    "selectionMissingSku": "Et valgt produkt mangler et SKU. Vælg det igen.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

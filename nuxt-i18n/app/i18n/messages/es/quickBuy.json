@@ -76,5 +76,6 @@
     "finish": "Acabado"
   },
   "allStepsComplete": "Todos los pasos están completos.",
-  "editLastStep": "Revisar el último paso"
+  "editLastStep": "Revisar el último paso",
+  "selectionMissingSku": "Un producto seleccionado no tiene SKU. Selecciónalo de nuevo."
 }

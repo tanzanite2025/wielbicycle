@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "Hızlı satın alma adımları",
+    "selectionMissingSku": "Seçilen ürünün SKU bilgisi yok. Lütfen ürünü yeniden seçin.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

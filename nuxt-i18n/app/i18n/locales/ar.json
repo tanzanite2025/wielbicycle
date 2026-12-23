@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "خطوات الشراء السريع",
+    "selectionMissingSku": "أحد المنتجات المحددة لا يحتوي على رمز SKU. يُرجى تحديده مرة أخرى.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

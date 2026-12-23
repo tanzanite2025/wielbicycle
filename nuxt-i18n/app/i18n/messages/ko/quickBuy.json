@@ -76,5 +76,6 @@
     "finish": "마감"
   },
   "allStepsComplete": "모든 단계를 완료했습니다.",
-  "editLastStep": "마지막 단계 검토"
+  "editLastStep": "마지막 단계 검토",
+  "selectionMissingSku": "선택한 상품에 SKU가 없습니다. 다시 선택해 주세요."
 }

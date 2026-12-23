@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "Stappen voor snel kopen",
+    "selectionMissingSku": "Een geselecteerd product heeft geen SKU. Selecteer het opnieuw.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

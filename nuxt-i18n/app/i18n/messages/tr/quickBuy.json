@@ -76,5 +76,6 @@
     "finish": "Yüzey işlemi"
   },
   "allStepsComplete": "Tüm adımlar tamamlandı.",
-  "editLastStep": "Son adımı gözden geçir"
+  "editLastStep": "Son adımı gözden geçir",
+  "selectionMissingSku": "Seçilen ürünün SKU bilgisi yok. Lütfen ürünü yeniden seçin."
 }

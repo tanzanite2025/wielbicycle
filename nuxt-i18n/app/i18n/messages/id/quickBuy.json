@@ -76,5 +76,6 @@
     "finish": "Finishing"
   },
   "allStepsComplete": "Semua langkah telah selesai.",
-  "editLastStep": "Tinjau langkah terakhir"
+  "editLastStep": "Tinjau langkah terakhir",
+  "selectionMissingSku": "Produk yang dipilih tidak memiliki SKU. Silakan pilih lagi."
 }

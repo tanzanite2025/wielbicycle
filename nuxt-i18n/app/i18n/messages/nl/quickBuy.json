@@ -76,5 +76,6 @@
     "finish": "Afwerking"
   },
   "allStepsComplete": "Alle stappen zijn voltooid.",
-  "editLastStep": "Laatste stap bekijken"
+  "editLastStep": "Laatste stap bekijken",
+  "selectionMissingSku": "Een geselecteerd product heeft geen SKU. Selecteer het opnieuw."
 }

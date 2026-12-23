@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "Pikaoston vaiheet",
+    "selectionMissingSku": "Valitulta tuotteelta puuttuu SKU. Valitse se uudelleen.",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

@@ -1398,6 +1398,7 @@
   },
   "quickBuy": {
     "stepsAriaLabel": "त्वरित खरीद चरण",
+    "selectionMissingSku": "चुने गए उत्पाद का SKU नहीं है। कृपया उसे फिर से चुनें।",
     "noPublishedFlow": "No published QUICK flow is available.",
     "emptyStep": "No products are available for this step.",
     "search": {

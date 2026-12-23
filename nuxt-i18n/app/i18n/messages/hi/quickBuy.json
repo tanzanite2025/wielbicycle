@@ -76,5 +76,6 @@
     "finish": "फिनिश"
   },
   "allStepsComplete": "सभी चरण पूरे हो गए हैं।",
-  "editLastStep": "अंतिम चरण की समीक्षा करें"
+  "editLastStep": "अंतिम चरण की समीक्षा करें",
+  "selectionMissingSku": "चुने गए उत्पाद का SKU नहीं है। कृपया उसे फिर से चुनें।"
 }
