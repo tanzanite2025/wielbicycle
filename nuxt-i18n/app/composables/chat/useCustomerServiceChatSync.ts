@@ -68,6 +68,7 @@ export const useCustomerServiceChatSync = ({
   let newerMessageSyncConversationId = ''
   let newerMessageSyncPromise: Promise<void> | null = null
   let newerMessageSyncRequested = false
+  let pendingConversationCreation: { ownerId: number | undefined; request: Promise<string> } | null = null
   const seenRealtimeEventIds = new Set<string>()
 
   const customerServiceTimezoneHeaders = (): Record<string, string> => {
@@ -411,8 +412,7 @@ export const useCustomerServiceChatSync = ({
     saveMessagesToStorage()
   }
 
-  const ensureCustomerServiceConversation = async () => {
-    if (conversationId.value) return conversationId.value
+  const createCustomerServiceConversationForCurrentOwner = async (ownerId: number | undefined) => {
     const response = await authRequest<any>(
       '/customer-service/conversations',
       {
@@ -429,11 +429,27 @@ export const useCustomerServiceChatSync = ({
       },
       'Failed to start customer-service conversation'
     )
+    if (user.value?.id !== ownerId) throw new Error('Customer-service conversation owner changed')
     const id = rememberConversationId(response)
     if (!id) {
       throw new Error('[CRITICAL] conversation_id missing in customer-service conversation response')
     }
     return id
+  }
+
+  const ensureCustomerServiceConversation = async () => {
+    if (conversationId.value) return conversationId.value
+    const ownerId = user.value?.id
+    if (pendingConversationCreation && pendingConversationCreation.ownerId === ownerId) {
+      return pendingConversationCreation.request
+    }
+    const request = createCustomerServiceConversationForCurrentOwner(ownerId)
+    pendingConversationCreation = { ownerId, request }
+    try {
+      return await request
+    } finally {
+      if (pendingConversationCreation?.request === request) pendingConversationCreation = null
+    }
   }
 
   const requestCustomerServiceMessagePage = (currentConversationId: string, params: Record<string, string | number>) => {
@@ -566,6 +582,20 @@ export const useCustomerServiceChatSync = ({
         newerMessageSyncPromise = null
         newerMessageSyncConversationId = ''
       }
+    }
+  }
+
+  const loadWelcomeForRestoredCustomerServiceConversation = async (restoredConversationId: string, assignedAgentId?: number | null) => {
+    await authRequest(
+      '/customer-service/auto-reply/welcome',
+      {
+        params: { conversation_id: restoredConversationId, agent_id: assignedAgentId, locale: locale.value },
+        cache: 'no-store',
+      },
+      'Failed to load the welcome message for the restored customer-service conversation',
+    )
+    if (conversationId.value === restoredConversationId) {
+      await syncNewerMessagesFromAPI()
     }
   }
 
@@ -861,6 +891,7 @@ export const useCustomerServiceChatSync = ({
     rememberConversationId,
     currentSenderEmail,
     ensureCustomerServiceConversation,
+    loadWelcomeForRestoredCustomerServiceConversation,
     loadMessagesFromAPI,
     loadOlderMessagesFromAPI,
     sendMessageToAPI,

@@ -85,37 +85,6 @@ export const useWhatsAppState = (
     return false
   }
   
-  // 从后端 API 检查是否有历史对话（异步校验）
-  const checkApiHistoryChat = async (): Promise<boolean> => {
-    try {
-      // 获取访客ID
-      const response = await authRequest<{ hasConversation: boolean; conversation_id?: string }>('/customer-service/has-conversation', {
-        credentials: 'include'
-      }, 'Failed to check customer-service conversation history')
-      if (response?.conversation_id) {
-        conversationId.value = response.conversation_id
-      }
-      
-      return response?.hasConversation || false
-    } catch (error) {
-      // API 失败时不影响用户体验，保持 localStorage 的结果
-      console.error('检查后端历史对话失败:', error)
-      return hasHistoryChat.value
-    }
-  }
-  
-  // 初始化历史对话检查
-  const initHistoryChatCheck = async () => {
-    // 1. 先从 localStorage 同步读取（立即显示）
-    hasHistoryChat.value = checkLocalHistoryChat()
-    
-    // 2. 后台 API 校验（如果结果不同则更新）
-    const apiResult = await checkApiHistoryChat()
-    if (apiResult) {
-      hasHistoryChat.value = true
-    }
-  }
-  
   // 客服列表和选中状态
   const agents = ref<any[]>([])
   const selectedAgent = ref<any>(null)
@@ -533,11 +502,9 @@ export const useWhatsAppState = (
     conversationId.value = loadChatConversationIdFromStorage(ownerStorageScope)
     loadMessagesFromStorage()
 
-    if (!conversationId.value) {
-      void ensureCustomerServiceConversation().catch((error) => {
-        console.warn('恢复客服聊天会话失败:', error)
-      })
-    }
+    void openCustomerServiceChatAndLoadWelcome().catch((error) => {
+      console.warn('恢复客服聊天会话失败:', error)
+    })
   }, { flush: 'sync' })
   
   // 监听标签切换，按需加载订单
@@ -614,6 +581,7 @@ export const useWhatsAppState = (
   const {
     currentSenderEmail,
     ensureCustomerServiceConversation,
+    loadWelcomeForRestoredCustomerServiceConversation,
     loadMessagesFromAPI,
     loadOlderMessagesFromAPI,
     markCurrentCustomerServiceMessagesAsRead,
@@ -997,6 +965,30 @@ export const useWhatsAppState = (
     }
   }
   
+  const openCustomerServiceChatAndLoadWelcome = async () => {
+    const ownerScope = chatOwnerStorageScope.value
+    hasHistoryChat.value = checkLocalHistoryChat()
+
+    if (conversationId.value) {
+      const history = await authRequest<{ conversation_id?: string; lastAgentId?: number | null }>(
+        '/customer-service/has-conversation',
+        { credentials: 'include', cache: 'no-store' },
+        'Failed to restore customer-service conversation',
+      )
+      if (ownerScope !== chatOwnerStorageScope.value) return
+      conversationId.value = history.conversation_id || ''
+      if (conversationId.value) {
+        hasHistoryChat.value = true
+        await loadWelcomeForRestoredCustomerServiceConversation(conversationId.value, history.lastAgentId)
+        return
+      }
+    }
+
+    // Opening a new conversation also delivers its configured welcome message.
+    await ensureCustomerServiceConversation()
+    if (ownerScope === chatOwnerStorageScope.value) hasHistoryChat.value = true
+  }
+
   const initializeSelectedAgent = async () => {
     if (!agents.value.length) {
       selectedAgent.value = null
@@ -1020,10 +1012,8 @@ export const useWhatsAppState = (
         conversationId.value = storedConversationId
       }
       loadMessagesFromStorage()
-      if (!conversationId.value) {
-        await ensureCustomerServiceConversation()
-      }
     }
+    await openCustomerServiceChatAndLoadWelcome()
   }
   
   // 选择客服
@@ -1110,7 +1100,6 @@ export const useWhatsAppState = (
     await initMembership()
     await fetchAgents()
     await sendPendingSelectionRequest()
-    initHistoryChatCheck()
     scrollToBottom()
   })
 
