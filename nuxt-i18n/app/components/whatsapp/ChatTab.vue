@@ -369,7 +369,7 @@
             </button>
           </div>
         </div>
-        <div v-if="welcomeFaqsForMessage(message).length" class="mt-1 max-w-[85%] divide-y rounded-xl border tz-border-subtle tz-surface-muted px-3 text-sm tz-text-primary md:max-w-[76%]" dir="auto">
+        <div v-if="welcomeFaqsForMessage(message).length" class="mt-1 w-[85%] divide-y rounded-xl border tz-border-subtle tz-surface-muted px-3 text-sm tz-text-primary md:w-[76%]" dir="auto">
           <details v-for="(entry, index) in welcomeFaqsForMessage(message)" :key="index">
             <summary class="cursor-pointer break-words py-2 font-semibold">{{ entry.question }}</summary>
             <p class="whitespace-pre-wrap break-words pb-3 leading-relaxed tz-text-secondary">{{ entry.answer }}</p>
@@ -933,6 +933,10 @@ const handleMessageContextMenu = (message: any) => {
 </script>
 
 <style scoped>
+.chat-message-history {
+  scrollbar-gutter: stable;
+}
+
 .chat-email-capture {
   border-color: var(--tz-border-subtle);
   background: var(--tz-surface-subtle);
