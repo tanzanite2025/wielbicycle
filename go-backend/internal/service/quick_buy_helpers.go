@@ -169,8 +169,8 @@ func (s *QuickBuyService) sessionItemFromSelection(session quickbuy.Session, ver
 	if selection.ProductID == 0 {
 		return nil, true, nil
 	}
-	if selection.VariantID == nil || *selection.VariantID == 0 {
-		return nil, false, fmt.Errorf("%w: a SKU is required for product %d", ErrQuickBuyInvalid, selection.ProductID)
+	if selection.VariantID != nil && *selection.VariantID == 0 {
+		selection.VariantID = nil
 	}
 	if step.SelectionMode == quickbuy.SelectionModeAuto {
 		return nil, false, fmt.Errorf("%w: step %q does not accept manual selections", ErrQuickBuyInvalid, stepKey)

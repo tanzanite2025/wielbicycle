@@ -125,8 +125,8 @@ func (s *CartService) UpdateCartItem(cartID, productID uint, variantID *uint, qu
 	if quantity <= 0 {
 		return errors.New("quantity must be greater than 0")
 	}
-	if variantID == nil || *variantID == 0 {
-		return errors.New("variant ID is required")
+	if variantID != nil && *variantID == 0 {
+		variantID = nil
 	}
 
 	productRecord, variant, err := s.productRepo.FindPurchasableVariant(productID, variantID)
@@ -153,10 +153,14 @@ func (s *CartService) UpdateCartItem(cartID, productID uint, variantID *uint, qu
 }
 
 func (s *CartService) RemoveFromCart(cartID, productID uint, variantID *uint) error {
-	if variantID == nil || *variantID == 0 {
-		return errors.New("variant ID is required")
+	if variantID != nil && *variantID == 0 {
+		variantID = nil
 	}
-	item, err := s.cartRepo.FindItem(cartID, productID, variantID)
+	_, variant, resolveErr := s.productRepo.FindPurchasableVariant(productID, variantID)
+	if resolveErr != nil || variant == nil {
+		return nil
+	}
+	item, err := s.cartRepo.FindItem(cartID, productID, &variant.ID)
 	if err != nil {
 		return nil
 	}
@@ -165,7 +169,7 @@ func (s *CartService) RemoveFromCart(cartID, productID uint, variantID *uint) er
 
 type SyncCartItemReq struct {
 	ProductID uint  `json:"product_id"`
-	VariantID *uint `json:"variant_id" binding:"required"`
+	VariantID *uint `json:"variant_id"`
 	Quantity  int   `json:"quantity"`
 }
 

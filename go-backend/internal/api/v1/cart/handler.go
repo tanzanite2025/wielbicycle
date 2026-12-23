@@ -109,14 +109,14 @@ func parseOptionalUintQuery(c *gin.Context, key string) *uint {
 }
 
 type AddToCartRequest struct {
-	ProductID       uint                     `json:"product_id" binding:"required"`
-	VariantID       *uint                    `json:"variant_id" binding:"required"`
-	Quantity        int                      `json:"quantity" binding:"required,min=1"`
+	ProductID uint  `json:"product_id" binding:"required"`
+	VariantID *uint `json:"variant_id"`
+	Quantity  int   `json:"quantity" binding:"required,min=1"`
 }
 
 // UpdateCartItemRequest 更新购物车项目请求
 type UpdateCartItemRequest struct {
-	VariantID *uint `json:"variant_id" binding:"required"`
+	VariantID *uint `json:"variant_id"`
 	Quantity  int   `json:"quantity" binding:"required,min=1"`
 }
 
@@ -228,10 +228,6 @@ func (h *Handler) RemoveFromCart(c *gin.Context) {
 	pID := uint(parsedProductID)
 
 	variantID := parseOptionalUintQuery(c, "variant_id")
-	if variantID == nil {
-		apierror.RespondBadRequest(c, "variant_id is required")
-		return
-	}
 	if err := h.cartService.RemoveFromCart(cart.ID, pID, variantID); err != nil {
 		respondCartError(c, err)
 		return

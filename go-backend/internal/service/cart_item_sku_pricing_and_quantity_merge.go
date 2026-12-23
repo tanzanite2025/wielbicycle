@@ -18,8 +18,8 @@ func (s *CartService) resolvePurchasableCartItem(productID uint, variantID *uint
 	if quantity <= 0 {
 		return nil, errors.New("quantity must be greater than 0")
 	}
-	if variantID == nil || *variantID == 0 {
-		return nil, errors.New("variant ID is required")
+	if variantID != nil && *variantID == 0 {
+		variantID = nil
 	}
 
 	productRecord, variant, err := s.productRepo.FindPurchasableVariant(productID, variantID)

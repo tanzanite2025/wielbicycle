@@ -187,8 +187,8 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 		if item.Quantity <= 0 {
 			return nil, fmt.Errorf("invalid quantity for product ID %d", item.ProductID)
 		}
-		if item.VariantID == nil || *item.VariantID == 0 {
-			return nil, fmt.Errorf("variant ID is required for product ID %d", item.ProductID)
+		if item.VariantID != nil && *item.VariantID == 0 {
+			item.VariantID = nil
 		}
 
 		product, variant, err := repos.productRepo.FindPurchasableVariant(item.ProductID, item.VariantID)

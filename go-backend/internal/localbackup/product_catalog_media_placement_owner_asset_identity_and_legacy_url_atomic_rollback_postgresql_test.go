@@ -13,10 +13,11 @@ import (
 func verifyProductCatalogMediaPlacementOwnersAssetBindingsAndLegacyURLAtomicRollback(t *testing.T, manager *Manager, stage *sql.DB, snapshot productCatalogModuleSnapshot, packageData []byte) {
 	t.Helper()
 	ctx, cfg := context.Background(), manager.Configuration
-	var mediaID, productID, assetID, otherProductID, otherVariantID int64
+	var mediaID, productID, assetID, otherProductID, otherVariantID, templateDefinitionID int64
 	require.NoError(t, stage.QueryRowContext(context.Background(), `SELECT id,product_id,media_asset_id FROM product_media WHERE url='/uploads/products/product-original.png'`).Scan(&mediaID, &productID, &assetID))
 	require.NoError(t, stage.QueryRowContext(context.Background(), `SELECT id FROM products WHERE slug='target-only-product'`).Scan(&otherProductID))
 	require.NoError(t, stage.QueryRowContext(context.Background(), `SELECT id FROM product_variants WHERE sku='target-only-translated-sku'`).Scan(&otherVariantID))
+	require.NoError(t, stage.QueryRowContext(context.Background(), `SELECT id FROM product_spec_definitions ORDER BY id LIMIT 1`).Scan(&templateDefinitionID))
 	snapshot = copyProductCatalogSnapshotWithMatchingRowJSONFieldsChanged(t, snapshot, "", "", "")
 	for _, table := range []struct{ name, predicate string }{
 		{"products", fmt.Sprintf("id=%d", otherProductID)}, {"product_variants", fmt.Sprintf("id=%d", otherVariantID)},

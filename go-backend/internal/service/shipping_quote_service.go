@@ -31,8 +31,8 @@ func (s *ShippingService) QuoteCart(input ShippingQuoteInput) (*ShippingQuote, e
 		if item.Quantity <= 0 {
 			return nil, fmt.Errorf("invalid quantity for product ID %d", item.ProductID)
 		}
-		if item.VariantID == nil || *item.VariantID == 0 {
-			return nil, fmt.Errorf("variant ID is required for product ID %d", item.ProductID)
+		if item.VariantID != nil && *item.VariantID == 0 {
+			item.VariantID = nil
 		}
 
 		product, variant, err := s.productRepo.FindPurchasableVariant(item.ProductID, item.VariantID)
@@ -196,21 +196,21 @@ func (s *ShippingService) QuoteResolvedItems(input ShippingQuoteInput) (*Shippin
 		}
 		amountDecimal, _ := item.Amount.FormatMajor()
 		quoteItems[item.SourceItemIndex] = ShippingQuoteItem{
-			ProductID:             item.ProductID,
-			VariantID:             item.VariantID,
-			TemplateID:            item.Template.ID,
-			TemplateName:          item.Template.Name,
-			PackagingRuleID:       packagingRuleID,
-			PackagingRuleName:     packagingRuleName,
-			Quantity:              item.Quantity,
-			UnitPriceDecimal:      unitPriceDecimal,
-			UnitPriceMinor:        item.UnitPriceMinor,
-			AmountDecimal:         amountDecimal,
-			AmountMinor:           item.Amount.AmountMinor(),
-			WeightGrams:           item.WeightGrams,
-			PackagingWeightGrams:  item.PackagingWeightGrams,
-			ChargeWeightGrams:     item.ChargeWeightGrams,
-			TemplateIDs:           []uint{item.Template.ID},
+			ProductID:            item.ProductID,
+			VariantID:            item.VariantID,
+			TemplateID:           item.Template.ID,
+			TemplateName:         item.Template.Name,
+			PackagingRuleID:      packagingRuleID,
+			PackagingRuleName:    packagingRuleName,
+			Quantity:             item.Quantity,
+			UnitPriceDecimal:     unitPriceDecimal,
+			UnitPriceMinor:       item.UnitPriceMinor,
+			AmountDecimal:        amountDecimal,
+			AmountMinor:          item.Amount.AmountMinor(),
+			WeightGrams:          item.WeightGrams,
+			PackagingWeightGrams: item.PackagingWeightGrams,
+			ChargeWeightGrams:    item.ChargeWeightGrams,
+			TemplateIDs:          []uint{item.Template.ID},
 		}
 	}
 
