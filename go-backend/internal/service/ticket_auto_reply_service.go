@@ -353,7 +353,7 @@ func normalizeAutoReplyRuleInput(input AutoReplyRuleInput, existing *ticket.Auto
 	if rule.Priority < 0 || rule.CooldownSeconds < 0 {
 		return nil, fmt.Errorf("%w: priority and cooldown_seconds cannot be negative", ErrInvalidAutoReplyRule)
 	}
-	if err := validateAutoReplyMetadata(rule.MessageType, rule.Metadata); err != nil {
+	if err := validateAutoReplyMetadata(rule.Type, rule.MessageType, rule.Metadata); err != nil {
 		return nil, err
 	}
 	if err := validateAutoReplyAttachments(rule.Attachments); err != nil {
@@ -409,7 +409,7 @@ func normalizeAutoReplyAttachments(value string) string {
 	return string(payload)
 }
 
-func validateAutoReplyMetadata(messageType, raw string) error {
+func validateAutoReplyMetadata(ruleType, messageType, raw string) error {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
 		if messageType == "link" || messageType == "product" || messageType == "order" || messageType == "faq" {
@@ -421,6 +421,18 @@ func validateAutoReplyMetadata(messageType, raw string) error {
 	var payload map[string]interface{}
 	if err := json.Unmarshal([]byte(raw), &payload); err != nil {
 		return fmt.Errorf("%w: metadata must be a JSON object", ErrInvalidAutoReplyRule)
+	}
+	if faqs, exists := payload["welcome_faqs"]; exists {
+		entries, ok := faqs.([]interface{})
+		if !ok || ruleType != "welcome" {
+			return fmt.Errorf("%w: welcome_faqs must be an array on a welcome rule", ErrInvalidAutoReplyRule)
+		}
+		for index, value := range entries {
+			entry, _ := value.(map[string]interface{})
+			if validateStructuredString(entry, "question", true) != nil || validateStructuredString(entry, "answer", true) != nil {
+				return fmt.Errorf("%w: welcome FAQ %d requires a question and answer", ErrInvalidAutoReplyRule, index+1)
+			}
+		}
 	}
 	if messageType == "faq" {
 		if err := rejectLegacyFAQCategoryMetadata(payload); err != nil {

@@ -24,7 +24,7 @@
             <div>
               <CardTitle class="text-sm font-black">规则列表</CardTitle>
               <CardDescription class="mt-1 text-[14px]">
-                后端负责匹配、冷却和消息落库，前台只负责展示。
+                选择语言和规则，即可修改客户看到的内容。
               </CardDescription>
             </div>
             <select
@@ -36,6 +36,10 @@
               <option value="welcome">欢迎语</option>
               <option value="keyword">关键词</option>
             </select>
+            <label class="min-w-36">
+              <span class="sr-only">按语言筛选规则</span>
+              <StorefrontLocaleSelect v-model="localeFilter" :language-options="localeFilterOptions" />
+            </label>
           </div>
         </CardHeader>
 
@@ -100,7 +104,7 @@
       <Card class="min-h-0 overflow-y-auto">
         <CardHeader class="border-b px-4 py-3">
           <CardTitle class="text-sm font-black">
-            {{ editingId ? '编辑自动回复' : '新建自动回复' }}
+            {{ editingId ? '编辑自动回复 · ' + localeLabel(form.locale) : '新建自动回复' }}
           </CardTitle>
           <CardDescription class="mt-1 text-[14px]">
             回复内容先使用安全结构化字段，避免把链接和图片编码进文本。
@@ -179,10 +183,30 @@
             <Textarea v-model="form.reply_message" class="min-h-24 resize-y" placeholder="客户最终看到的安全文本内容" />
           </label>
 
+          <section v-if="form.type === 'welcome'" class="space-y-3" aria-label="欢迎语常见问题">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">欢迎语下方的常见问题</h3>
+              <Button v-if="canEdit" variant="outline" size="xs" :disabled="!parsedMetadata" @click="replaceWelcomeFaqEntries([...welcomeFaqEntries, { question: '', answer: '' }])">
+                <Plus class="size-3" /> 添加问答
+              </Button>
+            </div>
+            <fieldset v-for="(entry, index) in welcomeFaqEntries" :key="index" class="space-y-2 rounded-xl border p-3" :disabled="!canEdit">
+              <label class="block space-y-1">
+                <span class="text-sm font-bold">问题 {{ index + 1 }}</span>
+                <Input :model-value="entry?.question" @update:model-value="updateWelcomeFaqField(index, 'question', String($event))" />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-sm font-bold">答案</span>
+                <Textarea :model-value="entry?.answer" @update:model-value="updateWelcomeFaqField(index, 'answer', String($event))" />
+              </label>
+              <Button v-if="canEdit" variant="ghost" size="xs" @click="replaceWelcomeFaqEntries(welcomeFaqEntries.filter((_, position) => position !== index))">移除此问答</Button>
+            </fieldset>
+          </section>
+
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">引用 FAQ</span>
+                <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">引用网站 FAQ（可选）</span>
                 <p class="mt-1 text-[14px] font-medium text-muted-foreground">
                   前台会按 FAQ 卡片展示，并可直接打开对应答案。
                 </p>
@@ -227,14 +251,15 @@
             </div>
           </div>
 
-          <label class="block space-y-1.5">
-            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">结构化 metadata JSON</span>
+          <details class="space-y-1.5">
+            <summary class="cursor-pointer text-[14px] font-bold text-muted-foreground">高级设置 · 结构化 metadata JSON</summary>
             <Textarea
               v-model="form.metadata"
+              aria-label="结构化 metadata JSON"
               class="min-h-24 resize-y font-mono text-[14px]"
               :placeholder="metadataPlaceholder"
             />
-          </label>
+          </details>
 
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -325,6 +350,7 @@ import customerServiceApi from '@/api/customerService'
 const authStore = useAuthStore()
 const supportedLanguages = useSupportedLanguages()
 const languageOptions = supportedLanguages.languageOptions
+const localeFilterOptions = supportedLanguages.localeFilterOptions
 const languageLoading = supportedLanguages.loading
 const fetchLanguages = supportedLanguages.fetchLanguages
 const defaultReplyLocale = computed(() => (
@@ -339,6 +365,7 @@ const rules = ref([])
 const groups = ref([])
 const agents = ref([])
 const typeFilter = ref('all')
+const localeFilter = ref('all')
 const editingId = ref(null)
 const imagePickerOpen = ref(false)
 const faqPickerOpen = ref(false)
@@ -362,9 +389,9 @@ const createForm = () => ({
 const form = reactive(createForm())
 const canEdit = computed(() => authStore.hasPermission('ticket:edit'))
 const canDelete = computed(() => authStore.hasPermission('ticket:delete'))
-const filteredRules = computed(() => typeFilter.value === 'all'
-  ? rules.value
-  : rules.value.filter((rule) => rule.type === typeFilter.value))
+const filteredRules = computed(() => rules.value.filter(rule =>
+  (typeFilter.value === 'all' || rule.type === typeFilter.value) &&
+  (localeFilter.value === 'all' || rule.locale === localeFilter.value)))
 const metadataPlaceholder = '{"url":"https://example.com","title":"Open guide"}'
 const faqPickerLocale = computed(() => {
   const locale = String(form.locale || '').trim().toLowerCase().replace(/-/g, '_')
@@ -376,12 +403,29 @@ const parseMetadataObject = (value) => {
   if (!raw) return {}
   try {
     const parsed = JSON.parse(raw)
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null
   } catch {
     return null
   }
 }
 const parsedMetadata = computed(() => parseMetadataObject(form.metadata))
+type WelcomeFaqEntry = { question: string; answer: string }
+const welcomeFaqEntries = computed<WelcomeFaqEntry[]>(() =>
+  Array.isArray(parsedMetadata.value?.welcome_faqs) ? parsedMetadata.value.welcome_faqs : [])
+
+const replaceWelcomeFaqEntries = (entries: WelcomeFaqEntry[]) => {
+  if (!parsedMetadata.value) return
+  const metadata = { ...parsedMetadata.value }
+  if (entries.length) metadata.welcome_faqs = entries
+  else delete metadata.welcome_faqs
+  form.metadata = Object.keys(metadata).length ? JSON.stringify(metadata) : ''
+}
+
+const updateWelcomeFaqField = (index: number, field: keyof WelcomeFaqEntry, value: string) => {
+  const entries = [...welcomeFaqEntries.value]
+  entries[index] = { ...entries[index], [field]: value }
+  replaceWelcomeFaqEntries(entries)
+}
 const faqMetadata = computed(() => {
   const metadata = parsedMetadata.value
   return metadata?.faq_id ? metadata : {}
@@ -476,14 +520,14 @@ const buildFAQMetadata = (page, faq) => {
 const selectFAQ = ({ page, faq }) => {
   const metadata = buildFAQMetadata(page, faq)
   form.message_type = 'faq'
-  form.metadata = JSON.stringify(metadata)
-  form.reply_message = metadata.question
+  form.metadata = JSON.stringify({ ...metadata, ...(welcomeFaqEntries.value.length ? { welcome_faqs: welcomeFaqEntries.value } : {}) })
+  if (form.type !== 'welcome' || !form.reply_message.trim()) form.reply_message = metadata.question
   errorMessage.value = ''
 }
 
 const clearFAQ = () => {
   if (!faqMetadata.value.faq_id) return
-  form.metadata = ''
+  form.metadata = welcomeFaqEntries.value.length ? JSON.stringify({ welcome_faqs: welcomeFaqEntries.value }) : ''
   form.message_type = attachmentUrls.value.length > 0 ? 'image' : 'text'
 }
 
@@ -542,26 +586,32 @@ const saveRule = async () => {
     errorMessage.value = 'metadata JSON 格式不正确。'
     return
   }
+  const metadata = { ...parsedMetadata.value }
+  if (form.type !== 'welcome') delete metadata.welcome_faqs
+  if (form.type === 'welcome' && welcomeFaqEntries.value.some(entry =>
+    typeof entry?.question !== 'string' || !entry.question.trim() || typeof entry?.answer !== 'string' || !entry.answer.trim())) {
+    errorMessage.value = '请填写每一组常见问题的问题和答案，或移除空白问答。'
+    return
+  }
   saving.value = true
   errorMessage.value = ''
   try {
     const payload = {
       ...form,
       message_type: detectedMessageType.value,
-      metadata: metadataText && parsedMetadata.value ? JSON.stringify(parsedMetadata.value) : '',
+      metadata: Object.keys(metadata).length ? JSON.stringify(metadata) : '',
       group_id: form.group_id ? Number(form.group_id) : null,
       priority: Number(form.priority) || 0,
       cooldown_seconds: Number(form.cooldown_seconds) || 0,
     }
     if (editingId.value) {
-      await customerServiceApi.updateAutoReplyRule(editingId.value, payload)
+      editRule(await customerServiceApi.updateAutoReplyRule(editingId.value, payload))
       toast.success('自动回复规则已更新')
     } else {
-      await customerServiceApi.createAutoReplyRule(payload)
+      editRule(await customerServiceApi.createAutoReplyRule(payload))
       toast.success('自动回复规则已创建')
     }
     await loadRules()
-    startCreate()
   } catch (error) {
     errorMessage.value = error?.response?.data?.message || '自动回复规则保存失败'
   } finally {
@@ -595,11 +645,14 @@ const groupName = (groupID) => {
 
 const localeLabel = (locale) => supportedLanguages.localeName(locale)
 
-onMounted(() => {
-  loadRules()
+onMounted(async () => {
   loadGroups()
   loadAgents()
   fetchLanguages()
+  await loadRules()
+  const defaultWelcomeRule = rules.value.find(rule => rule.type === 'welcome' &&
+    rule.locale === supportedLanguages.defaultLocale.value && !rule.agent_id && !rule.group_id)
+  if (defaultWelcomeRule && !editingId.value && !form.reply_message && !form.metadata && !form.trigger_keyword) editRule(defaultWelcomeRule)
 })
 </script>
 

@@ -28,8 +28,8 @@
       <div
         v-for="message in messages"
         :key="message.id"
-        class="flex"
-        :class="message.is_agent ? 'justify-end' : 'justify-start'"
+        class="flex flex-col"
+        :class="message.is_agent ? 'items-end' : 'items-start'"
       >
         <!-- 配置确认消息 -->
         <div
@@ -190,6 +190,7 @@
             </div>
           </div>
 
+          <p v-if="messageMetadata(message)?._trigger === 'welcome' && message.message !== faqQuestion(message)" class="mt-2 whitespace-pre-wrap break-words text-sm">{{ message.message }}</p>
           <div class="mt-3 flex gap-3">
             <StorefrontImage
               v-if="faqPayload(message).answer_image_url"
@@ -367,6 +368,12 @@
               Retry
             </button>
           </div>
+        </div>
+        <div v-if="welcomeFaqsForMessage(message).length" class="mt-1 max-w-[85%] divide-y rounded-xl border tz-border-subtle tz-surface-muted px-3 text-sm tz-text-primary md:max-w-[76%]" dir="auto">
+          <details v-for="(entry, index) in welcomeFaqsForMessage(message)" :key="index">
+            <summary class="cursor-pointer break-words py-2 font-semibold">{{ entry.question }}</summary>
+            <p class="whitespace-pre-wrap break-words pb-3 leading-relaxed tz-text-secondary">{{ entry.answer }}</p>
+          </details>
         </div>
       </div>
 
@@ -723,6 +730,14 @@ const messageMetadata = (message: any) => {
     }
   }
   return message.metadata
+}
+
+const welcomeFaqsForMessage = (message: any): { question: string; answer: string }[] => {
+  if (!message.is_agent) return []
+  const metadata = messageMetadata(message)
+  if (metadata?._trigger !== 'welcome' || !Array.isArray(metadata.welcome_faqs)) return []
+  return metadata.welcome_faqs.filter((entry: any) =>
+    typeof entry?.question === 'string' && entry.question.trim() && typeof entry.answer === 'string' && entry.answer.trim())
 }
 
 const messageAttachments = (message: any) => {

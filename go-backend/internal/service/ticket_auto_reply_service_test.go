@@ -176,6 +176,26 @@ func TestAutoReplyRuleValidationAllowsStructuredFAQ(t *testing.T) {
 	require.Equal(t, "faq", rule.MessageType)
 }
 
+func TestAutoReplyWelcomeFaqEntriesSurviveDeliveryAndRequireNonemptyQuestionsAndAnswers(t *testing.T) {
+	input := AutoReplyRuleInput{Type: "welcome", Locale: "en", ReplyMessage: "Welcome to WIEL!", MessageType: "text"}
+	input.Metadata = `{"welcome_faqs":[{"question":"Which rim?","answer":"Check the wheel diameter."}]}`
+	rule, err := normalizeAutoReplyRuleInput(input, nil)
+	require.NoError(t, err)
+	var delivered map[string]json.RawMessage
+	require.NoError(t, json.Unmarshal([]byte(buildAutoReplyMetadata(*rule, "en", "welcome", "rule-key")), &delivered))
+	require.JSONEq(t, `[{"question":"Which rim?","answer":"Check the wheel diameter."}]`, string(delivered["welcome_faqs"]))
+	for _, metadata := range []string{
+		`{"welcome_faqs":{}}`,
+		`{"welcome_faqs":[null]}`,
+		`{"welcome_faqs":[{"question":" ","answer":"Answer"}]}`,
+		`{"welcome_faqs":[{"question":"Question?"}]}`,
+	} {
+		input.Metadata = metadata
+		_, err := normalizeAutoReplyRuleInput(input, nil)
+		require.ErrorIs(t, err, ErrInvalidAutoReplyRule)
+	}
+}
+
 func TestAutoReplyRuleValidationRejectsLegacyFAQCategoryMetadata(t *testing.T) {
 	_, err := normalizeAutoReplyRuleInput(AutoReplyRuleInput{
 		Type:           "keyword",
