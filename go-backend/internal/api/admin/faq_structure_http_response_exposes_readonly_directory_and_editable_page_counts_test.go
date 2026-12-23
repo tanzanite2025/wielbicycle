@@ -6,13 +6,14 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"commerce-platform/internal/domain/faq"
-	"commerce-platform/internal/repository"
-	"commerce-platform/internal/service"
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
+
+	"commerce-platform/internal/domain/faq"
+	"commerce-platform/internal/repository"
+	"commerce-platform/internal/service"
 )
 
 func TestFAQStructureHTTPResponseSeparatesReadOnlyPagesAndCountsCurrentLocaleItems(t *testing.T) {
@@ -29,7 +30,7 @@ func TestFAQStructureHTTPResponseSeparatesReadOnlyPagesAndCountsCurrentLocaleIte
 	router.GET("/structure", NewFAQHandler(service.NewFAQService(repository.NewFAQRepository(db))).ListStructure)
 	for _, path := range []string{"/structure", "/structure?locale=en"} {
 		recorder := httptest.NewRecorder()
-		router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+		router.ServeHTTP(recorder, httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil))
 		require.Equal(t, http.StatusOK, recorder.Code)
 		require.Equal(t, "no-store", recorder.Header().Get("Cache-Control"))
 		var body struct {
