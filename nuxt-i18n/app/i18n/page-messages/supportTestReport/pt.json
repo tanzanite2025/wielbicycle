@@ -15,16 +15,17 @@
       "description": "Falou alvos de tensão, alcances e verificações de construção."
     },
     "assembly": {
-      "label": "Construção de rodas e verificações de qualidade",
+      "label": "Montagem e inspeção de rodas completas",
       "authorByline": "Por {author}",
-      "description": "Consulte o padrão único de expedição de nível competitivo para rodas da nossa marca e as verificações finais de tensão, empeno e centragem.",
-      "searchTitle": "Padrão de expedição de rodas de marca e controlo de qualidade",
+      "description": "Conheça o padrão de montagem das rodas completas da nossa marca, os objetivos fixos de tensão e as verificações de empeno, centragem e pré-expedição.",
+      "searchTitle": "Padrão de montagem e inspeção de rodas completas",
       "searchImageAlt": "Verificação da tensão dos raios durante a construção e retificação da roda",
       "breadcrumbHome": "Página inicial",
       "structuredDataAssemblyName": "Instruções de montagem do rodado",
       "structuredDataAssemblyDescription": "Abrange a preparação de componentes, amarração de raios e instalação de niple, tensionamento progressivo, retificação, alívio de tensão e inspeção final de excentricidade e prato de roda.",
-      "structuredDataTensionName": "Referência de tensão dos raios para montagem personalizada",
-      "structuredDataTensionDescription": "A tensão é a alma de uma roda. Personalizamos a tensão com base emPeso do piloto,Uso, eMaterial do aropara equilibrar rigidez, durabilidade e conforto."
+      "structuredDataTensionName": "Padrão de montagem de rodas completas da marca",
+      "structuredDataTensionDescription": "Consulte a tensão fixa e as verificações aplicadas às rodas completas da nossa marca.",
+      "searchDescription": "Um padrão fixo de tensão e verificações finais para as rodas completas da nossa marca. Montagens personalizadas usam uma referência separada por peso e utilização."
     }
   }
 }

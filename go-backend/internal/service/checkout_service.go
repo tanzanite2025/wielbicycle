@@ -187,6 +187,9 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 		if item.Quantity <= 0 {
 			return nil, fmt.Errorf("invalid quantity for product ID %d", item.ProductID)
 		}
+		if item.VariantID == nil || *item.VariantID == 0 {
+			return nil, fmt.Errorf("variant ID is required for product ID %d", item.ProductID)
+		}
 
 		product, variant, err := repos.productRepo.FindPurchasableVariant(item.ProductID, item.VariantID)
 		if err != nil {
@@ -195,24 +198,6 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 		if variant == nil {
 			return nil, fmt.Errorf("[CRITICAL] Product ID %d has no purchasable variant", item.ProductID)
 		}
-		selectedOptions, configErr := SelectedOptionsFromConfiguration(item.ConfigurationData)
-		if configErr != nil {
-			return nil, fmt.Errorf("invalid configuration for product ID %d: %w", item.ProductID, configErr)
-		}
-		configuration, configErr := ResolveProductConfiguration(product, variant, selectedOptions)
-		if configErr != nil {
-			return nil, fmt.Errorf("configuration conflict for product ID %d: %w", item.ProductID, configErr)
-		}
-		componentStock, inventoryErr := ConfigurationInventoryQuantities(configuration, item.Quantity)
-		if inventoryErr != nil {
-			return nil, fmt.Errorf("invalid component inventory for product ID %d: %w", item.ProductID, inventoryErr)
-		}
-		if len(componentStock) > 0 {
-			if inventoryErr := repos.productRepo.ValidateVariantStocks(componentStock); inventoryErr != nil {
-				return nil, fmt.Errorf("insufficient component stock for product ID %d: %w", item.ProductID, inventoryErr)
-			}
-		}
-
 		resolvedVariantID := variant.ID
 		variantID := &resolvedVariantID
 		itemCurrency := currency.NormalizeCode(variant.Currency)
@@ -235,20 +220,6 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 		if priceMoney.Currency().String() != itemCurrency {
 			return nil, fmt.Errorf("price currency mismatch for SKU %s", variant.SKU)
 		}
-		basePriceMoney := priceMoney
-		priceMoney, err = priceMoney.Add(configuration.Delta)
-		if err != nil {
-			return nil, fmt.Errorf("calculate configured price for SKU %s: %w", variant.SKU, err)
-		}
-		hasStoredConfiguration := len(item.ConfigurationData) > 0 || strings.TrimSpace(item.ConfigurationHash) != ""
-		if strings.TrimSpace(item.ConfigurationHash) != "" && item.ConfigurationHash != configuration.Hash {
-			return nil, fmt.Errorf("%w: configuration hash for SKU %s does not match the catalog", ErrProductConfigurationConflict, variant.SKU)
-		}
-		if hasStoredConfiguration {
-			if item.PriceMinor == 0 || item.PriceMinor != priceMoney.AmountMinor() {
-				return nil, fmt.Errorf("%w: SKU %s", ErrProductConfigurationPriceChanged, variant.SKU)
-			}
-		}
 		if quoteCurrency != itemCurrency {
 			if repos.exchangeRates == nil {
 				return nil, fmt.Errorf("exchange rate repository is required to convert %s to %s", itemCurrency, quoteCurrency)
@@ -260,24 +231,16 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 				return nil, fmt.Errorf("exchange rate unavailable for %s to %s checkout pricing: %w", itemCurrency, quoteCurrency, conversionErr)
 			}
 			priceMoney = convertedMoney
-			basePriceMoney, conversionErr = conversionService.ConvertMoneyStrict(basePriceMoney, quoteCurrency)
-			if conversionErr != nil {
-				return nil, fmt.Errorf("exchange rate unavailable for %s to %s checkout base pricing: %w", itemCurrency, quoteCurrency, conversionErr)
-			}
 		}
 		if priceMoney.Currency().String() != quoteCurrency {
 			return nil, fmt.Errorf("converted price currency mismatch for SKU %s", variant.SKU)
 		}
-		configuration.Snapshot.ProductID = product.ID
-		configuration.Snapshot.VariantID = variant.ID
-		configuration.Snapshot.ProductName = product.Name
-		configuration.Snapshot.VariantName = variant.Title
-		configuration.Snapshot.ConfigurationHash = configuration.Hash
-		configuration.Snapshot.Currency = quoteCurrency
-		configuration.Snapshot.PriceBreakdown.BaseUnitPriceMinor = basePriceMoney.AmountMinor()
-		configuration.Snapshot.PriceBreakdown.FinalUnitPriceMinor = priceMoney.AmountMinor()
-		configuration.Snapshot.PriceBreakdown.OptionsUnitPriceMinor = priceMoney.AmountMinor() - basePriceMoney.AmountMinor()
-		configurationSnapshotData, snapshotErr := json.Marshal(configuration.Snapshot)
+		configurationSnapshotData, snapshotErr := json.Marshal(buildOrderItemConfigurationSnapshotFromSKU(
+			product,
+			variant,
+			quoteCurrency,
+			priceMoney.AmountMinor(),
+		))
 		if snapshotErr != nil {
 			return nil, fmt.Errorf("encode configuration snapshot for SKU %s: %w", variant.SKU, snapshotErr)
 		}
@@ -299,9 +262,6 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 		sku := variant.SKU
 		availableStock := variant.Stock
 		fulfillmentMode := productdomain.NormalizeFulfillmentMode(product.FulfillmentMode)
-		if configuration.RequiresProduction {
-			fulfillmentMode = productdomain.FulfillmentModeMadeToOrder
-		}
 		if fulfillmentMode == productdomain.FulfillmentModeStock && availableStock < item.Quantity {
 			return nil, fmt.Errorf("insufficient stock for product ID %d", item.ProductID)
 		}
@@ -318,8 +278,7 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 		items[i].SubtotalMinor = lineSubtotalMoney.AmountMinor()
 		items[i].ProductName = product.Name
 		items[i].SKU = sku
-		configuredWeightGrams := variant.Weight + configuration.WeightDeltaGrams
-		items[i].WeightGrams = configuredWeightGrams
+		items[i].WeightGrams = variant.Weight
 		items[i].FulfillmentMode = fulfillmentMode
 		if !productdomain.IsValidFulfillmentMode(items[i].FulfillmentMode) {
 			return nil, fmt.Errorf("invalid fulfillment mode for product ID %d", product.ID)
@@ -338,7 +297,7 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 			UnitPrice:           priceMoney,
 			Subtotal:            lineSubtotalMoney,
 		}
-		if configuredWeightGrams <= 0 {
+		if variant.Weight <= 0 {
 			return nil, fmt.Errorf("shipping weight is missing for SKU %s", variant.SKU)
 		}
 		shippingTemplateID, err := requiredProductShippingTemplateID(product)
@@ -346,14 +305,12 @@ func (s *CheckoutService) priceCheckoutMerchandise(input CheckoutQuoteInput, rep
 			return nil, err
 		}
 		shippingItems = append(shippingItems, ShippingQuoteItemInput{
-			ProductID:                      product.ID,
-			VariantID:                      variantID,
-			ProductSpecificationTemplateID: product.ProductSpecificationTemplateID,
-			ShippingTemplateID:             shippingTemplateID,
-			Quantity:                       item.Quantity,
-			UnitPriceMinor:                 priceMoney.AmountMinor(),
-			WeightGrams:                    configuredWeightGrams,
-			PackagingWeightDeltaGrams:      configuration.PackagingWeightDeltaGrams,
+			ProductID:          product.ID,
+			VariantID:          variantID,
+			ShippingTemplateID: shippingTemplateID,
+			Quantity:           item.Quantity,
+			UnitPriceMinor:     priceMoney.AmountMinor(),
+			WeightGrams:        variant.Weight,
 		})
 	}
 	if quoteCurrency == "" {

@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Wielsets die we hebben gebouwd",
+    "description": "Een selectie wielsets die door ons team zijn opgebouwd."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5 jaar garantie",
       "description": "De garantie op in aanmerking komende wielen en velgen geldt vijf jaar vanaf de aankoop."
     },
     "crashReplacement": {
-      "title": "3 jaar vervanging na een val",
+      "title": "Korting op vervanging na een crash",
       "description": "De oorspronkelijke koper krijgt onder de voorwaarden binnen drie jaar na aankoop 10% korting op vervanging na een val."
     },
     "claimResponse": {

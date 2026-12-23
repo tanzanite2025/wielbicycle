@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Seiten- und Höhenschlag",
     "dishOffset": "Zentrierabweichung der Felge",
     "specialRequest": "Für eine individuelle Anpassung von Spannung oder Aufbau eines Marken-Laufradsatzes kontaktieren Sie uns bitte vor der Bestellung.",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "tension": {
+      "title": "Fester Speichenspannungsstandard für Marken-Laufräder",
+      "intro": "Marken-Laufräder verwenden feste, modellspezifische Spannungsziele. Sie werden nicht nach dem Fahrergewicht angepasst. Der tatsächliche Zielwert wird durch die niedrigste zulässige Grenze von Felge, Nabe und Speichensystem begrenzt.",
+      "unit": "Einheit: kgf",
+      "headers": {
+        "item": "Standardpunkt",
+        "target": "Zielwert",
+        "check": "Prüfung"
+      },
+      "rows": [
+        {
+          "item": "Zielspannung je Seite",
+          "target": "Fest je Modell",
+          "check": "Die Montagekarte des Modells gilt. Keine Anpassung nach Fahrergewicht."
+        },
+        {
+          "item": "Spannungsverhältnis zwischen den Seiten",
+          "target": "Nach Nabengeometrie",
+          "check": "Die Modellspezifikation beachten und die Felgenzentrierung prüfen."
+        },
+        {
+          "item": "Maximale Differenz auf derselben Seite",
+          "target": "≤ 10 kgf",
+          "check": "Nach dem Spannungsabbau alle Speichen derselben Seite vergleichen."
+        },
+        {
+          "item": "Grenze von Felge und Speichen",
+          "target": "Bauteilgrenze",
+          "check": "Die niedrigere zulässige Grenze von Felge und Speichen einhalten."
+        }
+      ],
+      "noteLabel": "Hinweis:",
+      "note": "Dies ist der einheitliche Standard für fertige Marken-Laufräder. Sonderwünsche zur Spannung oder Konfiguration müssen vor der Bestellung mit dem Kundenservice bestätigt werden. Für individuelle Aufbauten gilt die separate Referenz nach Fahrergewicht und Nutzung auf der Serviceseite."
+    },
+    "customBuildLink": "Radaufbau und individuelle Laufräder ansehen"
   },
   "homePreview": {
     "viewGuide": "Sehen Sie sich die vollständige Anleitung zum Laufradbau an",

@@ -50,7 +50,8 @@ for (const { code, iso: siteLanguage } of localeManifest) {
     new URL('../app/i18n/page-messages/' + namespace + '/' + code + '.json', import.meta.url), 'utf8',
   ))
   const title = readLocalizedGuideMessages('supportTestReport').tabs.assembly.label
-  const firstStep = readLocalizedGuideMessages('testReportAssembly').steps.preparation.title
+  const assemblyMessages = readLocalizedGuideMessages('testReportAssembly')
+  const firstStep = assemblyMessages.steps.preparation.title
   const routePath = `${localePath}${wheelBuildingPath}`
   const [pageResponse, sitemapResponse] = await Promise.all([
     fetchStorefrontResource(`${routePath}?utm_source=seo-check`),
@@ -92,12 +93,27 @@ for (const { code, iso: siteLanguage } of localeManifest) {
   assert.equal(readHtmlAttribute(publicationDate, 'datetime'), '2026-12-06')
   const expectedPublicationDate = new Intl.DateTimeFormat(siteLanguage, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-12-06T12:00:00Z'))
   assert.equal(readHtmlText(publicationDate).trim(), expectedPublicationDate)
-  assert.match(readHtmlText(publication), /wangguangen/)
-  assert.deepEqual(metadata('author'), ['wangguangen'])
+  assert.match(readHtmlText(publication), /WIEL/)
+  assert.deepEqual(metadata('author'), ['WIEL'])
   assert.deepEqual(metadata('article:published_time'), ['2026-12-06'])
-  assert.equal(readHtmlText(articleElements.find(element => element.tagName === 'h3')!).trim(), firstStep)
-  assert.ok(articleElements.some(element => element.tagName === 'h2' && readHtmlAttribute(element, 'id') === 'wheel-building-spoke-tension-heading'))
-  const photos = articleElements.filter(element => element.tagName === 'img' && readHtmlAttribute(element, 'src').includes('/wheelsetassembly/'))
+  const firstStepHeading = articleElements.find(element => element.tagName === 'h3' && readHtmlText(element).trim() === firstStep)
+  assert.ok(firstStepHeading)
+  assert.ok(articleElements.some(element => element.tagName === 'h3' && readHtmlAttribute(element, 'id') === 'spoke-tension-heading'))
+  const brandTensionSection = articleElements.find(element => readHtmlAttribute(element, 'id') === 'spoke-tension')
+  assert.ok(brandTensionSection)
+  assert.ok(readHtmlText(brandTensionSection).includes(assemblyMessages.brandStandard.tension.title))
+  assert.ok(readHtmlText(brandTensionSection).includes(assemblyMessages.brandStandard.tension.rows[0].target))
+  assert.ok(readHtmlText(brandTensionSection).includes(assemblyMessages.brandStandard.tension.rows[2].target))
+  assert.doesNotMatch(readHtmlText(brandTensionSection), /≤\s*60\s*kg|60[–-]80\s*kg/i)
+  const brandStandardSection = articleElements.find(element => readHtmlAttribute(element, 'id') === 'brand-wheelset-shipping-standard')
+  const assemblySection = articleElements.find(element => readHtmlAttribute(element, 'id') === 'wheelset-assembly-instructions')
+  assert.ok(brandStandardSection)
+  assert.ok(assemblySection)
+  assert.ok(articleElements.indexOf(brandStandardSection) < articleElements.indexOf(brandTensionSection))
+  assert.ok(articleElements.indexOf(brandTensionSection) < articleElements.indexOf(firstStepHeading))
+  assert.ok(articleElements.some(element => element.tagName === 'a'
+    && new URL(readHtmlAttribute(element, 'href'), canonicalUrl).pathname.endsWith('/guides/wheelset-buyers/sample-assembly')))
+  const photos = articleElements.filter(element => element.tagName === 'img' && readHtmlAttribute(element, 'src').includes('/wheel-building-quality-checks/'))
   assert.equal(photos.length, 12)
   assert.ok(photos.every(element => readHtmlAttribute(element, 'alt').trim()))
 
@@ -113,7 +129,7 @@ for (const { code, iso: siteLanguage } of localeManifest) {
     const articleSchema = articleSchemas[0]!
     assert.ok(isStructuredDataType(articleSchema, 'Article'))
     assert.equal(articleSchema.headline, title)
-    assert.deepEqual(articleSchema.author, { '@type': 'Person', name: 'wangguangen' })
+    assert.deepEqual(articleSchema.author, { '@type': 'Person', name: 'WIEL' })
     assert.equal(articleSchema.datePublished, readHtmlAttribute(publicationDate, 'datetime'))
     assert.equal(articleSchema.inLanguage, siteLanguage)
     assert.deepEqual(metadata('description'), [articleSchema.description])
@@ -122,7 +138,7 @@ for (const { code, iso: siteLanguage } of localeManifest) {
     assert.equal(webPage?.['@id'], `${canonicalUrl.href}#webpage`)
     assert.deepEqual(webPage?.mainEntity, { '@id': articleSchema['@id'] })
     assert.deepEqual(articleSchema.mainEntityOfPage, { '@id': webPage?.['@id'] })
-    const sectionIds = ['wheelset-assembly-instructions', 'spoke-tension']
+    const sectionIds = ['wheelset-assembly-instructions', 'brand-wheelset-shipping-standard', 'spoke-tension']
     assert.deepEqual(articleSchema.hasPart, sectionIds.map(sectionId => ({ '@id': `${canonicalUrl.href}#${sectionId}` })))
     for (const sectionId of sectionIds) {
       const section = articleElements.find(element => readHtmlAttribute(element, 'id') === sectionId)

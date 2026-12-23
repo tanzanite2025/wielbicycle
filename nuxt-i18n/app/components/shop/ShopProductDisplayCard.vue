@@ -98,13 +98,25 @@ const handleShareDialogClose = () => {
   shareDialogOpen.value = false
 }
 
-const canAddToCart = computed(() => props.product.availability !== 'out_of_stock')
+const defaultVariant = computed(() => {
+  const defaultVariantId = props.product.defaultVariantId
+  if (defaultVariantId) {
+    const matchedVariant = props.product.variants.find(variant => variant.id === defaultVariantId)
+    if (matchedVariant) return matchedVariant
+  }
+  return props.product.variants.find(variant => variant.isDefault) || props.product.variants[0] || null
+})
+const canAddToCart = computed(() => (
+  props.product.availability !== 'out_of_stock'
+  && defaultVariant.value?.availability !== 'out_of_stock'
+  && Boolean(defaultVariant.value)
+))
 const showDirectAddToCartAction = computed(() => props.density === 'catalog')
 
 const handleAddToCart = () => {
-  if (!canAddToCart.value) return
+  if (!canAddToCart.value || !defaultVariant.value) return
 
-  const result = addToCart(toCartItem(props.product))
+  const result = addToCart(toCartItem(props.product, { variantId: defaultVariant.value.id }))
   if (result?.success) {
     openCart()
   }
@@ -115,8 +127,7 @@ const productWeightGrams = computed(() => {
   const productWeight = Number(props.product.weightGrams || 0)
   if (productWeight > 0) return Math.round(productWeight)
 
-  const defaultVariant = props.product.variants.find(variant => variant.isDefault) || props.product.variants[0] || null
-  const variantWeight = Number(defaultVariant?.weightGrams || 0)
+  const variantWeight = Number(defaultVariant.value?.weightGrams || 0)
   return variantWeight > 0 ? Math.round(variantWeight) : 0
 })
 const productWeightLabel = computed(() => {

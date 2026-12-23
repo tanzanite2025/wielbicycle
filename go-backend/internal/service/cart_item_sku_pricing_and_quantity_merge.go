@@ -2,7 +2,6 @@ package service
 
 import (
 	"errors"
-	"fmt"
 	"math"
 
 	"commerce-platform/internal/domain/currency"
@@ -13,12 +12,14 @@ type resolvedCartAddition struct {
 	item           product.CartItem
 	availableStock int
 	requiresStock  bool
-	configuration  ProductConfigurationResult
 }
 
-func (s *CartService) resolvePurchasableCartItemWithConfiguration(productID uint, variantID *uint, quantity int, selected []SelectedOption) (*resolvedCartAddition, error) {
+func (s *CartService) resolvePurchasableCartItem(productID uint, variantID *uint, quantity int) (*resolvedCartAddition, error) {
 	if quantity <= 0 {
 		return nil, errors.New("quantity must be greater than 0")
+	}
+	if variantID == nil || *variantID == 0 {
+		return nil, errors.New("variant ID is required")
 	}
 
 	productRecord, variant, err := s.productRepo.FindPurchasableVariant(productID, variantID)
@@ -30,27 +31,15 @@ func (s *CartService) resolvePurchasableCartItemWithConfiguration(productID uint
 	if err != nil {
 		return nil, err
 	}
-	configuration, err := ResolveProductConfiguration(productRecord, variant, selected)
-	if err != nil {
-		return nil, err
-	}
-	if err := s.validateConfigurationInventory(configuration, quantity); err != nil {
-		return nil, err
-	}
-	price, err = price.Add(configuration.Delta)
-	if err != nil {
-		return nil, fmt.Errorf("calculate configured price: %w", err)
-	}
 	requiresStock := productRequiresStock(productRecord)
 	if requiresStock && availableStock < quantity {
 		return nil, errors.New("insufficient stock")
 	}
-	item := product.CartItem{ProductID: productID, VariantID: resolvedVariantID, Quantity: quantity,
-		ConfigurationData: configuration.Data, ConfigurationHash: configuration.Hash}
+	item := product.CartItem{ProductID: productID, VariantID: resolvedVariantID, Quantity: quantity}
 	if err := item.SetPriceMoney(price); err != nil {
 		return nil, err
 	}
-	return &resolvedCartAddition{item: item, availableStock: availableStock, requiresStock: requiresStock, configuration: configuration}, nil
+	return &resolvedCartAddition{item: item, availableStock: availableStock, requiresStock: requiresStock}, nil
 }
 
 // The resolver already validated the added units. Validate the combined quantity
@@ -63,22 +52,17 @@ func (s *CartService) mergeCartAdditionIntoMatchingItem(existing *product.CartIt
 	if addition.requiresStock && quantity > addition.availableStock {
 		return errors.New("insufficient stock")
 	}
-	if err := s.validateConfigurationInventory(addition.configuration, quantity); err != nil {
-		return err
-	}
 	existing.Quantity = quantity
 	existing.PriceMinor = addition.item.PriceMinor
 	existing.Currency = addition.item.Currency
-	existing.ConfigurationData = addition.item.ConfigurationData
-	existing.ConfigurationHash = addition.item.ConfigurationHash
 	return nil
 }
 
 // PreviewCartItemsAfterProductAddition mirrors the cart that product-page checkout
 // will submit after confirmation. Opening or cancelling the wallet never adds a line.
 func (s *CartService) PreviewCartItemsAfterProductAddition(items []product.CartItem, addition SyncCartItemReq) ([]product.CartItem, error) {
-	resolved, err := s.resolvePurchasableCartItemWithConfiguration(
-		addition.ProductID, addition.VariantID, addition.Quantity, addition.SelectedOptions)
+	resolved, err := s.resolvePurchasableCartItem(
+		addition.ProductID, addition.VariantID, addition.Quantity)
 	if err != nil {
 		return nil, err
 	}
@@ -89,12 +73,8 @@ func (s *CartService) PreviewCartItemsAfterProductAddition(items []product.CartI
 		if currency.NormalizeCode(existing.Currency) != line.Currency {
 			return nil, ErrCartMultipleCurrencies
 		}
-		hash := existing.ConfigurationHash
-		if hash == "" {
-			hash = product.DefaultConfigurationHash
-		}
 		if existing.ProductID == line.ProductID && existing.VariantID != nil && line.VariantID != nil &&
-			*existing.VariantID == *line.VariantID && hash == line.ConfigurationHash {
+			*existing.VariantID == *line.VariantID {
 			matchingIndex = index
 		}
 	}

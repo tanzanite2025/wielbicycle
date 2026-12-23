@@ -6,9 +6,8 @@ import { unwrapApiEnvelope, type ApiEnvelope } from '~/utils/apiEnvelope'
 
 export interface ShippingQuoteItemInput {
   product_id: number
-  variant_id?: number | null
+  variant_id: number
   quantity: number
-  configuration?: unknown
 }
 
 export interface ShippingQuoteRequest {
@@ -24,9 +23,8 @@ export interface ShippingQuoteRequest {
 export interface CheckoutQuoteRequest {
   preview_product_addition?: {
     product_id: number
-    variant_id?: number | null
+    variant_id: number
     quantity: number
-    selected_options?: CartItem['selected_options']
   }
   shipping_address: {
     first_name?: string
@@ -60,8 +58,7 @@ export interface ShippingDisplayPrice {
 
 export interface ShippingQuoteItemResult {
   product_id: number
-  variant_id?: number | null
-  product_specification_template_id?: number | null
+  variant_id: number
   template_id: number
   template_name: string
   packaging_rule_id?: number | null
@@ -149,18 +146,11 @@ export interface CheckoutQuoteResult {
   shipping_quote?: ShippingQuoteResult | null
 }
 
-const cartItemToQuoteItem = (item: CartItem): ShippingQuoteItemInput | null => {
-  const productId = Number(item.product_id || item.id || 0)
-  if (!productId) return null
-
-  const variantId = Number(item.variant_id || 0)
-  return {
-    product_id: productId,
-    variant_id: variantId > 0 ? variantId : null,
-    quantity: Math.max(1, Number(item.quantity || 1)),
-    configuration: { schema_version: 1, selections: item.selected_options || [] },
-  }
-}
+const cartItemToQuoteItem = (item: CartItem): ShippingQuoteItemInput => ({
+  product_id: Number(item.product_id),
+  variant_id: Number(item.variant_id),
+  quantity: Number(item.quantity),
+})
 
 export const useShippingQuote = () => {
   const { request } = useApiRequest()
@@ -188,14 +178,24 @@ export const useShippingQuote = () => {
     }
     const displayCurrency = payload.display_currency?.trim().toUpperCase()
 
+    const invalidItem = payload.items.some(item => (
+      !Number.isSafeInteger(Number(item.product_id)) || Number(item.product_id) <= 0
+      || !Number.isSafeInteger(Number(item.variant_id)) || Number(item.variant_id) <= 0
+      || !Number.isSafeInteger(Number(item.quantity)) || Number(item.quantity) <= 0
+    ))
+    if (invalidItem) {
+      quote.value = null
+      error.value = 'Every shipping quote item requires a product, SKU, and positive quantity'
+      isLoading.value = false
+      return null
+    }
+
     const items = payload.items
       .map((item) => ({
-        product_id: Number(item.product_id || 0),
-        variant_id: Number(item.variant_id || 0) > 0 ? Number(item.variant_id) : null,
-        quantity: Math.max(1, Number(item.quantity || 1)),
-        ...(item.configuration !== undefined ? { configuration: item.configuration } : {}),
+        product_id: Number(item.product_id),
+        variant_id: Number(item.variant_id),
+        quantity: Number(item.quantity),
       }))
-      .filter((item) => item.product_id > 0)
 
     if (!items.length) {
       quote.value = null
@@ -253,7 +253,7 @@ export const useShippingQuote = () => {
       postal_code: postalCode,
       currency,
       display_currency: displayCurrency,
-      items: items.map(cartItemToQuoteItem).filter((item): item is ShippingQuoteItemInput => Boolean(item)),
+      items: items.map(cartItemToQuoteItem),
     })
   }
 

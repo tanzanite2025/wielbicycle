@@ -68,6 +68,8 @@ func respondVisualShowcaseError(c *gin.Context, err error) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrObjectStorageCleanupUnavailable):
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": err.Error()})
+	case errors.Is(err, service.ErrHomeVisualTileCollectionUnsupported):
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrHomeVisualTileKeyRequired),
 		errors.Is(err, service.ErrHomeVisualTileLocaleRequired),
 		errors.Is(err, service.ErrHomeVisualTileTargetInvalid),

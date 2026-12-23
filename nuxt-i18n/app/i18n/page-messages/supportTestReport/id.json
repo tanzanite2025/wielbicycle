@@ -15,16 +15,17 @@
       "description": "Menyatakan target tegangan, jarak, dan pemeriksaan pembangunan."
     },
     "assembly": {
-      "label": "Pembuatan Roda & Pemeriksaan Kualitas",
+      "label": "Perakitan dan Pemeriksaan Wheelset Lengkap",
       "authorByline": "Oleh {author}",
-      "description": "Lihat standar pengiriman tingkat balap yang seragam untuk wheelset bermerek, lalu pelajari perakitan dan pemeriksaan akhir tegangan, kelurusan, serta posisi tengah.",
-      "searchTitle": "Standar Pengiriman Wheelset Bermerek dan Pemeriksaan Kualitas",
+      "description": "Pelajari standar perakitan wheelset lengkap bermerek, target tegangan tetap, serta pemeriksaan runout, pemusatan, dan sebelum pengiriman.",
+      "searchTitle": "Standar Perakitan dan Pemeriksaan Wheelset Lengkap",
       "searchImageAlt": "Memeriksa ketegangan jari-jari selama pembuatan dan pemasangan roda",
       "breadcrumbHome": "Beranda",
       "structuredDataAssemblyName": "Petunjuk Perakitan Roda",
       "structuredDataAssemblyDescription": "Meliputi persiapan komponen, pemasangan pengikat jari-jari dan nipel, pengencangan progresif, truing, penghilangan tegangan, dan pemeriksaan akhir runout dan piringan roda.",
-      "structuredDataTensionName": "Panduan tegangan jari-jari untuk wheelset rakitan khusus",
-      "structuredDataTensionDescription": "Ketegangan adalah jiwa dari sebuah roda. Kami menyesuaikan ketegangan berdasarkanBerat Pengendara,Penggunaan, DanBahan Pelekuntuk menyeimbangkan kekakuan, daya tahan, dan kenyamanan."
+      "structuredDataTensionName": "Perakitan dan Pemeriksaan Wheelset Lengkap Bermerek",
+      "structuredDataTensionDescription": "Lihat standar tegangan tetap dan pemeriksaan kualitas untuk wheelset lengkap bermerek kami.",
+      "searchDescription": "Standar tegangan tetap dan pemeriksaan kualitas akhir untuk wheelset lengkap bermerek. Rakitan khusus menggunakan referensi terpisah berdasarkan berat dan penggunaan."
     }
   }
 }

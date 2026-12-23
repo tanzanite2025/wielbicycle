@@ -46,7 +46,6 @@ func TestRetiredProductSpecificationFieldsAreRejectedEvenWhenEmpty(t *testing.T)
 		`{"name":"Product","variant_option_values":[]}`,
 		`{"name":"Product","option_value_relations":[]}`,
 		`{"name":"Product","variants":[{"option_values":{}}]}`,
-		`{"name":"Product","media":[{"variant_option_value_id":null}]}`,
 	} {
 		var raw map[string]json.RawMessage
 		require.NoError(t, json.Unmarshal([]byte(body), &raw))

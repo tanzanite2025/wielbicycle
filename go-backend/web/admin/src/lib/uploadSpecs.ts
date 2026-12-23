@@ -5,6 +5,7 @@ export type UploadSpecCode =
   | 'media_library_image'
   | 'faq_answer_image'
   | 'visual_showcase_home_hero'
+  | 'visual_showcase_wheelset_builds'
   | 'visual_showcase_editorial'
   | 'site_logo'
   | 'site_favicon'
@@ -152,6 +153,21 @@ export const UPLOAD_SPECS: Record<UploadSpecCode, UploadSpec> = {
     aspectRatioHeight: 4,
     aspectRatioLabel: '3:4',
     qualityNote: '必须保持 3:4，建议 1200×1600 px。',
+  },
+  visual_showcase_wheelset_builds: {
+    code: 'visual_showcase_wheelset_builds',
+    kind: 'image',
+    label: '编轮组作品图片',
+    description: '首页编轮组作品展示使用的方形图片',
+    acceptedExtensions: imageExtensions,
+    acceptedContentTypes: imageTypes,
+    ...productLimits,
+    recommendedWidth: 1200,
+    recommendedHeight: 1200,
+    aspectRatioWidth: 1,
+    aspectRatioHeight: 1,
+    aspectRatioLabel: '1:1',
+    qualityNote: '保持 1:1 正方形，建议 1200×1200 px。',
   },
   site_logo: {
     code: 'site_logo',

@@ -5,7 +5,7 @@ import { useCart } from '~/composables/useCart'
 import { useMembership } from '~/composables/useMembership'
 import { ApiRequestError } from '~/composables/useApiRequest'
 import { createOverlayInstanceId, useOverlayBackStack } from '~/composables/useOverlayBackStack'
-import { normalizeShopProduct } from '~/composables/useShopProducts'
+import { normalizeShopProduct, useShopProducts } from '~/composables/useShopProducts'
 import { isProductCategoryVisibleInStorefront, useProductCategories } from '~/composables/useProductCategories'
 import { createStorefrontMediaContext } from '~/utils/storefrontMedia'
 import { loadChatAgentDirectory, normalizeChatAgentOnlineStatus } from '~/composables/chat/useChatAgentDirectory'
@@ -16,7 +16,6 @@ import {
   useStorefrontChatUnreadCountRevision,
 } from '~/composables/useStorefrontChatUnreadCount'
 import { validateStorefrontUploadFiles } from '~/utils/uploadSpecs'
-import { majorToMinor } from '~/utils/money'
 import {
   CHAT_STORAGE_EXPIRY_DAYS,
   clearStoredChatConversationId,
@@ -48,6 +47,7 @@ export const useWhatsAppState = (
     const { t, locale } = useI18n()
   const { user, baseURL: apiBaseURL, request: authRequest } = useAuth()
   const { addToCart, openCartFromChat } = useCart()
+  const { toCartItem } = useShopProducts()
   const overlayBackStack = useOverlayBackStack()
   const productDrawerOverlayId = createOverlayInstanceId('chat-product-search')
   const customerProductSearchOverlayId = createOverlayInstanceId('chat-customer-product-search')
@@ -866,22 +866,23 @@ export const useWhatsAppState = (
   
   const handleAddProductToCart = (product: any) => {
     const variants = Array.isArray(product?.variants) ? product.variants : []
-    const selectedVariant = product.defaultVariantId
-      ? variants.find((variant: any) => Number(variant.id) === Number(product.defaultVariantId)) || null
-      : variants.find((variant: any) => variant.isDefault) || variants[0] || null
-    const thumbnail = selectedVariant?.thumbnail || selectedVariant?.image || product.thumbnail
-    const result = addToCart({
-      id: product.id,
-      product_id: product.id,
-      variant_id: selectedVariant?.id || product.defaultVariantId || null,
-      title: product.title || product.name || 'Product',
-      name: product.name || product.title || 'Product',
-      slug: product.slug,
-      sku: selectedVariant?.sku || product.sku,
-      thumbnail,
-      price_minor: majorToMinor(Number(product.priceValue || 0), product.currency),
-      currency: product.currency,
-    })
+    const selectedVariant = variants.find((variant: any) => (
+      Number(variant.id) === Number(product.defaultVariantId)
+    )) || variants.find((variant: any) => variant.isDefault) || variants[0] || null
+    if (!selectedVariant?.id) {
+      productDrawerError.value = 'A purchasable SKU is required before adding this product to the cart.'
+      return
+    }
+
+    const productTitle = product.title || product.name || 'Product'
+    const variantTitle = String(selectedVariant.title || '').trim()
+    const title = variantTitle && variantTitle.toLowerCase() !== 'default'
+      ? `${productTitle} - ${variantTitle}`
+      : productTitle
+    const result = addToCart(toCartItem(product, {
+      variantId: Number(selectedVariant.id),
+      title,
+    }))
   
     if (result.success) {
       openCartFromChat()

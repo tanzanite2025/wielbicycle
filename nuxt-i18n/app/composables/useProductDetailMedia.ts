@@ -10,7 +10,12 @@ import type {
   ProductGalleryItem,
   ProductPreviewMedia,
 } from '~/types/productDetail'
-import { parseProductVariantOptions } from '~/utils/productDetail'
+import {
+  getProductLevelMediaItems,
+  getVariantLevelMediaItems,
+  getVisibleProductMediaItems,
+  isPrimaryProductMediaItem,
+} from '~/utils/productMediaScopesAndPrimaryImage'
 
 export interface ProductDetailMediaOptions {
   product: MaybeRefOrGetter<GoProduct | null | undefined>
@@ -34,41 +39,17 @@ export function useProductDetailMedia(options: ProductDetailMediaOptions) {
     if (!currentProduct) return []
 
     const productThumbnail = String(currentProduct.thumbnail || '').trim()
-    const currentVariant = (currentProduct.variants || []).find((variant) => (
-      variant.id === selectedVariantId.value
-    )) || null
-    const currentOptions = parseProductVariantOptions(currentVariant)
-    const optionValueIds = new Set(
-      (currentProduct.variant_option_values || [])
-        .filter((option) => (
-          option.is_enabled !== false
-          && currentOptions[option.spec_slug] === option.value_key
-        ))
-        .map((option) => Number(option.id))
-        .filter((id) => Number.isFinite(id) && id > 0),
-    )
-    const visibleMedia = (currentProduct.media || []).filter((item) => (
-      item.url && item.is_visible !== false
-    ))
-    const exactVariantMedia = selectedVariantId.value
-      ? visibleMedia.filter((item) => Number(item.variant_id || 0) === Number(selectedVariantId.value))
-      : []
-    const optionMedia = visibleMedia.filter((item) => (
-      optionValueIds.has(Number(item.variant_option_value_id || 0))
-    ))
-    const productMedia = visibleMedia.filter((item) => !item.variant_id && !item.variant_option_value_id)
+    const visibleMedia = getVisibleProductMediaItems(currentProduct.media)
+    const exactVariantMedia = getVariantLevelMediaItems(visibleMedia, selectedVariantId.value)
+    const productMedia = getProductLevelMediaItems(visibleMedia)
     const isCarbonRimProduct = currentProduct.product_type === 'carbon_rim'
     const scopedMedia = isCarbonRimProduct
       ? [...exactVariantMedia, ...productMedia]
       : exactVariantMedia.length
         ? exactVariantMedia
-        : optionMedia.length
-          ? optionMedia
-          : productMedia.length
-            ? productMedia
-            : visibleMedia
+        : productMedia
     const shouldIncludeProductThumbnail = isCarbonRimProduct
-      || (exactVariantMedia.length === 0 && optionMedia.length === 0)
+      || exactVariantMedia.length === 0
     const mappedMediaItems = scopedMedia
       .map((item, index): ProductGalleryItem | null => {
         const kind = String(item.media_type || '').toLowerCase() === 'video' ? 'video' : 'image'
@@ -83,10 +64,13 @@ export function useProductDetailMedia(options: ProductDetailMediaOptions) {
         const thumbnailUrl = kind === 'video'
           ? poster
           : String(item.thumbnail_url || item.image_variants?.thumbnail?.url || sourceUrl).trim()
-        const matchesProductThumbnail = sourceUrl === productThumbnail
+        const isProductLevelMedia = !item.variant_id
+        const matchesProductThumbnail = isProductLevelMedia && (
+          sourceUrl === productThumbnail
           || Object.values(item.image_variants || {}).some((variant) => (
             String(variant?.url || '').trim() === productThumbnail
           ))
+        )
 
         return {
           id: String(item.id ?? `product-media-${kind}-${index}-${sourceUrl}`),
@@ -95,7 +79,7 @@ export function useProductDetailMedia(options: ProductDetailMediaOptions) {
           thumbnailUrl,
           poster: kind === 'video' ? poster || undefined : undefined,
           alt: item.alt || item.title || currentProduct.name,
-          isPrimary: Boolean(item.is_primary || item.role === 'primary' || matchesProductThumbnail),
+          isPrimary: isPrimaryProductMediaItem(item) || matchesProductThumbnail,
           sourceIndex: index,
           isVariantSpecific: Boolean(item.variant_id),
           ...(item.variant_id ? { variantId: Number(item.variant_id) } : {}),

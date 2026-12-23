@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Descentramiento lateral y radial",
     "dishOffset": "Desviación del centrado de la llanta",
     "specialRequest": "Para solicitar un ajuste individual de tensión o configuración, contacta con nosotros antes de realizar el pedido.",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "tension": {
+      "title": "Estándar fijo de tensión para ruedas completas de la marca",
+      "intro": "Las ruedas completas de nuestra marca utilizan objetivos de tensión fijos según el modelo. No se ajustan según el peso del ciclista. El objetivo real queda limitado por el límite aplicable más bajo de la llanta, el buje y los radios.",
+      "unit": "Unidad: kgf",
+      "headers": {
+        "item": "Elemento",
+        "target": "Objetivo",
+        "check": "Requisito de inspección"
+      },
+      "rows": [
+        {
+          "item": "Tensión objetivo de cada lado",
+          "target": "Fija según el modelo",
+          "check": "Seguir la ficha del modelo. No se ajusta según el peso del ciclista."
+        },
+        {
+          "item": "Relación de tensión entre ambos lados",
+          "target": "Según la geometría del buje",
+          "check": "Seguir la especificación del modelo y confirmar el centrado de la llanta."
+        },
+        {
+          "item": "Diferencia máxima en el mismo lado",
+          "target": "≤ 10 kgf",
+          "check": "Comparar todos los radios del mismo lado después de aliviar tensiones."
+        },
+        {
+          "item": "Límite de llanta y radios",
+          "target": "Límite del componente",
+          "check": "Respetar el límite más bajo de la llanta y los radios."
+        }
+      ],
+      "noteLabel": "Nota:",
+      "note": "Este es el estándar unificado de las ruedas completas de la marca. Las solicitudes de tensión o configuración especial deben confirmarse con atención al cliente antes de realizar el pedido. Los montajes personalizados usan la referencia independiente por peso y uso de la página de servicio."
+    },
+    "customBuildLink": "Ver montaje y personalización de ruedas"
   },
   "homePreview": {
     "viewGuide": "Ver la guía completa de construcción de ruedas",

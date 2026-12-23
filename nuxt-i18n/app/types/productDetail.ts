@@ -15,9 +15,7 @@ export interface ProductMedia {
   id?: number | string
   url: string
   media_type?: 'image' | 'video' | string
-  role?: string
   variant_id?: number | null
-  variant_option_value_id?: number | null
   thumbnail_url?: string
   poster_url?: string
   image_variants?: Record<string, ProductMediaImageVariant>
@@ -500,28 +498,6 @@ export interface ProductVariantOptionGroup {
     swatchUrl: string
     selected: boolean
     available: boolean
-  }>
-}
-
-export interface ProductCustomOptionGroup {
-  slug: string
-  name: string
-  selectionMode: 'single' | 'multiple' | string
-  minSelections: number
-  maxSelections: number | null
-  selectedCount?: number
-  isValid?: boolean
-  validationMessage?: string
-  presentation: string
-  options: Array<{
-    value: string
-    label: string
-    colorHex: string
-    swatchUrl: string
-    selected: boolean
-    available: boolean
-    unavailableReason?: string
-    priceDeltaMinor: number
   }>
 }
 

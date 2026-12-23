@@ -283,6 +283,7 @@ func TestPublicProductIncludesLocalizedRoutesWithoutCatalogFields(t *testing.T) 
 
 func TestPublicProductFromDomainExposesVariantOptionPresentationMetadata(t *testing.T) {
 	optionValueID := uint(81)
+	variantID := uint(72)
 	item := productdomain.Product{
 		ID:     71,
 		SKU:    "VISUAL-PRODUCT",
@@ -321,12 +322,11 @@ func TestPublicProductFromDomainExposesVariantOptionPresentationMetadata(t *test
 		},
 		Media: []productdomain.ProductMedia{
 			{
-				ID:                   91,
-				MediaType:            "image",
-				Role:                 "gallery",
-				VariantOptionValueID: &optionValueID,
-				URL:                  "/uploads/products/ruby-red.webp",
-				IsVisible:            true,
+				ID:        91,
+				MediaType: "image",
+				VariantID: &variantID,
+				URL:       "/uploads/products/ruby-red.webp",
+				IsVisible: true,
 			},
 		},
 		Variants: []productdomain.ProductVariant{
@@ -350,7 +350,7 @@ func TestPublicProductFromDomainExposesVariantOptionPresentationMetadata(t *test
 	if err != nil {
 		t.Fatalf("marshal public product: %v", err)
 	}
-	for _, retiredField := range []string{"product_specification_template", "variant_option_values", "option_value_relations", "variant_option_value_id", "option_values", "spec_definition_id", "swatch_url"} {
+	for _, retiredField := range []string{"product_specification_template", "variant_option_values", "option_value_relations", "option_values", "spec_definition_id", "swatch_url"} {
 		if strings.Contains(string(payload), `"`+retiredField+`"`) {
 			t.Fatalf("public product response exposes retired template option field %q: %s", retiredField, payload)
 		}

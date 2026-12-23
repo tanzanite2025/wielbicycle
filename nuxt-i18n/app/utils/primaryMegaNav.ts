@@ -157,8 +157,8 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
       {
         id: 'wheel-building-quality-checks',
         labelKey: 'supportTestReport.tabs.assembly.label',
-        labelFallback: 'Wheel Building & Quality Checks',
-        description: 'Wheel building, spoke tension standards, and final quality checks.',
+        labelFallback: 'Finished Wheelset Building & Inspection',
+        description: 'Finished branded wheelset building standards, inspection process, and final quality checks.',
         to: '/technology/wheel-building-quality-checks',
         icon: 'lucide:wrench',
         size: 'standard',

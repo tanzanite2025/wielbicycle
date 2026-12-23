@@ -106,30 +106,25 @@ func (cfg Configuration) validateProductCatalogCompleteMediaPlacementOwnershipAn
 	if err != nil {
 		return err
 	}
-	owners := map[string]map[string]string{}
-	for _, table := range []string{"product_variants", "product_variant_option_values"} {
-		owners[table] = map[string]string{}
-		for _, row := range snapshot.Tables[table].Rows {
-			id, err := readBusinessModuleSnapshotRowColumnText(row, "id")
-			if err != nil {
-				return err
-			}
-			owner, err := readBusinessModuleSnapshotRowColumnText(row, "product_id")
-			if err != nil {
-				return err
-			}
-			owners[table][id] = owner
+	owners := map[string]map[string]string{"product_variants": {}}
+	for _, row := range snapshot.Tables["product_variants"].Rows {
+		id, err := readBusinessModuleSnapshotRowColumnText(row, "id")
+		if err != nil {
+			return err
 		}
+		owner, err := readBusinessModuleSnapshotRowColumnText(row, "product_id")
+		if err != nil {
+			return err
+		}
+		owners["product_variants"][id] = owner
 	}
 	for _, row := range snapshot.Tables["product_media"].Rows {
 		field := func(column string) string {
 			value, _ := readBusinessModuleSnapshotRowColumnText(row, column)
 			return value
 		}
-		for _, relation := range []struct{ column, table string }{{"variant_id", "product_variants"}, {"variant_option_value_id", "product_variant_option_values"}} {
-			if id := field(relation.column); id != "" && owners[relation.table][id] != field("product_id") {
-				return fmt.Errorf("product media %s has a variant or option value belonging to another product", field("id"))
-			}
+		if id := field("variant_id"); id != "" && owners["product_variants"][id] != field("product_id") {
+			return fmt.Errorf("product media %s has a SKU belonging to another product", field("id"))
 		}
 		mainAssetID, err := cfg.validateProductCatalogMediaReferenceAssetIdentityAndType(field("url"), field("media_asset_id"), field("media_type"), true, identities, assets)
 		if err != nil {

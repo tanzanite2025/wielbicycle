@@ -2,7 +2,7 @@
   <div class="flex h-full min-h-0 flex-col gap-4 overflow-hidden">
     <AdminPageHeader
       class="shrink-0"
-      :title="t('nav.content-showcase')"
+      :title="t('nav.image-display-buyer-showcase-moderation')"
       :description="t('showcaseModeration.description')"
     >
       <template #actions>
@@ -130,7 +130,7 @@
   <Dialog :open="Boolean(selected)" @update:open="handleDialogOpen">
     <DialogScrollContent class="max-w-4xl">
       <DialogHeader>
-        <DialogTitle>{{ selected ? t('showcaseModeration.submissionTitle', { id: selected.id }) : t('nav.content-showcase') }}</DialogTitle>
+        <DialogTitle>{{ selected ? t('showcaseModeration.submissionTitle', { id: selected.id }) : t('nav.image-display-buyer-showcase-moderation') }}</DialogTitle>
         <DialogDescription v-if="selected">
           {{ t('showcaseModeration.details.summary', {
             userId: selected.user_id,

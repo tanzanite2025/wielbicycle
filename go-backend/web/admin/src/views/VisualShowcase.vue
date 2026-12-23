@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-4">
     <AdminPageHeader
-      :title="t('nav.content-visual-showcase')"
+      :title="t('nav.image-display-home-visual-showcase')"
       :description="t('visualShowcase.description', { count: HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT })"
     >
       <template #actions>

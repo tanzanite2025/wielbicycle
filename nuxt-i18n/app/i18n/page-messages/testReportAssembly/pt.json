@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Desvio lateral e radial",
     "dishOffset": "Desvio de centragem do aro",
     "specialRequest": "Para um ajuste individual da tensão ou configuração de rodas da nossa marca, contacte-nos antes de encomendar.",
-    "contact": "Contacte-nos"
+    "contact": "Contacte-nos",
+    "tension": {
+      "title": "Padrão fixo de tensão dos raios para rodas completas da marca",
+      "intro": "As rodas completas da nossa marca usam objetivos de tensão fixos por modelo. Não são ajustadas de acordo com o peso do ciclista. O objetivo real é limitado pelo menor limite aplicável do aro, cubo e conjunto de raios.",
+      "unit": "Unidade: kgf",
+      "headers": {
+        "item": "Item",
+        "target": "Objetivo",
+        "check": "Requisito de inspeção"
+      },
+      "rows": [
+        {
+          "item": "Tensão-alvo de cada lado",
+          "target": "Fixo por modelo",
+          "check": "Seguir a ficha do modelo. Não é ajustado conforme o peso do ciclista."
+        },
+        {
+          "item": "Relação de tensão entre os lados",
+          "target": "Conforme a geometria do cubo",
+          "check": "Seguir a especificação do modelo e confirmar a centragem do aro."
+        },
+        {
+          "item": "Diferença máxima no mesmo lado",
+          "target": "≤ 10 kgf",
+          "check": "Comparar todos os raios do mesmo lado após o alívio de tensão."
+        },
+        {
+          "item": "Limite do aro e dos raios",
+          "target": "Limite do componente",
+          "check": "Respeitar o menor limite nominal entre o aro e os raios."
+        }
+      ],
+      "noteLabel": "Nota:",
+      "note": "Este é o padrão unificado das rodas completas da marca. Pedidos especiais de tensão ou configuração devem ser confirmados com o atendimento ao cliente antes da encomenda. Montagens personalizadas usam a referência separada por peso e utilização na página do serviço."
+    },
+    "customBuildLink": "Ver montagem e personalização de rodas"
   },
   "homePreview": {
     "viewGuide": "Veja o guia completo de construção de rodas",

@@ -12,24 +12,25 @@ import (
 type SpecCode string
 
 const (
-	SpecProductImage              SpecCode = "product_image"
-	SpecProductDescriptionImage   SpecCode = "product_description_image"
-	SpecProductVariantSwatch      SpecCode = "product_variant_swatch"
-	SpecMediaLibraryImage         SpecCode = "media_library_image"
-	SpecFAQAnswerImage            SpecCode = "faq_answer_image"
-	SpecVisualShowcaseHomeHero    SpecCode = "visual_showcase_home_hero"
-	SpecVisualShowcaseEditorial   SpecCode = "visual_showcase_editorial"
-	SpecSiteLogo                  SpecCode = "site_logo"
-	SpecSiteFavicon               SpecCode = "site_favicon"
-	SpecCustomerServiceAvatar     SpecCode = "customer_service_avatar"
-	SpecWebsiteProfileAvatar      SpecCode = "website_profile_avatar"
-	SpecWebsiteProfileImage       SpecCode = "website_profile_image"
-	SpecRefundCancellationImage   SpecCode = "refund_cancellation_image"
-	SpecWarrantyEvidence          SpecCode = "warranty_evidence"
-	SpecAfterSalesEvidence        SpecCode = "after_sales_evidence"
-	SpecSuggestionAttachment      SpecCode = "suggestion_attachment"
-	SpecCustomerServiceAttachment SpecCode = "customer_service_attachment"
-	SpecUserShowcaseImage         SpecCode = "user_showcase_image"
+	SpecProductImage                 SpecCode = "product_image"
+	SpecProductDescriptionImage      SpecCode = "product_description_image"
+	SpecProductVariantSwatch         SpecCode = "product_variant_swatch"
+	SpecMediaLibraryImage            SpecCode = "media_library_image"
+	SpecFAQAnswerImage               SpecCode = "faq_answer_image"
+	SpecVisualShowcaseHomeHero       SpecCode = "visual_showcase_home_hero"
+	SpecVisualShowcaseWheelsetBuilds SpecCode = "visual_showcase_wheelset_builds"
+	SpecVisualShowcaseEditorial      SpecCode = "visual_showcase_editorial"
+	SpecSiteLogo                     SpecCode = "site_logo"
+	SpecSiteFavicon                  SpecCode = "site_favicon"
+	SpecCustomerServiceAvatar        SpecCode = "customer_service_avatar"
+	SpecWebsiteProfileAvatar         SpecCode = "website_profile_avatar"
+	SpecWebsiteProfileImage          SpecCode = "website_profile_image"
+	SpecRefundCancellationImage      SpecCode = "refund_cancellation_image"
+	SpecWarrantyEvidence             SpecCode = "warranty_evidence"
+	SpecAfterSalesEvidence           SpecCode = "after_sales_evidence"
+	SpecSuggestionAttachment         SpecCode = "suggestion_attachment"
+	SpecCustomerServiceAttachment    SpecCode = "customer_service_attachment"
+	SpecUserShowcaseImage            SpecCode = "user_showcase_image"
 )
 
 type UploadSpec struct {
@@ -123,12 +124,22 @@ var uploadSpecDefinitions = map[SpecCode]uploadSpecDefinition{
 		600,
 		1,
 		1,
-		"Upload exactly 600x600 px for the eight fixed home hero showcase positions.",
+		"Upload exactly 600x600 px for the nine fixed home hero showcase positions.",
+	),
+	SpecVisualShowcaseWheelsetBuilds: makeAspectImageSpec(
+		SpecVisualShowcaseWheelsetBuilds,
+		"Wheelset build showcase image",
+		"Square image used to present a wheelset assembled by the team.",
+		ProductImageRule,
+		1200,
+		1200,
+		1,
+		1,
 	),
 	SpecVisualShowcaseEditorial: makeAspectImageSpec(
 		SpecVisualShowcaseEditorial,
 		"Editorial visual showcase image",
-		"Portrait image used by the editorial visual ugcshowcase.",
+		"Portrait image used by the editorial visual showcase.",
 		ProductImageRule,
 		1200,
 		1600,

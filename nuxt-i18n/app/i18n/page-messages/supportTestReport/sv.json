@@ -15,16 +15,17 @@
       "description": "Talade spänningsmål, avstånd och byggkontroller."
     },
     "assembly": {
-      "label": "Hjulbyggnad och kvalitetskontroller",
+      "label": "Montering och kontroll av färdiga hjul",
       "authorByline": "Av {author}",
-      "description": "Se den gemensamma tävlingsstandarden för färdiga hjulset från vårt varumärke och läs om byggprocessen samt slutkontrollen av spänning, kast och centrering.",
-      "searchTitle": "Leveransstandard för märkeshjul och kvalitetskontroll",
+      "description": "Läs om den gemensamma monteringsstandarden för färdiga märkeshjul, fasta spänningsmål och kontroller av kast, centrering och före leverans.",
+      "searchTitle": "Standard för montering och kontroll av färdiga hjul",
       "searchImageAlt": "Kontrollera ekerspänningen under hjulbyggande och justering",
       "breadcrumbHome": "Hem",
       "structuredDataAssemblyName": "Monteringsanvisningar för hjulset",
       "structuredDataAssemblyDescription": "Täcker komponentförberedelse, ekersnörning och montering av nippel, progressiv spänning, trimning, avspänningsavlastning och slutinspektion av utlopp och hjulskål.",
-      "structuredDataTensionName": "Ekerspänningsguide för specialbyggda hjul",
-      "structuredDataTensionDescription": "Spänningen är själen i ett hjul. Vi skräddarsyr spänning utifrånRyttare Vikt,Användande, ochFälgmaterialför att balansera styvhet, hållbarhet och komfort."
+      "structuredDataTensionName": "Montering och kontroll av färdiga märkeshjul",
+      "structuredDataTensionDescription": "Se den fasta spänningsstandarden och kvalitetskontrollerna för färdiga märkeshjul.",
+      "searchDescription": "En fast spänningsstandard och slutkontroller för färdiga märkeshjul. Specialbyggen använder en separat referens efter vikt och användning."
     }
   }
 }

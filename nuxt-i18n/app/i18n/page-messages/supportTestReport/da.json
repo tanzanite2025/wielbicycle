@@ -15,16 +15,17 @@
       "description": "Talte spændingsmål, afstande og byggekontrol."
     },
     "assembly": {
-      "label": "Hjulbygning og kvalitetstjek",
+      "label": "Montering og kontrol af færdige hjul",
       "authorByline": "Af {author}",
-      "description": "Se den fælles racestandard for færdige mærkehjul, og gennemgå derefter hjulbygning og slutkontrol af spænding, kast og centrering.",
-      "searchTitle": "Leveringsstandard for mærkehjul og kvalitetskontrol",
+      "description": "Se den fælles monteringsstandard for færdige mærkehjul, faste spændingsmål og kontrol af kast, centrering og før afsendelse.",
+      "searchTitle": "Standard for montering og kontrol af færdige hjul",
       "searchImageAlt": "Kontrol af egerspændingen under hjulopbygning og justering af",
       "breadcrumbHome": "Hjem",
       "structuredDataAssemblyName": "Hjulsæt monteringsvejledning",
       "structuredDataAssemblyDescription": "Dækker komponentforberedelse, eger-snøring og montering af nippel, progressiv spænding, trimning, afspænding og endelig inspektion af udløb og hjulskål.",
-      "structuredDataTensionName": "Vejledning i egerstramning ved specialbyg",
-      "structuredDataTensionDescription": "Spænding er sjælen i et hjul. Vi tilpasser spænding ud fraRytterens vægt,Brug, ogFælgematerialeat balancere stivhed, holdbarhed og komfort."
+      "structuredDataTensionName": "Montering og kontrol af færdige mærkehjul",
+      "structuredDataTensionDescription": "Se den faste spændingsstandard og kvalitetskontrol for færdige mærkehjul.",
+      "searchDescription": "En fast spændingsstandard og afsluttende kvalitetskontrol for færdige mærkehjul. Specialbyg bruger en separat reference efter vægt og anvendelse."
     }
   }
 }

@@ -94,8 +94,6 @@ const validateSpokeNippleProductSubmission = (payload: Record<string, any>): Rec
   else if (payload.variants.some((variant: Record<string, any>) => Number(variant.price) <= 0)) errors.variants = '每个变体价格必须大于 0'
   else if (payload.variants.some((variant: Record<string, any>) => Number(variant.stock) < 0)) errors.variants = '变体库存不能为负数'
   else if (payload.status !== 'inactive' && payload.variants.length > 0 && !payload.variants.some((variant: Record<string, any>) => variant.is_active !== false)) errors.variants = '请至少启用一个 SKU 变体'
-  if (payload.media.some((media: Record<string, any>) => !String(media.url || '').trim())) errors.media = '媒体条目必须填写 URL，空条目请删除'
-  else if (payload.media.filter((media: Record<string, any>) => media.media_type === 'image' && media.is_primary).length > 1) errors.media = '商品主图只能设置一张'
   return errors
 }
 

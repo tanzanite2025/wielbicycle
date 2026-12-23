@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "저희가 조립한 휠셋",
+    "description": "저희 팀이 실제로 조립한 휠셋을 소개합니다."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5년 보증",
       "description": "대상 휠과 림은 구매일로부터 5년간 보증됩니다."
     },
     "crashReplacement": {
-      "title": "3년간 사고 파손 교체",
+      "title": "사고 교체 할인",
       "description": "조건을 충족하는 최초 구매자는 구매 후 3년 이내에 사고 파손 교체품을 10% 할인받을 수 있습니다."
     },
     "claimResponse": {

@@ -42,7 +42,6 @@ func TestPublicCartSummaryUsesMinimalMediaContract(t *testing.T) {
 							VariantID:    &variantID,
 							MediaAssetID: &mediaAssetID,
 							MediaType:    "image",
-							Role:         "primary",
 							URL:          "https://example.test/public.jpg",
 							Alt:          "Public product",
 							Locale:       "en",

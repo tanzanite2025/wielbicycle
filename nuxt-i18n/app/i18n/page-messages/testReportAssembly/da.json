@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Sideværts og radialt kast",
     "dishOffset": "Fælgens centrering",
     "specialRequest": "Kontakt os før bestilling for at aftale en individuel justering af et mærkehjulsæt.",
-    "contact": "Kontakt os"
+    "contact": "Kontakt os",
+    "tension": {
+      "title": "Fast eger-spændingsstandard for mærkehjul",
+      "intro": "Komplette hjulsæt fra vores mærke bruger faste spændingsmål for hver model. De justeres ikke efter cyklistens vægt. Det faktiske mål begrænses af den laveste gældende grænse for fælg, nav og eger.",
+      "unit": "Enhed: kgf",
+      "headers": {
+        "item": "Standardpunkt",
+        "target": "Mål",
+        "check": "Kontrolkrav"
+      },
+      "rows": [
+        {
+          "item": "Målspænding for hver side",
+          "target": "Fast pr. model",
+          "check": "Følg modellens byggespecifikation. Justeres ikke efter cyklistens vægt."
+        },
+        {
+          "item": "Spændingsforhold mellem siderne",
+          "target": "Efter navets geometri",
+          "check": "Følg modellens specifikation og kontrollér fælgens centrering."
+        },
+        {
+          "item": "Maksimal forskel på samme side",
+          "target": "≤ 10 kgf",
+          "check": "Sammenlign alle eger på samme side efter aflastning."
+        },
+        {
+          "item": "Grænse for fælg og eger",
+          "target": "Komponentgrænse",
+          "check": "Følg den laveste mærkegrænse for fælg og eger."
+        }
+      ],
+      "noteLabel": "Bemærk:",
+      "note": "Dette er den fælles standard for komplette mærkehjul. Særlige ønsker til spænding eller konfiguration skal bekræftes med kundeservice før bestilling. Specialbyg bruger den separate reference for vægt og anvendelse på servicesiden."
+    },
+    "customBuildLink": "Se hjulbygning og specialtilpasning"
   },
   "homePreview": {
     "viewGuide": "Se hele hjulbygningsvejledningen",

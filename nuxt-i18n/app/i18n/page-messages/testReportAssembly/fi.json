@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Sivu- ja säteisheitto",
     "dishOffset": "Vanteen keskityspoikkeama",
     "specialRequest": "Jos haluat merkkikiekkoihin yksilöllisen kireys- tai kokoonpanomuutoksen, ota yhteyttä ennen tilaamista.",
-    "contact": "Ota yhteyttä"
+    "contact": "Ota yhteyttä",
+    "tension": {
+      "title": "Merkkikiekkojen kiinteä pinnajännitysstandardi",
+      "intro": "Merkkimme täydelliset kiekot käyttävät mallikohtaisia kiinteitä jännitystavoitteita. Tavoitetta ei muuteta pyöräilijän painon perusteella. Todellista tavoitetta rajoittaa vanteen, navan ja pinnojen yhdistelmän alin soveltuva raja.",
+      "unit": "Yksikkö: kgf",
+      "headers": {
+        "item": "Standardikohta",
+        "target": "Tavoite",
+        "check": "Tarkistusvaatimus"
+      },
+      "rows": [
+        {
+          "item": "Kummankin puolen tavoitejännitys",
+          "target": "Kiinteä mallikohtaisesti",
+          "check": "Noudata mallin rakennuskorttia. Älä säädä pyöräilijän painon mukaan."
+        },
+        {
+          "item": "Puolten välinen jännityssuhde",
+          "target": "Navan geometrian mukaan",
+          "check": "Noudata mallin tietoja ja varmista vanteen keskitys."
+        },
+        {
+          "item": "Saman puolen suurin ero",
+          "target": "≤ 10 kgf",
+          "check": "Vertaa saman puolen kaikki pinnat jännityksenpoiston jälkeen."
+        },
+        {
+          "item": "Vanteen ja pinnojen raja",
+          "target": "Komponentin raja",
+          "check": "Noudata vanteen ja pinnojen alempaa sallittua rajaa."
+        }
+      ],
+      "noteLabel": "Huomio:",
+      "note": "Tämä on merkkimme täydellisten kiekkojen yhteinen standardi. Erityinen jännitys- tai kokoonpanopyyntö on vahvistettava asiakaspalvelun kanssa ennen tilausta. Tilaustyössä käytetään palvelusivun erillistä painoon ja käyttöön perustuvaa viitettä."
+    },
+    "customBuildLink": "Tutustu kiekkojen kokoamiseen ja tilaustyöhön"
   },
   "homePreview": {
     "viewGuide": "Katso koko pyöränrakennusopas",

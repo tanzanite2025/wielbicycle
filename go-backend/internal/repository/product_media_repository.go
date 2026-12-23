@@ -67,17 +67,6 @@ func ensureProductMediaReferencesBelongToProduct(tx *gorm.DB, productID uint, me
 				return fmt.Errorf("%w: variant %d does not belong to product %d", ErrProductMediaReferenceInvalid, *mediaItems[i].VariantID, productID)
 			}
 		}
-		if mediaItems[i].VariantOptionValueID != nil {
-			var count int64
-			if err := tx.Model(&product.ProductVariantOptionValue{}).
-				Where("id = ? AND product_id = ?", *mediaItems[i].VariantOptionValueID, productID).
-				Count(&count).Error; err != nil {
-				return err
-			}
-			if count == 0 {
-				return fmt.Errorf("%w: variant option value %d does not belong to product %d", ErrProductMediaReferenceInvalid, *mediaItems[i].VariantOptionValueID, productID)
-			}
-		}
 	}
 	return nil
 }

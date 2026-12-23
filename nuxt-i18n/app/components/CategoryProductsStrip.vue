@@ -56,6 +56,7 @@
                   v-if="showAddToCart"
                   type="button"
                   class="category-strip__button category-strip__button--primary"
+                  :disabled="!canAddToCart(product)"
                   @click="handleAddToCart(product)"
                 >
                   Add to cart
@@ -152,11 +153,29 @@ const loadProducts = async () => {
 const handleAddToCart = (product: ShopProduct) => {
   if (!product || !product.id) return
 
-  const result = addToCart(toCartItem(product))
+  const variant = defaultVariantForProduct(product)
+  if (!variant || !canAddToCart(product)) return
+
+  const result = addToCart(toCartItem(product, { variantId: variant.id }))
 
   if (result?.success) {
     openCart()
   }
+}
+
+const defaultVariantForProduct = (product: ShopProduct) => {
+  const defaultVariantId = product.defaultVariantId
+  if (defaultVariantId && product.variants.some(variant => variant.id === defaultVariantId)) {
+    return product.variants.find(variant => variant.id === defaultVariantId) || null
+  }
+  return product.variants.find(variant => variant.isDefault) || product.variants[0] || null
+}
+
+const canAddToCart = (product: ShopProduct) => {
+  const variant = defaultVariantForProduct(product)
+  return variant !== null
+    && variant.availability !== 'out_of_stock'
+    && product.availability !== 'out_of_stock'
 }
 
 onMounted(() => {

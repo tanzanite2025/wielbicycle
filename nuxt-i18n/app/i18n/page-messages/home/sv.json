@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Hjul vi har byggt",
+    "description": "Ett urval av hjul som vårt team har byggt."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5 års garanti",
       "description": "Garantin för hjul och fälgar som omfattas gäller i fem år från köpet."
     },
     "crashReplacement": {
-      "title": "3 års kraschersättning",
+      "title": "Rabatt på ersättning efter krasch",
       "description": "Den ursprungliga köparen kan enligt villkoren få 10 % rabatt på en ersättningsprodukt efter en krasch inom tre år från köpet."
     },
     "claimResponse": {

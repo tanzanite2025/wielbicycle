@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Olengan sisi dan jejari",
     "dishOffset": "Sisihan pemusatan rim",
     "specialRequest": "Untuk pelarasan khas pada ketegangan atau konfigurasi wheelset berjenama, hubungi kami sebelum membuat pesanan.",
-    "contact": "Hubungi kami"
+    "contact": "Hubungi kami",
+    "tension": {
+      "title": "Standard ketegangan jejari tetap untuk wheelset berjenama",
+      "intro": "Wheelset lengkap daripada jenama kami menggunakan sasaran ketegangan tetap mengikut model. Sasaran ini tidak diubah mengikut berat penunggang. Sasaran sebenar dihadkan oleh had terendah yang terpakai pada rim, hab dan jejari.",
+      "unit": "Unit: kgf",
+      "headers": {
+        "item": "Perkara standard",
+        "target": "Sasaran",
+        "check": "Keperluan pemeriksaan"
+      },
+      "rows": [
+        {
+          "item": "Sasaran ketegangan setiap sisi",
+          "target": "Tetap mengikut model",
+          "check": "Ikuti kad binaan model. Jangan laraskan mengikut berat penunggang."
+        },
+        {
+          "item": "Hubungan ketegangan antara sisi",
+          "target": "Mengikut geometri hab",
+          "check": "Ikuti spesifikasi model dan sahkan rim berada di tengah."
+        },
+        {
+          "item": "Perbezaan maksimum pada sisi yang sama",
+          "target": "≤ 10 kgf",
+          "check": "Bandingkan semua jejari pada sisi yang sama selepas pelepasan tegasan."
+        },
+        {
+          "item": "Had rim dan jejari",
+          "target": "Had komponen",
+          "check": "Ikuti had berkadar yang lebih rendah bagi rim dan jejari."
+        }
+      ],
+      "noteLabel": "Nota:",
+      "note": "Ini ialah standard ketegangan bersama untuk wheelset lengkap berjenama. Permintaan khas untuk ketegangan atau konfigurasi mesti disahkan dengan khidmat pelanggan sebelum membuat pesanan. Binaan khas menggunakan rujukan berat dan penggunaan berasingan pada halaman perkhidmatan."
+    },
+    "customBuildLink": "Lihat perkhidmatan pemasangan dan binaan khas"
   },
   "homePreview": {
     "viewGuide": "Lihat panduan pembinaan roda penuh",

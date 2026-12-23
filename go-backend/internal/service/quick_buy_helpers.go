@@ -169,6 +169,9 @@ func (s *QuickBuyService) sessionItemFromSelection(session quickbuy.Session, ver
 	if selection.ProductID == 0 {
 		return nil, true, nil
 	}
+	if selection.VariantID == nil || *selection.VariantID == 0 {
+		return nil, false, fmt.Errorf("%w: a SKU is required for product %d", ErrQuickBuyInvalid, selection.ProductID)
+	}
 	if step.SelectionMode == quickbuy.SelectionModeAuto {
 		return nil, false, fmt.Errorf("%w: step %q does not accept manual selections", ErrQuickBuyInvalid, stepKey)
 	}
@@ -249,6 +252,10 @@ func (s *QuickBuyService) validateQuickBuySession(version quickbuy.Version, item
 		}
 		if item.Quantity <= 0 {
 			result.addIssue("invalid_quantity", fmt.Sprintf("step %q has a non-positive quantity", item.StepKey), item.StepKey, item.ProductID, item.VariantID)
+		}
+		if item.VariantID == nil || *item.VariantID == 0 {
+			result.addIssue("variant_required", fmt.Sprintf("step %q must select a SKU", item.StepKey), item.StepKey, item.ProductID, nil)
+			continue
 		}
 		if s.productRepo == nil {
 			continue

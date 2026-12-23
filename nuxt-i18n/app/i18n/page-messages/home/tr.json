@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Birleştirdiğimiz jant setleri",
+    "description": "Ekibimizin birleştirdiği jant setlerinden bir seçki."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5 yıl garanti",
       "description": "Koşulları karşılayan tekerlek ve jantlar satın alma tarihinden itibaren beş yıl garantilidir."
     },
     "crashReplacement": {
-      "title": "3 yıl kazada değişim",
+      "title": "Kaza sonrası değişim indirimi",
       "description": "Koşulları karşılayan ilk alıcı, satın alma tarihinden itibaren üç yıl içinde kaza nedeniyle değişimde %10 indirim alır."
     },
     "claimResponse": {

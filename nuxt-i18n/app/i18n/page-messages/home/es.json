@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Ruedas que hemos montado",
+    "description": "Una selección de ruedas montadas por nuestro equipo."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5 años de garantía",
       "description": "Las ruedas y llantas que cumplan los requisitos tienen cobertura durante cinco años desde la compra."
     },
     "crashReplacement": {
-      "title": "3 años de sustitución por accidente",
+      "title": "Descuento por sustitución tras accidente",
       "description": "Durante los tres años posteriores a la compra, el comprador original que cumpla los requisitos obtiene un 10 % de descuento en la sustitución."
     },
     "claimResponse": {

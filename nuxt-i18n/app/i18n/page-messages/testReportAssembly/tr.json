@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Yanal ve radyal salgı",
     "dishOffset": "Jant merkezleme sapması",
     "specialRequest": "Marka jant setinde gerginlik veya donanım için özel ayar istiyorsanız siparişten önce bizimle iletişime geçin.",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "tension": {
+      "title": "Markalı tamamlanmış jant setleri için sabit tel gerilimi standardı",
+      "intro": "Markalı tamamlanmış jant setleri model bazında sabit gerilim hedefleri kullanır. Sürücü ağırlığına göre anlık olarak ayarlanmaz. Gerçek hedef, jant, göbek ve tel sistemindeki uygulanabilir en düşük sınırla kısıtlanır.",
+      "unit": "Birim: kgf",
+      "headers": {
+        "item": "Standart maddesi",
+        "target": "Hedef",
+        "check": "Kontrol şartı"
+      },
+      "rows": [
+        {
+          "item": "Her taraf için hedef gerilim",
+          "target": "Modele göre sabit",
+          "check": "Model montaj kartını izleyin. Sürücü ağırlığına göre ayarlamayın."
+        },
+        {
+          "item": "Taraflar arasındaki gerilim ilişkisi",
+          "target": "Göbek geometrisine göre",
+          "check": "Model spesifikasyonunu izleyin ve jant merkezlemesini doğrulayın."
+        },
+        {
+          "item": "Aynı tarafta azami fark",
+          "target": "≤ 10 kgf",
+          "check": "Gerilim giderme işleminden sonra aynı taraftaki tüm telleri karşılaştırın."
+        },
+        {
+          "item": "Jant ve tel sınırı",
+          "target": "Parça sınırı",
+          "check": "Jant ve teller için daha düşük olan nominal sınırı izleyin."
+        }
+      ],
+      "noteLabel": "Not:",
+      "note": "Bu, markalı tamamlanmış jant setleri için ortak gerilim standardıdır. Özel gerilim veya yapılandırma talepleri siparişten önce müşteri hizmetleriyle doğrulanmalıdır. Özel kurulumlarda servis sayfasındaki ağırlık ve kullanım referansı kullanılır."
+    },
+    "customBuildLink": "Jant seti montajı ve özel kurulum hizmetini görün"
   },
   "homePreview": {
     "viewGuide": "Tam tekerlek oluşturma kılavuzunu görüntüleyin",

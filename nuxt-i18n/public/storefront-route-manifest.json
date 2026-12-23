@@ -459,8 +459,8 @@
     {
       "key": "technology-wheelset-building-quality-checks",
       "path": "/technology/wheel-building-quality-checks",
-      "label": "Wheel Building & Quality Checks",
-      "description": "Wheel building, spoke tension standards, and final quality checks",
+      "label": "Finished Wheelset Building & Inspection",
+      "description": "Finished branded wheelset building standards, inspection process, and final quality checks",
       "sitemap_locales": [
         "en",
         "zh_cn"

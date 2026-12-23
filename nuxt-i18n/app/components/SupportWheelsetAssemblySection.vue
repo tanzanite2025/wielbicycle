@@ -41,20 +41,72 @@
         </div>
       </dl>
 
-      <div class="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm tz-text-secondary">
-        <p class="m-0 min-w-0 flex-1">
+      <div class="brand-standard-special-request mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm tz-text-secondary">
+        <p class="brand-standard-special-request__message m-0 min-w-0">
           {{ t('testReportAssembly.brandStandard.specialRequest') }}
           <NuxtLink :to="localePath('/company/contact')" class="font-semibold text-emerald-700 underline underline-offset-2">
             {{ t('testReportAssembly.brandStandard.contact') }}
           </NuxtLink>
         </p>
         <NuxtLink
-          :to="`${localePath('/guides/wheelset-buyers/sample-assembly')}#wheelset-custom-tension-guidance`"
-          class="premium-button"
+          :to="localePath('/guides/wheelset-buyers/sample-assembly')"
+          class="brand-standard-special-request__link premium-button"
         >
-          {{ t('testReportAssembly.notes.tensionLink') }}
+          {{ t('testReportAssembly.brandStandard.customBuildLink') }}
         </NuxtLink>
       </div>
+    </section>
+
+    <section
+      v-if="props.showBrandStandard"
+      id="spoke-tension"
+      class="mb-8 overflow-hidden rounded-2xl border tz-border-subtle bg-[var(--tz-card-surface)] shadow-md"
+      aria-labelledby="spoke-tension-heading"
+    >
+      <div class="border-b tz-border-subtle tz-surface-panel p-4 md:p-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h3 id="spoke-tension-heading" class="text-lg font-bold tz-text-primary">
+            {{ t('testReportAssembly.brandStandard.tension.title') }}
+          </h3>
+          <span class="rounded-md border tz-border-subtle bg-[var(--tz-input-surface)] px-2 py-1 text-xs font-mono tz-text-muted">
+            {{ t('testReportAssembly.brandStandard.tension.unit') }}
+          </span>
+        </div>
+        <p class="mt-2 max-w-4xl text-sm leading-relaxed tz-text-secondary">
+          {{ t('testReportAssembly.brandStandard.tension.intro') }}
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="brand-tension-table min-w-full text-start text-sm">
+          <thead>
+            <tr>
+              <th>{{ t('testReportAssembly.brandStandard.tension.headers.item') }}</th>
+              <th>{{ t('testReportAssembly.brandStandard.tension.headers.target') }}</th>
+              <th>{{ t('testReportAssembly.brandStandard.tension.headers.check') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="index in 3" :key="`brand-tension-row-${index}`">
+              <th scope="row">{{ t(`testReportAssembly.brandStandard.tension.rows.${index - 1}.item`) }}</th>
+              <td
+                class="brand-tension-table__target"
+                :data-label="t('testReportAssembly.brandStandard.tension.headers.target')"
+              >
+                <bdi dir="ltr">{{ t(`testReportAssembly.brandStandard.tension.rows.${index - 1}.target`) }}</bdi>
+              </td>
+              <td :data-label="t('testReportAssembly.brandStandard.tension.headers.check')">
+                {{ t(`testReportAssembly.brandStandard.tension.rows.${index - 1}.check`) }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="border-t border-emerald-200/20 bg-emerald-500/[0.04] px-4 py-4 text-sm leading-relaxed tz-text-secondary md:px-5">
+        <strong class="text-emerald-600">{{ t('testReportAssembly.brandStandard.tension.noteLabel') }}</strong>
+        {{ t('testReportAssembly.brandStandard.tension.note') }}
+      </p>
     </section>
 
     <div class="relative space-y-8 before:absolute before:inset-0 before:ms-5 before:h-full before:w-0.5 before:bg-slate-300 md:before:mx-auto">
@@ -118,6 +170,8 @@
                 :key="source"
                 :src="source"
                 :alt="t(`testReportAssembly.steps.${step.id}.images.${index}.alt`)"
+                class="wheel-building-timeline-image"
+                aspectRatio="1 / 1"
                 :caption="step.id === 'preparation'
                   ? t(`testReportAssembly.steps.${step.id}.images.${index}.caption`)
                   : undefined"
@@ -135,7 +189,7 @@
                 muted
                 preload="metadata"
               >
-                <source src="/testreport/wheelsetassembly/5/Industrial-stress-relieving_high.webm" type="video/webm" />
+                <source src="/testreport/wheel-building-quality-checks/stress-relief/Industrial-stress-relieving_high.webm" type="video/webm" />
               </video>
 
               <div class="absolute inset-0 flex items-center justify-center">
@@ -183,7 +237,7 @@
           controls
           autoplay
         >
-          <source src="/testreport/wheelsetassembly/5/Industrial-stress-relieving_high.webm" type="video/webm" />
+          <source src="/testreport/wheel-building-quality-checks/stress-relief/Industrial-stress-relieving_high.webm" type="video/webm" />
         </video>
       </div>
     </div>
@@ -222,8 +276,8 @@ const assemblySteps = [
     number: 0,
     itemCount: 2,
     imageSources: [
-      '/testreport/wheelsetassembly/0/wheelsbuild-wheel-truing-stand-and-wheel-building-jig.webp',
-      '/testreport/wheelsetassembly/0/wheel-building-tools.webp',
+      '/testreport/wheel-building-quality-checks/preparation/wheelsbuild-wheel-truing-stand-and-wheel-building-jig.webp',
+      '/testreport/wheel-building-quality-checks/preparation/wheel-building-tools.webp',
     ],
   },
   {
@@ -231,8 +285,8 @@ const assemblySteps = [
     number: 1,
     itemCount: 2,
     imageSources: [
-      '/testreport/wheelsetassembly/1/carbonrim- spoke-lacing.webp',
-      '/testreport/wheelsetassembly/1/carbonrim- spoke-lacing1.webp',
+      '/testreport/wheel-building-quality-checks/lacing/carbonrim- spoke-lacing.webp',
+      '/testreport/wheel-building-quality-checks/lacing/carbonrim- spoke-lacing1.webp',
     ],
   },
   {
@@ -240,8 +294,8 @@ const assemblySteps = [
     number: 2,
     itemCount: 2,
     imageSources: [
-      '/testreport/wheelsetassembly/2/wheel-lacing.webp',
-      '/testreport/wheelsetassembly/2/wheel-lacing-end.webp',
+      '/testreport/wheel-building-quality-checks/nipples/wheel-lacing.webp',
+      '/testreport/wheel-building-quality-checks/nipples/wheel-lacing-end.webp',
     ],
   },
   {
@@ -249,8 +303,8 @@ const assemblySteps = [
     number: 3,
     itemCount: 2,
     imageSources: [
-      '/testreport/wheelsetassembly/3/tighten-the-spoke-nipples.webp',
-      '/testreport/wheelsetassembly/3/measure-spoke-tension.webp',
+      '/testreport/wheel-building-quality-checks/tensioning/tighten-the-spoke-nipples.webp',
+      '/testreport/wheel-building-quality-checks/tensioning/measure-spoke-tension.webp',
     ],
   },
   {
@@ -258,8 +312,8 @@ const assemblySteps = [
     number: 4,
     itemCount: 3,
     imageSources: [
-      '/testreport/wheelsetassembly/4/custom-wheel-building-and-truing-equipment.webp',
-      '/testreport/wheelsetassembly/4/wheelsbuilding-and-check-spoke-tension.webp',
+      '/testreport/wheel-building-quality-checks/truing/custom-wheel-building-and-truing-equipment.webp',
+      '/testreport/wheel-building-quality-checks/truing/wheelsbuilding-and-check-spoke-tension.webp',
     ],
   },
   {
@@ -273,8 +327,8 @@ const assemblySteps = [
     number: 6,
     itemCount: 3,
     imageSources: [
-      '/testreport/wheelsetassembly/6/tubeless-rim-tape.webp',
-      '/testreport/wheelsetassembly/6/wheelset-packaging.webp',
+      '/testreport/wheel-building-quality-checks/final-inspection/tubeless-rim-tape.webp',
+      '/testreport/wheel-building-quality-checks/final-inspection/wheelset-packaging.webp',
     ],
   },
 ] as const
@@ -328,4 +382,146 @@ const assemblySteps = [
   height: auto;
   max-height: min(80vh, var(--tz-mobile-safe-viewport-height, 80vh));
 }
+
+.brand-tension-table {
+  border-collapse: collapse;
+  color: var(--tz-text-secondary);
+}
+
+.brand-tension-table th,
+.brand-tension-table td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--tz-border-subtle);
+  vertical-align: top;
+}
+
+.brand-tension-table thead th {
+  background: var(--tz-surface-subtle);
+  color: var(--tz-text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brand-tension-table tbody th {
+  min-width: 13rem;
+  color: var(--tz-text-primary);
+  font-weight: 600;
+  text-align: start;
+}
+
+.brand-tension-table__target {
+  min-width: 12rem;
+  color: var(--tz-text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brand-tension-table tbody tr:last-child th,
+.brand-tension-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.wheel-building-timeline-image :deep(.guide-image__img) {
+  object-fit: cover;
+}
+
+.brand-standard-special-request__message {
+  flex: 1 1 18rem;
+  overflow-wrap: anywhere;
+}
+
+.brand-standard-special-request__link {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .brand-tension-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .brand-tension-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .brand-tension-table tbody {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .brand-tension-table tbody tr {
+    display: block;
+    padding: 1rem;
+    border: 1px solid var(--tz-border-subtle);
+    border-radius: 0.75rem;
+    background: var(--tz-card-surface);
+    box-shadow: 0 4px 12px rgb(15 23 42 / 0.06);
+  }
+
+  .brand-tension-table tbody th,
+  .brand-tension-table tbody td {
+    display: flex;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .brand-tension-table tbody th {
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .brand-tension-table tbody td + td {
+    margin-top: 0.75rem;
+  }
+
+  .brand-tension-table tbody td::before {
+    flex: 0 1 7rem;
+    min-width: 5.5rem;
+    max-width: 42%;
+    margin-inline-end: 0.75rem;
+    color: var(--tz-text-muted);
+    content: attr(data-label);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .brand-tension-table tbody td > * {
+    min-width: 0;
+  }
+
+  .brand-standard-special-request {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .brand-standard-special-request__message,
+  .brand-standard-special-request__link {
+    width: 100%;
+  }
+
+  .brand-standard-special-request__message {
+    flex: 0 0 auto;
+  }
+}
+
 </style>

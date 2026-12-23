@@ -633,9 +633,9 @@ const billingZipPlaceholder = computed(() => {
   return getZipFormatHint(billingForm.value.country)?.placeholder || ''
 })
 const cartDestinationRequestKey = computed(() => isCheckoutOpen.value && auth.isAuthenticated.value
-  ? cartItems.value.map(item => item.product_id || item.id).join(',') : '')
+  ? cartItems.value.map(item => item.product_id).join(',') : '')
 const cartContentsForCoverageRequest = computed(() => JSON.stringify(cartItems.value.map(item => [
-  item.product_id || item.id, item.variant_id, item.configuration_hash, item.quantity,
+  item.product_id, item.variant_id, item.quantity,
 ])))
 const { destinations, status: destinationStatus, retryDestinationLookup } =
   useCartShippingDestinationsWithEnabledTaxRules(() => cartDestinationRequestKey.value)
@@ -910,8 +910,8 @@ const createLocalOrder = async (idempotencyKey: string, paymentMethod: string): 
     },
     body: JSON.stringify({
       items: cartItems.value.map(item => ({
-        product_id: Number(item.product_id || item.id || 0),
-        variant_id: item.variant_id || null,
+        product_id: item.product_id,
+        variant_id: item.variant_id,
         quantity: Math.max(1, Number(item.quantity || 1)),
       })),
       shipping_address: buildShippingAddressPayload(),
@@ -1232,12 +1232,10 @@ watch(
     cartCurrency.value,
     displayCurrency.value,
     ...cartItems.value.map(item => [
-      item.product_id || item.id,
-      item.variant_id || '',
+      item.product_id,
+      item.variant_id,
       item.quantity || 0,
       item.price_minor,
-      item.configuration_hash,
-      JSON.stringify(item.selected_options || []),
     ].join(':')),
   ],
   () => {

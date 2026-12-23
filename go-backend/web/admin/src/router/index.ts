@@ -566,14 +566,14 @@ const routes: RouteRecordRaw[] = [
         meta: { title: 'FAQ 内容', permission: 'faq:view' }
       },
       {
-        path: 'content/brand-gallery',
-        name: 'ContentBrandGallery',
+        path: 'image-display/brand-gallery',
+        name: 'ImageDisplayBrandGallery',
         component: () => import('@/views/Galleries.vue'),
         meta: { title: '品牌图库', permission: 'gallery:view' }
       },
       {
-        path: 'content/showcase',
-        name: 'ContentShowcase',
+        path: 'image-display/buyer-showcase-moderation',
+        name: 'ImageDisplayBuyerShowcaseModeration',
         component: () => import('@/views/ShowcaseModeration.vue'),
         meta: { title: '买家秀审批', permission: 'gallery:view' }
       },
@@ -591,10 +591,16 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '页面留言', permission: 'content:view' }
       },
       {
-        path: 'content/visual-showcase',
-        name: 'ContentVisualShowcase',
+        path: 'image-display/home-visual-showcase',
+        name: 'ImageDisplayHomeVisualShowcase',
         component: () => import('@/views/VisualShowcase.vue'),
         meta: { title: '首页视觉目录', permission: 'content:view' }
+      },
+      {
+        path: 'image-display/home-wheelset-builds',
+        name: 'ImageDisplayHomeWheelsetBuilds',
+        component: () => import('@/views/HomeWheelsetBuildsShowcase.vue'),
+        meta: { title: '首页编轮组作品', permission: 'content:view' }
       },
       {
         path: 'policies/refund-cancellation',

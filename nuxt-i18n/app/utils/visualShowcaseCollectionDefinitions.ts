@@ -1,0 +1,2 @@
+export const HOME_WHEELSET_BUILDS_SHOWCASE_KEY = 'home-wheelset-builds'
+export const HOME_WHEELSET_BUILDS_SHOWCASE_MAXIMUM_ITEM_COUNT = 12

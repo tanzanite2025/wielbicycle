@@ -259,8 +259,8 @@ onBeforeUnmount(() => {
 .wheelset-standards__card {
   display: grid;
   flex: 0 0 clamp(16rem, 29vw, 19.5rem);
-  grid-template-rows: minmax(0, 0.56fr) minmax(0, 0.44fr);
-  aspect-ratio: 1 / 1;
+  grid-template-rows: minmax(9rem, auto) minmax(10rem, auto);
+  min-height: 20rem;
   overflow: hidden;
   scroll-snap-align: start;
   border: 1px solid var(--tz-border-subtle);
@@ -274,13 +274,19 @@ onBeforeUnmount(() => {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1279px) {
+  .wheelset-standards__card {
+    flex-basis: calc((100% - 2.625rem) / 4);
+  }
+}
+
 .wheelset-standards__visual {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 0;
-  overflow: hidden;
+  min-height: 9rem;
+  overflow: visible;
   padding: 1rem;
   border-bottom: 1px solid var(--tz-border-subtle);
   background:
@@ -316,19 +322,21 @@ onBeforeUnmount(() => {
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;
+  overflow-wrap: anywhere;
   text-transform: uppercase;
 }
 
 .wheelset-standards__visual strong {
   position: relative;
   display: block;
-  max-width: 85%;
+  max-width: 100%;
   margin-top: 0.35rem;
   color: var(--tz-text-primary);
   font-size: clamp(1.25rem, 2.4vw, 1.75rem);
   font-weight: 700;
   letter-spacing: 0;
-  line-height: 1;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
 }
 
 .wheelset-standards__visual-line {
@@ -342,7 +350,7 @@ onBeforeUnmount(() => {
 }
 
 .wheelset-standards__copy {
-  min-height: 0;
+  min-height: 10rem;
   padding: 0.875rem;
 }
 
@@ -363,18 +371,18 @@ onBeforeUnmount(() => {
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .wheelset-standards__copy p {
-  display: -webkit-box;
+  display: block;
   margin: 0.4rem 0 0;
-  overflow: hidden;
+  overflow: visible;
   color: var(--tz-text-secondary);
   font-size: 14px;
   letter-spacing: 0;
   line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 768px) {
@@ -452,6 +460,7 @@ onBeforeUnmount(() => {
 
   .wheelset-standards__card {
     flex-basis: min(82vw, 20rem);
+    min-height: 21rem;
   }
 
   .wheelset-standards__rail {

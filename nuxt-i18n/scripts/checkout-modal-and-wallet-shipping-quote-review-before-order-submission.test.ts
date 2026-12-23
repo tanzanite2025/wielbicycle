@@ -36,7 +36,7 @@ const selectedCouponCode = ref('')
 const nuxtState = new Map<string, ReturnType<typeof ref>>()
 let previewResponse: (request: {code: string; currency: string}) => Promise<unknown>
 const buyer = { id: 1, email: 'buyer@example.test' }
-const cartItems = ref([{ product_id: 1, quantity: 1, price_minor: 1000, configuration_hash: 'original' }])
+const cartItems = ref([{ product_id: 1, variant_id: 2, quantity: 1, price_minor: 1000 }])
 const paymentRequests: { url: string; idempotencyKey?: string }[] = []
 let stripeIntentIncludesPublishableKey = true
 let onOrderRequestReceived: (() => void) | undefined
@@ -257,7 +257,7 @@ try {
     await checkout.refreshCheckoutQuote()
     assert.equal(requests.at(-1)?.shipping_quote_id, undefined)
     assert.equal(requests.at(-1)?.shipping_address.state, 'NY')
-    cartItems.value[0]!.configuration_hash = 'changed'
+    cartItems.value[0]!.variant_id = 3
     await nextTick()
     assert.equal(checkout.canSubmit, false)
     requestQuote = async () => { throw new ApiRequestError('shipping_quote_plan_unavailable') }

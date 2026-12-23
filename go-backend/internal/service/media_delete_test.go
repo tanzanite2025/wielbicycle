@@ -70,9 +70,9 @@ func TestMediaDeleteAssetBlocksReferencedProductMedia(t *testing.T) {
 	require.NoError(t, err)
 
 	item := product.Product{
-		SKU:   "MEDIA-DELETE-TEST",
-		Name:  "Media delete test product",
-		Slug:  "media-delete-test-product",
+		SKU:        "MEDIA-DELETE-TEST",
+		Name:       "Media delete test product",
+		Slug:       "media-delete-test-product",
 		PriceMinor: 100,
 	}
 	require.NoError(t, db.Create(&item).Error)
@@ -81,7 +81,6 @@ func TestMediaDeleteAssetBlocksReferencedProductMedia(t *testing.T) {
 		ProductID:    item.ID,
 		MediaAssetID: &assetID,
 		MediaType:    "image",
-		Role:         "primary",
 		URL:          asset.URL,
 		IsPrimary:    true,
 		IsVisible:    true,

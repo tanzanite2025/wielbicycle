@@ -270,13 +270,6 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 						clonedMedia.VariantID = nil
 					}
 				}
-				if sourceMedia.VariantOptionValueID != nil {
-					if translatedOptionValueID, ok := optionValueIDs[*sourceMedia.VariantOptionValueID]; ok {
-						clonedMedia.VariantOptionValueID = &translatedOptionValueID
-					} else {
-						clonedMedia.VariantOptionValueID = nil
-					}
-				}
 				mediaItems = append(mediaItems, clonedMedia)
 			}
 

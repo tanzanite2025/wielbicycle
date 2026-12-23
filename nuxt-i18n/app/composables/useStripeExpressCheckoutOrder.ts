@@ -105,7 +105,7 @@ export function useStripeExpressCheckoutOrder(couponCode?: Readonly<Ref<string>>
       body: JSON.stringify({
         items: quotedItems.map(item => ({
           product_id: item.product_id,
-          variant_id: item.variant_id || null,
+          variant_id: item.variant_id,
           quantity: item.quantity,
         })),
         shipping_address: shippingAddress,

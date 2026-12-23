@@ -15,16 +15,17 @@
       "description": "スポーク張力の目標、範囲、ビルド チェック。"
     },
     "assembly": {
-      "label": "ホイールの製造と品質チェック",
+      "label": "完成ホイールの組立と検査",
       "authorByline": "作成者: {author}",
-      "description": "ブランド完成ホイールに共通する競技グレードの出荷基準と、組み立て工程、張力・振れ・センター位置の最終検査を紹介します。",
-      "searchTitle": "ブランドホイールの出荷基準と品質検査",
+      "description": "ブランド完成ホイールの共通組立基準、固定張力目標、振れ・センター位置・出荷前の検査を紹介します。",
+      "searchTitle": "完成ホイールの組立・検査基準",
       "searchImageAlt": "ホイール組立ておよびツルーイング中のスポーク張力のチェック",
       "breadcrumbHome": "ホーム",
       "structuredDataAssemblyName": "ホイールセット組立説明書",
       "structuredDataAssemblyDescription": "コンポーネントの準備、スポークの組み付けとニップルの取り付け、段階的な張力調整、ツルーイング、応力除去、振れとホイール ディッシュの最終検査をカバーします。",
-      "structuredDataTensionName": "カスタムホイール組み用スポーク張力ガイド",
-      "structuredDataTensionDescription": "テンションはホイールの魂です。に基づいてテンションをカスタマイズしますライダーの体重、使用法、そしてリム材質剛性、耐久性、快適性のバランスをとるために。"
+      "structuredDataTensionName": "ブランド完成ホイールの組立と検査",
+      "structuredDataTensionDescription": "ブランド完成ホイールに適用する固定張力基準と品質検査をご覧ください。",
+      "searchDescription": "ブランド完成ホイールに共通する固定張力基準と最終品質検査。カスタム組立には体重と用途に基づく別の参考値を使用します。"
     }
   }
 }

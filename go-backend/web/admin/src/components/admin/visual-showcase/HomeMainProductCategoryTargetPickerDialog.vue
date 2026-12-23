@@ -138,6 +138,7 @@ interface HomeMainProductCategoryTargetSelection {
 
 interface ProductMainImageMediaRecord {
   media_type?: string
+  variant_id?: number | null
   is_primary?: boolean
   is_visible?: boolean
   url?: string
@@ -201,6 +202,7 @@ const homeMainProductSelectionContentFromProduct = (product: ProductRecord): Hom
   const media = Array.isArray(product.media) ? product.media as ProductMainImageMediaRecord[] : []
   const mainImage = media.find((item) => (
     item.media_type === 'image'
+    && !item.variant_id
     && item.is_primary === true
     && item.is_visible !== false
     && Boolean(String(item.url || '').trim())

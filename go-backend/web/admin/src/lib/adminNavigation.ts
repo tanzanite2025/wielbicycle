@@ -339,6 +339,18 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     ],
   },
   {
+    id: 'image-display',
+    code: 'IMAGE_DISPLAY',
+    label: '图片展示',
+    icon: Images,
+    children: [
+      { id: 'image-display-brand-gallery', path: '/image-display/brand-gallery', routeName: 'ImageDisplayBrandGallery', label: '品牌图库', permission: 'gallery:view' },
+      { id: 'image-display-buyer-showcase-moderation', path: '/image-display/buyer-showcase-moderation', routeName: 'ImageDisplayBuyerShowcaseModeration', label: '买家秀审批', permission: 'gallery:view' },
+      { id: 'image-display-home-visual-showcase', path: '/image-display/home-visual-showcase', routeName: 'ImageDisplayHomeVisualShowcase', label: '首页视觉目录', icon: Images, permission: 'content:view' },
+      { id: 'image-display-home-wheelset-builds', path: '/image-display/home-wheelset-builds', routeName: 'ImageDisplayHomeWheelsetBuilds', label: '首页编轮组作品', icon: Images, permission: 'content:view' },
+    ],
+  },
+  {
     id: 'content',
     code: 'CONTENT',
     label: '网站内容',
@@ -347,12 +359,9 @@ export const adminNavigationItems: AdminNavigationItem[] = [
       { id: 'content-blog', path: '/content/blog', routeName: 'ContentBlog', label: '博客内容', permission: 'content:view' },
       { id: 'content-downloads', path: '/content/downloads', routeName: 'ContentDownloads', label: '资料下载', icon: FileDown, permission: 'content:view' },
       { id: 'content-workbench-feed', path: '/workbench-feed', routeName: 'WorkbenchFeed', label: '车间手记', icon: ClipboardList, permission: 'workbench_feed:view' },
-      { id: 'content-brand-gallery', path: '/content/brand-gallery', routeName: 'ContentBrandGallery', label: '品牌图库', permission: 'gallery:view' },
-      { id: 'content-showcase', path: '/content/showcase', routeName: 'ContentShowcase', label: '买家秀审批', permission: 'gallery:view' },
       { id: 'content-reviews', path: '/content/reviews', routeName: 'ContentReviews', label: '评价审核', icon: Star, permission: 'review:view' },
       { id: 'content-page-feedback', path: '/content/feedback', routeName: 'ContentPageFeedback', label: '页面留言', icon: MessageSquareText, permission: 'content:view' },
       { id: 'content-faqs', path: '/content/faqs', routeName: 'ContentFAQs', label: 'FAQ 内容', permission: 'faq:view' },
-      { id: 'content-visual-showcase', path: '/content/visual-showcase', routeName: 'ContentVisualShowcase', label: '首页视觉目录', icon: Images, permission: 'content:view' },
     ],
   },
   {

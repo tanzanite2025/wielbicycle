@@ -15,16 +15,17 @@
       "description": "Cibles de tension des rayons, plages et contrôles de construction."
     },
     "assembly": {
-      "label": "Construction de roues et contrôles de qualité",
+      "label": "Montage et contrôle des roues finies",
       "authorByline": "Par {author}",
-      "description": "Découvrez le standard de livraison unique de niveau compétition de nos roues de marque, puis le montage et les contrôles finaux de tension, de voile et de centrage.",
-      "searchTitle": "Standard de livraison des roues de marque et contrôles qualité",
+      "description": "Découvrez le montage standardisé des roues complètes de notre marque, les cibles fixes de tension et les contrôles du voile, du centrage et avant livraison.",
+      "searchTitle": "Norme de montage et de contrôle des roues finies",
       "searchImageAlt": "Vérification de la tension des rayons pendant la construction et le réglage des roues",
       "breadcrumbHome": "Accueil",
       "structuredDataAssemblyName": "Instructions d'assemblage des essieux",
       "structuredDataAssemblyDescription": "Couvre la préparation des composants, le laçage des rayons et l'installation des écrous, la tension progressive, le réglage, le soulagement des contraintes et l'inspection finale du faux-rond et du plat de roue.",
-      "structuredDataTensionName": "Repères de tension des rayons pour un montage personnalisé",
-      "structuredDataTensionDescription": "La tension est l'âme d'une roue. Nous personnalisons la tension en fonction dePoids du cycliste,Utilisation, etMatériau de la jantepour équilibrer la rigidité, la durabilité et le confort."
+      "structuredDataTensionName": "Norme de montage des roues finies de la marque",
+      "structuredDataTensionDescription": "Consultez la norme fixe de tension et les contrôles appliqués aux roues complètes de notre marque.",
+      "searchDescription": "Une norme fixe de tension et des contrôles qualité finaux pour les roues complètes de notre marque. Les montages personnalisés utilisent une référence distincte selon le poids et l’usage."
     }
   }
 }

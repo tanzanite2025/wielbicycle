@@ -86,6 +86,22 @@
             </div>
           </AdminFormSection>
 
+          <ProductMediaSection
+            v-if="activeStepId === 'product-details'"
+            id="generic-product-media-section"
+            tabindex="-1"
+            :media-items="form.media"
+            :variants="form.variants"
+            :uploading="uploadingMedia"
+            :error="errors.media"
+            @upload="(...args) => emit('upload-media', ...args)"
+            @add-url="emit('add-media-url', $event)"
+            @clear-error="emit('clear-error', 'media')"
+            @set-primary="emit('set-primary-media', $event)"
+            @move="(...args) => emit('move-media', ...args)"
+            @remove="emit('remove-media', $event)"
+          />
+
           <AdminFormSection v-if="activeStepId === 'product-specification'" id="generic-product-schema-facts" title="产品结构化信息" description="普通商品可选填写；用于前台 Product Schema。未知字段可以留空，不影响商品创建。">
             <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               <AdminFormField label="材料" description-on-demand description="对应 Schema.org material"><Input v-model="form.generic_product_schema.material" placeholder="例如 Aluminum" /></AdminFormField>
@@ -133,22 +149,6 @@
             <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
 
-          <ProductMediaSection
-            v-if="activeStepId === 'media'"
-            id="generic-product-media-section"
-            tabindex="-1"
-            :media-items="form.media"
-            :variants="form.variants"
-            :uploading="uploadingMedia"
-            :error="errors.media"
-            @upload="(...args) => emit('upload-media', ...args)"
-            @add-url="emit('add-media-url', $event)"
-            @clear-error="emit('clear-error', 'media')"
-            @set-primary="emit('set-primary-media', $event)"
-            @move="(...args) => emit('move-media', ...args)"
-            @remove="emit('remove-media', $event)"
-          />
-
           <ProductPublishingSection
             :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
@@ -194,6 +194,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
+import { createProductEditorWorkflowStepDefinitions } from '@/modules/product/productEditorWorkflowStepDefinitions'
 import type { ProductFormRecord, ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
 
 interface GenericProductEditorBrandRecord {
@@ -234,14 +235,11 @@ interface GenericProductEditorLanguageOption {
   label: string
 }
 
-const genericProductEditorSteps = [
-  { id: 'product-details', label: '商品资料', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'] },
-  { id: 'product-specification', label: '产品信息', errorKeys: ['generic_product_schema'] },
-  { id: 'customs-information', label: '清关资料', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'sales-variants', label: 'SKU 与库存', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
-]
+const genericProductEditorSteps = createProductEditorWorkflowStepDefinitions({
+  productSpecificSteps: [
+    { id: 'product-specification', label: '产品信息', errorKeys: ['generic_product_schema'] },
+  ],
+})
 
 const props = withDefaults(defineProps<{
   open?: boolean

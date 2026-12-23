@@ -15,16 +15,17 @@
       "description": "Gerilim hedefleri, aralıkları ve yapı kontrolleri söylendi."
     },
     "assembly": {
-      "label": "Çark Yapımı ve Kalite Kontrolleri",
+      "label": "Tamamlanmış jant setlerinin kurulumu ve denetimi",
       "authorByline": "{author} tarafından",
-      "description": "Marka jant setleri için ortak yarış sevkiyat standardını, örüm sürecini ve gerginlik, salgı ve merkezleme son kontrollerini inceleyin.",
-      "searchTitle": "Marka jant seti sevkiyat standardı ve kalite kontrolleri",
+      "description": "Markalı tamamlanmış jant setleri için ortak kurulum standardını, sabit gerilim hedeflerini ve salgı, merkezleme ile sevkiyat öncesi kontrolleri inceleyin.",
+      "searchTitle": "Tamamlanmış jant seti kurulum ve denetim standardı",
       "searchImageAlt": "Tekerlek oluşturma ve düzeltme sırasında jant teli gerginliğini kontrol etme",
       "breadcrumbHome": "Ana Sayfa",
       "structuredDataAssemblyName": "Tekerlek Seti Montaj Talimatları",
       "structuredDataAssemblyDescription": "Bileşen hazırlığını, jant teli bağlamayı ve nipel montajını, aşamalı gerdirmeyi, düzeltmeyi, gerilim gidermeyi ve salgı ve tekerlek çanağının son muayenesini kapsar.",
-      "structuredDataTensionName": "Özel jant örümü için tel gerginliği rehberi",
-      "structuredDataTensionDescription": "Gerilim bir tekerleğin ruhudur. Gerginliği temel alarak özelleştiriyoruzSürücü Ağırlığı,Kullanım, VeJant Malzemesisertliği, dayanıklılığı ve konforu dengelemek için."
+      "structuredDataTensionName": "Markalı tamamlanmış jant seti kurulumu ve denetimi",
+      "structuredDataTensionDescription": "Markalı tamamlanmış jant setlerinde kullanılan sabit gerilim ve kalite kontrol standardını görün.",
+      "searchDescription": "Markalı tamamlanmış jant setleri için sabit gerilim standardı ve son kalite kontrolleri. Özel kurulumlarda ağırlık ve kullanım için ayrı referans kullanılır."
     }
   }
 }

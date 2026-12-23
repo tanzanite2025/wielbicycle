@@ -72,6 +72,22 @@
             </div>
           </AdminFormSection>
 
+          <ProductMediaSection
+            v-if="activeStepId === 'product-details'"
+            id="carbon-spoke-media-section"
+            tabindex="-1"
+            :media-items="form.media"
+            :variants="form.variants"
+            :uploading="uploadingMedia"
+            :error="errors.media"
+            @upload="(...args) => emit('upload-media', ...args)"
+            @add-url="emit('add-media-url', $event)"
+            @clear-error="emit('clear-error', 'media')"
+            @set-primary="emit('set-primary-media', $event)"
+            @move="(...args) => emit('move-media', ...args)"
+            @remove="emit('remove-media', $event)"
+          />
+
           <CarbonSpokeDedicatedProductSpecificationFields
             v-if="activeStepId === 'product-specification' && form.carbon_spoke_specification"
             tabindex="-1"
@@ -117,22 +133,6 @@
             </div>
             <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
-
-          <ProductMediaSection
-            v-if="activeStepId === 'media'"
-            id="carbon-spoke-media-section"
-            tabindex="-1"
-            :media-items="form.media"
-            :variants="form.variants"
-            :uploading="uploadingMedia"
-            :error="errors.media"
-            @upload="(...args) => emit('upload-media', ...args)"
-            @add-url="emit('add-media-url', $event)"
-            @clear-error="emit('clear-error', 'media')"
-            @set-primary="emit('set-primary-media', $event)"
-            @move="(...args) => emit('move-media', ...args)"
-            @remove="emit('remove-media', $event)"
-          />
 
           <ProductPublishingSection
             :shipping-templates="shippingTemplates"
@@ -180,6 +180,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
+import { createProductEditorWorkflowStepDefinitions } from '@/modules/product/productEditorWorkflowStepDefinitions'
 import type { ProductFormRecord, ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
 
 interface CarbonSpokeEditorBrandRecord {
@@ -212,14 +213,14 @@ interface CarbonSpokeEditorLanguageOption {
   label: string
 }
 
-const carbonSpokeEditorSteps = [
-  { id: 'product-details', label: '商品资料', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'], matchesError: (errors: Record<string, string>) => Boolean(errors.carbon_spoke_specification && /碳纤维辐条型号/.test(errors.carbon_spoke_specification)) },
-  { id: 'product-specification', label: '辐条规格', errorKeys: ['carbon_spoke_specification'] },
-  { id: 'customs-information', label: '清关资料', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'sales-variants', label: '销售 SKU', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
-]
+const carbonSpokeEditorSteps = createProductEditorWorkflowStepDefinitions({
+  productDetailsMatchesError: errors => Boolean(
+    errors.carbon_spoke_specification && /碳纤维辐条型号/.test(errors.carbon_spoke_specification),
+  ),
+  productSpecificSteps: [
+    { id: 'product-specification', label: '辐条规格', errorKeys: ['carbon_spoke_specification'] },
+  ],
+})
 
 const props = withDefaults(defineProps<{
   open?: boolean

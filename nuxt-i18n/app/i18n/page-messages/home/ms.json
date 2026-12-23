@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Set roda yang telah kami bina",
+    "description": "Pilihan set roda yang dipasang oleh pasukan kami."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "Waranti 5 tahun",
       "description": "Roda dan rim yang layak dilindungi selama lima tahun dari tarikh pembelian."
     },
     "crashReplacement": {
-      "title": "3 tahun penggantian akibat kemalangan",
+      "title": "Diskaun penggantian akibat kemalangan",
       "description": "Pembeli asal yang layak mendapat diskaun 10% untuk penggantian akibat kemalangan dalam tempoh tiga tahun dari tarikh pembelian."
     },
     "claimResponse": {

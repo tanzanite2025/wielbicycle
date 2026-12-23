@@ -32,7 +32,7 @@
         />
 
         <div ref="scrollContainer" class="min-h-0 min-w-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 pt-4 [scrollbar-gutter:stable]" @wheel.stop @touchmove.stop>
-          <AdminFormSection v-if="activeStepId === 'product-details'" id="spoke-repair-kit-basic-information" tabindex="-1" title="基础信息">
+          <AdminFormSection v-if="activeStepId === 'product-details'" id="spoke-repair-kit-basic-information" tabindex="-1" title="商品资料">
             <div class="grid gap-4 md:grid-cols-3">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="请输入商品名称" @input="clearSpokeRepairKitFormError('name')" />
@@ -59,6 +59,22 @@
               </AdminFormField>
             </div>
           </AdminFormSection>
+
+          <ProductMediaSection
+            v-if="activeStepId === 'product-details'"
+            id="spoke-repair-kit-media-section"
+            tabindex="-1"
+            :media-items="form.media"
+            :variants="form.variants"
+            :uploading="uploadingMedia"
+            :error="errors.media"
+            @upload="(...args) => handleMediaUpload(...args)"
+            @add-url="addMediaUrl"
+            @clear-error="clearSpokeRepairKitFormError('media')"
+            @set-primary="setPrimaryMedia"
+            @move="moveMedia"
+            @remove="removeMedia"
+          />
 
           <ProductCustomsSection
             v-if="activeStepId === 'customs-information'"
@@ -117,22 +133,6 @@
             </div>
           </AdminFormSection>
 
-          <ProductMediaSection
-            v-if="activeStepId === 'media'"
-            id="spoke-repair-kit-media-section"
-            tabindex="-1"
-            :media-items="form.media"
-            :variants="form.variants"
-            :uploading="uploadingMedia"
-            :error="errors.media"
-            @upload="(...args) => handleMediaUpload(...args)"
-            @add-url="addMediaUrl"
-            @clear-error="clearSpokeRepairKitFormError('media')"
-            @set-primary="setPrimaryMedia"
-            @move="moveMedia"
-            @remove="removeMedia"
-          />
-
           <ProductPublishingSection
             :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
@@ -181,10 +181,11 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { buildProductMediaFormValues } from '@/lib/productMedia'
+import { buildProductMediaFormValues } from '@/lib/productMediaForm'
 import { useProductMediaManager } from '@/composables/product/useProductMediaManager'
 import { useProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
+import { createProductEditorWorkflowStepDefinitions } from '@/modules/product/productEditorWorkflowStepDefinitions'
 
 interface BrandRecord { id: number | string; name: string; is_enabled?: boolean }
 interface LanguageOption { value: string; label: string }
@@ -201,14 +202,12 @@ interface CustomsClassificationRecord {
   status?: string
 }
 
-const spokeRepairKitEditorSteps = [
-  { id: 'product-details', label: '基础信息', errorKeys: ['category', 'name', 'slug', 'locale', 'currency', 'description'] },
-  { id: 'customs-information', label: '清关资料', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'fitment', label: '适配型号', errorKeys: ['model_keys'] },
-  { id: 'sales-variants', label: 'SKU 与成本', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
-]
+const spokeRepairKitEditorSteps = createProductEditorWorkflowStepDefinitions({
+  additionalProductDetailsErrorKeys: ['category'],
+  productSpecificSteps: [
+    { id: 'fitment', label: '适配型号', errorKeys: ['model_keys'] },
+  ],
+})
 
 const props = withDefaults(defineProps<{
   open?: boolean
@@ -486,9 +485,7 @@ const validateSpokeRepairKitProductForm = (): boolean => {
   if (form.cn_code && !/^\d{8}$/.test(form.cn_code)) errors.cn_code = 'CN Code 必须是 8 位数字'
   if (form.country_of_origin && !/^[A-Z]{2}$/.test(String(form.country_of_origin).toUpperCase())) errors.country_of_origin = '请输入 2 位国家代码，例如 CN'
   if (String(form.customs_description || '').length > 255) errors.customs_description = '英文报关品名不能超过 255 个字符'
-  const media = normalizeFormMedia()
   if (form.media.some((item: any) => !String(item.url || '').trim())) errors.media = '媒体条目必须填写 URL，空条目请删除'
-  else if (media.filter((item: any) => item.media_type === 'image' && item.is_primary).length > 1) errors.media = '商品主图只能设置一张'
   if (!props.categoryId) errors.category = '辐条修补件分类尚未加载'
   if (Object.keys(errors).length) {
     toast.error('请检查修补件商品表单中的必填项')

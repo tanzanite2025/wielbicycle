@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Oscillazione laterale e radiale",
     "dishOffset": "Scostamento di centratura del cerchio",
     "specialRequest": "Per una regolazione personalizzata della tensione o della configurazione, contattaci prima dell'ordine.",
-    "contact": "Contattaci"
+    "contact": "Contattaci",
+    "tension": {
+      "title": "Standard fisso della tensione dei raggi per ruote complete del marchio",
+      "intro": "Le ruote complete del nostro marchio usano obiettivi di tensione fissi per modello. Non vengono regolati in base al peso del ciclista. Il valore effettivo è limitato dal limite applicabile più basso di cerchio, mozzo e raggi.",
+      "unit": "Unità: kgf",
+      "headers": {
+        "item": "Voce",
+        "target": "Obiettivo",
+        "check": "Controllo"
+      },
+      "rows": [
+        {
+          "item": "Tensione obiettivo per ciascun lato",
+          "target": "Fissa per modello",
+          "check": "Seguire la scheda del modello. Non viene adattata al peso del ciclista."
+        },
+        {
+          "item": "Rapporto di tensione tra i lati",
+          "target": "In base alla geometria del mozzo",
+          "check": "Seguire la specifica del modello e verificare la centratura del cerchio."
+        },
+        {
+          "item": "Differenza massima sullo stesso lato",
+          "target": "≤ 10 kgf",
+          "check": "Confrontare tutti i raggi dello stesso lato dopo lo scarico delle tensioni."
+        },
+        {
+          "item": "Limite di cerchio e raggi",
+          "target": "Limite del componente",
+          "check": "Rispettare il limite nominale più basso tra cerchio e raggi."
+        }
+      ],
+      "noteLabel": "Nota:",
+      "note": "Questo è lo standard unificato per le ruote complete del marchio. Richieste speciali di tensione o configurazione devono essere confermate con il servizio clienti prima dell’ordine. I montaggi personalizzati usano il riferimento separato per peso e utilizzo nella pagina del servizio."
+    },
+    "customBuildLink": "Scopri assemblaggio e personalizzazione ruote"
   },
   "homePreview": {
     "viewGuide": "Visualizza la guida completa alla costruzione della ruota",

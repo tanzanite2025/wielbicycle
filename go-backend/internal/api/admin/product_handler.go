@@ -57,14 +57,6 @@ func retiredProductSpecificationRequestField(raw map[string]json.RawMessage) str
 		}
 	}
 
-	var media []map[string]json.RawMessage
-	if err := json.Unmarshal(raw["media"], &media); err == nil {
-		for _, item := range media {
-			if _, supplied := item["variant_option_value_id"]; supplied {
-				return "media.variant_option_value_id"
-			}
-		}
-	}
 	return ""
 }
 

@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Voiles latéral et radial",
     "dishOffset": "Écart de centrage de la jante",
     "specialRequest": "Pour un réglage particulier de la tension ou de la configuration d’une roue de notre marque, contactez-nous avant la commande.",
-    "contact": "Nous contacter"
+    "contact": "Nous contacter",
+    "tension": {
+      "title": "Norme de tension fixe pour les roues finies de la marque",
+      "intro": "Les roues finies de notre marque utilisent des cibles de tension fixes selon le modèle. Elles ne sont pas ajustées selon le poids du cycliste. La cible réelle est limitée par la plus basse limite applicable de la jante, du moyeu et des rayons.",
+      "unit": "Unité : kgf",
+      "headers": {
+        "item": "Élément",
+        "target": "Cible",
+        "check": "Contrôle"
+      },
+      "rows": [
+        {
+          "item": "Tension cible de chaque côté",
+          "target": "Fixée selon le modèle",
+          "check": "Suivre la fiche de montage du modèle, sans ajustement selon le poids du cycliste."
+        },
+        {
+          "item": "Relation de tension entre les côtés",
+          "target": "Selon la géométrie du moyeu",
+          "check": "Suivre la spécification du modèle et vérifier le centrage de la jante."
+        },
+        {
+          "item": "Écart maximal sur un même côté",
+          "target": "≤ 10 kgf",
+          "check": "Comparer chaque rayon du même côté après le détensionnement."
+        },
+        {
+          "item": "Limite de la jante et des rayons",
+          "target": "Limite des composants",
+          "check": "Respecter la limite la plus basse de la jante et des rayons."
+        }
+      ],
+      "noteLabel": "Remarque :",
+      "note": "Il s’agit de la norme commune des roues finies de la marque. Toute demande de tension ou de configuration particulière doit être confirmée avec le service client avant la commande. Pour un montage personnalisé, consultez la référence basée sur le poids et l’usage sur la page de service."
+    },
+    "customBuildLink": "Découvrir le montage et les roues personnalisées"
   },
   "homePreview": {
     "viewGuide": "Voir le guide complet de construction de roues",

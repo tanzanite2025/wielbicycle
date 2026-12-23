@@ -6,7 +6,7 @@ import (
 	"commerce-platform/internal/domain/product"
 )
 
-func (s *ProductService) buildProductVariantsForDedicatedType(kind string, templateID *uint, inputs []ProductVariantInput, currency string, options []product.ProductVariantOptionValue, hubSpecification *product.HubSpecification, allowInactiveProduct bool) ([]product.ProductVariant, error) {
+func (s *ProductService) buildProductVariantsForDedicatedType(kind string, inputs []ProductVariantInput, currency string, hubSpecification *product.HubSpecification, allowInactiveProduct bool) ([]product.ProductVariant, error) {
 	if kind == product.ProductTypeCarbonRim && len(inputs) == 0 && allowInactiveProduct {
 		return []product.ProductVariant{}, nil
 	}
@@ -17,7 +17,7 @@ func (s *ProductService) buildProductVariantsForDedicatedType(kind string, templ
 		return s.buildDedicatedHubProductVariants(hubSpecification, inputs, currency, allowInactiveProduct)
 	}
 	if kind == product.ProductTypeWheelset {
-		variants, err := s.buildVariantsWithZeroPrice(templateID, inputs, currency, options, false, allowInactiveProduct)
+		variants, err := s.buildVariantsWithZeroPrice(nil, inputs, currency, nil, false, allowInactiveProduct)
 		if err != nil {
 			return nil, err
 		}
@@ -30,7 +30,7 @@ func (s *ProductService) buildProductVariantsForDedicatedType(kind string, templ
 		return variants, nil
 	}
 	if kind != product.ProductTypeCarbonRim {
-		return s.buildVariantsWithZeroPrice(templateID, inputs, currency, options, false, allowInactiveProduct)
+		return s.buildVariantsWithZeroPrice(nil, inputs, currency, nil, false, allowInactiveProduct)
 	}
 	return s.buildDedicatedCarbonRimProductVariants(inputs, currency, allowInactiveProduct)
 }

@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Ruote che abbiamo assemblato",
+    "description": "Una selezione di ruote assemblate dal nostro team."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "Garanzia di 5 anni",
       "description": "Le ruote e i cerchi idonei sono coperti per cinque anni dalla data di acquisto."
     },
     "crashReplacement": {
-      "title": "3 anni di sostituzione dopo una caduta",
+      "title": "Sconto sulla sostituzione dopo una caduta",
       "description": "Gli acquirenti originali idonei hanno il 10% di sconto sulla sostituzione dopo una caduta entro tre anni dall’acquisto."
     },
     "claimResponse": {

@@ -6,18 +6,8 @@ import (
 
 	domainmoney "commerce-platform/internal/domain/money"
 
-	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
-
-const (
-	DefaultConfigurationJSON = `{"schema_version":1,"selections":[]}`
-	DefaultConfigurationHash = "49aaaf6402be0bdf1a77fbed39f489bd4b6f3e6364e8aca69b5c49db4899a9a1"
-)
-
-func DefaultConfigurationJSONBytes() []byte {
-	return []byte(DefaultConfigurationJSON)
-}
 
 // Cart 购物车
 type Cart struct {
@@ -37,19 +27,17 @@ func (Cart) TableName() string {
 
 // CartItem 购物车项目
 type CartItem struct {
-	ID                uint            `gorm:"primarykey" json:"id"`
-	CartID            uint            `gorm:"not null;index;uniqueIndex:uq_cart_items_identity" json:"cart_id"`
-	ProductID         uint            `gorm:"not null;index;uniqueIndex:uq_cart_items_identity" json:"product_id"`
-	VariantID         *uint           `gorm:"not null;index;uniqueIndex:uq_cart_items_identity" json:"variant_id"`
-	ConfigurationData datatypes.JSON  `gorm:"column:configuration;type:jsonb;not null;default:'{\"schema_version\":1,\"selections\":[]}'" json:"configuration"`
-	ConfigurationHash string          `gorm:"column:configuration_hash;type:char(64);not null;default:'49aaaf6402be0bdf1a77fbed39f489bd4b6f3e6364e8aca69b5c49db4899a9a1';uniqueIndex:uq_cart_items_identity" json:"configuration_hash"`
-	Quantity          int             `gorm:"not null" json:"quantity"`
-	PriceMinor        int64           `gorm:"column:price_minor;not null" json:"price_minor"`
-	Currency          string          `gorm:"size:3;not null;default:'USD'" json:"currency"`
-	Product           *Product        `gorm:"foreignKey:ProductID" json:"product,omitempty"`
-	Variant           *ProductVariant `gorm:"foreignKey:VariantID" json:"variant,omitempty"`
-	CreatedAt         time.Time       `json:"created_at"`
-	UpdatedAt         time.Time       `json:"updated_at"`
+	ID         uint            `gorm:"primarykey" json:"id"`
+	CartID     uint            `gorm:"not null;index;uniqueIndex:uq_cart_items_identity" json:"cart_id"`
+	ProductID  uint            `gorm:"not null;index;uniqueIndex:uq_cart_items_identity" json:"product_id"`
+	VariantID  *uint           `gorm:"not null;index;uniqueIndex:uq_cart_items_identity" json:"variant_id"`
+	Quantity   int             `gorm:"not null" json:"quantity"`
+	PriceMinor int64           `gorm:"column:price_minor;not null" json:"price_minor"`
+	Currency   string          `gorm:"size:3;not null;default:'USD'" json:"currency"`
+	Product    *Product        `gorm:"foreignKey:ProductID" json:"product,omitempty"`
+	Variant    *ProductVariant `gorm:"foreignKey:VariantID" json:"variant,omitempty"`
+	CreatedAt  time.Time       `json:"created_at"`
+	UpdatedAt  time.Time       `json:"updated_at"`
 }
 
 // TableName 指定表名

@@ -1067,11 +1067,20 @@ const handleClose = () => {
 useVisibleOverlayBackRegistration('quickbuy-modal', () => true, handleClose)
 
 const addSelectedProductsToCart = () => {
-  for (const item of selectedProducts.value) {
+  const items = selectedProducts.value
+  const hasMissingSKU = items.some(item => (
+    !Number.isSafeInteger(Number(item.variantId)) || Number(item.variantId) <= 0
+  ))
+  if (!items.length || hasMissingSKU) {
+    quickBuyError.value = t('quickBuy.selectionMissingSku', 'A selected product has no SKU. Please select it again.')
+    return false
+  }
+
+  for (const item of items) {
     addToCart({
       id: item.productId,
       product_id: item.productId,
-      variant_id: item.variantId,
+      variant_id: Number(item.variantId),
       title: item.title,
       name: item.title,
       slug: item.slug,
@@ -1083,10 +1092,11 @@ const addSelectedProductsToCart = () => {
       weight_grams: item.weightGrams,
     }, item.quantity)
   }
+  return true
 }
 
 const addSelectedProductsAndOpenCart = () => {
-  addSelectedProductsToCart()
+  if (!addSelectedProductsToCart()) return
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('open-cart-drawer'))
   }
@@ -1094,7 +1104,7 @@ const addSelectedProductsAndOpenCart = () => {
 }
 
 const addSelectedProductsAndOpenCheckout = () => {
-  addSelectedProductsToCart()
+  if (!addSelectedProductsToCart()) return
   emit('close')
   openCheckout()
 }

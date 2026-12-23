@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "我们编过的轮组",
+    "description": "看看我们实际编制过的不同轮组作品。"
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5 年质保",
       "description": "符合条件的轮组和轮圈，自购买日起享 5 年质保。"
     },
     "crashReplacement": {
-      "title": "3 年撞车替换",
+      "title": "撞车替换优惠",
       "description": "符合条件的原购买者可在购入后 3 年内申请九折替换。"
     },
     "claimResponse": {

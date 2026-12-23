@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Von uns gebaute Laufradsätze",
+    "description": "Eine Auswahl an Laufradsätzen, die unser Team aufgebaut hat."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5 Jahre Garantie",
       "description": "Für berechtigte Laufräder und Felgen gilt die Garantie fünf Jahre ab Kauf."
     },
     "crashReplacement": {
-      "title": "3 Jahre Sturzersatz",
+      "title": "Rabatt auf den Ersatz nach einem Sturz",
       "description": "Berechtigte Erstkäufer erhalten in den ersten drei Jahren nach Kauf 10 % Rabatt auf Ersatz nach einem Sturz."
     },
     "claimResponse": {

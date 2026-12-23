@@ -14,11 +14,12 @@
         </div>
       </div>
 
-      <div class="mt-4 flex gap-3 overflow-hidden">
+      <div class="mt-4 flex gap-3.5 overflow-hidden xl:grid xl:grid-cols-6 xl:overflow-visible">
         <article
-          v-for="index in 3"
+          v-for="index in 6"
           :key="index"
-          class="aspect-square w-[min(82vw,20rem)] shrink-0 animate-pulse rounded-lg border tz-border-subtle tz-surface-subtle sm:w-[min(29vw,19.5rem)]"
+          class="min-h-[21rem] w-[min(82vw,20rem)] shrink-0 animate-pulse rounded-lg border tz-border-subtle tz-surface-subtle sm:min-h-[20rem] md:w-[calc((100%_-_2.625rem)/4)] xl:w-full"
+          :class="index > 4 ? 'hidden xl:block' : ''"
         ></article>
       </div>
 

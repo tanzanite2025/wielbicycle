@@ -29,7 +29,7 @@ import {
   getProductThumbnail,
   type ProductThumbnail,
   type ProductThumbnailProduct,
-} from '@/lib/productMedia'
+} from '@/lib/productMediaPresentation'
 
 interface ProductThumbnailProps {
   product: ProductThumbnailProduct

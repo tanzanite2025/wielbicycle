@@ -13,20 +13,12 @@ import (
 func verifyProductCatalogMediaPlacementOwnersAssetBindingsAndLegacyURLAtomicRollback(t *testing.T, manager *Manager, stage *sql.DB, snapshot productCatalogModuleSnapshot, packageData []byte) {
 	t.Helper()
 	ctx, cfg := context.Background(), manager.Configuration
-	var mediaID, productID, assetID, otherProductID, otherVariantID, templateDefinitionID int64
+	var mediaID, productID, assetID, otherProductID, otherVariantID int64
 	require.NoError(t, stage.QueryRowContext(context.Background(), `SELECT id,product_id,media_asset_id FROM product_media WHERE url='/uploads/products/product-original.png'`).Scan(&mediaID, &productID, &assetID))
 	require.NoError(t, stage.QueryRowContext(context.Background(), `SELECT id FROM products WHERE slug='target-only-product'`).Scan(&otherProductID))
 	require.NoError(t, stage.QueryRowContext(context.Background(), `SELECT id FROM product_variants WHERE sku='target-only-translated-sku'`).Scan(&otherVariantID))
-	templateDefinitionID = 910011
-	_, err := stage.ExecContext(context.Background(), `INSERT INTO product_specification_templates(id,name,slug) VALUES(910010,'Synthetic media placement template','synthetic-media-placement-template'); INSERT INTO product_spec_definitions(id,product_specification_template_id,name,slug) VALUES(910011,910010,'Synthetic media placement definition','synthetic-media-placement-definition')`)
-	require.NoError(t, err)
-	defer func() {
-		_, err := stage.ExecContext(context.Background(), `DELETE FROM product_spec_definitions WHERE id=910011; DELETE FROM product_specification_templates WHERE id=910010`)
-		require.NoError(t, err)
-	}()
 	snapshot = copyProductCatalogSnapshotWithMatchingRowJSONFieldsChanged(t, snapshot, "", "", "")
 	for _, table := range []struct{ name, predicate string }{
-		{"product_specification_templates", "id=910010"}, {"product_spec_definitions", "id=910011"},
 		{"products", fmt.Sprintf("id=%d", otherProductID)}, {"product_variants", fmt.Sprintf("id=%d", otherVariantID)},
 	} {
 		tx, err := stage.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
@@ -45,7 +37,6 @@ func verifyProductCatalogMediaPlacementOwnersAssetBindingsAndLegacyURLAtomicRoll
 		newPlacement                                bool
 	}{
 		{name: "sku_belongs_to_another_product", mutationJSON: fmt.Sprintf(`{"variant_id":%d}`, otherVariantID), expectedError: "belonging to another product"},
-		{name: "option_belongs_to_another_product", setupSQL: fmt.Sprintf(`INSERT INTO product_variant_option_values(id,product_id,spec_definition_id,value_key,label) VALUES(910002,%d,%d,'synthetic-placement-option','Synthetic placement option')`, otherProductID, templateDefinitionID), mutationJSON: `{"variant_option_value_id":910002}`, expectedError: "belonging to another product"},
 		{name: "existing_media_cannot_move_product", mutationJSON: fmt.Sprintf(`{"product_id":%d,"variant_id":%d}`, otherProductID, otherVariantID), expectedError: "cannot move to another product"},
 		{name: "asset_id_and_original_url_disagree", setupSQL: `INSERT INTO media_assets(id,filename,url,storage_key) VALUES(910001,'other.png','/uploads/products/other.png','products/other.png')`, mutationJSON: `{"media_asset_id":910001}`, expectedError: "asset ID and URL identify different files"},
 		{name: "static_url_cannot_claim_registered_asset", mutationJSON: `{"url":"/company/products/bundled-product-photo.png"}`, expectedError: "asset ID and URL identify different files"},
@@ -74,9 +65,9 @@ func verifyProductCatalogMediaPlacementOwnersAssetBindingsAndLegacyURLAtomicRoll
 	} {
 		t.Run("product_media_placement_"+scenario.name, func(t *testing.T) {
 			t.Cleanup(func() {
-				_, err := stage.ExecContext(context.Background(), `DELETE FROM product_media WHERE id=910003; DELETE FROM product_variant_option_values WHERE id=910002; DELETE FROM media_assets WHERE id=910001`)
+				_, err := stage.ExecContext(context.Background(), `DELETE FROM product_media WHERE id=910003; DELETE FROM media_assets WHERE id=910001`)
 				require.NoError(t, err)
-				_, err = stage.ExecContext(context.Background(), `UPDATE product_media SET url=r.url,media_asset_id=r.media_asset_id,variant_id=r.variant_id,variant_option_value_id=r.variant_option_value_id,product_id=r.product_id,media_type=r.media_type,thumbnail_url=r.thumbnail_url,poster_url=r.poster_url,image_variants=r.image_variants FROM jsonb_populate_record(NULL::product_media,$1::jsonb) r WHERE product_media.id=r.id`, originalMedia)
+				_, err = stage.ExecContext(context.Background(), `UPDATE product_media SET url=r.url,media_asset_id=r.media_asset_id,variant_id=r.variant_id,product_id=r.product_id,media_type=r.media_type,thumbnail_url=r.thumbnail_url,poster_url=r.poster_url,image_variants=r.image_variants FROM jsonb_populate_record(NULL::product_media,$1::jsonb) r WHERE product_media.id=r.id`, originalMedia)
 				require.NoError(t, err)
 			})
 			if scenario.setupSQL != "" {
@@ -106,7 +97,7 @@ func verifyProductCatalogMediaPlacementOwnersAssetBindingsAndLegacyURLAtomicRoll
 			changed.Tables["product_media"] = mediaTable
 			// Include synthetic referenced rows so a separate FK absence cannot mask
 			// the ownership/identity rule being exercised.
-			for _, table := range []struct{ name, predicate string }{{"media_assets", "id=910001"}, {"product_variant_option_values", "id=910002"}} {
+			for _, table := range []struct{ name, predicate string }{{"media_assets", "id=910001"}} {
 				tx, err := stage.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 				require.NoError(t, err)
 				rows, err := readProductCatalogRows(ctx, tx, table.name, table.predicate)

@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Zijdelingse en radiale slag",
     "dishOffset": "Afwijking van de velgcentrering",
     "specialRequest": "Neem vóór het bestellen contact met ons op voor een persoonlijke aanpassing van spanning of configuratie.",
-    "contact": "Contact"
+    "contact": "Contact",
+    "tension": {
+      "title": "Vaste spaakspanningsnorm voor merk-wielsets",
+      "intro": "Complete wielsets van ons merk gebruiken vaste spanningsdoelen per model. Ze worden niet aangepast aan het gewicht van de fietser. De werkelijke doelwaarde wordt begrensd door de laagste toepasselijke limiet van velg, naaf en spaken.",
+      "unit": "Eenheid: kgf",
+      "headers": {
+        "item": "Normonderdeel",
+        "target": "Doelwaarde",
+        "check": "Controle"
+      },
+      "rows": [
+        {
+          "item": "Spanningdoel per zijde",
+          "target": "Vast per model",
+          "check": "Gebruik de bouwkaart van het model. Niet aanpassen aan het gewicht van de fietser."
+        },
+        {
+          "item": "Spanningsverhouding tussen de zijden",
+          "target": "Volgens naafgeometrie",
+          "check": "Volg de modelspecificatie en controleer de centrering van de velg."
+        },
+        {
+          "item": "Maximaal verschil aan dezelfde zijde",
+          "target": "≤ 10 kgf",
+          "check": "Vergelijk alle spaken aan dezelfde zijde na spanningsontlasting."
+        },
+        {
+          "item": "Limiet van velg en spaken",
+          "target": "Componentlimiet",
+          "check": "Volg de laagste toegestane limiet van velg en spaken."
+        }
+      ],
+      "noteLabel": "Opmerking:",
+      "note": "Dit is de uniforme norm voor complete wielsets van het merk. Speciale verzoeken voor spanning of configuratie moeten vóór bestelling met de klantenservice worden bevestigd. Maatwerk gebruikt de aparte referentie voor gewicht en gebruik op de servicepagina."
+    },
+    "customBuildLink": "Bekijk wielbouw en maatwerk"
   },
   "homePreview": {
     "viewGuide": "Bekijk de volledige wielbouwgids",

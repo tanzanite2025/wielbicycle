@@ -72,6 +72,22 @@
             </div>
           </AdminFormSection>
 
+          <ProductMediaSection
+            v-if="activeStepId === 'product-details'"
+            id="carbon-rim-media-section"
+            tabindex="-1"
+            :media-items="form.media"
+            :variants="form.variants"
+            :uploading="uploadingMedia"
+            :error="errors.media"
+            @upload="(...args) => emit('upload-media', ...args)"
+            @add-url="emit('add-media-url', $event)"
+            @clear-error="emit('clear-error', 'media')"
+            @set-primary="emit('set-primary-media', $event)"
+            @move="(...args) => emit('move-media', ...args)"
+            @remove="emit('remove-media', $event)"
+          />
+
           <CarbonRimDedicatedProductSpecificationFields
             v-if="activeStepId === 'rim-specification' && form.carbon_rim_specification"
             tabindex="-1"
@@ -126,22 +142,6 @@
             <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
 
-          <ProductMediaSection
-            v-if="activeStepId === 'media'"
-            id="carbon-rim-media-section"
-            tabindex="-1"
-            :media-items="form.media"
-            :variants="form.variants"
-            :uploading="uploadingMedia"
-            :error="errors.media"
-            @upload="(...args) => emit('upload-media', ...args)"
-            @add-url="emit('add-media-url', $event)"
-            @clear-error="emit('clear-error', 'media')"
-            @set-primary="emit('set-primary-media', $event)"
-            @move="(...args) => emit('move-media', ...args)"
-            @remove="emit('remove-media', $event)"
-          />
-
           <ProductPublishingSection
             :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
@@ -192,6 +192,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
+import { createProductEditorWorkflowStepDefinitions } from '@/modules/product/productEditorWorkflowStepDefinitions'
 import type { ProductFormRecord, ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
 
 interface CarbonRimEditorBrandRecord {
@@ -224,19 +225,14 @@ interface CarbonRimEditorLanguageOption {
   label: string
 }
 
-const carbonRimEditorSteps = [
-  {
-    id: 'product-details',
-    label: '商品资料',
-    errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'],
-    matchesError: (currentErrors: Readonly<Record<string, string>>) => Boolean(currentErrors.carbon_rim_specification && /型号|model/i.test(currentErrors.carbon_rim_specification)),
-  },
-  { id: 'rim-specification', label: '车圈规格', errorKeys: ['carbon_rim_specification'] },
-  { id: 'customs-information', label: '清关资料', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'sales-variants', label: '销售 SKU', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布与核对', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
-]
+const carbonRimEditorSteps = createProductEditorWorkflowStepDefinitions({
+  productDetailsMatchesError: currentErrors => Boolean(
+    currentErrors.carbon_rim_specification && /型号|model/i.test(currentErrors.carbon_rim_specification),
+  ),
+  productSpecificSteps: [
+    { id: 'rim-specification', label: '车圈规格', errorKeys: ['carbon_rim_specification'] },
+  ],
+})
 
 const props = withDefaults(defineProps<{
   open?: boolean

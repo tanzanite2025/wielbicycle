@@ -679,7 +679,7 @@ const previewCandidates = async () => {
 }
 
 const previewProductImage = (product: QuickBuyPreviewProduct) => {
-  const media = product.media || []
+  const media = (product.media || []).filter((item) => !item.variant_id)
   const primary = media.find((item) => item.is_primary && item.media_type !== 'video') || media.find((item) => item.media_type !== 'video') || media[0]
   return primary?.thumbnail_url || primary?.url || ''
 }

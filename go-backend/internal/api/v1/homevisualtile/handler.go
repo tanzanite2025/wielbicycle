@@ -1,6 +1,7 @@
 package homevisualtile
 
 import (
+	"errors"
 	"net/http"
 
 	"commerce-platform/internal/api/v1/publicmedia"
@@ -31,6 +32,10 @@ func (h *Handler) Get(c *gin.Context) {
 	locale := c.DefaultQuery("locale", "en")
 	result, err := h.HomeVisualTileService.GetPublishedResult(tileSetKey, locale)
 	if err != nil {
+		if errors.Is(err, service.ErrHomeVisualTileCollectionUnsupported) {
+			c.JSON(http.StatusNotFound, gin.H{"error": "visual showcase not found"})
+			return
+		}
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "visual showcase unavailable"})
 		return
 	}

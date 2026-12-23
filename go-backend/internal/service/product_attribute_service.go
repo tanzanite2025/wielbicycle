@@ -16,6 +16,11 @@ import (
 )
 
 var productSpecificationTemplateSlugPattern = regexp.MustCompile(`^[a-z0-9]+(?:[_-][a-z0-9]+)*$`)
+var productSpecificationTemplateColorHexPattern = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
+
+func isValidProductSpecificationTemplateColorHex(value string) bool {
+	return productSpecificationTemplateColorHexPattern.MatchString(value)
+}
 
 type ProductSpecificationTemplateInput struct {
 	Name            string
@@ -535,7 +540,7 @@ func normalizeSpecOptionItems(input []ProductSpecOptionItemInput, legacyKeys []s
 			label = key
 		}
 		colorHex := strings.TrimSpace(item.ColorHex)
-		if colorHex != "" && !isValidColorHex(colorHex) {
+		if colorHex != "" && !isValidProductSpecificationTemplateColorHex(colorHex) {
 			return nil, fmt.Errorf("%w: invalid color_hex for option %q", ErrProductSpecInvalid, key)
 		}
 		priceCurrency := currency.NormalizeCode(item.DefaultPriceCurrency)

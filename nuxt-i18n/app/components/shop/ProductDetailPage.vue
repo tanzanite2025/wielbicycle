@@ -81,13 +81,10 @@
           :locale="locale"
           :variant-choices="variantChoices"
           :variant-option-groups="variantOptionGroups"
-          :custom-option-groups="customOptionGroups"
-          :currency="currentCurrency"
           :selected-variant-id="selectedVariantId"
           :selected-variant-weight="selectedVariantWeight"
           @select-option="({ slug, value }) => selectVariantOption(slug, value)"
           @update:selected-variant-id="selectedVariantId = $event"
-          @select-custom-option="({ slug, value }) => selectCustomOption(slug, value)"
         />
 
         <CarbonRimSelectedSalesVariantFacts
@@ -233,10 +230,6 @@ const {
   selectedCartTitle,
   variantOptionDefinitions,
   variantOptionGroups,
-  customOptionGroups,
-  customOptionsValid,
-  selectCustomOption,
-  selectedOptions,
   variantChoices,
   variantLabel,
   selectVariantOption,
@@ -306,8 +299,6 @@ const {
   currentCurrency,
   selectedAvailability,
   primaryMediaThumbnail,
-  selectedOptions,
-  customOptionsValid,
 })
 
 const {

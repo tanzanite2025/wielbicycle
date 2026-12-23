@@ -69,6 +69,22 @@
             </div>
           </AdminFormSection>
 
+          <ProductMediaSection
+            v-if="activeStepId === 'product-details'"
+            id="wheelset-media-section"
+            tabindex="-1"
+            :media-items="form.media"
+            :variants="form.variants"
+            :uploading="uploadingMedia"
+            :error="errors.media"
+            @upload="(...args) => emit('upload-media', ...args)"
+            @add-url="emit('add-media-url', $event)"
+            @clear-error="emit('clear-error', 'media')"
+            @set-primary="emit('set-primary-media', $event)"
+            @move="(...args) => emit('move-media', ...args)"
+            @remove="emit('remove-media', $event)"
+          />
+
           <ProductCustomsSection
             v-if="activeStepId === 'customs-information'"
             id="wheelset-customs-information"
@@ -121,22 +137,6 @@
             <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
 
-          <ProductMediaSection
-            v-if="activeStepId === 'media'"
-            id="wheelset-media-section"
-            tabindex="-1"
-            :media-items="form.media"
-            :variants="form.variants"
-            :uploading="uploadingMedia"
-            :error="errors.media"
-            @upload="(...args) => emit('upload-media', ...args)"
-            @add-url="emit('add-media-url', $event)"
-            @clear-error="emit('clear-error', 'media')"
-            @set-primary="emit('set-primary-media', $event)"
-            @move="(...args) => emit('move-media', ...args)"
-            @remove="emit('remove-media', $event)"
-          />
-
           <ProductPublishingSection
             :shipping-templates="shippingTemplates"
             v-if="activeStepId === 'publishing'"
@@ -177,6 +177,7 @@ import WheelsetDedicatedProductVariantEditor from '@/components/admin/product/Wh
 import WheelsetDedicatedProductSpecificationFields from '@/components/admin/product/WheelsetDedicatedProductSpecificationFields.vue'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
+import { createProductEditorWorkflowStepDefinitions } from '@/modules/product/productEditorWorkflowStepDefinitions'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -215,14 +216,11 @@ interface LanguageOption {
   label: string
 }
 
-const wheelsetEditorSteps = [
-  { id: 'product-details', label: '商品资料', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'] },
-  { id: 'customs-information', label: '清关与编号', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'product-specification', label: '前后轮规格', errorKeys: ['wheelset_specification'] },
-  { id: 'sales-variants', label: '销售选项', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
-]
+const wheelsetEditorSteps = createProductEditorWorkflowStepDefinitions({
+  productSpecificSteps: [
+    { id: 'product-specification', label: '前后轮规格', errorKeys: ['wheelset_specification'] },
+  ],
+})
 
 const props = withDefaults(defineProps<{
   open?: boolean

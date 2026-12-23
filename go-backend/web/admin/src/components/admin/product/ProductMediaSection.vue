@@ -1,5 +1,5 @@
 <template>
-  <AdminFormSection title="商品媒体" description="商品图片请上传或从本站媒体库选择；详情内容中的图片或视频请放在详细描述里。">
+  <AdminFormSection title="商品图片与 SKU 图片" description="商品主图用于商品列表和封面；SKU 图片只用于对应 SKU，SKU 主图与商品主图分别保存。详情内容中的图片或视频请放在详细描述里。">
     <div class="space-y-4">
       <div class="grid gap-3 md:grid-cols-2">
         <button
@@ -10,7 +10,7 @@
         >
           <ImageIcon class="size-5 text-muted-foreground" />
           <span class="text-sm font-medium">上传商品图片</span>
-          <span class="text-[14px] text-muted-foreground">主图或图库图片，按排序展示在商品页媒体区</span>
+          <span class="text-[14px] text-muted-foreground">默认加入商品公共媒体，可在下方关联到已保存的 SKU</span>
           <UploadSpecHint code="product_image" />
         </button>
 
@@ -95,30 +95,15 @@
                 v-if="mediaItem.is_primary"
                 class="absolute right-2 top-2 rounded-full bg-amber-500 px-2 py-0.5 text-[14px] font-bold text-white shadow-sm"
               >
-                主图
+                {{ `${getProductMediaScopeLabel(mediaItem)}主图` }}
               </span>
             </div>
 
             <div class="min-w-0 space-y-3">
               <div class="grid gap-3 sm:grid-cols-2">
-                <AdminFormField :label="mediaItem.media_type === 'video' ? '媒体类型' : '图片位置'">
-                  <Select v-if="mediaItem.media_type === 'image'" v-model="mediaItem.role">
-                    <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem
-                        v-for="option in getProductMediaRoleOptions(mediaItem.media_type)"
-                        :key="option.value"
-                        :value="option.value"
-                      >
-                        {{ option.label }}
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <div
-                    v-else
-                    class="flex h-9 items-center rounded-md border bg-muted/30 px-3 text-sm font-medium text-muted-foreground"
-                  >
-                    商品视频
+                <AdminFormField label="媒体用途">
+                  <div class="flex h-9 items-center rounded-md border bg-muted/30 px-3 text-sm font-medium text-muted-foreground">
+                    {{ getProductMediaPurposeLabel(mediaItem) }}
                   </div>
                 </AdminFormField>
                 <AdminFormField label="排序">
@@ -137,7 +122,7 @@
                   </SelectContent>
                 </Select>
                 <p class="mt-1 text-[14px] leading-4 text-muted-foreground">
-                  可把同一组图片绑定到某个 SKU；其他图片保持为商品公共媒体。
+                  商品主图用于商品级展示；SKU 主图只在对应 SKU 被选中时使用，两者互不覆盖。
                 </p>
               </AdminFormField>
 
@@ -171,7 +156,7 @@
                     @click="emit('set-primary', index)"
                   >
                     <Star class="size-3.5" />
-                    设为主图
+                    {{ `设为${getProductMediaScopeLabel(mediaItem)}主图` }}
                   </Button>
                   <Button type="button" variant="outline" size="sm" :disabled="index === 0" @click="emit('move', index, -1)">
                     上移
@@ -197,7 +182,7 @@
       </div>
 
       <div v-else class="rounded-xl border bg-muted/20 px-4 py-6 text-center text-sm text-muted-foreground">
-        暂未添加商品媒体。新商品上线前建议至少上传一张商品主图。
+        暂未添加图片。商品主图用于商品列表和精选展示，SKU 主图用于对应 SKU。
       </div>
     </div>
     <MediaAssetPickerDialog
@@ -222,11 +207,13 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { uploadSpecAccept } from '@/lib/uploadSpecs'
 import {
-  getProductMediaRoleOptions,
-  getProductMediaTypeLabel,
   createProductMediaItem,
+  ensureSinglePrimaryImagePerProductMediaScope,
+  getProductMediaScopeKey,
+  getProductMediaScopeLabel,
   normalizeProductMediaOrder,
-} from '@/lib/productMedia'
+} from '@/lib/productMediaForm'
+import { getProductMediaTypeLabel } from '@/lib/productMediaPresentation'
 import type { ProductMediaForm, ProductMediaType, ProductVariantForm } from '@/modules/product/productEditorTypes'
 
 const props = withDefaults(defineProps<{
@@ -258,7 +245,11 @@ const applyOwnedProductImageSelection = (selection: { url: string; asset: MediaA
     const target = props.mediaItems[posterTargetIndex]
     if (target?.media_type === 'video') target.poster_url = selection.url
   } else {
-    const hasPrimaryImage = props.mediaItems.some(item => item.media_type === 'image' && item.is_primary)
+    const hasPrimaryImage = props.mediaItems.some(item => (
+      item.media_type === 'image'
+      && getProductMediaScopeKey(item) === 'product'
+      && item.is_primary
+    ))
     props.mediaItems.push(createProductMediaItem({
       media_asset_id: selection.asset.id,
       media_type: 'image',
@@ -284,12 +275,19 @@ const emit = defineEmits<{
 
 const persistedVariants = computed(() => props.variants.filter((item) => Number(item?.id || 0) > 0))
 const mediaScopeValue = (item: ProductMediaForm): string => {
-  if (item?.variant_id) return `variant:${item.variant_id}`
-  return '__product__'
+  const scopeKey = getProductMediaScopeKey(item)
+  return scopeKey === 'product' ? '__product__' : scopeKey
 }
 const setMediaScope = (item: ProductMediaForm, value: unknown): void => {
   const raw = String(value || '')
   item.variant_id = raw.startsWith('variant:') ? Number(raw.slice(8)) : null
+  ensureSinglePrimaryImagePerProductMediaScope(props.mediaItems)
+}
+
+const getProductMediaPurposeLabel = (item: ProductMediaForm): string => {
+  const scopeLabel = getProductMediaScopeLabel(item)
+  if (item.media_type === 'video') return `${scopeLabel}视频`
+  return item.is_primary ? `${scopeLabel}主图` : `${scopeLabel}图库图片`
 }
 
 const chooseUpload = (type: ProductMediaType): void => {

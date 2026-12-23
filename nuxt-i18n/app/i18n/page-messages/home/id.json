@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Wheelset yang telah kami rakit",
+    "description": "Pilihan wheelset yang dirakit oleh tim kami."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "Garansi 5 tahun",
       "description": "Roda dan pelek yang memenuhi syarat mendapat garansi lima tahun sejak tanggal pembelian."
     },
     "crashReplacement": {
-      "title": "3 tahun penggantian akibat kecelakaan",
+      "title": "Diskon penggantian akibat kecelakaan",
       "description": "Pembeli pertama yang memenuhi syarat mendapat diskon 10% untuk penggantian akibat kecelakaan dalam tiga tahun sejak pembelian."
     },
     "claimResponse": {

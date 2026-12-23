@@ -15,16 +15,17 @@
       "description": "Speichenspannungsziele, Reichweiten und Aufbauprüfungen."
     },
     "assembly": {
-      "label": "Laufradbau und Qualitätskontrollen",
+      "label": "Aufbau und Prüfung fertiger Laufräder",
       "authorByline": "Von {author}",
-      "description": "Sehen Sie den einheitlichen Rennstandard für fertige Marken-Laufräder sowie den Aufbau und die Endkontrolle von Spannung, Rundlauf und Zentrierung.",
-      "searchTitle": "Auslieferungsstandard für Marken-Laufräder und Qualitätsprüfung",
+      "description": "Erfahren Sie mehr über den einheitlichen Aufbau fertiger Marken-Laufräder, feste Spannungsziele und die Kontrollen von Rundlauf, Zentrierung und Versand.",
+      "searchTitle": "Standard für Aufbau und Prüfung fertiger Laufräder",
       "searchImageAlt": "Überprüfung der Speichenspannung beim Laufradbau und Zentrieren",
       "breadcrumbHome": "Startseite",
       "structuredDataAssemblyName": "Montageanleitung für Radsätze",
       "structuredDataAssemblyDescription": "Umfasst die Komponentenvorbereitung, Speichenschnürung und Nippelinstallation, progressives Spannen, Zentrieren, Spannungsabbau und Endkontrolle von Rundlauf und Radschüssel.",
-      "structuredDataTensionName": "Speichenspannung bei individuellen Laufradaufbauten",
-      "structuredDataTensionDescription": "Spannung ist die Seele eines Rades. Wir passen die Spannung basierend auf anFahrergewicht,Nutzung, undFelgenmaterialum Steifigkeit, Haltbarkeit und Komfort in Einklang zu bringen."
+      "structuredDataTensionName": "Aufbau und Prüfung fertiger Marken-Laufräder",
+      "structuredDataTensionDescription": "Sehen Sie den festen Spannungsstandard und die Qualitätsprüfungen für fertige Marken-Laufräder.",
+      "searchDescription": "Ein fester Spannungsstandard und abschließende Qualitätskontrollen für fertige Marken-Laufräder. Individuelle Aufbauten verwenden eine separate Referenz nach Gewicht und Einsatzzweck."
     }
   }
 }

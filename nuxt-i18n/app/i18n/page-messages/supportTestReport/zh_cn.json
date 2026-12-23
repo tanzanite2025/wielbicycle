@@ -15,16 +15,17 @@
       "description": "辐条张力目标、范围与组装检查。"
     },
     "assembly": {
-      "label": "编轮与质检",
+      "label": "成品轮组编制与检验",
       "authorByline": "作者 {author}",
-      "description": "了解品牌系列成品轮组统一执行的竞赛级出货标准，以及编轮流程和张力平衡、跳动与车圈居中量的终检方法。",
-      "searchTitle": "品牌轮组出货标准、编轮流程与质检",
+      "description": "了解品牌系列成品轮组的统一编制标准、固定张力要求，以及跳动、居中和发货前检查流程。",
+      "searchTitle": "成品轮组编制与检验标准",
       "searchImageAlt": "编轮与校正过程中检查辐条张力",
       "breadcrumbHome": "首页",
       "structuredDataAssemblyName": "轮组组装说明",
       "structuredDataAssemblyDescription": "涵盖零件准备、辐条编装、辐条帽安装、逐步上张力、校正、去应力，以及终检时的侧向与径向跳动和轮圈居中量检查。",
-      "structuredDataTensionName": "订制组轮辐条张力参考",
-      "structuredDataTensionDescription": "张力是轮组的灵魂。我们会根据骑行者体重、使用场景和轮圈材料定制张力，在刚度、耐久性和舒适性之间取得平衡。"
+      "structuredDataTensionName": "成品轮组编制与检验",
+      "structuredDataTensionDescription": "查看品牌成品轮组统一执行的固定张力与质量检验标准。",
+      "searchDescription": "品牌系列成品轮组采用统一固定张力标准，并执行跳动、居中和发货前质量检查。来料订制组轮的个性化张力参考请查看订制服务页面。"
     }
   }
 }

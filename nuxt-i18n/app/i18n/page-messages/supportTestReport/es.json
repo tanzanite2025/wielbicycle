@@ -15,16 +15,17 @@
       "description": "Objetivos de tensión radial, rangos y controles de construcción."
     },
     "assembly": {
-      "label": "Construcción de ruedas y controles de calidad",
+      "label": "Montaje e inspección de ruedas completas",
       "authorByline": "Por {author}",
-      "description": "Consulta el estándar de competición unificado de las ruedas completas de nuestra marca y revisa el montaje y los controles finales de tensión, descentramiento y centrado.",
-      "searchTitle": "Estándar de entrega de ruedas de marca y controles de calidad",
+      "description": "Consulta el montaje estándar de las ruedas completas de nuestra marca, los objetivos fijos de tensión y los controles de descentramiento, centrado y entrega.",
+      "searchTitle": "Estándar de montaje e inspección de ruedas completas",
       "searchImageAlt": "Comprobación de la tensión de los radios durante el armado y centrado de la rueda",
       "breadcrumbHome": "Inicio",
       "structuredDataAssemblyName": "Instrucciones de montaje del juego de ruedas",
       "structuredDataAssemblyDescription": "Cubre la preparación de componentes, el entrelazado de radios y la instalación de niples, tensado progresivo, nivelado, alivio de tensión e inspección final del descentramiento y el plato de la rueda.",
-      "structuredDataTensionName": "Referencia de tensión de radios para montajes personalizados",
-      "structuredDataTensionDescription": "La tensión es el alma de una rueda. Personalizamos la tensión en función dePeso del ciclista,Uso, yMaterial de la llantapara equilibrar rigidez, durabilidad y comodidad."
+      "structuredDataTensionName": "Estándar de montaje de ruedas completas de la marca",
+      "structuredDataTensionDescription": "Consulta la tensión fija y las inspecciones aplicadas a las ruedas completas de nuestra marca.",
+      "searchDescription": "Un estándar fijo de tensión y controles finales de calidad para las ruedas completas de nuestra marca. Los montajes personalizados usan una referencia separada por peso y uso."
     }
   }
 }

@@ -65,12 +65,12 @@ func wishlistAvailabilityForProduct(item productdomain.Product) wishlistAvailabi
 
 func wishlistThumbnail(item productdomain.Product, resolver publicmedia.Resolver) string {
 	for _, media := range item.Media {
-		if media.MediaType == "image" && media.IsVisible && media.IsPrimary {
+		if media.VariantID == nil && media.MediaType == "image" && media.IsVisible && media.IsPrimary {
 			return publicmedia.URL(resolver, wishlistMediaURL(media))
 		}
 	}
 	for _, media := range item.Media {
-		if media.MediaType == "image" && media.IsVisible {
+		if media.VariantID == nil && media.MediaType == "image" && media.IsVisible {
 			return publicmedia.URL(resolver, wishlistMediaURL(media))
 		}
 	}

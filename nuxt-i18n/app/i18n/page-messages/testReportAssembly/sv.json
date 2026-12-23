@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Sidokast och radialkast",
     "dishOffset": "Avvikelse i fälgens centrering",
     "specialRequest": "Kontakta oss före beställning för en individuell justering av spänning eller utförande på ett märkeshjul.",
-    "contact": "Kontakta oss"
+    "contact": "Kontakta oss",
+    "tension": {
+      "title": "Fast ekerspänningsstandard för märkeshjul",
+      "intro": "Kompletta hjulset från vårt varumärke använder fasta spänningsmål per modell. De justeras inte tillfälligt efter cyklistens vikt. Det faktiska målet begränsas av den lägsta tillämpliga gränsen för fälg, nav och ekrar.",
+      "unit": "Enhet: kgf",
+      "headers": {
+        "item": "Standardpunkt",
+        "target": "Mål",
+        "check": "Kontrollkrav"
+      },
+      "rows": [
+        {
+          "item": "Målspänning för varje sida",
+          "target": "Fast per modell",
+          "check": "Följ modellens byggkort. Justera inte efter cyklistens vikt."
+        },
+        {
+          "item": "Spänningsförhållande mellan sidorna",
+          "target": "Efter navets geometri",
+          "check": "Följ modellspecifikationen och kontrollera fälgens centrering."
+        },
+        {
+          "item": "Maximal skillnad på samma sida",
+          "target": "≤ 10 kgf",
+          "check": "Jämför alla ekrar på samma sida efter spänningsavlastning."
+        },
+        {
+          "item": "Gräns för fälg och ekrar",
+          "target": "Komponentgräns",
+          "check": "Följ den lägre märkgränsen för fälg och ekrar."
+        }
+      ],
+      "noteLabel": "Obs:",
+      "note": "Detta är den gemensamma standarden för kompletta märkeshjul. Särskilda önskemål om spänning eller konfiguration måste bekräftas med kundservice före beställning. Specialbyggen använder den separata referensen för vikt och användning på servicesidan."
+    },
+    "customBuildLink": "Se hjulbygge och specialanpassning"
   },
   "homePreview": {
     "viewGuide": "Se hela hjulbyggarguiden",

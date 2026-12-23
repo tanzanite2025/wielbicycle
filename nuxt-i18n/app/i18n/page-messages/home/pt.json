@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Rodas que montamos",
+    "description": "Uma seleção de rodas montadas pela nossa equipa."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "Garantia de 5 anos",
       "description": "As rodas e os aros elegíveis têm cobertura de cinco anos a partir da compra."
     },
     "crashReplacement": {
-      "title": "3 anos de substituição por acidente",
+      "title": "Desconto na substituição após acidente",
       "description": "Nos três anos após a compra, o comprador original elegível tem 10% de desconto na substituição por acidente."
     },
     "claimResponse": {

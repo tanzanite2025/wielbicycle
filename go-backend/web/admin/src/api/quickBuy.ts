@@ -119,6 +119,7 @@ export interface QuickBuyPreviewProduct {
     thumbnail_url?: string
     is_primary?: boolean
     media_type?: string
+    variant_id?: number | null
   }>
   availability?: string
 }

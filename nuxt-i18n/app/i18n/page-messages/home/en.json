@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Wheelsets we have built",
+    "description": "A selection of wheelsets assembled by our team."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5-year warranty",
       "description": "Eligible wheels and rims are covered for five years from purchase."
     },
     "crashReplacement": {
-      "title": "3-year crash replacement",
+      "title": "Crash replacement discount",
       "description": "Eligible original buyers get 10% off a crash replacement within three years of purchase."
     },
     "claimResponse": {

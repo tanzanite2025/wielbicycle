@@ -5,20 +5,16 @@ import (
 	domainmoney "commerce-platform/internal/domain/money"
 	"commerce-platform/internal/domain/shipping"
 	"time"
-
-	"gorm.io/datatypes"
 )
 
 type ShippingQuoteItemInput struct {
 	ProductID                      uint           `json:"product_id"`
-	VariantID                      *uint          `json:"variant_id,omitempty"`
-	ProductSpecificationTemplateID *uint          `json:"product_specification_template_id,omitempty"`
+	VariantID                      *uint          `json:"variant_id"`
 	ShippingTemplateID             uint           `json:"-"`
 	Quantity                       int            `json:"quantity"`
 	UnitPriceMinor                 int64          `json:"unit_price_minor"`
 	WeightGrams                    int            `json:"weight_grams"`
 	PackagingWeightDeltaGrams      int            `json:"packaging_weight_delta_grams,omitempty"`
-	ConfigurationData              datatypes.JSON `json:"configuration,omitempty"`
 }
 
 type ShippingQuoteInput struct {
@@ -33,8 +29,7 @@ type ShippingQuoteInput struct {
 
 type ShippingQuoteItem struct {
 	ProductID                      uint   `json:"product_id"`
-	VariantID                      *uint  `json:"variant_id,omitempty"`
-	ProductSpecificationTemplateID *uint  `json:"product_specification_template_id,omitempty"`
+	VariantID                      *uint  `json:"variant_id"`
 	TemplateID                     uint   `json:"template_id"`
 	TemplateName                   string `json:"template_name"`
 	PackagingRuleID                *uint  `json:"packaging_rule_id,omitempty"`

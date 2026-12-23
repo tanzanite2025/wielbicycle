@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Lateral and radial runout",
     "dishOffset": "Rim centering offset",
     "specialRequest": "For an individual adjustment to a branded wheelset's tension or setup, contact us before ordering.",
-    "contact": "Contact us"
+    "contact": "Contact us",
+    "tension": {
+      "title": "Fixed spoke tension standard for branded wheelsets",
+      "intro": "Branded wheelsets use fixed model-level tension targets. They are not adjusted by rider weight. The actual target is capped by the lowest limit of the rim, hub, and spoke system.",
+      "unit": "Unit: kgf",
+      "headers": {
+        "item": "Standard item",
+        "target": "Target",
+        "check": "Inspection requirement"
+      },
+      "rows": [
+        {
+          "item": "Target tension for each side",
+          "target": "Fixed per model",
+          "check": "Use the model build card. Do not adjust for rider weight."
+        },
+        {
+          "item": "Tension relationship between sides",
+          "target": "Set by hub geometry",
+          "check": "Follow the model specification and confirm rim centering."
+        },
+        {
+          "item": "Maximum same-side difference",
+          "target": "≤ 10 kgf",
+          "check": "Compare every spoke on the same side after stress relief."
+        },
+        {
+          "item": "Rim and spoke limit",
+          "target": "Component limit",
+          "check": "Follow the lower rated limit of the rim and spokes."
+        }
+      ],
+      "noteLabel": "Note:",
+      "note": "This is the unified branded-wheelset standard. Special tension or configuration requests must be confirmed with customer service before ordering. Custom builds use the separate rider-weight and usage reference on the assembly service page."
+    },
+    "customBuildLink": "Explore wheelset assembly and custom builds"
   },
   "homePreview": {
     "viewGuide": "View the full wheel building guide",

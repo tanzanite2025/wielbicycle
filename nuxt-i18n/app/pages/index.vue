@@ -23,6 +23,17 @@
     />
 
     <HomeDeferredSection
+      min-height="26rem"
+      module-id="components/home/HomeWheelsetBuildsShowcase.vue"
+      :loader="loadHomeWheelsetBuildsShowcase"
+      :root-margin="sectionMountRootMargin"
+    >
+      <template #placeholder>
+        <VisualShowcaseCollectionSkeleton />
+      </template>
+    </HomeDeferredSection>
+
+    <HomeDeferredSection
       min-height="18rem"
       module-id="components/home/HomeInteractiveToolsCarousel.vue"
       :loader="loadHomeInteractiveToolsCarousel"
@@ -103,6 +114,7 @@ import { onMounted, type Component } from 'vue'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import HomeDeferredSection from '~/components/home/HomeDeferredSection.vue'
 import HomeWheelsetStandardsAndBrandPhotosSkeleton from '~/components/home/HomeWheelsetStandardsAndBrandPhotosSkeleton.vue'
+import VisualShowcaseCollectionSkeleton from '~/components/visual-showcase/VisualShowcaseCollectionSkeleton.vue'
 import HomeHero from '~/components/home/HomeHero.vue'
 import HomeWheelsetWarrantyAndCrashReplacementCards from '~/components/home/HomeWheelsetWarrantyAndCrashReplacementCards.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
@@ -113,6 +125,7 @@ type DeferredHomeSectionLoader = () => Promise<{ default: Component }>
 const sectionMountRootMargin = STOREFRONT_NEAR_FOLD_HYDRATION_OPTIONS.rootMargin
 const loadHomeRideCategoryStrip: DeferredHomeSectionLoader = () => import('~/components/home/HomeRideCategoryStrip.vue')
 const loadHomeMainProductCategories: DeferredHomeSectionLoader = () => import('~/components/home/HomeMainProductCategories.vue')
+const loadHomeWheelsetBuildsShowcase: DeferredHomeSectionLoader = () => import('~/components/home/HomeWheelsetBuildsShowcase.vue')
 const loadHomeInteractiveToolsCarousel: DeferredHomeSectionLoader = () => import('~/components/home/HomeInteractiveToolsCarousel.vue')
 const loadHomeStorePicksGuide: DeferredHomeSectionLoader = () => import('~/components/home/HomeStorePicksGuide.vue')
 const loadHomePurchasePath: DeferredHomeSectionLoader = () => import('~/components/home/HomePurchasePath.vue')

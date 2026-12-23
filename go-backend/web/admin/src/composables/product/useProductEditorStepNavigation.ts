@@ -1,15 +1,9 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import type { Ref } from 'vue'
-
-export interface ProductEditorWizardStep {
-  id: string
-  label: string
-  errorKeys?: readonly string[]
-  matchesError?: (errors: Readonly<Record<string, string>>) => boolean
-}
+import type { ProductEditorWorkflowStep } from '@/modules/product/productEditorWorkflowStepDefinitions'
 
 export interface ProductEditorStepNavigationOptions {
-  steps: readonly ProductEditorWizardStep[]
+  steps: readonly ProductEditorWorkflowStep[]
   open: Readonly<Ref<boolean>>
   errors: Readonly<Ref<Record<string, string>>>
   scrollContainer: Readonly<Ref<HTMLElement | null>>

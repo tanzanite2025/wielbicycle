@@ -25,14 +25,14 @@ import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 definePageMeta({
   primaryMegaNavCard: {
     "id": "wheel-building-quality-checks",
-    "description": "Branded wheelset dispatch standards, wheel building process, and final quality checks.",
+    "description": "Finished branded wheelset building standards, inspection process, and final quality checks.",
     "icon": "lucide:wrench",
     "size": "standard",
     "accent": "emerald"
   },
   layout: 'products',
   footerLabelKey: 'supportTestReport.tabs.assembly.label',
-  footerLabelFallback: 'Wheel Building & Quality Checks',
+  footerLabelFallback: 'Finished Wheelset Building & Inspection',
   publishedSeoLocales: ['en', 'zh_cn'],
   structuredDataPageIdFragment: 'webpage',
 })
@@ -43,11 +43,18 @@ const localePath = useLocalePath()
 const { siteTitle } = useSiteTitle()
 const { canonicalUrl } = useStorefrontSeoLinks()
 const { loadPageMessages, resolvedLocale } = usePageMessages('supportTestReport')
-await loadPageMessages(locale.value)
-watch(locale, nextLocale => { void loadPageMessages(nextLocale) })
+const { loadPageMessages: loadAssemblyPageMessages } = usePageMessages('testReportAssembly')
+await Promise.all([
+  loadPageMessages(locale.value),
+  loadAssemblyPageMessages(locale.value),
+])
+watch(locale, nextLocale => {
+  void loadPageMessages(nextLocale)
+  void loadAssemblyPageMessages(nextLocale)
+})
 
 const contentLanguage = computed(() => getStorefrontLocaleLanguageTag(resolvedLocale.value, 'en-US'))
-const wheelBuildingArticleAuthorName = 'wangguangen'
+const wheelBuildingArticleAuthorName = 'WIEL'
 const wheelBuildingArticlePublicationDate = '2026-12-06'
 const formattedWheelBuildingArticlePublicationDate = computed(() => new Intl.DateTimeFormat(contentLanguage.value, {
   dateStyle: 'long',
@@ -60,14 +67,16 @@ useHead(() => {
   const isPublishedLanguage = Array.isArray(publishedSeoLocales) && publishedSeoLocales.includes(locale.value)
   const headline = t('supportTestReport.tabs.assembly.label')
   const searchTitle = t('supportTestReport.tabs.assembly.searchTitle')
-  const description = t('supportTestReport.tabs.assembly.description')
+  const description = t('supportTestReport.tabs.assembly.searchDescription')
   const imageCaption = t('supportTestReport.tabs.assembly.searchImageAlt')
-  const imageUrl = new URL('/testreport/wheelsetassembly/4/wheelsbuilding-and-check-spoke-tension.webp', pageUrl).href
+  const imageUrl = new URL('/testreport/wheel-building-quality-checks/truing/wheelsbuilding-and-check-spoke-tension.webp', pageUrl).href
   const publisherName = siteTitle.value.trim()
   const title = publisherName ? `${searchTitle} | ${publisherName}` : searchTitle
   const pageId = `${pageUrl}#${route.meta.structuredDataPageIdFragment}`
   const articleId = `${pageUrl}#wheel-building-guide`
+  const brandStandardSectionId = `${pageUrl}#brand-wheelset-shipping-standard`
   const assemblySectionId = `${pageUrl}#wheelset-assembly-instructions`
+  const tensionSectionId = `${pageUrl}#spoke-tension`
   const breadcrumbId = `${pageUrl}#breadcrumbs`
   const imageId = `${pageUrl}#wheel-building-photo`
   const imageWidth = 1280
@@ -125,9 +134,21 @@ useHead(() => {
             author: { '@type': 'Person', name: wheelBuildingArticleAuthorName },
             datePublished: wheelBuildingArticlePublicationDate,
             image: { '@id': imageId },
-            hasPart: [{ '@id': assemblySectionId }],
+            hasPart: [
+              { '@id': assemblySectionId },
+              { '@id': brandStandardSectionId },
+              { '@id': tensionSectionId },
+            ],
             ...(publisherName ? { publisher: { '@type': 'Organization', name: publisherName } } : {}),
             isAccessibleForFree: true,
+          },
+          {
+            '@type': 'WebPageElement',
+            '@id': brandStandardSectionId,
+            url: brandStandardSectionId,
+            name: t('testReportAssembly.brandStandard.title'),
+            description: t('testReportAssembly.brandStandard.intro'),
+            inLanguage: contentLanguage.value,
           },
           {
             '@type': 'WebPageElement',
@@ -135,6 +156,14 @@ useHead(() => {
             url: assemblySectionId,
             name: t('supportTestReport.tabs.assembly.structuredDataAssemblyName'),
             description: t('supportTestReport.tabs.assembly.structuredDataAssemblyDescription'),
+            inLanguage: contentLanguage.value,
+          },
+          {
+            '@type': 'WebPageElement',
+            '@id': tensionSectionId,
+            url: tensionSectionId,
+            name: t('testReportAssembly.brandStandard.tension.title'),
+            description: t('testReportAssembly.brandStandard.tension.intro'),
             inLanguage: contentLanguage.value,
           },
           {

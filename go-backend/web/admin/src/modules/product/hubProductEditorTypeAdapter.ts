@@ -133,7 +133,7 @@ const createHubProductForm = (currency: string, locale: string): ProductFormReco
   media: [],
 })
 
-const validateHubProductSubmission = (payload: Record<string, any>, form: ProductFormRecord): Record<string, string> => {
+const validateHubProductSubmission = (payload: Record<string, any>): Record<string, string> => {
   const errors = validateProductDeclarationIdentifiers(payload)
   Object.assign(errors, validateHubDedicatedProductSubmission(payload))
   if (!payload.name) errors.name = '请输入商品名称'
@@ -148,8 +148,6 @@ const validateHubProductSubmission = (payload: Record<string, any>, form: Produc
   else if (new Set(payload.variants.map((variant: Record<string, any>) => variant.sku.toLowerCase())).size !== payload.variants.length) errors.variants = '变体 SKU 不能重复'
   else if (payload.variants.some((variant: Record<string, any>) => Number(variant.price) <= 0)) errors.variants = '每个变体价格必须大于 0'
   else if (payload.variants.some((variant: Record<string, any>) => Number(variant.stock) < 0)) errors.variants = '变体库存不能为负数'
-  if (form.media.some(media => !String(media.url || '').trim())) errors.media = '媒体条目必须填写 URL，空条目请删除'
-  else if (payload.media.filter((media: Record<string, any>) => media.media_type === 'image' && media.is_primary).length > 1) errors.media = '商品主图只能设置一张'
   return errors
 }
 

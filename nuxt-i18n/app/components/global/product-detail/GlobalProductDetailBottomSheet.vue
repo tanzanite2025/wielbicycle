@@ -347,6 +347,13 @@ import {
   isCarbonRimSalesVariantSkuNameCustom,
   selectCarbonRimSalesVariantForOption,
 } from '~/utils/productDetail/carbonRimSalesVariantOptionGroups'
+import {
+  findPrimaryProductMediaItem,
+  getProductLevelMediaItems,
+  getVariantLevelMediaItems,
+  getVisibleProductMediaItems,
+  isPrimaryProductMediaItem,
+} from '~/utils/productMediaScopesAndPrimaryImage'
 import type { GoProduct } from '~/types/productDetail'
 
 interface ProductMediaItem {
@@ -460,15 +467,12 @@ const resolveInitialGlobalProductDetailBottomSheetVariantId = (shopProduct: Shop
 }
 
 const resolveInitialGlobalProductDetailBottomSheetMediaId = (detail: GoProduct, variantId: number | null) => {
-  const media = Array.isArray(detail.media) ? detail.media : []
-  const visibleMedia = media.filter(item => item.url && item.is_visible !== false)
-  const selectedVariantMedia = detail.product_type === 'carbon_rim' && variantId
-    ? visibleMedia.filter(item => Number(item.variant_id || 0) === variantId)
-    : []
-  const primaryMedia = selectedVariantMedia.find(item => item.is_primary)
-    || selectedVariantMedia[0]
-    || visibleMedia.find(item => item.is_primary)
-    || visibleMedia[0]
+  const visibleMedia = getVisibleProductMediaItems(detail.media)
+  const selectedVariantMedia = getVariantLevelMediaItems(visibleMedia, variantId)
+  const productMedia = getProductLevelMediaItems(visibleMedia)
+  const primaryMedia = selectedVariantMedia.length
+    ? findPrimaryProductMediaItem(selectedVariantMedia)
+    : findPrimaryProductMediaItem(productMedia)
   return primaryMedia?.id !== undefined ? String(primaryMedia.id) : ''
 }
 
@@ -499,14 +503,11 @@ const selectedVariantWeight = computed(() => {
 })
 
 const productMediaItems = computed<ProductMediaItem[]>(() => {
-  const allMedia = Array.isArray(rawProduct.value?.media) ? rawProduct.value.media : []
-  let media = allMedia
+  const visibleMedia = getVisibleProductMediaItems(rawProduct.value?.media)
+  const variantMedia = getVariantLevelMediaItems(visibleMedia, selectedVariantId.value)
+  const productMedia = getProductLevelMediaItems(visibleMedia)
+  let media = variantMedia.length ? variantMedia : productMedia
   if (rawProduct.value?.product_type === 'carbon_rim') {
-    const visibleMedia = allMedia.filter(item => item.url && item.is_visible !== false)
-    const variantMedia = visibleMedia.filter(item => (
-      Number(item.variant_id || 0) === Number(selectedVariantId.value || 0)
-    ))
-    const productMedia = visibleMedia.filter(item => !item.variant_id)
     const variantMediaIds = new Set(variantMedia.map(item => String(item.id || '')).filter(Boolean))
     const variantMediaUrls = new Set(variantMedia.map(item => String(item.url || '').trim()).filter(Boolean))
     const additionalProductMedia = productMedia.filter(item => (
@@ -531,7 +532,7 @@ const productMediaItems = computed<ProductMediaItem[]>(() => {
         poster: item.poster_url ? String(item.poster_url) : undefined,
         alt: String(item.alt || item.title || product.value?.title || ''),
         index,
-        isPrimary: Boolean(item.is_primary),
+        isPrimary: isPrimaryProductMediaItem(item),
         ...(item.variant_id ? { variantId: Number(item.variant_id) } : {}),
       }
     })
@@ -651,16 +652,16 @@ const selectedProductDisplayPrice = computed(() => {
     return { amount: variantDisplayPrice.amount, currency: variantDisplayPrice.currency }
   }
   return {
-    amount: variant?.priceNumber || product.value?.displayPriceNumber || product.value?.priceNumber || 0,
-    currency: variant?.currency || product.value?.displayPriceCurrency || product.value?.currency || 'USD',
+    amount: variant?.priceNumber || 0,
+    currency: variant?.currency || 'USD',
   }
 })
 
 const selectedProductSourcePrice = computed(() => {
   const variant = selectedVariant.value
   return {
-    amount: variant?.priceNumber ?? product.value?.priceNumber ?? 0,
-    currency: variant?.currency || product.value?.currency || 'USD',
+    amount: variant?.priceNumber ?? 0,
+    currency: variant?.currency || 'USD',
   }
 })
 
@@ -677,7 +678,7 @@ const formattedSelectedProductPrice = computed(() => {
 })
 
 const canAddSelectedProductToCart = computed(() =>
-  Boolean(product.value && selectedProductDisplayPrice.value.amount > 0 && selectedAvailability.value === 'in_stock'),
+  Boolean(product.value && selectedVariant.value?.id && selectedProductDisplayPrice.value.amount > 0 && selectedAvailability.value === 'in_stock'),
 )
 
 const canBuySelectedProductNow = computed(() => canAddSelectedProductToCart.value)
@@ -698,14 +699,14 @@ const increaseGlobalProductDetailBottomSheetQuantity = () => {
 }
 
 const createGlobalProductDetailBottomSheetCartItem = () => {
-  if (!product.value) return null
   const variant = selectedVariant.value
+  if (!product.value || !variant?.id) return null
   const sourcePrice = selectedProductSourcePrice.value
   const cartTitle = rawProduct.value?.product_type === 'carbon_rim' && variant
     ? `${product.value.title} - ${globalProductDetailVariantLabel(variant)}`
     : product.value.title
   return toCartItem(product.value, {
-    variantId: variant?.id || null,
+    variantId: variant.id,
     priceMinor: majorToMinor(sourcePrice.amount, sourcePrice.currency),
     currency: sourcePrice.currency,
     title: cartTitle,
@@ -775,11 +776,13 @@ watch(
 
 watch(selectedVariantId, () => {
   purchaseFeedbackMessage.value = ''
-  if (rawProduct.value?.product_type !== 'carbon_rim') return
   const selectedVariantMedia = productMediaItems.value.find(media => (
+    media.variantId === selectedVariantId.value && media.isPrimary
+  )) || productMediaItems.value.find(media => (
     media.variantId === selectedVariantId.value
   ))
-  const productPrimaryMedia = productMediaItems.value.find(media => media.isPrimary)
+  const productPrimaryMedia = productMediaItems.value.find(media => !media.variantId && media.isPrimary)
+    || productMediaItems.value.find(media => !media.variantId)
     || productMediaItems.value[0]
   const nextMedia = selectedVariantMedia || productPrimaryMedia
   if (nextMedia) selectedMediaId.value = nextMedia.id

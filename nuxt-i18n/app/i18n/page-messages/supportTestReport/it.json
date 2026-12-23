@@ -15,16 +15,17 @@
       "description": "Obiettivi di tensione dei raggi, gittate e controlli di costruzione."
     },
     "assembly": {
-      "label": "Costruzione di ruote e controlli di qualità",
+      "label": "Assemblaggio e controllo delle ruote complete",
       "authorByline": "Di {author}",
-      "description": "Scopri lo standard di consegna unico di livello gara per le ruote del nostro marchio e i controlli finali di tensione, eccentricità e centratura.",
-      "searchTitle": "Standard di consegna delle ruote di marca e controlli qualità",
+      "description": "Scopri lo standard di assemblaggio delle ruote complete del nostro marchio, gli obiettivi fissi di tensione e i controlli di eccentricità, centratura e pre-spedizione.",
+      "searchTitle": "Standard di assemblaggio e controllo delle ruote complete",
       "searchImageAlt": "Controllo della tensione dei raggi durante la costruzione e la centratura della ruota",
       "breadcrumbHome": "Casa",
       "structuredDataAssemblyName": "Istruzioni di montaggio delle ruote",
       "structuredDataAssemblyDescription": "Copre la preparazione dei componenti, l'allacciatura dei raggi e l'installazione dei nippli, il tensionamento progressivo, la centratura, la distensione e l'ispezione finale del runout e della coppa della ruota.",
-      "structuredDataTensionName": "Guida alla tensione dei raggi per ruote personalizzate",
-      "structuredDataTensionDescription": "La tensione è l'anima di una ruota. Personalizziamo la tensione in base aPeso del ciclista,Utilizzo, eMateriale del cerchioper bilanciare rigidità, durata e comfort."
+      "structuredDataTensionName": "Assemblaggio e controllo delle ruote complete del marchio",
+      "structuredDataTensionDescription": "Consulta la tensione fissa e i controlli applicati alle ruote complete del nostro marchio.",
+      "searchDescription": "Uno standard fisso di tensione e controlli finali per le ruote complete del nostro marchio. I montaggi personalizzati usano un riferimento separato per peso e utilizzo."
     }
   }
 }

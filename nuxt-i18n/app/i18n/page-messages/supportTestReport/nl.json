@@ -15,16 +15,17 @@
       "description": "Spaakspanningsdoelen, afstanden en bouwcontroles."
     },
     "assembly": {
-      "label": "Wielbouw en kwaliteitscontroles",
+      "label": "Montage en inspectie van complete wielsets",
       "authorByline": "Door {author}",
-      "description": "Bekijk de uniforme wedstrijdnorm voor complete wielsets van ons merk en lees over de wielbouw en eindcontrole van spaakspanning, slag en centrering.",
-      "searchTitle": "Uitleveringsnorm voor merk wielsets en kwaliteitscontrole",
+      "description": "Bekijk de vaste montage- en spanningsnorm voor complete wielsets van ons merk en de controles van slag, centrering en verzending.",
+      "searchTitle": "Norm voor montage en inspectie van complete wielsets",
       "searchImageAlt": "Spaakspanning controleren tijdens het bouwen en richten van wielen",
       "breadcrumbHome": "Thuis",
       "structuredDataAssemblyName": "Montage-instructies wielset",
       "structuredDataAssemblyDescription": "Omvat de voorbereiding van componenten, het plaatsen van spaken en nippels, progressieve spanning, richten, spanningsverlichting en eindinspectie van de slingering en wielschotel.",
-      "structuredDataTensionName": "Spaakspanningsgids voor maatwerkwielen",
-      "structuredDataTensionDescription": "Spanning is de ziel van een wiel. We passen de spanning aan op basis vanGewicht rijder,Gebruik, EnVelg materiaalom stijfheid, duurzaamheid en comfort in evenwicht te brengen."
+      "structuredDataTensionName": "Montage en inspectie van merk-wielsets",
+      "structuredDataTensionDescription": "Bekijk de vaste spanningsnorm en kwaliteitscontroles voor complete wielsets van ons merk.",
+      "searchDescription": "Een vaste spanningsnorm en eindcontroles voor complete wielsets van ons merk. Maatwerk gebruikt een aparte referentie op basis van gewicht en gebruik."
     }
   }
 }

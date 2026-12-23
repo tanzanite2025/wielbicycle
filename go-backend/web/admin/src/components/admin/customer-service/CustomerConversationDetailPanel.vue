@@ -554,7 +554,7 @@ import { useAdminI18n } from '@/i18n'
 import { useBodyScrollLock } from 'reka-ui'
 import { useConversationAttachmentUploadWithinCurrentAuthorizedConversation } from '@/composables/customerService/useConversationAttachmentUploadWithinCurrentAuthorizedConversation'
 import { assetTitle } from '@/lib/mediaPresentation'
-import { getProductThumbnail } from '@/lib/productMedia'
+import { getProductThumbnail } from '@/lib/productMediaPresentation'
 import { toast } from 'vue-sonner'
 import {
   agentDisplayName,

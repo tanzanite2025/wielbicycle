@@ -20,7 +20,6 @@ import type {
   ProductAvailability,
   ProductVariant,
   ProductVariantOptionGroup,
-  ProductCustomOptionGroup,
 } from '~/types/productDetail'
 
 export function useProductDetailVariants(
@@ -97,139 +96,6 @@ export function useProductDetailVariants(
         return String(left.name || left.slug).localeCompare(String(right.name || right.slug))
       })
   })
-
-  const customOptionDefinitions = computed(() => {
-    const currentVariant = selectedVariant.value
-    const groupRules = new Map((currentVariant?.option_group_rules || []).map(rule => [Number(rule.spec_definition_id), rule]))
-    return (product.value?.product_specification_template?.spec_definitions || [])
-      .filter((definition) => definition.is_visible !== false && definitionRole(definition) === 'custom_option')
-      .filter((definition) => groupRules.get(Number(definition.id))?.is_applicable !== false)
-      .sort((left, right) => Number(left.sort_order || 0) - Number(right.sort_order || 0))
-  })
-
-  const selectedCustomOptions = ref<Record<string, string[]>>({})
-
-  const selectedOptionValueIDs = computed(() => {
-    const ids = new Set<number>()
-    const values = product.value?.variant_option_values || []
-    Object.entries(selectedCustomOptions.value).forEach(([slug, valueKeys]) => {
-      valueKeys.forEach(valueKey => {
-        const value = values.find(option => option.spec_slug === slug && option.value_key === valueKey)
-        if (value) ids.add(Number(value.id))
-      })
-    })
-    return ids
-  })
-
-  watch([product, selectedVariant], () => {
-    const next: Record<string, string[]> = {}
-    const valueRules = new Map((selectedVariant.value?.option_value_rules || []).map(rule => [Number(rule.product_variant_option_value_id), rule]))
-    customOptionDefinitions.value.forEach((definition) => {
-      const defaults = (product.value?.variant_option_values || [])
-        .filter(option => option.spec_slug === definition.slug && option.is_enabled !== false)
-        .filter(option => valueRules.get(Number(option.id))?.is_enabled !== false)
-        .filter(option => option.is_default)
-        .map(option => option.value_key)
-      if (defaults.length) next[definition.slug] = defaults
-    })
-    selectedCustomOptions.value = next
-  }, { immediate: true })
-
-  const customOptionGroups = computed(() => {
-    return customOptionDefinitions.value.map((definition) => {
-    const currentVariant = selectedVariant.value
-    const valueRules = new Map((currentVariant?.option_value_rules || []).map(rule => [Number(rule.product_variant_option_value_id), rule]))
-    const groupRule = (currentVariant?.option_group_rules || [])
-      .find(rule => Number(rule.spec_definition_id) === Number(definition.id))
-    const minSelections = groupRule?.min_selections_override ?? definition.min_selections ?? 0
-    const maxSelections = groupRule?.max_selections_override ?? definition.max_selections ?? null
-    const values = (product.value?.variant_option_values || [])
-      .filter(option => option.spec_slug === definition.slug && option.is_enabled !== false)
-      .map(option => {
-        const rule = valueRules.get(Number(option.id))
-        const conflicts = (product.value?.option_value_relations || []).find(relation => (
-          relation.relation_type === 'conflicts'
-          && Number(relation.source_option_value_id) === Number(option.id)
-          && selectedOptionValueIDs.value.has(Number(relation.target_option_value_id))
-        ) || (product.value?.option_value_relations || []).find(relation => (
-          relation.relation_type === 'conflicts'
-          && Number(relation.target_option_value_id) === Number(option.id)
-          && selectedOptionValueIDs.value.has(Number(relation.source_option_value_id))
-        )))
-        const selected = (selectedCustomOptions.value[definition.slug] || []).includes(option.value_key)
-        return {
-          value: option.value_key,
-          label: option.label,
-          colorHex: option.color_hex || '',
-          swatchUrl: option.swatch_url || '',
-          selected,
-          available: rule?.is_enabled !== false && (!conflicts || selected),
-          unavailableReason: rule?.unavailable_reason || (conflicts && !selected
-            ? (locale.value === 'zh_cn' ? '与当前选项冲突' : 'Conflicts with the current selection')
-            : ''),
-          priceDeltaMinor: rule?.price_delta_minor_override ?? option.price_delta_minor ?? 0,
-        }
-      })
-    const groupOptionIDs = new Set((product.value?.variant_option_values || [])
-      .filter(option => option.spec_slug === definition.slug)
-      .map(option => Number(option.id)))
-    const dependencyInvalid = (product.value?.option_value_relations || []).some(relation => (
-      relation.relation_type === 'requires'
-      && groupOptionIDs.has(Number(relation.source_option_value_id))
-      && selectedOptionValueIDs.value.has(Number(relation.source_option_value_id))
-      && !selectedOptionValueIDs.value.has(Number(relation.target_option_value_id))
-    ))
-    const missingDependency = (product.value?.option_value_relations || []).find(relation => (
-      relation.relation_type === 'requires'
-      && groupOptionIDs.has(Number(relation.source_option_value_id))
-      && selectedOptionValueIDs.value.has(Number(relation.source_option_value_id))
-      && !selectedOptionValueIDs.value.has(Number(relation.target_option_value_id))
-    ))
-    const requiredOption = missingDependency
-      ? (product.value?.variant_option_values || []).find(option => Number(option.id) === Number(missingDependency.target_option_value_id))
-      : undefined
-    return {
-      slug: definition.slug,
-      name: definition.name,
-      selectionMode: definition.selection_mode || 'single',
-      minSelections,
-      maxSelections,
-      presentation: definition.presentation || 'text',
-      options: values,
-      selectedCount: selectedCustomOptions.value[definition.slug]?.length || 0,
-      isValid: !dependencyInvalid && (selectedCustomOptions.value[definition.slug]?.length || 0) >= minSelections
-        && (maxSelections == null || (selectedCustomOptions.value[definition.slug]?.length || 0) <= maxSelections),
-      validationMessage: dependencyInvalid
-        ? (locale.value === 'zh_cn' ? `需要同时选择 ${requiredOption?.label || requiredOption?.value_key || ''}` : `Requires ${requiredOption?.label || requiredOption?.value_key || 'another option'}`)
-        : '',
-    }
-    })
-  })
-
-  const selectCustomOption = (slug: string, value: string) => {
-    const group = customOptionGroups.value.find(item => item.slug === slug)
-    if (!group) return
-    const current = selectedCustomOptions.value[slug] || []
-    if (group.selectionMode === 'multiple') {
-      selectedCustomOptions.value = { ...selectedCustomOptions.value, [slug]: current.includes(value) ? current.filter(item => item !== value) : [...current, value] }
-    } else {
-      selectedCustomOptions.value = { ...selectedCustomOptions.value, [slug]: [value] }
-    }
-  }
-
-  const selectedOptions = computed(() => Object.entries(selectedCustomOptions.value).map(([groupSlug, valueKeys]) => ({ group_slug: groupSlug, value_keys: valueKeys })))
-  const customOptionsValid = computed(() => customOptionGroups.value.every((group) => {
-    const count = selectedCustomOptions.value[group.slug]?.length || 0
-    return count >= group.minSelections && (group.maxSelections == null || count <= group.maxSelections)
-  }) && (() => {
-    return (product.value?.option_value_relations || []).every(relation => {
-      const sourceSelected = selectedOptionValueIDs.value.has(Number(relation.source_option_value_id))
-      const targetSelected = selectedOptionValueIDs.value.has(Number(relation.target_option_value_id))
-      if (relation.relation_type === 'requires') return !sourceSelected || targetSelected
-      if (relation.relation_type === 'conflicts') return !(sourceSelected && targetSelected)
-      return true
-    })
-  })())
 
   const specDefinitionsBySlug = computed(() => {
     const entries = (product.value?.product_specification_template?.spec_definitions || [])
@@ -418,12 +284,6 @@ export function useProductDetailVariants(
     return productName
   })
 
-  const selectedCustomOptionPriceDeltaMinor = computed(() => customOptionGroups.value.reduce((total, group) => (
-    total + group.options
-      .filter(option => option.selected)
-      .reduce((subtotal, option) => subtotal + Number(option.priceDeltaMinor || 0), 0)
-  ), 0))
-
   const currentCurrency = computed(() => {
     return normalizeProductCurrencyCode(
       selectedVariant.value?.currency || product.value?.currency,
@@ -431,42 +291,17 @@ export function useProductDetailVariants(
   })
 
   const effectivePriceMinor = computed(() => {
-    const basePrice = selectedVariant.value?.price_decimal
-      ?? product.value?.price_decimal
-      ?? 0
-    return majorToMinor(basePrice, currentCurrency.value) + selectedCustomOptionPriceDeltaMinor.value
+    return majorToMinor(selectedVariant.value?.price_decimal ?? 0, currentCurrency.value)
   })
 
   const effectivePrice = computed(() => minorToMajor(effectivePriceMinor.value, currentCurrency.value))
-
-  const customOptionPriceDeltaMajor = computed(() => minorToMajor(
-    selectedCustomOptionPriceDeltaMinor.value,
-    currentCurrency.value,
-  ))
 
   const currentDisplayPrice = computed(() => {
     const selectedVariantDisplayPrice =
       validProductDisplayPrice(selectedVariant.value?.display_price)
       || displayPriceSnapshotForCurrency(selectedVariant.value?.display_prices, displayCurrency.value)
     if (selectedVariantDisplayPrice) {
-      const snapshotCurrency = normalizeProductCurrencyCode(selectedVariantDisplayPrice.currency)
-      const baseCurrency = currentCurrency.value
-      const delta = snapshotCurrency === baseCurrency
-        ? customOptionPriceDeltaMajor.value
-        : customOptionPriceDeltaMajor.value * Number(selectedVariantDisplayPrice.rate || 0)
-      return { ...selectedVariantDisplayPrice, amount: Number(selectedVariantDisplayPrice.amount || 0) + delta }
-    }
-
-    const productDisplayPrice =
-      validProductDisplayPrice(product.value?.display_price)
-      || displayPriceSnapshotForCurrency(product.value?.display_prices, displayCurrency.value)
-    if (productDisplayPrice) {
-      const snapshotCurrency = normalizeProductCurrencyCode(productDisplayPrice.currency)
-      const baseCurrency = currentCurrency.value
-      const delta = snapshotCurrency === baseCurrency
-        ? customOptionPriceDeltaMajor.value
-        : customOptionPriceDeltaMajor.value * Number(productDisplayPrice.rate || 0)
-      return { ...productDisplayPrice, amount: Number(productDisplayPrice.amount || 0) + delta }
+      return selectedVariantDisplayPrice
     }
 
     return { amount: Number(effectivePrice.value || 0), currency: currentCurrency.value }
@@ -482,9 +317,9 @@ export function useProductDetailVariants(
 
   const canAddToCart = computed(() => Boolean(
     product.value
+    && selectedVariant.value?.id
     && Number(effectivePrice.value) > 0
     && ['in_stock', 'made_to_order'].includes(selectedAvailability.value)
-    && customOptionsValid.value,
   ))
 
   const formattedPrice = computed(() => {
@@ -513,13 +348,7 @@ export function useProductDetailVariants(
     selectedVariantWeight,
     selectedCartTitle,
     variantOptionDefinitions,
-    customOptionDefinitions,
     variantOptionGroups,
-    customOptionGroups,
-    customOptionsValid,
-    selectedCustomOptions,
-    selectedOptions,
-    selectCustomOption,
     variantChoices,
     currentVariantOptions,
     parseVariantOptions: parseProductVariantOptions,
@@ -527,7 +356,6 @@ export function useProductDetailVariants(
     selectVariantOption,
     effectivePriceMinor,
     effectivePrice,
-    selectedCustomOptionPriceDeltaMinor,
     currentCurrency,
     currentDisplayPrice,
     selectedAvailability,

@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Des roues que nous avons montées",
+    "description": "Une sélection de roues assemblées par notre équipe."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "Garantie de 5 ans",
       "description": "Les roues et jantes éligibles sont couvertes pendant cinq ans à compter de l’achat."
     },
     "crashReplacement": {
-      "title": "3 ans de remplacement après chute",
+      "title": "Remise sur le remplacement après chute",
       "description": "Pendant les trois ans suivant l’achat, l’acheteur initial éligible bénéficie de 10 % de remise sur le remplacement après chute."
     },
     "claimResponse": {

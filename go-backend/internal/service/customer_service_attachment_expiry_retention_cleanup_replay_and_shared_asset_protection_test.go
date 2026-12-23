@@ -176,7 +176,7 @@ func TestCustomerServiceManagedConversationPurgeReleasesBindingsAndReceiptsButPr
 	require.NoError(t, env.db.AutoMigrate(&product.Product{}, &product.ProductMedia{}))
 	item := product.Product{SKU: "retention-shared-product", Slug: "retention-shared-product", Name: "Shared product", PriceMinor: 100}
 	require.NoError(t, env.db.Create(&item).Error)
-	require.NoError(t, env.db.Create(&product.ProductMedia{ProductID: item.ID, MediaAssetID: &publicAsset.ID, URL: publicAsset.URL, MediaType: "image", Role: "primary"}).Error)
+	require.NoError(t, env.db.Create(&product.ProductMedia{ProductID: item.ID, MediaAssetID: &publicAsset.ID, URL: publicAsset.URL, MediaType: "image"}).Error)
 	ageCustomerServiceUploadSessionBeyondWriteAndReceiptDeadlines(t, env, privateAsset.PendingCustomerServiceUploadSessionID)
 	deletedAt := time.Now().Add(-31 * 24 * time.Hour)
 	require.NoError(t, env.db.Model(&env.conversation).Updates(map[string]interface{}{"status": "closed", "deleted_at": deletedAt}).Error)
@@ -262,7 +262,7 @@ func TestCustomerServiceManagedConversationPurgePreservesPrivateAssetsReferenced
 				require.NoError(t, env.db.Create(&item).Error)
 				// A pre-existing cross-domain reference must remain a deletion hold,
 				// even if that domain cannot serve the private object publicly.
-				require.NoError(t, env.db.Create(&product.ProductMedia{ProductID: item.ID, MediaAssetID: &asset.ID, URL: asset.URL, MediaType: "image", Role: "primary"}).Error)
+				require.NoError(t, env.db.Create(&product.ProductMedia{ProductID: item.ID, MediaAssetID: &asset.ID, URL: asset.URL, MediaType: "image"}).Error)
 			} else {
 				conversationID := uuid.NewString()
 				otherConversation := ticket.Ticket{TicketNumber: "shared-private-" + uuid.NewString(), ConversationID: &conversationID,

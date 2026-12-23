@@ -72,6 +72,22 @@
             </div>
           </AdminFormSection>
 
+          <ProductMediaSection
+            v-if="activeStepId === 'product-details'"
+            id="hub-media-section"
+            tabindex="-1"
+            :media-items="form.media"
+            :variants="form.variants"
+            :uploading="uploadingMedia"
+            :error="errors.media"
+            @upload="(...args) => emit('upload-media', ...args)"
+            @add-url="emit('add-media-url', $event)"
+            @clear-error="emit('clear-error', 'media')"
+            @set-primary="emit('set-primary-media', $event)"
+            @move="(...args) => emit('move-media', ...args)"
+            @remove="emit('remove-media', $event)"
+          />
+
           <ProductCustomsSection
             v-if="activeStepId === 'customs-information'"
             id="hub-customs-information"
@@ -117,22 +133,6 @@
             </div>
             <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
-
-          <ProductMediaSection
-            v-if="activeStepId === 'media'"
-            id="hub-media-section"
-            tabindex="-1"
-            :media-items="form.media"
-            :variants="form.variants"
-            :uploading="uploadingMedia"
-            :error="errors.media"
-            @upload="(...args) => emit('upload-media', ...args)"
-            @add-url="emit('add-media-url', $event)"
-            @clear-error="emit('clear-error', 'media')"
-            @set-primary="emit('set-primary-media', $event)"
-            @move="(...args) => emit('move-media', ...args)"
-            @remove="emit('remove-media', $event)"
-          />
 
           <ProductPublishingSection
             :shipping-templates="shippingTemplates"
@@ -181,6 +181,7 @@ import type { ProductMediaType, ProductFormRecord, ShippingTemplateRecord } from
 
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
+import { createProductEditorWorkflowStepDefinitions } from '@/modules/product/productEditorWorkflowStepDefinitions'
 
 interface ProductBrandRecord {
   id: number | string
@@ -212,13 +213,9 @@ interface LanguageOption {
   label: string
 }
 
-const hubEditorSteps = [
-  { id: 'product-details', label: '商品资料', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description', 'hub_specification'] },
-  { id: 'customs-information', label: '清关与编号', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'sales-variants', label: '销售 SKU', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
-]
+const hubEditorSteps = createProductEditorWorkflowStepDefinitions({
+  additionalProductDetailsErrorKeys: ['hub_specification'],
+})
 
 const props = withDefaults(defineProps<{
   open?: boolean

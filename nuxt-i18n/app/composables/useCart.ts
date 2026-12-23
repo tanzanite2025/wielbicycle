@@ -1,6 +1,6 @@
 import { ref, computed, effectScope, watch, type EffectScope } from 'vue'
 import { useCookie, useRuntimeConfig } from '#imports'
-import type { CartItem, CartSelectedOption } from '~~/types/cart'
+import type { CartItem } from '~~/types/cart'
 import { useAuth } from '~/composables/useAuth'
 import { useCartCalculation } from '~/composables/useCartCalculation'
 import { useBehaviorEvents } from '~/composables/useBehaviorEvents'
@@ -14,6 +14,12 @@ import {
   createStorefrontMediaContext,
   normalizeStorefrontMediaUrl,
 } from '~/utils/storefrontMedia'
+import {
+  findPrimaryProductMediaItem,
+  getProductLevelMediaItems,
+  getVariantLevelMediaItems,
+  getVisibleProductMediaItems,
+} from '~/utils/productMediaScopesAndPrimaryImage'
 
 const cartItems = ref<CartItem[]>([])
 const isCartOpen = ref(false)
@@ -39,41 +45,7 @@ const invalidateCartShippingQuote = () => {
 let eventListenersAdded = false
 let cartBackendLoaded = false
 
-const normalizedSelectedOptions = (input: unknown): CartSelectedOption[] => {
-  if (!Array.isArray(input)) return []
-  return input
-    .map((item: any) => ({
-      group_slug: String(item?.group_slug || '').trim(),
-      value_keys: Array.isArray(item?.value_keys)
-        ? Array.from(new Set<string>(item.value_keys.map((value: unknown) => String(value || '').trim()).filter(Boolean))).sort()
-        : [],
-    }))
-    .filter(item => item.group_slug && item.value_keys.length)
-    .sort((left, right) => left.group_slug.localeCompare(right.group_slug))
-}
-
-const selectedOptionsFromConfiguration = (configuration: unknown): CartSelectedOption[] => {
-  if (!configuration) return []
-  if (typeof configuration === 'string') {
-    try {
-      return selectedOptionsFromConfiguration(JSON.parse(configuration))
-    } catch {
-      return []
-    }
-  }
-  if (typeof configuration !== 'object' || Array.isArray(configuration)) return []
-  return normalizedSelectedOptions((configuration as Record<string, unknown>).selections)
-}
-
-const cartItemKey = (
-  productId: number,
-  variantId?: number | null,
-  configurationHash = '',
-  selectedOptions: CartSelectedOption[] = [],
-) => {
-  const configurationKey = configurationHash || JSON.stringify(normalizedSelectedOptions(selectedOptions))
-  return `${variantId || productId}:${configurationKey}`
-}
+const cartItemKey = (variantId: number) => variantId
 
 const normalizeCurrencyCode = (value: unknown) => {
   const code = String(value || '').trim().toUpperCase()
@@ -101,21 +73,22 @@ const extractCartSummaryItems = (payload: unknown): unknown[] => {
 const resolveProductThumbnail = (
   product: any,
   mediaContext: ReturnType<typeof createStorefrontMediaContext>,
+  variantId?: number | string | null,
 ): string => {
   const media = Array.isArray(product?.media) ? product.media : []
-  const imageMedia = media.filter((item: any) => {
-    return item?.media_type === 'image' && item?.url && item?.is_visible !== false
-  })
-  const primaryImage =
-    imageMedia.find((item: any) => item?.is_primary || item?.role === 'primary') ||
-    imageMedia[0]
+  const imageMedia = getVisibleProductMediaItems(media).filter(mediaItem => mediaItem.media_type === 'image')
+  const selectedVariantImages = getVariantLevelMediaItems(imageMedia, Number(variantId || 0))
+  const productImages = getProductLevelMediaItems(imageMedia)
+  const selectedVariantImage = findPrimaryProductMediaItem(selectedVariantImages)
+  const primaryImage = selectedVariantImages.length
+    ? selectedVariantImage
+    : findPrimaryProductMediaItem(productImages)
   const imageVariants: Record<string, any> = primaryImage?.image_variants && typeof primaryImage.image_variants === 'object'
     ? primaryImage.image_variants
     : {}
 
   return normalizeStorefrontMediaUrl(
-    product?.thumbnail ||
-      product?.featured_image ||
+    (selectedVariantImages.length ? '' : product?.thumbnail || product?.featured_image) ||
       imageVariants.thumbnail?.url ||
       primaryImage?.thumbnail_url ||
       imageVariants.card?.url ||
@@ -128,13 +101,16 @@ const normalizeBackendCartItem = (
   item: any,
   fallbackCurrency = 'USD',
   mediaContext: ReturnType<typeof createStorefrontMediaContext>,
-): CartItem => {
-  const productId = item.product_id
-  const variantId = item.variant_id || null
+): CartItem | null => {
+  const productId = Number(item.product_id || 0)
+  const variantId = Number(item.variant_id || 0)
+  if (
+    !Number.isSafeInteger(productId) || productId <= 0
+    || !Number.isSafeInteger(variantId) || variantId <= 0
+  ) return null
   const product = item.product || {}
   const variant = item.variant || {}
-  const selectedOptions = selectedOptionsFromConfiguration(item.configuration)
-  const thumbnail = resolveProductThumbnail(product, mediaContext)
+  const thumbnail = resolveProductThumbnail(product, mediaContext, variantId)
   const itemCurrency = normalizeCurrencyCode(item.currency || variant.currency || product.currency) || normalizeCurrencyCode(fallbackCurrency) || 'USD'
   const fulfillmentMode = product.fulfillment_mode === 'made_to_order' ? 'made_to_order' : 'stock'
   const baseTitle = product.name || 'Unknown Product'
@@ -143,7 +119,7 @@ const normalizeBackendCartItem = (
   const displayTitle = [baseTitle, variantLabel].filter(Boolean).join(' - ')
 
   return {
-    id: cartItemKey(productId, variantId, item.configuration_hash, selectedOptions),
+    id: cartItemKey(variantId),
     product_id: productId,
     variant_id: variantId,
     name: displayTitle,
@@ -156,8 +132,6 @@ const normalizeBackendCartItem = (
     thumbnail,
     categories: product.categories || [],
     fulfillment_mode: fulfillmentMode,
-    selected_options: selectedOptions,
-    configuration_hash: String(item.configuration_hash || ''),
   }
 }
 
@@ -178,6 +152,7 @@ export const useCart = () => {
       invalidateCartShippingQuote()
       cartItems.value = extractCartSummaryItems(summary)
         .map((item: any) => normalizeBackendCartItem(item, baseCurrency.value, mediaContext))
+        .filter((item): item is CartItem => Boolean(item))
       cartBackendLoaded = true
     } catch (e) {
       if (isExpectedAnonymousApiMiss(e)) {
@@ -225,18 +200,31 @@ export const useCart = () => {
     }
 
     try {
-      const items = JSON.parse(saved)
-      if (!items || items.length === 0) {
+      const storedItems = JSON.parse(saved)
+      if (!Array.isArray(storedItems) || storedItems.length === 0) {
         localStorage.removeItem('commerce_platform_cart')
         return { success: true, itemsCount: 0 }
       }
 
-      const payload = items.map((item: any) => ({
-        product_id: item.product_id || item.id,
-        variant_id: item.variant_id || null,
-        quantity: item.quantity,
-        selected_options: normalizedSelectedOptions(item.selected_options),
-      }))
+      const payload = storedItems.flatMap((item: any) => {
+        const productId = Number(item?.product_id || 0)
+        const variantId = Number(item?.variant_id || 0)
+        const quantity = Math.floor(Number(item?.quantity || 0))
+        if (
+          !Number.isSafeInteger(productId) || productId <= 0
+          || !Number.isSafeInteger(variantId) || variantId <= 0
+          || !Number.isSafeInteger(quantity) || quantity <= 0
+        ) {
+          return []
+        }
+        return [{ product_id: productId, variant_id: variantId, quantity }]
+      })
+
+      if (payload.length === 0) {
+        localStorage.removeItem('commerce_platform_cart')
+        await loadCartFromBackend()
+        return { success: true, itemsCount: 0 }
+      }
 
       let lastError: unknown
       for (let attempt = 1; attempt <= 3; attempt++) {
@@ -251,7 +239,7 @@ export const useCart = () => {
 
           return {
             success: true,
-            itemsCount: items.length,
+            itemsCount: payload.length,
           }
         } catch (e) {
           lastError = e
@@ -268,7 +256,7 @@ export const useCart = () => {
       return {
         success: false,
         error: lastError instanceof Error ? lastError.message : 'Sync failed',
-        itemsCount: items.length,
+        itemsCount: payload.length,
       }
     } catch (e) {
       console.error('[Cart] Failed to parse guest cart', e)
@@ -284,26 +272,23 @@ export const useCart = () => {
     action: 'add' | 'update' | 'remove' | 'clear',
     productId?: number,
     quantity?: number,
-    variantId?: number | null,
-    selectedOptions: CartSelectedOption[] = [],
-    configurationHash = '',
+    variantId?: number,
   ) => {
     pendingCartWrites.value++
     try {
       if (action === 'add') {
         await auth.request('/cart/add', {
           method: 'POST',
-          body: JSON.stringify({ product_id: productId, variant_id: variantId || null, quantity, selected_options: normalizedSelectedOptions(selectedOptions) }),
+          body: JSON.stringify({ product_id: productId, variant_id: variantId, quantity }),
         })
       } else if (action === 'update') {
         await auth.request(`/cart/items/${productId}`, {
           method: 'PUT',
-          body: JSON.stringify({ variant_id: variantId || null, quantity, selected_options: normalizedSelectedOptions(selectedOptions) }),
+          body: JSON.stringify({ variant_id: variantId, quantity }),
         })
       } else if (action === 'remove') {
         const params = new URLSearchParams()
         if (variantId) params.set('variant_id', String(variantId))
-        if (configurationHash) params.set('configuration_hash', configurationHash)
         const suffix = params.size ? `?${params.toString()}` : ''
         await auth.request(`/cart/items/${productId}${suffix}`, { method: 'DELETE' })
       } else if (action === 'clear') {
@@ -406,7 +391,7 @@ export const useCart = () => {
     cartShippingQuoteWatchScope.run(() => {
       watch(() => auth.user.value?.id, calculation.removeCoupon)
       watch([
-        () => JSON.stringify(cartItems.value.map(item => [item.id, item.quantity, item.price_minor, item.currency, item.configuration_hash, item.selected_options])),
+        () => JSON.stringify(cartItems.value.map(item => [item.variant_id, item.quantity, item.price_minor, item.currency])),
         couponOrderCurrency, cartCouponInputsLoading,
       ], () => {
         if (!cartItems.value.length) return calculation.removeCoupon()
@@ -438,10 +423,12 @@ export const useCart = () => {
   }
 
   const addToCart = (product: Omit<CartItem, 'quantity'>, quantity = 1) => {
-    const productId = Number(product.product_id || product.id)
-    const variantId = product.variant_id || null
-    const selectedOptions = normalizedSelectedOptions(product.selected_options)
-    const itemId = cartItemKey(productId, variantId, product.configuration_hash, selectedOptions)
+    const productId = Number(product.product_id)
+    const variantId = Number(product.variant_id || 0)
+    if (!productId || !Number.isInteger(variantId) || variantId <= 0) {
+      return { success: false, message: 'A SKU is required before adding this product to the cart.' }
+    }
+    const itemId = cartItemKey(variantId)
     const existingItem = cartItems.value.find(item => item.id === itemId)
     const quantityToAdd = Math.max(1, Math.floor(Number(quantity) || 1))
     const itemCurrency = normalizeCurrencyCode(product.currency) || normalizeCurrencyCode(baseCurrency.value) || 'USD'
@@ -466,10 +453,10 @@ export const useCart = () => {
 
     if (existingItem) {
       existingItem.quantity += quantityToAdd
-      syncPromise = syncAction('update', productId, existingItem.quantity, variantId, selectedOptions, existingItem.configuration_hash)
+      syncPromise = syncAction('update', productId, existingItem.quantity, variantId)
     } else {
       cartItems.value.push({ ...normalizedProduct, id: itemId, product_id: productId, variant_id: variantId, quantity: quantityToAdd })
-      syncPromise = syncAction('add', productId, quantityToAdd, variantId, selectedOptions)
+      syncPromise = syncAction('add', productId, quantityToAdd, variantId)
     }
 
     trackBehaviorEvent({
@@ -477,7 +464,7 @@ export const useCart = () => {
       productId,
       metadata: {
         source: 'cart_action',
-        variant_id: variantId || 0,
+        variant_id: variantId,
         quantity: quantityToAdd,
         cart_action: existingItem ? 'increment' : 'add',
       },
@@ -495,7 +482,7 @@ export const useCart = () => {
     }
     invalidateCartShippingQuote()
     item.quantity = quantity
-    syncAction('update', Number(item.product_id || item.id), quantity, item.variant_id || null, item.selected_options, item.configuration_hash)
+    syncAction('update', item.product_id, quantity, item.variant_id)
   }
 
   const incrementQuantity = (id: number | string) => {
@@ -503,7 +490,7 @@ export const useCart = () => {
     if (!item) return
     invalidateCartShippingQuote()
     item.quantity++
-    syncAction('update', Number(item.product_id || item.id), item.quantity, item.variant_id || null, item.selected_options, item.configuration_hash)
+    syncAction('update', item.product_id, item.quantity, item.variant_id)
     return { success: true }
   }
 
@@ -516,7 +503,7 @@ export const useCart = () => {
     }
     invalidateCartShippingQuote()
     item.quantity--
-    syncAction('update', Number(item.product_id || item.id), item.quantity, item.variant_id || null, item.selected_options, item.configuration_hash)
+    syncAction('update', item.product_id, item.quantity, item.variant_id)
   }
 
   const removeFromCart = (id: number | string) => {
@@ -526,7 +513,7 @@ export const useCart = () => {
       if (!item) return
       invalidateCartShippingQuote()
       cartItems.value.splice(index, 1)
-      syncAction('remove', Number(item.product_id || item.id), undefined, item.variant_id || null, item.selected_options, item.configuration_hash)
+      syncAction('remove', item.product_id, undefined, item.variant_id)
     }
   }
 

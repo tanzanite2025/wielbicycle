@@ -634,23 +634,6 @@ func TestProductServiceRejectsRetiredVariantOptionInputs(t *testing.T) {
 	require.ErrorIs(t, err, ErrProductVariantInvalid)
 }
 
-func TestProductServiceCreateAdminProductRejectsMediaBoundToOtherProductVariantOptionValue(t *testing.T) {
-	_, productService := newTestProductService(t)
-	optionValueID := uint(1)
-	createdProduct, err := productService.CreateAdminProduct(ProductCreateInput{
-		Name:     "Bad Media Binding Product",
-		Slug:     "bad-media-binding-product",
-		Variants: []ProductVariantInput{{SKU: "BAD-MEDIA-BINDING", PriceMinor: 100, IsDefault: true, IsActive: boolPtr(true)}},
-		Media: []ProductMediaInput{{
-			VariantOptionValueID: &optionValueID,
-			MediaType:            "image",
-			URL:                  "/uploads/products/bad-binding.webp",
-		}},
-	})
-	require.Nil(t, createdProduct)
-	require.ErrorIs(t, err, ErrProductSpecificationTemplateInvalid)
-}
-
 func TestProductServiceCreateAdminProductRejectsInvalidMediaLocale(t *testing.T) {
 	_, productService := newTestProductService(t)
 
@@ -1572,14 +1555,12 @@ func TestProductServiceCopyAdminProductTranslationCreatesGroupedCopyWithUniqueSl
 	sourceVariantID := source.Variants[0].ID
 	sourceOptionValueID := source.VariantOptionValues[0].ID
 	require.NoError(t, db.Create(&product.ProductMedia{
-		ProductID:            source.ID,
-		VariantID:            &sourceVariantID,
-		VariantOptionValueID: &sourceOptionValueID,
-		MediaType:            "image",
-		Role:                 "primary",
-		URL:                  "/uploads/products/source-rim.webp",
-		IsPrimary:            true,
-		IsVisible:            true,
+		ProductID: source.ID,
+		VariantID: &sourceVariantID,
+		MediaType: "image",
+		URL:       "/uploads/products/source-rim.webp",
+		IsPrimary: true,
+		IsVisible: true,
 	}).Error)
 
 	_, err = productService.CreateAdminProduct(ProductCreateInput{
@@ -1627,9 +1608,7 @@ func TestProductServiceCopyAdminProductTranslationCreatesGroupedCopyWithUniqueSl
 	assert.NotEqual(t, sourceVariantID, translated.Variants[0].ID)
 	assert.NotEqual(t, sourceOptionValueID, translated.VariantOptionValues[0].ID)
 	require.NotNil(t, translated.Media[0].VariantID)
-	require.NotNil(t, translated.Media[0].VariantOptionValueID)
 	assert.Equal(t, translated.Variants[0].ID, *translated.Media[0].VariantID)
-	assert.Equal(t, translated.VariantOptionValues[0].ID, *translated.Media[0].VariantOptionValueID)
 	assert.NotContains(t, group.MissingLocales, "fr")
 }
 

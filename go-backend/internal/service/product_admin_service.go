@@ -11,21 +11,19 @@ import (
 )
 
 type ProductMediaInput struct {
-	ID                   *uint
-	VariantID            *uint
-	VariantOptionValueID *uint
-	MediaAssetID         *uint
-	MediaType            string
-	Role                 string
-	URL                  string
-	ThumbnailURL         string
-	PosterURL            string
-	Alt                  string
-	Title                string
-	Locale               string
-	SortOrder            int
-	IsPrimary            bool
-	IsVisible            *bool
+	ID           *uint
+	VariantID    *uint
+	MediaAssetID *uint
+	MediaType    string
+	URL          string
+	ThumbnailURL string
+	PosterURL    string
+	Alt          string
+	Title        string
+	Locale       string
+	SortOrder    int
+	IsPrimary    bool
+	IsVisible    *bool
 }
 
 type ProductVariantOptionValueInput struct {
@@ -225,11 +223,6 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 			return nil, fmt.Errorf("%w: SKU options must be represented as independent SKU rows", ErrProductVariantInvalid)
 		}
 	}
-	for _, media := range input.Media {
-		if media.VariantOptionValueID != nil {
-			return nil, fmt.Errorf("%w: product media cannot reference retired template option values", ErrProductSpecificationTemplateInvalid)
-		}
-	}
 	if err := s.validateProductRidingUseCodes(productRidingUseCodesFromCreateInput(input), nil); err != nil {
 		return nil, err
 	}
@@ -260,9 +253,6 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	if err := s.validateDedicatedCarbonSpokeCreation(input); err != nil {
 		return nil, err
 	}
-	if len(input.OptionValueRelations) > 0 {
-		return nil, fmt.Errorf("%w: save the product before configuring option value relations", ErrProductOptionRelationInvalid)
-	}
 	locale, err := requireSupportedLocale(input.Locale)
 	if err != nil {
 		return nil, err
@@ -288,14 +278,6 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 		return nil, err
 	}
 
-	if err := s.rejectRetiredProductSpecificationTemplateUse(input.ProductSpecificationTemplateID, nil); err != nil {
-		return nil, err
-	}
-	specValues, err := s.buildSpecValues(input.ProductSpecificationTemplateID, input.SpecValues)
-	if err != nil {
-		return nil, err
-	}
-
 	priceCurrency, err := s.normalizeAdminProductPriceCurrency(input.Currency)
 	if err != nil {
 		return nil, err
@@ -305,22 +287,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 		return nil, err
 	}
 
-	optionValueInputs := input.VariantOptionValues
-	if input.ProductSpecificationTemplateID != nil {
-		defaults, materializeErr := s.materializeTemplateOptionValueInputs(input.ProductSpecificationTemplateID)
-		if materializeErr != nil {
-			return nil, materializeErr
-		}
-		optionValueInputs = mergeTemplateOptionValueInputs(defaults, optionValueInputs)
-		if len(optionValueInputs) == 0 {
-			optionValueInputs = nil
-		}
-	}
-	optionValues, err := s.buildVariantOptionValues(input.ProductSpecificationTemplateID, optionValueInputs)
-	if err != nil {
-		return nil, err
-	}
-	variants, err := s.buildProductVariantsForDedicatedType(dedicatedProductTypeValue(input.ProductType), input.ProductSpecificationTemplateID, input.Variants, priceCurrency, optionValues, input.HubSpecification, input.Status == "inactive")
+	variants, err := s.buildProductVariantsForDedicatedType(dedicatedProductTypeValue(input.ProductType), input.Variants, priceCurrency, input.HubSpecification, input.Status == "inactive")
 	if err != nil {
 		return nil, err
 	}
@@ -368,7 +335,6 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 		SpokeNippleSpecification:       input.SpokeNippleSpecification,
 		CarbonSpokeSpecification:       input.CarbonSpokeSpecification,
 		GenericProductSchema:           input.GenericProductSchema,
-		ProductSpecificationTemplateID: input.ProductSpecificationTemplateID,
 		ProductCategoryID:              input.ProductCategoryID,
 		BrandID:                        input.BrandID,
 		AfterSalesTemplateID:           input.AfterSalesTemplateID,
@@ -403,7 +369,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 			if tx.Product == nil {
 				return errors.New("transactional product repository is not configured")
 			}
-			if err := tx.Product.CreateWithSpecValuesVariantsOptionValuesAndMedia(newProduct, specValues, variants, optionValues, mediaItems); err != nil {
+			if err := tx.Product.CreateWithSpecValuesVariantsAndMedia(newProduct, nil, variants, mediaItems); err != nil {
 				return mapProductRepositoryMutationError(err)
 			}
 			var err error
@@ -428,7 +394,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	}
 
 	if err := s.productRepo.WithinTransaction(func(txProduct *repository.ProductRepository) error {
-		if err := txProduct.CreateWithSpecValuesVariantsOptionValuesAndMedia(newProduct, specValues, variants, optionValues, mediaItems); err != nil {
+		if err := txProduct.CreateWithSpecValuesVariantsAndMedia(newProduct, nil, variants, mediaItems); err != nil {
 			return mapProductRepositoryMutationError(err)
 		}
 		return nil
@@ -472,13 +438,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		for _, variant := range input.Variants {
 			if len(variant.OptionValues) > 0 || len(variant.OptionGroupRules) > 0 || len(variant.OptionValueRules) > 0 {
 				return nil, fmt.Errorf("%w: SKU options must be represented as independent SKU rows", ErrProductVariantInvalid)
-			}
-		}
-	}
-	if input.UpdateMedia {
-		for _, media := range input.Media {
-			if media.VariantOptionValueID != nil {
-				return nil, fmt.Errorf("%w: product media cannot reference retired template option values", ErrProductSpecificationTemplateInvalid)
 			}
 		}
 	}
@@ -566,9 +525,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	previousProduct := *existingProduct
 	previousAfterSalesTemplateID := existingProduct.AfterSalesTemplateID
 	previousPackagingTemplateID := existingProduct.PackagingTemplateID
-	if input.UpdateProductSpecificationTemplateID {
-		existingProduct.ProductSpecificationTemplateID = input.ProductSpecificationTemplateID
-	}
 	if input.UpdateProductCategoryID {
 		existingProduct.ProductCategoryID = input.ProductCategoryID
 		existingProduct.ProductCategory = nil
@@ -731,14 +687,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	if input.Featured != nil {
 		existingProduct.Featured = *input.Featured
 	}
-	var specValues []product.ProductSpecValue
-	if input.UpdateSpecValues {
-		specValues, err = s.buildSpecValues(existingProduct.ProductSpecificationTemplateID, input.SpecValues)
-		if err != nil {
-			return nil, err
-		}
-	}
-
 	if input.UpdateSpokeRepairKitModelKeys {
 		spokeRepairKitModels, modelErr := s.buildSpokeRepairKitModels(categoryID, input.SpokeRepairKitModelKeys)
 		if modelErr != nil {
@@ -747,27 +695,9 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		existingProduct.SpokeRepairKitModels = spokeRepairKitModels
 	}
 
-	var optionValues []product.ProductVariantOptionValue
-	effectiveOptionValues := existingProduct.VariantOptionValues
-	if input.UpdateVariantOptionValues {
-		optionValues, err = s.buildVariantOptionValues(existingProduct.ProductSpecificationTemplateID, input.VariantOptionValues)
-		if err != nil {
-			return nil, err
-		}
-		effectiveOptionValues = optionValues
-	}
-	if input.UpdateOptionValueRelations {
-		relations, relErr := s.buildOptionValueRelations(existingProduct.ID, effectiveOptionValues, input.OptionValueRelations)
-		if relErr != nil {
-			return nil, relErr
-		}
-		existingProduct.OptionValueRelations = relations
-		existingProduct.OptionValueRelationsDirty = true
-	}
-
 	var variants []product.ProductVariant
 	if input.UpdateVariants {
-		variants, err = s.buildProductVariantsForDedicatedType(existingProduct.ProductType, existingProduct.ProductSpecificationTemplateID, input.Variants, priceCurrency, effectiveOptionValues, existingProduct.HubSpecification, existingProduct.Status == "inactive")
+		variants, err = s.buildProductVariantsForDedicatedType(existingProduct.ProductType, input.Variants, priceCurrency, existingProduct.HubSpecification, existingProduct.Status == "inactive")
 		if err != nil {
 			return nil, err
 		}
@@ -821,7 +751,7 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 			if tx.Product == nil {
 				return errors.New("transactional product repository is not configured")
 			}
-			if err := tx.Product.UpdateWithSpecValuesVariantsOptionValuesAndMedia(existingProduct, specValues, input.UpdateSpecValues, variants, input.UpdateVariants, optionValues, input.UpdateVariantOptionValues, mediaItems, input.UpdateMedia, repository.ProductRichTextFieldMutation{UpdateDescription: input.Description != nil, UpdateShortDescription: input.ShortDesc != nil}); err != nil {
+			if err := tx.Product.UpdateWithSpecValuesVariantsAndMedia(existingProduct, nil, false, variants, input.UpdateVariants, mediaItems, input.UpdateMedia, repository.ProductRichTextFieldMutation{UpdateDescription: input.Description != nil, UpdateShortDescription: input.ShortDesc != nil}); err != nil {
 				return mapProductRepositoryMutationError(err)
 			}
 			var err error
@@ -875,7 +805,7 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	}
 
 	if err := s.productRepo.WithinTransaction(func(txProduct *repository.ProductRepository) error {
-		if err := txProduct.UpdateWithSpecValuesVariantsOptionValuesAndMedia(existingProduct, specValues, input.UpdateSpecValues, variants, input.UpdateVariants, optionValues, input.UpdateVariantOptionValues, mediaItems, input.UpdateMedia, repository.ProductRichTextFieldMutation{UpdateDescription: input.Description != nil, UpdateShortDescription: input.ShortDesc != nil}); err != nil {
+		if err := txProduct.UpdateWithSpecValuesVariantsAndMedia(existingProduct, nil, false, variants, input.UpdateVariants, mediaItems, input.UpdateMedia, repository.ProductRichTextFieldMutation{UpdateDescription: input.Description != nil, UpdateShortDescription: input.ShortDesc != nil}); err != nil {
 			return mapProductRepositoryMutationError(err)
 		}
 		if updatesSharedTranslationFacts {

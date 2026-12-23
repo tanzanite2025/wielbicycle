@@ -31,6 +31,9 @@ func (s *ShippingService) QuoteCart(input ShippingQuoteInput) (*ShippingQuote, e
 		if item.Quantity <= 0 {
 			return nil, fmt.Errorf("invalid quantity for product ID %d", item.ProductID)
 		}
+		if item.VariantID == nil || *item.VariantID == 0 {
+			return nil, fmt.Errorf("variant ID is required for product ID %d", item.ProductID)
+		}
 
 		product, variant, err := s.productRepo.FindPurchasableVariant(item.ProductID, item.VariantID)
 		if err != nil {
@@ -39,20 +42,8 @@ func (s *ShippingService) QuoteCart(input ShippingQuoteInput) (*ShippingQuote, e
 		if variant == nil {
 			return nil, fmt.Errorf("product ID %d has no purchasable SKU", item.ProductID)
 		}
-		configuration := ProductConfigurationResult{}
-		if len(item.ConfigurationData) > 0 && string(item.ConfigurationData) != "{}" {
-			selectedOptions, configErr := SelectedOptionsFromConfiguration(item.ConfigurationData)
-			if configErr != nil {
-				return nil, fmt.Errorf("invalid configuration for SKU %s: %w", variant.SKU, configErr)
-			}
-			configuration, configErr = ResolveProductConfiguration(product, variant, selectedOptions)
-			if configErr != nil {
-				return nil, fmt.Errorf("configuration conflict for SKU %s: %w", variant.SKU, configErr)
-			}
-		}
-		configuredWeight := variant.Weight + configuration.WeightDeltaGrams
-		if configuredWeight <= 0 {
-			return nil, fmt.Errorf("shipping weight is missing for configured SKU %s", variant.SKU)
+		if variant.Weight <= 0 {
+			return nil, fmt.Errorf("shipping weight is missing for SKU %s", variant.SKU)
 		}
 
 		shippingTemplateID, err := requiredProductShippingTemplateID(product)
@@ -67,12 +58,6 @@ func (s *ShippingService) QuoteCart(input ShippingQuoteInput) (*ShippingQuote, e
 		if err != nil {
 			return nil, fmt.Errorf("invalid price for SKU %s: %w", variant.SKU, err)
 		}
-		if configuration.Delta.AmountMinor() != 0 {
-			unitPriceMoney, err = unitPriceMoney.Add(configuration.Delta)
-			if err != nil {
-				return nil, fmt.Errorf("calculate configured price for SKU %s: %w", variant.SKU, err)
-			}
-		}
 		unitPriceMoney, err = s.convertShippingMoney(unitPriceMoney, quoteCurrency)
 		if err != nil {
 			return nil, fmt.Errorf("convert catalog price for SKU %s: %w", variant.SKU, err)
@@ -86,14 +71,12 @@ func (s *ShippingService) QuoteCart(input ShippingQuoteInput) (*ShippingQuote, e
 			return nil, fmt.Errorf("accumulate shipping quote amount: %w", err)
 		}
 		items = append(items, ShippingQuoteItemInput{
-			ProductID:                      product.ID,
-			VariantID:                      &resolvedVariantID,
-			ProductSpecificationTemplateID: product.ProductSpecificationTemplateID,
-			ShippingTemplateID:             shippingTemplateID,
-			Quantity:                       item.Quantity,
-			UnitPriceMinor:                 unitPriceMoney.AmountMinor(),
-			WeightGrams:                    configuredWeight,
-			PackagingWeightDeltaGrams:      configuration.PackagingWeightDeltaGrams,
+			ProductID:          product.ID,
+			VariantID:          &resolvedVariantID,
+			ShippingTemplateID: shippingTemplateID,
+			Quantity:           item.Quantity,
+			UnitPriceMinor:     unitPriceMoney.AmountMinor(),
+			WeightGrams:        variant.Weight,
 		})
 	}
 
@@ -213,22 +196,21 @@ func (s *ShippingService) QuoteResolvedItems(input ShippingQuoteInput) (*Shippin
 		}
 		amountDecimal, _ := item.Amount.FormatMajor()
 		quoteItems[item.SourceItemIndex] = ShippingQuoteItem{
-			ProductID:                      item.ProductID,
-			VariantID:                      item.VariantID,
-			ProductSpecificationTemplateID: item.ProductSpecificationTemplateID,
-			TemplateID:                     item.Template.ID,
-			TemplateName:                   item.Template.Name,
-			PackagingRuleID:                packagingRuleID,
-			PackagingRuleName:              packagingRuleName,
-			Quantity:                       item.Quantity,
-			UnitPriceDecimal:               unitPriceDecimal,
-			UnitPriceMinor:                 item.UnitPriceMinor,
-			AmountDecimal:                  amountDecimal,
-			AmountMinor:                    item.Amount.AmountMinor(),
-			WeightGrams:                    item.WeightGrams,
-			PackagingWeightGrams:           item.PackagingWeightGrams,
-			ChargeWeightGrams:              item.ChargeWeightGrams,
-			TemplateIDs:                    []uint{item.Template.ID},
+			ProductID:             item.ProductID,
+			VariantID:             item.VariantID,
+			TemplateID:            item.Template.ID,
+			TemplateName:          item.Template.Name,
+			PackagingRuleID:       packagingRuleID,
+			PackagingRuleName:     packagingRuleName,
+			Quantity:              item.Quantity,
+			UnitPriceDecimal:      unitPriceDecimal,
+			UnitPriceMinor:        item.UnitPriceMinor,
+			AmountDecimal:         amountDecimal,
+			AmountMinor:           item.Amount.AmountMinor(),
+			WeightGrams:           item.WeightGrams,
+			PackagingWeightGrams:  item.PackagingWeightGrams,
+			ChargeWeightGrams:     item.ChargeWeightGrams,
+			TemplateIDs:           []uint{item.Template.ID},
 		}
 	}
 

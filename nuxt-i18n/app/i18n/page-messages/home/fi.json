@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "Rakentamiamme kiekkosettejä",
+    "description": "Valikoima tiimimme kokoamia kiekkosettejä."
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5 vuoden takuu",
       "description": "Takuun piiriin kuuluvilla kiekoilla ja vanteilla on viiden vuoden takuu ostopäivästä."
     },
     "crashReplacement": {
-      "title": "3 vuoden vaihtoturva kolarissa",
+      "title": "Alennus kolarivaurion vaihtopalvelusta",
       "description": "Ehdot täyttävä alkuperäinen ostaja saa 10 % alennuksen kolarissa vaurioituneen tuotteen korvaajasta kolmen vuoden ajan ostosta."
     },
     "claimResponse": {

@@ -268,6 +268,7 @@ func (r *ProductRepository) FindActivePrimaryProductImage(ctx context.Context, p
 		Joins("JOIN products ON products.id = product_media.product_id AND products.deleted_at IS NULL").
 		Where("product_media.product_id = ?", productID).
 		Where("products.status = ?", "active").
+		Where("product_media.variant_id IS NULL").
 		Where("product_media.media_type = ? AND product_media.is_primary = ? AND product_media.is_visible = ?", "image", true, true).
 		Where("TRIM(product_media.url) <> ''").
 		Order("product_media.sort_order ASC, product_media.id ASC").
@@ -751,8 +752,8 @@ func (r *ProductRepository) UpdateWithSpecValuesAndVariants(p *product.Product, 
 	return r.UpdateWithSpecValuesVariantsAndMedia(p, specValues, replaceSpecs, variants, replaceVariants, nil, false)
 }
 
-func (r *ProductRepository) UpdateWithSpecValuesVariantsAndMedia(p *product.Product, specValues []product.ProductSpecValue, replaceSpecs bool, variants []product.ProductVariant, replaceVariants bool, mediaItems []product.ProductMedia, replaceMedia bool) error {
-	return r.UpdateWithSpecValuesVariantsOptionValuesAndMedia(p, specValues, replaceSpecs, variants, replaceVariants, nil, false, mediaItems, replaceMedia)
+func (r *ProductRepository) UpdateWithSpecValuesVariantsAndMedia(p *product.Product, specValues []product.ProductSpecValue, replaceSpecs bool, variants []product.ProductVariant, replaceVariants bool, mediaItems []product.ProductMedia, replaceMedia bool, richTextMutation ...ProductRichTextFieldMutation) error {
+	return r.UpdateWithSpecValuesVariantsOptionValuesAndMedia(p, specValues, replaceSpecs, variants, replaceVariants, nil, false, mediaItems, replaceMedia, richTextMutation...)
 }
 
 func (r *ProductRepository) UpdateWithSpecValuesVariantsOptionValuesAndMedia(

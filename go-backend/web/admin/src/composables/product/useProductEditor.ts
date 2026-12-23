@@ -5,7 +5,7 @@ import { useProductMediaManager } from '@/composables/product/useProductMediaMan
 import { useProductEditorRequiredSystemCategories } from '@/composables/product/useProductEditorRequiredSystemCategories'
 import { createProductEditorSystemCategoryRoutes } from '@/composables/product/productEditorSystemCategoryRoutes'
 import { useBicycleTireProductEditorCatalog } from '@/composables/product/useBicycleTireProductEditorCatalog'
-import { buildProductMediaFormValues } from '@/lib/productMedia'
+import { buildProductMediaFormValues } from '@/lib/productMediaForm'
 import { getProductEditorTypeAdapter } from '@/modules/product/productEditorTypeAdapterRegistry'
 import axios from '@/utils/axios'
 import type { ProductFormRecord, ProductVariantForm } from '@/modules/product/productEditorTypes'
@@ -98,8 +98,6 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
 
   const {
     uploadingMedia,
-    mediaTypeLabel,
-    mediaRoleOptions,
     addMediaUrl,
     handleMediaUpload,
     setPrimaryMedia,
@@ -251,6 +249,9 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   ): boolean => {
     clearFormErrors()
     Object.assign(formErrors, productEditorTypeAdapter.validateProductSubmission(payload, productForm))
+    if (productForm.media.some((item: any) => !String(item.url || '').trim())) {
+      formErrors.media = '媒体条目必须填写 URL，空条目请删除'
+    }
     if (Object.keys(formErrors).length > 0) {
       toast.error('请检查商品表单中的必填项')
       return false
@@ -416,8 +417,6 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     clearCustomsClassification,
     clearFieldError,
     addMediaUrl,
-    mediaTypeLabel,
-    mediaRoleOptions,
     handleMediaUpload,
     setPrimaryMedia,
     moveMedia,

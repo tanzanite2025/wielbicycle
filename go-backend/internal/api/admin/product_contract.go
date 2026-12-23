@@ -108,7 +108,6 @@ type productMediaRequest struct {
 	VariantID    *uint  `json:"variant_id"`
 	MediaAssetID *uint  `json:"media_asset_id"`
 	MediaType    string `json:"media_type"`
-	Role         string `json:"role"`
 	URL          string `json:"url"`
 	ThumbnailURL string `json:"thumbnail_url"`
 	PosterURL    string `json:"poster_url"`
@@ -208,7 +207,6 @@ func normalizeMediaRequests(raw []productMediaRequest) []service.ProductMediaInp
 			VariantID:    item.VariantID,
 			MediaAssetID: item.MediaAssetID,
 			MediaType:    item.MediaType,
-			Role:         item.Role,
 			URL:          item.URL,
 			ThumbnailURL: item.ThumbnailURL,
 			PosterURL:    item.PosterURL,

@@ -58,8 +58,6 @@ export interface ProductDetailPurchaseOptions {
   currentCurrency: MaybeRefOrGetter<string>
   selectedAvailability: MaybeRefOrGetter<ProductAvailability>
   primaryMediaThumbnail: MaybeRefOrGetter<string>
-  selectedOptions?: MaybeRefOrGetter<Array<{ group_slug: string; value_keys: string[] }>>
-  customOptionsValid?: MaybeRefOrGetter<boolean>
 }
 
 export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) {
@@ -112,16 +110,12 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
   })
   const selectedAvailability = computed<ProductAvailability>(() => toValue(options.selectedAvailability) || 'out_of_stock')
   const primaryMediaThumbnail = computed(() => toValue(options.primaryMediaThumbnail) || '')
-  const selectedOptions = computed(() => toValue(options.selectedOptions) || [])
-  const customOptionsValid = computed(() => options.customOptionsValid == null
-    ? true
-    : Boolean(toValue(options.customOptionsValid)))
 
   const canAddToCart = computed(() => Boolean(
     product.value
+    && selectedVariant.value?.id
     && effectivePrice.value > 0
     && ['in_stock', 'made_to_order'].includes(selectedAvailability.value)
-    && customOptionsValid.value,
   ))
 
   const normalizeSelectedQuantity = (value: unknown) => {
@@ -228,11 +222,12 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
   let stripeExpressCheckoutPreparationPromise: Promise<void> | null = null
 
   const selectedExpressCheckoutCartItem = computed(() => {
-    if (!product.value || !shopProduct.value || !canAddToCart.value) return null
+    const variantId = selectedVariant.value?.id
+    if (!product.value || !shopProduct.value || !variantId || !canAddToCart.value) return null
 
     return {
       ...toCartItem(shopProduct.value, {
-        variantId: selectedVariant.value?.id || null,
+        variantId,
         priceMinor: effectivePriceMinor.value,
         sku: selectedVariant.value?.sku || product.value.sku || '',
         currency: currentCurrency.value,
@@ -240,26 +235,10 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
         thumbnail: primaryMediaThumbnail.value || undefined,
         weightGrams: selectedVariantWeight.value,
         fulfillmentMode: shopProduct.value.fulfillmentMode,
-        selectedOptions: selectedOptions.value,
       }),
       quantity: selectedQuantity.value,
     }
   })
-
-  const canonicalSelectedOptions = (options: unknown): string => {
-    if (!Array.isArray(options)) return ''
-    return options
-      .map((item: any) => ({
-        group_slug: String(item?.group_slug || '').trim(),
-        value_keys: Array.isArray(item?.value_keys)
-          ? Array.from(new Set(item.value_keys.map((value: unknown) => String(value || '').trim()).filter(Boolean))).sort()
-          : [],
-      }))
-      .filter(item => item.group_slug && item.value_keys.length)
-      .sort((left, right) => left.group_slug.localeCompare(right.group_slug))
-      .map(item => `${item.group_slug}:${item.value_keys.join(',')}`)
-      .join('|')
-  }
 
   const stripeExpressCheckoutCartItems = computed(() => {
     const items = cartItems.value.map(item => ({ ...item }))
@@ -267,9 +246,8 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
     if (!selectedItem) return items
 
     const existingItem = items.find(item => (
-      Number(item.product_id || item.id) === Number(selectedItem.product_id)
-      && Number(item.variant_id || 0) === Number(selectedItem.variant_id || 0)
-      && canonicalSelectedOptions(item.selected_options) === canonicalSelectedOptions(selectedItem.selected_options)
+      item.product_id === selectedItem.product_id
+      && item.variant_id === selectedItem.variant_id
     ))
     if (existingItem) {
       existingItem.quantity += selectedItem.quantity
@@ -278,7 +256,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
 
     items.push({
       ...selectedItem,
-      id: Number(selectedItem.variant_id || selectedItem.product_id || 0),
+      id: selectedItem.variant_id,
     })
     return items
   })
@@ -298,7 +276,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
   ))
 
   const { countryCodes: stripeExpressCheckoutAllowedShippingCountries } = useCartShippingDestinationsWithEnabledTaxRules(
-    () => auth.isAuthenticated.value && selectedExpressCheckoutCartItem.value ? 'preview:' + cartItems.value.map(item => item.product_id || item.id).join(',') : '',
+    () => auth.isAuthenticated.value && selectedExpressCheckoutCartItem.value ? 'preview:' + cartItems.value.map(item => item.product_id).join(',') : '',
     () => selectedExpressCheckoutCartItem.value?.product_id,
   )
 
@@ -332,10 +310,11 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
   })
 
   const addSelectedProductToCart = () => {
-    if (!product.value || !shopProduct.value || !canAddToCart.value) return
+    const variantId = selectedVariant.value?.id
+    if (!product.value || !shopProduct.value || !variantId || !canAddToCart.value) return
 
     return addToCart(toCartItem(shopProduct.value, {
-      variantId: selectedVariant.value?.id || null,
+      variantId,
       priceMinor: effectivePriceMinor.value,
       sku: selectedVariant.value?.sku || product.value.sku || '',
       currency: normalizeProductCurrencyCode(currentCurrency.value) || 'USD',
@@ -343,7 +322,6 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
       thumbnail: primaryMediaThumbnail.value || undefined,
       weightGrams: selectedVariantWeight.value,
       fulfillmentMode: shopProduct.value.fulfillmentMode,
-      selectedOptions: selectedOptions.value,
     }), selectedQuantity.value)
   }
 
@@ -414,7 +392,7 @@ export function useProductDetailPurchase(options: ProductDetailPurchaseOptions) 
   const previewWalletProductAddition = computed(() => {
     const item = selectedExpressCheckoutCartItem.value
     if (!item) return undefined
-    return { product_id: Number(item.product_id), variant_id: item.variant_id, quantity: item.quantity, selected_options: item.selected_options }
+    return { product_id: Number(item.product_id), variant_id: item.variant_id, quantity: item.quantity }
   })
   watch([previewWalletProductAddition, cartItems, cartCurrency, displayCurrency], clearReviewedWalletQuote, { deep: true })
 

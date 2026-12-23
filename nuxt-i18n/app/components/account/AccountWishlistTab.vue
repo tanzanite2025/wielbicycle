@@ -66,6 +66,8 @@ import { useI18n, useLocalePath } from '#imports'
 import { useAuth } from '~/composables/useAuth'
 import { useCart } from '~/composables/useCart'
 import { useWishlist, type WishlistItem } from '~/composables/useWishlist'
+import { useProductDetailLookup } from '~/composables/useProductDetailLookup'
+import { useShopProducts } from '~/composables/useShopProducts'
 import { buildProductPath } from '~/utils/seo/urls'
 import { majorToMinor } from '~/utils/money'
 
@@ -91,6 +93,8 @@ const localePath = useLocalePath()
 const auth = useAuth()
 const { items, loading, error, loadWishlist, removeFromWishlist } = useWishlist()
 const { addToCart, formatPrice } = useCart()
+const { fetchProductDetailSnapshot } = useProductDetailLookup()
+const { toCartItem } = useShopProducts()
 
 const feedback = ref('')
 
@@ -120,7 +124,7 @@ const productImage = (item: WishlistItem) => {
 
 const productSlug = (item: WishlistItem) => {
   const product = productOf(item)
-  return product.slug || String(productId(item) || '')
+  return product.slug || ''
 }
 
 const productPath = (item: WishlistItem) => {
@@ -146,38 +150,55 @@ const flash = (message: string) => {
   }, 2200)
 }
 
-const addWishlistItemToCart = (item: WishlistItem) => {
+const addWishlistItemToCart = async (item: WishlistItem, showFeedback = true) => {
   const id = productId(item)
-  if (!id) {
-    flash(t('accountSidebar.wishlist.missingProduct', 'This saved product needs product data before adding to cart.'))
-    return
+  const slug = productSlug(item)
+  if (!id || !slug) {
+    if (showFeedback) flash(t('accountSidebar.wishlist.missingProduct', 'This saved product needs product data before adding to cart.'))
+    return false
   }
 
-  const product = productOf(item)
-  const price = rawPrice(item) ?? 0
-  const result = addToCart({
-    id,
-    product_id: id,
-    title: productTitle(item),
-    name: productTitle(item),
-    slug: product.slug || '',
-    price_minor: majorToMinor(price, product.currency),
-    currency: product.currency,
-    thumbnail: productImage(item),
-    image: productImage(item),
-  })
+  try {
+    const snapshot = await fetchProductDetailSnapshot(slug)
+    const product = snapshot?.shopProduct
+    const variantId = product?.defaultVariantId
+    const variant = variantId
+      ? product.variants.find(candidate => candidate.id === variantId)
+      : null
+    if (!product || product.productId !== id || !variant) {
+      if (showFeedback) flash(t('accountSidebar.wishlist.missingProduct', 'This saved product needs product data before adding to cart.'))
+      return false
+    }
 
-  flash(result.message || t('accountSidebar.wishlist.added', 'Added to cart'))
+    const result = addToCart(toCartItem(product, {
+      variantId: variant.id,
+      priceMinor: majorToMinor(variant.priceNumber, variant.currency),
+      currency: variant.currency,
+      sku: variant.sku,
+      title: variant.title && variant.title.toLowerCase() !== 'default'
+        ? `${product.title} - ${variant.title}`
+        : product.title,
+      weightGrams: variant.weightGrams,
+    }))
+    if (showFeedback) {
+      flash(result.success
+        ? t('accountSidebar.wishlist.added', 'Added to cart')
+        : result.message || t('accountSidebar.wishlist.missingProduct', 'This saved product needs product data before adding to cart.'))
+    }
+    return result.success
+  } catch (error) {
+    if (showFeedback) {
+      flash(error instanceof Error ? error.message : t('accountSidebar.wishlist.missingProduct', 'This saved product needs product data before adding to cart.'))
+    }
+    return false
+  }
 }
 
-const addAllVisibleToCart = () => {
+const addAllVisibleToCart = async () => {
   let added = 0
-  items.value.forEach((item) => {
-    if (productId(item)) {
-      addWishlistItemToCart(item)
-      added += 1
-    }
-  })
+  for (const item of items.value) {
+    if (await addWishlistItemToCart(item, false)) added += 1
+  }
   if (added > 0) {
     flash(t('accountSidebar.wishlist.addedAll', 'Wishlist products added to cart'))
   }

@@ -514,7 +514,7 @@ func (s *RecommendationService) makeRecommendationProduct(
 
 func primaryRecommendationImage(item product.Product) string {
 	for _, media := range item.Media {
-		if media.MediaType == "image" && media.IsVisible && media.IsPrimary && strings.TrimSpace(media.URL) != "" {
+		if media.VariantID == nil && media.MediaType == "image" && media.IsVisible && media.IsPrimary && strings.TrimSpace(media.URL) != "" {
 			if thumbnail := strings.TrimSpace(media.ThumbnailURL); thumbnail != "" {
 				return thumbnail
 			}
@@ -522,7 +522,7 @@ func primaryRecommendationImage(item product.Product) string {
 		}
 	}
 	for _, media := range item.Media {
-		if media.MediaType == "image" && media.IsVisible && strings.TrimSpace(media.URL) != "" {
+		if media.VariantID == nil && media.MediaType == "image" && media.IsVisible && strings.TrimSpace(media.URL) != "" {
 			if thumbnail := strings.TrimSpace(media.ThumbnailURL); thumbnail != "" {
 				return thumbnail
 			}

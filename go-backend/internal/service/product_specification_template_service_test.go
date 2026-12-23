@@ -298,8 +298,6 @@ func TestRetiredWheelsetTemplateCannotBeCreatedBoundListedUpdatedOrSynchronized(
 	title := "This retired-template binding must not remain editable"
 	_, err = productService.UpdateAdminProduct(invalidTemplateBoundProduct.ID, ProductUpdateInput{Name: &title})
 	require.ErrorIs(t, err, ErrProductSpecificationTemplateInvalid)
-	_, err = productService.PreviewProductTemplateSync(invalidTemplateBoundProduct.ID)
-	require.ErrorIs(t, err, ErrProductSpecificationTemplateInvalid)
 	_, _, err = productService.CopyAdminProductTranslation(invalidTemplateBoundProduct.ID, "fr")
 	require.ErrorIs(t, err, ErrProductSpecificationTemplateInvalid)
 

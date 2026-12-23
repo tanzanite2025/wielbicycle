@@ -47,7 +47,6 @@ export type CarbonRimProductEditorStepId =
   | 'rim-specification'
   | 'customs-information'
   | 'sales-variants'
-  | 'media'
   | 'publishing'
 
 export type ProductMediaType = 'image' | 'video'
@@ -57,8 +56,7 @@ export interface ProductMediaForm {
   local_key?: string
   variant_id: number | string | null
   media_asset_id?: number | string | null
-  media_type: ProductMediaType | string
-  role?: string
+  media_type: ProductMediaType
   url: string
   thumbnail_url?: string
   poster_url?: string
@@ -88,38 +86,6 @@ export interface ProductVariantForm {
   is_default?: boolean
   is_active?: boolean
   sort_order?: number | string
-}
-
-export interface ProductTemplateSyncDiffItem {
-  spec_definition_id: number
-  group_slug: string
-  group_name: string
-  value_key: string
-  changes: string[]
-  current_label?: string
-  template_label?: string
-  current_enabled?: boolean
-  template_enabled?: boolean
-  current_price_delta_minor?: number | string | null
-  template_price_delta_minor?: number | string | null
-}
-
-export interface ProductTemplateSyncDiff {
-  product_id: number
-  template_id: number
-  materialized_revision: number
-  template_revision: number
-  revision_changed: boolean
-  has_changes: boolean
-  items: ProductTemplateSyncDiffItem[]
-  summary: {
-    added: number
-    disabled: number
-    enabled: number
-    label_changed: number
-    price_changed: number
-    removed: number
-  }
 }
 
 export interface ProductOptionGroupVariantRuleForm {

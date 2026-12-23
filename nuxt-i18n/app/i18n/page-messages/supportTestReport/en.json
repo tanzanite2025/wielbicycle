@@ -15,16 +15,17 @@
       "description": "Spoke tension targets, ranges, and build checks."
     },
     "assembly": {
-      "label": "Wheel Building & Quality Checks",
+      "label": "Finished Wheelset Building & Inspection",
       "authorByline": "By {author}",
-      "description": "See the unified race-level dispatch standard for branded wheelsets, then review wheel building and final checks for tension, runout, and centering.",
-      "searchTitle": "Branded Wheelset Dispatch Standard & Quality Checks",
+      "description": "Finished branded wheelset building standards, assembly steps, and final inspection for tension, runout, and centering.",
+      "searchTitle": "Finished Wheelset Building & Inspection Standard",
       "searchImageAlt": "Checking spoke tension during wheel building and truing",
       "breadcrumbHome": "Home",
       "structuredDataAssemblyName": "Wheelset Assembly Instructions",
       "structuredDataAssemblyDescription": "Covers component preparation, spoke lacing and nipple installation, progressive tensioning, truing, stress relief, and final inspection of runout and wheel dish.",
-      "structuredDataTensionName": "Spoke tension guidance for custom wheel builds",
-      "structuredDataTensionDescription": "Tension is the soul of a wheel. We customize tension based onRider Weight,Usage, andRim Materialto balance stiffness, durability, and comfort."
+      "structuredDataTensionName": "Finished Branded Wheelset Building & Inspection",
+      "structuredDataTensionDescription": "See the fixed tension and inspection standard used for our finished branded wheelsets.",
+      "searchDescription": "One fixed tension standard and final quality checks for finished branded wheelsets. Custom builds use a separate rider-weight and usage reference."
     }
   }
 }

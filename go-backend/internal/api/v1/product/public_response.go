@@ -86,7 +86,6 @@ type PublicProductShippingDetails struct {
 type PublicProductMedia struct {
 	ID            uint                                 `json:"id,omitempty"`
 	MediaType     string                               `json:"media_type"`
-	Role          string                               `json:"role"`
 	VariantID     *uint                                `json:"variant_id,omitempty"`
 	URL           string                               `json:"url"`
 	ThumbnailURL  string                               `json:"thumbnail_url,omitempty"`
@@ -266,7 +265,6 @@ func PublicProductFromDomainWithLocaleAndRoutesAndRidingUseLabels(
 		media = append(media, PublicProductMedia{
 			ID:            mediaItem.ID,
 			MediaType:     mediaItem.MediaType,
-			Role:          mediaItem.Role,
 			VariantID:     mediaItem.VariantID,
 			URL:           publicmedia.URL(resolver, mediaItem.URL),
 			ThumbnailURL:  publicmedia.URL(resolver, mediaItem.ThumbnailURL),

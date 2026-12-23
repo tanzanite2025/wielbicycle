@@ -8,7 +8,9 @@
         :to="localePath(card.to)"
         class="coverage-card premium-card"
       >
-        <StorefrontImage :src="card.photo" alt="" sizes="112px" class="coverage-card__photo" />
+        <span class="coverage-card__icon-panel" aria-hidden="true">
+          <Icon :name="card.icon" class="coverage-card__icon" />
+        </span>
         <div class="min-w-0 py-3 pe-4">
           <h3 class="flex items-baseline justify-between gap-2 text-lg font-bold leading-tight tz-text-primary">
             {{ t(`home.wheelsetCoverage.${card.messageKey}.title`) }}
@@ -25,24 +27,22 @@
 
 <script setup lang="ts">
 import { useI18n, useLocalePath } from '#imports'
-import StorefrontImage from '~/components/StorefrontImage.vue'
-
 const { t } = useI18n()
 const localePath = useLocalePath()
 const coverageCards = [
   {
     messageKey: 'warranty',
-    photo: '/company/aboutus/appearance/carbon-rim-laser-engraving-LOGO.webp',
+    icon: 'lucide:shield-check',
     to: '/support/warranty',
   },
   {
     messageKey: 'crashReplacement',
-    photo: '/media/company/about/hole-patterns/drilled-rim-lacing-photos/hope-32hole-3x-lacing.webp',
+    icon: 'lucide:refresh-cw',
     to: '/support/warranty/accidental-damage',
   },
   {
     messageKey: 'claimResponse',
-    photo: '/testreport/wheelsetassembly/4/wheelsbuilding-and-check-spoke-tension.webp',
+    icon: 'lucide:clock',
     to: '/support/warranty/accidental-damage#crash-replacement-claim-process',
   },
 ] as const
@@ -59,11 +59,20 @@ const coverageCards = [
   border-radius: 0.75rem;
 }
 
-.coverage-card__photo {
+.coverage-card__icon-panel {
+  display: grid;
   width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: cover;
+  min-height: 6rem;
+  place-items: center;
+  align-self: stretch;
+  background: var(--tz-site-accent-soft-surface);
+  color: var(--tz-site-accent);
+}
+
+.coverage-card__icon {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 1.75;
 }
 
 .coverage-card:hover h3, .coverage-card:focus-visible h3 {

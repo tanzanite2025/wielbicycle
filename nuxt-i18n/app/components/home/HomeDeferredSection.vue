@@ -8,7 +8,7 @@
     @pointerenter="mountSection"
   >
     <div
-      v-if="$slots.placeholder && !preserveServerRenderedSectionBeforeHydration && !hasMountedSectionContent"
+      v-if="$slots.placeholder && !preserveServerRenderedSectionBeforeHydration && !hasMountedSectionContent && !hasServerRenderedSectionContent"
       class="home-deferred-section__placeholder"
       aria-busy="true"
     >
@@ -16,7 +16,7 @@
     </div>
 
     <component
-      v-if="preserveServerRenderedSectionBeforeHydration || shouldMount"
+      v-if="preserveServerRenderedSectionBeforeHydration || shouldMount || hasServerRenderedSectionContent"
       :is="deferredComponent"
       v-bind="$attrs"
       @vue:mounted="markDeferredSectionContentAsMounted"
@@ -57,8 +57,12 @@ const props = withDefaults(defineProps<{
 const root = ref<HTMLElement | null>(null)
 const shouldMount = ref(false)
 const hasMountedSectionContent = ref(false)
+const hasServerRenderedSectionContent = ref(false)
 const nuxtApp = useNuxtApp()
-const preserveServerRenderedSectionBeforeHydration = import.meta.server || nuxtApp.isHydrating
+const isClientHydrating = ref(!import.meta.server && nuxtApp.isHydrating)
+const preserveServerRenderedSectionBeforeHydration = computed(
+  () => import.meta.server || isClientHydrating.value,
+)
 const deferredSectionContentComponent = defineAsyncComponent(props.loader)
 const deferredComponent = defineAsyncComponent({
   // Vue resolves this wrapper before running its hydration strategy. Resolve
@@ -115,6 +119,11 @@ const mountSection = () => {
 }
 
 onMounted(() => {
+  // Keep server-rendered sections visible while their hydration waits for the
+  // viewport. Empty sections show their client placeholder after hydration.
+  hasServerRenderedSectionContent.value = Boolean(root.value?.firstElementChild)
+  isClientHydrating.value = false
+
   if (shouldMount.value) return
   if (!root.value || typeof IntersectionObserver === 'undefined') {
     mountSection()

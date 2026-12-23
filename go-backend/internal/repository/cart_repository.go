@@ -94,16 +94,14 @@ func (r *CartRepository) FindBySessionID(sessionID string) (*product.Cart, error
 	return &cart, nil
 }
 
-// PruneInvalidVariantItems removes cart rows whose variant is no longer
-// purchasable. Variant-backed rows are valid only while the variant exists,
-// belongs to the cart row's product, is active, and has not been soft-deleted.
-// Product-level cart rows (variant_id IS NULL) are intentionally preserved.
+// PruneInvalidVariantItems removes cart rows whose SKU is no longer
+// purchasable. Every cart row must reference an active SKU owned by its product.
 func (r *CartRepository) PruneInvalidVariantItems(cartID uint) (int64, error) {
 	if cartID == 0 {
 		return 0, nil
 	}
 	result := r.db.
-		Where("cart_id = ? AND variant_id IS NOT NULL AND NOT EXISTS (?)", cartID,
+		Where("cart_id = ? AND NOT EXISTS (?)", cartID,
 			r.db.Model(&product.ProductVariant{}).
 				Select("1").
 				Where("product_variants.id = cart_items.variant_id").
@@ -156,22 +154,11 @@ func (r *CartRepository) RemoveItem(itemID uint) error {
 
 // FindItem 查找购物车项目
 func (r *CartRepository) FindItem(cartID, productID uint, variantID *uint) (*product.CartItem, error) {
-	return r.FindItemWithConfiguration(cartID, productID, variantID, product.DefaultConfigurationHash)
-}
-
-func (r *CartRepository) FindItemWithConfiguration(cartID, productID uint, variantID *uint, configurationHash string) (*product.CartItem, error) {
+	if variantID == nil || *variantID == 0 {
+		return nil, errors.New("variant ID is required")
+	}
 	var item product.CartItem
-	query := r.db.Where("cart_id = ? AND product_id = ?", cartID, productID)
-	if variantID != nil {
-		query = query.Where("variant_id = ?", *variantID)
-	} else {
-		query = query.Where("variant_id IS NULL")
-	}
-	if strings.TrimSpace(configurationHash) == "" {
-		configurationHash = product.DefaultConfigurationHash
-	}
-	query = query.Where("configuration_hash = ? OR (configuration_hash = '' AND ? = ?)", configurationHash, configurationHash, product.DefaultConfigurationHash)
-	err := query.First(&item).Error
+	err := r.db.Where("cart_id = ? AND product_id = ? AND variant_id = ?", cartID, productID, *variantID).First(&item).Error
 	if err != nil {
 		return nil, err
 	}
@@ -229,20 +216,12 @@ func (r *CartRepository) RestoreConsumedOrderItemsToOriginalCheckoutCart(cartID 
 			return fmt.Errorf("order item price: %w", priceErr)
 		}
 		cartItem.PriceMinor = priceMoney.AmountMinor()
-		configuration, hash, err := product.RestoreCartOptionSelectionsFromOrderConfiguration(item.ConfigurationSnapshotData)
-		if err != nil {
-			return fmt.Errorf("restore options for order item %d: %w", item.ID, err)
-		}
-		cartItem.ConfigurationData = configuration
-		cartItem.ConfigurationHash = hash
-
 		if err := r.db.
 			Clauses(clause.OnConflict{
 				Columns: []clause.Column{
 					{Name: "cart_id"},
 					{Name: "product_id"},
 					{Name: "variant_id"},
-					{Name: "configuration_hash"},
 				},
 				DoUpdates: clause.Assignments(map[string]interface{}{
 					"quantity":    gorm.Expr("quantity + ?", item.Quantity),
@@ -316,20 +295,15 @@ func (r *CartRepository) BulkUpsertItems(items []product.CartItem) error {
 	}
 	return r.db.Transaction(func(tx *gorm.DB) error {
 		for _, item := range items {
-			if strings.TrimSpace(item.ConfigurationHash) == "" {
-				item.ConfigurationHash = product.DefaultConfigurationHash
-			}
-			if len(item.ConfigurationData) == 0 {
-				item.ConfigurationData = product.DefaultConfigurationJSONBytes()
+			if item.VariantID == nil || *item.VariantID == 0 {
+				return errors.New("variant ID is required for cart items")
 			}
 			repo := &CartRepository{db: tx}
-			existing, err := repo.FindItemWithConfiguration(item.CartID, item.ProductID, item.VariantID, item.ConfigurationHash)
+			existing, err := repo.FindItem(item.CartID, item.ProductID, item.VariantID)
 			if err == nil {
 				existing.Quantity += item.Quantity
 				existing.PriceMinor = item.PriceMinor
 				existing.Currency = item.Currency
-				existing.ConfigurationData = item.ConfigurationData
-				existing.ConfigurationHash = item.ConfigurationHash
 				if err := tx.Save(existing).Error; err != nil {
 					return err
 				}
@@ -385,31 +359,15 @@ func (r *CartRepository) MergeGuestCartOnLogin(userID uint, sessionID string) er
 			return err
 		}
 		for _, guestItem := range guestItems {
-			if strings.TrimSpace(guestItem.ConfigurationHash) == "" {
-				guestItem.ConfigurationHash = product.DefaultConfigurationHash
-			}
-			if len(guestItem.ConfigurationData) == 0 {
-				guestItem.ConfigurationData = product.DefaultConfigurationJSONBytes()
+			if guestItem.VariantID == nil || *guestItem.VariantID == 0 {
+				return errors.New("variant ID is required for guest cart items")
 			}
 			var existing product.CartItem
-			itemQuery := tx.Where("cart_id = ? AND product_id = ?", userCart.ID, guestItem.ProductID)
-			if guestItem.VariantID == nil {
-				itemQuery = itemQuery.Where("variant_id IS NULL")
-			} else {
-				itemQuery = itemQuery.Where("variant_id = ?", *guestItem.VariantID)
-			}
-			configurationHash := strings.TrimSpace(guestItem.ConfigurationHash)
-			if configurationHash == "" {
-				configurationHash = product.DefaultConfigurationHash
-			}
-			itemQuery = itemQuery.Where("configuration_hash = ? OR (configuration_hash = '' AND ? = ?)", configurationHash, configurationHash, product.DefaultConfigurationHash)
-			findErr := itemQuery.First(&existing).Error
+			findErr := tx.Where("cart_id = ? AND product_id = ? AND variant_id = ?", userCart.ID, guestItem.ProductID, *guestItem.VariantID).First(&existing).Error
 			if findErr == nil {
 				existing.Quantity += guestItem.Quantity
 				existing.PriceMinor = guestItem.PriceMinor
 				existing.Currency = guestItem.Currency
-				existing.ConfigurationData = guestItem.ConfigurationData
-				existing.ConfigurationHash = guestItem.ConfigurationHash
 				if err := tx.Save(&existing).Error; err != nil {
 					return err
 				}

@@ -9,7 +9,42 @@
     "lateralRadialRunout": "Runout lateral dan radial",
     "dishOffset": "Penyimpangan pemusatan rim",
     "specialRequest": "Untuk penyesuaian khusus pada tegangan atau konfigurasi wheelset merek kami, hubungi kami sebelum memesan.",
-    "contact": "Hubungi kami"
+    "contact": "Hubungi kami",
+    "tension": {
+      "title": "Standar tegangan jari-jari tetap untuk wheelset bermerek",
+      "intro": "Wheelset lengkap dari merek kami menggunakan target tegangan tetap berdasarkan model. Target tidak disesuaikan sementara menurut berat pesepeda. Nilai aktual dibatasi oleh batas terendah yang berlaku pada rim, hub, dan sistem jari-jari.",
+      "unit": "Satuan: kgf",
+      "headers": {
+        "item": "Item standar",
+        "target": "Target",
+        "check": "Persyaratan pemeriksaan"
+      },
+      "rows": [
+        {
+          "item": "Target tegangan tiap sisi",
+          "target": "Tetap per model",
+          "check": "Gunakan kartu perakitan model. Jangan sesuaikan berdasarkan berat pesepeda."
+        },
+        {
+          "item": "Hubungan tegangan antarsisi",
+          "target": "Berdasarkan geometri hub",
+          "check": "Ikuti spesifikasi model dan pastikan rim berada di tengah."
+        },
+        {
+          "item": "Perbedaan maksimum pada sisi yang sama",
+          "target": "≤ 10 kgf",
+          "check": "Bandingkan semua jari-jari pada sisi yang sama setelah pelepasan tegangan."
+        },
+        {
+          "item": "Batas rim dan jari-jari",
+          "target": "Batas komponen",
+          "check": "Ikuti batas terendah yang ditetapkan untuk rim dan jari-jari."
+        }
+      ],
+      "noteLabel": "Catatan:",
+      "note": "Ini adalah standar tegangan terpadu untuk wheelset bermerek. Permintaan tegangan atau konfigurasi khusus harus dikonfirmasi kepada layanan pelanggan sebelum memesan. Rakitan khusus menggunakan referensi berat dan penggunaan yang terpisah di halaman layanan."
+    },
+    "customBuildLink": "Lihat layanan perakitan dan wheelset khusus"
   },
   "homePreview": {
     "viewGuide": "Lihat panduan pembuatan roda lengkap",

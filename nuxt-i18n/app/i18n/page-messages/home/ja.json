@@ -1,11 +1,15 @@
 {
+  "wheelsetBuildShowcase": {
+    "title": "私たちが組み上げたホイールセット",
+    "description": "チームが実際に組み上げたホイールセットをご紹介します。"
+  },
   "wheelsetCoverage": {
     "warranty": {
       "title": "5 年間の保証",
       "description": "対象のホイールとリムを購入日から 5 年間保証します。"
     },
     "crashReplacement": {
-      "title": "3 年間のクラッシュ交換",
+      "title": "クラッシュ時の交換割引",
       "description": "対象製品の最初の購入者は、購入から 3 年以内なら事故による交換品を 10％ 引きで購入できます。"
     },
     "claimResponse": {

@@ -1,8 +1,6 @@
 package cart
 
 import (
-	"encoding/json"
-
 	"commerce-platform/internal/api/v1/publicmedia"
 	productdomain "commerce-platform/internal/domain/product"
 )
@@ -21,8 +19,6 @@ type PublicCartItem struct {
 	Quantity          int                `json:"quantity"`
 	PriceMinor        int64              `json:"price_minor"`
 	Currency          string             `json:"currency"`
-	Configuration     json.RawMessage    `json:"configuration,omitempty"`
-	ConfigurationHash string             `json:"configuration_hash,omitempty"`
 	Product           *PublicCartProduct `json:"product,omitempty"`
 	Variant           *PublicCartVariant `json:"variant,omitempty"`
 }
@@ -50,7 +46,7 @@ type PublicCartVariant struct {
 
 type PublicCartMedia struct {
 	MediaType     string                            `json:"media_type"`
-	Role          string                            `json:"role"`
+	VariantID     *uint                             `json:"variant_id,omitempty"`
 	URL           string                            `json:"url"`
 	ThumbnailURL  string                            `json:"thumbnail_url,omitempty"`
 	PosterURL     string                            `json:"poster_url,omitempty"`
@@ -88,8 +84,6 @@ func PublicCartSummaryFromDomain(summary *productdomain.CartSummary, resolvers .
 			Quantity:          item.Quantity,
 			PriceMinor:        item.PriceMinor,
 			Currency:          item.Currency,
-			Configuration:     append(json.RawMessage(nil), item.ConfigurationData...),
-			ConfigurationHash: item.ConfigurationHash,
 		}
 		if item.Variant != nil {
 			variantPriceMoney, _ := item.Variant.PriceMoney()
@@ -150,7 +144,7 @@ func publicCartMediaFromDomain(items []productdomain.ProductMedia, resolver publ
 		}
 		media = append(media, PublicCartMedia{
 			MediaType:     item.MediaType,
-			Role:          item.Role,
+			VariantID:     item.VariantID,
 			URL:           publicmedia.URL(resolver, item.URL),
 			ThumbnailURL:  publicmedia.URL(resolver, item.ThumbnailURL),
 			PosterURL:     publicmedia.URL(resolver, item.PosterURL),

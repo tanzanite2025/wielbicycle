@@ -15,16 +15,17 @@
       "description": "스포크 장력 목표, 범위 및 빌드 점검."
     },
     "assembly": {
-      "label": "휠 제작 및 품질 검사",
+      "label": "완성 휠셋 조립 및 검사",
       "authorByline": "By {author}",
-      "description": "브랜드 완성 휠셋에 공통 적용되는 레이스 등급 출고 기준과 조립 과정, 장력·런아웃·센터링 최종 검사를 확인하세요.",
-      "searchTitle": "브랜드 휠셋 출고 기준 및 품질 검사",
+      "description": "브랜드 완성 휠셋의 공통 조립 기준, 고정 장력 목표와 런아웃, 센터링, 출고 전 검사 과정을 확인하세요.",
+      "searchTitle": "완성 휠셋 조립 및 검사 기준",
       "searchImageAlt": "휠 제작 및 트루잉 중 스포크 장력 확인",
       "breadcrumbHome": "홈",
       "structuredDataAssemblyName": "휠셋 조립 지침",
       "structuredDataAssemblyDescription": "구성품 준비, 스포크 레이싱 및 니플 설치, 점진적 인장, 트루잉, 응력 완화, 런아웃 및 휠 접시의 최종 검사를 다룹니다.",
-      "structuredDataTensionName": "맞춤 휠 조립 스포크 장력 안내",
-      "structuredDataTensionDescription": "긴장은 바퀴의 영혼이다. 우리는 다음을 기반으로 장력을 맞춤화합니다.라이더 무게,사용법, 그리고림 소재강성, 내구성 및 편안함의 균형을 유지합니다."
+      "structuredDataTensionName": "브랜드 완성 휠셋 조립 및 검사",
+      "structuredDataTensionDescription": "브랜드 완성 휠셋에 적용되는 고정 장력과 품질 검사 기준을 확인하세요.",
+      "searchDescription": "브랜드 완성 휠셋에 공통 적용되는 고정 장력 기준과 최종 품질 검사입니다. 커스텀 조립은 체중과 사용 목적에 따른 별도 참고값을 사용합니다."
     }
   }
 }

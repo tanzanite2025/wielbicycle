@@ -8,6 +8,12 @@ import {
   type StorefrontMediaContext,
 } from '~/utils/storefrontMedia'
 import { majorToMinor } from '~/utils/money'
+import {
+  findPrimaryProductMediaItem,
+  getProductLevelMediaItems,
+  getVariantLevelMediaItems,
+  getVisibleProductMediaItems,
+} from '~/utils/productMediaScopesAndPrimaryImage'
 import { buildProductPath } from '~/utils/seo/urls'
 import { isProductCategoryVisibleInStorefront, useProductCategories } from '~/composables/useProductCategories'
 
@@ -149,7 +155,6 @@ export interface ShopProductCartOptions {
   thumbnail?: string
   weightGrams?: number | null
   fulfillmentMode?: ShopProductFulfillmentMode
-  selectedOptions?: Array<{ group_slug: string; value_keys: string[] }>
 }
 
 const toFiniteNumber = (value: unknown, fallback = 0) => {
@@ -354,10 +359,6 @@ const normalizeImageVariants = (
   }, {})
 }
 
-const pickPreferredImageMedia = (items: any[]) => (
-  items.find((item: any) => item?.is_primary || item?.role === 'primary') || items[0] || null
-)
-
 const normalizeVariantMediaFields = (
   value: any,
   mediaContext: StorefrontMediaContext,
@@ -387,36 +388,13 @@ const normalizeVariantMediaFields = (
   }
 }
 
-const variantOptionValueIds = (
-  variant: ShopProductVariant,
-  rawOptionValues: any[],
-): Set<number> => {
-  const ids = new Set<number>()
-  rawOptionValues.forEach((optionValue: any) => {
-    const id = toOptionalPositiveNumber(optionValue?.id)
-    const specSlug = String(optionValue?.spec_slug || '').trim()
-    const valueKey = String(optionValue?.value_key || '').trim()
-    if (!id || !specSlug || !valueKey) return
-    if (variant.optionValues[specSlug] !== valueKey) return
-    ids.add(id)
-  })
-  return ids
-}
-
 const attachVariantMedia = (
   variants: ShopProductVariant[],
   imageMedia: any[],
-  rawOptionValues: any[],
   mediaContext: StorefrontMediaContext,
 ): ShopProductVariant[] => variants.map((variant) => {
-  const exactVariantMedia = imageMedia.filter((item: any) => (
-    Number(item?.variant_id || 0) === Number(variant.id)
-  ))
-  const optionValueIds = variantOptionValueIds(variant, rawOptionValues)
-  const optionMedia = optionValueIds.size
-    ? imageMedia.filter((item: any) => optionValueIds.has(Number(item?.variant_option_value_id || 0)))
-    : []
-  const scopedMedia = pickPreferredImageMedia(exactVariantMedia) || pickPreferredImageMedia(optionMedia)
+  const exactVariantMedia = getVariantLevelMediaItems(imageMedia, variant.id)
+  const scopedMedia = findPrimaryProductMediaItem(exactVariantMedia)
   if (!scopedMedia) return variant
 
   const media = normalizeVariantMediaFields(scopedMedia, mediaContext)
@@ -508,17 +486,13 @@ export const normalizeShopProduct = (
       ''
   ).trim()
   const media = Array.isArray(item?.media) ? item.media : []
-  const imageMedia = media.filter((mediaItem: any) => {
-    return mediaItem?.media_type === 'image' && mediaItem?.url && mediaItem?.is_visible !== false
-  })
-  const primaryMediaImage =
-    imageMedia.find((mediaItem: any) => mediaItem?.is_primary || mediaItem?.role === 'primary') ||
-    imageMedia[0]
+  const imageMedia = getVisibleProductMediaItems(media).filter(mediaItem => mediaItem.media_type === 'image')
+  const productImageMedia = getProductLevelMediaItems(imageMedia)
+  const primaryMediaImage = findPrimaryProductMediaItem(productImageMedia)
   const imageVariants = normalizeImageVariants(primaryMediaImage?.image_variants, mediaContext)
   const variantsWithMedia = attachVariantMedia(
     variants,
     imageMedia,
-    Array.isArray(item?.variant_option_values) ? item.variant_option_values : [],
     mediaContext,
   )
   const thumbnail = normalizeStorefrontMediaUrl(
@@ -685,24 +659,30 @@ export function useShopProducts() {
     product: ShopProduct,
     options: ShopProductCartOptions = {}
   ): Omit<CartItem, 'quantity'> => {
-    const variantId =
+    const requestedVariantId =
       options.variantId === undefined ? product.defaultVariantId : options.variantId
-    const selectedVariant = variantId
-      ? product.variants.find(variant => Number(variant.id) === Number(variantId)) || null
-      : product.variants.find(variant => variant.isDefault) || product.variants[0] || null
-    const currency = normalizeCurrencyCode(options.currency || selectedVariant?.currency || product.currency) || baseCurrency.value || 'USD'
+    const selectedVariant = requestedVariantId
+      ? product.variants.find(variant => Number(variant.id) === Number(requestedVariantId)) || null
+      : requestedVariantId === null
+        ? null
+        : product.variants.find(variant => variant.isDefault) || product.variants[0] || null
+    if (!selectedVariant) {
+      throw new Error(`A purchasable SKU is required for product ${product.productId}`)
+    }
+    const variantId = selectedVariant.id
+    const currency = normalizeCurrencyCode(options.currency || selectedVariant.currency || product.currency) || baseCurrency.value || 'USD'
     const priceMinor = options.priceMinor ?? majorToMinor(
-      product.priceNumber,
+      selectedVariant.priceNumber,
       currency,
     )
-    const variantThumbnail = selectedVariant?.thumbnail || selectedVariant?.image
+    const variantThumbnail = selectedVariant.thumbnail || selectedVariant.image
     const thumbnail = normalizeStorefrontMediaUrl(
       options.thumbnail ?? variantThumbnail ?? product.thumbnail,
       mediaContext,
     ) || undefined
     const title = options.title ?? product.title
-    const sku = options.sku ?? selectedVariant?.sku ?? product.sku
-    const weightGrams = options.weightGrams ?? selectedVariant?.weightGrams ?? null
+    const sku = options.sku ?? selectedVariant.sku ?? product.sku
+    const weightGrams = options.weightGrams ?? selectedVariant.weightGrams ?? null
     const fulfillmentMode = options.fulfillmentMode ?? product.fulfillmentMode
 
     return {
@@ -718,8 +698,7 @@ export function useShopProducts() {
       image: thumbnail,
       thumbnail,
       weight_grams: weightGrams || undefined,
-		fulfillment_mode: fulfillmentMode,
-		selected_options: options.selectedOptions || [],
+      fulfillment_mode: fulfillmentMode,
     }
   }
 

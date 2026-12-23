@@ -2,13 +2,13 @@ import { ref } from 'vue'
 import { toast } from 'vue-sonner'
 import mediaApi from '@/api/media'
 import { validateUploadFile } from '@/lib/uploadSpecs'
+import type { ProductMediaType } from '@/modules/product/productEditorTypes'
 import {
   createProductMediaItem,
-  getProductMediaRoleOptions,
-  getProductMediaTypeLabel,
+  getProductMediaScopeKey,
   normalizeProductMediaForPayload,
   normalizeProductMediaOrder
-} from '@/lib/productMedia'
+} from '@/lib/productMediaForm'
 
 const imageVariantsFromAsset = (asset: any): Record<string, any> => {
   const derivatives = Array.isArray(asset?.derivatives) ? asset.derivatives : []
@@ -36,39 +36,39 @@ export const useProductMediaManager = (productForm: any, options: Record<string,
   const clearFieldError = options.clearFieldError || (() => {})
 
   const normalizeMediaOrder = () => normalizeProductMediaOrder(productForm.media)
-  const mediaTypeLabel = getProductMediaTypeLabel
-  const mediaRoleOptions = getProductMediaRoleOptions
 
-  const addMediaUrl = (type: string) => {
-    const hasPrimaryImage = productForm.media.some((item) => item.media_type === 'image' && item.is_primary)
+  const addMediaUrl = (type: ProductMediaType) => {
+    const hasProductPrimaryImage = productForm.media.some((item) => (
+      item.media_type === 'image' && getProductMediaScopeKey(item) === 'product' && item.is_primary
+    ))
     productForm.media.push(createProductMediaItem({
       media_type: type,
-      role: type === 'video' ? 'video' : hasPrimaryImage ? 'gallery' : 'primary',
-      is_primary: type === 'image' && !hasPrimaryImage
+      is_primary: type === 'image' && !hasProductPrimaryImage
     }, productForm.media.length * 10))
     normalizeMediaOrder()
     clearFieldError('media')
   }
 
-  const appendUploadedMedia = (asset: any, type: string) => {
+  const appendUploadedMedia = (asset: any, type: ProductMediaType) => {
     const mediaType = asset?.media_type || type
     const imageVariants = mediaType === 'image' ? imageVariantsFromAsset(asset) : {}
-    const hasPrimaryImage = productForm.media.some((item) => item.media_type === 'image' && item.is_primary)
+    const hasProductPrimaryImage = productForm.media.some((item) => (
+      item.media_type === 'image' && getProductMediaScopeKey(item) === 'product' && item.is_primary
+    ))
     productForm.media.push(createProductMediaItem({
       media_asset_id: asset?.id || null,
       media_type: mediaType,
-      role: mediaType === 'video' ? 'video' : hasPrimaryImage ? 'gallery' : 'primary',
       url: asset?.url || '',
       thumbnail_url: mediaType === 'image' ? thumbnailFromImageVariants(imageVariants) : '',
       image_variants: imageVariants,
       alt: asset?.alt || '',
       title: asset?.original_filename || asset?.filename || '',
-      is_primary: mediaType === 'image' && !hasPrimaryImage
+      is_primary: mediaType === 'image' && !hasProductPrimaryImage
     }, productForm.media.length * 10))
     normalizeMediaOrder()
   }
 
-  const handleMediaUpload = async (event: Event, type: string) => {
+  const handleMediaUpload = async (event: Event, type: ProductMediaType) => {
     const input = event.target as HTMLInputElement
     const files = Array.from(input.files || [])
     input.value = ''
@@ -103,10 +103,13 @@ export const useProductMediaManager = (productForm: any, options: Record<string,
   }
 
   const setPrimaryMedia = (index: number) => {
+    const selectedMedia = productForm.media[index]
+    if (!selectedMedia || selectedMedia.media_type !== 'image') return
+    const selectedScopeKey = getProductMediaScopeKey(selectedMedia)
+
     productForm.media.forEach((item, currentIndex) => {
-      if (item.media_type !== 'image') return
+      if (item.media_type !== 'image' || getProductMediaScopeKey(item) !== selectedScopeKey) return
       item.is_primary = currentIndex === index
-      item.role = currentIndex === index ? 'primary' : (item.role === 'primary' ? 'gallery' : item.role)
     })
   }
 
@@ -119,12 +122,15 @@ export const useProductMediaManager = (productForm: any, options: Record<string,
   }
 
   const removeMedia = (index: number) => {
+    const removedMedia = productForm.media[index]
+    const removedScopeKey = removedMedia ? getProductMediaScopeKey(removedMedia) : ''
     const [removed] = productForm.media.splice(index, 1)
     if (removed?.is_primary) {
-      const nextImage = productForm.media.find((item) => item.media_type === 'image')
+      const nextImage = productForm.media.find((item) => (
+        item.media_type === 'image' && getProductMediaScopeKey(item) === removedScopeKey
+      ))
       if (nextImage) {
         nextImage.is_primary = true
-        nextImage.role = 'primary'
       }
     }
     normalizeMediaOrder()
@@ -134,8 +140,6 @@ export const useProductMediaManager = (productForm: any, options: Record<string,
 
   return {
     uploadingMedia,
-    mediaTypeLabel,
-    mediaRoleOptions,
     addMediaUrl,
     handleMediaUpload,
     setPrimaryMedia,

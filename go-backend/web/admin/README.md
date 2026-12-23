@@ -85,6 +85,8 @@ web/admin/
 
 - Admin global search boundaries and extension guide: [admin-global-search-module-boundaries-and-extension-guide.md](admin-global-search-module-boundaries-and-extension-guide.md)
 - Product SKU complete-cost editor, tabs, and profitability calculation contract: [product-sku-cost-profitability-editor-tabs-and-required-fields.md](product-sku-cost-profitability-editor-tabs-and-required-fields.md)
+- Product and SKU image ownership and primary image rules: [商品图片与SKU主图关联规则.md](商品图片与SKU主图关联规则.md)
+- Homepage wheelset build showcase collection and gallery boundaries: [首页编轮组作品展示集合与品牌图库边界设计说明.md](首页编轮组作品展示集合与品牌图库边界设计说明.md)
 - Carbon rim SKU customer option groups and media association design: [车圈SKU用户选项分组与媒体关联设计说明.md](车圈SKU用户选项分组与媒体关联设计说明.md)
 - Carbon wheelset SKU customer purchase choices and technical specifications: [碳纤维轮组SKU用户购买选项与技术规格说明.md](碳纤维轮组SKU用户购买选项与技术规格说明.md)
 - Backend guide: `../../README.md`
