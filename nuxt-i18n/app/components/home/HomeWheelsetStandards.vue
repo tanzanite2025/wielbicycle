@@ -5,16 +5,13 @@
   >
     <div class="wheelset-standards__head">
       <div class="wheelset-standards__heading">
-        <p class="wheelset-standards__eyebrow">
+        <h2 id="wheelset-standards-title" class="wheelset-standards__eyebrow">
           <Icon name="lucide:badge-check" aria-hidden="true" />
           {{ t('home.wheelsetStandards.eyebrow') }}
+        </h2>
+        <p class="home-section-description mt-2 tz-text-secondary">
+          {{ t('home.wheelsetStandards.description') }}
         </p>
-        <h3
-          id="wheelset-standards-title"
-          class="wheelset-standards__title mt-3 max-w-3xl text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl"
-        >
-          {{ t('home.wheelsetStandards.title') }}
-        </h3>
       </div>
 
       <div class="wheelset-standards__controls">
@@ -60,7 +57,7 @@
 
         <div class="wheelset-standards__copy">
           <span class="wheelset-standards__step">{{ t(`${step.messageKey}.step`) }}</span>
-          <h4>{{ t(`${step.messageKey}.title`) }}</h4>
+          <h3>{{ t(`${step.messageKey}.title`) }}</h3>
           <p>{{ t(`${step.messageKey}.description`) }}</p>
         </div>
       </article>
@@ -188,7 +185,7 @@ onBeforeUnmount(() => {
   padding: 0.25rem 0.75rem;
   background: rgba(5, 150, 105, 0.1);
   color: var(--tz-site-accent);
-  font-size: 14px;
+  font-size: var(--home-section-heading-font-size);
   font-weight: 600;
   letter-spacing: 0.16em;
   line-height: 1.25;
@@ -364,7 +361,7 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
-.wheelset-standards__copy h4 {
+.wheelset-standards__copy h3 {
   margin: 0.4rem 0 0;
   color: var(--tz-text-primary);
   font-size: 0.9375rem;

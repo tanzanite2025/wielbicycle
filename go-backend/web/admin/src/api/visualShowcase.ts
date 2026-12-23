@@ -11,7 +11,9 @@ import type {
   VisualShowcaseAdministrationItemApiRecord,
   VisualShowcaseAdministrationItemSavePayload,
   VisualShowcaseAdministrationResponse,
+  VisualShowcaseImagePlacement,
 } from '@/modules/visual-showcase/visualShowcaseTypes'
+import { HOME_WHEELSET_BUILDS_SHOWCASE_COLLECTION_KEY, HOME_WHEELSET_BUILDS_SHOWCASE_STORAGE_LOCALE } from '@/modules/visual-showcase/homeWheelsetBuildsShowcaseDefinition'
 import { HOME_HERO_VISUAL_SHOWCASE_KEY } from '@/modules/visual-showcase/visualShowcaseTypes'
 
 const visualShowcaseAdministrationEndpoint = (showcaseKey: string): string => (
@@ -46,6 +48,14 @@ const readVisualShowcaseUploadResponse = (
   return requireApiObjectField<VisualShowcaseAdministrationImageUploadResponse>(payload, 'asset', endpoint)
 }
 
+async function replaceVisualShowcasePlacements(showcaseKey: string, locale: string, items: VisualShowcaseImagePlacement[]) {
+  const endpoint = visualShowcaseAdministrationEndpoint(showcaseKey)
+  return readVisualShowcaseAdministrationResponse(
+    await axios.put(endpoint, { locale, items }, { suppressGlobalErrorToast: showcaseKey === HOME_HERO_VISUAL_SHOWCASE_KEY }),
+    endpoint,
+  )
+}
+
 export const visualShowcaseApi = {
   async getItems(showcaseKey: string, locale: string): Promise<VisualShowcaseAdministrationResponse> {
     const endpoint = visualShowcaseAdministrationEndpoint(showcaseKey)
@@ -75,11 +85,11 @@ export const visualShowcaseApi = {
     locale: string,
     items: VisualShowcaseAdministrationItemSavePayload[],
   ): Promise<VisualShowcaseAdministrationResponse> {
-    const endpoint = visualShowcaseAdministrationEndpoint(showcaseKey)
-    return readVisualShowcaseAdministrationResponse(
-      await axios.put(endpoint, { locale, items }, { suppressGlobalErrorToast: showcaseKey === HOME_HERO_VISUAL_SHOWCASE_KEY }),
-      endpoint,
-    )
+    return replaceVisualShowcasePlacements(showcaseKey, locale, items)
+  },
+
+  replaceWheelsetBuildImages(items: VisualShowcaseImagePlacement[]) {
+    return replaceVisualShowcasePlacements(HOME_WHEELSET_BUILDS_SHOWCASE_COLLECTION_KEY, HOME_WHEELSET_BUILDS_SHOWCASE_STORAGE_LOCALE, items)
   },
 
   async saveSingleVisualShowcaseItem(

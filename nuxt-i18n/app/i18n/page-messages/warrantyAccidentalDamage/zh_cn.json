@@ -1,5 +1,15 @@
 {
   "title": "意外损坏",
+  "faqQuestions": {
+    "eligibleProducts": "哪些轮组和轮圈可以申请撞车替换？",
+    "secondhandPurchase": "买的是二手轮组，还能申请吗？",
+    "claimDeadline": "购买后多久内可以申请？",
+    "replacementDiscount": "替换产品可以享受多少折扣？",
+    "shippingAndTaxes": "运费、关税和其他税费由谁承担？",
+    "returnDamagedProduct": "需要寄回损坏的轮组或轮圈吗？",
+    "replacementWarranty": "换了轮圈，质保期会重新计算吗？",
+    "reportReplacementIssue": "收到的替换产品有问题，最晚什么时候要反馈？"
+  },
   "sections": {
     "scope": {
       "title": "适用范围",

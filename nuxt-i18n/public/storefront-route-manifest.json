@@ -1,5 +1,10 @@
 {
-  "version": "2026-12-21",
+  "version": "2026-12-23",
+  "frontend_maintained_faq_routes": [
+    "/support/warranty/accidental-damage",
+    "/policies/privacy",
+    "/tools/tire-rim-width-compatibility-engine"
+  ],
   "routes": [
     {
       "key": "tools",

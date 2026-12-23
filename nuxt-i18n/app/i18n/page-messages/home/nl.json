@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Categorieën"
+  },
   "wheelsetBuildShowcase": {
     "title": "Wielsets die we hebben gebouwd",
     "description": "Een selectie wielsets die door ons team zijn opgebouwd."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5 jaar garantie",
-      "description": "De garantie op in aanmerking komende wielen en velgen geldt vijf jaar vanaf de aankoop."
+      "title": "3 jaar garantie",
+      "description": "De garantie op in aanmerking komende wielen en velgen geldt drie jaar vanaf de aankoop."
     },
     "crashReplacement": {
       "title": "Korting op vervanging na een crash",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Klaar om je favoriete producten te kiezen?",
     "subtitle": "Blader nu door onze producten of verken de galerij om meer uitvoeringen en details te zien.",
     "primary": "Winkel",
     "secondary": "Galerij",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Normen voor wielsets",
-    "title": "Weet wat er wordt gecontroleerd voordat het wordt verzonden",
+    "description": "Weet wat er wordt gecontroleerd voordat het wordt verzonden",
     "ariaLabel": "Normen voor wielsets",
     "previous": "Toon vorige wielset standaard",
     "next": "Toon volgende wielset standaard",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galerij",
-    "title": "Merk foto",
+    "title": "Galerij",
     "ariaLabel": "Merk fotocarrousel",
     "previous": "Toon vorige merkfoto",
     "next": "Toon volgende merkfoto",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "Gerelateerde producten",
     "lightboxNoRelatedProducts": "Geen gerelateerde producten geconfigureerd."
   },
-  "storePicksGuide": {
-    "heading": "Koopadvies en ondersteuning",
-    "precisionMatching": {
-      "title": "Precisiematching nodig?",
-      "description": "Bekijk hieronder hoe u kunt kiezen.",
-      "action": "Bekijk hoe u kunt kiezen"
-    },
-    "customProduction": {
-      "title": "Bulkmaatwerk of partnerschap?",
-      "description": "Bekijk onze aangepaste bestelling en volledige productieworkflow.",
-      "action": "Bekijk aangepaste workflow"
-    },
-    "productGallery": {
-      "title": "Wilt u eerst door de productgalerij bladeren?",
-      "description": "Bekijk onze productgalerij voordat u beslist.",
-      "action": "Bekijk productgalerij"
-    },
-    "paymentSafety": {
-      "title": "Betaling en veiligheid na verkoop",
-      "description": "Bekijk de betaling en after-sales bescherming in Shop with Confidence.",
-      "action": "Bekijk veiligheidsdetails"
-    },
-    "quickbuyBuild": {
-      "title": "Wil je een wielset bouwen met je eigen componenten?",
-      "description": "Open de QuickBuy-stappenkiezer om uw eigen componenten en bouwpad te kiezen.",
-      "action": "Open SnelKoop"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Winkelkeuzes",
-    "heading": "Uitgelichte keuzes uit onze winkel",
+    "heading": "Winkelkeuzes",
     "shopAll": "Winkel alles",
     "cardAction": "Bekijk meer",
     "localeFallbackTitle": "De standaard winkelkeuzes gebruiken",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "U kunt voorlopig door alle producten bladeren."
   },
   "purchasePath": {
-    "eyebrow": "Koopgids",
-    "title": "Weet u niet zeker welke wielset bij uw fiets past?",
+    "title": "Koopgids",
     "cards": {
       "fitGuide": {
         "title": "Hulp nodig bij het controleren van de compatibiliteit?",

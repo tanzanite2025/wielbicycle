@@ -27,6 +27,7 @@ type visualShowcaseCollectionDefinition struct {
 	allowsTargetURL               bool
 	requiresHomeProductTargetURL  bool
 	forcesPublished               bool
+	usesImageOnlyItems            bool
 	includesUnpublishedInResponse bool
 	keepsRequestedLocaleEmpty     bool
 	usesFixedPositionSlots        bool
@@ -61,6 +62,7 @@ var visualShowcaseCollectionDefinitions = map[string]visualShowcaseCollectionDef
 		defaultImageHeight:     HomeWheelsetBuildsImageDimension,
 		imageAspectRatioWidth:  1,
 		imageAspectRatioHeight: 1,
+		usesImageOnlyItems:     true,
 	},
 	EditorialVisualShowcaseCollectionKey: {
 		maximumItemCount:       maxHomeVisualTileItems,

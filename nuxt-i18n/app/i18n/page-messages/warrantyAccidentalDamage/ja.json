@@ -1,5 +1,15 @@
 {
   "title": "偶発的な損傷",
+  "faqQuestions": {
+    "eligibleProducts": "事故による交換の対象となるホイールやリムはどれですか？",
+    "secondhandPurchase": "中古で購入したホイールセットでも申請できますか？",
+    "claimDeadline": "購入からいつまで交換を申請できますか？",
+    "replacementDiscount": "交換品にはどのくらいの割引が適用されますか？",
+    "shippingAndTaxes": "送料や関税、その他の税金は誰が負担しますか？",
+    "returnDamagedProduct": "破損したホイールやリムを返送する必要はありますか？",
+    "replacementWarranty": "リムを交換すると保証期間はリセットされますか？",
+    "reportReplacementIssue": "交換品に問題がある場合、いつまでに連絡すればよいですか？"
+  },
   "sections": {
     "scope": {
       "title": "適用範囲",

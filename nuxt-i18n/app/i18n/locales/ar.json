@@ -855,7 +855,7 @@
       "noResults": "لم يتم العثور على FAQ تطابق \"{query}\"",
       "loadingAnswers": "جار تحميل الإجابات",
       "illustrationAlt": "صورة FAQ",
-      "selectQuestion": "Select a question to view the answer.",
+      "selectQuestion": "اختر سؤالًا لعرض الإجابة.",
       "viewSourcePage": "عرض الصفحة المصدر",
       "pagesAriaLabel": "FAQ pages",
       "pagesLabel": "FAQ pages",

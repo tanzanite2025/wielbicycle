@@ -855,7 +855,7 @@
       "noResults": "Geen FAQ gevonden voor \"{query}\"",
       "loadingAnswers": "Antwoorden laden",
       "illustrationAlt": "FAQ-afbeelding",
-      "selectQuestion": "Select a question to view the answer.",
+      "selectQuestion": "Selecteer een vraag om het antwoord te bekijken.",
       "viewSourcePage": "Bronpagina bekijken",
       "pagesAriaLabel": "FAQ pages",
       "pagesLabel": "FAQ pages",

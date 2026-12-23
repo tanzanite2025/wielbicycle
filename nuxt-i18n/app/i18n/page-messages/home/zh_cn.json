@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "分类"
+  },
   "wheelsetBuildShowcase": {
     "title": "我们编过的轮组",
     "description": "看看我们实际编制过的不同轮组作品。"
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5 年质保",
-      "description": "符合条件的轮组和轮圈，自购买日起享 5 年质保。"
+      "title": "3 年质保",
+      "description": "符合条件的轮组和轮圈，自购买日起享 3 年质保。"
     },
     "crashReplacement": {
       "title": "撞车替换优惠",
@@ -51,7 +54,7 @@
   },
   "mainProductCategories": {
     "eyebrow": "本店精选",
-    "heading": "本店主力产品精选",
+    "heading": "精选",
     "shopAll": "查看所有商品",
     "cardAction": "查看更多",
     "localeFallbackTitle": "正在使用默认精选",
@@ -64,34 +67,6 @@
     "emptyConfiguredDescription": "精选内容更新期间，你仍可浏览全部商品。",
     "emptyUnconfiguredTitle": "本店精选暂未设置",
     "emptyUnconfiguredDescription": "你可以先浏览全部商品。"
-  },
-  "storePicksGuide": {
-    "heading": "选购与服务支持",
-    "precisionMatching": {
-      "title": "需要精准匹配？",
-      "description": "下方可查看如何选择。",
-      "action": "查看如何选择"
-    },
-    "customProduction": {
-      "title": "批量定制或寻求合作？",
-      "description": "查看我们的定制与生产全流程。",
-      "action": "查看定制流程"
-    },
-    "productGallery": {
-      "title": "或者先查看我们的产品图集？",
-      "description": "先了解产品图集，再决定选择。",
-      "action": "查看产品图集"
-    },
-    "paymentSafety": {
-      "title": "支付与售后安全",
-      "description": "查看放心购物中的支付与售后保障。",
-      "action": "查看安全保障"
-    },
-    "quickbuyBuild": {
-      "title": "想与众不同，自选配件组装轮组？",
-      "description": "打开 QuickBuy 步骤选择弹窗，自选配件组装轮组。",
-      "action": "打开 QuickBuy"
-    }
   },
   "shopWithConfidence": {
     "eyebrow": "付款保障",
@@ -232,7 +207,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "轮组标准",
-    "title": "在发货前，我们会检查这些项目",
+    "description": "在发货前，我们会检查这些项目",
     "ariaLabel": "轮组标准",
     "previous": "显示上一项轮组标准",
     "next": "显示下一项轮组标准",
@@ -284,8 +259,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "图库",
-    "title": "品牌图片",
+    "title": "图库",
     "viewMore": "查看更多",
     "ariaLabel": "品牌图片轮播",
     "previous": "显示上一张品牌图片",
@@ -336,15 +310,13 @@
     }
   },
   "finalCta": {
-    "title": "准备好挑选您心仪的产品了吗？",
     "subtitle": "立即浏览我们的产品，或浏览图库以查看更多构建和细节。",
     "primary": "店铺",
     "secondary": "画廊",
     "readyToRide": "准备就绪"
   },
   "purchasePath": {
-    "eyebrow": "购买指南",
-    "title": "不确定哪套轮组适合您的自行车？",
+    "title": "购买指南",
     "cards": {
       "fitGuide": {
         "title": "需要帮助确认兼容性吗？",

@@ -64,21 +64,24 @@ export interface VisualShowcaseAdministrationItemFormState {
   height: number
 }
 
-export interface VisualShowcaseAdministrationItemSavePayload {
+export interface VisualShowcaseImagePlacement {
   image_url: string
   thumbnail_url: string
   storage_key: string
+  desktop_order: number
+  is_published: boolean
+  width: number
+  height: number
+}
+
+export interface VisualShowcaseAdministrationItemSavePayload extends VisualShowcaseImagePlacement {
   title: string
   caption: string
   alt_text: string
-  desktop_order: number
   mobile_pair_index: number
   target_url: string
   target_label: string
   layout_variant: VisualShowcaseLayoutVariant
-  is_published: boolean
-  width: number
-  height: number
 }
 
 export interface VisualShowcaseAdministrationReplacePayload {

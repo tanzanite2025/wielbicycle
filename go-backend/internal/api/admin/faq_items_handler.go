@@ -49,6 +49,7 @@ func (h *FAQHandler) ListFAQs(c *gin.Context) {
 // ListFAQGroups 获取按页面/分类分组的 FAQ 管理列表
 // GET /api/admin/faqs/grouped
 func (h *FAQHandler) ListFAQGroups(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
 	locale := c.Query("locale")
 	pageID := c.Query("page_id")
 	status := c.Query("status")

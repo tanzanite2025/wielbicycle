@@ -12,7 +12,7 @@
     "noResults": "Ingen FAQ fundet for \"{query}\"",
     "loadingAnswers": "Indlæser svar",
     "illustrationAlt": "FAQ-illustration",
-    "selectQuestion": "Select a question to view the answer.",
+    "selectQuestion": "Vælg et spørgsmål for at se svaret.",
     "viewSourcePage": "Se kildesiden",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",

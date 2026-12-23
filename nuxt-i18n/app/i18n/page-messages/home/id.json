@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Kategori"
+  },
   "wheelsetBuildShowcase": {
     "title": "Wheelset yang telah kami rakit",
     "description": "Pilihan wheelset yang dirakit oleh tim kami."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "Garansi 5 tahun",
-      "description": "Roda dan pelek yang memenuhi syarat mendapat garansi lima tahun sejak tanggal pembelian."
+      "title": "Garansi 3 tahun",
+      "description": "Roda dan pelek yang memenuhi syarat mendapat garansi tiga tahun sejak tanggal pembelian."
     },
     "crashReplacement": {
       "title": "Diskon penggantian akibat kecelakaan",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Siap Memilih Produk Favorit Anda?",
     "subtitle": "Jelajahi produk kami sekarang, atau jelajahi galeri untuk melihat lebih banyak bentuk dan detail.",
     "primary": "Toko",
     "secondary": "Galeri",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Standar pasangan roda",
-    "title": "Ketahui apa yang diperiksa sebelum dikirimkan",
+    "description": "Ketahui apa yang diperiksa sebelum dikirimkan",
     "ariaLabel": "Standar pasangan roda",
     "previous": "Tampilkan standar wheelset sebelumnya",
     "next": "Tampilkan standar wheelset berikutnya",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galeri",
-    "title": "Foto Merek",
+    "title": "Galeri",
     "ariaLabel": "Korsel foto merek",
     "previous": "Tampilkan foto merek sebelumnya",
     "next": "Tampilkan foto merek berikutnya",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "Produk terkait",
     "lightboxNoRelatedProducts": "Tidak ada produk terkait yang dikonfigurasi."
   },
-  "storePicksGuide": {
-    "heading": "Panduan pembelian dan dukungan",
-    "precisionMatching": {
-      "title": "Butuh pencocokan presisi?",
-      "description": "Lihat di bawah cara memilih.",
-      "action": "Lihat cara memilih"
-    },
-    "customProduction": {
-      "title": "Kustom massal atau kemitraan?",
-      "description": "Lihat pesanan khusus kami dan alur kerja produksi lengkap.",
-      "action": "Lihat alur kerja khusus"
-    },
-    "productGallery": {
-      "title": "Ingin menelusuri galeri produk terlebih dahulu?",
-      "description": "Lihat galeri produk kami sebelum memutuskan.",
-      "action": "Lihat galeri produk"
-    },
-    "paymentSafety": {
-      "title": "Keamanan pembayaran dan purna jual",
-      "description": "Tinjau pembayaran dan perlindungan purna jual di Berbelanja dengan Percaya Diri.",
-      "action": "Lihat detail keselamatan"
-    },
-    "quickbuyBuild": {
-      "title": "Ingin membuat wheelset dengan komponen Anda sendiri?",
-      "description": "Buka pemilih langkah QuickBuy untuk memilih komponen dan jalur pembuatan Anda sendiri.",
-      "action": "Buka QuickBuy"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Pilihan toko",
-    "heading": "Pilihan unggulan dari toko kami",
+    "heading": "Pilihan toko",
     "shopAll": "Belanja semuanya",
     "cardAction": "Lihat selengkapnya",
     "localeFallbackTitle": "Menggunakan pilihan toko default",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "Anda dapat menelusuri semua produk untuk saat ini."
   },
   "purchasePath": {
-    "eyebrow": "Panduan pembelian",
-    "title": "Bingung memilih wheelset yang cocok?",
+    "title": "Panduan pembelian",
     "cards": {
       "fitGuide": {
         "title": "Perlu bantuan mengecek kecocokan?",

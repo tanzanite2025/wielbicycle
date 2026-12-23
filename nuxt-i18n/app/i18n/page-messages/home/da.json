@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Kategorier"
+  },
   "wheelsetBuildShowcase": {
     "title": "Hjulsæt, vi har bygget",
     "description": "Et udvalg af hjulsæt, som vores team har samlet."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5 års garanti",
-      "description": "Garantien på omfattede hjul og fælge gælder i fem år fra købsdatoen."
+      "title": "3 års garanti",
+      "description": "Garantien på omfattede hjul og fælge gælder i tre år fra købsdatoen."
     },
     "crashReplacement": {
       "title": "Rabat på udskiftning efter styrt",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Klar til at vælge dine favoritprodukter?",
     "subtitle": "Gennemse vores produkter nu, eller udforsk galleriet for at se flere builds og detaljer.",
     "primary": "Butik",
     "secondary": "Galleri",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Hjulsæt standarder",
-    "title": "Ved, hvad der er kontrolleret, før det sendes",
+    "description": "Ved, hvad der er kontrolleret, før det sendes",
     "ariaLabel": "Hjulsæt standarder",
     "previous": "Vis tidligere hjulsæt standard",
     "next": "Vis næste hjulsæt standard",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galleri",
-    "title": "Brand Foto",
+    "title": "Galleri",
     "ariaLabel": "Mærke fotokarrusel",
     "previous": "Vis tidligere mærkefoto",
     "next": "Vis næste mærkefoto",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "Relaterede produkter",
     "lightboxNoRelatedProducts": "Ingen relaterede produkter er konfigureret."
   },
-  "storePicksGuide": {
-    "heading": "Købsguide og support",
-    "precisionMatching": {
-      "title": "Har du brug for præcisionsmatchning?",
-      "description": "Se nedenfor hvordan du vælger.",
-      "action": "Se, hvordan du vælger"
-    },
-    "customProduction": {
-      "title": "Bulk custom eller partnerskab?",
-      "description": "Se vores tilpassede ordre og fulde produktionsworkflow.",
-      "action": "Se tilpasset arbejdsgang"
-    },
-    "productGallery": {
-      "title": "Vil du først gennemse produktgalleriet?",
-      "description": "Se vores produktgalleri, før du beslutter dig.",
-      "action": "Se produktgalleri"
-    },
-    "paymentSafety": {
-      "title": "Betaling og eftersalgssikkerhed",
-      "description": "Gennemgå betaling og eftersalgsbeskyttelse i Shop with Confidence.",
-      "action": "Se sikkerhedsdetaljer"
-    },
-    "quickbuyBuild": {
-      "title": "Vil du bygge et hjulsæt med dine egne komponenter?",
-      "description": "Åbn QuickBuy-trinvælgeren for at vælge dine egne komponenter og byggesti.",
-      "action": "Åbn QuickBuy"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Butiksvalg",
-    "heading": "Udvalgte valg fra vores butik",
+    "heading": "Butiksvalg",
     "shopAll": "Shop alt",
     "cardAction": "Se mere",
     "localeFallbackTitle": "Brug af standard butiksvalg",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "Du kan gennemse alle produkter indtil videre."
   },
   "purchasePath": {
-    "eyebrow": "Sådan vælger du",
-    "title": "Er du i tvivl om, hvilket hjulsæt der passer?",
+    "title": "Sådan vælger du",
     "cards": {
       "fitGuide": {
         "title": "Vil du kontrollere, om det passer?",

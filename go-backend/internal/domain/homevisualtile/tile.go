@@ -22,7 +22,7 @@ type Tile struct {
 	TargetURL       string         `json:"target_url"`
 	TargetLabel     string         `json:"target_label"`
 	LayoutVariant   string         `gorm:"not null;default:'standard'" json:"layout_variant"`
-	IsPublished     bool           `gorm:"not null;default:true" json:"is_published"`
+	IsPublished     bool           `gorm:"not null" json:"is_published"`
 	PublishedFrom   *time.Time     `json:"published_from,omitempty"`
 	PublishedUntil  *time.Time     `json:"published_until,omitempty"`
 	Width           int            `gorm:"not null;default:900" json:"width"`

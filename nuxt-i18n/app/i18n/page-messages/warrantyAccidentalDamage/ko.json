@@ -1,5 +1,15 @@
 {
   "title": "사고로 인한 손상",
+  "faqQuestions": {
+    "eligibleProducts": "사고로 파손됐을 때 어떤 휠과 림이 교체 대상인가요?",
+    "secondhandPurchase": "중고로 구입한 휠셋도 교체를 신청할 수 있나요?",
+    "claimDeadline": "구매 후 언제까지 교체를 신청할 수 있나요?",
+    "replacementDiscount": "교체 제품에는 얼마의 할인이 적용되나요?",
+    "shippingAndTaxes": "배송비와 관세, 세금은 누가 부담하나요?",
+    "returnDamagedProduct": "파손된 휠이나 림을 반송해야 하나요?",
+    "replacementWarranty": "림을 교체하면 보증 기간이 다시 시작되나요?",
+    "reportReplacementIssue": "교체 제품에 문제가 있으면 언제까지 알려야 하나요?"
+  },
   "sections": {
     "scope": {
       "title": "적용 범위",

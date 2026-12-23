@@ -26,6 +26,10 @@ func (h *FAQHandler) SyncRoutes(c *gin.Context) {
 		ctx = c.Request.Context()
 	}
 	summary, err := h.faqService.SyncStorefrontRoutes(ctx)
+	if errors.Is(err, service.ErrFrontendMaintainedFAQDirectoryMismatch) {
+		c.JSON(http.StatusConflict, gin.H{"code": "faq_directory_mismatch", "error": err.Error()})
+		return
+	}
 	if err != nil {
 		c.JSON(http.StatusBadGateway, gin.H{"error": err.Error()})
 		return

@@ -66,7 +66,6 @@ const deferredHomeModuleIds = new Set([
   'components/home/HomeRideCategoryStrip.vue',
   'components/home/HomeMainProductCategories.vue',
   'components/home/HomeWheelsetBuildsShowcase.vue',
-  'components/home/HomeStorePicksGuide.vue',
   'components/home/HomePurchasePath.vue',
   'components/home/HomeWheelsetStandardsAndBrandPhotos.vue',
   'components/home/HomeShopWithConfidence.vue',

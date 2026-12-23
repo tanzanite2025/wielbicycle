@@ -1,18 +1,10 @@
 <template>
   <section :id="sectionAnchorId" class="bg-transparent py-6 tz-text-primary lg:py-8">
     <div class="page-content-shell px-0 md:px-6">
-      <div v-if="showEyebrow || showShopAllLink" class="home-main-product-categories__header">
-        <div v-if="showEyebrow" class="home-main-product-categories__heading">
-          <span class="home-main-product-categories__eyebrow">
+      <div v-if="showHeading || showShopAllLink" class="home-main-product-categories__header">
+        <div v-if="showHeading" class="home-main-product-categories__heading">
+          <h2 :id="featuredCardsHeadingId" class="home-section-heading">
             <Icon name="lucide:star" class="h-3.5 w-3.5" aria-hidden="true" />
-            {{ mainProductsCopy.eyebrow }}
-          </span>
-          <h2
-            :id="featuredCardsHeadingId"
-            :class="showHeading
-              ? 'mt-3 text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl'
-              : 'sr-only'"
-          >
             {{ mainProductsCopy.heading }}
           </h2>
         </div>
@@ -88,7 +80,8 @@
         <nav
           v-if="paginateCards && featuredCardPageCount > 1"
           class="home-main-product-categories__page-controls mt-5"
-          :aria-labelledby="featuredCardsHeadingId"
+          :aria-labelledby="showHeading ? featuredCardsHeadingId : undefined"
+          :aria-label="showHeading ? undefined : mainProductsCopy.heading"
         >
           <button
             type="button"
@@ -190,18 +183,15 @@ const props = withDefaults(defineProps<{
   paginateCards?: boolean
   desktopFeaturedCardsPerPage?: number
   showHeading?: boolean
-  showEyebrow?: boolean
   showShopAllLink?: boolean
 }>(), {
   sectionAnchorId: 'home-main-product-categories',
   desktopFeaturedCardsPerPage: 6,
   showHeading: true,
-  showEyebrow: true,
   showShopAllLink: true,
 })
 
 const showHeading = computed(() => props.showHeading)
-const showEyebrow = computed(() => props.showEyebrow)
 const showShopAllLink = computed(() => props.showShopAllLink)
 
 const { t } = useI18n()
@@ -254,7 +244,6 @@ watch([items, featuredCardsPerPage], () => {
 })
 
 const mainProductsCopy = computed(() => ({
-  eyebrow: t('home.mainProductCategories.eyebrow'),
   heading: t('home.mainProductCategories.heading'),
   shopAll: t('home.mainProductCategories.shopAll'),
   cardAction: t('home.mainProductCategories.cardAction'),
@@ -313,22 +302,6 @@ const retryHomeMainProductCategories = () => {
 .home-main-product-categories__shop-all {
   width: 100%;
   justify-self: center;
-}
-
-.home-main-product-categories__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid rgba(5, 150, 105, 0.3);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
-  background: rgba(5, 150, 105, 0.1);
-  color: var(--tz-site-accent);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.25;
-  text-transform: uppercase;
 }
 
 @media (min-width: 640px) {

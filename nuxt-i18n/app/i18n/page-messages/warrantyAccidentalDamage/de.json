@@ -1,5 +1,15 @@
 {
   "title": "Unfallschäden",
+  "faqQuestions": {
+    "eligibleProducts": "Welche Laufräder und Felgen kommen nach einem Unfall für einen Ersatz infrage?",
+    "secondhandPurchase": "Kann ich Ersatz beantragen, wenn ich meinen Laufradsatz gebraucht gekauft habe?",
+    "claimDeadline": "Wie lange nach dem Kauf kann ich Ersatz beantragen?",
+    "replacementDiscount": "Wie viel Rabatt erhalte ich auf das Ersatzprodukt?",
+    "shippingAndTaxes": "Wer trägt Versandkosten, Zölle und Steuern?",
+    "returnDamagedProduct": "Muss ich das beschädigte Laufrad oder die Felge zurückschicken?",
+    "replacementWarranty": "Beginnt die Garantie nach einem Felgentausch von Neuem?",
+    "reportReplacementIssue": "Bis wann muss ich ein Problem mit dem Ersatzprodukt melden?"
+  },
   "sections": {
     "scope": {
       "title": "Geltungsbereich",

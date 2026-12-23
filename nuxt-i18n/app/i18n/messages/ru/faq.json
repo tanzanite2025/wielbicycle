@@ -12,7 +12,7 @@
     "noResults": "FAQ по запросу «{query}» не найдены",
     "loadingAnswers": "Загрузка ответов",
     "illustrationAlt": "Иллюстрация FAQ",
-    "selectQuestion": "Select a question to view the answer.",
+    "selectQuestion": "Выберите вопрос, чтобы увидеть ответ.",
     "viewSourcePage": "Открыть исходную страницу",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",

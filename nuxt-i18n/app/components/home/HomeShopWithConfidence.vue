@@ -2,11 +2,11 @@
   <section id="home-shop-with-confidence" class="home-shop-with-confidence bg-transparent py-6 tz-text-primary lg:py-8">
     <div class="page-content-shell px-0 md:px-4">
       <header class="home-shop-with-confidence__header">
-        <span class="home-shop-with-confidence__eyebrow">
+        <h2 class="home-shop-with-confidence__eyebrow">
           <Icon name="lucide:shield-check" aria-hidden="true" />
           {{ t('home.shopWithConfidence.eyebrow') }}
-        </span>
-        <p>{{ t('home.shopWithConfidence.subtitle') }}</p>
+        </h2>
+        <p class="home-section-description">{{ t('home.shopWithConfidence.subtitle') }}</p>
       </header>
 
       <div class="home-shop-with-confidence__grid">
@@ -135,7 +135,7 @@ const paymentAssuranceKeys = [
   padding: 0.25rem 0.75rem;
   background: rgba(5, 150, 105, 0.1);
   color: var(--tz-site-accent);
-  font-size: 14px;
+  font-size: var(--home-section-heading-font-size);
   font-weight: 600;
   letter-spacing: 0.16em;
   line-height: 1.25;
@@ -150,8 +150,6 @@ const paymentAssuranceKeys = [
 .home-shop-with-confidence__header p {
   margin: 0.625rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.55;
 }
 
 .home-shop-with-confidence__grid {

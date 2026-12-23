@@ -31,6 +31,9 @@ interface FAQGroupsPayload {
 
 export function useFaqList({ faqStructures, activeStructureLocale }: UseFaqListOptions) {
   const loading = ref(false)
+  let latestListRequest = 0
+  let latestListResult: Promise<boolean>
+  let displayedFilterKey = ''
   const faqs = ref<FAQItemLike[]>([])
   const faqGroups = ref<FAQStructurePage[]>([])
   const selectedFAQs = ref<FAQItemLike[]>([])
@@ -51,20 +54,38 @@ export function useFaqList({ faqStructures, activeStructureLocale }: UseFaqListO
     ...(filters.locale !== 'all' ? { locale: filters.locale } : {})
   })
 
-  const fetchFAQs = async (): Promise<void> => {
+  const loadFilteredFAQGroups = async (request: number): Promise<boolean> => {
+    const params = buildFilterParams()
+    const filterKey = JSON.stringify(params)
+    if (displayedFilterKey !== filterKey) {
+      faqGroups.value = []
+      faqs.value = []
+      selectedFAQs.value = []
+      pagination.total = 0
+    }
     loading.value = true
     try {
-      const payload = await faqAdminApi.listFAQGroups(buildFilterParams()) as FAQGroupsPayload
+      const payload = await faqAdminApi.listFAQGroups(params) as FAQGroupsPayload
+      if (request !== latestListRequest) return latestListResult
+      displayedFilterKey = filterKey
       faqGroups.value = payload.pages || []
       faqs.value = faqGroups.value.flatMap((page) => page.faqs || [])
       pagination.total = payload.total ?? faqs.value.length
       selectedFAQs.value = []
+      return true
     } catch (error) {
+      if (request !== latestListRequest) return latestListResult
       console.error('Failed to fetch FAQs:', error)
       toast.error(t('faqAdmin.listLoadFailed'))
+      return false
     } finally {
-      loading.value = false
+      if (request === latestListRequest) loading.value = false
     }
+  }
+
+  const fetchFAQs = (): Promise<boolean> => {
+    latestListResult = loadFilteredFAQGroups(++latestListRequest)
+    return latestListResult
   }
 
   const applyFilters = (): void => {
@@ -81,13 +102,12 @@ export function useFaqList({ faqStructures, activeStructureLocale }: UseFaqListO
     fetchFAQs()
   }
 
-  const setLocale = (locale: string, { fetch = true }: { fetch?: boolean } = {}): Promise<void> => {
-    if (!locale || filters.locale === locale) {
-      return fetch ? fetchFAQs() : Promise.resolve()
+  const setLocale = async (locale: string, { fetch = true }: { fetch?: boolean } = {}): Promise<void> => {
+    if (locale && filters.locale !== locale) {
+      filters.locale = locale
+      filters.page_id = 'all'
     }
-    filters.locale = locale
-    filters.page_id = 'all'
-    return fetch ? fetchFAQs() : Promise.resolve()
+    if (fetch) await fetchFAQs()
   }
 
   const isSelected = (faqID?: FAQID | null): boolean => selectedFAQs.value.some((faq) => faq.id === faqID)

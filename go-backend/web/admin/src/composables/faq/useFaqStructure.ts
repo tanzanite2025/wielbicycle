@@ -1,6 +1,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import type { ComputedRef, Ref } from 'vue'
 import { toast } from 'vue-sonner'
+import { isAxiosError } from 'axios'
 import { translateAdmin as t } from '@/i18n'
 import { faqAdminApi } from '@/api/faq'
 import { buildStructurePageOptions } from '@/lib/faqAdminPresentation'
@@ -9,7 +10,7 @@ import type { AdminLanguage, FAQStructureMap, FAQStructurePage } from '@/lib/faq
 interface UseFaqStructureOptions {
   languages?: Ref<AdminLanguage[]> | ComputedRef<AdminLanguage[]>
   defaultLocale?: Ref<string> | ComputedRef<string>
-  onChanged: () => Promise<unknown> | unknown
+  onChanged: () => Promise<boolean>
 }
 
 export interface FAQPageForm {
@@ -28,7 +29,13 @@ interface FAQStructurePayload {
 }
 
 export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqStructureOptions) {
-  const structureLoading = ref(false)
+  const pendingStructureRequests = ref(0)
+  const syncingRoutes = ref(false)
+  const structureLoading = computed(() => syncingRoutes.value || pendingStructureRequests.value > 0)
+  const latestRequestByLocale = new Map<string, Promise<boolean>>()
+  const frontendMaintainedPages = ref<Awaited<ReturnType<typeof faqAdminApi.listFrontendMaintainedPages>>>([])
+  const frontendPageDirectoryUnavailable = ref(false)
+  let directoryRequest = 0
   const faqStructures = reactive<FAQStructureMap>({})
   const localeCodes = computed(() => (languages?.value || [])
     .filter((language) => language.enabled !== false && language.code)
@@ -70,33 +77,44 @@ export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqS
     }
   }
 
-  const fetchFAQStructure = async (
-    locale = activeStructureLocale.value,
-    { setLoading = true }: { setLoading?: boolean } = {},
-  ): Promise<void> => {
-    if (!locale) return
-    if (setLoading) structureLoading.value = true
+  const refreshFrontendMaintainedPageDirectory = async (): Promise<boolean> => {
+    const request = ++directoryRequest
     try {
-      const payload = await faqAdminApi.listStructure(locale) as FAQStructurePayload
-      faqStructures[locale] = payload.pages || []
-    } catch (error) {
-      console.error('Failed to fetch FAQ structure:', error)
-      toast.error(t('faqAdmin.structureLoadFailed'), { id: 'faq-structure-load-failed' })
-    } finally {
-      if (setLoading) structureLoading.value = false
+      const pages = await faqAdminApi.listFrontendMaintainedPages()
+      if (request !== directoryRequest) return false
+      frontendMaintainedPages.value = pages
+      frontendPageDirectoryUnavailable.value = false
+      return true
+    } catch {
+      if (request === directoryRequest) frontendPageDirectoryUnavailable.value = true
+      return false
     }
   }
 
-  const refreshFAQStructure = async (): Promise<void[]> => {
-    const codes = localeCodes.value
-    if (codes.length === 0) return []
+  const fetchFAQStructure = (locale = activeStructureLocale.value): Promise<boolean> => {
+    if (!locale) return Promise.resolve(false)
+    pendingStructureRequests.value++
+    const request: Promise<boolean> = faqAdminApi.listStructure(locale).then((payload: FAQStructurePayload) => {
+      const latest = latestRequestByLocale.get(locale)
+      if (latest && latest !== request) return latest
+      faqStructures[locale] = payload.pages || []
+      return true
+    }).catch(error => {
+      const latest = latestRequestByLocale.get(locale)
+      if (latest && latest !== request) return latest
+      console.error('Failed to fetch FAQ structure:', error)
+      toast.error(t('faqAdmin.structureLoadFailed'), { id: 'faq-structure-load-failed' })
+      return false
+    }).finally(() => {
+      pendingStructureRequests.value--
+    })
+    latestRequestByLocale.set(locale, request)
+    return request
+  }
 
-    structureLoading.value = true
-    try {
-      return await Promise.all(codes.map((locale) => fetchFAQStructure(locale, { setLoading: false })))
-    } finally {
-      structureLoading.value = false
-    }
+  const refreshFAQStructure = async (): Promise<boolean> => {
+    const results = await Promise.all(localeCodes.value.map(locale => fetchFAQStructure(locale)))
+    return results.length > 0 && results.every(Boolean)
   }
 
   const switchStructureLocale = async (locale: string): Promise<void> => {
@@ -149,13 +167,19 @@ export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqS
   }
 
   const syncStorefrontRoutes = async (): Promise<void> => {
+    if (syncingRoutes.value) return
+    syncingRoutes.value = true
     try {
-      await faqAdminApi.syncRoutes()
-      await refreshFAQStructure()
-      toast.success(t('faqAdmin.routesSynced'))
+      const { manifestVersion, frontendDirectoryVerified } = await faqAdminApi.syncRoutes()
+      if (!await onChanged()) toast.error(t('faqAdmin.syncRefreshFailed'))
+      else if (!frontendDirectoryVerified) toast.warning(t('faqAdmin.syncDirectoryUnverified', { version: manifestVersion }))
+      else toast.success(t('faqAdmin.routesSynced', { version: manifestVersion }))
     } catch (error) {
       console.error('Failed to sync storefront FAQ routes:', error)
-      toast.error(t('faqAdmin.syncFailed'))
+      const mismatch = isAxiosError(error) && error.response?.data?.code === 'faq_directory_mismatch'
+      toast.error(t(mismatch ? 'faqAdmin.syncDirectoryMismatch' : 'faqAdmin.syncFailed'))
+    } finally {
+      syncingRoutes.value = false
     }
   }
 
@@ -164,6 +188,9 @@ export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqS
   }, { immediate: true })
 
   return {
+    frontendMaintainedPages,
+    frontendPageDirectoryUnavailable,
+    refreshFrontendMaintainedPageDirectory,
     structureLoading,
     faqStructures,
     activeStructureLocale,

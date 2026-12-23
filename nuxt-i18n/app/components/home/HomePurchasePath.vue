@@ -3,13 +3,10 @@
       <div class="page-content-shell px-0 md:px-6">
         <div class="home-purchase-path__header">
           <div class="home-purchase-path__heading">
-            <span
-              class="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 text-[14px] font-medium uppercase tracking-[0.16em] text-[#059669]"
+            <h2
+              class="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 text-[length:var(--home-section-heading-font-size)] font-medium uppercase tracking-[0.16em] text-[#059669]"
             >
               <Icon name="lucide:route" class="h-3.5 w-3.5" aria-hidden="true" />
-              {{ section.eyebrow }}
-            </span>
-            <h2 class="mt-3 text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl">
               {{ section.title }}
             </h2>
           </div>

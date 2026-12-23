@@ -1,5 +1,15 @@
 {
   "title": "Accidental Damage",
+  "faqQuestions": {
+    "eligibleProducts": "Which wheels and rims qualify for crash replacement?",
+    "secondhandPurchase": "Can I apply if I bought my wheelset secondhand?",
+    "claimDeadline": "How long after purchase can I request a replacement?",
+    "replacementDiscount": "What discount will I get on the replacement?",
+    "shippingAndTaxes": "Who pays for shipping, duties and taxes?",
+    "returnDamagedProduct": "Do I need to send the damaged wheel or rim back?",
+    "replacementWarranty": "Does replacing a rim restart my warranty?",
+    "reportReplacementIssue": "How soon must I report a problem with the replacement?"
+  },
   "sections": {
     "scope": {
       "title": "Scope",

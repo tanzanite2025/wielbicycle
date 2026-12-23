@@ -1,5 +1,15 @@
 {
   "title": "Kerusakan akibat kecelakaan",
+  "faqQuestions": {
+    "eligibleProducts": "Roda dan pelek apa saja yang bisa diganti setelah kecelakaan?",
+    "secondhandPurchase": "Bisakah saya mengajukan penggantian jika saya membeli set roda bekas?",
+    "claimDeadline": "Berapa lama setelah pembelian saya masih bisa mengajukan penggantian?",
+    "replacementDiscount": "Berapa diskon untuk produk pengganti?",
+    "shippingAndTaxes": "Siapa yang menanggung ongkos kirim, bea masuk, dan pajak?",
+    "returnDamagedProduct": "Apakah roda atau pelek yang rusak perlu saya kirim kembali?",
+    "replacementWarranty": "Apakah masa garansi dimulai lagi setelah pelek diganti?",
+    "reportReplacementIssue": "Kapan paling lambat saya harus melaporkan masalah pada produk pengganti?"
+  },
   "sections": {
     "scope": {
       "title": "Cakupan",

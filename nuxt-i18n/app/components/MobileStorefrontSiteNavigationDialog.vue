@@ -177,7 +177,6 @@
                           :is="shopNavigationComponents.homeMainProductCategories"
                           section-anchor-id="mobile-storefront-navigation-main-product-categories"
                           :show-heading="false"
-                          :show-eyebrow="false"
                           :show-shop-all-link="false"
                         />
                         <template #fallback>

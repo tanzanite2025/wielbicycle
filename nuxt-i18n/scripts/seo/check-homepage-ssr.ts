@@ -81,7 +81,6 @@ if (html.includes('ClientOnly')) {
 const requiredIds = [
   'home-ride-category-strip',
   'home-main-product-categories',
-  'home-store-picks-guide',
   'home-buying-path',
   'home-shop-with-confidence',
   'home-why-choose-us',
@@ -164,7 +163,6 @@ if (lazyImportPaths.length !== 9) {
 const deferredAssetNames = [
   'HomeRideCategoryStrip',
   'HomeMainProductCategories',
-  'HomeStorePicksGuide',
   'HomePurchasePath',
   'HomeWheelsetStandardsAndBrandPhotos',
   'HomeShopWithConfidence',

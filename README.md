@@ -239,6 +239,8 @@ If a frontend build fails immediately after checkout, run `npm install` in that 
 
 ## Important Boundaries
 
+- On the storefront homepage, use the green section label as the section’s only heading. Apply `home-section-heading` to the `h2`, as in “分类”, “精选” and “为什么选择我们”. The label text uses `--home-section-heading-font-size` (18px on mobile and desktop). Put supporting details in a paragraph beneath it and use `h3` for individual category or card titles.
+- Use `home-section-description` for the short paragraph beneath a homepage section title. It follows the payment protection description at every screen width (font size `0.9375rem`, line height `1.55`).
 - Brand/customer-specific names belong in runtime settings, uploaded media, localized content, and deployment environment, not in generic platform docs or new reusable code.
 - Storefront locale definitions are fixed through `shared/storefront-locales.json`; Nuxt, Go, and Admin must stay aligned through `npm run check-locales`.
 - Admin-editable localized content must use canonical storefront locale codes and controlled locale selectors.

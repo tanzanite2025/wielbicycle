@@ -1,4 +1,4 @@
-import { computed, onMounted, reactive } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import { useAdminI18n } from '@/i18n'
 import { buildLocalizedStorefrontLanguageOptions, normalizeLocaleCode } from '@/lib/languages'
@@ -46,8 +46,6 @@ export function useFaqAdmin() {
     confirmLabel: t('faqAdmin.delete')
   })
 
-  let refreshFAQs: () => Promise<unknown> = async () => {}
-
   const supportedLanguages = useSupportedLanguages()
   const structureLocales = computed(() => buildLocalizedStorefrontLanguageOptions(supportedLanguages.enabledLanguages.value, adminLocale.value))
   const displayLocaleName = (code?: string | null): string => {
@@ -55,6 +53,8 @@ export function useFaqAdmin() {
     return structureLocales.value.find((option) => option.value === normalizedCode)?.label || code || '-'
   }
   const statusFilterOptions = computed(buildFaqStatusFilterOptions)
+  const faqRefreshIncomplete = ref(false)
+  let latestRefresh = 0
 
   const structure = useFaqStructure({
     languages: supportedLanguages.enabledLanguages,
@@ -72,14 +72,20 @@ export function useFaqAdmin() {
     onChanged: () => refreshFAQs()
   })
 
-  refreshFAQs = () => Promise.all([
-    list.fetchFAQs(),
-    structure.refreshFAQStructure()
-  ])
+  async function refreshFAQs(): Promise<boolean> {
+    const request = ++latestRefresh
+    const results = await Promise.all([
+      list.fetchFAQs(),
+      structure.refreshFAQStructure(),
+      structure.refreshFrontendMaintainedPageDirectory(),
+    ])
+    if (request !== latestRefresh) return false
+    faqRefreshIncomplete.value = !results.every(Boolean)
+    return !faqRefreshIncomplete.value
+  }
 
   const switchStructureLocale = async (locale: string): Promise<void> => {
-    await structure.switchStructureLocale(locale)
-    await list.setLocale(locale)
+    await Promise.all([structure.switchStructureLocale(locale), list.setLocale(locale)])
   }
 
   const requestDelete = (faq: FAQItemLike): void => {
@@ -134,6 +140,11 @@ export function useFaqAdmin() {
 
   return {
     loading: list.loading,
+    frontendMaintainedPages: structure.frontendMaintainedPages,
+    frontendPageDirectoryUnavailable: structure.frontendPageDirectoryUnavailable,
+    faqRefreshIncomplete,
+    refreshFAQs,
+    adminLocale,
     faqGroups: list.faqGroups,
     structureLoading: structure.structureLoading,
     activeStructureLocale: structure.activeStructureLocale,

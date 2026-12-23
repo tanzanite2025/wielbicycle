@@ -1,5 +1,15 @@
 {
   "title": "Tapaturmaiset vahingot",
+  "faqQuestions": {
+    "eligibleProducts": "Mitkä kiekot ja vanteet voi vaihtaa onnettomuuden jälkeen?",
+    "secondhandPurchase": "Voinko hakea vaihtoa, jos ostin kiekkosarjan käytettynä?",
+    "claimDeadline": "Kuinka kauan ostopäivän jälkeen voin hakea vaihtoa?",
+    "replacementDiscount": "Kuinka suuren alennuksen saan korvaavasta tuotteesta?",
+    "shippingAndTaxes": "Kuka maksaa toimituskulut, tullimaksut ja verot?",
+    "returnDamagedProduct": "Pitääkö vaurioitunut kiekko tai vanne palauttaa?",
+    "replacementWarranty": "Alkaako takuuaika alusta, kun vanne vaihdetaan?",
+    "reportReplacementIssue": "Kuinka pian minun pitää ilmoittaa korvaavassa tuotteessa havaitusta ongelmasta?"
+  },
   "sections": {
     "scope": {
       "title": "Soveltamisala",

@@ -15,6 +15,7 @@ type ManifestRoute = {
 type RouteManifest = {
   version?: string
   routes?: ManifestRoute[]
+  frontend_maintained_faq_routes: string[]
 }
 
 const projectRoot = fileURLToPath(new URL('../../', import.meta.url))
@@ -83,6 +84,19 @@ const seenPaths = new Set<string>()
 
 if (!manifest.version?.trim()) errors.push('manifest version is missing')
 if (routes.length === 0) errors.push('manifest has no routes')
+
+const frontendMaintainedFaqRoutes = manifest.frontend_maintained_faq_routes
+if (!Array.isArray(frontendMaintainedFaqRoutes) || frontendMaintainedFaqRoutes.length === 0) {
+  errors.push('manifest has no frontend-maintained FAQ routes')
+} else {
+  const seenFrontendFaqRoutes = new Set<string>()
+  for (const declaredPath of frontendMaintainedFaqRoutes) {
+    const path = normalizePath(String(declaredPath || ''))
+    if (seenFrontendFaqRoutes.has(path)) errors.push(`duplicate frontend-maintained FAQ route: ${path}`)
+    seenFrontendFaqRoutes.add(path)
+    if (!pageFileForPath(path)) errors.push(`Frontend-maintained FAQ route no longer resolves to a page: ${path}`)
+  }
+}
 
 for (const route of routes) {
   const key = String(route.key || '').trim()

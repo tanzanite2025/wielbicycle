@@ -96,6 +96,7 @@ jobs:
         working-directory: go-backend/web/admin
         run: |
           npm ci
+          npm test -- faqAdminSyncRefreshesVisibleGroupsAndDirectoryWithoutAcceptingStaleResponses
           npm run build
 
       - name: Test Site Quality runner

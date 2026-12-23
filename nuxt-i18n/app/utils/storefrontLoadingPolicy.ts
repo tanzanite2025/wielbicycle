@@ -13,7 +13,6 @@ export const STOREFRONT_LOADING_TIERS = {
   nearFoldHydration: [
     'HomeRideCategoryStrip',
     'HomeMainProductCategories',
-    'HomeStorePicksGuide',
     'HomePurchasePath',
     'HomeWheelsetStandardsAndBrandPhotos',
     'HomeShopWithConfidence',

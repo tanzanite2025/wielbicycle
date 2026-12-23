@@ -71,13 +71,15 @@
            </ul>
          </div>
       </div>
+      <PageFaq :page-id="accidentalDamageFaq.pageId" :data="accidentalDamageFaq" heading-tag="h3" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
+import PageFaq from '~/components/PageFaq.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 
 const { locale, t } = useI18n()
@@ -85,6 +87,27 @@ const localePath = useLocalePath()
 const { loadPageMessages } = usePageMessages('warrantyAccidentalDamage')
 
 await loadPageMessages(locale.value)
+
+const policySectionsByFaqQuestion = {
+  eligibleProducts: 'productGroup.body',
+  secondhandPurchase: 'conditions.items.0',
+  claimDeadline: 'coverage.items.0',
+  replacementDiscount: 'coverage.items.1',
+  shippingAndTaxes: 'conditions.items.2',
+  returnDamagedProduct: 'claimProcess.items.1',
+  replacementWarranty: 'conditions.note',
+  reportReplacementIssue: 'conditions.items.1',
+}
+
+const accidentalDamageFaq = computed(() => ({
+  pageId: 'support-warranty-accidental-damage',
+  title: t('faq.title'),
+  items: Object.entries(policySectionsByFaqQuestion).map(([questionKey, policySection]) => ({
+    id: questionKey,
+    question: t(`warrantyAccidentalDamage.faqQuestions.${questionKey}`),
+    answer: t(`warrantyAccidentalDamage.sections.${policySection}`),
+  })),
+}))
 
 watch(locale, (nextLocale) => {
   void loadPageMessages(nextLocale)

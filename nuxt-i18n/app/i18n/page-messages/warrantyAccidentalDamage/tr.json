@@ -1,5 +1,15 @@
 {
   "title": "Kaza sonucu hasar",
+  "faqQuestions": {
+    "eligibleProducts": "Kaza sonrası hangi tekerlek ve jantlar değişim kapsamındadır?",
+    "secondhandPurchase": "Tekerlek setini ikinci el aldıysam başvurabilir miyim?",
+    "claimDeadline": "Satın aldıktan sonra ne kadar süre içinde değişim talep edebilirim?",
+    "replacementDiscount": "Yeni ürüne ne kadar indirim uygulanır?",
+    "shippingAndTaxes": "Kargo ücretini, gümrük vergilerini ve diğer vergileri kim öder?",
+    "returnDamagedProduct": "Hasarlı tekerleği veya jantı geri göndermem gerekir mi?",
+    "replacementWarranty": "Jant değiştiğinde garanti süresi yeniden başlar mı?",
+    "reportReplacementIssue": "Değişimle gelen üründe bir sorun varsa ne kadar süre içinde bildirmeliyim?"
+  },
   "sections": {
     "scope": {
       "title": "Kapsam",

@@ -1,7 +1,7 @@
 <template>
   <div class="home-ride-category-strip__group">
     <header class="home-ride-category-strip__group-header">
-      <h2 v-if="parentCategory" :id="categoryHeadingId" class="home-ride-category-strip__heading">
+      <component :is="headingTag" v-if="parentCategory" :id="categoryHeadingId" class="home-ride-category-strip__heading">
         <NuxtLink
           :to="resolveHomeCategoryRoute(parentCategory)"
           class="home-ride-category-strip__parent-link"
@@ -9,7 +9,7 @@
         >
           {{ parentCategory.name }}
         </NuxtLink>
-      </h2>
+      </component>
       <span v-else class="home-ride-category-strip__skeleton-heading motion-safe:animate-pulse" />
 
       <div
@@ -117,10 +117,12 @@ import { getDefaultStorefrontProductCategoryImageUrl } from '~/utils/defaultStor
 
 const props = withDefaults(defineProps<{
   parentCategory?: ProductCategory
+  headingTag?: 'h2' | 'h3'
   childCategories?: ProductCategory[]
   categoryGroupIdPrefix?: string
 }>(), {
   childCategories: () => [],
+  headingTag: 'h2',
   categoryGroupIdPrefix: 'home-ride-category',
 })
 

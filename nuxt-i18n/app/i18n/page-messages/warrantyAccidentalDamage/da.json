@@ -1,5 +1,15 @@
 {
   "title": "Skader ved uheld",
+  "faqQuestions": {
+    "eligibleProducts": "Hvilke hjul og fælge kan erstattes efter et uheld?",
+    "secondhandPurchase": "Kan jeg søge om udskiftning, hvis jeg har købt hjulsættet brugt?",
+    "claimDeadline": "Hvor længe efter købet kan jeg bede om at få produktet udskiftet?",
+    "replacementDiscount": "Hvor meget rabat får jeg på erstatningsproduktet?",
+    "shippingAndTaxes": "Hvem betaler fragt, told og afgifter?",
+    "returnDamagedProduct": "Skal jeg sende det beskadigede hjul eller den beskadigede fælg retur?",
+    "replacementWarranty": "Starter garantiperioden forfra, når fælgen udskiftes?",
+    "reportReplacementIssue": "Hvor hurtigt skal jeg melde et problem med erstatningsproduktet?"
+  },
   "sections": {
     "scope": {
       "title": "Omfang",

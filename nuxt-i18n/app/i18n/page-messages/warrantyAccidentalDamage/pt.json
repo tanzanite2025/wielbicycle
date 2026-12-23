@@ -1,5 +1,15 @@
 {
   "title": "Danos acidentais",
+  "faqQuestions": {
+    "eligibleProducts": "Que rodas e aros podem ser substituídos após um acidente?",
+    "secondhandPurchase": "Posso pedir a substituição se comprei as rodas em segunda mão?",
+    "claimDeadline": "Quanto tempo tenho após a compra para pedir a substituição?",
+    "replacementDiscount": "Qual é o desconto no produto de substituição?",
+    "shippingAndTaxes": "Quem paga os portes, os direitos aduaneiros e os impostos?",
+    "returnDamagedProduct": "Tenho de devolver a roda ou o aro danificado?",
+    "replacementWarranty": "O prazo de garantia recomeça quando o aro é substituído?",
+    "reportReplacementIssue": "Até quando devo comunicar um problema com o produto de substituição?"
+  },
   "sections": {
     "scope": {
       "title": "Aplicação da política",

@@ -1,5 +1,15 @@
 {
   "title": "Daños accidentales",
+  "faqQuestions": {
+    "eligibleProducts": "¿Qué ruedas y llantas pueden sustituirse tras un accidente?",
+    "secondhandPurchase": "¿Puedo solicitar la sustitución si compré las ruedas de segunda mano?",
+    "claimDeadline": "¿Cuánto tiempo tengo desde la compra para solicitar la sustitución?",
+    "replacementDiscount": "¿Qué descuento se aplica al producto de sustitución?",
+    "shippingAndTaxes": "¿Quién paga el envío, los aranceles y los impuestos?",
+    "returnDamagedProduct": "¿Tengo que devolver la rueda o la llanta dañada?",
+    "replacementWarranty": "¿Vuelve a empezar el plazo de garantía al cambiar la llanta?",
+    "reportReplacementIssue": "¿Qué plazo tengo para comunicar un problema con el producto de sustitución?"
+  },
   "sections": {
     "scope": {
       "title": "Alcance",

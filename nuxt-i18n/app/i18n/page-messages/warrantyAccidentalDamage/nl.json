@@ -1,5 +1,15 @@
 {
   "title": "Onopzettelijke schade",
+  "faqQuestions": {
+    "eligibleProducts": "Welke wielen en velgen komen na een ongeval in aanmerking voor vervanging?",
+    "secondhandPurchase": "Kan ik een aanvraag indienen als ik mijn wielset tweedehands heb gekocht?",
+    "claimDeadline": "Tot hoelang na aankoop kan ik vervanging aanvragen?",
+    "replacementDiscount": "Hoeveel korting krijg ik op het vervangende product?",
+    "shippingAndTaxes": "Wie betaalt de verzendkosten, invoerrechten en belastingen?",
+    "returnDamagedProduct": "Moet ik het beschadigde wiel of de beschadigde velg terugsturen?",
+    "replacementWarranty": "Begint de garantie opnieuw als de velg wordt vervangen?",
+    "reportReplacementIssue": "Binnen welke termijn moet ik een probleem met het vervangende product melden?"
+  },
   "sections": {
     "scope": {
       "title": "Toepassingsgebied",

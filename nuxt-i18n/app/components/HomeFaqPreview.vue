@@ -6,7 +6,7 @@
         <div class="home-faq__header-main">
           <h2 class="home-faq__title tz-faq-title">{{ t('faq.title') }}</h2>
         </div>
-        <p class="home-faq__subtitle tz-faq-subtitle">{{ t('faq.ui.quickAnswers') }}</p>
+        <p class="home-faq__subtitle tz-faq-subtitle home-section-description">{{ t('faq.ui.quickAnswers') }}</p>
       </div>
 
       <StorefrontFaqLoadingAndFailurePlaceholder
@@ -48,9 +48,9 @@
           </div>
         </aside>
 
-        <main class="home-faq__desktop-panel">
+        <div class="home-faq__desktop-panel">
           <section v-if="desktopGroup" :key="desktopGroup.pageId" class="home-faq__group">
-            <div class="home-faq__group-title">{{ desktopGroup.pageTitle }}</div>
+            <h3 class="home-faq__group-title">{{ desktopGroup.pageTitle }}</h3>
             <DesktopFaqMasterDetail
               class="home-faq__desktop-master-detail"
               :items="desktopGroup.items"
@@ -59,7 +59,7 @@
               @toggle-item="toggleItem"
             />
           </section>
-        </main>
+        </div>
       </div>
 
       <div v-if="previewPages.length > 0" class="home-faq__mobile-preview" :aria-busy="pending">

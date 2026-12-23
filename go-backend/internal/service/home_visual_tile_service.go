@@ -410,16 +410,18 @@ func (s *HomeVisualTileService) buildHomeVisualTile(
 
 	title := strings.TrimSpace(input.Title)
 	altText := strings.TrimSpace(input.AltText)
+	caption := strings.TrimSpace(input.Caption)
+	if definition.usesImageOnlyItems {
+		title, caption, altText = "", "", ""
+	} else if title == "" {
+		return homevisualtile.Tile{}, ErrHomeVisualTileTitleRequired
+	} else if altText == "" {
+		return homevisualtile.Tile{}, ErrHomeVisualTileAltTextRequired
+	}
 	imageURL := strings.TrimSpace(input.ImageURL)
 	thumbnailURL := strings.TrimSpace(input.ThumbnailURL)
 	if thumbnailURL == "" {
 		thumbnailURL = imageURL
-	}
-	if title == "" {
-		return homevisualtile.Tile{}, ErrHomeVisualTileTitleRequired
-	}
-	if altText == "" {
-		return homevisualtile.Tile{}, ErrHomeVisualTileAltTextRequired
 	}
 	if imageURL == "" {
 		return homevisualtile.Tile{}, ErrHomeVisualTileImageRequired
@@ -512,7 +514,7 @@ func (s *HomeVisualTileService) buildHomeVisualTile(
 		ThumbnailURL:    thumbnailURL,
 		StorageKey:      storageKey,
 		Title:           title,
-		Caption:         strings.TrimSpace(input.Caption),
+		Caption:         caption,
 		AltText:         altText,
 		DesktopOrder:    desktopOrder,
 		MobilePairIndex: mobilePairIndex,

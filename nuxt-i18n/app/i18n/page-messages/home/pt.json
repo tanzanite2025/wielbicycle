@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Categorias"
+  },
   "wheelsetBuildShowcase": {
     "title": "Rodas que montamos",
     "description": "Uma seleção de rodas montadas pela nossa equipa."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "Garantia de 5 anos",
-      "description": "As rodas e os aros elegíveis têm cobertura de cinco anos a partir da compra."
+      "title": "Garantia de 3 anos",
+      "description": "As rodas e os aros elegíveis têm cobertura de três anos a partir da compra."
     },
     "crashReplacement": {
       "title": "Desconto na substituição após acidente",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Pronto para escolher os seus produtos favoritos?",
     "subtitle": "Navegue pelos nossos produtos agora ou explore a galeria para ver mais construções e detalhes.",
     "primary": "Loja",
     "secondary": "Galeria",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Padrões de rodados",
-    "title": "Saiba o que é verificado antes de ser enviado",
+    "description": "Saiba o que é verificado antes de ser enviado",
     "ariaLabel": "Padrões de rodados",
     "previous": "Mostrar padrão de rodado anterior",
     "next": "Mostrar próximo padrão de rodado",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galeria",
-    "title": "Foto da marca",
+    "title": "Galeria",
     "ariaLabel": "Carrossel de fotos da marca",
     "previous": "Mostrar foto anterior da marca",
     "next": "Mostrar a próxima foto da marca",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "Produtos relacionados",
     "lightboxNoRelatedProducts": "Nenhum produto relacionado configurado."
   },
-  "storePicksGuide": {
-    "heading": "Orientação de compra e suporte",
-    "precisionMatching": {
-      "title": "Precisa de correspondência precisa?",
-      "description": "Veja abaixo como escolher.",
-      "action": "Veja como escolher"
-    },
-    "customProduction": {
-      "title": "Personalizado em massa ou em parceria?",
-      "description": "Veja o nosso pedido personalizado e o fluxo de trabalho de produção completo.",
-      "action": "Ver fluxo de trabalho personalizado"
-    },
-    "productGallery": {
-      "title": "Quer navegar primeiro na galeria de produtos?",
-      "description": "Veja a nossa galeria de produtos antes de decidir.",
-      "action": "Ver galeria de produtos"
-    },
-    "paymentSafety": {
-      "title": "Segurança de pagamento e pós-venda",
-      "description": "Reveja o pagamento e a proteção pós-venda no Compre com confiança.",
-      "action": "Ver detalhes de segurança"
-    },
-    "quickbuyBuild": {
-      "title": "Quer construir um rodado com os seus próprios componentes?",
-      "description": "Abra o seletor de passos QuickBuy para escolher os seus próprios componentes e caminho de construção.",
-      "action": "Abra o QuickBuy"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Escolhas da loja",
-    "heading": "Escolhas em destaque na nossa loja",
+    "heading": "Escolhas da loja",
     "shopAll": "Compre tudo",
     "cardAction": "Ver mais",
     "localeFallbackTitle": "Utilizando as opções padrão da loja",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "Pode navegar por todos os produtos por enquanto."
   },
   "purchasePath": {
-    "eyebrow": "Guia de compra",
-    "title": "Não sabe qual conjunto de rodas é o mais adequado para si?",
+    "title": "Guia de compra",
     "cards": {
       "fitGuide": {
         "title": "Precisa de ajuda para verificar a compatibilidade?",

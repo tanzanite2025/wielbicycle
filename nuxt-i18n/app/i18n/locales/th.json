@@ -855,7 +855,7 @@
       "noResults": "ไม่พบ FAQ ที่ตรงกับ \"{query}\"",
       "loadingAnswers": "กำลังโหลดคำตอบ",
       "illustrationAlt": "ภาพประกอบ FAQ",
-      "selectQuestion": "Select a question to view the answer.",
+      "selectQuestion": "เลือกคำถามเพื่อดูคำตอบ",
       "viewSourcePage": "ดูหน้าต้นทาง",
       "pagesAriaLabel": "FAQ pages",
       "pagesLabel": "FAQ pages",

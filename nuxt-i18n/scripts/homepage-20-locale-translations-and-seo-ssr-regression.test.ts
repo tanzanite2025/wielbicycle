@@ -90,7 +90,6 @@ function assertCompleteHomepageTranslations(): void {
       (key) => readHomepageMessage(tireSelectionGuideMessages, key.replace(/^guidesTireSelectionGuide\./, '')),
     )
     const expectedPurchasePathMessages = [
-      ['eyebrow', localizedPurchasePath.eyebrow],
       ['title', localizedPurchasePath.title],
       ['cards.fitGuide.title', localizedPurchasePath.cards[0]?.title],
       ['cards.fitGuide.description', localizedPurchasePath.cards[0]?.description],
@@ -224,7 +223,6 @@ async function assertLocalizedHomepageServerRendering(): Promise<number> {
     }
 
     for (const key of [
-      'purchasePath.eyebrow',
       'purchasePath.title',
       'purchasePath.cards.fitGuide.title',
       'purchasePath.cards.fitGuide.description',

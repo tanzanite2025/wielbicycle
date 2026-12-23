@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Kategorier"
+  },
   "wheelsetBuildShowcase": {
     "title": "Hjul vi har byggt",
     "description": "Ett urval av hjul som vårt team har byggt."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5 års garanti",
-      "description": "Garantin för hjul och fälgar som omfattas gäller i fem år från köpet."
+      "title": "3 års garanti",
+      "description": "Garantin för hjul och fälgar som omfattas gäller i tre år från köpet."
     },
     "crashReplacement": {
       "title": "Rabatt på ersättning efter krasch",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Redo att välja dina favoritprodukter?",
     "subtitle": "Bläddra bland våra produkter nu eller utforska galleriet för att se fler konstruktioner och detaljer.",
     "primary": "Handla",
     "secondary": "Galleri",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Hjulsats standarder",
-    "title": "Vet vad som kontrolleras innan det skickas",
+    "description": "Vet vad som kontrolleras innan det skickas",
     "ariaLabel": "Hjulsats standarder",
     "previous": "Visa tidigare hjulset standard",
     "next": "Visa nästa hjulset standard",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galleri",
-    "title": "Märke Foto",
+    "title": "Galleri",
     "ariaLabel": "Märkesfotokarusell",
     "previous": "Visa tidigare märkesfoto",
     "next": "Visa nästa märkesfoto",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "Relaterade produkter",
     "lightboxNoRelatedProducts": "Inga relaterade produkter har konfigurerats."
   },
-  "storePicksGuide": {
-    "heading": "Köpråd och support",
-    "precisionMatching": {
-      "title": "Behöver du precisionsmatchning?",
-      "description": "Se nedan hur du väljer.",
-      "action": "Se hur du väljer"
-    },
-    "customProduction": {
-      "title": "Bulk custom eller partnerskap?",
-      "description": "Se vår skräddarsydda beställning och hela produktionsarbetsflödet.",
-      "action": "Visa anpassat arbetsflöde"
-    },
-    "productGallery": {
-      "title": "Vill du bläddra i produktgalleriet först?",
-      "description": "Se vårt produktgalleri innan du bestämmer dig.",
-      "action": "Se produktgalleri"
-    },
-    "paymentSafety": {
-      "title": "Betalning och säkerhet efter försäljning",
-      "description": "Granska betalnings- och eftermarknadsskydd i Shop with Confidence.",
-      "action": "Visa säkerhetsdetaljer"
-    },
-    "quickbuyBuild": {
-      "title": "Vill du bygga ett hjulset med dina egna komponenter?",
-      "description": "Öppna QuickBuy-stegväljaren för att välja dina egna komponenter och byggväg.",
-      "action": "Öppna QuickBuy"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Butiksval",
-    "heading": "Utvalda val från vår butik",
+    "heading": "Butiksval",
     "shopAll": "Handla allt",
     "cardAction": "Visa mer",
     "localeFallbackTitle": "Använder standardbutiksvalen",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "Du kan bläddra bland alla produkter just nu."
   },
   "purchasePath": {
-    "eyebrow": "Köpguide",
-    "title": "Är du osäker på vilket hjulset som passar din cykel?",
+    "title": "Köpguide",
     "cards": {
       "fitGuide": {
         "title": "Vill du ha hjälp att kontrollera kompatibiliteten?",

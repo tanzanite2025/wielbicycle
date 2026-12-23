@@ -2,10 +2,11 @@
   <section id="home-why-choose-us" class="home-features-tabs bg-transparent tz-text-primary py-6 lg:py-8">
     <div class="page-content-shell px-0 md:px-4">
       <section
-        class="home-features-tabs__group"
+        class="home-features-tabs__group grid"
         aria-labelledby="why-us-features-title"
       >
-        <h2 id="why-us-features-title" class="home-features-tabs__group-title">
+        <h2 id="why-us-features-title" class="home-section-heading mb-3.5 justify-self-center sm:mb-[18px]">
+          <Icon name="lucide:badge-check" class="h-3.5 w-3.5" aria-hidden="true" />
           {{ $t('home.whyChooseUs.title') }}
         </h2>
 
@@ -67,15 +68,6 @@ const visibleBullets = (item: { bullets?: string[] }) => {
 <style scoped>
 #home-why-choose-us {
   scroll-margin-top: calc(var(--tz-site-header-spacer-height) + 1rem);
-}
-
-.home-features-tabs__group-title {
-  margin: 0 0 18px;
-  color: var(--tz-text-primary);
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
 }
 
 .home-features-tabs__grid {
@@ -163,11 +155,6 @@ const visibleBullets = (item: { bullets?: string[] }) => {
 }
 
 @media (max-width: 640px) {
-  .home-features-tabs__group-title {
-    margin-bottom: 14px;
-    font-size: 20px;
-  }
-
   .home-features-tabs__grid {
     gap: 10px;
   }

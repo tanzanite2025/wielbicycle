@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"commerce-platform/internal/domain/faq"
 	"commerce-platform/internal/service"
 	"net/http"
 
@@ -10,10 +11,12 @@ import (
 // ListStructure 获取 FAQ 页面与页面内 FAQ 结构
 // GET /api/admin/faqs/structure
 func (h *FAQHandler) ListStructure(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
 	locale := c.Query("locale")
 	if locale == "" {
 		c.JSON(http.StatusOK, gin.H{
-			"pages": []service.FAQPageAdminView{},
+			"pages":                     []service.FAQPageAdminView{},
+			"frontend_maintained_pages": faq.FrontendMaintainedFAQPages(),
 		})
 		return
 	}
@@ -25,7 +28,8 @@ func (h *FAQHandler) ListStructure(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"pages": pages,
+		"pages":                     pages,
+		"frontend_maintained_pages": faq.FrontendMaintainedFAQPages(),
 	})
 }
 

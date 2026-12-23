@@ -21,7 +21,7 @@
                 {{ heroTitle.full }}
               </template>
             </h1>
-            <p class="home-hero__subtitle mt-3 max-w-2xl text-sm leading-relaxed tz-text-secondary sm:text-lg">
+            <p class="home-hero__subtitle home-section-description mt-3 max-w-2xl tz-text-secondary">
               {{ t('home.hero.subtitle') }}
             </p>
 

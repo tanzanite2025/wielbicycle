@@ -855,7 +855,7 @@
       "noResults": "Aucune FAQ trouvée pour « {query} »",
       "loadingAnswers": "Chargement des réponses",
       "illustrationAlt": "Illustration FAQ",
-      "selectQuestion": "Select a question to view the answer.",
+      "selectQuestion": "Sélectionnez une question pour afficher la réponse.",
       "viewSourcePage": "Voir la page source",
       "pagesAriaLabel": "FAQ pages",
       "pagesLabel": "FAQ pages",

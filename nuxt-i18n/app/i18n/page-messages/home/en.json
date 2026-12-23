@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Categories"
+  },
   "wheelsetBuildShowcase": {
     "title": "Wheelsets we have built",
     "description": "A selection of wheelsets assembled by our team."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5-year warranty",
-      "description": "Eligible wheels and rims are covered for five years from purchase."
+      "title": "3-year warranty",
+      "description": "Eligible wheels and rims are covered for three years from purchase."
     },
     "crashReplacement": {
       "title": "Crash replacement discount",
@@ -47,8 +50,7 @@
     }
   },
   "purchasePath": {
-    "eyebrow": "Buying path",
-    "title": "Not sure which wheelset fits?",
+    "title": "Buying path",
     "cards": {
       "fitGuide": {
         "title": "Need a fit check?",
@@ -75,7 +77,7 @@
   },
   "mainProductCategories": {
     "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
+    "heading": "Store picks",
     "shopAll": "Shop all",
     "cardAction": "View more",
     "localeFallbackTitle": "Using the default store picks",
@@ -88,34 +90,6 @@
     "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
     "emptyUnconfiguredTitle": "Store picks are not set yet",
     "emptyUnconfiguredDescription": "You can browse all products for now."
-  },
-  "storePicksGuide": {
-    "heading": "Shopping guidance and support",
-    "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
-    },
-    "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
-    },
-    "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
-    },
-    "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
-    },
-    "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
-    }
   },
   "shopWithConfidence": {
     "eyebrow": "Payment protection",
@@ -257,7 +231,7 @@
 
   "wheelsetStandards": {
     "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
+    "description": "Know what is checked before it ships",
     "ariaLabel": "Wheelset standards",
     "previous": "Show previous wheelset standard",
     "next": "Show next wheelset standard",
@@ -309,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
+    "title": "Gallery",
     "viewMore": "View more",
     "ariaLabel": "Brand photo carousel",
     "previous": "Show previous brand photo",
@@ -361,7 +334,6 @@
     }
   },
   "finalCta": {
-    "title": "Ready to choose your favorite products?",
     "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
     "primary": "Shop",
     "secondary": "Gallery",

@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Catégories"
+  },
   "wheelsetBuildShowcase": {
     "title": "Des roues que nous avons montées",
     "description": "Une sélection de roues assemblées par notre équipe."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "Garantie de 5 ans",
-      "description": "Les roues et jantes éligibles sont couvertes pendant cinq ans à compter de l’achat."
+      "title": "Garantie de 3 ans",
+      "description": "Les roues et jantes éligibles sont couvertes pendant trois ans à compter de l’achat."
     },
     "crashReplacement": {
       "title": "Remise sur le remplacement après chute",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Prêt à choisir vos produits préférés ?",
     "subtitle": "Parcourez nos produits maintenant ou explorez la galerie pour voir plus de versions et de détails.",
     "primary": "Boutique",
     "secondary": "Galerie",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Normes sur les essieux montés",
-    "title": "Sachez ce qui est vérifié avant l'expédition",
+    "description": "Sachez ce qui est vérifié avant l'expédition",
     "ariaLabel": "Normes sur les essieux montés",
     "previous": "Afficher la norme de paire de roues précédente",
     "next": "Afficher la prochaine norme de paire de roues",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galerie",
-    "title": "Photo de marque",
+    "title": "Galerie",
     "ariaLabel": "Carrousel de photos de marque",
     "previous": "Afficher la photo de marque précédente",
     "next": "Afficher la prochaine photo de la marque",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "Produits associés",
     "lightboxNoRelatedProducts": "Aucun produit associé configuré."
   },
-  "storePicksGuide": {
-    "heading": "Conseils d’achat et assistance",
-    "precisionMatching": {
-      "title": "Besoin d'une correspondance précise ?",
-      "description": "Voyez ci-dessous comment choisir.",
-      "action": "Voir comment choisir"
-    },
-    "customProduction": {
-      "title": "Personnalisation en masse ou partenariat ?",
-      "description": "Consultez notre commande personnalisée et notre flux de production complet.",
-      "action": "Afficher le flux de travail personnalisé"
-    },
-    "productGallery": {
-      "title": "Vous souhaitez d’abord parcourir la galerie de produits ?",
-      "description": "Consultez notre galerie de produits avant de vous décider.",
-      "action": "Voir la galerie de produits"
-    },
-    "paymentSafety": {
-      "title": "Sécurité du paiement et du service après-vente",
-      "description": "Vérifiez le paiement et la protection après-vente dans Achetez en toute confiance.",
-      "action": "Afficher les détails de sécurité"
-    },
-    "quickbuyBuild": {
-      "title": "Vous souhaitez construire une paire de roues avec vos propres composants ?",
-      "description": "Ouvrez le sélecteur d'étape QuickBuy pour choisir vos propres composants et chemin de construction.",
-      "action": "Ouvrir QuickBuy"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Choix du magasin",
-    "heading": "Sélections en vedette de notre boutique",
+    "heading": "Choix du magasin",
     "shopAll": "Tout magasiner",
     "cardAction": "Voir plus",
     "localeFallbackTitle": "Utilisation des choix de magasin par défaut",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "Vous pouvez parcourir tous les produits pour le moment."
   },
   "purchasePath": {
-    "eyebrow": "Guide d’achat",
-    "title": "Vous ne savez pas quelle paire de roues vous convient ?",
+    "title": "Guide d’achat",
     "cards": {
       "fitGuide": {
         "title": "Besoin d’aide pour vérifier la compatibilité ?",

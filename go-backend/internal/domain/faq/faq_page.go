@@ -6,6 +6,8 @@ import (
 	"gorm.io/gorm"
 )
 
+const FrontendAccidentalDamageFAQRoutePath = "/support/warranty/accidental-damage"
+
 type FAQPage struct {
 	ID              uint           `gorm:"primarykey" json:"id"`
 	PageID          string         `gorm:"size:120;not null;uniqueIndex:idx_faq_pages_page_locale" json:"page_id"`

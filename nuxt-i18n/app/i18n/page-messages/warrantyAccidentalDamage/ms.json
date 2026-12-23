@@ -1,5 +1,15 @@
 {
   "title": "Kerosakan Akibat Kemalangan",
+  "faqQuestions": {
+    "eligibleProducts": "Roda dan rim manakah yang layak diganti selepas kemalangan?",
+    "secondhandPurchase": "Bolehkah saya memohon jika saya membeli set roda terpakai?",
+    "claimDeadline": "Berapa lamakah tempoh untuk memohon penggantian selepas pembelian?",
+    "replacementDiscount": "Berapakah diskaun untuk produk gantian?",
+    "shippingAndTaxes": "Siapakah yang menanggung kos penghantaran, duti dan cukai?",
+    "returnDamagedProduct": "Perlukah saya memulangkan roda atau rim yang rosak?",
+    "replacementWarranty": "Adakah tempoh waranti bermula semula apabila rim diganti?",
+    "reportReplacementIssue": "Bilakah tarikh akhir untuk melaporkan masalah pada produk gantian?"
+  },
   "sections": {
     "scope": {
       "title": "Skop",

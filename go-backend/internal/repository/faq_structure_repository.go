@@ -83,7 +83,8 @@ func (r *FAQRepository) ReconcileRoutePages(ctx context.Context, pages []faq.FAQ
 		}
 
 		var existingPages []faq.FAQPage
-		if err := tx.Unscoped().Find(&existingPages).Error; err != nil {
+		// Frontend-maintained pages can have historical entries referenced by other features.
+		if err := tx.Unscoped().Where("route_path NOT IN ?", faq.FrontendMaintainedFAQRoutePaths()).Find(&existingPages).Error; err != nil {
 			return err
 		}
 		for index := range existingPages {
@@ -113,8 +114,11 @@ func (r *FAQRepository) ListPages(locale string, includeHidden bool) ([]faq.FAQP
 	if locale != "" {
 		query = query.Where("locale = ?", locale)
 	}
-	if !includeHidden {
-		query = query.Where("status = ?", "active")
+	if includeHidden {
+		query = query.Where("route_path NOT IN ?", faq.FrontendMaintainedFAQRoutePaths())
+	} else {
+		// Preserve published help-center items independently of page editing ownership.
+		query = query.Where("status = ? AND route_path <> ?", "active", faq.FrontendAccidentalDamageFAQRoutePath)
 	}
 	err := query.
 		Order("sort_order ASC").
@@ -149,6 +153,25 @@ func (r *FAQRepository) SavePage(page *faq.FAQPage) error {
 
 func (r *FAQRepository) CreatePage(page *faq.FAQPage) error {
 	return r.db.Create(page).Error
+}
+
+func (r *FAQRepository) CountAdminFAQsByPage(locale string) (map[string]int64, error) {
+	var rows []struct {
+		PageID string
+		Total  int64
+	}
+	query := r.db.Model(&faq.FAQ{}).Select("page_id, COUNT(*) AS total").Group("page_id")
+	if locale != "" {
+		query = query.Where("locale = ?", locale)
+	}
+	if err := query.Scan(&rows).Error; err != nil {
+		return nil, err
+	}
+	counts := make(map[string]int64, len(rows))
+	for _, row := range rows {
+		counts[row.PageID] = row.Total
+	}
+	return counts, nil
 }
 
 func (r *FAQRepository) ListAdminForStructure(locale, pageID, status, search string) ([]faq.FAQ, error) {

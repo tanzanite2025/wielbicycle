@@ -2,11 +2,13 @@ import axios from '@/utils/axios'
 import {
   requireApiAcknowledgement,
   requireApiArrayField,
+  requireApiBooleanField,
   requireApiField,
   requireApiNumberField,
   requireApiObject,
   requireApiObjectField,
   requireApiPagination,
+  requireApiStringField,
   unwrapApiPayload,
 } from '@/utils/apiResponse'
 
@@ -76,6 +78,22 @@ export const faqAdminApi = {
     return payload
   },
 
+  async listFrontendMaintainedPages() {
+    const endpoint = '/api/admin/faqs/structure'
+    const payload = readObjectPayload(await axios.get(endpoint, { suppressGlobalErrorToast: true }), endpoint)
+    return requireApiArrayField(payload, 'frontend_maintained_pages', endpoint).map(page => {
+      const title = requireApiObjectField(page, 'title', endpoint)
+      return {
+        route_path: requireApiStringField(page, 'route_path', endpoint),
+        content_source: requireApiStringField(page, 'content_source', endpoint),
+        title: {
+          'zh-CN': requireApiStringField(title, 'zh-CN', endpoint),
+          'en-US': requireApiStringField(title, 'en-US', endpoint),
+        },
+      }
+    })
+  },
+
   async updatePage(pageID: APIID, payload: APIPayload) {
     const endpoint = `/api/admin/faqs/pages/${pageID}`
     return requireApiObjectField(readObjectPayload(await axios.put(endpoint, payload, { suppressGlobalErrorToast: true }), endpoint), 'page', endpoint)
@@ -83,7 +101,12 @@ export const faqAdminApi = {
 
   async syncRoutes() {
     const endpoint = '/api/admin/faqs/routes/sync'
-    return readObjectPayload(await axios.post(endpoint, undefined, { suppressGlobalErrorToast: true }), endpoint)
+    const result = readObjectPayload(await axios.post(endpoint, undefined, { suppressGlobalErrorToast: true }), endpoint)
+    const manifestVersion = requireApiStringField(result, 'manifest_version', endpoint)
+    requireApiNumberField(result, 'total', endpoint)
+    const frontendDirectoryVerified = 'frontend_directory_verified' in result
+      && requireApiBooleanField(result, 'frontend_directory_verified', endpoint)
+    return { manifestVersion, frontendDirectoryVerified }
   },
 }
 

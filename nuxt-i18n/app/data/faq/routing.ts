@@ -1,10 +1,10 @@
 import localeManifest from '~/i18n/locales.manifest'
+import { frontend_maintained_faq_routes as frontendMaintainedFaqRoutes } from '../../../public/storefront-route-manifest.json'
 
 const FAQ_AUTO_INSERT_DISABLED_PATHS = new Set([
   '/faq',
   '/support/faqs',
-  '/policies/privacy',
-  '/tools/tire-rim-width-compatibility-engine',
+  ...frontendMaintainedFaqRoutes,
 ])
 
 export function normalizeFaqRoutePath(routePath: string) {

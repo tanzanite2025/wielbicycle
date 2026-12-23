@@ -105,8 +105,9 @@ type StorefrontRouteCatalogStats struct {
 }
 
 type StorefrontRouteManifest struct {
-	Version string                         `json:"version"`
-	Routes  []StorefrontRouteManifestRoute `json:"routes"`
+	FrontendMaintainedFAQRoutes []string                       `json:"frontend_maintained_faq_routes,omitempty"`
+	Version                     string                         `json:"version"`
+	Routes                      []StorefrontRouteManifestRoute `json:"routes"`
 }
 
 type StorefrontRouteManifestRoute struct {

@@ -6,16 +6,10 @@
   >
     <div class="global-media-rail-carousel__head">
       <div class="global-media-rail-carousel__heading">
-        <p v-if="eyebrow" class="global-media-rail-carousel__eyebrow">
+        <h2 :id="titleId" class="global-media-rail-carousel__eyebrow">
           <Icon name="lucide:images" aria-hidden="true" />
-          {{ eyebrow }}
-        </p>
-        <h3
-          :id="titleId"
-          class="global-media-rail-carousel__title mt-3 text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl"
-        >
           {{ title }}
-        </h3>
+        </h2>
       </div>
 
       <div class="global-media-rail-carousel__actions">
@@ -166,7 +160,6 @@ const emit = defineEmits<{
 
 const props = withDefaults(defineProps<{
   sectionId?: string
-  eyebrow?: string
   title: string
   ariaLabel: string
   viewMoreTo?: string
@@ -298,7 +291,7 @@ const updateActiveSlide = () => {
   padding: 0.25rem 0.75rem;
   background: rgba(5, 150, 105, 0.1);
   color: var(--tz-site-accent);
-  font-size: 14px;
+  font-size: var(--home-section-heading-font-size, 14px);
   font-weight: 600;
   letter-spacing: 0.16em;
   line-height: 1.25;

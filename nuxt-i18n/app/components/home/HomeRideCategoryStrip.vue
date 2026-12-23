@@ -1,10 +1,17 @@
 <template>
   <section
     :id="props.sectionAnchorId"
+    :aria-labelledby="props.sectionHeading ? sectionHeadingId : undefined"
     class="bg-transparent py-6 lg:py-8 tz-text-primary"
     :aria-busy="showCategoryLoadingSkeleton || undefined"
   >
     <div class="page-content-shell px-0 lg:px-6">
+      <header v-if="props.sectionHeading" class="mb-4 text-center">
+        <h2 :id="sectionHeadingId" class="home-section-heading">
+          <Icon name="lucide:layout-grid" class="h-3.5 w-3.5" aria-hidden="true" />
+          {{ props.sectionHeading }}
+        </h2>
+      </header>
       <div v-if="props.allCategoriesLabel" class="home-ride-category-strip__navigation">
         <NuxtLink
           class="home-ride-category-strip__all-categories"
@@ -35,6 +42,7 @@
           v-for="{ parentCategory, childCategories } in categoryGroups"
           :key="parentCategory.id"
           :parent-category="parentCategory"
+          :heading-tag="props.sectionHeading ? 'h3' : 'h2'"
           :child-categories="childCategories"
           :category-group-id-prefix="props.categoryGroupIdPrefix"
           @navigate="emit('navigate')"
@@ -74,6 +82,7 @@ import { useProductCategories, type ProductCategory } from '~/composables/usePro
 
 const props = withDefaults(defineProps<{
   sectionAnchorId?: string
+  sectionHeading?: string
   categoryGroupColumns?: 1 | 2
   categoryGroupIdPrefix?: string
   allCategoriesLabel?: string
@@ -92,6 +101,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const sectionHeadingId = computed(() => `${props.sectionAnchorId}-heading`)
 const localePath = useLocalePath()
 const { tree, loading, loaded, error, loadCategories } = useProductCategories()
 const showCategoryLoadingSkeleton = computed(() => (

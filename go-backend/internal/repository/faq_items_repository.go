@@ -110,7 +110,10 @@ func (r *FAQRepository) ListAdmin(locale, pageID, status, search string, offset,
 	var faqs []faq.FAQ
 	var total int64
 
-	query := r.db.Model(&faq.FAQ{})
+	frontendPages := r.db.Model(&faq.FAQPage{}).Select("1").Where(
+		"route_path IN ? AND faq_pages.page_id = faqs.page_id AND faq_pages.locale = faqs.locale", faq.FrontendMaintainedFAQRoutePaths(),
+	)
+	query := r.db.Model(&faq.FAQ{}).Where("NOT EXISTS (?)", frontendPages)
 
 	if locale != "" {
 		query = query.Where("locale = ?", locale)

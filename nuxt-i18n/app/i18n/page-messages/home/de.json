@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Kategorien"
+  },
   "wheelsetBuildShowcase": {
     "title": "Von uns gebaute Laufradsätze",
     "description": "Eine Auswahl an Laufradsätzen, die unser Team aufgebaut hat."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5 Jahre Garantie",
-      "description": "Für berechtigte Laufräder und Felgen gilt die Garantie fünf Jahre ab Kauf."
+      "title": "3 Jahre Garantie",
+      "description": "Für berechtigte Laufräder und Felgen gilt die Garantie drei Jahre ab Kauf."
     },
     "crashReplacement": {
       "title": "Rabatt auf den Ersatz nach einem Sturz",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Bereit, Ihre Lieblingsprodukte auszuwählen?",
     "subtitle": "Stöbern Sie jetzt in unseren Produkten oder erkunden Sie die Galerie, um weitere Builds und Details zu sehen.",
     "primary": "Geschäft",
     "secondary": "Galerie",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Radsatzstandards",
-    "title": "Wissen Sie, was vor dem Versand überprüft wird",
+    "description": "Wissen Sie, was vor dem Versand überprüft wird",
     "ariaLabel": "Radsatzstandards",
     "previous": "Vorherigen Radsatzstandard anzeigen",
     "next": "Nächsten Radsatzstandard anzeigen",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galerie",
-    "title": "Markenfoto",
+    "title": "Galerie",
     "ariaLabel": "Markenfotokarussell",
     "previous": "Vorheriges Markenfoto anzeigen",
     "next": "Nächstes Markenfoto anzeigen",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "Verwandte Produkte",
     "lightboxNoRelatedProducts": "Keine verwandten Produkte konfiguriert."
   },
-  "storePicksGuide": {
-    "heading": "Kaufberatung und Unterstützung",
-    "precisionMatching": {
-      "title": "Benötigen Sie eine präzise Abstimmung?",
-      "description": "Nachfolgend finden Sie Informationen zur Auswahl.",
-      "action": "Sehen Sie, wie Sie auswählen können"
-    },
-    "customProduction": {
-      "title": "Großauftrag oder Partnerschaft?",
-      "description": "Sehen Sie sich unsere kundenspezifische Bestellung und den gesamten Produktionsablauf an.",
-      "action": "Benutzerdefinierten Workflow anzeigen"
-    },
-    "productGallery": {
-      "title": "Möchten Sie zuerst die Produktgalerie durchstöbern?",
-      "description": "Sehen Sie sich unsere Produktgalerie an, bevor Sie sich entscheiden.",
-      "action": "Produktgalerie ansehen"
-    },
-    "paymentSafety": {
-      "title": "Zahlungs- und After-Sales-Sicherheit",
-      "description": "Überprüfen Sie die Zahlungs- und After-Sales-Absicherung unter „Shop with Confidence“.",
-      "action": "Sicherheitsdetails anzeigen"
-    },
-    "quickbuyBuild": {
-      "title": "Möchten Sie einen Laufradsatz aus Ihren eigenen Komponenten bauen?",
-      "description": "Öffnen Sie die QuickBuy-Schrittauswahl, um Ihre eigenen Komponenten und den Erstellungspfad auszuwählen.",
-      "action": "Öffnen Sie QuickBuy"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Shop-Auswahl",
-    "heading": "Ausgewählte Produkte aus unserem Shop",
+    "heading": "Shop-Auswahl",
     "shopAll": "Alle Produkte ansehen",
     "cardAction": "Mehr ansehen",
     "localeFallbackTitle": "Die Standardauswahl wird verwendet",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "Sie können vorerst alle Produkte ansehen."
   },
   "purchasePath": {
-    "eyebrow": "Kaufberatung",
-    "title": "Nicht sicher, welcher Laufradsatz zu Ihnen passt?",
+    "title": "Kaufberatung",
     "cards": {
       "fitGuide": {
         "title": "Möchten Sie die Passform prüfen?",

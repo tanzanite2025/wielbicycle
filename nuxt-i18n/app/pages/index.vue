@@ -1,5 +1,5 @@
 <template>
-  <main class="min-h-[100dvh] tz-text-primary">
+  <div class="storefront-home min-h-[100dvh] tz-text-primary">
     <div class="site-header-layout-spacer" aria-hidden="true"></div>
     <HomeHero />
     <HomeWheelsetWarrantyAndCrashReplacementCards />
@@ -8,6 +8,7 @@
       <HomeDeferredSection
         min-height="8rem"
         module-id="components/home/HomeRideCategoryStrip.vue"
+        :section-heading="$t('home.productCategories.heading')"
         :loader="loadHomeRideCategoryStrip"
         :root-margin="sectionMountRootMargin"
       />
@@ -37,13 +38,6 @@
       min-height="18rem"
       module-id="components/home/HomeInteractiveToolsCarousel.vue"
       :loader="loadHomeInteractiveToolsCarousel"
-      :root-margin="sectionMountRootMargin"
-    />
-
-    <HomeDeferredSection
-      min-height="14rem"
-      module-id="components/home/HomeStorePicksGuide.vue"
-      :loader="loadHomeStorePicksGuide"
       :root-margin="sectionMountRootMargin"
     />
 
@@ -106,7 +100,7 @@
       :loader="loadHomeFinalCta"
       :root-margin="sectionMountRootMargin"
     />
-  </main>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -127,7 +121,6 @@ const loadHomeRideCategoryStrip: DeferredHomeSectionLoader = () => import('~/com
 const loadHomeMainProductCategories: DeferredHomeSectionLoader = () => import('~/components/home/HomeMainProductCategories.vue')
 const loadHomeWheelsetBuildsShowcase: DeferredHomeSectionLoader = () => import('~/components/home/HomeWheelsetBuildsShowcase.vue')
 const loadHomeInteractiveToolsCarousel: DeferredHomeSectionLoader = () => import('~/components/home/HomeInteractiveToolsCarousel.vue')
-const loadHomeStorePicksGuide: DeferredHomeSectionLoader = () => import('~/components/home/HomeStorePicksGuide.vue')
 const loadHomePurchasePath: DeferredHomeSectionLoader = () => import('~/components/home/HomePurchasePath.vue')
 const loadHomeWheelsetStandardsAndBrandPhotos: DeferredHomeSectionLoader = () => import('~/components/home/HomeWheelsetStandardsAndBrandPhotos.vue')
 const loadHomeShopWithConfidence: DeferredHomeSectionLoader = () => import('~/components/home/HomeShopWithConfidence.vue')
@@ -154,3 +147,14 @@ onMounted(() => {
 const { locale } = useI18n()
 await usePageMessages('home').loadPageMessages(locale.value)
 </script>
+
+<style scoped>
+.storefront-home {
+  --home-section-heading-font-size: 18px;
+}
+
+.storefront-home :deep(.home-section-description) {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+</style>

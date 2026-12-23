@@ -93,7 +93,7 @@ describe('reusable media picker only exposes current enabled public selection re
     open.value = true
     await vi.waitFor(() => expect(picker.loading.value).toBe(false))
     expect(picker.assets.value).toEqual([])
-    expect(picker.loadError.value).toContain('加载失败')
+    expect(picker.loadError.value).toBe('loadFailed')
     picker.reload()
     await vi.waitFor(() => expect(picker.loading.value).toBe(false))
     expect(picker.loadError.value).toBe('')

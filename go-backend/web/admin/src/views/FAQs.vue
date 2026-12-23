@@ -2,6 +2,9 @@
   <div class="flex h-full min-h-0 flex-col gap-3 overflow-hidden">
     <AdminPageHeader class="shrink-0" :title="t('nav.content-faqs')" :description="t('faqAdmin.description')">
       <template #actions>
+        <Button variant="outline" :disabled="structureLoading || loading" @click="refreshFAQs()">
+          {{ t('faqAdmin.retryRefresh') }}
+        </Button>
         <Button v-if="hasPermission('faq:edit')" variant="outline" :disabled="structureLoading" @click="syncStorefrontRoutes">
           <RefreshCw class="size-4" :class="{ 'animate-spin': structureLoading }" />
           {{ t('faqAdmin.syncRoutes') }}
@@ -12,6 +15,28 @@
         </Button>
       </template>
     </AdminPageHeader>
+
+    <div v-if="frontendPageDirectoryUnavailable || faqRefreshIncomplete" role="alert" class="flex shrink-0 items-center justify-between gap-3 rounded-lg border px-4 py-2 text-sm">
+      {{ t(frontendPageDirectoryUnavailable ? 'faqAdmin.frontendDirectoryUnavailable' : 'faqAdmin.refreshIncomplete') }}
+    </div>
+
+    <details v-if="frontendMaintainedPages.length" class="shrink-0 rounded-lg border bg-card">
+      <summary class="cursor-pointer px-4 py-2 text-sm font-semibold">
+        {{ t('faqAdmin.frontendMaintainedPages', { count: frontendMaintainedPages.length }) }}
+      </summary>
+      <div class="max-h-[30vh] overflow-y-auto border-t px-4 py-2 text-sm">
+        <p class="mb-2 text-muted-foreground">{{ t('faqAdmin.frontendContentLocation') }}</p>
+        <ul class="divide-y">
+          <li v-for="page in frontendMaintainedPages" :key="page.route_path" class="grid gap-1 py-2 md:grid-cols-2">
+            <div>
+              <strong>{{ page.title[adminLocale] }}</strong>
+              <code class="block break-all text-muted-foreground">{{ page.route_path }}</code>
+            </div>
+            <code class="self-center break-all">{{ page.content_source }}</code>
+          </li>
+        </ul>
+      </div>
+    </details>
 
     <div class="shrink-0">
       <FAQFilterPanel
@@ -106,6 +131,11 @@ import { Button } from '@/components/ui/button'
 import { useFaqAdmin } from '@/composables/useFaqAdmin'
 
 const {
+  adminLocale,
+  frontendMaintainedPages,
+  frontendPageDirectoryUnavailable,
+  faqRefreshIncomplete,
+  refreshFAQs,
   loading,
   structureLoading,
   faqGroups,

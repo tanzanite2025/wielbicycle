@@ -20,7 +20,6 @@ export interface HomePurchasePathCard {
 }
 
 export interface HomePurchasePathSection {
-  eyebrow: string
   title: string
   cards: HomePurchasePathCard[]
 }
@@ -30,7 +29,6 @@ export function createHomePurchasePathSection(
   translateTireSelectionGuideMessage: (key: string) => string,
 ): HomePurchasePathSection {
   return {
-    eyebrow: translateHomePurchasePathMessage('home.purchasePath.eyebrow'),
     title: translateHomePurchasePathMessage('home.purchasePath.title'),
     cards: [
       {

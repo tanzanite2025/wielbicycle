@@ -1,5 +1,15 @@
 {
   "title": "Olycksskador",
+  "faqQuestions": {
+    "eligibleProducts": "Vilka hjul och fälgar kan ersättas efter en olycka?",
+    "secondhandPurchase": "Kan jag ansöka om jag köpte hjulsetet begagnat?",
+    "claimDeadline": "Hur lång tid efter köpet kan jag ansöka om byte?",
+    "replacementDiscount": "Hur stor rabatt får jag på ersättningsprodukten?",
+    "shippingAndTaxes": "Vem betalar frakt, tull och skatter?",
+    "returnDamagedProduct": "Behöver jag skicka tillbaka det skadade hjulet eller den skadade fälgen?",
+    "replacementWarranty": "Börjar garantitiden om när fälgen byts ut?",
+    "reportReplacementIssue": "Hur snart måste jag anmäla ett problem med ersättningsprodukten?"
+  },
   "sections": {
     "scope": {
       "title": "Omfattning",

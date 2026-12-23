@@ -1,5 +1,15 @@
 {
   "title": "Danni accidentali",
+  "faqQuestions": {
+    "eligibleProducts": "Quali ruote e cerchi si possono sostituire dopo un incidente?",
+    "secondhandPurchase": "Posso fare richiesta se ho acquistato le ruote di seconda mano?",
+    "claimDeadline": "Quanto tempo ho dalla data di acquisto per chiedere la sostituzione?",
+    "replacementDiscount": "Quale sconto si applica al prodotto sostitutivo?",
+    "shippingAndTaxes": "Chi paga la spedizione, i dazi e le imposte?",
+    "returnDamagedProduct": "Devo restituire la ruota o il cerchio danneggiato?",
+    "replacementWarranty": "La garanzia riparte da zero se sostituisco il cerchio?",
+    "reportReplacementIssue": "Entro quando devo segnalare un problema con il prodotto sostitutivo?"
+  },
   "sections": {
     "scope": {
       "title": "Ambito",

@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "カテゴリー"
+  },
   "wheelsetBuildShowcase": {
     "title": "私たちが組み上げたホイールセット",
     "description": "チームが実際に組み上げたホイールセットをご紹介します。"
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5 年間の保証",
-      "description": "対象のホイールとリムを購入日から 5 年間保証します。"
+      "title": "3 年間の保証",
+      "description": "対象のホイールとリムを購入日から 3 年間保証します。"
     },
     "crashReplacement": {
       "title": "クラッシュ時の交換割引",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "お気に入りの商品を選んでみませんか？",
     "subtitle": "今すぐ製品を参照するか、ギャラリーを探索してさらに多くのビルドと詳細を確認してください。",
     "primary": "店",
     "secondary": "ギャラリー",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "ホイールセットの規格",
-    "title": "出荷前に何をチェックするかを知る",
+    "description": "出荷前に何をチェックするかを知る",
     "ariaLabel": "ホイールセットの規格",
     "previous": "以前のホイールセット標準を表示",
     "next": "次のホイールセット標準を表示",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "ギャラリー",
-    "title": "ブランド写真",
+    "title": "ギャラリー",
     "ariaLabel": "ブランドフォトカルーセル",
     "previous": "以前のブランド写真を表示",
     "next": "次のブランド写真を表示",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "関連商品",
     "lightboxNoRelatedProducts": "関連製品が設定されていません。"
   },
-  "storePicksGuide": {
-    "heading": "購入ガイドとサポート",
-    "precisionMatching": {
-      "title": "精密なマッチングが必要ですか?",
-      "description": "選び方は以下をご覧ください。",
-      "action": "選び方を見る"
-    },
-    "customProduction": {
-      "title": "一括カスタムまたはパートナーシップ?",
-      "description": "カスタムオーダーと完全な生産ワークフローをご覧ください。",
-      "action": "カスタム ワークフローを表示する"
-    },
-    "productGallery": {
-      "title": "まずは製品ギャラリーを閲覧してみませんか?",
-      "description": "決定する前に製品ギャラリーをご覧ください。",
-      "action": "製品ギャラリーを見る"
-    },
-    "paymentSafety": {
-      "title": "支払いと販売後の安全性",
-      "description": "「安心して買い物」で支払いと販売後の保護を確認してください。",
-      "action": "安全性の詳細を表示する"
-    },
-    "quickbuyBuild": {
-      "title": "独自のコンポーネントを使用してホイールセットを構築したいですか?",
-      "description": "QuickBuy ステップ セレクターを開いて、独自のコンポーネントとビルド パスを選択します。",
-      "action": "クイックバイを開く"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "ストアのおすすめ",
-    "heading": "当店のおすすめ商品",
+    "heading": "ストアのおすすめ",
     "shopAll": "すべて購入する",
     "cardAction": "もっと見る",
     "localeFallbackTitle": "デフォルトのストアピックの使用",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "現時点ではすべての製品を閲覧できます。"
   },
   "purchasePath": {
-    "eyebrow": "購入ガイド",
-    "title": "どのホイールセットが自分に合うかわかりませんか？",
+    "title": "購入ガイド",
     "cards": {
       "fitGuide": {
         "title": "適合確認をお手伝いしましょうか？",

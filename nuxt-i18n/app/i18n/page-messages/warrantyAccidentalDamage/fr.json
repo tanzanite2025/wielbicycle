@@ -1,5 +1,15 @@
 {
   "title": "Dommages accidentels",
+  "faqQuestions": {
+    "eligibleProducts": "Quelles roues et jantes peuvent être remplacées après un accident ?",
+    "secondhandPurchase": "Puis-je faire une demande si j’ai acheté mes roues d’occasion ?",
+    "claimDeadline": "De combien de temps est-ce que je dispose après l’achat pour demander un remplacement ?",
+    "replacementDiscount": "Quelle remise est accordée sur le produit de remplacement ?",
+    "shippingAndTaxes": "Qui paie les frais de port, les droits de douane et les taxes ?",
+    "returnDamagedProduct": "Dois-je renvoyer la roue ou la jante endommagée ?",
+    "replacementWarranty": "Le remplacement d’une jante fait-il repartir la garantie à zéro ?",
+    "reportReplacementIssue": "Dans quel délai dois-je signaler un problème avec le produit de remplacement ?"
+  },
   "sections": {
     "scope": {
       "title": "Champ d’application",

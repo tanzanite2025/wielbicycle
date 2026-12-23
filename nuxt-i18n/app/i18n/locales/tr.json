@@ -855,7 +855,7 @@
       "noResults": "\"{query}\" ile eşleşen FAQ bulunamadı",
       "loadingAnswers": "Yanıtlar yükleniyor",
       "illustrationAlt": "FAQ görseli",
-      "selectQuestion": "Select a question to view the answer.",
+      "selectQuestion": "Yanıtı görmek için bir soru seçin.",
       "viewSourcePage": "Kaynak sayfayı görüntüle",
       "pagesAriaLabel": "FAQ pages",
       "pagesLabel": "FAQ pages",

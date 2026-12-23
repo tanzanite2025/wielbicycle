@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Kategoriler"
+  },
   "wheelsetBuildShowcase": {
     "title": "Birleştirdiğimiz jant setleri",
     "description": "Ekibimizin birleştirdiği jant setlerinden bir seçki."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5 yıl garanti",
-      "description": "Koşulları karşılayan tekerlek ve jantlar satın alma tarihinden itibaren beş yıl garantilidir."
+      "title": "3 yıl garanti",
+      "description": "Koşulları karşılayan tekerlek ve jantlar satın alma tarihinden itibaren üç yıl garantilidir."
     },
     "crashReplacement": {
       "title": "Kaza sonrası değişim indirimi",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Beğendiğiniz ürünleri seçmeye hazır mısınız?",
     "subtitle": "Şimdi ürünlerimize göz atın veya daha fazla yapı ve ayrıntı görmek için galeriyi keşfedin.",
     "primary": "Mağaza",
     "secondary": "Galeri",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Tekerlek seti standartları",
-    "title": "Gönderilmeden önce nelerin kontrol edildiğini öğrenin",
+    "description": "Gönderilmeden önce nelerin kontrol edildiğini öğrenin",
     "ariaLabel": "Tekerlek seti standartları",
     "previous": "Önceki tekerlek seti standardını göster",
     "next": "Sonraki tekerlek seti standardını göster",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galeri",
-    "title": "Marka Fotoğrafı",
+    "title": "Galeri",
     "ariaLabel": "Marka fotoğrafı atlıkarıncası",
     "previous": "Önceki marka fotoğrafını göster",
     "next": "Sonraki marka fotoğrafını göster",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "İlgili ürünler",
     "lightboxNoRelatedProducts": "İlgili ürün yapılandırılmadı."
   },
-  "storePicksGuide": {
-    "heading": "Satın alma rehberi ve destek",
-    "precisionMatching": {
-      "title": "Hassas eşleştirmeye mi ihtiyacınız var?",
-      "description": "Nasıl seçileceğini aşağıya bakın.",
-      "action": "Nasıl seçileceğini görün"
-    },
-    "customProduction": {
-      "title": "Toplu özel mi yoksa ortaklık mı?",
-      "description": "Özel siparişimizi ve tam üretim iş akışımızı görüntüleyin.",
-      "action": "Özel iş akışını görüntüle"
-    },
-    "productGallery": {
-      "title": "Önce ürün galerisine göz atmak ister misiniz?",
-      "description": "Karar vermeden önce ürün galerimizi inceleyin.",
-      "action": "Ürün galerisini görüntüle"
-    },
-    "paymentSafety": {
-      "title": "Ödeme ve satış sonrası güvenlik",
-      "description": "Güvenle Alışveriş'te ödeme ve satış sonrası korumayı inceleyin.",
-      "action": "Güvenlik ayrıntılarını görüntüle"
-    },
-    "quickbuyBuild": {
-      "title": "Kendi bileşenlerinizle bir tekerlek seti mi oluşturmak istiyorsunuz?",
-      "description": "Kendi bileşenlerinizi ve yol oluşturmanızı seçmek için QuickBuy adım seçicisini açın.",
-      "action": "QuickBuy'u açın"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Mağaza seçtikleri",
-    "heading": "Mağazamızdan öne çıkan seçimler",
+    "heading": "Mağaza seçtikleri",
     "shopAll": "Tümünü satın al",
     "cardAction": "Daha fazlasını gör",
     "localeFallbackTitle": "Varsayılan mağaza seçimlerini kullanma",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "Şimdilik tüm ürünlere göz atabilirsiniz."
   },
   "purchasePath": {
-    "eyebrow": "Satın alma rehberi",
-    "title": "Hangi tekerlek setinin bisikletinize uygun olduğundan emin değil misiniz?",
+    "title": "Satın alma rehberi",
     "cards": {
       "fitGuide": {
         "title": "Uyumluluğu kontrol etmek için yardıma mı ihtiyacınız var?",

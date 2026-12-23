@@ -110,7 +110,6 @@
                   <component
                     :is="shopComponents.homeMainProductCategories"
                     section-anchor-id="header-mega-main-product-categories"
-                    :show-heading="false"
                     :paginate-cards="true"
                     :desktop-featured-cards-per-page="3"
                     class="header-mega__products-main-categories"

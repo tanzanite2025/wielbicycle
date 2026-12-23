@@ -174,7 +174,7 @@ watch(locale, () => {
   padding: 0.25rem 0.75rem;
   background: rgb(5 150 105 / 0.1);
   color: var(--tz-site-accent);
-  font-size: 0.875rem;
+  font-size: var(--home-section-heading-font-size);
   font-weight: 600;
   letter-spacing: 0.16em;
   line-height: 1.25;

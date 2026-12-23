@@ -2,7 +2,6 @@
   <div>
     <GlobalMediaRailCarousel
       :section-id="sectionId"
-      :eyebrow="t('home.brandPhotoCarousel.eyebrow')"
       :title="t('home.brandPhotoCarousel.title')"
       :ariaLabel="t('home.brandPhotoCarousel.ariaLabel')"
       :view-more-to="brandPhotoPath"

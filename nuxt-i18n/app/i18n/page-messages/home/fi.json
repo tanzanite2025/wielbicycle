@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "Kategoriat"
+  },
   "wheelsetBuildShowcase": {
     "title": "Rakentamiamme kiekkosettejä",
     "description": "Valikoima tiimimme kokoamia kiekkosettejä."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5 vuoden takuu",
-      "description": "Takuun piiriin kuuluvilla kiekoilla ja vanteilla on viiden vuoden takuu ostopäivästä."
+      "title": "3 vuoden takuu",
+      "description": "Takuun piiriin kuuluvilla kiekoilla ja vanteilla on kolmen vuoden takuu ostopäivästä."
     },
     "crashReplacement": {
       "title": "Alennus kolarivaurion vaihtopalvelusta",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "Valmiina valitsemaan suosikkituotteesi?",
     "subtitle": "Selaa tuotteitamme nyt tai tutustu galleriaan nähdäksesi lisää rakennelmia ja yksityiskohtia.",
     "primary": "Kauppa",
     "secondary": "Galleria",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "Pyöräsarjan standardit",
-    "title": "Tiedä, mitä tarkastetaan ennen lähettämistä",
+    "description": "Tiedä, mitä tarkastetaan ennen lähettämistä",
     "ariaLabel": "Pyöräsarjan standardit",
     "previous": "Näytä edellinen pyöräsarjan standardi",
     "next": "Näytä seuraava pyöräsarjan standardi",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Galleria",
-    "title": "Merkkivalokuva",
+    "title": "Galleria",
     "ariaLabel": "Merkkivalokuvakaruselli",
     "previous": "Näytä edellinen brändikuva",
     "next": "Näytä seuraava tuotemerkkikuva",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "Liittyvät tuotteet",
     "lightboxNoRelatedProducts": "Asiaan liittyviä tuotteita ei ole määritetty."
   },
-  "storePicksGuide": {
-    "heading": "Osto-opas ja tuki",
-    "precisionMatching": {
-      "title": "Tarvitsetko täsmällistä sovitusta?",
-      "description": "Katso alta, kuinka valita.",
-      "action": "Katso kuinka valita"
-    },
-    "customProduction": {
-      "title": "Joukkotilaus vai kumppanuus?",
-      "description": "Katso räätälöity tilaus ja täydellinen tuotannon työnkulku.",
-      "action": "Näytä mukautettu työnkulku"
-    },
-    "productGallery": {
-      "title": "Haluatko selata tuotegalleriaan ensin?",
-      "description": "Tutustu tuotevalikoimaamme ennen päätöksentekoa.",
-      "action": "Katso tuotegalleria"
-    },
-    "paymentSafety": {
-      "title": "Maksu ja myynnin jälkeinen turvallisuus",
-      "description": "Tarkista maksut ja myynnin jälkeinen suoja Shop luottavaisin mielin.",
-      "action": "Katso turvallisuustiedot"
-    },
-    "quickbuyBuild": {
-      "title": "Haluatko rakentaa pyöräkerran omilla komponenteillasi?",
-      "description": "Avaa QuickBuy-vaihevalitsin valitaksesi omat komponentit ja rakennuspolun.",
-      "action": "Avaa QuickBuy"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "Kaupan valinnat",
-    "heading": "Suositellut poiminnat myymälästämme",
+    "heading": "Kaupan valinnat",
     "shopAll": "Osta kaikki",
     "cardAction": "Katso lisää",
     "localeFallbackTitle": "Käytä oletuskaupan valintoja",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "Voit selata kaikkia tuotteita toistaiseksi."
   },
   "purchasePath": {
-    "eyebrow": "Osto-opas",
-    "title": "Etkö ole varma, mikä kiekkosetti sopii pyörääsi?",
+    "title": "Osto-opas",
     "cards": {
       "fitGuide": {
         "title": "Tarvitsetko apua yhteensopivuuden tarkistamiseen?",

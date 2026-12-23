@@ -15,14 +15,9 @@ func (s *FAQService) ListAdminStructure(locale string) ([]FAQPageAdminView, erro
 		return nil, err
 	}
 
-	items, err := s.faqRepo.ListAdminForStructure(locale, "", "", "")
+	counts, err := s.faqRepo.CountAdminFAQsByPage(locale)
 	if err != nil {
 		return nil, err
-	}
-
-	counts := make(map[string]int64, len(items))
-	for _, item := range items {
-		counts[item.PageID]++
 	}
 
 	pageViews := make([]FAQPageAdminView, 0, len(pages))
@@ -97,7 +92,7 @@ func (s *FAQService) UpsertAdminPage(pageID string, input FAQPageAdminInput) (*f
 		}
 		return nil, fmt.Errorf("faq page %q must be created by storefront route sync", pageID)
 	}
-	if err := validateFAQPageRoute(pageID, existingPage.RouteStatus); err != nil {
+	if err := validateFAQPageRoute(existingPage); err != nil {
 		return nil, err
 	}
 
@@ -138,12 +133,12 @@ func (s *FAQService) validateFAQPage(pageID, locale string) error {
 	if page.Status != "active" {
 		return fmt.Errorf("faq page %q is hidden", pageID)
 	}
-	return validateFAQPageRoute(pageID, page.RouteStatus)
+	return validateFAQPageRoute(page)
 }
 
-func validateFAQPageRoute(pageID, routeStatus string) error {
-	if routeStatus != FAQRouteStatusCurrent && routeStatus != FAQRouteStatusAlias {
-		return fmt.Errorf("%w: %q", ErrFAQPageRouteNotCurrent, pageID)
+func validateFAQPageRoute(page *faq.FAQPage) error {
+	if faq.IsFrontendMaintainedFAQRoute(page.RoutePath) || (page.RouteStatus != FAQRouteStatusCurrent && page.RouteStatus != FAQRouteStatusAlias) {
+		return fmt.Errorf("%w: %q", ErrFAQPageRouteNotCurrent, page.PageID)
 	}
 	return nil
 }

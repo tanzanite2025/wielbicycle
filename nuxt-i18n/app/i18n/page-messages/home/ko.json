@@ -1,12 +1,15 @@
 {
+  "productCategories": {
+    "heading": "카테고리"
+  },
   "wheelsetBuildShowcase": {
     "title": "저희가 조립한 휠셋",
     "description": "저희 팀이 실제로 조립한 휠셋을 소개합니다."
   },
   "wheelsetCoverage": {
     "warranty": {
-      "title": "5년 보증",
-      "description": "대상 휠과 림은 구매일로부터 5년간 보증됩니다."
+      "title": "3년 보증",
+      "description": "대상 휠과 림은 구매일로부터 3년간 보증됩니다."
     },
     "crashReplacement": {
       "title": "사고 교체 할인",
@@ -221,7 +224,6 @@
     }
   },
   "finalCta": {
-    "title": "마음에 드는 제품을 고를 준비가 되셨나요?",
     "subtitle": "지금 제품을 찾아보거나 갤러리를 탐색하여 더 많은 빌드와 세부 정보를 확인하세요.",
     "primary": "가게",
     "secondary": "갱도",
@@ -229,7 +231,7 @@
   },
   "wheelsetStandards": {
     "eyebrow": "휠셋 표준",
-    "title": "배송 전 확인 사항을 알아보세요.",
+    "description": "배송 전 확인 사항을 알아보세요.",
     "ariaLabel": "휠셋 표준",
     "previous": "이전 휠셋 표준 표시",
     "next": "다음 휠셋 표준 표시",
@@ -281,8 +283,7 @@
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "갱도",
-    "title": "브랜드 사진",
+    "title": "갱도",
     "ariaLabel": "브랜드 사진 캐러셀",
     "previous": "이전 브랜드 사진 표시",
     "next": "다음 브랜드 사진 보기",
@@ -298,37 +299,9 @@
     "lightboxRelatedProducts": "관련상품",
     "lightboxNoRelatedProducts": "구성된 관련 제품이 없습니다."
   },
-  "storePicksGuide": {
-    "heading": "구매 안내 및 지원",
-    "precisionMatching": {
-      "title": "정밀한 매칭이 필요하신가요?",
-      "description": "선택 방법은 아래를 참고하세요.",
-      "action": "선택 방법 보기"
-    },
-    "customProduction": {
-      "title": "대량 맞춤 또는 파트너십?",
-      "description": "맞춤형 주문 및 전체 생산 워크플로를 확인하세요.",
-      "action": "사용자 정의 워크플로우 보기"
-    },
-    "productGallery": {
-      "title": "먼저 제품 갤러리를 살펴보고 싶으신가요?",
-      "description": "결정하기 전에 제품 갤러리를 살펴보세요.",
-      "action": "제품 갤러리 보기"
-    },
-    "paymentSafety": {
-      "title": "지불 및 판매 후 안전",
-      "description": "안심하고 쇼핑하세요에서 결제 및 애프터 서비스 보호를 검토하세요.",
-      "action": "안전 세부정보 보기"
-    },
-    "quickbuyBuild": {
-      "title": "자신만의 구성 요소로 휠셋을 만들고 싶으십니까?",
-      "description": "QuickBuy 단계 선택기를 열어 자신만의 구성 요소와 빌드 경로를 선택하세요.",
-      "action": "QuickBuy 열기"
-    }
-  },
   "mainProductCategories": {
     "eyebrow": "매장 추천",
-    "heading": "우리 가게의 추천 상품",
+    "heading": "매장 추천",
     "shopAll": "모두 쇼핑하기",
     "cardAction": "더 보기",
     "localeFallbackTitle": "기본 매장 추천 사용",
@@ -343,8 +316,7 @@
     "emptyUnconfiguredDescription": "현재 모든 제품을 찾아보실 수 있습니다."
   },
   "purchasePath": {
-    "eyebrow": "구매 가이드",
-    "title": "어떤 휠셋이 내 자전거에 맞는지 모르시나요?",
+    "title": "구매 가이드",
     "cards": {
       "fitGuide": {
         "title": "호환성 확인을 도와드릴까요?",

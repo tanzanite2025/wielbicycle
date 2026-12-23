@@ -2,7 +2,9 @@ package service
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -18,14 +20,17 @@ const (
 	FAQRouteStatusAlias   = "alias"
 )
 
+var ErrFrontendMaintainedFAQDirectoryMismatch = errors.New("frontend-maintained FAQ routes differ between the storefront and the backend")
+
 // FAQRouteSyncSummary is returned by the admin FAQ route sync.
 type FAQRouteSyncSummary struct {
-	ManifestVersion string `json:"manifest_version"`
-	Total           int    `json:"total"`
-	Created         int    `json:"created"`
-	Updated         int    `json:"updated"`
-	DeletedPages    int    `json:"deleted_pages"`
-	DeletedFAQs     int    `json:"deleted_faqs"`
+	FrontendDirectoryVerified bool   `json:"frontend_directory_verified"`
+	ManifestVersion           string `json:"manifest_version"`
+	Total                     int    `json:"total"`
+	Created                   int    `json:"created"`
+	Updated                   int    `json:"updated"`
+	DeletedPages              int    `json:"deleted_pages"`
+	DeletedFAQs               int    `json:"deleted_faqs"`
 }
 
 // ReconcileStorefrontRoutes makes faq_pages follow the current Nuxt route
@@ -42,6 +47,26 @@ func (s *FAQService) ReconcileStorefrontRoutes(ctx context.Context, manifest seo
 	if strings.TrimSpace(manifest.Version) == "" {
 		return summary, fmt.Errorf("storefront route manifest version is missing")
 	}
+	if len(manifest.Routes) == 0 {
+		return summary, fmt.Errorf("storefront FAQ route manifest has no routes")
+	}
+	if manifest.FrontendMaintainedFAQRoutes != nil {
+		declared := slices.Clone(manifest.FrontendMaintainedFAQRoutes)
+		expected := faq.FrontendMaintainedFAQRoutePaths()
+		slices.Sort(declared)
+		slices.Sort(expected)
+		if !slices.Equal(declared, expected) {
+			return summary, ErrFrontendMaintainedFAQDirectoryMismatch
+		}
+	}
+	seenRouteKeys := make(map[string]bool, len(manifest.Routes))
+	for _, route := range manifest.Routes {
+		key := strings.TrimSpace(route.Key)
+		if key == "" || normalizeFAQManifestPath(route.Path) == "" || seenRouteKeys[key] || len(faqRouteLocales(route)) == 0 {
+			return summary, fmt.Errorf("invalid storefront FAQ route declaration for key %q and path %q", key, route.Path)
+		}
+		seenRouteKeys[key] = true
+	}
 	select {
 	case <-ctx.Done():
 		return summary, ctx.Err()
@@ -54,12 +79,13 @@ func (s *FAQService) ReconcileStorefrontRoutes(ctx context.Context, manifest seo
 		return summary, fmt.Errorf("reconcile FAQ route pages: %w", err)
 	}
 	summary = FAQRouteSyncSummary{
-		ManifestVersion: manifest.Version,
-		Total:           stats.Total,
-		Created:         stats.Created,
-		Updated:         stats.Updated,
-		DeletedPages:    stats.DeletedPages,
-		DeletedFAQs:     stats.DeletedFAQs,
+		FrontendDirectoryVerified: manifest.FrontendMaintainedFAQRoutes != nil,
+		ManifestVersion:           manifest.Version,
+		Total:                     stats.Total,
+		Created:                   stats.Created,
+		Updated:                   stats.Updated,
+		DeletedPages:              stats.DeletedPages,
+		DeletedFAQs:               stats.DeletedFAQs,
 	}
 	if stats.Created > 0 || stats.Updated > 0 || stats.DeletedPages > 0 || stats.DeletedFAQs > 0 {
 		s.notifyStorefrontContentChange("FAQ route reconciliation")
@@ -74,6 +100,9 @@ func (s *FAQService) SyncStorefrontRoutes(ctx context.Context) (FAQRouteSyncSumm
 	manifest, err := s.storefrontRouteManifestSource.LoadCurrentStorefrontRouteManifest(ctx)
 	if err != nil {
 		return FAQRouteSyncSummary{}, err
+	}
+	if manifest.FrontendMaintainedFAQRoutes == nil {
+		return FAQRouteSyncSummary{}, fmt.Errorf("%w: storefront manifest does not declare FAQ ownership", ErrFrontendMaintainedFAQDirectoryMismatch)
 	}
 	return s.ReconcileStorefrontRoutes(ctx, manifest)
 }
@@ -100,7 +129,7 @@ func buildFAQRoutePages(manifest seodomain.StorefrontRouteManifest) []faq.FAQPag
 	for index, declaration := range routes {
 		path := normalizeFAQManifestPath(declaration.Path)
 		key := strings.TrimSpace(declaration.Key)
-		if path == "" || key == "" {
+		if path == "" || key == "" || faq.IsFrontendMaintainedFAQRoute(path) {
 			continue
 		}
 		pageID := faqPageIDForRouteKey(key)

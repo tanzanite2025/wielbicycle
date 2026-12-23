@@ -29,10 +29,7 @@
 
       <div class="mt-8 border-b border-[#059669]/20 pb-3 lg:mt-12">
         <div class="flex items-end justify-between gap-4">
-          <div class="space-y-2">
-            <div class="h-3 w-24 animate-pulse rounded bg-[#059669]/15"></div>
-            <div class="h-5 w-40 animate-pulse rounded tz-surface-subtle"></div>
-          </div>
+          <div class="h-7 w-24 animate-pulse rounded-full bg-[#059669]/15"></div>
           <div class="flex gap-2">
             <div class="h-8 w-8 animate-pulse rounded-full tz-surface-subtle"></div>
             <div class="h-8 w-8 animate-pulse rounded-full tz-surface-subtle"></div>
