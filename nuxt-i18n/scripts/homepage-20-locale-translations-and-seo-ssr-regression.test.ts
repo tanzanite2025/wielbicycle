@@ -215,9 +215,9 @@ async function assertLocalizedHomepageServerRendering(): Promise<number> {
       assert.ok(renderedText.includes(expectedCallToAction), `${routePath} renders localized ${key}`)
     }
 
-    for (const card of ['warranty', 'crashReplacement', 'claimResponse']) {
+    for (const card of ['warranty', 'crashReplacement', 'customerSupportAvailability', 'strictQualityControl', 'professionalWheelBuilding']) {
       for (const field of ['title', 'description']) {
-        const key = `wheelsetCoverage.${card}.${field}`
+        const key = `wheelsetBenefits.${card}.${field}`
         assert.ok(renderedText.includes(readHomepageMessage(localizedMessages, key)), `${routePath} renders localized ${key}`)
       }
     }

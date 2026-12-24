@@ -31,7 +31,6 @@ func (r *TicketRepository) validateAndCanonicalizeTicketMediaFieldsInOneAssetLoc
 		return fmt.Errorf("%w: invalid structured metadata", ErrTicketStructuredMediaReferenceInvalid)
 	}
 	previousFields := make(map[string]string)
-	var previousAttachments []string
 	if previous != nil && previous.MessageType == messageType {
 		previousDocument, err := ticket.ParseStructuredMessageMetadataKnownMediaFields(previous.MessageType, previous.Metadata)
 		if err != nil {
@@ -39,9 +38,6 @@ func (r *TicketRepository) validateAndCanonicalizeTicketMediaFieldsInOneAssetLoc
 		}
 		for _, field := range previousDocument.Fields {
 			previousFields[field.Path] = field.URL
-		}
-		if strings.TrimSpace(previous.Attachments) != "" {
-			_ = json.Unmarshal([]byte(previous.Attachments), &previousAttachments)
 		}
 	}
 	var bindings []publicBusinessMediaReferenceBinding
@@ -66,9 +62,6 @@ func (r *TicketRepository) validateAndCanonicalizeTicketMediaFieldsInOneAssetLoc
 		legacyActor = legacyAttachmentActors[0]
 	}
 	for index := range attachmentValues {
-		if previous != nil && index < len(previousAttachments) && previousAttachments[index] == attachmentValues[index] {
-			continue
-		}
 		expectedType := ""
 		if messageType == "image" || messageType == "video" {
 			expectedType = messageType
@@ -160,15 +153,14 @@ func mapPublicMediaIdentityErrorToTicketMediaError(err error) error {
 }
 
 func (r *TicketRepository) validateAndCanonicalizeAutoReplyRuleMediaWithinTransaction(rule, previous *ticket.AutoReplyRule) error {
-	if r.businessMediaReferenceResolver == nil && (previous == nil || previous.MessageType != rule.MessageType || previous.Metadata != rule.Metadata || previous.Attachments != rule.Attachments) {
+	if r.businessMediaReferenceResolver == nil && (previous == nil || previous.MessageType != rule.MessageType || previous.Metadata != rule.Metadata) {
 		document, err := ticket.ParseStructuredMessageMetadataKnownMediaFields(rule.MessageType, rule.Metadata)
-		var attachments []string
-		_ = json.Unmarshal([]byte(rule.Attachments), &attachments)
-		if err != nil || len(document.Fields) > 0 || len(attachments) > 0 {
+		if err != nil || len(document.Fields) > 0 {
 			return fmt.Errorf("%w: configured media identity resolver is required", ErrAutoReplyRuleMediaReferenceInvalid)
 		}
 	}
-	err := r.validateAndCanonicalizeTicketMediaFieldsInOneAssetLockPlan(rule.MessageType, &rule.Metadata, &rule.Attachments, previous, nil)
+	attachments := ""
+	err := r.validateAndCanonicalizeTicketMediaFieldsInOneAssetLockPlan(rule.MessageType, &rule.Metadata, &attachments, previous, nil)
 	if errors.Is(err, ErrTicketStructuredMediaReferenceInvalid) {
 		return fmt.Errorf("%w: %v", ErrAutoReplyRuleMediaReferenceInvalid, err)
 	}
@@ -186,7 +178,7 @@ func (r *TicketRepository) validateSelectedAutoReplyRuleStillCurrentUnderRowLock
 		}
 		return err
 	}
-	if !current.IsActive || !current.UpdatedAt.Equal(selected.UpdatedAt) || current.MessageType != selected.MessageType || current.Metadata != selected.Metadata || current.Attachments != selected.Attachments || current.ReplyMessage != selected.ReplyMessage {
+	if !current.IsActive || !current.UpdatedAt.Equal(selected.UpdatedAt) || current.MessageType != selected.MessageType || current.Metadata != selected.Metadata || current.ReplyMessage != selected.ReplyMessage {
 		return ErrAutoReplyRuleChangedBeforeDelivery
 	}
 	return nil

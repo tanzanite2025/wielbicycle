@@ -44,6 +44,7 @@ import (
 	"commerce-platform/internal/domain/suggestionfeedback"
 	"commerce-platform/internal/domain/taxrate"
 	"commerce-platform/internal/domain/ticket"
+	translationdomain "commerce-platform/internal/domain/translation"
 	"commerce-platform/internal/domain/ugcshowcase"
 	urlmanagementdomain "commerce-platform/internal/domain/urlmanagement"
 	"commerce-platform/internal/domain/user"
@@ -110,6 +111,7 @@ func AutoMigrate(db *gorm.DB, serverMode string) error {
 		&notification.EmailDeliveryRecord{},
 		&ops.DomainBinding{},
 		&ops.Connector{},
+		&translationdomain.EncryptedProviderSecret{},
 		&ops.GitHubRepositoryBinding{},
 		&ops.VPSBinding{},
 		&ops.ProjectBinding{},
@@ -192,6 +194,7 @@ func AutoMigrate(db *gorm.DB, serverMode string) error {
 		&ticket.CustomerServiceInboxState{},
 		&ticket.CustomerServiceRetentionPolicy{},
 		&ticket.AutoReplyRule{},
+		&ticket.AutoReplyFAQReference{},
 		&visitor.Profile{},
 		&visitor.RiskDailyFact{},
 		&visitor.RiskDecision{},

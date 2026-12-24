@@ -6,18 +6,26 @@
     "title": "Wielsets die we hebben gebouwd",
     "description": "Een selectie wielsets die door ons team zijn opgebouwd."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 jaar garantie",
-      "description": "De garantie op in aanmerking komende wielen en velgen geldt drie jaar vanaf de aankoop."
+      "title": "5 jaar garantie",
+      "description": "De garantie op in aanmerking komende WIEL-wielsets en velgen geldt vijf jaar vanaf de aankoop."
     },
     "crashReplacement": {
       "title": "Korting op vervanging na een crash",
       "description": "De oorspronkelijke koper krijgt onder de voorwaarden binnen drie jaar na aankoop 10% korting op vervanging na een val."
     },
-    "claimResponse": {
-      "title": "Contact binnen 24 uur",
-      "description": "Na je melding van ongevalsschade nemen we binnen 24 uur contact op om de details te controleren."
+    "customerSupportAvailability": {
+      "title": "24/7 support",
+      "description": "Je kunt ons elke dag van de week op elk moment bereiken."
+    },
+    "strictQualityControl": {
+      "title": "Strenge kwaliteitscontrole",
+      "description": "Elk wielset wordt vóór verzending gecontroleerd op spaakspanning, slag en centrering."
+    },
+    "professionalWheelBuilding": {
+      "title": "Professioneel wielbouwen",
+      "description": "Onze wielbouwers volgen vaste stappen voor het inspaken, richten en spanningsvrij maken."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galerij",
     "readyToRide": "Klaar om te fietsen"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Normen voor wielsets",
     "description": "Weet wat er wordt gecontroleerd voordat het wordt verzonden",

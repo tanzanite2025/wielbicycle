@@ -78,6 +78,8 @@ func registerBusinessRoutes(
 	{
 		seoGroup.GET("/indexing/status", seoProductsHandler.IndexingStatus)
 		seoGroup.GET("/home", seoHomeHandler.Get)
+		seoGroup.POST("/home/translation-preview", middleware.RequirePermission(auth.PermSEOEdit), seoHomeHandler.PreviewHomeSEOTranslations)
+		seoGroup.POST("/metadata/translation-preview", middleware.RequirePermission(auth.PermSEOEdit), seoHomeHandler.PreviewHomeSEOTranslations)
 		seoGroup.PUT("/home", middleware.RequirePermission(auth.PermSEOEdit), seoHomeHandler.Update)
 		seoGroup.GET("/articles", seoArticlesHandler.Get)
 		seoGroup.PUT("/articles/:id", middleware.RequirePermission(auth.PermSEOEdit), seoArticlesHandler.Update)
@@ -85,6 +87,7 @@ func registerBusinessRoutes(
 		seoGroup.PUT("/products/:id", middleware.RequirePermission(auth.PermSEOEdit), seoProductsHandler.Update)
 		seoGroup.GET("/categories", seoCategoriesHandler.Get)
 		seoGroup.PUT("/categories/:id", middleware.RequirePermission(auth.PermSEOEdit), seoCategoriesHandler.Update)
+		seoGroup.PUT("/categories/:id/locales", middleware.RequirePermission(auth.PermSEOEdit), seoCategoriesHandler.UpdateCategorySEOForLocales)
 		seoGroup.POST(
 			"/products/:id/indexing",
 			middleware.RequirePermission(auth.PermSEOEdit),
@@ -139,6 +142,8 @@ func registerBusinessRoutes(
 	servicesGroup.Use(middleware.RequirePermission(auth.PermServicesView))
 	{
 		servicesGroup.GET("/overview", serviceCenterHandler.Overview)
+		servicesGroup.GET("/volcengine-translation/credentials", serviceCenterHandler.GetVolcengineTranslationCredentialStatus)
+		servicesGroup.PUT("/volcengine-translation/credentials", middleware.RequirePermission(auth.PermServicesManage), serviceCenterHandler.ReplaceVolcengineTranslationCredentials)
 		githubGroup := servicesGroup.Group("/github")
 		{
 			githubGroup.GET("", serviceCenterHandler.GitHub)

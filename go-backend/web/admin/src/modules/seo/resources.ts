@@ -1,5 +1,7 @@
 import axios from '@/utils/axios'
 import type {
+  CategorySEOChanges,
+  CategorySEOLocaleChanges,
   SEOArticleResource,
   SEOCategoryResource,
   SEOProductResource,
@@ -45,6 +47,14 @@ export const seoArticlesApi = {
 }
 
 export const seoCategoriesApi = {
+  async saveCategoryLocales(id: number | string, changes: CategorySEOLocaleChanges[]): Promise<void> {
+    const response = await axios.put(`/api/admin/seo/categories/${encodeURIComponent(id)}/locales`, { changes })
+    const receipt = response.data?.data
+    const locales = new Set(changes.map(change => change.locale))
+    if (String(receipt?.id) !== String(id) || !Array.isArray(receipt.locales) || receipt.locales.length !== changes.length ||
+        !receipt.locales.every((locale: string) => locales.delete(locale))) throw new Error('分类或保存的语言与请求不一致')
+  },
+
   async list(params: SEOResourceListParams): Promise<SEOResourceList<SEOCategoryResource>> {
     const response = await axios.get('/api/admin/seo/categories', { params })
     return normalizeList<SEOCategoryResource>(response.data, params)
@@ -52,14 +62,12 @@ export const seoCategoriesApi = {
 
   async update(
     id: number | string,
-    payload: SEOResourceEditorValues,
-    locale?: string,
+    locale: string,
+    changes: CategorySEOChanges,
   ): Promise<SEOCategoryResource> {
     const response = await axios.put(`/api/admin/seo/categories/${id}`, {
-      locale: locale || undefined,
-      meta_title: payload.meta_title,
-      meta_description: payload.meta_description,
-      intro: payload.intro,
+      ...changes,
+      locale,
     })
     return normalizeUpdated<SEOCategoryResource>(response.data)
   },

@@ -162,6 +162,7 @@ func registerProductRoutes(
 	quickBuyGroup.Use(middleware.RequirePermission(auth.PermProductView))
 	{
 		quickBuyGroup.GET("/flows", quickBuyHandler.ListFlows)
+		quickBuyGroup.POST("/help-text/translation-preview", middleware.RequirePermission(auth.PermProductEdit), quickBuyHandler.PreviewQuickBuyHelpTextTranslations)
 		quickBuyGroup.GET("/flows/:id", quickBuyHandler.GetFlow)
 		quickBuyGroup.POST("/flows", middleware.RequirePermission(auth.PermProductEdit), quickBuyHandler.CreateFlow)
 		quickBuyGroup.PUT("/flows/:id", middleware.RequirePermission(auth.PermProductEdit), quickBuyHandler.UpdateFlow)

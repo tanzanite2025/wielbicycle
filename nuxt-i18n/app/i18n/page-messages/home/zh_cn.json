@@ -6,18 +6,26 @@
     "title": "我们编过的轮组",
     "description": "看看我们实际编制过的不同轮组作品。"
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 年质保",
-      "description": "符合条件的轮组和轮圈，自购买日起享 3 年质保。"
+      "title": "5 年质保",
+      "description": "符合条件的 WIEL 品牌轮组和轮圈，自购买日起享 5 年质保。"
     },
     "crashReplacement": {
       "title": "撞车替换优惠",
       "description": "符合条件的原购买者可在购入后 3 年内申请九折替换。"
     },
-    "claimResponse": {
-      "title": "24 小时内联系",
-      "description": "提交意外损坏申请后，售后团队将在 24 小时内联系你核实详情。"
+    "customerSupportAvailability": {
+      "title": "24/7 客服支持",
+      "description": "每周 7 天、每天 24 小时都可以联系我们。"
+    },
+    "strictQualityControl": {
+      "title": "严格品控",
+      "description": "每组轮组出货前均检查辐条张力、轮圈跳动和居中。"
+    },
+    "professionalWheelBuilding": {
+      "title": "专业编制",
+      "description": "技师按标准完成编轮、调圈和应力释放。"
     }
   },
   "meta": {
@@ -205,6 +213,7 @@
       }
     }
   },
+
   "wheelsetStandards": {
     "eyebrow": "轮组标准",
     "description": "在发货前，我们会检查这些项目",

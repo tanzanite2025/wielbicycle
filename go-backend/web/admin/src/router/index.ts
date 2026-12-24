@@ -908,6 +908,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '服务中心 / 管理员账号', permission: 'system:manage' }
       },
       {
+        path: 'services/volcengine-translation',
+        name: 'ServicesVolcengineTranslation',
+        component: () => import('@/views/services/VolcengineTranslationCredentials.vue'),
+        meta: { title: '服务中心 / 火山引擎翻译', permission: 'services:view' }
+      },
+      {
         path: 'services/cloudflare',
         name: 'ServicesCloudflare',
         component: () => import('@/views/services/CloudflareService.vue'),

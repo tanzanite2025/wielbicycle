@@ -6,18 +6,26 @@
     "title": "Wheelsets we have built",
     "description": "A selection of wheelsets assembled by our team."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3-year warranty",
-      "description": "Eligible wheels and rims are covered for three years from purchase."
+      "title": "5-year warranty",
+      "description": "Eligible WIEL-brand wheelsets and rims are covered for five years from purchase."
     },
     "crashReplacement": {
       "title": "Crash replacement discount",
       "description": "Eligible original buyers get 10% off a crash replacement within three years of purchase."
     },
-    "claimResponse": {
-      "title": "24-hour claim follow-up",
-      "description": "After you file an accidental damage claim, we’ll contact you within 24 hours to confirm the details."
+    "customerSupportAvailability": {
+      "title": "24/7 Support",
+      "description": "Contact us any time, every day of the week."
+    },
+    "strictQualityControl": {
+      "title": "Strict Quality Control",
+      "description": "Every wheelset is checked for spoke tension, trueness, and centering before shipment."
+    },
+    "professionalWheelBuilding": {
+      "title": "Professional Wheel Building",
+      "description": "Our builders follow a defined process for lacing, truing, and stress relief."
     }
   },
   "meta": {

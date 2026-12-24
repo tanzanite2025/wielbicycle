@@ -23,19 +23,7 @@ func (r *MediaRepository) suggestionFeedbackReferences(query mediaAssetReference
 }
 
 func (r *MediaRepository) ticketAutoReplyReferences(query mediaAssetReferenceQuery) ([]media.AssetReference, error) {
-	var attachments []media.AssetReference
-	var err error
-	if r.hasTable("ticket_auto_replies") && r.db.Migrator().HasColumn("ticket_auto_replies", "attachments") {
-		attachments, err = r.scanDecodedLegacyJSONAndDirectMediaReferenceRows(query, legacyJSONAndDirectMediaReferenceSource{
-			Table: "ticket_auto_replies", ResourceType: "ticket_auto_reply", Category: media.ReferenceCategorySupport,
-			JSONColumn: "attachments", ParentColumn: "0",
-		})
-	}
-	if err != nil {
-		return nil, err
-	}
-	metadata, err := r.ticketStructuredMetadataReferences(query, "ticket_auto_replies", "ticket_auto_reply")
-	return mergeTicketAttachmentAndStructuredMetadataReferences(attachments, metadata), err
+	return r.ticketStructuredMetadataReferences(query, "ticket_auto_replies", "ticket_auto_reply")
 }
 
 func (r *MediaRepository) ticketMessageReferences(query mediaAssetReferenceQuery) ([]media.AssetReference, error) {

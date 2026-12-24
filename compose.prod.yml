@@ -351,7 +351,10 @@ services:
     restart: unless-stopped
     expose:
       - "9000"
-    environment: *api-environment
+    environment:
+      <<: *api-environment
+      VOLCENGINE_TRANSLATE_ACCESS_KEY_ID: ${VOLCENGINE_TRANSLATE_ACCESS_KEY_ID:-}
+      VOLCENGINE_TRANSLATE_SECRET_ACCESS_KEY: ${VOLCENGINE_TRANSLATE_SECRET_ACCESS_KEY:-}
     depends_on:
       db:
         condition: service_healthy

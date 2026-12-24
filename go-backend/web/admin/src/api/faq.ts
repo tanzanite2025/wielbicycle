@@ -1,4 +1,5 @@
 import axios from '@/utils/axios'
+import type { FAQItemLike } from '@/lib/faqAdminPresentation'
 import {
   requireApiAcknowledgement,
   requireApiArrayField,
@@ -43,7 +44,7 @@ export const faqAdminApi = {
     return payload
   },
 
-  async getFAQ(id: APIID) {
+  async getFAQ(id: APIID): Promise<FAQItemLike> {
     const endpoint = `/api/admin/faqs/${id}`
     return requireApiObjectField(readObjectPayload(await axios.get(endpoint, { suppressGlobalErrorToast: true }), endpoint), 'faq', endpoint)
   },

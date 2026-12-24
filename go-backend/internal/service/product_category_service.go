@@ -95,6 +95,7 @@ type ProductCategoryListView struct {
 
 type ProductCategorySEOView struct {
 	ID              uint   `json:"id"`
+	ParentID        *uint  `json:"parent_id"`
 	Name            string `json:"name"`
 	Slug            string `json:"slug"`
 	RoutePath       string `json:"route_path"`
@@ -286,7 +287,7 @@ func (s *ProductCategoryService) ListSEO(includeDisabled bool, locale, search st
 
 		for _, categoryLocale := range localesForCategory {
 			view := productCategorySEOView(category, categoryLocale, byID)
-			if !matchesProductCategorySEOSearch(view, search) {
+			if !matchesProductCategorySEOSearch(view, category, search) {
 				continue
 			}
 			views = append(views, view)
@@ -314,51 +315,66 @@ func (s *ProductCategoryService) GetSEO(id uint, locale string) (*ProductCategor
 }
 
 func (s *ProductCategoryService) UpdateSEO(id uint, locale string, metaTitle, metaDescription, intro *string) (*ProductCategorySEOView, error) {
-	normalizedLocale := locales.Normalize(locale)
-	if normalizedLocale == "" {
-		normalizedLocale = "en"
-	}
-	if _, err := requireSupportedLocale(normalizedLocale); err != nil {
+	changes := []seodomain.CategoryResourceUpdateRequest{{Locale: locale, MetaTitle: metaTitle, MetaDescription: metaDescription, Intro: intro}}
+	if err := s.UpdateCategorySEOForLocales(id, changes); err != nil {
 		return nil, err
 	}
+	return s.GetSEO(id, locale)
+}
 
-	if _, err := s.GetSEO(id, normalizedLocale); err != nil {
-		return nil, err
+func (s *ProductCategoryService) UpdateCategorySEOForLocales(id uint, changes []seodomain.CategoryResourceUpdateRequest) error {
+	if len(changes) == 0 || len(changes) > len(locales.EnabledLocaleCodes()) {
+		return fmt.Errorf("%w: invalid number of locales", ErrInvalidSEOSettings)
 	}
-	var nextMetaTitle, nextMetaDescription, nextIntro *string
-	if metaTitle != nil {
-		trimmed := strings.TrimSpace(*metaTitle)
-		nextMetaTitle = &trimmed
-		if len([]rune(trimmed)) > seoMetaTitleLimit {
-			return nil, fmt.Errorf("%w: meta_title exceeds %d characters", ErrInvalidSEOSettings, seoMetaTitleLimit)
-		}
-	}
-	if metaDescription != nil {
-		trimmed := strings.TrimSpace(*metaDescription)
-		nextMetaDescription = &trimmed
-		if len([]rune(trimmed)) > seoMetaDescriptionLimit {
-			return nil, fmt.Errorf("%w: meta_description exceeds %d characters", ErrInvalidSEOSettings, seoMetaDescriptionLimit)
-		}
-	}
-	if intro != nil {
-		sanitized, err := safehtml.Sanitize(*intro)
+	seen := make(map[string]bool, len(changes))
+	updates := make([]seodomain.CategoryResourceUpdateRequest, 0, len(changes))
+	for _, change := range changes {
+		locale, err := requireSupportedLocale(change.Locale)
 		if err != nil {
-			return nil, fmt.Errorf("%w: invalid intro: %v", ErrProductCategorySEOInvalid, err)
+			return err
 		}
-		nextIntro = &sanitized
+		if seen[locale] {
+			return fmt.Errorf("%w: duplicate locale %s", ErrInvalidSEOSettings, locale)
+		}
+		seen[locale] = true
+		change.Locale = locale
+		var metadata seodomain.Settings
+		if change.MetaTitle != nil {
+			metadata.MetaTitle = *change.MetaTitle
+		}
+		if change.MetaDescription != nil {
+			metadata.MetaDescription = *change.MetaDescription
+		}
+		metadata, err = normalizeSEOSettings(metadata)
+		if err != nil {
+			return fmt.Errorf("%s: %w", locale, err)
+		}
+		if change.MetaTitle != nil {
+			change.MetaTitle = &metadata.MetaTitle
+		}
+		if change.MetaDescription != nil {
+			change.MetaDescription = &metadata.MetaDescription
+		}
+		if change.Intro != nil {
+			sanitized, err := safehtml.Sanitize(*change.Intro)
+			if err != nil {
+				return fmt.Errorf("%w: %s intro: %v", ErrProductCategorySEOInvalid, locale, err)
+			}
+			change.Intro = &sanitized
+		}
+		updates = append(updates, change)
 	}
-
-	if err := s.repo.UpdateSEO(id, normalizedLocale, nextMetaTitle, nextMetaDescription, nextIntro); err != nil {
+	if err := s.repo.UpdateCategorySEOForLocales(id, updates); err != nil {
 		if errors.Is(err, repository.ErrProductMediaReferenceInvalid) {
-			return nil, fmt.Errorf("%w: %v", ErrProductCategorySEOInvalid, err)
+			return fmt.Errorf("%w: %v", ErrProductCategorySEOInvalid, err)
 		}
 		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil, ErrProductCategoryNotFound
+			return ErrProductCategoryNotFound
 		}
-		return nil, err
+		return err
 	}
 	s.invalidateCategoryProducts([]uint{id}, "product category SEO update")
-	return s.GetSEO(id, normalizedLocale)
+	return nil
 }
 
 func (s *ProductCategoryService) Get(id uint) (*ProductCategoryView, error) {
@@ -914,6 +930,7 @@ func productCategorySEOView(
 	}
 	return ProductCategorySEOView{
 		ID:              category.ID,
+		ParentID:        category.ParentID,
 		Name:            localized.Name,
 		Slug:            category.Slug,
 		RoutePath:       productCategoryRoutePath(category.ID, locale, byID),
@@ -925,13 +942,18 @@ func productCategorySEOView(
 	}
 }
 
-func matchesProductCategorySEOSearch(view ProductCategorySEOView, search string) bool {
+func matchesProductCategorySEOSearch(view ProductCategorySEOView, category product.ProductCategory, search string) bool {
 	search = strings.ToLower(strings.TrimSpace(search))
 	if search == "" {
 		return true
 	}
-	for _, value := range []string{view.Name, view.Slug, view.RoutePath} {
+	for _, value := range []string{category.Name, view.Name, view.Slug, view.RoutePath} {
 		if strings.Contains(strings.ToLower(value), search) {
+			return true
+		}
+	}
+	for _, translation := range category.Translations {
+		if strings.Contains(strings.ToLower(translation.Name), search) {
 			return true
 		}
 	}

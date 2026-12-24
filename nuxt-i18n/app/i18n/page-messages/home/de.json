@@ -6,18 +6,26 @@
     "title": "Von uns gebaute Laufradsätze",
     "description": "Eine Auswahl an Laufradsätzen, die unser Team aufgebaut hat."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 Jahre Garantie",
-      "description": "Für berechtigte Laufräder und Felgen gilt die Garantie drei Jahre ab Kauf."
+      "title": "5 Jahre Garantie",
+      "description": "Für berechtigte WIEL-Laufradsätze und Felgen gilt die Garantie fünf Jahre ab Kauf."
     },
     "crashReplacement": {
       "title": "Rabatt auf den Ersatz nach einem Sturz",
       "description": "Berechtigte Erstkäufer erhalten in den ersten drei Jahren nach Kauf 10 % Rabatt auf Ersatz nach einem Sturz."
     },
-    "claimResponse": {
-      "title": "Rückmeldung binnen 24 Stunden",
-      "description": "Nach deiner Unfallmeldung kontaktieren wir dich innerhalb von 24 Stunden, um die Details zu klären."
+    "customerSupportAvailability": {
+      "title": "Support rund um die Uhr",
+      "description": "Du kannst uns an sieben Tagen die Woche rund um die Uhr kontaktieren."
+    },
+    "strictQualityControl": {
+      "title": "Strenge Qualitätskontrolle",
+      "description": "Jeder Laufradsatz wird vor dem Versand auf Speichenspannung, Rundlauf und Zentrierung geprüft."
+    },
+    "professionalWheelBuilding": {
+      "title": "Professioneller Laufradbau",
+      "description": "Unsere Laufradbauer folgen festen Schritten für Einspeichung, Zentrierung und Spannungsabbau."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galerie",
     "readyToRide": "Bereit für die nächste Fahrt"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Radsatzstandards",
     "description": "Wissen Sie, was vor dem Versand überprüft wird",

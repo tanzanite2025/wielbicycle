@@ -1,8 +1,8 @@
 <template>
   <SEOSettingsEditor
     title="SEO / 首页"
-    description="首页默认搜索元数据"
-    section-title="首页页面信息"
+    description="设置首页浏览器标题、搜索摘要及分享标题和描述。"
+    section-title="首页标题与描述"
     page-route="/"
     :api="seoHomeApi"
   />

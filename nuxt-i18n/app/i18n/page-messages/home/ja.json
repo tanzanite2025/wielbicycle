@@ -6,18 +6,26 @@
     "title": "私たちが組み上げたホイールセット",
     "description": "チームが実際に組み上げたホイールセットをご紹介します。"
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 年間の保証",
-      "description": "対象のホイールとリムを購入日から 3 年間保証します。"
+      "title": "5 年間の保証",
+      "description": "条件を満たすWIELブランドのホイールセットとリムは、購入日から5年間保証されます。"
     },
     "crashReplacement": {
       "title": "クラッシュ時の交換割引",
       "description": "対象製品の最初の購入者は、購入から 3 年以内なら事故による交換品を 10％ 引きで購入できます。"
     },
-    "claimResponse": {
-      "title": "24 時間以内にご連絡",
-      "description": "事故による破損の申請を受けてから 24 時間以内に、担当者が詳細確認のためご連絡します。"
+    "customerSupportAvailability": {
+      "title": "24時間365日サポート",
+      "description": "週7日、いつでもお問い合わせいただけます。"
+    },
+    "strictQualityControl": {
+      "title": "厳格な品質管理",
+      "description": "すべてのホイールセットを出荷前に、スポークテンション、振れ、センターを検査します。"
+    },
+    "professionalWheelBuilding": {
+      "title": "プロによるホイール組み",
+      "description": "経験豊富な技術者が、組み立てから振れ取り、応力除去まで手順に沿って行います。"
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "ギャラリー",
     "readyToRide": "走り出す準備は万全"
   },
+
   "wheelsetStandards": {
     "eyebrow": "ホイールセットの規格",
     "description": "出荷前に何をチェックするかを知る",

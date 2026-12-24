@@ -431,6 +431,7 @@ func newPublicCustomerServiceHandlerTestEnv(t *testing.T) (*gorm.DB, *Handler) {
 		&ticketdomain.Ticket{},
 		&ticketdomain.TicketMessage{},
 		&ticketdomain.AutoReplyRule{},
+		&ticketdomain.AutoReplyFAQReference{},
 		&ticketdomain.CustomerServiceInboxState{},
 	))
 

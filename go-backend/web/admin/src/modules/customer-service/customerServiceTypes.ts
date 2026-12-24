@@ -387,7 +387,9 @@ export interface FAQPage {
   locale: string
   title?: string
   route_path?: string
-  items?: FAQItem[]
+  faqs?: FAQItem[]
+  status?: string
+  route_status?: string
 }
 
 export interface FAQSelection {

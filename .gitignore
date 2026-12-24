@@ -99,3 +99,7 @@ release-evidence/
 # Private local competitor wheelset planning references
 /wheelset_matrix.html
 /wheelset_planner/
+
+# Local translation provider credentials
+/AccessKey.txt
+/ApiKey.txt

@@ -6,18 +6,26 @@
     "title": "Rodas que montamos",
     "description": "Uma seleção de rodas montadas pela nossa equipa."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "Garantia de 3 anos",
-      "description": "As rodas e os aros elegíveis têm cobertura de três anos a partir da compra."
+      "title": "Garantia de 5 anos",
+      "description": "As rodas e os aros WIEL elegíveis têm cobertura de cinco anos a partir da compra."
     },
     "crashReplacement": {
       "title": "Desconto na substituição após acidente",
       "description": "Nos três anos após a compra, o comprador original elegível tem 10% de desconto na substituição por acidente."
     },
-    "claimResponse": {
-      "title": "Contacto em 24 horas",
-      "description": "Após recebermos o pedido por danos acidentais, entraremos em contacto em até 24 horas para confirmar os detalhes."
+    "customerSupportAvailability": {
+      "title": "Apoio 24/7",
+      "description": "Pode contactar-nos a qualquer hora, todos os dias da semana."
+    },
+    "strictQualityControl": {
+      "title": "Controlo de qualidade rigoroso",
+      "description": "Antes do envio, cada par de rodas é verificado quanto à tensão dos raios, ao alinhamento e à centragem."
+    },
+    "professionalWheelBuilding": {
+      "title": "Montagem profissional de rodas",
+      "description": "Os nossos montadores seguem um processo definido para montar os raios, alinhar as rodas e aliviar tensões."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galeria",
     "readyToRide": "Pronto para pedalar"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Padrões de rodados",
     "description": "Saiba o que é verificado antes de ser enviado",

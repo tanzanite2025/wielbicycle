@@ -22,7 +22,6 @@ import GradientDockMenuDeferred from '~/components/GradientDockMenuDeferred.vue'
 import { useAuth } from '~/composables/useAuth'
 import { useSiteTitle } from '~/composables/useSiteTitle'
 import { useSiteSettings } from '~/composables/usePublicSettings'
-import { useSeoSettings } from '~/composables/useSeoSettings'
 import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
 import { createSeoJsonLdScript } from '~/utils/seo/jsonLd'
 import { normalizeSocialLinkItems, type SocialLinkViewModel } from '~/utils/socialLinks'
@@ -36,11 +35,8 @@ const { siteSettings: resolvedSettings } = useSiteSettings()
 
 // Use a single source of truth for site title (Customizer preview -> API)
 const { siteTitle } = useSiteTitle()
-const { seoSettings } = useSeoSettings()
 
-const defaultMetaTitle = computed(() => {
-  return seoSettings.value.metaTitle || siteTitle.value
-})
+const defaultMetaTitle = computed(() => siteTitle.value)
 
 const siteUrl = computed(() => {
   const value = (config.public as { siteUrl?: string }).siteUrl
@@ -49,11 +45,6 @@ const siteUrl = computed(() => {
 })
 
 const defaultDescription = computed(() => {
-  const fromSeo = seoSettings.value.metaDescription
-  if (fromSeo.length) {
-    return fromSeo
-  }
-
   const fromSettings = (resolvedSettings.value.siteDescription || '').toString().trim()
   if (fromSettings.length) {
     return fromSettings

@@ -169,6 +169,8 @@ type Services struct {
 	PayPalDisputeInvoiceSellerProfile  *service.PayPalDisputeInvoiceSellerProfileService
 	AdminSettings                      *service.AdminSettingsService
 	SEO                                *service.SEOService
+	HomeSEOTranslationPreview          *service.HomeSEOTranslationPreviewService
+	VolcengineTranslationCredentials   *service.VolcengineTranslationCredentialService
 	SEOResources                       *service.SEOResourceService
 	GoogleIndexing                     *service.GoogleIndexingService
 	Analytics                          *service.AnalyticsService

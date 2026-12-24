@@ -6,18 +6,26 @@
     "title": "Wheelset yang telah kami rakit",
     "description": "Pilihan wheelset yang dirakit oleh tim kami."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "Garansi 3 tahun",
-      "description": "Roda dan pelek yang memenuhi syarat mendapat garansi tiga tahun sejak tanggal pembelian."
+      "title": "Garansi 5 tahun",
+      "description": "Roda dan pelek WIEL yang memenuhi syarat mendapat garansi lima tahun sejak tanggal pembelian."
     },
     "crashReplacement": {
       "title": "Diskon penggantian akibat kecelakaan",
       "description": "Pembeli pertama yang memenuhi syarat mendapat diskon 10% untuk penggantian akibat kecelakaan dalam tiga tahun sejak pembelian."
     },
-    "claimResponse": {
-      "title": "Dihubungi dalam 24 jam",
-      "description": "Setelah Anda mengajukan klaim kerusakan akibat kecelakaan, kami akan menghubungi Anda dalam 24 jam untuk memastikan rinciannya."
+    "customerSupportAvailability": {
+      "title": "Dukungan 24/7",
+      "description": "Anda dapat menghubungi kami kapan saja, setiap hari dalam seminggu."
+    },
+    "strictQualityControl": {
+      "title": "Kontrol kualitas ketat",
+      "description": "Setiap wheelset diperiksa tegangan jari-jari, kelurusan, dan pemusatannya sebelum dikirim."
+    },
+    "professionalWheelBuilding": {
+      "title": "Perakitan wheelset profesional",
+      "description": "Perakit kami mengikuti proses standar untuk merangkai jari-jari, menyetel kelurusan, dan meredakan tegangan."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galeri",
     "readyToRide": "Siap untuk bersepeda"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Standar pasangan roda",
     "description": "Ketahui apa yang diperiksa sebelum dikirimkan",

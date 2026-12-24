@@ -6,18 +6,26 @@
     "title": "Des roues que nous avons montées",
     "description": "Une sélection de roues assemblées par notre équipe."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "Garantie de 3 ans",
-      "description": "Les roues et jantes éligibles sont couvertes pendant trois ans à compter de l’achat."
+      "title": "Garantie de 5 ans",
+      "description": "Les roues et jantes WIEL éligibles sont couvertes pendant cinq ans à compter de l’achat."
     },
     "crashReplacement": {
       "title": "Remise sur le remplacement après chute",
       "description": "Pendant les trois ans suivant l’achat, l’acheteur initial éligible bénéficie de 10 % de remise sur le remplacement après chute."
     },
-    "claimResponse": {
-      "title": "Suivi sous 24 heures",
-      "description": "Après votre déclaration de dommage accidentel, nous vous contactons sous 24 heures pour vérifier les détails."
+    "customerSupportAvailability": {
+      "title": "Assistance 24 h/24, 7 j/7",
+      "description": "Vous pouvez nous contacter à tout moment, tous les jours de la semaine."
+    },
+    "strictQualityControl": {
+      "title": "Contrôle qualité rigoureux",
+      "description": "Avant l’expédition, chaque paire de roues est contrôlée pour la tension des rayons, le voile et le centrage."
+    },
+    "professionalWheelBuilding": {
+      "title": "Montage professionnel des roues",
+      "description": "Nos monteurs suivent des étapes précises pour le rayonnage, le dévoilage et la détente des contraintes."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galerie",
     "readyToRide": "Prêt à rouler"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Normes sur les essieux montés",
     "description": "Sachez ce qui est vérifié avant l'expédition",

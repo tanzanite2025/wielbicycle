@@ -16,6 +16,8 @@ import (
 )
 
 type Config struct {
+	VolcengineTranslate          VolcengineTranslateConfig          `mapstructure:"volcengine_translate"`
+	AzureTranslator              AzureTranslatorConfig              `mapstructure:"azure_translator"`
 	Server                       ServerConfig                       `mapstructure:"server"`
 	Database                     DatabaseConfig                     `mapstructure:"database"`
 	Redis                        RedisConfig                        `mapstructure:"redis"`
@@ -117,6 +119,16 @@ type JWTConfig struct {
 
 type OAuthConfig struct {
 	GoogleClientID string `mapstructure:"google_client_id"`
+}
+
+type AzureTranslatorConfig struct {
+	APIKey string `mapstructure:"api_key" json:"-"`
+	Region string `mapstructure:"region"`
+}
+
+type VolcengineTranslateConfig struct {
+	AccessKeyID     string `mapstructure:"access_key_id" json:"-"`
+	SecretAccessKey string `mapstructure:"secret_access_key" json:"-"`
 }
 
 type GoogleMerchantConfig struct {
@@ -579,6 +591,10 @@ func setDefaults() {
 	viper.SetDefault("jwt.refresh_expire_hours", 168)
 
 	viper.SetDefault("oauth.google_client_id", "")
+	viper.SetDefault("azure_translator.api_key", "")
+	viper.SetDefault("azure_translator.region", "")
+	viper.SetDefault("volcengine_translate.access_key_id", "")
+	viper.SetDefault("volcengine_translate.secret_access_key", "")
 
 	viper.SetDefault("google_merchant.client_id", "")
 	viper.SetDefault("google_merchant.client_secret", "")
@@ -926,6 +942,10 @@ func bindEnvironment() {
 
 	_ = viper.BindEnv("google_merchant.client_id", "GOOGLE_MERCHANT_CLIENT_ID")
 	_ = viper.BindEnv("google_merchant.client_secret", "GOOGLE_MERCHANT_CLIENT_SECRET")
+	_ = viper.BindEnv("azure_translator.api_key", "AZURE_TRANSLATOR_API_KEY")
+	_ = viper.BindEnv("azure_translator.region", "AZURE_TRANSLATOR_REGION")
+	_ = viper.BindEnv("volcengine_translate.access_key_id", "VOLCENGINE_TRANSLATE_ACCESS_KEY_ID")
+	_ = viper.BindEnv("volcengine_translate.secret_access_key", "VOLCENGINE_TRANSLATE_SECRET_ACCESS_KEY")
 	_ = viper.BindEnv("google_merchant.redirect_url", "GOOGLE_MERCHANT_REDIRECT_URL")
 	_ = viper.BindEnv("google_merchant.post_connect_url", "GOOGLE_MERCHANT_POST_CONNECT_URL")
 	_ = viper.BindEnv("google_merchant.token_encryption_key", "GOOGLE_MERCHANT_TOKEN_ENCRYPTION_KEY")

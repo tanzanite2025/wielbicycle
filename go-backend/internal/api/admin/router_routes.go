@@ -75,6 +75,9 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	customsClassificationHandler := NewCustomsClassificationHandler(services.CustomsClassification)
 	spokeCatalogHandler := NewSpokeCatalogHandler(services.Spoke)
 	quickBuyHandler := NewQuickBuyHandler(services.QuickBuy)
+	if services.VolcengineTranslationCredentials != nil {
+		quickBuyHandler.helpTextTranslationProvider = services.VolcengineTranslationCredentials
+	}
 	selectionAssistantHandler := NewSelectionAssistantHandler(services.SelectionAssistant)
 	mediaHandler := NewMediaHandler(services.Media)
 	mediaHandler.ConfigureAuditService(services.Audit)
@@ -139,7 +142,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	siteFaviconHandler := NewSiteFaviconHandler(services.SiteFavicon, services.AdminSettings)
 	homeVisualTileHandler := NewHomeVisualTileHandler(services.HomeVisualTiles)
 	websiteNameHandler := NewWebsiteNameHandler(services.WebsiteName)
-	seoHomeHandler := seoapi.NewHomeHandler(services.SEO)
+	seoHomeHandler := seoapi.NewHomeHandler(services.SEO, services.HomeSEOTranslationPreview)
 	seoArticlesHandler := seoapi.NewArticlesHandler(services.SEOResources)
 	seoProductsHandler := seoapi.NewProductsHandler(services.SEOResources)
 	seoCategoriesHandler := seoapi.NewCategoriesHandler(services.SEOResources)
@@ -191,6 +194,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		opsConnectorHandler,
 	)
 	serviceCenterHandler.ConfigureOpsOverviewService(services.OpsOverview)
+	serviceCenterHandler.translationCredentials = services.VolcengineTranslationCredentials
 	serviceCenterHandler.ConfigureOpsNetworkSummaryService(services.OpsNetworkSummary)
 	serviceCenterHandler.ConfigureGitHubRepositoryBindingService(services.OpsGitHubRepositoryBinding)
 	serviceCenterHandler.ConfigureCloudflareCacheRulesService(

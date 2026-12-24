@@ -3,43 +3,47 @@
     <AdminPageHeader
       class="shrink-0"
       title="自动回复"
-      description="管理欢迎语、关键词规则和结构化客服回复"
+      description="欢迎语按 20 种语言固定管理，其他自动回复使用关键词规则"
     >
       <template #actions>
         <Button variant="outline" size="sm" :disabled="loading" @click="loadRules">
           <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
           刷新
         </Button>
-        <Button v-if="canEdit" size="sm" @click="startCreate">
+        <Button v-if="canEdit && activeTab === 'keyword'" size="sm" @click="startCreate">
           <Plus class="size-3.5" />
-          新建规则
+          新建关键词规则
         </Button>
       </template>
     </AdminPageHeader>
 
-    <div class="grid min-h-0 flex-1 gap-4 overflow-hidden xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <Tabs v-model="activeTab" class="min-h-0 flex-1 gap-3">
+      <TabsList class="w-fit justify-start gap-2 rounded-none bg-transparent p-1">
+        <TabsTrigger
+          value="welcome"
+          class="flex-none border border-dashed border-border px-4 text-[15px] font-black data-active:border-black data-active:bg-black data-active:text-white"
+        >
+          欢迎语
+        </TabsTrigger>
+        <TabsTrigger
+          value="keyword"
+          class="flex-none border border-dashed border-border px-4 text-[15px] font-black data-active:border-black data-active:bg-black data-active:text-white"
+        >
+          关键词规则
+        </TabsTrigger>
+      </TabsList>
+
+      <TabsContent :value="activeTab" class="mt-0 min-h-0 flex-1">
+    <div class="grid h-full min-h-0 gap-4 overflow-hidden xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       <Card class="min-h-0 overflow-hidden">
         <CardHeader class="shrink-0 border-b px-4 py-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <CardTitle class="text-sm font-black">规则列表</CardTitle>
+              <CardTitle class="text-sm font-black">{{ activeTab === 'welcome' ? '欢迎语列表' : '关键词规则列表' }}</CardTitle>
               <CardDescription class="mt-1 text-[14px]">
-                选择语言和规则，即可修改客户看到的内容。
+                {{ activeTab === 'welcome' ? '选择一种语言，编辑对应的固定欢迎语。' : '管理触发关键词和对应的 FAQ 回复。' }}
               </CardDescription>
             </div>
-            <select
-              v-model="typeFilter"
-              class="h-8 rounded-xl border border-border bg-muted/50 px-2 text-[14px] font-bold outline-none focus:ring-2 focus:ring-ring/50"
-              aria-label="筛选规则类型"
-            >
-              <option value="all">全部类型</option>
-              <option value="welcome">欢迎语</option>
-              <option value="keyword">关键词</option>
-            </select>
-            <label class="min-w-36">
-              <span class="sr-only">按语言筛选规则</span>
-              <StorefrontLocaleSelect v-model="localeFilter" :language-options="localeFilterOptions" />
-            </label>
           </div>
         </CardHeader>
 
@@ -55,7 +59,8 @@
             <article
               v-for="rule in filteredRules"
               :key="rule.id"
-              class="flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-muted/30 lg:flex-row lg:items-start lg:justify-between"
+              class="flex flex-col gap-3 border-l-4 border-l-transparent px-4 py-4 transition-colors hover:bg-muted/30 lg:flex-row lg:items-start lg:justify-between"
+              :class="editingId === rule.id ? 'border-l-admin-selected bg-admin-selected/5' : ''"
             >
               <button
                 type="button"
@@ -65,8 +70,7 @@
               >
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono text-[14px] font-black text-muted-foreground">#{{ rule.id }}</span>
-                  <Badge variant="outline">{{ rule.type === 'welcome' ? '欢迎语' : '关键词' }}</Badge>
-                  <Badge variant="outline">{{ rule.message_type || 'text' }}</Badge>
+                  <span class="text-[14px] font-bold text-muted-foreground">{{ localeLabel(rule.locale) }}</span>
                   <Badge :variant="rule.is_active ? 'default' : 'secondary'">
                     {{ rule.is_active ? '已启用' : '已停用' }}
                   </Badge>
@@ -75,23 +79,20 @@
                   {{ rule.type === 'keyword' ? rule.trigger_keyword : '进入客服会话' }}
                 </h2>
                 <p class="mt-1 line-clamp-2 whitespace-pre-wrap break-words text-[14px] leading-5 text-muted-foreground">
-                  {{ rule.reply_message }}
+                  {{ ruleReplyPreview(rule) }}
                 </p>
-                <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] font-bold text-muted-foreground">
-                  <span>语言：{{ localeLabel(rule.locale) }}</span>
-                  <span>优先级：{{ rule.priority || 0 }}</span>
-                  <span>冷却：{{ formatCooldown(rule.cooldown_seconds) }}</span>
+                <div v-if="rule.type === 'keyword'" class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] font-bold text-muted-foreground">
                   <span v-if="rule.agent_id">客服：{{ rule.agent_id }}</span>
                   <span v-if="rule.group_id">客服组：{{ groupName(rule.group_id) }}</span>
                 </div>
               </button>
 
-              <div v-if="canEdit || canDelete" class="flex shrink-0 items-center gap-2">
+              <div v-if="canEdit || (canDelete && rule.type !== 'welcome')" class="flex shrink-0 items-center gap-2">
                 <Button v-if="canEdit" variant="outline" size="xs" @click="editRule(rule)">
                   <Pencil class="size-3" />
                   编辑
                 </Button>
-                <Button v-if="canDelete" variant="destructive" size="xs" @click="removeRule(rule)">
+                <Button v-if="canDelete && rule.type !== 'welcome'" variant="destructive" size="xs" @click="removeRule(rule)">
                   <Trash2 class="size-3" />
                   删除
                 </Button>
@@ -104,39 +105,21 @@
       <Card class="min-h-0 overflow-y-auto">
         <CardHeader class="border-b px-4 py-3">
           <CardTitle class="text-sm font-black">
-            {{ editingId ? '编辑自动回复 · ' + localeLabel(form.locale) : '新建自动回复' }}
+            {{ editorTitle }}
           </CardTitle>
           <CardDescription class="mt-1 text-[14px]">
-            回复内容先使用安全结构化字段，避免把链接和图片编码进文本。
+            {{ activeTab === 'welcome' ? '编辑当前语言的欢迎语和关联 FAQ。' : '设置触发关键词，并选择对应的 FAQ 回复。' }}
           </CardDescription>
         </CardHeader>
 
-        <CardContent class="space-y-4 p-4">
-          <div class="grid grid-cols-2 gap-3">
-            <label class="space-y-1.5">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">触发类型</span>
-              <select v-model="form.type" class="admin-auto-reply-input">
-                <option value="welcome">欢迎语</option>
-                <option value="keyword">关键词</option>
-              </select>
-            </label>
-            <div class="space-y-1.5">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">保存类型</span>
-              <div class="admin-auto-reply-type-preview">
-                <component :is="detectedMessageTypeIcon" class="size-3.5" />
-                {{ detectedMessageTypeLabel }}
-              </div>
+        <CardContent class="space-y-3 p-4">
+          <div :class="['grid grid-cols-1 gap-3', form.type === 'keyword' ? 'md:grid-cols-4' : 'md:grid-cols-3']">
+            <div v-if="form.type === 'welcome' || editingId" class="space-y-1.5">
+              <span class="text-[14px] font-bold text-muted-foreground">语言</span>
+              <div class="admin-auto-reply-type-preview">{{ localeLabel(form.locale) }}</div>
             </div>
-          </div>
-
-          <label v-if="form.type === 'keyword'" class="block space-y-1.5">
-            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">触发关键词</span>
-            <Input v-model="form.trigger_keyword" placeholder="例如：shipping" />
-          </label>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div class="space-y-1.5">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">语言</span>
+            <div v-else class="space-y-1.5">
+              <span class="text-[14px] font-bold text-muted-foreground">语言</span>
               <StorefrontLocaleSelect
                 v-model="form.locale"
                 :language-options="languageOptions"
@@ -144,8 +127,8 @@
                 placeholder="请选择一种语言"
               />
             </div>
-            <label class="space-y-1.5">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">客服用户 ID</span>
+            <label v-if="form.type === 'keyword'" class="space-y-1.5">
+              <span class="text-[14px] font-bold text-muted-foreground">客服</span>
               <select v-model="form.agent_id" class="admin-auto-reply-input">
                 <option value="">全部客服</option>
                 <option v-for="agent in agents" :key="agent.id" :value="String(agent.id)">
@@ -153,8 +136,8 @@
                 </option>
               </select>
             </label>
-            <label class="space-y-1.5">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">客服组</span>
+            <label v-if="form.type === 'keyword'" class="space-y-1.5">
+              <span class="text-[14px] font-bold text-muted-foreground">客服组</span>
               <select v-model="form.group_id" class="admin-auto-reply-input">
                 <option value="">全部客服组</option>
                 <option v-for="group in groups" :key="group.id" :value="String(group.id)">
@@ -162,96 +145,67 @@
                 </option>
               </select>
             </label>
-          </div>
-
-          <div v-if="form.type === 'keyword'" class="grid grid-cols-2 gap-3">
-            <label class="space-y-1.5">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">匹配方式</span>
+            <label v-if="form.type === 'keyword'" class="space-y-1.5">
+              <span class="text-[14px] font-bold text-muted-foreground">匹配方式</span>
               <select v-model="form.match_type" class="admin-auto-reply-input">
                 <option value="exact">完全匹配</option>
                 <option value="contains">包含匹配</option>
               </select>
             </label>
-            <label class="space-y-1.5">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">优先级</span>
-              <Input v-model.number="form.priority" type="number" min="0" />
-            </label>
           </div>
 
-          <label class="block space-y-1.5">
-            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">回复文本</span>
-            <Textarea v-model="form.reply_message" class="min-h-24 resize-y" placeholder="客户最终看到的安全文本内容" />
+          <label v-if="form.type === 'keyword'" class="block space-y-1">
+            <span class="text-[14px] font-bold text-muted-foreground">触发关键词</span>
+            <Input v-model="form.trigger_keyword" placeholder="例如：shipping" />
           </label>
 
-          <section v-if="form.type === 'welcome'" class="space-y-3" aria-label="欢迎语常见问题">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold">欢迎语下方的常见问题</h3>
-              <Button v-if="canEdit" variant="outline" size="xs" :disabled="!parsedMetadata" @click="replaceWelcomeFaqEntries([...welcomeFaqEntries, { question: '', answer: '' }])">
-                <Plus class="size-3" /> 添加问答
-              </Button>
-            </div>
-            <fieldset v-for="(entry, index) in welcomeFaqEntries" :key="index" class="space-y-2 rounded-xl border p-3" :disabled="!canEdit">
-              <label class="block space-y-1">
-                <span class="text-sm font-bold">问题 {{ index + 1 }}</span>
-                <Input :model-value="entry?.question" @update:model-value="updateWelcomeFaqField(index, 'question', String($event))" />
-              </label>
-              <label class="block space-y-1">
-                <span class="text-sm font-bold">答案</span>
-                <Textarea :model-value="entry?.answer" @update:model-value="updateWelcomeFaqField(index, 'answer', String($event))" />
-              </label>
-              <Button v-if="canEdit" variant="ghost" size="xs" @click="replaceWelcomeFaqEntries(welcomeFaqEntries.filter((_, position) => position !== index))">移除此问答</Button>
-            </fieldset>
-          </section>
+          <label v-if="form.type !== 'keyword' || !selectedKeywordFAQID" class="block space-y-1.5">
+            <span class="text-[14px] font-bold text-muted-foreground">回复文本</span>
+            <Textarea v-model="form.reply_message" class="min-h-20 resize-y" placeholder="客户最终看到的安全文本内容" />
+          </label>
 
-          <div class="space-y-2">
+          <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">引用网站 FAQ（可选）</span>
-                <p class="mt-1 text-[14px] font-medium text-muted-foreground">
-                  前台会按 FAQ 卡片展示，并可直接打开对应答案。
-                </p>
-              </div>
-              <Button variant="outline" size="xs" type="button" :disabled="!faqPickerLocale" @click="faqPickerOpen = true">
+              <span class="text-[14px] font-bold text-muted-foreground">网站 FAQ（可选）</span>
+              <Button variant="outline" size="xs" type="button" :disabled="!faqPickerLocale || !canEdit" @click="faqPickerOpen = true">
                 <HelpCircle class="size-3.5" />
-                {{ faqMetadata.faq_id ? '更换 FAQ' : '选择 FAQ' }}
+                {{ form.type === 'keyword' && selectedKeywordFAQID ? '更换 FAQ' : '选择 FAQ' }}
               </Button>
-              <Button v-if="faqMetadata.faq_id" variant="ghost" size="xs" type="button" @click="clearFAQ">
+              <Button v-if="canEdit && form.type === 'keyword' && selectedKeywordFAQID" variant="ghost" size="xs" type="button" @click="clearFAQ">
                 <X class="size-3.5" />
                 移除 FAQ
               </Button>
             </div>
 
+            <ol v-if="form.type === 'welcome' && selectedWelcomeFaqIds.length" class="space-y-2">
+              <li v-for="id in selectedWelcomeFaqIds" :key="id" class="flex items-center justify-between gap-3 rounded-xl border px-3 py-2">
+                <span class="min-w-0 break-words text-sm font-semibold">{{ publishedFaqQuestions.get(id) || ('FAQ #' + id) }}</span>
+                <Button v-if="canEdit" variant="ghost" size="xs" type="button" @click="toggleWelcomeFaqSelection(id)">移除</Button>
+              </li>
+            </ol>
             <div
-              v-if="faqMetadata.faq_id"
+              v-else-if="form.type === 'keyword' && selectedKeywordFAQID"
               class="rounded-2xl border border-[var(--admin-selected)]/35 bg-[var(--admin-selected)]/5 p-3"
             >
-              <div class="flex items-start gap-3">
-                <div class="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--admin-selected)]/10 text-[var(--admin-selected)]">
-                  <HelpCircle class="size-4" />
-                </div>
+              <div class="flex items-start gap-2">
+                <HelpCircle class="mt-0.5 size-4 shrink-0 text-[var(--admin-selected)]" />
                 <div class="min-w-0 flex-1">
-                  <p class="text-[14px] font-black uppercase tracking-wider text-[var(--admin-selected)]">
-                    {{ faqMetadata.page_title || faqMetadata.page_id || 'FAQ' }}
+                  <p class="text-[14px] font-bold text-[var(--admin-selected)]">
+                    {{ selectedKeywordFAQ?.page.title || selectedKeywordFAQ?.page.page_id || 'FAQ' }}
                   </p>
                   <h3 class="mt-1 break-words text-sm font-black text-foreground">
-                    {{ faqMetadata.question }}
+                    {{ selectedKeywordFAQ?.faq.question || ('FAQ #' + selectedKeywordFAQID) }}
                   </h3>
-                  <p v-if="faqMetadata.answer_excerpt" class="mt-2 line-clamp-3 text-[14px] leading-5 text-muted-foreground">
-                    {{ faqMetadata.answer_excerpt }}
-                  </p>
-                  <p class="mt-2 break-all font-mono text-[14px] text-muted-foreground/80">
-                    {{ faqMetadata.url }}
-                  </p>
                 </div>
               </div>
             </div>
 
-            <div v-else class="rounded-2xl border border-dashed border-border bg-muted/20 px-3 py-4 text-center text-[14px] font-bold text-muted-foreground">
+            <div v-else class="rounded-xl border border-dashed border-border bg-muted/20 px-3 py-2 text-[14px] font-bold text-muted-foreground">
               尚未选择 FAQ
             </div>
           </div>
 
-          <details class="space-y-1.5">
+          <details v-if="form.type === 'keyword' && !selectedKeywordFAQID" class="space-y-1.5">
             <summary class="cursor-pointer text-[14px] font-bold text-muted-foreground">高级设置 · 结构化 metadata JSON</summary>
             <Textarea
               v-model="form.metadata"
@@ -261,39 +215,8 @@
             />
           </details>
 
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">图片附件</span>
-              <Button variant="outline" size="xs" type="button" @click="imagePickerOpen = true">
-                <ImagePlus class="size-3" />
-                选择内部图片
-              </Button>
-            </div>
-
-            <div v-if="attachmentUrls.length === 0" class="rounded-xl border border-dashed border-border bg-muted/30 px-3 py-4 text-center text-[14px] font-bold text-muted-foreground">
-              尚未选择图片附件
-            </div>
-            <div v-else class="space-y-2">
-              <div
-                v-for="url in attachmentUrls"
-                :key="url"
-                class="flex min-w-0 items-center gap-3 rounded-xl border bg-background p-2"
-              >
-                <img :src="url" alt="" class="size-14 shrink-0 rounded-lg border object-cover" />
-                <span class="min-w-0 flex-1 truncate font-mono text-[14px] text-muted-foreground">{{ url }}</span>
-                <Button variant="ghost" size="icon-sm" type="button" aria-label="移除图片附件" @click="removeAttachmentUrl(url)">
-                  <X class="size-3.5" />
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <label class="space-y-1.5">
-              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">冷却秒数</span>
-              <Input v-model.number="form.cooldown_seconds" type="number" min="0" />
-            </label>
-            <label class="flex items-end gap-2 pb-2">
+          <div>
+            <label class="flex items-center gap-2">
               <input v-model="form.is_active" type="checkbox" class="size-4 accent-[var(--admin-selected)]" />
               <span class="text-[14px] font-black">启用规则</span>
             </label>
@@ -304,8 +227,8 @@
           </p>
 
           <div v-if="canEdit" class="flex items-center justify-end gap-2 border-t pt-4">
-            <Button variant="outline" size="sm" :disabled="saving" @click="startCreate">清空</Button>
-            <Button size="sm" :disabled="saving" @click="saveRule">
+            <Button v-if="activeTab === 'keyword'" variant="outline" size="sm" :disabled="saving" @click="startCreate">清空</Button>
+            <Button v-if="activeTab === 'keyword' || editingId" size="sm" :disabled="saving" @click="saveRule">
               <LoaderCircle v-if="saving" class="size-3.5 animate-spin" />
               <Save v-else class="size-3.5" />
               {{ editingId ? '保存修改' : '创建规则' }}
@@ -314,43 +237,43 @@
         </CardContent>
       </Card>
     </div>
+      </TabsContent>
+    </Tabs>
   </div>
-
-  <AutoReplyImagePickerDialog
-    v-model:open="imagePickerOpen"
-    :selected-urls="attachmentUrls"
-    @select="addAttachmentImage"
-  />
 
   <AutoReplyFaqPickerDialog
     v-model:open="faqPickerOpen"
     :locale="faqPickerLocale"
-    :selected-faq-id="faqMetadata.faq_id"
+    :multiple="form.type === 'welcome'"
+    :selected-faq-ids="form.type === 'welcome' ? selectedWelcomeFaqIds : (selectedKeywordFAQID ? [selectedKeywordFAQID] : [])"
+    :pages="publishedFaqPages"
+    :loading="loadingFaqPages"
+    @refresh="loadPublishedFaqPages"
     @select="selectFAQ"
   />
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
-import { Bot, FileText, HelpCircle, Image as ImageIcon, ImagePlus, Link2, LoaderCircle, Package, Pencil, Plus, ReceiptText, RefreshCw, Save, Trash2, X } from '@lucide/vue'
+import { Bot, HelpCircle, LoaderCircle, Pencil, Plus, RefreshCw, Save, Trash2, X } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import AutoReplyFaqPickerDialog from '@/components/admin/customer-service/AutoReplyFaqPickerDialog.vue'
-import AutoReplyImagePickerDialog from '@/components/admin/customer-service/AutoReplyImagePickerDialog.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import customerServiceApi from '@/api/customerService'
+import type { FAQPage } from '@/modules/customer-service/customerServiceTypes'
 
 const authStore = useAuthStore()
 const supportedLanguages = useSupportedLanguages()
 const languageOptions = supportedLanguages.languageOptions
-const localeFilterOptions = supportedLanguages.localeFilterOptions
 const languageLoading = supportedLanguages.loading
 const fetchLanguages = supportedLanguages.fetchLanguages
 const defaultReplyLocale = computed(() => (
@@ -364,14 +287,14 @@ const errorMessage = ref('')
 const rules = ref([])
 const groups = ref([])
 const agents = ref([])
-const typeFilter = ref('all')
-const localeFilter = ref('all')
+const activeTab = ref<'welcome' | 'keyword'>('welcome')
 const editingId = ref(null)
-const imagePickerOpen = ref(false)
+const selectedWelcomeRuleId = ref(null)
+const selectedKeywordRuleId = ref(null)
 const faqPickerOpen = ref(false)
 
 const createForm = () => ({
-  type: 'welcome',
+  type: 'keyword',
   trigger_keyword: '',
   reply_message: '',
   agent_id: '',
@@ -379,7 +302,7 @@ const createForm = () => ({
   locale: defaultReplyLocale.value,
   message_type: 'text',
   metadata: '',
-  attachments: '',
+  selected_faq_ids: [],
   is_active: true,
   priority: 0,
   match_type: 'exact',
@@ -389,9 +312,11 @@ const createForm = () => ({
 const form = reactive(createForm())
 const canEdit = computed(() => authStore.hasPermission('ticket:edit'))
 const canDelete = computed(() => authStore.hasPermission('ticket:delete'))
-const filteredRules = computed(() => rules.value.filter(rule =>
-  (typeFilter.value === 'all' || rule.type === typeFilter.value) &&
-  (localeFilter.value === 'all' || rule.locale === localeFilter.value)))
+const filteredRules = computed(() => rules.value.filter(rule => rule.type === activeTab.value))
+const editorTitle = computed(() => {
+  if (activeTab.value === 'welcome') return editingId.value ? `编辑欢迎语 · ${localeLabel(form.locale)}` : '欢迎语'
+  return editingId.value ? `编辑关键词规则 · ${localeLabel(form.locale)}` : '新建关键词规则'
+})
 const metadataPlaceholder = '{"url":"https://example.com","title":"Open guide"}'
 const faqPickerLocale = computed(() => {
   const locale = String(form.locale || '').trim().toLowerCase().replace(/-/g, '_')
@@ -409,33 +334,56 @@ const parseMetadataObject = (value) => {
   }
 }
 const parsedMetadata = computed(() => parseMetadataObject(form.metadata))
-type WelcomeFaqEntry = { question: string; answer: string }
-const welcomeFaqEntries = computed<WelcomeFaqEntry[]>(() =>
-  Array.isArray(parsedMetadata.value?.welcome_faqs) ? parsedMetadata.value.welcome_faqs : [])
-
-const replaceWelcomeFaqEntries = (entries: WelcomeFaqEntry[]) => {
-  if (!parsedMetadata.value) return
-  const metadata = { ...parsedMetadata.value }
-  if (entries.length) metadata.welcome_faqs = entries
-  else delete metadata.welcome_faqs
-  form.metadata = Object.keys(metadata).length ? JSON.stringify(metadata) : ''
-}
-
-const updateWelcomeFaqField = (index: number, field: keyof WelcomeFaqEntry, value: string) => {
-  const entries = [...welcomeFaqEntries.value]
-  entries[index] = { ...entries[index], [field]: value }
-  replaceWelcomeFaqEntries(entries)
-}
-const faqMetadata = computed(() => {
-  const metadata = parsedMetadata.value
-  return metadata?.faq_id ? metadata : {}
+const selectedWelcomeFaqIds = computed<string[]>(() => {
+  if (Array.isArray(form.selected_faq_ids)) {
+    return form.selected_faq_ids.map(String)
+  }
+  return selectedAutoReplyFAQIDsFromMetadata(form.metadata)
 })
-const attachmentUrls = computed(() => parseAttachmentUrls(form.attachments))
+const selectedKeywordFAQID = computed(() => {
+  if (form.type !== 'keyword') return ''
+  if (Array.isArray(form.selected_faq_ids)) {
+    const selectedFAQID = form.selected_faq_ids[0]
+    return selectedFAQID ? String(selectedFAQID) : ''
+  }
+  return String(parsedMetadata.value?.faq_id || '')
+})
+const publishedFaqPages = ref<FAQPage[]>([])
+const loadingFaqPages = ref(false)
+let latestFaqPageRequest = 0
+const loadPublishedFaqPages = async () => {
+  const requestNumber = ++latestFaqPageRequest
+  loadingFaqPages.value = Boolean(faqPickerLocale.value)
+  if (!faqPickerLocale.value) return
+  try {
+    const pages = await customerServiceApi.listAutoReplyFAQGroups({ locale: faqPickerLocale.value })
+    if (requestNumber === latestFaqPageRequest) publishedFaqPages.value = pages.filter(page =>
+      page.status === 'active' && page.route_status !== 'stale' && page.route_status !== 'missing')
+  } catch {
+    if (requestNumber === latestFaqPageRequest) toast.error('已发布 FAQ 加载失败，请刷新重试')
+  } finally {
+    if (requestNumber === latestFaqPageRequest) loadingFaqPages.value = false
+  }
+}
+watch(faqPickerLocale, () => {
+  publishedFaqPages.value = []
+  void loadPublishedFaqPages()
+}, { immediate: true })
+const publishedFaqQuestions = computed(() => new Map(publishedFaqPages.value.flatMap(page =>
+  (page.faqs || []).map(faq => [String(faq.id), faq.question] as const))))
+const selectedKeywordFAQ = computed(() => {
+  if (!selectedKeywordFAQID.value) return null
+  for (const page of publishedFaqPages.value) {
+    const faq = (page.faqs || []).find(item => String(item.id) === selectedKeywordFAQID.value)
+    if (faq) return { page, faq }
+  }
+  return null
+})
 const detectedMessageType = computed(() => {
-  if (faqMetadata.value.faq_id) return 'faq'
-  if (attachmentUrls.value.length > 0) return 'image'
+  if (form.type === 'keyword' && selectedKeywordFAQID.value) return 'faq'
 
   const metadata = parsedMetadata.value
+  if (form.type === 'welcome' && metadata?.faq_id) return 'text'
   if (metadata && Object.keys(metadata).length > 0) {
     if (metadata.order_id || metadata.orderId || metadata.order_number || metadata.orderNumber) return 'order'
     if (metadata.product_id || metadata.productId || metadata.sku || metadata.thumbnail || metadata.price) return 'product'
@@ -444,91 +392,35 @@ const detectedMessageType = computed(() => {
 
   return 'text'
 })
-const detectedMessageTypeLabel = computed(() => ({
-  text: '文本',
-  link: '链接',
-  image: '图片',
-  product: '商品',
-  order: '订单',
-  faq: 'FAQ',
-}[detectedMessageType.value] || '文本'))
-const detectedMessageTypeIcon = computed(() => ({
-  text: FileText,
-  link: Link2,
-  image: ImageIcon,
-  product: Package,
-  order: ReceiptText,
-  faq: HelpCircle,
-}[detectedMessageType.value] || Bot))
+const ruleReplyPreview = (rule) => {
+  const replyMessage = String(rule.reply_message || '').trim()
+  if (replyMessage) return replyMessage
+  const faqID = Array.isArray(rule.selected_faq_ids) ? String(rule.selected_faq_ids[0] || '') : ''
+  return faqID ? (publishedFaqQuestions.value.get(faqID) || `FAQ #${faqID}`) : ''
+}
+const toggleWelcomeFaqSelection = (id: string) => {
+  const selected = selectedWelcomeFaqIds.value
+  const ids = selected.includes(id) ? selected.filter(value => value !== id) : [...selected, id]
+  form.selected_faq_ids = ids.map(Number).filter(Number.isSafeInteger)
+}
 
-const parseAttachmentUrls = (value) => {
-  const raw = typeof value === 'string' ? value.trim() : ''
-  if (!raw) return []
-  try {
-    const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-    return parsed
-      .map((item) => String(item || '').trim())
-      .filter(Boolean)
-  } catch {
-    return []
+const selectFAQ = ({ faq }) => {
+  if (form.type === 'welcome') {
+    toggleWelcomeFaqSelection(String(faq.id))
+    return
   }
-}
-
-const setAttachmentUrls = (urls) => {
-  const normalized = [...new Set(urls.map((url) => String(url || '').trim()).filter(Boolean))]
-  form.attachments = normalized.length > 0 ? JSON.stringify(normalized) : ''
-}
-
-const addAttachmentImage = ({ url }) => {
-  setAttachmentUrls([...attachmentUrls.value, url])
-  if (form.message_type === 'text') {
-    form.message_type = 'image'
-  }
-}
-
-const removeAttachmentUrl = (url) => {
-  setAttachmentUrls(attachmentUrls.value.filter((item) => item !== url))
-}
-
-const plainText = (value) => String(value || '')
-  .replace(/<[^>]+>/g, ' ')
-  .replace(/&nbsp;/g, ' ')
-  .replace(/\s+/g, ' ')
-  .trim()
-
-const buildFAQMetadata = (page, faq) => {
-  const answerExcerpt = plainText(faq?.answer).slice(0, 320)
-  const faqID = String(faq?.id || '').trim()
-  const pageID = String(page?.page_id || '').trim()
-  return {
-    faq_id: faqID,
-    page_id: pageID,
-    page_title: String(page?.title || pageID).trim(),
-    route_path: String(page?.route_path || '').trim(),
-    locale: faqPickerLocale.value,
-    question: String(faq?.question || '').trim(),
-    answer_excerpt: answerExcerpt,
-    url: `/support/faqs?page=${encodeURIComponent(pageID)}&faq=${encodeURIComponent(faqID)}`,
-    answer_image_url: String(faq?.answer_image_url || '').trim(),
-    answer_image_alt: String(faq?.answer_image_alt || '').trim(),
-    answer_image_width: Number(faq?.answer_image_width || 0) || 0,
-    answer_image_height: Number(faq?.answer_image_height || 0) || 0,
-  }
-}
-
-const selectFAQ = ({ page, faq }) => {
-  const metadata = buildFAQMetadata(page, faq)
   form.message_type = 'faq'
-  form.metadata = JSON.stringify({ ...metadata, ...(welcomeFaqEntries.value.length ? { welcome_faqs: welcomeFaqEntries.value } : {}) })
-  if (form.type !== 'welcome' || !form.reply_message.trim()) form.reply_message = metadata.question
+  form.selected_faq_ids = [Number(faq.id)]
+  form.metadata = ''
+  form.reply_message = ''
   errorMessage.value = ''
 }
 
 const clearFAQ = () => {
-  if (!faqMetadata.value.faq_id) return
-  form.metadata = welcomeFaqEntries.value.length ? JSON.stringify({ welcome_faqs: welcomeFaqEntries.value }) : ''
-  form.message_type = attachmentUrls.value.length > 0 ? 'image' : 'text'
+  if (!selectedKeywordFAQID.value) return
+  form.selected_faq_ids = []
+  form.metadata = ''
+  form.message_type = 'text'
 }
 
 const loadRules = async () => {
@@ -562,37 +454,91 @@ const loadAgents = async () => {
 }
 
 const startCreate = () => {
+  if (activeTab.value !== 'keyword') return
   editingId.value = null
+  selectedKeywordRuleId.value = null
   Object.assign(form, createForm())
   errorMessage.value = ''
 }
 
+const selectWelcomeRule = () => {
+  if (activeTab.value !== 'welcome') return
+  const welcomeRule = rules.value.find(rule => rule.type === 'welcome' && rule.id === selectedWelcomeRuleId.value)
+    || rules.value.find(rule => rule.type === 'welcome' &&
+      rule.locale === supportedLanguages.defaultLocale.value && !rule.agent_id && !rule.group_id)
+  if (welcomeRule) {
+    editRule(welcomeRule)
+    return
+  }
+  editingId.value = null
+  Object.assign(form, { ...createForm(), type: 'welcome', locale: defaultReplyLocale.value })
+  errorMessage.value = '固定语言欢迎语缺失，请检查自动回复初始化迁移。'
+}
+
+const selectKeywordRule = () => {
+  if (activeTab.value !== 'keyword') return
+  const keywordRule = rules.value.find(rule => rule.type === 'keyword' && rule.id === selectedKeywordRuleId.value)
+    || rules.value.find(rule => rule.type === 'keyword')
+  if (keywordRule) {
+    editRule(keywordRule)
+    return
+  }
+  startCreate()
+}
+
+watch(activeTab, (tab) => {
+  if (tab === 'welcome') selectWelcomeRule()
+  else selectKeywordRule()
+})
+
 const editRule = (rule) => {
   editingId.value = rule.id
+  if (rule.type === 'welcome') selectedWelcomeRuleId.value = rule.id
+  else selectedKeywordRuleId.value = rule.id
   Object.assign(form, {
     ...createForm(),
-    ...rule,
+    type: rule.type,
+    trigger_keyword: rule.trigger_keyword || '',
+    reply_message: rule.reply_message || '',
+    agent_id: rule.agent_id || '',
     group_id: rule.group_id ? String(rule.group_id) : '',
+    locale: rule.locale || defaultReplyLocale.value,
+    message_type: rule.message_type || 'text',
     metadata: typeof rule.metadata === 'string' ? rule.metadata : (rule.metadata ? JSON.stringify(rule.metadata) : ''),
-    attachments: typeof rule.attachments === 'string' ? rule.attachments : (rule.attachments ? JSON.stringify(rule.attachments) : ''),
+    selected_faq_ids: Array.isArray(rule.selected_faq_ids)
+      ? [...rule.selected_faq_ids]
+      : [],
+    is_active: Boolean(rule.is_active),
+    priority: Number(rule.priority) || 0,
+    match_type: rule.match_type || 'exact',
+    cooldown_seconds: Number(rule.cooldown_seconds) || 0,
   })
+  if (!form.selected_faq_ids.length) {
+    const legacyFAQIDs = selectedAutoReplyFAQIDsFromMetadata(form.metadata)
+    form.selected_faq_ids = legacyFAQIDs.map(Number).filter(Number.isSafeInteger)
+  }
   errorMessage.value = ''
+}
+
+const selectedAutoReplyFAQIDsFromMetadata = (value) => {
+  const metadata = parseMetadataObject(value)
+  if (Array.isArray(metadata?.welcome_faq_ids)) return metadata.welcome_faq_ids.map(String)
+  return metadata?.faq_id ? [String(metadata.faq_id)] : []
 }
 
 const saveRule = async () => {
   if (!canEdit.value) return
   const metadataText = String(form.metadata || '').trim()
-  if (metadataText && !parsedMetadata.value) {
+  if (metadataText && detectedMessageType.value !== 'faq' && !parsedMetadata.value) {
     errorMessage.value = 'metadata JSON 格式不正确。'
     return
   }
-  const metadata = { ...parsedMetadata.value }
-  if (form.type !== 'welcome') delete metadata.welcome_faqs
-  if (form.type === 'welcome' && welcomeFaqEntries.value.some(entry =>
-    typeof entry?.question !== 'string' || !entry.question.trim() || typeof entry?.answer !== 'string' || !entry.answer.trim())) {
-    errorMessage.value = '请填写每一组常见问题的问题和答案，或移除空白问答。'
-    return
-  }
+  const metadata = detectedMessageType.value === 'faq'
+    ? {}
+    : { ...parsedMetadata.value }
+  delete metadata.welcome_faq_ids
+  delete metadata.welcome_faqs
+  delete metadata._preset
   saving.value = true
   errorMessage.value = ''
   try {
@@ -600,6 +546,9 @@ const saveRule = async () => {
       ...form,
       message_type: detectedMessageType.value,
       metadata: Object.keys(metadata).length ? JSON.stringify(metadata) : '',
+      selected_faq_ids: form.type === 'welcome'
+        ? selectedWelcomeFaqIds.value.map(Number).filter(Number.isSafeInteger)
+        : selectedKeywordFAQID.value ? [Number(selectedKeywordFAQID.value)] : [],
       group_id: form.group_id ? Number(form.group_id) : null,
       priority: Number(form.priority) || 0,
       cooldown_seconds: Number(form.cooldown_seconds) || 0,
@@ -631,14 +580,6 @@ const removeRule = async (rule) => {
   }
 }
 
-const formatCooldown = (seconds) => {
-  const value = Number(seconds || 0)
-  if (value >= 86400) return `${Math.floor(value / 86400)}天`
-  if (value >= 3600) return `${Math.floor(value / 3600)}小时`
-  if (value >= 60) return `${Math.floor(value / 60)}分钟`
-  return `${value}秒`
-}
-
 const groupName = (groupID) => {
   return groups.value.find((group) => Number(group.id) === Number(groupID))?.name || `组 #${groupID}`
 }
@@ -650,9 +591,15 @@ onMounted(async () => {
   loadAgents()
   fetchLanguages()
   await loadRules()
+  const defaultLocale = supportedLanguages.defaultLocale.value || defaultReplyLocale.value
   const defaultWelcomeRule = rules.value.find(rule => rule.type === 'welcome' &&
-    rule.locale === supportedLanguages.defaultLocale.value && !rule.agent_id && !rule.group_id)
-  if (defaultWelcomeRule && !editingId.value && !form.reply_message && !form.metadata && !form.trigger_keyword) editRule(defaultWelcomeRule)
+    rule.locale === defaultLocale && !rule.agent_id && !rule.group_id)
+    || rules.value.find(rule => rule.type === 'welcome' && rule.locale === defaultLocale)
+  if (defaultWelcomeRule) {
+    editRule(defaultWelcomeRule)
+  } else {
+    errorMessage.value = '固定语言欢迎语缺失，请检查自动回复初始化迁移。'
+  }
 })
 </script>
 

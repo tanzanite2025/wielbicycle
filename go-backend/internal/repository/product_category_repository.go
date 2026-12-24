@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"commerce-platform/internal/domain/product"
+	"commerce-platform/internal/domain/seo"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -209,7 +210,7 @@ func (r *ProductCategoryRepository) Update(category *product.ProductCategory, de
 	})
 }
 
-func (r *ProductCategoryRepository) UpdateSEO(categoryID uint, locale string, metaTitle, metaDescription, intro *string) error {
+func (r *ProductCategoryRepository) UpdateCategorySEOForLocales(categoryID uint, changes []seo.CategoryResourceUpdateRequest) error {
 	return r.db.Transaction(func(tx *gorm.DB) error {
 		// The parent also serializes first writes for a previously absent locale
 		// with name/description replacement and category deletion.
@@ -217,38 +218,54 @@ func (r *ProductCategoryRepository) UpdateSEO(categoryID uint, locale string, me
 		if err := tx.Clauses(clause.Locking{Strength: "NO KEY UPDATE"}).First(&category, categoryID).Error; err != nil {
 			return err
 		}
-		translation := product.ProductCategoryTranslation{ProductCategoryID: categoryID, Locale: locale}
-		currentTitle, currentDescription, currentIntro := category.MetaTitle, category.MetaDesc, category.SEOIntro
-		if locale != "en" {
-			err := tx.Clauses(clause.Locking{Strength: "NO KEY UPDATE"}).Where("product_category_id = ? AND locale = ?", categoryID, locale).First(&translation).Error
-			if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
-				return err
-			}
-			currentTitle, currentDescription, currentIntro = translation.MetaTitle, translation.MetaDesc, translation.SEOIntro
-		}
-		if metaTitle != nil {
-			currentTitle = *metaTitle
-		}
-		if metaDescription != nil {
-			currentDescription = *metaDescription
-		}
-		nextIntro := currentIntro
-		if intro != nil {
-			nextIntro = *intro
-		}
-		canonicalIntro, err := lockValidateAndCanonicalizeTemplateOrCategoryRichTextMediaWithinTransaction(tx, r.businessMediaReferenceResolver, nextIntro, currentIntro, nil)
-		if err != nil {
+		var translations []product.ProductCategoryTranslation
+		if err := tx.Clauses(clause.Locking{Strength: "NO KEY UPDATE"}).Where("product_category_id = ?", categoryID).Order("locale").Find(&translations).Error; err != nil {
 			return err
 		}
-		updates := map[string]interface{}{"meta_title": currentTitle, "meta_description": currentDescription, "seo_intro": canonicalIntro}
-		if locale == "en" {
-			return tx.Model(&category).Updates(updates).Error
+		byLocale := make(map[string]product.ProductCategoryTranslation, len(translations))
+		for _, row := range translations {
+			byLocale[row.Locale] = row
 		}
-		if translation.ID == 0 {
-			translation.MetaTitle, translation.MetaDesc, translation.SEOIntro = currentTitle, currentDescription, canonicalIntro
-			return tx.Omit(clause.Associations).Create(&translation).Error
+		var intros []templateOrCategoryRichTextMediaFieldMutation
+		for _, change := range changes {
+			if change.Intro != nil {
+				previous := byLocale[change.Locale].SEOIntro
+				if change.Locale == "en" {
+					previous = category.SEOIntro
+				}
+				intros = append(intros, templateOrCategoryRichTextMediaFieldMutation{Requested: change.Intro, Previous: previous})
+			}
 		}
-		return tx.Model(&translation).Updates(updates).Error
+		if _, err := lockValidateAndCanonicalizeTemplateOrCategoryRichTextFieldsWithOneAssetLockPlan(tx, r.businessMediaReferenceResolver, intros, nil); err != nil {
+			return err
+		}
+		for _, change := range changes {
+			columns := map[string]interface{}{}
+			if change.MetaTitle != nil {
+				columns["meta_title"] = *change.MetaTitle
+			}
+			if change.MetaDescription != nil {
+				columns["meta_description"] = *change.MetaDescription
+			}
+			if change.Intro != nil {
+				columns["seo_intro"] = *change.Intro
+			}
+			var err error
+			row := byLocale[change.Locale]
+			switch {
+			case change.Locale == "en":
+				err = tx.Model(&category).Updates(columns).Error
+			case row.ID != 0:
+				err = tx.Model(&row).Updates(columns).Error
+			default:
+				identity := product.ProductCategoryTranslation{ProductCategoryID: categoryID, Locale: change.Locale}
+				err = tx.Attrs(columns).FirstOrCreate(&row, identity).Error
+			}
+			if err != nil {
+				return err
+			}
+		}
+		return nil
 	})
 }
 

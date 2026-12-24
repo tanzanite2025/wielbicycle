@@ -24,6 +24,13 @@ func applyPublicFAQPageScope(query *gorm.DB) *gorm.DB {
 	)`)
 }
 
+func (r *FAQRepository) CountPublishedWebsiteFAQsByIDsAndLocale(ids []uint, locale string) (int64, error) {
+	var count int64
+	err := applyPublicFAQPageScope(r.db.Model(&faq.FAQ{})).
+		Where("faqs.id IN ? AND faqs.locale = ? AND faqs.status = ?", ids, locale, "published").Count(&count).Error
+	return count, err
+}
+
 // Create 创建FAQ
 func (r *FAQRepository) Create(f *faq.FAQ) error {
 	return r.db.Transaction(func(tx *gorm.DB) error {

@@ -6,18 +6,26 @@
     "title": "Hjulsæt, vi har bygget",
     "description": "Et udvalg af hjulsæt, som vores team har samlet."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 års garanti",
-      "description": "Garantien på omfattede hjul og fælge gælder i tre år fra købsdatoen."
+      "title": "5 års garanti",
+      "description": "Berettigede WIEL-hjulsæt og -fælge er dækket i fem år fra købsdatoen."
     },
     "crashReplacement": {
       "title": "Rabat på udskiftning efter styrt",
       "description": "Den oprindelige køber kan efter gældende vilkår få 10 % rabat på en erstatning efter styrt inden for tre år fra købet."
     },
-    "claimResponse": {
-      "title": "Kontakt inden for 24 timer",
-      "description": "Når du har anmeldt en uheldsskade, kontakter vi dig inden for 24 timer for at bekræfte detaljerne."
+    "customerSupportAvailability": {
+      "title": "Support døgnet rundt",
+      "description": "Du kan kontakte os 24 timer i døgnet, 7 dage om ugen."
+    },
+    "strictQualityControl": {
+      "title": "Streng kvalitetskontrol",
+      "description": "Hvert hjulsæt kontrolleres for egespænding, rundløb og centrering før afsendelse."
+    },
+    "professionalWheelBuilding": {
+      "title": "Professionel hjulbygning",
+      "description": "Vores hjulbyggere følger faste trin for egeopbygning, centrering og afspænding."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galleri",
     "readyToRide": "Klar til turen"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Hjulsæt standarder",
     "description": "Ved, hvad der er kontrolleret, før det sendes",

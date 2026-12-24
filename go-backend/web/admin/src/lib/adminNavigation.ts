@@ -458,6 +458,7 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     children: [
       { id: 'services-admin-accounts', path: '/services/admin-accounts', routeName: 'ServicesAdminAccounts', label: '管理员账号', permission: 'system:manage' },
       { id: 'services-cloudflare', path: '/services/cloudflare', routeName: 'ServicesCloudflare', label: 'Cloudflare' },
+      { id: 'services-volcengine-translation', path: '/services/volcengine-translation', routeName: 'ServicesVolcengineTranslation', label: '火山引擎翻译' },
       { id: 'services-github', path: '/services/github', routeName: 'ServicesGitHub', label: 'GitHub 仓库', icon: GitBranch },
     ],
   },

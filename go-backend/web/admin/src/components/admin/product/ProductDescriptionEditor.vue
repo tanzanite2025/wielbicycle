@@ -27,9 +27,11 @@ import { uploadSpecAccept, validateUploadFile } from '@/lib/uploadSpecs'
 const props = withDefaults(defineProps<{
   modelValue: string
   disabled?: boolean
+  placeholder?: string
 }>(), {
   modelValue: '',
   disabled: false,
+  placeholder: '请输入商品详细描述',
 })
 
 const emit = defineEmits<{
@@ -192,6 +194,7 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
     formData.append('media_type', type)
     if (type === 'image') formData.append('image_purpose', 'product_description_image')
     const asset = await mediaApi.uploadBusinessDraftAsset(formData, 'catalog')
+    if (!editor.value || props.disabled) return
     const url = String(asset?.url || '').trim()
     if (!url) {
       toast.error('上传成功但没有返回媒体地址')
@@ -293,7 +296,7 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
       role="textbox"
       aria-multiline="true"
       class="product-description-editor__canvas mt-2 min-h-48 rounded-md bg-background px-4 py-3 text-sm leading-6 outline-none focus:ring-2 focus:ring-ring"
-      data-placeholder="请输入商品详细描述"
+      :data-placeholder="placeholder"
       @focus="saveSelection"
       @keyup="saveSelection"
       @mouseup="saveSelection"

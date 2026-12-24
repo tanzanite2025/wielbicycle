@@ -1,0 +1,1 @@
+DROP TABLE volcengine_translation_monthly_quotas;

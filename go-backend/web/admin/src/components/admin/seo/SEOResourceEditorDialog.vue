@@ -41,12 +41,6 @@
                 :disabled="!canEdit || saving"
               />
             </AdminFormField>
-            <AdminFormField v-if="kind === 'category'" label="分类导语">
-              <ProductDescriptionEditor
-                v-model="form.intro"
-                :disabled="!canEdit || saving"
-              />
-            </AdminFormField>
           </div>
 
           <section v-if="kind === 'product'" class="rounded-xl border bg-muted/20 p-4">
@@ -184,7 +178,6 @@ import { computed, reactive, watch } from 'vue'
 import { LockKeyhole, LoaderCircle, Save } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import AdminStatusBadge from '@/components/admin/AdminStatusBadge.vue'
-import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -204,7 +197,7 @@ import type {
 
 const props = withDefaults(defineProps<{
   open?: boolean
-  kind: 'article' | 'product' | 'category'
+  kind: 'article' | 'product'
   resource?: SEOResourceItem | null
   saving?: boolean
   canEdit?: boolean
@@ -240,7 +233,6 @@ watch(() => props.resource, resetForm, { immediate: true })
 
 const resourceKindLabel = computed(() => {
   if (props.kind === 'article') return '文章'
-  if (props.kind === 'category') return '分类'
   return '产品'
 })
 

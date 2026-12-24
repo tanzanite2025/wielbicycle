@@ -29,7 +29,7 @@
         v-for="message in messages"
         :key="message.id"
         class="flex flex-col"
-        :class="message.is_agent ? 'items-end' : 'items-start'"
+        :class="message.is_agent ? 'items-start' : 'items-end'"
       >
         <!-- 配置确认消息 -->
         <div
@@ -369,12 +369,11 @@
             </button>
           </div>
         </div>
-        <div v-if="welcomeFaqsForMessage(message).length" class="mt-1 w-[85%] divide-y rounded-xl border tz-border-subtle tz-surface-muted px-3 text-sm tz-text-primary md:w-[76%]" dir="auto">
-          <details v-for="(entry, index) in welcomeFaqsForMessage(message)" :key="index">
-            <summary class="cursor-pointer break-words py-2 font-semibold">{{ entry.question }}</summary>
-            <p class="whitespace-pre-wrap break-words pb-3 leading-relaxed tz-text-secondary">{{ entry.answer }}</p>
-          </details>
-        </div>
+        <WelcomeMessageSelectedWebsiteFaqs
+          v-if="selectedWelcomeFaqIds(message).length"
+          :faq-ids="selectedWelcomeFaqIds(message)"
+          :message-locale="messageMetadata(message)._locale"
+        />
       </div>
 
       <div v-if="agentTyping?.active" class="flex justify-end">
@@ -528,6 +527,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import WelcomeMessageSelectedWebsiteFaqs from './WelcomeMessageSelectedWebsiteFaqs.vue'
 import { useThrottleFn } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
 import ChatAttachmentHub from './ChatAttachmentHub.vue'
@@ -732,12 +732,10 @@ const messageMetadata = (message: any) => {
   return message.metadata
 }
 
-const welcomeFaqsForMessage = (message: any): { question: string; answer: string }[] => {
+const selectedWelcomeFaqIds = (message: any): string[] => {
   if (!message.is_agent) return []
   const metadata = messageMetadata(message)
-  if (metadata?._trigger !== 'welcome' || !Array.isArray(metadata.welcome_faqs)) return []
-  return metadata.welcome_faqs.filter((entry: any) =>
-    typeof entry?.question === 'string' && entry.question.trim() && typeof entry.answer === 'string' && entry.answer.trim())
+  return metadata?._trigger === 'welcome' && Array.isArray(metadata.welcome_faq_ids) ? metadata.welcome_faq_ids : []
 }
 
 const messageAttachments = (message: any) => {

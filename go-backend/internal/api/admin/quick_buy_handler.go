@@ -3,19 +3,23 @@ package admin
 import (
 	"encoding/json"
 	"errors"
+	"net/http"
 	"strconv"
 	"strings"
 
 	productapi "commerce-platform/internal/api/v1/product"
 	"commerce-platform/internal/pkg/apierror"
+	"commerce-platform/internal/pkg/locales"
 	"commerce-platform/internal/pkg/response"
+	"commerce-platform/internal/pkg/translation"
 	"commerce-platform/internal/service"
 
 	"github.com/gin-gonic/gin"
 )
 
 type QuickBuyHandler struct {
-	quickBuyService *service.QuickBuyService
+	quickBuyService             *service.QuickBuyService
+	helpTextTranslationProvider translation.BatchTextTranslationProvider
 }
 
 const (
@@ -25,6 +29,55 @@ const (
 
 func NewQuickBuyHandler(quickBuyService *service.QuickBuyService) *QuickBuyHandler {
 	return &QuickBuyHandler{quickBuyService: quickBuyService}
+}
+
+func (h *QuickBuyHandler) PreviewQuickBuyHelpTextTranslations(c *gin.Context) {
+	var input struct {
+		SourceLocale string `json:"source_locale"`
+		HelpText     string `json:"help_text"`
+	}
+	if err := c.ShouldBindJSON(&input); err != nil || input.SourceLocale != "zh_cn" || strings.TrimSpace(input.HelpText) == "" {
+		apierror.RespondBadRequest(c, "请提供简体中文的 QUICK 弹层说明")
+		return
+	}
+	if h.helpTextTranslationProvider == nil {
+		apierror.RespondError(c, http.StatusServiceUnavailable, "translation_unavailable", "请先在服务中心配置翻译服务")
+		return
+	}
+	targets := make([]string, 0)
+	for _, locale := range locales.EnabledLocaleCodes() {
+		if locale != input.SourceLocale {
+			targets = append(targets, locale)
+		}
+	}
+	translations, err := h.helpTextTranslationProvider.TranslateTextsToLocales(c.Request.Context(), translation.BatchTextTranslationRequest{
+		SourceLocale: input.SourceLocale, TargetLocales: targets,
+		Texts: []string{strings.TrimSpace(input.HelpText)}, ContentType: translation.TranslationProviderContentTypePlainText,
+	})
+	if err != nil {
+		var providerError translation.TranslationProviderError
+		switch {
+		case errors.Is(err, service.ErrHomeSEOTranslationProviderUnavailable):
+			apierror.RespondError(c, http.StatusServiceUnavailable, "translation_unavailable", "请先在服务中心配置翻译服务")
+		case errors.Is(err, translation.ErrMalformedVolcengineAccessKeyID), errors.Is(err, translation.ErrMalformedVolcengineSecretAccessKey):
+			apierror.RespondError(c, http.StatusBadGateway, "translation_credentials_invalid", "请检查服务中心的火山引擎翻译凭据")
+		case errors.As(err, &providerError):
+			apierror.RespondError(c, http.StatusBadGateway, string(providerError.Kind), providerError.Message)
+		default:
+			apierror.RespondError(c, http.StatusBadGateway, "translation_failed", "翻译服务暂时无法生成预览，请重试")
+		}
+		return
+	}
+	rows := make([]gin.H, 0, len(targets))
+	for _, locale := range targets {
+		texts := translations[locale]
+		if len(texts) != 1 || strings.TrimSpace(texts[0]) == "" {
+			apierror.RespondError(c, http.StatusBadGateway, "incomplete_translation", "翻译服务未返回完整译文，请重试")
+			return
+		}
+		rows = append(rows, gin.H{"locale": locale, "help_text": strings.TrimSpace(texts[0])})
+	}
+	response.Success(c, rows)
 }
 
 func (h *QuickBuyHandler) ListFlows(c *gin.Context) {

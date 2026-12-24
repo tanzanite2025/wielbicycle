@@ -11,12 +11,13 @@ import (
 )
 
 type HomeHandler struct {
-	seoService *service.SEOService
-	audit      seoAuditRecorder
+	seoService         *service.SEOService
+	translationPreview *service.HomeSEOTranslationPreviewService
+	audit              seoAuditRecorder
 }
 
-func NewHomeHandler(seoService *service.SEOService) *HomeHandler {
-	return &HomeHandler{seoService: seoService}
+func NewHomeHandler(seoService *service.SEOService, preview *service.HomeSEOTranslationPreviewService) *HomeHandler {
+	return &HomeHandler{seoService: seoService, translationPreview: preview}
 }
 
 func (h *HomeHandler) ConfigureAuditService(recorder seoAuditRecorder) {

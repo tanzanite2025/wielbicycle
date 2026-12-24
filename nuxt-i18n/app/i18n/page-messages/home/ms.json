@@ -6,18 +6,26 @@
     "title": "Set roda yang telah kami bina",
     "description": "Pilihan set roda yang dipasang oleh pasukan kami."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "Waranti 3 tahun",
-      "description": "Roda dan rim yang layak dilindungi selama tiga tahun dari tarikh pembelian."
+      "title": "Waranti 5 tahun",
+      "description": "Roda dan rim WIEL yang layak dilindungi selama lima tahun dari tarikh pembelian."
     },
     "crashReplacement": {
       "title": "Diskaun penggantian akibat kemalangan",
       "description": "Pembeli asal yang layak mendapat diskaun 10% untuk penggantian akibat kemalangan dalam tempoh tiga tahun dari tarikh pembelian."
     },
-    "claimResponse": {
-      "title": "Dihubungi dalam 24 jam",
-      "description": "Selepas anda membuat tuntutan kerosakan akibat kemalangan, kami akan menghubungi anda dalam masa 24 jam untuk mengesahkan butirannya."
+    "customerSupportAvailability": {
+      "title": "Sokongan 24/7",
+      "description": "Anda boleh menghubungi kami pada bila-bila masa, setiap hari dalam seminggu."
+    },
+    "strictQualityControl": {
+      "title": "Kawalan kualiti yang ketat",
+      "description": "Setiap set roda diperiksa dari segi ketegangan jejari, kelurusan dan pemusatan sebelum dihantar."
+    },
+    "professionalWheelBuilding": {
+      "title": "Pemasangan roda profesional",
+      "description": "Pembina roda kami mengikuti proses tetap untuk memasang jejari, meluruskan roda dan melepaskan tegangan."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galeri",
     "readyToRide": "Bersedia untuk berbasikal"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Standard set roda",
     "description": "Ketahui perkara yang diperiksa sebelum dihantar",

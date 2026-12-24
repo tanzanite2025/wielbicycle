@@ -7,6 +7,8 @@ import (
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/pkg/locales"
 	"commerce-platform/internal/repository"
+
+	"github.com/stretchr/testify/require"
 )
 
 func TestProductCategoryListPublicLocalizesTreeAndFallsBackToDefaults(t *testing.T) {
@@ -196,6 +198,38 @@ func TestSpokesSystemCategoryAllowsDisablingAndProtectsIdentity(t *testing.T) {
 	if err = service.Delete(category.ID); !errors.Is(err, ErrProductCategorySystemProtected) {
 		t.Fatalf("delete error = %v, want system protection", err)
 	}
+}
+
+func TestCategorySEOPartialUpdateIsScopedToTheSelectedCategoryAndLanguage(t *testing.T) {
+	db := newProductCategoryServiceTestDatabase(t)
+	root := product.ProductCategory{Name: "Wheels", Slug: "wheels", Depth: 1, IsEnabled: true, MetaDesc: "Root description"}
+	require.NoError(t, db.Create(&root).Error)
+	child := product.ProductCategory{ParentID: &root.ID, Name: "Road", Slug: "road", Depth: 2, IsEnabled: true, MetaDesc: "English description"}
+	require.NoError(t, db.Create(&child).Error)
+	require.NoError(t, db.Create(&product.ProductCategoryTranslation{ProductCategoryID: child.ID, Locale: "fr", MetaTitle: "Route", MetaDesc: "Ancien"}).Error)
+	categories := NewProductCategoryService(repository.NewProductCategoryRepository(db))
+
+	emptyDescription := ""
+	for _, invalidLocale := range []string{"", "   ", "123"} {
+		_, err := categories.UpdateSEO(child.ID, invalidLocale, nil, &emptyDescription, nil)
+		require.ErrorIs(t, err, ErrUnsupportedLocale)
+	}
+	updated, err := categories.UpdateSEO(child.ID, "fr", nil, &emptyDescription, nil)
+	require.NoError(t, err)
+	require.Equal(t, &root.ID, updated.ParentID)
+	require.Equal(t, "Route", updated.MetaTitle)
+	require.Empty(t, updated.MetaDescription)
+	rootView, err := categories.GetSEO(root.ID, "en")
+	require.NoError(t, err)
+	require.Nil(t, rootView.ParentID)
+	require.Equal(t, "Root description", rootView.MetaDescription)
+	englishChild, err := categories.GetSEO(child.ID, "en")
+	require.NoError(t, err)
+	require.Equal(t, "English description", englishChild.MetaDescription)
+	germanChild, err := categories.GetSEO(child.ID, "de")
+	require.NoError(t, err)
+	require.Equal(t, "de", germanChild.Locale)
+	require.Empty(t, germanChild.MetaDescription)
 }
 
 func TestProductCategorySEOUpdateDoesNotPersistDescriptionAsIntro(t *testing.T) {

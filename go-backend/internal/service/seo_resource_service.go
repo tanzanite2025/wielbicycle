@@ -287,3 +287,10 @@ func (s *SEOResourceService) UpdateCategory(id uint, request seodomain.CategoryR
 		request.Intro,
 	)
 }
+
+func (s *SEOResourceService) UpdateCategorySEOForLocales(id uint, changes []seodomain.CategoryResourceUpdateRequest) error {
+	if s == nil || s.categories == nil {
+		return ErrProductCategoryNotFound
+	}
+	return s.categories.UpdateCategorySEOForLocales(id, changes)
+}

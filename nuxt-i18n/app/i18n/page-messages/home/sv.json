@@ -6,18 +6,26 @@
     "title": "Hjul vi har byggt",
     "description": "Ett urval av hjul som vårt team har byggt."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 års garanti",
-      "description": "Garantin för hjul och fälgar som omfattas gäller i tre år från köpet."
+      "title": "5 års garanti",
+      "description": "Garantin för WIEL-hjul och fälgar som omfattas gäller i fem år från köpet."
     },
     "crashReplacement": {
       "title": "Rabatt på ersättning efter krasch",
       "description": "Den ursprungliga köparen kan enligt villkoren få 10 % rabatt på en ersättningsprodukt efter en krasch inom tre år från köpet."
     },
-    "claimResponse": {
-      "title": "Kontakt inom 24 timmar",
-      "description": "När du anmält en olycksskada kontaktar vi dig inom 24 timmar för att stämma av uppgifterna."
+    "customerSupportAvailability": {
+      "title": "Support dygnet runt",
+      "description": "Du kan kontakta oss när som helst, alla dagar i veckan."
+    },
+    "strictQualityControl": {
+      "title": "Sträng kvalitetskontroll",
+      "description": "Varje hjulset kontrolleras med avseende på ekerspänning, rundhet och centrering före leverans."
+    },
+    "professionalWheelBuilding": {
+      "title": "Professionell hjulbyggnad",
+      "description": "Våra hjulbyggare följer fasta steg för ekring, riktning och avspänning."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galleri",
     "readyToRide": "Redo för nästa tur"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Hjulsats standarder",
     "description": "Vet vad som kontrolleras innan det skickas",

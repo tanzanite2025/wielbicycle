@@ -176,24 +176,49 @@ func TestAutoReplyRuleValidationAllowsStructuredFAQ(t *testing.T) {
 	require.Equal(t, "faq", rule.MessageType)
 }
 
-func TestAutoReplyWelcomeFaqEntriesSurviveDeliveryAndRequireNonemptyQuestionsAndAnswers(t *testing.T) {
-	input := AutoReplyRuleInput{Type: "welcome", Locale: "en", ReplyMessage: "Welcome to WIEL!", MessageType: "text"}
-	input.Metadata = `{"welcome_faqs":[{"question":"Which rim?","answer":"Check the wheel diameter."}]}`
-	rule, err := normalizeAutoReplyRuleInput(input, nil)
+func TestWelcomeMessageSelectionStoresOnlyDistinctPublishedWebsiteFAQIDsInTheRuleLanguage(t *testing.T) {
+	db := newAutoReplyTestDB(t)
+	require.NoError(t, db.AutoMigrate(&faq.FAQ{}, &faq.FAQPage{}))
+	for _, item := range []faq.FAQ{
+		{Locale: "en", Status: "published", Question: "Wheelset?", Answer: "From the website"},
+		{Locale: "en", Status: "published", Question: "Warranty?", Answer: "From the website"},
+		{Locale: "ru", Status: "published", Question: "RU"},
+		{Locale: "en", Status: "draft", Question: "Draft"},
+	} {
+		require.NoError(t, db.Create(&item).Error)
+	}
+	svc := newAutoReplyTestTicketService(db, repository.NewFAQRepository(db))
+	rule := &ticket.AutoReplyRule{Type: "welcome", Locale: "en", ReplyMessage: "Welcome", MessageType: "text", IsActive: true}
+	require.NoError(t, db.Create(rule).Error)
+	input := AutoReplyRuleInput{Type: "welcome", Locale: "en", ReplyMessage: "Welcome", MessageType: "text", SelectedFAQIDs: []uint{2, 1}}
+	rule, err := svc.UpdateAutoReplyRule(rule.ID, input)
 	require.NoError(t, err)
+	require.Equal(t, []uint{2, 1}, rule.SelectedFAQIDs)
+	require.Empty(t, rule.Metadata)
+	storedRule, err := svc.GetAutoReplyRule(rule.ID)
+	require.NoError(t, err)
+	require.Equal(t, []uint{2, 1}, storedRule.SelectedFAQIDs)
 	var delivered map[string]json.RawMessage
 	require.NoError(t, json.Unmarshal([]byte(buildAutoReplyMetadata(*rule, "en", "welcome", "rule-key")), &delivered))
-	require.JSONEq(t, `[{"question":"Which rim?","answer":"Check the wheel diameter."}]`, string(delivered["welcome_faqs"]))
-	for _, metadata := range []string{
-		`{"welcome_faqs":{}}`,
-		`{"welcome_faqs":[null]}`,
-		`{"welcome_faqs":[{"question":" ","answer":"Answer"}]}`,
-		`{"welcome_faqs":[{"question":"Question?"}]}`,
+	require.JSONEq(t, `["2","1"]`, string(delivered["welcome_faq_ids"]))
+	require.NotContains(t, delivered, "welcome_faqs")
+	for _, selectedFAQIDs := range [][]uint{
+		{1, 1}, {3}, {4}, {999}, {0},
 	} {
-		input.Metadata = metadata
-		_, err := normalizeAutoReplyRuleInput(input, nil)
+		input.SelectedFAQIDs = selectedFAQIDs
+		input.Metadata = ""
+		_, err = svc.UpdateAutoReplyRule(rule.ID, input)
 		require.ErrorIs(t, err, ErrInvalidAutoReplyRule)
 	}
+	input.Metadata = `{"welcome_faqs":[{"question":"Manual?","answer":"Manual"}]}`
+	input.SelectedFAQIDs = nil
+	rule, err = svc.UpdateAutoReplyRule(rule.ID, input)
+	require.NoError(t, err)
+	require.Empty(t, rule.Metadata)
+	input.Metadata = ""
+	input.SelectedFAQIDs = nil
+	_, err = svc.UpdateAutoReplyRule(rule.ID, input)
+	require.NoError(t, err)
 }
 
 func TestAutoReplyRuleValidationRejectsLegacyFAQCategoryMetadata(t *testing.T) {
@@ -368,7 +393,7 @@ func TestAutoReplyRuleValidationRequiresSupportedLocale(t *testing.T) {
 
 func TestAutoReplyFAQReferenceRequiresPublishedSameLocale(t *testing.T) {
 	db := newAutoReplyTestDB(t)
-	require.NoError(t, db.AutoMigrate(&faq.FAQ{}))
+	require.NoError(t, db.AutoMigrate(&faq.FAQ{}, &faq.FAQPage{}))
 
 	item := faq.FAQ{
 		Question: "Are payments secure?",
@@ -418,6 +443,83 @@ func TestAutoReplyFAQReferenceFailsClosedWithoutRepository(t *testing.T) {
 	require.ErrorIs(t, service.validateAutoReplyFAQReference(rule), ErrInvalidAutoReplyRule)
 }
 
+func TestAutoReplyRuleManagementKeepsWelcomeRulesFixed(t *testing.T) {
+	service := newAutoReplyTestTicketService(newAutoReplyTestDB(t))
+
+	_, err := service.CreateAutoReplyRule(AutoReplyRuleInput{
+		Type:         "welcome",
+		Locale:       "en",
+		ReplyMessage: "Welcome.",
+		MessageType:  "text",
+		IsActive:     true,
+	})
+
+	require.ErrorIs(t, err, ErrAutoReplyRuleManaged)
+}
+
+func TestKeywordAutoReplyUsesCurrentSelectedWebsiteFAQContent(t *testing.T) {
+	db := newAutoReplyTestDB(t)
+	require.NoError(t, db.AutoMigrate(&faq.FAQ{}, &faq.FAQPage{}))
+	require.NoError(t, db.Create(&faq.FAQPage{
+		PageID:      "support-payment",
+		Locale:      "en",
+		Status:      "active",
+		RouteStatus: "current",
+	}).Error)
+	selectedFAQ := faq.FAQ{
+		Question: "How does payment work?",
+		Answer:   "The original payment answer.",
+		PageID:   "support-payment",
+		Locale:   "en",
+		Status:   "published",
+	}
+	require.NoError(t, db.Create(&selectedFAQ).Error)
+
+	service := newAutoReplyTestTicketService(db, repository.NewFAQRepository(db))
+	rule, err := service.CreateAutoReplyRule(AutoReplyRuleInput{
+		Type:           "keyword",
+		TriggerKeyword: "payment",
+		Locale:         "en",
+		MessageType:    "faq",
+		SelectedFAQIDs: []uint{selectedFAQ.ID},
+		IsActive:       true,
+		MatchType:      "exact",
+	})
+	require.NoError(t, err)
+	require.Empty(t, rule.Metadata)
+	require.Empty(t, rule.ReplyMessage)
+
+	storedRule, err := service.GetAutoReplyRule(rule.ID)
+	require.NoError(t, err)
+	require.Equal(t, []uint{selectedFAQ.ID}, storedRule.SelectedFAQIDs)
+
+	require.NoError(t, db.Model(&faq.FAQ{}).Where("id = ?", selectedFAQ.ID).Updates(map[string]interface{}{
+		"question": "How is my payment protected?",
+		"answer":   "The updated payment answer.",
+	}).Error)
+
+	agent := createAutoReplyTestUser(t, db, "auto-faq-agent@example.test", "auto-faq-agent")
+	conversationID := "auto-reply-current-faq-content"
+	require.NoError(t, db.Create(&ticket.Ticket{
+		TicketNumber:       "TK-AUTO-REPLY-CURRENT-FAQ",
+		UserID:             agent.ID,
+		ConversationID:     &conversationID,
+		VisitorSessionHash: "auto-reply-current-faq-visitor",
+		Category:           customerServiceTicketCategory,
+		Status:             "open",
+		AssignedTo:         agent.ID,
+		Subject:            "Customer service chat",
+	}).Error)
+
+	owner := CustomerServiceOwner{VisitorSessionHash: "auto-reply-current-faq-visitor"}
+	_, _, message, err := service.MatchKeywordMessage(conversationID, "payment", owner, agent.ID, "en")
+	require.NoError(t, err)
+	require.NotNil(t, message)
+	require.Equal(t, "How is my payment protected?", message.Content)
+	require.Contains(t, message.Metadata, `"question":"How is my payment protected?"`)
+	require.Contains(t, message.Metadata, `"answer_excerpt":"The updated payment answer."`)
+}
+
 func newAutoReplyTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
 
@@ -441,6 +543,7 @@ func newAutoReplyTestDB(t *testing.T) *gorm.DB {
 		&ticket.Ticket{},
 		&ticket.TicketMessage{},
 		&ticket.AutoReplyRule{},
+		&ticket.AutoReplyFAQReference{},
 		&outbox.Event{},
 	))
 	return db

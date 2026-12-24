@@ -6,18 +6,26 @@
     "title": "저희가 조립한 휠셋",
     "description": "저희 팀이 실제로 조립한 휠셋을 소개합니다."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3년 보증",
-      "description": "대상 휠과 림은 구매일로부터 3년간 보증됩니다."
+      "title": "5년 보증",
+      "description": "조건을 충족하는 WIEL 브랜드 휠셋과 림은 구매일로부터 5년간 보증됩니다."
     },
     "crashReplacement": {
       "title": "사고 교체 할인",
       "description": "조건을 충족하는 최초 구매자는 구매 후 3년 이내에 사고 파손 교체품을 10% 할인받을 수 있습니다."
     },
-    "claimResponse": {
-      "title": "24시간 이내 연락",
-      "description": "사고 파손 신청을 접수하면 24시간 이내에 담당자가 연락해 세부 사항을 확인합니다."
+    "customerSupportAvailability": {
+      "title": "연중무휴 24시간 지원",
+      "description": "주 7일, 하루 24시간 언제든지 문의하실 수 있습니다."
+    },
+    "strictQualityControl": {
+      "title": "엄격한 품질 관리",
+      "description": "모든 휠셋은 출고 전에 스포크 장력, 휠 트루잉, 센터 정렬을 점검합니다."
+    },
+    "professionalWheelBuilding": {
+      "title": "전문 휠 빌딩",
+      "description": "숙련된 기술자가 정해진 절차에 따라 휠을 조립하고 트루잉 및 응력 해소를 진행합니다."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "갱도",
     "readyToRide": "라이딩 준비 완료"
   },
+
   "wheelsetStandards": {
     "eyebrow": "휠셋 표준",
     "description": "배송 전 확인 사항을 알아보세요.",

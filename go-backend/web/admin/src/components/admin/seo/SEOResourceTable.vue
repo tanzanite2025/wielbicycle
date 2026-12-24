@@ -18,11 +18,16 @@
           </div>
         </TableEmpty>
 
-        <TableRow v-for="item in items" :key="item.id">
+        <TableRow v-for="item in items" :key="item.id + ':' + (item.locale || '')">
           <TableCell>
             <div class="min-w-0">
               <p class="max-w-80 truncate text-[14px] font-bold">{{ item.title }}</p>
-              <p class="mt-1 font-mono text-[14px] text-muted-foreground/70">ID {{ item.id }}</p>
+              <p class="mt-1 font-mono text-[14px] text-muted-foreground/70">
+                ID {{ item.id }}
+                <template v-if="item.parentId !== undefined">
+                  · {{ item.parentId === null ? '顶级分类' : '上级 ID ' + item.parentId }}
+                </template>
+              </p>
             </div>
           </TableCell>
           <TableCell>

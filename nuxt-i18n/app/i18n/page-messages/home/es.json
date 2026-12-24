@@ -6,18 +6,26 @@
     "title": "Ruedas que hemos montado",
     "description": "Una selección de ruedas montadas por nuestro equipo."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 años de garantía",
-      "description": "Las ruedas y llantas que cumplan los requisitos tienen cobertura durante tres años desde la compra."
+      "title": "5 años de garantía",
+      "description": "Las ruedas y llantas WIEL que cumplan los requisitos tienen cobertura durante cinco años desde la compra."
     },
     "crashReplacement": {
       "title": "Descuento por sustitución tras accidente",
       "description": "Durante los tres años posteriores a la compra, el comprador original que cumpla los requisitos obtiene un 10 % de descuento en la sustitución."
     },
-    "claimResponse": {
-      "title": "Contacto en 24 horas",
-      "description": "Tras recibir tu solicitud por daños accidentales, te contactaremos en un plazo de 24 horas para confirmar los detalles."
+    "customerSupportAvailability": {
+      "title": "Atención 24/7",
+      "description": "Puedes contactarnos a cualquier hora, los siete días de la semana."
+    },
+    "strictQualityControl": {
+      "title": "Control de calidad riguroso",
+      "description": "Cada juego de ruedas se revisa antes del envío para comprobar la tensión de los radios, el centrado y el alabeo."
+    },
+    "professionalWheelBuilding": {
+      "title": "Montaje profesional de ruedas",
+      "description": "Nuestros montadores siguen un proceso definido para radiar, centrar y aliviar tensiones."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galería",
     "readyToRide": "Listos para rodar"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Estándares de juego de ruedas",
     "description": "Sepa qué se verifica antes de enviarse",

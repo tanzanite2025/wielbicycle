@@ -6,18 +6,26 @@
     "title": "Birleştirdiğimiz jant setleri",
     "description": "Ekibimizin birleştirdiği jant setlerinden bir seçki."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 yıl garanti",
-      "description": "Koşulları karşılayan tekerlek ve jantlar satın alma tarihinden itibaren üç yıl garantilidir."
+      "title": "5 yıl garanti",
+      "description": "Koşulları karşılayan WIEL marka jant setleri ve jantlar satın alma tarihinden itibaren beş yıl garantilidir."
     },
     "crashReplacement": {
       "title": "Kaza sonrası değişim indirimi",
       "description": "Koşulları karşılayan ilk alıcı, satın alma tarihinden itibaren üç yıl içinde kaza nedeniyle değişimde %10 indirim alır."
     },
-    "claimResponse": {
-      "title": "24 saat içinde dönüş",
-      "description": "Kaza sonucu hasar başvurunuzu ilettikten sonra ayrıntıları doğrulamak için 24 saat içinde sizinle iletişime geçeriz."
+    "customerSupportAvailability": {
+      "title": "7/24 destek",
+      "description": "Haftanın her günü, günün her saati bizimle iletişime geçebilirsiniz."
+    },
+    "strictQualityControl": {
+      "title": "Titiz kalite kontrolü",
+      "description": "Her jant seti gönderimden önce tel gerginliği, yalpa ve merkezleme açısından kontrol edilir."
+    },
+    "professionalWheelBuilding": {
+      "title": "Profesyonel jant dizimi",
+      "description": "Ustalarımız tel dizimi, akort ve gerilim giderme işlemlerini belirlenmiş adımlarla uygular."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galeri",
     "readyToRide": "Sürüşe hazır"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Tekerlek seti standartları",
     "description": "Gönderilmeden önce nelerin kontrol edildiğini öğrenin",

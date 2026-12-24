@@ -991,7 +991,13 @@ func (r *TicketRepository) GetActiveAutoReplyRules(ruleType, locale string, agen
 	}
 
 	err := query.Order("priority DESC, created_at DESC").Find(&rules).Error
-	return rules, err
+	if err != nil {
+		return nil, err
+	}
+	if err := r.loadSelectedAutoReplyFAQIDs(r.db, rules); err != nil {
+		return nil, err
+	}
+	return rules, nil
 }
 
 // FindRecentAutoReplyMessage checks whether an equivalent automatic reply was
@@ -1107,7 +1113,13 @@ func autoReplyLegacyRuleLikePattern(dedupeKey string) string {
 func (r *TicketRepository) ListAutoReplyRules() ([]ticket.AutoReplyRule, error) {
 	var rules []ticket.AutoReplyRule
 	err := r.db.Order("type ASC, priority DESC, created_at DESC").Find(&rules).Error
-	return rules, err
+	if err != nil {
+		return nil, err
+	}
+	if err := r.loadSelectedAutoReplyFAQIDs(r.db, rules); err != nil {
+		return nil, err
+	}
+	return rules, nil
 }
 
 // FindAutoReplyRuleByID returns one rule for admin editing.
@@ -1116,6 +1128,11 @@ func (r *TicketRepository) FindAutoReplyRuleByID(id uint) (*ticket.AutoReplyRule
 	if err := r.db.First(&rule, id).Error; err != nil {
 		return nil, err
 	}
+	rules := []ticket.AutoReplyRule{rule}
+	if err := r.loadSelectedAutoReplyFAQIDs(r.db, rules); err != nil {
+		return nil, err
+	}
+	rule.SelectedFAQIDs = rules[0].SelectedFAQIDs
 	return &rule, nil
 }
 
@@ -1126,6 +1143,9 @@ func (r *TicketRepository) CreateAutoReplyRule(rule *ticket.AutoReplyRule) error
 			return err
 		}
 		if err := tx.Omit(clause.Associations).Create(rule).Error; err != nil {
+			return err
+		}
+		if err := repo.replaceSelectedAutoReplyFAQs(tx, rule); err != nil {
 			return err
 		}
 		// Read database timestamp precision before this snapshot can be sent.
@@ -1144,6 +1164,9 @@ func (r *TicketRepository) UpdateAutoReplyRule(rule *ticket.AutoReplyRule) error
 			return err
 		}
 		if err := tx.Model(&ticket.AutoReplyRule{}).Where("id = ?", rule.ID).Select("*").Omit(clause.Associations, "id", "created_at").Updates(rule).Error; err != nil {
+			return err
+		}
+		if err := repo.replaceSelectedAutoReplyFAQs(tx, rule); err != nil {
 			return err
 		}
 		return tx.First(rule, rule.ID).Error

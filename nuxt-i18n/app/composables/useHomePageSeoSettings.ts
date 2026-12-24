@@ -18,7 +18,7 @@ const normalizeSeoSettings = (raw: RawSeoSettings | null | undefined): SeoSettin
   metaDescription: asString(raw?.meta_description),
 })
 
-export function useSeoSettings() {
+export function useHomePageSeoSettings() {
   const { locale } = useI18n()
   const { request } = useApiRequest()
 

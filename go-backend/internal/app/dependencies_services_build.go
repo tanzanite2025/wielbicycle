@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"os"
 	"time"
 
 	"commerce-platform/internal/repository"
@@ -32,6 +33,15 @@ func (b *dependencyServicesBuilder) build() error {
 	refundCancellationPolicyService := service.NewRefundCancellationPolicyService(b.repos.Setting)
 	shippingSupportContentService := service.NewShippingSupportContentService(b.repos.Setting)
 	seoService := service.NewSEOService(settingService)
+	translationProvider, err := buildConfiguredHomeSEOTranslationProvider(b.cfg)
+	if err != nil {
+		return fmt.Errorf("configure translation provider: %w", err)
+	}
+	translationCredentials := service.NewVolcengineTranslationCredentialService(
+		repository.NewEncryptedTranslationProviderSecretRepository(b.db),
+		os.Getenv(service.OpsConnectorMasterKeyEnv),
+		translationProvider,
+	)
 	postService := service.NewPostService(b.repos.Post, b.redisCache, b.cfg.Cache.PostTTL, b.repos.BlogCategory)
 	downloadDocumentService := service.NewDownloadDocumentService(b.repos.DownloadDocument)
 	blogCategoryService := service.NewBlogCategoryService(b.repos.BlogCategory)
@@ -331,6 +341,8 @@ func (b *dependencyServicesBuilder) build() error {
 		ShippingSupportContent:            shippingSupportContentService,
 		PayPalDisputeInvoiceSellerProfile: service.NewPayPalDisputeInvoiceSellerProfileService(settingService),
 		SEO:                               seoService,
+		HomeSEOTranslationPreview:         service.NewHomeSEOTranslationPreviewService(translationCredentials),
+		VolcengineTranslationCredentials:  translationCredentials,
 		SEOResources:                      seoResourceService,
 		GoogleIndexing:                    googleIndexingService,
 		Analytics:                         analyticsService,

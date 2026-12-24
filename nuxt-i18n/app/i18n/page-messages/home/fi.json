@@ -6,18 +6,26 @@
     "title": "Rakentamiamme kiekkosettejä",
     "description": "Valikoima tiimimme kokoamia kiekkosettejä."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "3 vuoden takuu",
-      "description": "Takuun piiriin kuuluvilla kiekoilla ja vanteilla on kolmen vuoden takuu ostopäivästä."
+      "title": "5 vuoden takuu",
+      "description": "Ehdot täyttäville WIEL-kiekoille ja -vanteille myönnetään takuu viideksi vuodeksi ostopäivästä."
     },
     "crashReplacement": {
       "title": "Alennus kolarivaurion vaihtopalvelusta",
       "description": "Ehdot täyttävä alkuperäinen ostaja saa 10 % alennuksen kolarissa vaurioituneen tuotteen korvaajasta kolmen vuoden ajan ostosta."
     },
-    "claimResponse": {
-      "title": "Yhteydenotto 24 tunnissa",
-      "description": "Kun ilmoitat tapaturmaisesta vauriosta, otamme yhteyttä 24 tunnin kuluessa tietojen vahvistamiseksi."
+    "customerSupportAvailability": {
+      "title": "Tuki 24/7",
+      "description": "Voit ottaa meihin yhteyttä ympäri vuorokauden, viikon jokaisena päivänä."
+    },
+    "strictQualityControl": {
+      "title": "Tiukka laadunvalvonta",
+      "description": "Jokaisen kiekkosarjan pinnojen kireys, heitot ja keskitys tarkistetaan ennen toimitusta."
+    },
+    "professionalWheelBuilding": {
+      "title": "Ammattimainen kiekkojen kokoaminen",
+      "description": "Kiekonrakentajamme kokoavat, rihtaavat ja vapauttavat jännitykset vakiintuneiden työvaiheiden mukaan."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galleria",
     "readyToRide": "Valmiina ajamaan"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Pyöräsarjan standardit",
     "description": "Tiedä, mitä tarkastetaan ennen lähettämistä",

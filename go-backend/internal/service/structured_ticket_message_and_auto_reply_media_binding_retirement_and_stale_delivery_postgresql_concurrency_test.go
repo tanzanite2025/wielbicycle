@@ -22,7 +22,7 @@ import (
 func createIsolatedPostgreSQLStructuredMessageMediaTestServices(ctx context.Context, t *testing.T) (customerServicePrivateAttachmentAccessTestEnvironment, *TicketService, *media.MediaAsset) {
 	t.Helper()
 	env, _, pending := createIsolatedPostgreSQLCustomerServiceAttachmentRetirementTestEnvironment(t)
-	require.NoError(t, env.db.AutoMigrate(&ticket.AutoReplyRule{}))
+	require.NoError(t, env.db.AutoMigrate(&ticket.AutoReplyRule{}, &ticket.AutoReplyFAQReference{}))
 	env.db = env.db.WithContext(ctx)
 	env.mediaService = NewMediaService(repository.NewMediaRepository(env.db), env.storage.StorageService, nil, "https://shop.example.test", 20<<30)
 	env.mediaService.ConfigureObjectCleanupOutbox(repository.NewOutboxRepository(env.db))
@@ -198,16 +198,25 @@ func TestPostgreSQLStructuredMetadataAndLegacyAttachmentsUseOneAscendingLockOrde
 	env, tickets, _ := createIsolatedPostgreSQLStructuredMessageMediaTestServices(ctx, t)
 	low := createPostgreSQLStructuredMessageImageWithConfiguredStorageURL(t, env, "content/structured-low.png")
 	high := createPostgreSQLStructuredMessageImageWithConfiguredStorageURL(t, env, "content/structured-high.png")
-	first := structuredAutoReplyInputForMediaTest(structuredProductMetadataForMediaTest(t, high.URL))
-	first.Attachments = fmt.Sprintf(`[%q]`, low.URL)
-	second := structuredAutoReplyInputForMediaTest(structuredProductMetadataForMediaTest(t, low.URL))
-	second.Attachments = fmt.Sprintf(`[%q]`, high.URL)
+	first := &ticket.TicketMessage{
+		TicketID:    env.conversation.ID,
+		MessageType: "product",
+		Metadata:    structuredProductMetadataForMediaTest(t, high.URL),
+		Attachments: fmt.Sprintf(`[%q]`, low.URL),
+	}
+	second := &ticket.TicketMessage{
+		TicketID:    env.conversation.ID,
+		MessageType: "product",
+		Metadata:    structuredProductMetadataForMediaTest(t, low.URL),
+		Attachments: fmt.Sprintf(`[%q]`, high.URL),
+	}
 	locked, release := pauseFirstStructuredMessageMediaTestAssetRowLock(ctx, t, env.db)
 	results := make(chan error, 2)
-	go func() { _, err := tickets.CreateAutoReplyRule(first); results <- err }()
+	// Write through the repository so a conversation row lock cannot serialize the writers before they reach the media assets.
+	go func() { results <- tickets.ticketRepo.CreateTicketMessage(first) }()
 	acquired := awaitStructuredMessageMediaTestAssetRowLock(ctx, t, locked)
 	require.Equal(t, low.ID, acquired.AssetID)
-	go func() { _, err := tickets.CreateAutoReplyRule(second); results <- err }()
+	go func() { results <- tickets.ticketRepo.CreateTicketMessage(second) }()
 	waitForPostgreSQLGalleryMutationToBlockOnTransaction(t, env.db, acquired.BackendPID, "media_assets")
 	release()
 	require.NoError(t, awaitStructuredMessageMediaTestMutationResult(ctx, t, results))

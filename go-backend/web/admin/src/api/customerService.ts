@@ -11,7 +11,7 @@ import {
   unwrapApiPayload,
 } from '@/utils/apiResponse'
 import { adminApiBaseUrl } from '@/lib/adminUrl'
-import type { CustomerConversation, CustomerConversationMessage } from '@/modules/customer-service/customerServiceTypes'
+import type { CustomerConversation, CustomerConversationMessage, FAQPage } from '@/modules/customer-service/customerServiceTypes'
 import type { MediaAsset } from '@/api/media'
 
 export interface CustomerServiceRetentionEligibility {
@@ -105,7 +105,7 @@ export const customerServiceApi = {
 
   async listAutoReplyFAQGroups(params: Record<string, any> = {}) {
     const path = '/api/admin/customer-service/auto-reply/faqs'
-    return requireApiArrayField(readObjectPayload(await axios.get(path, { params }), path), 'pages', path)
+    return requireApiArrayField<FAQPage>(readObjectPayload(await axios.get(path, { params }), path), 'pages', path)
   },
 
   async getAutoReplyRule(ruleId: number | string) {

@@ -1,23 +1,23 @@
 <template>
-  <section class="page-content-shell py-3 lg:px-6 lg:py-4" aria-labelledby="home-wheelset-warranty-heading">
-    <h2 id="home-wheelset-warranty-heading" class="sr-only">{{ t('support.nav.warrantyCoverage') }}</h2>
-    <div class="grid gap-3 lg:grid-cols-3">
+  <section class="page-content-shell py-3 lg:px-6 lg:py-4" aria-labelledby="home-wheelset-benefits-heading">
+    <h2 id="home-wheelset-benefits-heading" class="sr-only">{{ t('home.whyChooseUs.title') }}</h2>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
       <NuxtLink
-        v-for="card in coverageCards"
+        v-for="card in wheelsetBenefitsCards"
         :key="card.messageKey"
         :to="localePath(card.to)"
-        class="coverage-card premium-card"
+        class="benefit-card premium-card"
       >
-        <span class="coverage-card__icon-panel" aria-hidden="true">
-          <Icon :name="card.icon" class="coverage-card__icon" />
+        <span class="benefit-card__icon-panel" aria-hidden="true">
+          <Icon :name="card.icon" class="benefit-card__icon" />
         </span>
         <div class="min-w-0 py-3 pe-4">
           <h3 class="flex items-baseline justify-between gap-2 text-lg font-bold leading-tight tz-text-primary">
-            {{ t(`home.wheelsetCoverage.${card.messageKey}.title`) }}
+            {{ t(`home.wheelsetBenefits.${card.messageKey}.title`) }}
             <Icon name="lucide:arrow-up-right" aria-hidden="true" class="shrink-0 text-sm tz-text-secondary rtl:-scale-x-100" />
           </h3>
           <p class="mt-1.5 text-sm leading-snug tz-text-secondary">
-            {{ t(`home.wheelsetCoverage.${card.messageKey}.description`) }}
+            {{ t(`home.wheelsetBenefits.${card.messageKey}.description`) }}
           </p>
         </div>
       </NuxtLink>
@@ -29,7 +29,7 @@
 import { useI18n, useLocalePath } from '#imports'
 const { t } = useI18n()
 const localePath = useLocalePath()
-const coverageCards = [
+const wheelsetBenefitsCards = [
   {
     messageKey: 'warranty',
     icon: 'lucide:shield-check',
@@ -41,15 +41,25 @@ const coverageCards = [
     to: '/support/warranty/accidental-damage',
   },
   {
-    messageKey: 'claimResponse',
+    messageKey: 'customerSupportAvailability',
     icon: 'lucide:clock',
-    to: '/support/warranty/accidental-damage#crash-replacement-claim-process',
+    to: '/company/contact',
+  },
+  {
+    messageKey: 'strictQualityControl',
+    icon: 'lucide:badge-check',
+    to: '/technology/wheel-building-quality-checks#brand-wheelset-shipping-standard',
+  },
+  {
+    messageKey: 'professionalWheelBuilding',
+    icon: 'lucide:bike',
+    to: '/technology/wheel-building-quality-checks#wheelset-assembly-instructions',
   },
 ] as const
 </script>
 
 <style scoped>
-.coverage-card {
+.benefit-card {
   display: grid;
   grid-template-columns: clamp(4.5rem, 22%, 7rem) minmax(0, 1fr);
   align-items: center;
@@ -59,7 +69,7 @@ const coverageCards = [
   border-radius: 0.75rem;
 }
 
-.coverage-card__icon-panel {
+.benefit-card__icon-panel {
   display: grid;
   width: 100%;
   min-height: 6rem;
@@ -69,13 +79,13 @@ const coverageCards = [
   color: var(--tz-site-accent);
 }
 
-.coverage-card__icon {
+.benefit-card__icon {
   width: 2rem;
   height: 2rem;
   stroke-width: 1.75;
 }
 
-.coverage-card:hover h3, .coverage-card:focus-visible h3 {
+.benefit-card:hover h3, .benefit-card:focus-visible h3 {
   color: var(--tz-site-accent);
 }
 </style>

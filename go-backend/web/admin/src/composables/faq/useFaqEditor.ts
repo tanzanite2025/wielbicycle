@@ -53,7 +53,9 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
   const dialogMode = ref<FAQDialogMode>('create')
   const submitting = ref(false)
   const lockedEditLocale = ref('')
-  const placementLocked = ref(false)
+  const boundPageId = ref('')
+  const placementLocked = computed(() => Boolean(boundPageId.value))
+  let latestDialogRequest = 0
   const formErrors = reactive<FAQFormErrors>({})
   const resolveDefaultLocale = (): string => activeStructureLocale?.value || defaultLocale?.value || ''
   const faqForm = reactive<FAQForm>({
@@ -86,7 +88,7 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
     answer_image_alt: faqForm.answer_image_alt.trim(),
     answer_image_width: faqForm.answer_image_url ? 800 : 0,
     answer_image_height: faqForm.answer_image_url ? 800 : 0,
-    page_id: faqForm.page_id.trim(),
+    page_id: boundPageId.value || faqForm.page_id.trim(),
     locale: dialogMode.value === 'edit' ? lockedEditLocale.value : faqForm.locale,
     status: faqForm.status,
     order: Math.max(0, Number(faqForm.order || 0))
@@ -121,7 +123,7 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
       order: 0
     })
     lockedEditLocale.value = ''
-    placementLocked.value = false
+    boundPageId.value = ''
     clearFormErrors()
   }
 
@@ -141,6 +143,7 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
   }
 
   const showCreateDialog = (placement: FAQPlacement | null = null): void => {
+    latestDialogRequest++
     dialogMode.value = 'create'
     resetForm()
     if (placement?.page) {
@@ -148,7 +151,7 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
       faqForm.locale = placement.page.locale || resolveDefaultLocale()
       faqForm.page_id = placement.page.page_id || ''
       faqForm.order = ((placement.page.faqs || []).length + 1) * 10
-      placementLocked.value = true
+      boundPageId.value = faqForm.page_id
     } else {
       ensureFAQSelection()
     }
@@ -156,31 +159,32 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
   }
 
   const showEditDialog = async (faq: FAQItemLike): Promise<void> => {
-    dialogMode.value = 'edit'
-    lockedEditLocale.value = ''
-    placementLocked.value = false
+    if (faq.id == null) return
+    const request = ++latestDialogRequest
     try {
-      const payload = await faqAdminApi.getFAQ(faq.id as FAQID) as { faq?: FAQItemLike }
-      const detail = payload.faq || faq
+      const detail = await faqAdminApi.getFAQ(faq.id)
+      if (request !== latestDialogRequest) return
+      dialogMode.value = 'edit'
       const locale = detail.locale || resolveDefaultLocale()
       lockedEditLocale.value = locale
+      boundPageId.value = detail.page_id || ''
       Object.assign(faqForm, {
-        id: detail.id,
+        id: faq.id,
         question: detail.question || '',
         answer: detail.answer || '',
         answer_image_url: detail.answer_image_url || '',
         answer_image_alt: detail.answer_image_alt || '',
         answer_image_width: Number(detail.answer_image_width || 0),
         answer_image_height: Number(detail.answer_image_height || 0),
-        page_id: detail.page_id || '',
+        page_id: boundPageId.value,
         locale,
         status: detail.status || 'published',
         order: Number(detail.order ?? detail.sort_order ?? 0)
       })
-      if (!faqForm.page_id) ensureFAQSelection()
       clearFormErrors()
       dialogVisible.value = true
     } catch (error) {
+      if (request !== latestDialogRequest) return
       console.error('Failed to fetch FAQ detail:', error)
       toast.error(t('faqAdmin.detailLoadFailed'))
     }
@@ -196,7 +200,9 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
         await faqAdminApi.createFAQ(payload)
         toast.success(t('faqAdmin.created'))
       } else {
-        await faqAdminApi.updateFAQ(faqForm.id as FAQID, payload)
+        const changes: Partial<FAQPayload> = { ...payload }
+        if (placementLocked.value) delete changes.page_id
+        await faqAdminApi.updateFAQ(faqForm.id as FAQID, changes)
         toast.success(t('faqAdmin.updated'))
       }
       dialogVisible.value = false
@@ -217,7 +223,7 @@ export function useFaqEditor({ faqStructures, activeStructureLocale, defaultLoca
   watch(resolveDefaultLocale, (locale) => {
     if (!faqForm.locale && locale) {
       faqForm.locale = locale
-      ensureFAQSelection()
+      if (dialogMode.value === 'create' && !placementLocked.value) ensureFAQSelection()
     }
   })
 

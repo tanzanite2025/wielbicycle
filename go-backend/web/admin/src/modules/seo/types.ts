@@ -7,6 +7,10 @@ export interface SEOUpdateRequest extends Partial<SEOSettings> {
   locale?: string
 }
 
+export interface SEOMetadataTranslationRow extends Partial<SEOSettings> {
+  locale: string
+}
+
 export interface SEOHomeApi {
   get(locale?: string): Promise<SEOSettings>
   update(payload: SEOUpdateRequest): Promise<SEOSettings>
@@ -29,6 +33,7 @@ export interface SEOArticleResource {
 
 export interface SEOCategoryResource {
   id: number | string
+  parent_id?: number | string | null
   name?: string | null
   slug?: string | null
   route_path?: string | null
@@ -167,6 +172,7 @@ export interface SEOResourceList<T> {
 
 export interface SEOResourceItem {
   id: number | string
+  parentId?: number | string | null
   title: string
   routePath: string
   href: string
@@ -185,4 +191,10 @@ export interface SEOResourceEditorValues {
   meta_description: string
   canonical_url: string
   intro: string
+}
+
+export type CategorySEOChanges = Partial<Pick<SEOResourceEditorValues, 'meta_title' | 'meta_description' | 'intro'>>
+
+export interface CategorySEOLocaleChanges extends CategorySEOChanges {
+  locale: string
 }

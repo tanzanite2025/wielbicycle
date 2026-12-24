@@ -1,9 +1,9 @@
 <template>
   <Dialog :open="open" @update:open="emit('update:open', $event)">
-    <DialogContent size="xl" mobile-height="available" class="grid-rows-[auto_minmax(0,1fr)] gap-0 p-0" @open-auto-focus.prevent>
+    <DialogContent size="xl" mobile-height="available" class="grid-rows-[auto_minmax(0,1fr)_auto] gap-0 p-0" @open-auto-focus.prevent>
       <DialogHeader class="border-b px-5 py-4 pr-12">
         <DialogTitle>引用 FAQ</DialogTitle>
-        <DialogDescription>选择后台已发布 FAQ，自动写入客服自动回复的结构化 FAQ 卡片。</DialogDescription>
+        <DialogDescription>{{ multiple ? '可选择多个已发布 FAQ，再点一次可取消选择。' : '选择要引用的已发布 FAQ。' }}</DialogDescription>
       </DialogHeader>
 
       <div class="flex min-h-0 min-w-0 flex-col overflow-y-auto sm:min-h-[min(30rem,50dvh)] sm:max-h-[72dvh]">
@@ -25,7 +25,7 @@
                 placeholder="搜索问题、答案或页面"
               />
             </label>
-            <Button variant="outline" size="sm" :disabled="loading" @click="loadFAQs">
+            <Button variant="outline" size="sm" :disabled="loading" @click="emit('refresh')">
               <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
               刷新
             </Button>
@@ -56,7 +56,7 @@
                   </p>
                 </div>
                 <span class="rounded-full bg-muted px-2.5 py-1 text-[14px] font-black text-muted-foreground">
-                  {{ pageFaqCount(page) }} FAQ
+                  {{ page.items.length }} FAQ
                 </span>
               </div>
             </div>
@@ -68,6 +68,7 @@
                 type="button"
                 class="group flex min-w-0 gap-3 rounded-xl border p-3 text-left transition hover:-translate-y-0.5 hover:border-[var(--admin-selected)] hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 :class="isSelected(faq) ? 'border-[var(--admin-selected)] bg-[var(--admin-selected)]/5': 'border-border bg-card'"
+                :aria-pressed="isSelected(faq)"
                 @click="selectFAQ(page, faq)"
               >
                 <span class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground group-hover:text-foreground">
@@ -91,6 +92,9 @@
           </section>
         </div>
       </div>
+      <div v-if="multiple" class="flex justify-end border-t px-4 py-3">
+        <Button type="button" size="sm" @click="emit('update:open', false)">完成选择</Button>
+      </div>
     </DialogContent>
   </Dialog>
 </template>
@@ -101,28 +105,28 @@ import { Check, HelpCircle, Image as ImageIcon, RefreshCw, Search } from '@lucid
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import customerServiceApi from '@/api/customerService'
 import type { FAQItem, FAQPage, FAQSelection } from '@/modules/customer-service/customerServiceTypes'
 
 const props = withDefaults(defineProps<{
   open?: boolean
   locale?: string
-  selectedFaqId?: string | number
+  selectedFaqIds: string[]
+  pages: FAQPage[]
+  loading: boolean
+  multiple?: boolean
 }>(), {
   open: false,
   locale: '',
-  selectedFaqId: '',
+  multiple: false,
 })
 
 const emit = defineEmits<{
   (event: 'update:open', value: boolean): void
   (event: 'select', selection: FAQSelection): void
+  (event: 'refresh'): void
 }>()
 
-const loading = ref(false)
-const pages = ref<FAQPage[]>([])
 const searchQuery = ref('')
-const loadedLocale = ref('')
 
 const normalizedLocale = computed(() => {
   const locale = String(props.locale || '').trim().toLowerCase().replace(/-/g, '_')
@@ -137,16 +141,12 @@ const plainText = (value: unknown): string => String(value || '')
   .replace(/\s+/g, ' ')
   .trim()
 
-const pageFaqCount = (page: FAQPage): number => {
-  return page.items?.length || 0
-}
-
 const filteredPages = computed(() => {
   const query = normalizeText(searchQuery.value)
-  return pages.value
+  return props.pages
     .map((page) => {
       const pageText = normalizeText(`${page.title} ${page.page_id} ${page.route_path}`)
-      const items = (page.items || []).filter((faq) => {
+      const items = (page.faqs || []).filter((faq) => {
         if (!query) return true
         const faqText = normalizeText(`${faq.question} ${plainText(faq.answer)}`)
         return pageText.includes(query) || faqText.includes(query)
@@ -157,46 +157,14 @@ const filteredPages = computed(() => {
 })
 
 const isSelected = (faq: FAQItem): boolean => {
-  return props.selectedFaqId && String(props.selectedFaqId) === String(faq?.id)
-}
-
-const loadFAQs = async () => {
-  if (!normalizedLocale.value) {
-    pages.value = []
-    loadedLocale.value = ''
-    return
-  }
-
-  loading.value = true
-  try {
-    pages.value = await customerServiceApi.listAutoReplyFAQGroups({
-      locale: normalizedLocale.value,
-    })
-    loadedLocale.value = normalizedLocale.value
-  } catch (error) {
-    console.error('Failed to load FAQs for auto reply picker:', error)
-    pages.value = []
-  } finally {
-    loading.value = false
-  }
+  return props.selectedFaqIds.includes(String(faq.id))
 }
 
 const selectFAQ = (page: FAQPage, faq: FAQItem): void => {
   emit('select', { page, faq })
-  emit('update:open', false)
+  if (!props.multiple) emit('update:open', false)
 }
 
-watch(
-  () => props.open,
-  (isOpen) => {
-    if (isOpen && loadedLocale.value !== normalizedLocale.value) {
-      loadFAQs()
-    }
-  }
-)
-
-watch(normalizedLocale, () => {
-  if (props.open) loadFAQs()
-})
+watch(normalizedLocale, () => { searchQuery.value = '' })
 </script>
 

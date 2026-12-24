@@ -28,6 +28,7 @@ const (
 )
 
 type ServiceCenterHandler struct {
+	translationCredentials         *service.VolcengineTranslationCredentialService
 	connectorService               *service.OpsConnectorService
 	domainService                  *service.OpsDomainBindingService
 	connectorHandler               *OpsConnectorHandler

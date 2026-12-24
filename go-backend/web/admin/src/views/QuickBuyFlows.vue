@@ -6,7 +6,7 @@
           <RefreshCw class="size-4" />
           刷新
         </Button>
-        <Button variant="outline" :disabled="validating || (!selectedFlow?.version?.id && (!canEdit || !canSave))" @click="validateCurrentVersion({ saveFirst: canEdit })">
+        <Button variant="outline" :disabled="saving || publishing || validating || (!selectedFlow?.version?.id && (!canEdit || !canSave))" @click="validateCurrentVersion({ saveFirst: canEdit })">
           <ShieldCheck class="size-4" />
           校验
         </Button>
@@ -135,7 +135,13 @@
                 <h3 class="text-sm font-black uppercase tracking-tight">QUICK 统一弹层说明</h3>
                 <p class="text-[14px] font-bold text-muted-foreground">前台左右两列的问号都打开这同一份说明，未填写的语言回退基础文案。</p>
               </div>
-              <Badge variant="outline">{{ filledFlowHelpTranslationCount }}/{{ languageOptions.length }} languages</Badge>
+              <div class="flex flex-wrap items-center gap-2">
+                <Badge variant="outline">{{ filledFlowHelpTranslationCount }}/{{ languageOptions.length }} languages</Badge>
+                <Button size="sm" variant="outline" :disabled="formDisabled || validating || !helpTextTranslationSource.text" @click="helpTextPreviewSource = { ...helpTextTranslationSource }">
+                  <Languages class="size-4" />
+                  翻译{{ helpTextTranslationSource.label }}
+                </Button>
+              </div>
             </div>
 
             <label class="block space-y-1.5">
@@ -245,6 +251,14 @@
           </section>
         </div>
     </AdminTablePanel>
+    <QuickBuyHelpTextTranslationPreviewDialog
+      v-if="helpTextPreviewSource"
+      :source-text="helpTextPreviewSource.text"
+      :source-label="helpTextPreviewSource.label"
+      :target-languages="helpTextTargetLanguages"
+      @close="helpTextPreviewSource = null"
+      @confirm="applyReviewedQuickBuyHelpTextTranslationsToDraft"
+    />
   </div>
 </template>
 
@@ -253,6 +267,7 @@ import { computed, onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import {
   CircleAlert,
+  Languages,
   Layers3,
   ListChecks,
   Lock,
@@ -267,6 +282,7 @@ import {
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatsGrid from '@/components/admin/AdminStatsGrid.vue'
 import AdminTablePanel from '@/components/admin/AdminTablePanel.vue'
+import QuickBuyHelpTextTranslationPreviewDialog from '@/components/admin/quick-buy/QuickBuyHelpTextTranslationPreviewDialog.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -277,6 +293,7 @@ import quickBuyApi, {
   type QuickBuyFlowPayload,
   type QuickBuyFlowSummary,
   type QuickBuyFlowTranslation,
+  type QuickBuyHelpTextTranslationPreviewRow,
   type QuickBuyPreviewProduct,
   type QuickBuyPreviewResult,
   type QuickBuyProductCategoryRef,
@@ -320,6 +337,23 @@ const stepForms = ref<StepForm[]>([])
 const productCategories = ref<ProductCategoryRecord[]>([])
 const flowHelpText = ref('')
 const flowHelpTranslations = ref<FlowTranslationForm[]>([])
+const helpTextTranslationSource = computed(() => {
+  const chineseText = flowHelpTranslations.value.find(row => row.locale === 'zh_cn')?.help_text.trim()
+  return chineseText ? { text: chineseText, label: '简体中文说明' } : { text: flowHelpText.value.trim(), label: '基础说明' }
+})
+const helpTextTargetLanguages = computed(() => languageOptions.value.filter(option => option.value !== 'zh_cn'))
+const helpTextPreviewSource = ref<{ text: string; label: string } | null>(null)
+
+function applyReviewedQuickBuyHelpTextTranslationsToDraft(rows: QuickBuyHelpTextTranslationPreviewRow[]) {
+  const translations = new Map(rows.map(row => [row.locale, row.help_text.trim()]))
+  for (const draft of flowHelpTranslations.value) {
+    const text = translations.get(draft.locale)
+    if (text !== undefined) draft.help_text = text
+  }
+  helpTextPreviewSource.value = null
+  toast.success('译文已回填到草稿')
+}
+
 const previewing = ref(false)
 const previewStepKey = ref('')
 const previewKeyword = ref('')
@@ -343,7 +377,7 @@ const statusBadgeVariant = computed(() => {
 })
 const canSave = computed(() => true)
 const canEdit = computed(() => authStore.hasPermission('product:edit'))
-const formDisabled = computed(() => !canEdit.value || loadingFlow.value || saving.value || publishing.value)
+const formDisabled = computed(() => !canEdit.value || loading.value || loadingFlow.value || saving.value || publishing.value)
 const validationIssues = computed(() => validationResult.value?.issues || [])
 const previewableSteps = computed(() => stepForms.value.filter((step) => normalizeKey(String(step.step_key || ''))))
 const previewProducts = computed(() => previewResult.value?.products || [])
@@ -626,7 +660,9 @@ const publishDraft = async () => {
 const validateCurrentVersion = async (options: { flow?: QuickBuyFlow, saveFirst?: boolean, silent?: boolean } = {}) => {
   let flow = options.flow || selectedFlow.value
   if (options.saveFirst && canEdit.value) {
-    flow = await saveDraft() || flow
+    validationResult.value = null
+    flow = await saveDraft()
+    if (!flow) return null
   }
   const versionID = flow?.version?.id
   if (!versionID) {

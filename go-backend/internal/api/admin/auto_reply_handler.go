@@ -34,11 +34,11 @@ type autoReplyRuleRequest struct {
 	Locale          string `json:"locale"`
 	MessageType     string `json:"message_type"`
 	Metadata        string `json:"metadata"`
-	Attachments     string `json:"attachments"`
 	IsActive        *bool  `json:"is_active"`
 	Priority        int    `json:"priority"`
 	MatchType       string `json:"match_type"`
 	CooldownSeconds int    `json:"cooldown_seconds"`
+	SelectedFAQIDs  []uint `json:"selected_faq_ids"`
 }
 
 func (h *AutoReplyHandler) ListRules(c *gin.Context) {
@@ -67,6 +67,10 @@ func (h *AutoReplyHandler) CreateRule(c *gin.Context) {
 	var req autoReplyRuleRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		apierror.RespondBadRequest(c, err.Error())
+		return
+	}
+	if strings.EqualFold(strings.TrimSpace(req.Type), "welcome") {
+		respondAutoReplyRuleError(c, service.ErrAutoReplyRuleManaged)
 		return
 	}
 
@@ -168,11 +172,11 @@ func (r autoReplyRuleRequest) toInput(existing *ticket.AutoReplyRule) service.Au
 		Locale:          r.Locale,
 		MessageType:     r.MessageType,
 		Metadata:        r.Metadata,
-		Attachments:     r.Attachments,
 		IsActive:        isActive,
 		Priority:        r.Priority,
 		MatchType:       r.MatchType,
 		CooldownSeconds: r.CooldownSeconds,
+		SelectedFAQIDs:  r.SelectedFAQIDs,
 	}
 }
 
@@ -187,6 +191,10 @@ func parseAutoReplyRuleID(c *gin.Context) (uint, bool) {
 
 func respondAutoReplyRuleError(c *gin.Context, err error) {
 	switch {
+	case errors.Is(err, service.ErrAutoReplyRuleManaged):
+		apierror.RespondConflict(c, "The localized welcome rules are fixed and cannot be created or deleted.")
+	case errors.Is(err, service.ErrAutoReplyRuleIdentityFixed):
+		apierror.RespondConflict(c, "An automatic-reply rule keeps its original type and language.")
 	case errors.Is(err, service.ErrInvalidAutoReplyRule):
 		apierror.RespondBadRequest(c, err.Error())
 	case errors.Is(err, service.ErrAutoReplyRuleNotFound), service.IsRecordNotFound(err):

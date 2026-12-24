@@ -6,18 +6,26 @@
     "title": "Ruote che abbiamo assemblato",
     "description": "Una selezione di ruote assemblate dal nostro team."
   },
-  "wheelsetCoverage": {
+  "wheelsetBenefits": {
     "warranty": {
-      "title": "Garanzia di 3 anni",
-      "description": "Le ruote e i cerchi idonei sono coperti per tre anni dalla data di acquisto."
+      "title": "Garanzia di 5 anni",
+      "description": "Le ruote e i cerchi WIEL idonei sono coperti per cinque anni dalla data di acquisto."
     },
     "crashReplacement": {
       "title": "Sconto sulla sostituzione dopo una caduta",
       "description": "Gli acquirenti originali idonei hanno il 10% di sconto sulla sostituzione dopo una caduta entro tre anni dall’acquisto."
     },
-    "claimResponse": {
-      "title": "Riscontro entro 24 ore",
-      "description": "Dopo la richiesta per danni accidentali ti contatteremo entro 24 ore per verificare i dettagli."
+    "customerSupportAvailability": {
+      "title": "Assistenza 24/7",
+      "description": "Puoi contattarci a qualsiasi ora, tutti i giorni della settimana."
+    },
+    "strictQualityControl": {
+      "title": "Controllo qualità rigoroso",
+      "description": "Prima della spedizione, ogni coppia di ruote viene controllata per tensione dei raggi, centratura e planarità."
+    },
+    "professionalWheelBuilding": {
+      "title": "Assemblaggio professionale delle ruote",
+      "description": "I nostri assemblatori seguono una procedura definita per raggiatura, centratura e scarico delle tensioni."
     }
   },
   "meta": {
@@ -229,6 +237,7 @@
     "secondary": "Galleria",
     "readyToRide": "Pronti a pedalare"
   },
+
   "wheelsetStandards": {
     "eyebrow": "Standard delle sale montate",
     "description": "Scopri cosa viene controllato prima della spedizione",

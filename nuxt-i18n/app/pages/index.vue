@@ -2,7 +2,7 @@
   <div class="storefront-home min-h-[100dvh] tz-text-primary">
     <div class="site-header-layout-spacer" aria-hidden="true"></div>
     <HomeHero />
-    <HomeWheelsetWarrantyAndCrashReplacementCards />
+    <HomeWheelsetBenefitsCards />
 
     <div class="lg:mt-4">
       <HomeDeferredSection
@@ -105,13 +105,15 @@
 
 <script setup lang="ts">
 import { onMounted, type Component } from 'vue'
+import { useHead } from '#imports'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import HomeDeferredSection from '~/components/home/HomeDeferredSection.vue'
 import HomeWheelsetStandardsAndBrandPhotosSkeleton from '~/components/home/HomeWheelsetStandardsAndBrandPhotosSkeleton.vue'
 import VisualShowcaseCollectionSkeleton from '~/components/visual-showcase/VisualShowcaseCollectionSkeleton.vue'
 import HomeHero from '~/components/home/HomeHero.vue'
-import HomeWheelsetWarrantyAndCrashReplacementCards from '~/components/home/HomeWheelsetWarrantyAndCrashReplacementCards.vue'
+import HomeWheelsetBenefitsCards from '~/components/home/HomeWheelsetBenefitsCards.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
+import { useHomePageSeoSettings } from '~/composables/useHomePageSeoSettings'
 import { STOREFRONT_NEAR_FOLD_HYDRATION_OPTIONS } from '~/utils/storefrontLoadingPolicy'
 
 type DeferredHomeSectionLoader = () => Promise<{ default: Component }>
@@ -129,6 +131,28 @@ const loadHomeFaqPreview: DeferredHomeSectionLoader = () => import('~/components
 const loadHomeFinalCta: DeferredHomeSectionLoader = () => import('~/components/home/HomeFinalCta.vue')
 
 const homepageLegacySectionHashes = new Set(['#home-buying-path'])
+const { seoSettings } = useHomePageSeoSettings()
+
+useHead(() => ({
+  ...(seoSettings.value.metaTitle ? { title: seoSettings.value.metaTitle } : {}),
+  meta: [
+    ...(seoSettings.value.metaDescription
+      ? [{ name: 'description', content: seoSettings.value.metaDescription }]
+      : []),
+    ...(seoSettings.value.metaTitle
+      ? [
+          { property: 'og:title', content: seoSettings.value.metaTitle },
+          { name: 'twitter:title', content: seoSettings.value.metaTitle },
+        ]
+      : []),
+    ...(seoSettings.value.metaDescription
+      ? [
+          { property: 'og:description', content: seoSettings.value.metaDescription },
+          { name: 'twitter:description', content: seoSettings.value.metaDescription },
+        ]
+      : []),
+  ],
+}))
 
 onMounted(() => {
   if (!homepageLegacySectionHashes.has(window.location.hash)) return

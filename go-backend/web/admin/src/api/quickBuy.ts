@@ -1,5 +1,6 @@
 import axios from '@/utils/axios'
 import {
+  requireApiArray,
   requireApiArrayField,
   requireApiBooleanField,
   requireApiNumberField,
@@ -24,6 +25,11 @@ export interface QuickBuyFlowTranslation {
   id?: number | string | null
   locale: string
   help_text?: string | null
+}
+
+export interface QuickBuyHelpTextTranslationPreviewRow {
+  locale: string
+  help_text: string
 }
 
 export interface QuickBuyStep {
@@ -186,6 +192,24 @@ const readPreviewResult = (response: unknown, endpoint: string): any => {
 }
 
 export const quickBuyApi = {
+  async previewQuickBuyHelpTextTranslations(helpText: string, targetLocales: string[], signal: AbortSignal): Promise<QuickBuyHelpTextTranslationPreviewRow[]> {
+    const endpoint = '/api/admin/quick-buy/help-text/translation-preview'
+    const response = await axios.post(endpoint, { source_locale: 'zh_cn', help_text: helpText }, {
+      signal, timeout: 40000, suppressGlobalErrorToast: true,
+    })
+    const rows = requireApiArray<unknown>(unwrapApiPayload(response, endpoint), endpoint)
+    const remainingLocales = new Set(targetLocales)
+    const translations = new Map<string, string>()
+    for (const row of rows) {
+      const locale = requireApiStringField(row, 'locale', endpoint)
+      const text = requireApiStringField(row, 'help_text', endpoint).trim()
+      if (!remainingLocales.delete(locale) || !text) throw new Error('译文为空或语言不匹配')
+      translations.set(locale, text)
+    }
+    if (remainingLocales.size) throw new Error('译文缺少目标语言')
+    return targetLocales.map(locale => ({ locale, help_text: translations.get(locale)! }))
+  },
+
   async listFlows(): Promise<QuickBuyFlowSummary[]> {
     const endpoint = '/api/admin/quick-buy/flows'
     const payload = readDataEnvelope(await axios.get(endpoint), endpoint)

@@ -32,7 +32,7 @@ func createStructuredAdminCustomerServiceMediaHTTPTestEnvironment(t *testing.T) 
 	require.NoError(t, err)
 	sqlDB.SetMaxOpenConns(1)
 	t.Cleanup(func() { _ = sqlDB.Close() })
-	require.NoError(t, db.AutoMigrate(&user.User{}, &ticket.Ticket{}, &ticket.TicketMessage{}, &ticket.AutoReplyRule{}, &ticket.CustomerServiceInboxState{}, &media.MediaAsset{}, &media.MediaAssetDerivative{}, &outbox.Event{}))
+	require.NoError(t, db.AutoMigrate(&user.User{}, &ticket.Ticket{}, &ticket.TicketMessage{}, &ticket.AutoReplyRule{}, &ticket.AutoReplyFAQReference{}, &ticket.CustomerServiceInboxState{}, &media.MediaAsset{}, &media.MediaAssetDerivative{}, &outbox.Event{}))
 	provider, err := storage.NewStorageService(&storage.Config{Type: storage.StorageTypeLocal, LocalPath: t.TempDir(), BaseURL: "https://shop.example.test"})
 	require.NoError(t, err)
 	assets := service.NewMediaService(repository.NewMediaRepository(db), provider, nil, "https://shop.example.test", 20<<30)
@@ -43,8 +43,8 @@ func createStructuredAdminCustomerServiceMediaHTTPTestEnvironment(t *testing.T) 
 	require.NoError(t, db.Create(&agent).Error)
 	conversation := ticket.Ticket{UserID: agent.ID, AssignedTo: agent.ID, Subject: "Synthetic structured media", Category: "customer_service", Status: "in_progress"}
 	require.NoError(t, db.Create(&conversation).Error)
-	rule, err := tickets.CreateAutoReplyRule(service.AutoReplyRuleInput{Type: "welcome", ReplyMessage: "Previous reply", MessageType: "text", IsActive: true, Locale: "en"})
-	require.NoError(t, err)
+	rule := &ticket.AutoReplyRule{Type: "welcome", ReplyMessage: "Previous reply", MessageType: "text", IsActive: true, Locale: "en"}
+	require.NoError(t, db.Create(rule).Error)
 	handler := NewTicketHandler(tickets, nil, nil, nil, assets)
 	rules := NewAutoReplyHandler(tickets, nil)
 	router := gin.New()
@@ -64,7 +64,11 @@ func TestStructuredAdminCustomerServiceAndAutoReplyInvalidMediaReturnHTTP400AndR
 			body := map[string]any{"message": "Must rollback", "message_type": "product", "metadata": json.RawMessage(metadata)}
 			if mutation != "message" {
 				path = "/rules"
-				body = map[string]any{"type": "welcome", "reply_message": "Must rollback", "message_type": "product", "metadata": metadata, "is_active": true, "locale": "en"}
+				ruleType := "keyword"
+				if mutation == "update-rule" {
+					ruleType = "welcome"
+				}
+				body = map[string]any{"type": ruleType, "trigger_keyword": "card", "reply_message": "Must rollback", "message_type": "product", "metadata": metadata, "is_active": true, "locale": "en"}
 				if mutation == "update-rule" {
 					method, path = http.MethodPut, fmt.Sprintf("/rules/%d", previous.ID)
 				}
