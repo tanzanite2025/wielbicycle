@@ -1,11 +1,11 @@
 <template>
   <section class="bg-transparent py-6 tz-text-primary lg:py-8" aria-hidden="true">
-    <div class="page-content-shell px-0 md:px-6">
-      <div class="border-b border-[#059669]/20 pb-3">
+    <div class="page-content-shell home-section-shell">
+      <div class="border-b border-black/10 pb-3">
         <div class="flex items-end justify-between gap-4">
           <div class="space-y-2">
-            <div class="h-3 w-28 animate-pulse rounded bg-[#059669]/15"></div>
-            <div class="h-5 w-60 animate-pulse rounded tz-surface-subtle"></div>
+            <div class="h-6 w-28 animate-pulse rounded bg-black/10"></div>
+            <div class="h-5 w-48 max-w-full animate-pulse rounded bg-black/5"></div>
           </div>
           <div class="flex gap-2">
             <div class="h-8 w-8 animate-pulse rounded-full tz-surface-subtle"></div>
@@ -27,9 +27,12 @@
         <div v-for="index in 5" :key="index" class="h-12 w-12 animate-pulse rounded-full bg-white/[0.035]"></div>
       </div>
 
-      <div class="mt-8 border-b border-[#059669]/20 pb-3 lg:mt-12">
+      <div class="mt-8 border-b border-black/10 pb-3 lg:mt-12">
         <div class="flex items-end justify-between gap-4">
-          <div class="h-7 w-24 animate-pulse rounded-full bg-[#059669]/15"></div>
+          <div class="space-y-2">
+            <div class="h-6 w-24 animate-pulse rounded bg-black/10"></div>
+            <div class="h-5 w-48 max-w-full animate-pulse rounded bg-black/5"></div>
+          </div>
           <div class="flex gap-2">
             <div class="h-8 w-8 animate-pulse rounded-full tz-surface-subtle"></div>
             <div class="h-8 w-8 animate-pulse rounded-full tz-surface-subtle"></div>

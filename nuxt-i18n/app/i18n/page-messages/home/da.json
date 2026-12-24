@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Se hjul, fælge og dele efter kategori.",
     "heading": "Kategorier"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "VELKOMST!"
   },
   "trust": {
+    "description": "Se, hvordan vi tjekker hjulene og hjælper dig efter købet.",
     "title": "Shop med tillid"
   },
   "shopWithConfidence": {
     "eyebrow": "Betalingsbeskyttelse",
-    "subtitle": "Betal gennem udbydere, du genkender. Vælg direkte betaling eller virksomhedsfakturering med fakturasupport, når det er nødvendigt.",
+    "subtitle": "Find betalingsmåder, fakturaer og hjælp til din ordre.",
     "paymentMethodsLabel": "Understøttede betalingsmetoder",
     "paymentAssurances": {
       "0": "Betalingsoplysninger håndteres sikkert af betalingsudbyderen.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Hvorfor vælge os",
-    "subtitle": "Fabriksbyggede carbonfælge og håndbyggede hjulsæt med dokumenterede processer, ensartet kvalitet og OEM-klar support.",
+    "subtitle": "Læs om vores kulfiberproduktion, hjulbyg og specialopgaver.",
     "items": {
       "0": {
         "title": "OEM-klar fremstilling",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Gennemse vores produkter nu, eller udforsk galleriet for at se flere builds og detaljer.",
+    "subtitle": "Besøg butikken, eller se færdige hjul i galleriet.",
     "primary": "Butik",
     "secondary": "Galleri",
     "readyToRide": "Klar til turen"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Se hjulbyg og komponenter på nært hold.",
     "title": "Galleri",
     "ariaLabel": "Mærke fotokarrusel",
     "previous": "Vis tidligere mærkefoto",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Ingen relaterede produkter er konfigureret."
   },
   "mainProductCategories": {
+    "description": "Gå på opdagelse i vores udvalg fra butikken.",
     "eyebrow": "Butiksvalg",
     "heading": "Butiksvalg",
     "shopAll": "Shop alt",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Butiksvalg er ikke fastsat endnu",
     "emptyUnconfiguredDescription": "Du kan gennemse alle produkter indtil videre."
   },
+  "interactiveTools": {
+    "description": "Tjek mål, beregn egerlængder og se, hvilke dele der passer sammen."
+  },
   "purchasePath": {
+    "description": "Tjek, hvad der passer, og vælg, hvordan du vil bestille.",
     "title": "Sådan vælger du",
     "cards": {
       "fitGuide": {

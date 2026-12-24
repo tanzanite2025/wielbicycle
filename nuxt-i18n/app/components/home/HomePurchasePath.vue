@@ -1,22 +1,16 @@
 <template>
   <section id="home-buying-path" class="bg-transparent py-6 tz-text-primary lg:py-8">
-      <div class="page-content-shell px-0 md:px-6">
-        <div class="home-purchase-path__header">
-          <div class="home-purchase-path__heading">
-            <h2
-              class="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 text-[length:var(--home-section-heading-font-size)] font-medium uppercase tracking-[0.16em] text-[#059669]"
-            >
-              <Icon name="lucide:route" class="h-3.5 w-3.5" aria-hidden="true" />
-              {{ section.title }}
-            </h2>
-          </div>
-        </div>
+      <div class="page-content-shell home-section-shell">
+        <StorefrontSectionHeadingWithDescription
+          :title="section.title"
+          :description="t('home.purchasePath.description')"
+        />
 
-        <div class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <article
             v-for="card in section.cards"
             :key="card.id"
-            class="group flex min-h-[218px] flex-col justify-between rounded-2xl premium-card p-5 transition-transform duration-200 hover:-translate-y-1"
+            class="group flex min-h-[218px] flex-col justify-between rounded-2xl premium-card p-5 transition-transform duration-200 hover:-translate-y-1 lg:py-6"
           >
             <div>
               <div class="flex items-center gap-3">
@@ -28,7 +22,7 @@
                 </div>
                 <h3 class="min-w-0 text-lg font-semibold leading-tight tz-text-primary">{{ card.title }}</h3>
               </div>
-              <p class="mt-4 text-sm leading-relaxed tz-text-secondary">
+              <p class="mt-4 text-sm leading-relaxed tz-text-secondary lg:mt-5">
                 {{ card.description }}
               </p>
               <div
@@ -46,7 +40,7 @@
               </div>
             </div>
 
-            <div class="mt-6">
+            <div class="mt-6 lg:mt-7">
               <NuxtLink
                 v-if="card.kind === 'route'"
                 :to="localePath(card.route || '/')"
@@ -101,6 +95,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { computed, ref, watch, useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 import {
@@ -129,9 +124,4 @@ const handleCardAction = (card: HomePurchasePathCard) => {
   scroll-margin-top: calc(var(--tz-site-header-spacer-height) + 1rem);
 }
 
-.home-purchase-path__heading {
-  max-width: 48rem;
-  margin-inline: auto;
-  text-align: center;
-}
 </style>

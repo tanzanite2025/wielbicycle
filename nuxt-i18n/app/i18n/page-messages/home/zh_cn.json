@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "按类别浏览轮组、轮圈和配件。",
     "heading": "分类"
   },
   "wheelsetBuildShowcase": {
@@ -58,9 +59,11 @@
     }
   },
   "trust": {
+    "description": "了解轮组质检、质保和售后服务。",
     "title": "放心购物"
   },
   "mainProductCategories": {
+    "description": "浏览本店推荐的产品与系列。",
     "eyebrow": "本店精选",
     "heading": "精选",
     "shopAll": "查看所有商品",
@@ -78,7 +81,7 @@
   },
   "shopWithConfidence": {
     "eyebrow": "付款保障",
-    "subtitle": "使用你熟悉的支付服务商完成付款。支持直接付款、企业对公付款和发票支持，需要时也有清晰的服务入口。",
+    "subtitle": "查看付款方式、发票和订单支持。",
     "paymentMethodsLabel": "支持的支付方式",
     "paymentAssurances": {
       "0": "支付信息由支付服务商安全处理。",
@@ -109,7 +112,7 @@
   },
   "whyChooseUs": {
     "title": "为什么选择我们",
-    "subtitle": "工厂直造碳纤维轮圈与手工编制轮组，流程透明、品质稳定，并提供面向 OEM 的支持。",
+    "subtitle": "了解我们的碳纤维制造、编轮工艺和定制服务。",
     "items": {
       "0": {
         "title": "OEM 级制造",
@@ -268,6 +271,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "从实拍图中看轮组和零件细节。",
     "title": "图库",
     "viewMore": "查看更多",
     "ariaLabel": "品牌图片轮播",
@@ -319,12 +323,16 @@
     }
   },
   "finalCta": {
-    "subtitle": "立即浏览我们的产品，或浏览图库以查看更多构建和细节。",
+    "subtitle": "逛逛商店，或去图库看装车实拍。",
     "primary": "店铺",
     "secondary": "画廊",
     "readyToRide": "准备就绪"
   },
+  "interactiveTools": {
+    "description": "查零件规格，算辐条长度，核对兼容性。"
+  },
   "purchasePath": {
+    "description": "确认适配规格，选择购买方式。",
     "title": "购买指南",
     "cards": {
       "fitGuide": {

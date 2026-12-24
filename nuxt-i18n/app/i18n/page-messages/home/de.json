@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Laufräder, Felgen und Teile nach Kategorie durchsuchen.",
     "heading": "Kategorien"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "WILLKOMMEN!"
   },
   "trust": {
+    "description": "So prüfen wir unsere Laufräder und helfen nach dem Kauf.",
     "title": "Kaufen Sie mit Vertrauen ein"
   },
   "shopWithConfidence": {
     "eyebrow": "Zahlungsschutz",
-    "subtitle": "Bezahlen Sie über Anbieter, die Sie kennen. Wählen Sie bei Bedarf Direktzahlung oder Geschäftsabrechnung mit Rechnungsunterstützung.",
+    "subtitle": "Hier findest du Zahlungsarten, Rechnungen und Hilfe zur Bestellung.",
     "paymentMethodsLabel": "Unterstützte Zahlungsmethoden",
     "paymentAssurances": {
       "0": "Die Zahlungsdaten werden vom Zahlungsanbieter sicher verarbeitet.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Warum sollten Sie sich für uns entscheiden?",
-    "subtitle": "Werksgefertigte Carbonfelgen und handgefertigte Radsätze mit dokumentierten Prozessen, gleichbleibender Qualität und OEM-fähigem Support.",
+    "subtitle": "Einblick in Carbonfertigung, Laufradbau und Sonderanfertigungen.",
     "items": {
       "0": {
         "title": "OEM-fähige Fertigung",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Stöbern Sie jetzt in unseren Produkten oder erkunden Sie die Galerie, um weitere Builds und Details zu sehen.",
+    "subtitle": "Komponenten kaufen oder fertige Laufräder in der Galerie ansehen.",
     "primary": "Geschäft",
     "secondary": "Galerie",
     "readyToRide": "Bereit für die nächste Fahrt"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Laufräder und Komponenten im Detail ansehen.",
     "title": "Galerie",
     "ariaLabel": "Markenfotokarussell",
     "previous": "Vorheriges Markenfoto anzeigen",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Keine verwandten Produkte konfiguriert."
   },
   "mainProductCategories": {
+    "description": "Entdecke unsere Auswahl aus dem Shop.",
     "eyebrow": "Shop-Auswahl",
     "heading": "Shop-Auswahl",
     "shopAll": "Alle Produkte ansehen",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Es gibt noch keine Shop-Auswahl",
     "emptyUnconfiguredDescription": "Sie können vorerst alle Produkte ansehen."
   },
+  "interactiveTools": {
+    "description": "Teiledaten prüfen, Speichenlängen berechnen und die Kompatibilität klären."
+  },
   "purchasePath": {
+    "description": "Passende Teile finden und den Bestellweg wählen.",
     "title": "Kaufberatung",
     "cards": {
       "fitGuide": {

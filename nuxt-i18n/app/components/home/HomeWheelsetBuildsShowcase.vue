@@ -2,6 +2,7 @@
   <HomeWheelsetBuildsImageCollection
     :collection-key="HOME_WHEELSET_BUILDS_SHOWCASE_KEY"
     :title="t('home.wheelsetBuildShowcase.title')"
+    :description="t('home.wheelsetBuildShowcase.description')"
     :maximum-visible-items="HOME_WHEELSET_BUILDS_SHOWCASE_MAXIMUM_ITEM_COUNT"
   />
 </template>

@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Jelajahi roda, pelek, dan komponen menurut kategori.",
     "heading": "Kategori"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "SELAMAT DATANG!"
   },
   "trust": {
+    "description": "Kenali pemeriksaan roda dan layanan purnajual kami.",
     "title": "Berbelanja dengan Percaya Diri"
   },
   "shopWithConfidence": {
     "eyebrow": "Perlindungan pembayaran",
-    "subtitle": "Bayar melalui penyedia yang Anda kenal. Pilih pembayaran langsung atau penagihan bisnis dengan dukungan faktur bila diperlukan.",
+    "subtitle": "Temukan metode pembayaran, faktur, dan bantuan pesanan.",
     "paymentMethodsLabel": "Metode pembayaran yang didukung",
     "paymentAssurances": {
       "0": "Detail pembayaran ditangani dengan aman oleh penyedia pembayaran.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Mengapa Memilih Kami",
-    "subtitle": "Pelek karbon buatan pabrik dan rangkaian roda buatan tangan dengan proses terdokumentasi, kualitas konsisten, dan dukungan siap pakai OEM.",
+    "subtitle": "Kenali produksi karbon, perakitan roda, dan layanan kustom kami.",
     "items": {
       "0": {
         "title": "Manufaktur Siap OEM",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Jelajahi produk kami sekarang, atau jelajahi galeri untuk melihat lebih banyak bentuk dan detail.",
+    "subtitle": "Kunjungi toko atau lihat hasil rakitan di galeri.",
     "primary": "Toko",
     "secondary": "Galeri",
     "readyToRide": "Siap untuk bersepeda"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Lihat detail rakitan roda dan komponennya dari dekat.",
     "title": "Galeri",
     "ariaLabel": "Korsel foto merek",
     "previous": "Tampilkan foto merek sebelumnya",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Tidak ada produk terkait yang dikonfigurasi."
   },
   "mainProductCategories": {
+    "description": "Lihat produk pilihan kami dari toko.",
     "eyebrow": "Pilihan toko",
     "heading": "Pilihan toko",
     "shopAll": "Belanja semuanya",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Pilihan toko belum ditetapkan",
     "emptyUnconfiguredDescription": "Anda dapat menelusuri semua produk untuk saat ini."
   },
+  "interactiveTools": {
+    "description": "Periksa ukuran komponen, hitung panjang jari-jari, dan cek kecocokan."
+  },
   "purchasePath": {
+    "description": "Periksa kecocokan dan pilih cara memesan.",
     "title": "Panduan pembelian",
     "cards": {
       "fitGuide": {

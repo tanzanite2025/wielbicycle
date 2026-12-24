@@ -1,7 +1,18 @@
 <template>
   <section :id="sectionAnchorId" class="bg-transparent py-6 tz-text-primary lg:py-8">
-    <div class="page-content-shell px-0 md:px-6">
-      <div v-if="showHeading || showShopAllLink" class="home-main-product-categories__header">
+    <div class="page-content-shell home-section-shell px-0 md:px-6">
+      <StorefrontSectionHeadingWithDescription
+        v-if="showHeading && sectionDescription"
+        :heading-id="featuredCardsHeadingId"
+        :title="mainProductsCopy.heading"
+        :description="sectionDescription"
+      >
+        <NuxtLink v-if="showShopAllLink" :to="localePath('/shop')" class="home-main-product-categories__browse-link">
+          {{ mainProductsCopy.shopAll }}
+          <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+        </NuxtLink>
+      </StorefrontSectionHeadingWithDescription>
+      <div v-else-if="showHeading || showShopAllLink" class="home-main-product-categories__header">
         <div v-if="showHeading" class="home-main-product-categories__heading">
           <h2 :id="featuredCardsHeadingId" class="home-section-heading">
             <Icon name="lucide:star" class="h-3.5 w-3.5" aria-hidden="true" />
@@ -170,6 +181,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { computed, ref, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
@@ -180,6 +192,7 @@ import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHori
 
 const props = withDefaults(defineProps<{
   sectionAnchorId?: string
+  sectionDescription?: string
   paginateCards?: boolean
   desktopFeaturedCardsPerPage?: number
   showHeading?: boolean
@@ -281,6 +294,20 @@ const retryHomeMainProductCategories = () => {
 </script>
 
 <style scoped>
+.home-main-product-categories__browse-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  color: var(--tz-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.home-main-product-categories__browse-link:hover {
+  text-decoration: underline;
+}
+
 #home-main-product-categories {
   scroll-margin-top: calc(var(--tz-site-header-spacer-height) + 1rem);
 }

@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Explora ruedas, llantas y componentes por categoría.",
     "heading": "Categorías"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "¡BIENVENIDO!"
   },
   "trust": {
+    "description": "Consulta nuestros controles de calidad y la asistencia posventa.",
     "title": "Compre con confianza"
   },
   "shopWithConfidence": {
     "eyebrow": "Protección de pagos",
-    "subtitle": "Pague a través de proveedores que reconozca. Elija pago directo o facturación comercial con soporte de facturación cuando sea necesario.",
+    "subtitle": "Consulta formas de pago, facturas y ayuda con tu pedido.",
     "paymentMethodsLabel": "Métodos de pago admitidos",
     "paymentAssurances": {
       "0": "Los detalles de pago son manejados de forma segura por el proveedor de pagos.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "¿Por qué elegirnos?",
-    "subtitle": "Llantas de carbono fabricadas en fábrica y juegos de ruedas hechos a mano con procesos documentados, calidad constante y soporte preparado para OEM.",
+    "subtitle": "Conoce cómo fabricamos en carbono y montamos ruedas a medida.",
     "items": {
       "0": {
         "title": "Fabricación lista para OEM",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Explore nuestros productos ahora o explore la galería para ver más versiones y detalles.",
+    "subtitle": "Visita la tienda o descubre los montajes en la galería.",
     "primary": "Comercio",
     "secondary": "Galería",
     "readyToRide": "Listos para rodar"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Mira de cerca las ruedas montadas y sus componentes.",
     "title": "Galería",
     "ariaLabel": "Carrusel de fotos de marca",
     "previous": "Mostrar foto de marca anterior",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "No hay productos relacionados configurados."
   },
   "mainProductCategories": {
+    "description": "Descubre nuestra selección de la tienda.",
     "eyebrow": "Selecciones de tiendas",
     "heading": "Selecciones de tiendas",
     "shopAll": "Comprar todo",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Las selecciones de tiendas aún no están establecidas",
     "emptyUnconfiguredDescription": "Puedes explorar todos los productos por ahora."
   },
+  "interactiveTools": {
+    "description": "Consulta medidas, calcula la longitud de los radios y comprueba la compatibilidad."
+  },
   "purchasePath": {
+    "description": "Comprueba qué piezas encajan y elige cómo hacer tu pedido.",
     "title": "Guía de compra",
     "cards": {
       "fitGuide": {

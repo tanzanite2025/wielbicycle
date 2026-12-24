@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Selaa kiekkoja, vanteita ja osia tuoteryhmittäin.",
     "heading": "Kategoriat"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "TERVETULOA!"
   },
   "trust": {
+    "description": "Lue, miten tarkastamme kiekot ja autamme oston jälkeen.",
     "title": "Osta luottavaisin mielin"
   },
   "shopWithConfidence": {
     "eyebrow": "Maksusuojaus",
-    "subtitle": "Maksa tunnistamiesi palveluntarjoajien kautta. Valitse tarvittaessa suoramaksu tai yrityslaskutus laskutuella.",
+    "subtitle": "Tutustu maksutapoihin, laskuihin ja tilaustukeen.",
     "paymentMethodsLabel": "Tuetut maksutavat",
     "paymentAssurances": {
       "0": "Maksupalveluntarjoaja käsittelee maksutiedot turvallisesti.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Miksi valita meidät",
-    "subtitle": "Tehdasvalmisteiset hiilivanteet ja käsin rakennetut pyöräsarjat, joissa on dokumentoidut prosessit, tasainen laatu ja OEM-valmis tuki.",
+    "subtitle": "Tutustu hiilikuituosien valmistukseen, kiekkojen rakentamiseen ja tilaustöihin.",
     "items": {
       "0": {
         "title": "OEM-valmis valmistus",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Selaa tuotteitamme nyt tai tutustu galleriaan nähdäksesi lisää rakennelmia ja yksityiskohtia.",
+    "subtitle": "Siirry kauppaan tai katso valmiita kiekkoja galleriassa.",
     "primary": "Kauppa",
     "secondary": "Galleria",
     "readyToRide": "Valmiina ajamaan"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Katso koottujen kiekkojen ja osien yksityiskohtia.",
     "title": "Galleria",
     "ariaLabel": "Merkkivalokuvakaruselli",
     "previous": "Näytä edellinen brändikuva",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Asiaan liittyviä tuotteita ei ole määritetty."
   },
   "mainProductCategories": {
+    "description": "Tutustu kaupan poimintoihin.",
     "eyebrow": "Kaupan valinnat",
     "heading": "Kaupan valinnat",
     "shopAll": "Osta kaikki",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Myymälävalintoja ei ole vielä asetettu",
     "emptyUnconfiguredDescription": "Voit selata kaikkia tuotteita toistaiseksi."
   },
+  "interactiveTools": {
+    "description": "Tarkista osien mitat, laske pinnojen pituudet ja varmista yhteensopivuus."
+  },
   "purchasePath": {
+    "description": "Tarkista sopivuus ja valitse tilaustapa.",
     "title": "Osto-opas",
     "cards": {
       "fitGuide": {

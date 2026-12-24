@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Explore rodas, aros e componentes por categoria.",
     "heading": "Categorias"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "BOAS-VINDAS!"
   },
   "trust": {
+    "description": "Veja como verificamos as rodas e prestamos apoio após a compra.",
     "title": "Compre com confiança"
   },
   "shopWithConfidence": {
     "eyebrow": "Proteção de pagamento",
-    "subtitle": "Pague através de fornecedores que reconhece. Escolha o pagamento direto ou faturação comercial com suporte de fatura quando necessário.",
+    "subtitle": "Consulte formas de pagamento, faturas e apoio aos pedidos.",
     "paymentMethodsLabel": "Métodos de pagamento suportados",
     "paymentAssurances": {
       "0": "Os dados do pagamento são tratados de forma segura pelo fornecedor de pagamento.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Porquê nos escolher",
-    "subtitle": "Jantes de carbono fabricadas de fábrica e rodados feitos à mão com processos documentados, qualidade consistente e suporte pronto para OEM.",
+    "subtitle": "Conheça o nosso fabrico em carbono, a montagem de rodas e os projetos à medida.",
     "items": {
       "0": {
         "title": "Fabrico pronto para OEM",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Navegue pelos nossos produtos agora ou explore a galeria para ver mais construções e detalhes.",
+    "subtitle": "Visite a loja ou veja as rodas montadas na galeria.",
     "primary": "Loja",
     "secondary": "Galeria",
     "readyToRide": "Pronto para pedalar"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Veja de perto as rodas montadas e os seus componentes.",
     "title": "Galeria",
     "ariaLabel": "Carrossel de fotos da marca",
     "previous": "Mostrar foto anterior da marca",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Nenhum produto relacionado configurado."
   },
   "mainProductCategories": {
+    "description": "Conheça a nossa seleção da loja.",
     "eyebrow": "Escolhas da loja",
     "heading": "Escolhas da loja",
     "shopAll": "Compre tudo",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "As escolhas da loja ainda não estão definidas",
     "emptyUnconfiguredDescription": "Pode navegar por todos os produtos por enquanto."
   },
+  "interactiveTools": {
+    "description": "Consulte medidas, calcule o comprimento dos raios e confirme a compatibilidade."
+  },
   "purchasePath": {
+    "description": "Verifique a compatibilidade e escolha como fazer o pedido.",
     "title": "Guia de compra",
     "cards": {
       "fitGuide": {

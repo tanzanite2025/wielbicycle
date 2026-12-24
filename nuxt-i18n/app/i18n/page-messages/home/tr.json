@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Tekerlekleri, jantları ve parçaları kategoriye göre inceleyin.",
     "heading": "Kategoriler"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "HOŞ GELDİN!"
   },
   "trust": {
+    "description": "Tekerlek kontrollerimiz ve satış sonrası desteğimiz hakkında bilgi alın.",
     "title": "Güvenle Alışveriş Yapın"
   },
   "shopWithConfidence": {
     "eyebrow": "Ödeme koruması",
-    "subtitle": "Tanıdığınız sağlayıcılar aracılığıyla ödeme yapın. Gerektiğinde doğrudan ödemeyi veya fatura desteğiyle işletme faturalandırmasını seçin.",
+    "subtitle": "Ödeme yöntemleri, faturalar ve sipariş desteğine ulaşın.",
     "paymentMethodsLabel": "Desteklenen ödeme yöntemleri",
     "paymentAssurances": {
       "0": "Ödeme ayrıntıları ödeme sağlayıcısı tarafından güvenli bir şekilde işlenir.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Neden Bizi Seçmelisiniz?",
-    "subtitle": "Fabrikada üretilmiş karbon jantlar ve belgelenmiş süreçlere, tutarlı kaliteye ve OEM'e hazır desteğe sahip el yapımı tekerlek setleri.",
+    "subtitle": "Karbon üretimimizi, tekerlek örme işçiliğimizi ve özel üretimlerimizi keşfedin.",
     "items": {
       "0": {
         "title": "OEM'e Hazır Üretim",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Şimdi ürünlerimize göz atın veya daha fazla yapı ve ayrıntı görmek için galeriyi keşfedin.",
+    "subtitle": "Mağazayı ziyaret edin veya tamamlanan tekerlekleri galeride görün.",
     "primary": "Mağaza",
     "secondary": "Galeri",
     "readyToRide": "Sürüşe hazır"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Örülmüş tekerlekleri ve parçaları yakından inceleyin.",
     "title": "Galeri",
     "ariaLabel": "Marka fotoğrafı atlıkarıncası",
     "previous": "Önceki marka fotoğrafını göster",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "İlgili ürün yapılandırılmadı."
   },
   "mainProductCategories": {
+    "description": "Mağazadan seçtiğimiz ürünleri keşfedin.",
     "eyebrow": "Mağaza seçtikleri",
     "heading": "Mağaza seçtikleri",
     "shopAll": "Tümünü satın al",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Mağaza seçimleri henüz belirlenmedi",
     "emptyUnconfiguredDescription": "Şimdilik tüm ürünlere göz atabilirsiniz."
   },
+  "interactiveTools": {
+    "description": "Parça ölçülerini kontrol edin, tel uzunluğunu hesaplayın ve uyumu doğrulayın."
+  },
   "purchasePath": {
+    "description": "Uyumluluğu kontrol edin ve sipariş yönteminizi seçin.",
     "title": "Satın alma rehberi",
     "cards": {
       "fitGuide": {

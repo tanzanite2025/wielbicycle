@@ -1,13 +1,10 @@
 <template>
   <section id="home-shop-with-confidence" class="home-shop-with-confidence bg-transparent py-6 tz-text-primary lg:py-8">
-    <div class="page-content-shell px-0 md:px-4">
-      <header class="home-shop-with-confidence__header">
-        <h2 class="home-shop-with-confidence__eyebrow">
-          <Icon name="lucide:shield-check" aria-hidden="true" />
-          {{ t('home.shopWithConfidence.eyebrow') }}
-        </h2>
-        <p class="home-section-description">{{ t('home.shopWithConfidence.subtitle') }}</p>
-      </header>
+    <div class="page-content-shell home-section-shell">
+      <StorefrontSectionHeadingWithDescription
+        :title="t('home.shopWithConfidence.eyebrow')"
+        :description="t('home.shopWithConfidence.subtitle')"
+      />
 
       <div class="home-shop-with-confidence__grid">
         <article
@@ -58,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { useI18n, useLocalePath } from '#imports'
 
 type ShopWithConfidenceCard = {
@@ -118,38 +116,6 @@ const paymentAssuranceKeys = [
 <style scoped>
 #home-shop-with-confidence {
   scroll-margin-top: calc(var(--tz-site-header-spacer-height) + 1rem);
-}
-
-.home-shop-with-confidence__header {
-  max-width: 44rem;
-  margin: 0 auto 1.25rem;
-  text-align: center;
-}
-
-.home-shop-with-confidence__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid rgba(5, 150, 105, 0.3);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
-  background: rgba(5, 150, 105, 0.1);
-  color: var(--tz-site-accent);
-  font-size: var(--home-section-heading-font-size);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.home-shop-with-confidence__eyebrow :deep(svg) {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-.home-shop-with-confidence__header p {
-  margin: 0.625rem 0 0;
-  color: var(--tz-text-secondary);
 }
 
 .home-shop-with-confidence__grid {
@@ -246,13 +212,14 @@ const paymentAssuranceKeys = [
   .home-shop-with-confidence__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  .home-shop-with-confidence__card {
+    padding-block: 1.5rem;
+    row-gap: 1.125rem;
+  }
 }
 
 @media (max-width: 640px) {
-  .home-shop-with-confidence__header {
-    margin-bottom: 1rem;
-  }
-
   .home-shop-with-confidence__grid {
     grid-template-columns: minmax(0, 1fr);
   }

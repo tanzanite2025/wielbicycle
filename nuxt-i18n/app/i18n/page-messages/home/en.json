@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Browse wheels, rims and parts by category.",
     "heading": "Categories"
   },
   "wheelsetBuildShowcase": {
@@ -57,7 +58,11 @@
       "shopBestSellers": "View best sellers"
     }
   },
+  "interactiveTools": {
+    "description": "Check part specs, calculate spoke length and compare fit."
+  },
   "purchasePath": {
+    "description": "Check what fits and choose how to order.",
     "title": "Buying path",
     "cards": {
       "fitGuide": {
@@ -81,9 +86,11 @@
     }
   },
   "trust": {
+    "description": "See how we check our wheels and support you after purchase.",
     "title": "Shop with Confidence"
   },
   "mainProductCategories": {
+    "description": "Explore our picks from the shop.",
     "eyebrow": "Store picks",
     "heading": "Store picks",
     "shopAll": "Shop all",
@@ -101,7 +108,7 @@
   },
   "shopWithConfidence": {
     "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
+    "subtitle": "Find payment options, invoices and order support.",
     "paymentMethodsLabel": "Supported payment methods",
     "paymentAssurances": {
       "0": "Payment details are handled securely by the payment provider.",
@@ -132,7 +139,7 @@
   },
   "whyChooseUs": {
     "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "subtitle": "Explore our carbon manufacturing, wheel building and custom work.",
     "items": {
       "0": {
         "title": "OEM-Ready Manufacturing",
@@ -291,6 +298,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "See wheel builds and components up close.",
     "title": "Gallery",
     "viewMore": "View more",
     "ariaLabel": "Brand photo carousel",
@@ -342,7 +350,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
+    "subtitle": "Shop for components or see finished builds in the gallery.",
     "primary": "Shop",
     "secondary": "Gallery",
     "readyToRide": "Ready to ride"

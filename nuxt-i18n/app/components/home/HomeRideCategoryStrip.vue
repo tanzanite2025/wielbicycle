@@ -5,13 +5,13 @@
     class="bg-transparent py-6 lg:py-8 tz-text-primary"
     :aria-busy="showCategoryLoadingSkeleton || undefined"
   >
-    <div class="page-content-shell px-0 lg:px-6">
-      <header v-if="props.sectionHeading" class="mb-4 text-center">
-        <h2 :id="sectionHeadingId" class="home-section-heading">
-          <Icon name="lucide:layout-grid" class="h-3.5 w-3.5" aria-hidden="true" />
-          {{ props.sectionHeading }}
-        </h2>
-      </header>
+    <div class="page-content-shell home-section-shell px-0 lg:px-6">
+      <StorefrontSectionHeadingWithDescription
+        v-if="props.sectionHeading"
+        :heading-id="sectionHeadingId"
+        :title="props.sectionHeading"
+        :description="props.sectionDescription"
+      />
       <div v-if="props.allCategoriesLabel" class="home-ride-category-strip__navigation">
         <NuxtLink
           class="home-ride-category-strip__all-categories"
@@ -75,6 +75,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { computed, onMounted, onServerPrefetch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import HomeProductCategoryGroupWithPagedCards from '~/components/home/HomeProductCategoryGroupWithPagedCards.vue'
@@ -83,6 +84,7 @@ import { useProductCategories, type ProductCategory } from '~/composables/usePro
 const props = withDefaults(defineProps<{
   sectionAnchorId?: string
   sectionHeading?: string
+  sectionDescription?: string
   categoryGroupColumns?: 1 | 2
   categoryGroupIdPrefix?: string
   allCategoriesLabel?: string

@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Semak roda, rim dan komponen mengikut kategori.",
     "heading": "Kategori"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "SELAMAT DATANG!"
   },
   "trust": {
+    "description": "Ketahui cara kami memeriksa roda dan membantu selepas pembelian.",
     "title": "Belilah dengan Yakin"
   },
   "shopWithConfidence": {
     "eyebrow": "Perlindungan pembayaran",
-    "subtitle": "Bayar melalui pembekal yang anda kenali. Pilih pembayaran langsung atau pengebilan perniagaan dengan sokongan invois apabila diperlukan.",
+    "subtitle": "Semak kaedah pembayaran, invois dan bantuan pesanan.",
     "paymentMethodsLabel": "Kaedah pembayaran yang disokong",
     "paymentAssurances": {
       "0": "Butiran pembayaran dikendalikan dengan selamat oleh penyedia pembayaran.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Kenapa Pilih Kami",
-    "subtitle": "Rim karbon binaan kilang dan set roda buatan tangan dengan proses yang didokumenkan, kualiti yang konsisten dan sokongan sedia OEM.",
+    "subtitle": "Kenali pembuatan karbon, pemasangan roda dan tempahan khas kami.",
     "items": {
       "0": {
         "title": "Pengilangan Sedia OEM",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Semak imbas produk kami sekarang atau teroka galeri untuk melihat lebih banyak binaan dan butiran.",
+    "subtitle": "Kunjungi kedai atau lihat hasil pemasangan dalam galeri.",
     "primary": "Kedai",
     "secondary": "Galeri",
     "readyToRide": "Bersedia untuk berbasikal"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Lihat perincian roda yang dipasang dan komponennya.",
     "title": "Galeri",
     "ariaLabel": "Karusel foto jenama",
     "previous": "Tunjukkan foto jenama sebelumnya",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Tiada produk berkaitan dikonfigurasikan."
   },
   "mainProductCategories": {
+    "description": "Lihat produk pilihan kami dari kedai.",
     "eyebrow": "Pilihan kedai",
     "heading": "Pilihan kedai",
     "shopAll": "Beli semua",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Pilihan kedai belum ditetapkan lagi",
     "emptyUnconfiguredDescription": "Anda boleh menyemak imbas semua produk buat masa ini."
   },
+  "interactiveTools": {
+    "description": "Semak ukuran komponen, kira panjang jejari dan sahkan keserasian."
+  },
   "purchasePath": {
+    "description": "Semak keserasian dan pilih cara untuk membuat pesanan.",
     "title": "Panduan pembelian",
     "cards": {
       "fitGuide": {

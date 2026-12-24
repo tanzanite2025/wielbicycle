@@ -9,6 +9,7 @@
         min-height="8rem"
         module-id="components/home/HomeRideCategoryStrip.vue"
         :section-heading="$t('home.productCategories.heading')"
+        :section-description="$t('home.productCategories.description')"
         :loader="loadHomeRideCategoryStrip"
         :root-margin="sectionMountRootMargin"
       />
@@ -18,6 +19,7 @@
       min-height="26rem"
       module-id="components/home/HomeMainProductCategories.vue"
       section-anchor-id="home-main-product-categories"
+      :section-description="$t('home.mainProductCategories.description')"
       :loader="loadHomeMainProductCategories"
       :root-margin="sectionMountRootMargin"
       paginate-cards
@@ -74,13 +76,13 @@
       :root-margin="sectionMountRootMargin"
     />
 
-    <div class="page-content-shell my-6 lg:my-8">
+    <div class="page-content-shell home-section-shell my-6 lg:my-8">
       <StorefrontPageShareToolbar />
     </div>
 
     <!-- FAQ Preview Section -->
     <div>
-      <div class="page-content-shell">
+      <div class="page-content-shell home-section-shell">
         <HomeDeferredSection
           min-height="23rem"
           module-id="components/HomeFaqPreview.vue"
@@ -173,12 +175,43 @@ await usePageMessages('home').loadPageMessages(locale.value)
 </script>
 
 <style scoped>
-.storefront-home {
-  --home-section-heading-font-size: 18px;
+.storefront-home :deep(.home-section-shell) {
+  width: min(calc(100% - 2rem), 95%);
+  padding-inline: 0;
+}
+
+@media (min-width: 768px) {
+  .storefront-home :deep(.home-section-shell) {
+    width: min(calc(100% - 5rem), 95%, 100rem);
+  }
 }
 
 .storefront-home :deep(.home-section-description) {
   font-size: 0.9375rem;
   line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  .storefront-home :deep(.storefront-section-heading) {
+    padding-block-end: 1rem;
+  }
+
+  .storefront-home :deep(.storefront-section-heading__copy p) {
+    margin-block-start: 0.5rem;
+  }
+
+  .storefront-home :deep(.home-ride-category-strip__group) {
+    row-gap: 0.75rem;
+  }
+
+  .storefront-home :deep(.home-main-product-categories__paged-grid .home-main-product-categories__content) {
+    padding-block: 1rem;
+    row-gap: 0.75rem;
+  }
+
+  .storefront-home :deep(.global-media-rail-carousel__caption) {
+    padding-block: 1rem;
+    row-gap: 0.5rem;
+  }
 }
 </style>

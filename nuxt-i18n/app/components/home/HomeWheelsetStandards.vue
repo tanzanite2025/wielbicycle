@@ -3,16 +3,11 @@
     class="wheelset-standards"
     aria-labelledby="wheelset-standards-title"
   >
-    <div class="wheelset-standards__head">
-      <div class="wheelset-standards__heading">
-        <h2 id="wheelset-standards-title" class="wheelset-standards__eyebrow">
-          <Icon name="lucide:badge-check" aria-hidden="true" />
-          {{ t('home.wheelsetStandards.eyebrow') }}
-        </h2>
-        <p class="home-section-description mt-2 tz-text-secondary">
-          {{ t('home.wheelsetStandards.description') }}
-        </p>
-      </div>
+    <StorefrontSectionHeadingWithDescription
+      heading-id="wheelset-standards-title"
+      :title="t('home.wheelsetStandards.eyebrow')"
+      :description="t('home.wheelsetStandards.description')"
+    >
 
       <div class="wheelset-standards__controls">
         <button
@@ -34,7 +29,7 @@
           <Icon name="lucide:arrow-right" class="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </StorefrontSectionHeadingWithDescription>
 
     <div
       ref="rail"
@@ -79,6 +74,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
@@ -159,50 +155,10 @@ onBeforeUnmount(() => {
   overflow-x: hidden;
 }
 
-.wheelset-standards__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 0.875rem;
-  border-bottom: 1px solid rgba(5, 150, 105, 0.22);
-}
-
-.wheelset-standards__heading {
-  grid-column: 2;
-  max-width: 48rem;
-  justify-self: center;
-  text-align: center;
-}
-
-.wheelset-standards__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  border: 1px solid rgba(5, 150, 105, 0.3);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
-  background: rgba(5, 150, 105, 0.1);
-  color: var(--tz-site-accent);
-  font-size: var(--home-section-heading-font-size);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.wheelset-standards__eyebrow :deep(svg) {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
 .wheelset-standards__controls {
   display: flex;
-  grid-column: 3;
   flex: none;
   gap: 0.5rem;
-  justify-self: end;
 }
 
 .wheelset-standards__arrow {
@@ -228,7 +184,7 @@ onBeforeUnmount(() => {
   display: flex;
   gap: 0.875rem;
   margin: 0 -0.5rem;
-  padding: 1rem 0.5rem 0.75rem;
+  padding: 0 0.5rem 0.75rem;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-padding-inline: 0.5rem;
@@ -382,6 +338,20 @@ onBeforeUnmount(() => {
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 1024px) {
+  .wheelset-standards__copy {
+    padding-block: 1.25rem;
+  }
+
+  .wheelset-standards__copy h3 {
+    margin-block-start: 0.5rem;
+  }
+
+  .wheelset-standards__copy p {
+    margin-block-start: 0.625rem;
+  }
+}
+
 @media (min-width: 768px) {
   .wheelset-standards__arrow {
     width: 2.5rem;
@@ -420,18 +390,8 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 767px) {
-  .wheelset-standards__head {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wheelset-standards__heading,
-  .wheelset-standards__controls {
-    grid-column: 1;
-  }
-
   .wheelset-standards__controls {
     gap: 1rem;
-    justify-self: end;
   }
 
   .wheelset-standards__arrow {

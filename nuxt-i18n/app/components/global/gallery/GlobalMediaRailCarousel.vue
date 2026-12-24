@@ -4,13 +4,11 @@
     class="global-media-rail-carousel"
     :aria-labelledby="titleId"
   >
-    <div class="global-media-rail-carousel__head">
-      <div class="global-media-rail-carousel__heading">
-        <h2 :id="titleId" class="global-media-rail-carousel__eyebrow">
-          <Icon name="lucide:images" aria-hidden="true" />
-          {{ title }}
-        </h2>
-      </div>
+    <StorefrontSectionHeadingWithDescription
+      :heading-id="titleId"
+      :title="title"
+      :description="description"
+    >
 
       <div class="global-media-rail-carousel__actions">
         <NuxtLink
@@ -41,7 +39,7 @@
           </button>
         </div>
       </div>
-    </div>
+    </StorefrontSectionHeadingWithDescription>
 
     <div
       ref="rail"
@@ -141,6 +139,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { computed, ref } from 'vue'
 
 export interface GlobalMediaRailSlide {
@@ -161,6 +160,7 @@ const emit = defineEmits<{
 const props = withDefaults(defineProps<{
   sectionId?: string
   title: string
+  description?: string
   ariaLabel: string
   viewMoreTo?: string
   viewMoreLabel?: string
@@ -265,51 +265,11 @@ const updateActiveSlide = () => {
   overflow-x: hidden;
 }
 
-.global-media-rail-carousel__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 0.875rem;
-  border-bottom: 1px solid rgba(5, 150, 105, 0.22);
-}
-
-.global-media-rail-carousel__heading {
-  grid-column: 2;
-  max-width: 48rem;
-  justify-self: center;
-  text-align: center;
-}
-
-.global-media-rail-carousel__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  border: 1px solid rgba(5, 150, 105, 0.3);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
-  background: rgba(5, 150, 105, 0.1);
-  color: var(--tz-site-accent);
-  font-size: var(--home-section-heading-font-size, 14px);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.global-media-rail-carousel__eyebrow :deep(svg) {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
 .global-media-rail-carousel__actions {
   display: flex;
-  grid-column: 3;
   flex: none;
   align-items: center;
   gap: 0.625rem;
-  justify-self: end;
 }
 
 .global-media-rail-carousel__controls {
@@ -372,7 +332,7 @@ const updateActiveSlide = () => {
   display: flex;
   gap: 0.875rem;
   margin: 0 -0.5rem;
-  padding: 1rem 0.5rem 0.75rem;
+  padding: 0 0.5rem 0.75rem;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-padding-inline: 0.5rem;
@@ -485,23 +445,6 @@ const updateActiveSlide = () => {
 }
 
 @media (max-width: 767px) {
-  .global-media-rail-carousel__head {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .global-media-rail-carousel__heading,
-  .global-media-rail-carousel__actions {
-    grid-column: 1;
-  }
-
-  .global-media-rail-carousel__head {
-    align-items: center;
-  }
-
-  .global-media-rail-carousel__actions {
-    justify-self: end;
-  }
-
   .global-media-rail-carousel__actions {
     gap: 0.375rem;
   }

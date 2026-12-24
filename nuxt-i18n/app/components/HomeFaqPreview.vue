@@ -2,7 +2,12 @@
   <section class="home-faq" :class="{ 'home-faq--wide': wide, 'home-faq--fluid': fluid }">
     <div class="home-faq__surface">
       
-      <div class="home-faq__header">
+      <StorefrontSectionHeadingWithDescription
+        v-if="fluid"
+        :title="t('faq.title')"
+        :description="t('faq.ui.quickAnswers')"
+      />
+      <div v-else class="home-faq__header">
         <div class="home-faq__header-main">
           <h2 class="home-faq__title tz-faq-title">{{ t('faq.title') }}</h2>
         </div>
@@ -143,6 +148,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { ref, computed, watch } from 'vue'
 import { useLocalePath } from '#imports'
 import DesktopFaqMasterDetail from '~/components/faq/DesktopFaqMasterDetail.vue'
@@ -298,6 +304,12 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 .home-faq__surface {
   width: 100%;
   box-sizing: border-box;
+}
+
+.home-faq--fluid .home-faq__surface {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .home-faq__header {

@@ -1,14 +1,15 @@
 <template>
   <section id="home-why-choose-us" class="home-features-tabs bg-transparent tz-text-primary py-6 lg:py-8">
-    <div class="page-content-shell px-0 md:px-4">
+    <div class="page-content-shell home-section-shell">
       <section
         class="home-features-tabs__group grid"
         aria-labelledby="why-us-features-title"
       >
-        <h2 id="why-us-features-title" class="home-section-heading mb-3.5 justify-self-center sm:mb-[18px]">
-          <Icon name="lucide:badge-check" class="h-3.5 w-3.5" aria-hidden="true" />
-          {{ $t('home.whyChooseUs.title') }}
-        </h2>
+        <StorefrontSectionHeadingWithDescription
+          heading-id="why-us-features-title"
+          :title="$t('home.whyChooseUs.title')"
+          :description="$t('home.whyChooseUs.subtitle')"
+        />
 
         <div class="home-features-tabs__grid home-features-tabs__grid--why_us">
           <article
@@ -39,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { useI18n } from '#imports'
 
 const { t } = useI18n()
@@ -146,6 +148,17 @@ const visibleBullets = (item: { bullets?: string[] }) => {
 
 .home-features-tabs__bullets li > span:first-child {
   color: var(--tz-site-accent, #059669);
+}
+
+@media (min-width: 1024px) {
+  .home-features-tabs__card {
+    padding-block: 1.5rem;
+    row-gap: 1rem;
+  }
+
+  .home-features-tabs__bullets {
+    row-gap: 0.625rem;
+  }
 }
 
 @media (max-width: 900px) {

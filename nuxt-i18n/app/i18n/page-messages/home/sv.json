@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Bläddra bland hjul, fälgar och delar efter kategori.",
     "heading": "Kategorier"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "VÄLKOMNA!"
   },
   "trust": {
+    "description": "Se hur vi kontrollerar hjulen och hjälper dig efter köpet.",
     "title": "Handla med självförtroende"
   },
   "shopWithConfidence": {
     "eyebrow": "Betalningsskydd",
-    "subtitle": "Betala via leverantörer du känner igen. Välj direktbetalning eller företagsfakturering med fakturasupport vid behov.",
+    "subtitle": "Hitta betalsätt, fakturor och hjälp med din beställning.",
     "paymentMethodsLabel": "Betalningsmetoder som stöds",
     "paymentAssurances": {
       "0": "Betalningsuppgifter hanteras säkert av betalningsleverantören.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Varför välja oss",
-    "subtitle": "Fabriksbyggda kolfälgar och handbyggda hjulset med dokumenterade processer, jämn kvalitet och OEM-färdigt support.",
+    "subtitle": "Läs om vår kolfibertillverkning, våra hjulbyggen och specialbeställningar.",
     "items": {
       "0": {
         "title": "OEM-färdig tillverkning",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Bläddra bland våra produkter nu eller utforska galleriet för att se fler konstruktioner och detaljer.",
+    "subtitle": "Besök butiken eller se färdiga hjulbyggen i galleriet.",
     "primary": "Handla",
     "secondary": "Galleri",
     "readyToRide": "Redo för nästa tur"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Se hjulbyggen och komponenter på nära håll.",
     "title": "Galleri",
     "ariaLabel": "Märkesfotokarusell",
     "previous": "Visa tidigare märkesfoto",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Inga relaterade produkter har konfigurerats."
   },
   "mainProductCategories": {
+    "description": "Upptäck vårt urval från butiken.",
     "eyebrow": "Butiksval",
     "heading": "Butiksval",
     "shopAll": "Handla allt",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Butiksval är inte satta ännu",
     "emptyUnconfiguredDescription": "Du kan bläddra bland alla produkter just nu."
   },
+  "interactiveTools": {
+    "description": "Kontrollera mått, beräkna ekerlängd och se vilka delar som passar."
+  },
   "purchasePath": {
+    "description": "Kontrollera vad som passar och välj hur du vill beställa.",
     "title": "Köpguide",
     "cards": {
       "fitGuide": {

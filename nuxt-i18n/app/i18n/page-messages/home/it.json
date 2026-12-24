@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Sfoglia ruote, cerchi e componenti per categoria.",
     "heading": "Categorie"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "BENVENUTO!"
   },
   "trust": {
+    "description": "Scopri come controlliamo le ruote e ti assistiamo dopo l’acquisto.",
     "title": "Acquista con fiducia"
   },
   "shopWithConfidence": {
     "eyebrow": "Protezione dei pagamenti",
-    "subtitle": "Paga tramite fornitori che riconosci. Scegli il pagamento diretto o la fatturazione aziendale con supporto per la fatturazione quando necessario.",
+    "subtitle": "Consulta metodi di pagamento, fatture e assistenza sugli ordini.",
     "paymentMethodsLabel": "Metodi di pagamento supportati",
     "paymentAssurances": {
       "0": "I dettagli di pagamento sono gestiti in modo sicuro dal fornitore di servizi di pagamento.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Perché scegliere noi",
-    "subtitle": "Cerchi in carbonio costruiti in fabbrica e sale montate realizzate a mano con processi documentati, qualità costante e supporto pronto per l'OEM.",
+    "subtitle": "Scopri la lavorazione del carbonio, il montaggio ruote e i progetti su misura.",
     "items": {
       "0": {
         "title": "Produzione pronta per l'OEM",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Sfoglia subito i nostri prodotti o esplora la galleria per vedere ulteriori build e dettagli.",
+    "subtitle": "Visita il negozio o guarda le ruote assemblate nella galleria.",
     "primary": "Negozio",
     "secondary": "Galleria",
     "readyToRide": "Pronti a pedalare"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Osserva da vicino le ruote assemblate e i componenti.",
     "title": "Galleria",
     "ariaLabel": "Carosello fotografico del marchio",
     "previous": "Mostra la foto del marchio precedente",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Nessun prodotto correlato configurato."
   },
   "mainProductCategories": {
+    "description": "Scopri la nostra selezione dal negozio.",
     "eyebrow": "Scelte del negozio",
     "heading": "Scelte del negozio",
     "shopAll": "Acquista tutto",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Le scelte del negozio non sono ancora state impostate",
     "emptyUnconfiguredDescription": "Per ora puoi sfogliare tutti i prodotti."
   },
+  "interactiveTools": {
+    "description": "Controlla le specifiche, calcola la lunghezza dei raggi e verifica la compatibilità."
+  },
   "purchasePath": {
+    "description": "Verifica la compatibilità e scegli come ordinare.",
     "title": "Guida all’acquisto",
     "cards": {
       "fitGuide": {

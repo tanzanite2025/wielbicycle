@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Parcourez les roues, les jantes et les pièces par catégorie.",
     "heading": "Catégories"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "ACCUEILLIR!"
   },
   "trust": {
+    "description": "Découvrez nos contrôles et nos services après-vente.",
     "title": "Achetez en toute confiance"
   },
   "shopWithConfidence": {
     "eyebrow": "Protection des paiements",
-    "subtitle": "Payez via des fournisseurs que vous reconnaissez. Choisissez le paiement direct ou la facturation professionnelle avec prise en charge de la facturation si nécessaire.",
+    "subtitle": "Retrouvez les moyens de paiement, les factures et le suivi des commandes.",
     "paymentMethodsLabel": "Méthodes de paiement prises en charge",
     "paymentAssurances": {
       "0": "Les détails du paiement sont traités de manière sécurisée par le prestataire de paiement.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Pourquoi nous choisir",
-    "subtitle": "Jantes en carbone fabriquées en usine et essieux fabriqués à la main avec des processus documentés, une qualité constante et une assistance prête pour les OEM.",
+    "subtitle": "Découvrez notre fabrication carbone, nos montages et nos projets sur mesure.",
     "items": {
       "0": {
         "title": "Fabrication prête pour les OEM",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Parcourez nos produits maintenant ou explorez la galerie pour voir plus de versions et de détails.",
+    "subtitle": "Parcourez la boutique ou retrouvez nos montages en images.",
     "primary": "Boutique",
     "secondary": "Galerie",
     "readyToRide": "Prêt à rouler"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Observez de près les montages de roues et leurs composants.",
     "title": "Galerie",
     "ariaLabel": "Carrousel de photos de marque",
     "previous": "Afficher la photo de marque précédente",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Aucun produit associé configuré."
   },
   "mainProductCategories": {
+    "description": "Découvrez notre sélection en boutique.",
     "eyebrow": "Choix du magasin",
     "heading": "Choix du magasin",
     "shopAll": "Tout magasiner",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Les choix des magasins ne sont pas encore définis",
     "emptyUnconfiguredDescription": "Vous pouvez parcourir tous les produits pour le moment."
   },
+  "interactiveTools": {
+    "description": "Vérifiez les cotes, calculez la longueur des rayons et comparez les pièces."
+  },
   "purchasePath": {
+    "description": "Vérifiez la compatibilité et choisissez comment commander.",
     "title": "Guide d’achat",
     "cards": {
       "fitGuide": {

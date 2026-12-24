@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "ホイール、リム、パーツをカテゴリー別に探せます。",
     "heading": "カテゴリー"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "いらっしゃいませ！"
   },
   "trust": {
+    "description": "ホイールの検品と購入後のサポートをご案内します。",
     "title": "自信を持って買い物をしましょう"
   },
   "shopWithConfidence": {
     "eyebrow": "支払い保護",
-    "subtitle": "知っているプロバイダーを通じて支払います。必要に応じて、直接支払いまたは請求書サポート付きのビジネス請求を選択してください。",
+    "subtitle": "支払い方法、請求書、ご注文のサポートをご案内します。",
     "paymentMethodsLabel": "サポートされている支払い方法",
     "paymentAssurances": {
       "0": "支払いの詳細は、支払いプロバイダーによって安全に処理されます。",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "私たちを選ぶ理由",
-    "subtitle": "文書化されたプロセス、一貫した品質、OEM 対応サポートを備えた工場で製造されたカーボン リムと手作りのホイールセット。",
+    "subtitle": "カーボン製造、手組みホイール、カスタム製作をご紹介します。",
     "items": {
       "0": {
         "title": "OEM対応の製造",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "今すぐ製品を参照するか、ギャラリーを探索してさらに多くのビルドと詳細を確認してください。",
+    "subtitle": "ショップで製品を探すか、ギャラリーで組み上がりをご覧ください。",
     "primary": "店",
     "secondary": "ギャラリー",
     "readyToRide": "走り出す準備は万全"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "組み上がったホイールやパーツの細部を写真でご覧ください。",
     "title": "ギャラリー",
     "ariaLabel": "ブランドフォトカルーセル",
     "previous": "以前のブランド写真を表示",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "関連製品が設定されていません。"
   },
   "mainProductCategories": {
+    "description": "ショップが選んだおすすめ製品をご覧ください。",
     "eyebrow": "ストアのおすすめ",
     "heading": "ストアのおすすめ",
     "shopAll": "すべて購入する",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "ストアピックはまだ設定されていません",
     "emptyUnconfiguredDescription": "現時点ではすべての製品を閲覧できます。"
   },
+  "interactiveTools": {
+    "description": "パーツの寸法確認、スポーク長の計算、適合確認ができます。"
+  },
   "purchasePath": {
+    "description": "適合する仕様を確認し、注文方法を選べます。",
     "title": "購入ガイド",
     "cards": {
       "fitGuide": {

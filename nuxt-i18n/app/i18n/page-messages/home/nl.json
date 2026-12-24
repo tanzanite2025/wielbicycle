@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "Bekijk wielen, velgen en onderdelen per categorie.",
     "heading": "Categorieën"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "WELKOM!"
   },
   "trust": {
+    "description": "Lees hoe we wielen controleren en je na aankoop helpen.",
     "title": "Winkel met vertrouwen"
   },
   "shopWithConfidence": {
     "eyebrow": "Betalingsbescherming",
-    "subtitle": "Betaal via aanbieders die u herkent. Kies voor directe betaling of zakelijke facturering met factuurondersteuning wanneer dat nodig is.",
+    "subtitle": "Bekijk betaalmethoden, facturen en hulp bij je bestelling.",
     "paymentMethodsLabel": "Ondersteunde betaalmethoden",
     "paymentAssurances": {
       "0": "Betaalgegevens worden veilig behandeld door de betalingsprovider.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "Waarom voor ons kiezen",
-    "subtitle": "In de fabriek gebouwde carbon velgen en handgemaakte wielstellen met gedocumenteerde processen, consistente kwaliteit en OEM-ready ondersteuning.",
+    "subtitle": "Ontdek hoe we carbon onderdelen maken en wielen op maat bouwen.",
     "items": {
       "0": {
         "title": "OEM-ready productie",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "Blader nu door onze producten of verken de galerij om meer uitvoeringen en details te zien.",
+    "subtitle": "Bezoek de winkel of bekijk afgemonteerde wielen in de galerij.",
     "primary": "Winkel",
     "secondary": "Galerij",
     "readyToRide": "Klaar om te fietsen"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "Bekijk opgebouwde wielen en onderdelen van dichtbij.",
     "title": "Galerij",
     "ariaLabel": "Merk fotocarrousel",
     "previous": "Toon vorige merkfoto",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "Geen gerelateerde producten geconfigureerd."
   },
   "mainProductCategories": {
+    "description": "Ontdek onze selectie uit de winkel.",
     "eyebrow": "Winkelkeuzes",
     "heading": "Winkelkeuzes",
     "shopAll": "Winkel alles",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "Winkelkeuzes zijn nog niet ingesteld",
     "emptyUnconfiguredDescription": "U kunt voorlopig door alle producten bladeren."
   },
+  "interactiveTools": {
+    "description": "Bekijk onderdeelspecificaties, bereken spaaklengtes en controleer wat past."
+  },
   "purchasePath": {
+    "description": "Controleer wat past en kies hoe je wilt bestellen.",
     "title": "Koopgids",
     "cards": {
       "fitGuide": {

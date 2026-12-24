@@ -1,11 +1,11 @@
 <template>
   <section class="home-interactive-tools" :aria-labelledby="toolsHeadingId">
-    <div class="page-content-shell px-0 md:px-6">
-      <div class="home-interactive-tools__header">
-        <h2 id="home-interactive-tools-heading" class="home-interactive-tools__heading">
-          <Icon name="lucide:star" aria-hidden="true" />
-          {{ t('toolsNavigation.label', 'Tools') }}
-        </h2>
+    <div class="page-content-shell home-section-shell">
+      <StorefrontSectionHeadingWithDescription
+        :heading-id="toolsHeadingId"
+        :title="t('toolsNavigation.label', 'Tools')"
+        :description="t('home.interactiveTools.description')"
+      >
 
         <div class="home-interactive-tools__actions">
           <NuxtLink class="home-interactive-tools__view-all" :to="localePath('/tools')">
@@ -32,7 +32,7 @@
             <Icon name="lucide:chevron-right" aria-hidden="true" />
           </button>
         </div>
-      </div>
+      </StorefrontSectionHeadingWithDescription>
 
       <nav
         ref="toolCardRail"
@@ -75,6 +75,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import type { PrimaryMegaNavCard } from '~/utils/primaryMegaNav'
@@ -154,42 +155,8 @@ watch(locale, () => {
   color: var(--tz-text-primary);
 }
 
-.home-interactive-tools__header {
-  display: grid;
-  min-height: 2.75rem;
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 1rem;
-  margin-block-end: 0.875rem;
-}
-
-.home-interactive-tools__heading {
-  grid-column: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  border: 1px solid rgb(5 150 105 / 0.3);
-  border-radius: 999px;
-  padding: 0.25rem 0.75rem;
-  background: rgb(5 150 105 / 0.1);
-  color: var(--tz-site-accent);
-  font-size: var(--home-section-heading-font-size);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.home-interactive-tools__heading :deep(svg) {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
 .home-interactive-tools__actions {
   display: flex;
-  grid-column: 3;
-  justify-self: end;
   align-items: center;
   gap: 0.5rem;
 }
@@ -367,6 +334,10 @@ watch(locale, () => {
 }
 
 @media (min-width: 1024px) {
+  .home-interactive-tools__card-title {
+    padding-block: 0.875rem;
+  }
+
   .home-interactive-tools {
     padding-block: 2rem;
   }
@@ -375,21 +346,6 @@ watch(locale, () => {
 @media (max-width: 767px) {
   .home-interactive-tools {
     padding-block: 1.5rem;
-  }
-
-  .home-interactive-tools__header {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-    margin-block-end: 0.75rem;
-  }
-
-  .home-interactive-tools__heading,
-  .home-interactive-tools__actions {
-    grid-column: 1;
-  }
-
-  .home-interactive-tools__actions {
-    justify-self: end;
   }
 
   .home-interactive-tools__actions {

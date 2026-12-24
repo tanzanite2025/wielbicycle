@@ -1,5 +1,6 @@
 {
   "productCategories": {
+    "description": "휠, 림, 부품을 카테고리별로 살펴보세요.",
     "heading": "카테고리"
   },
   "wheelsetBuildShowcase": {
@@ -58,11 +59,12 @@
     "welcome": "환영!"
   },
   "trust": {
+    "description": "휠 검사 과정과 구매 후 지원을 확인하세요.",
     "title": "자신있게 쇼핑하세요"
   },
   "shopWithConfidence": {
     "eyebrow": "결제 보호",
-    "subtitle": "귀하가 인정하는 제공업체를 통해 지불하십시오. 필요한 경우 직접 결제 또는 송장 지원이 포함된 비즈니스 청구를 선택하세요.",
+    "subtitle": "결제 수단, 청구서, 주문 지원을 확인하세요.",
     "paymentMethodsLabel": "지원되는 결제 방법",
     "paymentAssurances": {
       "0": "결제 세부정보는 결제 제공업체에 의해 안전하게 처리됩니다.",
@@ -93,7 +95,7 @@
   },
   "whyChooseUs": {
     "title": "우리를 선택하는 이유",
-    "subtitle": "문서화된 프로세스, 일관된 품질, OEM 지원을 갖춘 공장에서 제작된 카본 림과 수작업으로 제작된 휠셋입니다.",
+    "subtitle": "카본 제조, 휠 빌딩, 맞춤 제작 과정을 살펴보세요.",
     "items": {
       "0": {
         "title": "OEM 지원 제조",
@@ -232,7 +234,7 @@
     }
   },
   "finalCta": {
-    "subtitle": "지금 제품을 찾아보거나 갤러리를 탐색하여 더 많은 빌드와 세부 정보를 확인하세요.",
+    "subtitle": "매장에서 부품을 찾거나 갤러리에서 완성된 휠을 둘러보세요.",
     "primary": "가게",
     "secondary": "갱도",
     "readyToRide": "라이딩 준비 완료"
@@ -292,6 +294,7 @@
     }
   },
   "brandPhotoCarousel": {
+    "description": "조립한 휠과 부품의 세부 모습을 사진으로 살펴보세요.",
     "title": "갱도",
     "ariaLabel": "브랜드 사진 캐러셀",
     "previous": "이전 브랜드 사진 표시",
@@ -309,6 +312,7 @@
     "lightboxNoRelatedProducts": "구성된 관련 제품이 없습니다."
   },
   "mainProductCategories": {
+    "description": "매장에서 고른 추천 제품을 만나보세요.",
     "eyebrow": "매장 추천",
     "heading": "매장 추천",
     "shopAll": "모두 쇼핑하기",
@@ -324,7 +328,11 @@
     "emptyUnconfiguredTitle": "매장 추천이 아직 설정되지 않았습니다.",
     "emptyUnconfiguredDescription": "현재 모든 제품을 찾아보실 수 있습니다."
   },
+  "interactiveTools": {
+    "description": "부품 규격을 보고 스포크 길이와 호환성을 확인하세요."
+  },
   "purchasePath": {
+    "description": "맞는 규격을 확인하고 주문 방법을 선택하세요.",
     "title": "구매 가이드",
     "cards": {
       "fitGuide": {

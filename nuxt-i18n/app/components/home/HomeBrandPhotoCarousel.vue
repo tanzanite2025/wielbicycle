@@ -3,6 +3,7 @@
     <GlobalMediaRailCarousel
       :section-id="sectionId"
       :title="t('home.brandPhotoCarousel.title')"
+      :description="t('home.brandPhotoCarousel.description')"
       :ariaLabel="t('home.brandPhotoCarousel.ariaLabel')"
       :view-more-to="brandPhotoPath"
       :view-more-label="t('home.brandPhotoCarousel.viewMore')"

@@ -21,11 +21,11 @@
                 {{ heroTitle.full }}
               </template>
             </h1>
-            <p class="home-hero__subtitle home-section-description mt-3 max-w-2xl tz-text-secondary">
+            <p class="home-hero__subtitle home-section-description mt-3 max-w-2xl tz-text-secondary lg:mt-4">
               {{ t('home.hero.subtitle') }}
             </p>
 
-            <div class="home-hero__actions mt-5 flex w-full flex-row items-center justify-center gap-2 sm:w-auto sm:gap-3 lg:justify-start">
+            <div class="home-hero__actions mt-5 flex w-full flex-row items-center justify-center gap-2 sm:w-auto sm:gap-3 lg:mt-6 lg:justify-start">
               <NuxtLink
                 :to="localePath('/shop')"
                 class="premium-button premium-button--active home-hero__cta inline-flex min-w-0 flex-1 items-center justify-center sm:w-auto sm:flex-none"

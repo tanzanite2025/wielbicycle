@@ -9,12 +9,8 @@
     class="home-wheelset-builds-image-collection bg-transparent py-7 tz-text-primary lg:py-10"
     :aria-label="props.title"
   >
-    <div class="page-content-shell">
-      <header class="mx-auto mb-6 max-w-3xl text-center sm:mb-8">
-        <h2 class="text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl">
-          {{ props.title }}
-        </h2>
-      </header>
+    <div class="page-content-shell home-section-shell">
+      <StorefrontSectionHeadingWithDescription :title="props.title" :description="props.description" />
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:gap-5">
         <article
@@ -38,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import StorefrontSectionHeadingWithDescription from '~/components/StorefrontSectionHeadingWithDescription.vue'
 import { computed } from 'vue'
 import StorefrontImage from '~/components/StorefrontImage.vue'
 import VisualShowcaseCollectionSkeleton from '~/components/visual-showcase/VisualShowcaseCollectionSkeleton.vue'
@@ -46,6 +43,7 @@ import { useHomeWheelsetBuildsImageCollection } from '~/composables/useHomeWheel
 const props = withDefaults(defineProps<{
   collectionKey: string
   title: string
+  description: string
   maximumVisibleItems?: number
 }>(), {
   maximumVisibleItems: 12,
