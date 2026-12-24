@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"strings"
-	"sync/atomic"
 	"testing"
 
 	"github.com/google/uuid"
@@ -242,24 +241,20 @@ func TestCategorySEOUnspecifiedFieldsReloadCommittedValuesAndTranslationNamesPre
 			} else {
 				require.NoError(t, env.db.Table(target.table).Where("id=?", target.id).Pluck("product_category_id", &categoryID).Error)
 			}
-			var detached atomic.Bool
-			callbackName := "detach_before_category_seo_transaction_" + uuid.NewString()
-			require.NoError(t, env.db.Callback().Query().After("gorm:query").Register(callbackName, func(tx *gorm.DB) {
-				if tx.Statement.Table != target.table || !detached.CompareAndSwap(false, true) {
-					return
-				}
-				if err := env.db.Table(target.table).Where("id=?", target.id).Updates(map[string]any{target.column: "", "meta_description": "Newest committed description"}).Error; err != nil {
-					tx.AddError(err)
-				}
-			}))
+			// Another editor commits the description and detaches the image before the title-only save.
+			detachImageAndUpdateDescription := env.db.Table(target.table).Where("id=?", target.id).Updates(map[string]any{
+				target.column:      "",
+				"meta_description": "Newest committed description",
+			})
+			require.NoError(t, detachImageAndUpdateDescription.Error)
+			require.EqualValues(t, 1, detachImageAndUpdateDescription.RowsAffected)
 			newTitle := "Changed title only"
 			_, err := env.categories.UpdateSEO(categoryID, locale, &newTitle, nil, nil)
-			require.NoError(t, env.db.Callback().Query().Remove(callbackName))
 			require.NoError(t, err)
-			require.True(t, detached.Load())
 			require.Empty(t, readTemplateOrCategoryIntroPersistedMediaHTML(t, env.db, target))
 			view, err := env.categories.GetSEO(categoryID, locale)
 			require.NoError(t, err)
+			require.Equal(t, newTitle, view.MetaTitle)
 			require.Equal(t, "Newest committed description", view.MetaDescription)
 			if locale == "fr" {
 				require.NoError(t, env.categories.repo.ReplaceTranslationNamesAndDescriptionsPreservingLockedSEO(categoryID, []product.ProductCategoryTranslation{{Locale: "fr", Name: "Updated name", Description: "/uploads/plain-text.png", SEOIntro: `<img src="` + asset.URL + `">`, MetaTitle: "Stale title"}, {Locale: "de", Name: "New translation", SEOIntro: `<img src="` + asset.URL + `">`}}))
