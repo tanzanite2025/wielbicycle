@@ -83,7 +83,7 @@ func processVisualShowcaseDraftCleanupEventsAtTime(t *testing.T, db *gorm.DB, sv
 func TestVisualShowcaseDraftUploadReadyReceiptHasExactIntegrityAndTwentyFourHourSaveWindowWithoutPublicAccess(t *testing.T) {
 	db, svc := createDedicatedVisualShowcaseObjectLifecycleTestEnvironment(t)
 	started := time.Now().UTC()
-	file := multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 600, 600))
+	file := multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 1600, 900))
 	upload, err := svc.UploadAdminImage(t.Context(), "home-hero", "en", file)
 	require.NoError(t, err)
 	require.Equal(t, upload.ImageURL, upload.ThumbnailURL)
@@ -115,7 +115,7 @@ func TestVisualShowcaseDraftFailedUploadKeepsExactPrecommittedReceiptForExisting
 		t.Run(failure, func(t *testing.T) {
 			db, base := createDedicatedVisualShowcaseObjectLifecycleTestEnvironment(t)
 			svc, provider := configureVisualShowcaseDraftUploadControlledStorage(t, db, base.storage)
-			data := testOpaquePNG(t, 600, 600)
+			data := testOpaquePNG(t, 1600, 900)
 			ctx, cancel := context.WithCancel(t.Context())
 			defer cancel()
 			override := ""
@@ -193,7 +193,7 @@ func TestVisualShowcaseDraftReceiptPersistenceFailureAndUnsupportedWriterNeverSt
 				defer tx.Rollback()
 				svc.ConfigureObjectCleanupOutbox(repository.NewOutboxRepository(tx))
 			}
-			_, err := svc.UploadAdminImage(t.Context(), "home-hero", "en", multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 600, 600)))
+			_, err := svc.UploadAdminImage(t.Context(), "home-hero", "en", multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 1600, 900)))
 			require.Error(t, err)
 			require.Empty(t, provider.writtenKeys)
 		})

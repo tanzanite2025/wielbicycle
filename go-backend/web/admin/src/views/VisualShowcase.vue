@@ -65,7 +65,8 @@
           </p>
           <p class="mt-1 text-[14px] leading-4 text-muted-foreground">
             {{ t('visualShowcase.uploadRequirements', {
-              dimension: HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
+              width: HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+              height: HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
               maxFileSize: formatBytes(UPLOAD_SPECS.visual_showcase_home_hero.maxFileSizeBytes),
             }) }}
           </p>
@@ -112,7 +113,8 @@ import type {
   VisualShowcaseAdministrationUploadRequest,
 } from '@/modules/visual-showcase/visualShowcaseTypes'
 import {
-  HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
   HOME_HERO_VISUAL_SHOWCASE_KEY,
   HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT,
 } from '@/modules/visual-showcase/visualShowcaseTypes'

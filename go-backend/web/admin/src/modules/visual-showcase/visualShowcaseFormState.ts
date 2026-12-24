@@ -7,7 +7,9 @@ import type {
   VisualShowcaseLayoutVariant,
 } from '@/modules/visual-showcase/visualShowcaseTypes'
 import {
-  HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+  HOME_HERO_VISUAL_SHOWCASE_LEGACY_SQUARE_IMAGE_DIMENSION,
   HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT,
   HOME_MAIN_PRODUCT_CATEGORIES_REQUIRED_ITEM_COUNT,
 } from '@/modules/visual-showcase/visualShowcaseTypes'
@@ -107,14 +109,18 @@ export const createVisualShowcaseHomeHeroAdministrationItemFormState = (
   index: number,
   source: VisualShowcaseAdministrationItemApiRecord = {},
   contentLocale = 'en',
-): VisualShowcaseAdministrationItemFormState => createVisualShowcaseAdministrationItemFormState(
-  index,
-  source,
-  contentLocale === 'zh_cn' ? homeHeroChineseFallbackLabels : homeHeroEnglishFallbackLabels,
-  'home-hero-visual-showcase-item',
-  HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
-  HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
-)
+): VisualShowcaseAdministrationItemFormState => {
+  const legacyDimension = imageURLFromSource(source) ? HOME_HERO_VISUAL_SHOWCASE_LEGACY_SQUARE_IMAGE_DIMENSION : undefined
+
+  return createVisualShowcaseAdministrationItemFormState(
+    index,
+    source,
+    contentLocale === 'zh_cn' ? homeHeroChineseFallbackLabels : homeHeroEnglishFallbackLabels,
+    'home-hero-visual-showcase-item',
+    legacyDimension ?? HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+    legacyDimension ?? HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
+  )
+}
 
 export const createVisualShowcaseHomeMainProductCategoryAdministrationItemFormState = (
   index: number,
@@ -212,8 +218,8 @@ export const visualShowcaseHomeHeroAdministrationSavePayloadFromFormRow = (
   ...visualShowcaseAdministrationSavePayloadFromFormRow(
     row,
     index,
-    HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
-    HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
+    HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+    HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
   ),
   // Hero cards use their fixed editor position as the persisted order.
   desktop_order: index + 1,
@@ -258,7 +264,6 @@ const isValidHomeMainProductTargetURL = (value: string): boolean => {
 export const visualShowcaseHomeHeroAdministrationValidationMessage = (
   rows: VisualShowcaseAdministrationItemFormState[],
 ): string => {
-  const dimension = HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION
   for (const [index, row] of rows.entries()) {
     const imageURL = text(row.image_url)
     const storageKey = text(row.storage_key)
@@ -268,8 +273,16 @@ export const visualShowcaseHomeHeroAdministrationValidationMessage = (
     if (!imageURL || !storageKey) return translateAdmin('visualShowcase.validation.imageRequired', { position })
     if (!text(row.title)) return translateAdmin('visualShowcase.validation.titleRequired', { position })
     if (!text(row.alt_text)) return translateAdmin('visualShowcase.validation.altTextRequired', { position })
-    if (row.width !== dimension || row.height !== dimension) {
-      return translateAdmin('visualShowcase.validation.imageDimensions', { position, dimension })
+    const isHorizontalImage = row.width === HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH
+      && row.height === HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT
+    const isLegacySquareImage = row.width === HOME_HERO_VISUAL_SHOWCASE_LEGACY_SQUARE_IMAGE_DIMENSION
+      && row.height === HOME_HERO_VISUAL_SHOWCASE_LEGACY_SQUARE_IMAGE_DIMENSION
+    if (!isHorizontalImage && !isLegacySquareImage) {
+      return translateAdmin('visualShowcase.validation.imageDimensions', {
+        position,
+        width: HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+        height: HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
+      })
     }
   }
   return ''

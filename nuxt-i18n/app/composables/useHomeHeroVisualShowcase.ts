@@ -1,8 +1,10 @@
 import { computed, useAsyncData, useI18n, useRuntimeConfig } from '#imports'
 import { useApiRequest } from '~/composables/useApiRequest'
 import {
-  HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
   HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT,
+  LEGACY_HOME_HERO_VISUAL_SHOWCASE_SQUARE_IMAGE_SIZE,
   type HomeHeroVisualShowcaseApiEnvelope,
   type HomeHeroVisualShowcaseApiItem,
   type HomeHeroVisualShowcaseItem,
@@ -35,8 +37,8 @@ const createEmptyHomeHeroVisualShowcaseSlot = (
   altText: '',
   title: '',
   caption: '',
-  width: HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
-  height: HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
+  width: LEGACY_HOME_HERO_VISUAL_SHOWCASE_SQUARE_IMAGE_SIZE,
+  height: LEGACY_HOME_HERO_VISUAL_SHOWCASE_SQUARE_IMAGE_SIZE,
   desktopOrder: index + 1,
 })
 
@@ -65,12 +67,11 @@ const normalizeShowcaseItem = (
 
   const width = numericValue(raw.width, 0)
   const height = numericValue(raw.height, 0)
-  if (
-    width !== HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION
-    || height !== HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION
-  ) {
-    return null
-  }
+  const isLandscapeImage = width === HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH
+    && height === HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT
+  const isLegacySquareImage = width === LEGACY_HOME_HERO_VISUAL_SHOWCASE_SQUARE_IMAGE_SIZE
+    && height === LEGACY_HOME_HERO_VISUAL_SHOWCASE_SQUARE_IMAGE_SIZE
+  if (!isLandscapeImage && !isLegacySquareImage) return null
 
   return {
     id: String(raw.id || `api-home-hero-${index + 1}`),
@@ -78,8 +79,8 @@ const normalizeShowcaseItem = (
     locale: String(raw.locale || locale),
     src,
     altText: String(raw.alt_text || raw.title || 'Wheelset manufacturing and inspection'),
-    title: String(raw.title || 'Wheelset manufacturing'),
-    caption: String(raw.caption || ''),
+    title: String(raw.title || '').trim(),
+    caption: String(raw.caption || '').trim(),
     width,
     height,
     desktopOrder: Math.max(1, numericValue(raw.desktop_order, index + 1)),

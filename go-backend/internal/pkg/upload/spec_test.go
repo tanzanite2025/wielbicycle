@@ -58,11 +58,11 @@ func TestUploadSpecRegistryContainsCriticalImageContracts(t *testing.T) {
 		},
 		{
 			code:              SpecVisualShowcaseHomeHero,
-			recommendedWidth:  600,
-			recommendedHeight: 600,
-			exactWidth:        600,
-			exactHeight:       600,
-			aspectRatioLabel:  "1:1",
+			recommendedWidth:  1600,
+			recommendedHeight: 900,
+			exactWidth:        1600,
+			exactHeight:       900,
+			aspectRatioLabel:  "16:9",
 		},
 		{
 			code:              SpecProductVariantSwatch,
@@ -156,23 +156,23 @@ func TestValidateSpecFileEnforcesVisualAspectRatios(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name:   "home hero visual accepts exactly 600 by 600",
+			name:   "home hero visual accepts exactly 1600 by 900",
 			code:   SpecVisualShowcaseHomeHero,
-			width:  600,
-			height: 600,
+			width:  1600,
+			height: 900,
 		},
 		{
-			name:    "home hero visual rejects smaller square",
+			name:    "home hero visual rejects new square uploads",
 			code:    SpecVisualShowcaseHomeHero,
-			width:   599,
-			height:  599,
+			width:   600,
+			height:  600,
 			wantErr: true,
 		},
 		{
-			name:    "home hero visual rejects non square",
+			name:    "home hero visual rejects an incorrect aspect ratio",
 			code:    SpecVisualShowcaseHomeHero,
-			width:   600,
-			height:  599,
+			width:   1600,
+			height:  899,
 			wantErr: true,
 		},
 		{

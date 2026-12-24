@@ -4,17 +4,12 @@ import (
 	"testing"
 
 	"commerce-platform/internal/domain/homevisualtile"
-	"commerce-platform/internal/repository"
 
-	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/require"
-	"gorm.io/gorm"
 )
 
-func TestHomeHeroVisualShowcasePublishesConfiguredItemsWithoutStatusToggle(t *testing.T) {
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	require.NoError(t, err)
-	require.NoError(t, db.AutoMigrate(&homevisualtile.Tile{}))
+func TestHomeHeroVisualShowcasePublishesNewLandscapeAlongsideLegacySquare(t *testing.T) {
+	db, service := createDedicatedVisualShowcaseObjectLifecycleTestEnvironment(t)
 	require.NoError(t, db.Create(&homevisualtile.Tile{
 		TileSetKey:   HomeHeroVisualShowcaseTileSetKey,
 		Locale:       "en",
@@ -23,14 +18,24 @@ func TestHomeHeroVisualShowcasePublishesConfiguredItemsWithoutStatusToggle(t *te
 		Title:        "First",
 		AltText:      "First image",
 		DesktopOrder: 1,
-		Width:        HomeHeroVisualShowcaseImageDimension,
-		Height:       HomeHeroVisualShowcaseImageDimension,
+		Width:        600,
+		Height:       600,
 		IsPublished:  false,
 	}).Error)
 
-	service := NewHomeVisualTileService(repository.NewHomeVisualTileRepository(db), nil)
+	landscape := uploadDedicatedVisualShowcaseImageAndCreateSlotInputForLifecycleTest(t, service, 2)
+	require.Equal(t, 1600, landscape.Width)
+	require.Equal(t, 900, landscape.Height)
+	_, err := service.SaveSingleVisualShowcaseAdminItem(t.Context(), HomeHeroVisualShowcaseTileSetKey, "en", landscape)
+	require.NoError(t, err)
+
 	result, err := service.GetPublishedResult(HomeHeroVisualShowcaseTileSetKey, "en")
 	require.NoError(t, err)
-	require.Len(t, result.Items, 1)
+	require.Len(t, result.Items, 2)
 	require.Equal(t, "First", result.Items[0].Title)
+	require.Equal(t, 600, result.Items[0].Width)
+	require.Equal(t, 600, result.Items[0].Height)
+	require.Equal(t, landscape.StorageKey, result.Items[1].StorageKey)
+	require.Equal(t, 1600, result.Items[1].Width)
+	require.Equal(t, 900, result.Items[1].Height)
 }

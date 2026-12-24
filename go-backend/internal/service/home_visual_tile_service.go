@@ -656,11 +656,18 @@ func validateHomeVisualTileItemCount(tileSetKey string, itemCount int) error {
 }
 
 func validateHomeVisualTileDimensionsForTileSet(tileSetKey string, width, height int) error {
-	definition, supported := visualShowcaseCollectionDefinitionForKey(strings.TrimSpace(tileSetKey))
+	key := strings.TrimSpace(tileSetKey)
+	definition, supported := visualShowcaseCollectionDefinitionForKey(key)
 	if !supported {
 		return ErrHomeVisualTileCollectionUnsupported
 	}
 	if definition.usesProductCatalogImages {
+		return nil
+	}
+	// Older square images and upload receipts can still be saved. New uploads
+	// must first pass the 16:9 file validation in UploadAdminImage.
+	if key == HomeHeroVisualShowcaseTileSetKey &&
+		width == HomeHeroLegacySquareImageDimension && height == HomeHeroLegacySquareImageDimension {
 		return nil
 	}
 	if definition.exactImageWidth > 0 && definition.exactImageHeight > 0 {

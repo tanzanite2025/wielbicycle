@@ -52,7 +52,7 @@ func TestPostgreSQLVisualShowcaseDraftUploadCommitsReceiptBeforeIOAndKeepsLocksU
 	}))
 	t.Cleanup(func() { _ = db.Callback().Query().Remove(callback) })
 	provider.afterWrite = func() { close(entered); <-releaseChannel }
-	file := multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 600, 600))
+	file := multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 1600, 900))
 	uploadResult := make(chan error, 1)
 	go func() { _, err := svc.UploadAdminImage(ctx, "home-hero", "en", file); uploadResult <- err }()
 	select {
@@ -125,7 +125,7 @@ func TestPostgreSQLVisualShowcaseDraftWaitingWriterIsFencedByCleanupClaimComplet
 			case <-ctx.Done():
 				t.Fatal("namespace blocker did not start")
 			}
-			file := multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 600, 600))
+			file := multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 1600, 900))
 			uploadResult := make(chan error, 1)
 			go func() { _, err := svc.UploadAdminImage(ctx, "home-hero", "en", file); uploadResult <- err }()
 			var receipt outbox.Event

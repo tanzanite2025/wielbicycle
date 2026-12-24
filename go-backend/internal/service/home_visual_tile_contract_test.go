@@ -33,16 +33,17 @@ func TestHomeHeroVisualShowcaseAllowsUpToNineItems(t *testing.T) {
 	}
 }
 
-func TestHomeHeroVisualShowcaseRequires600By600ImageDimensions(t *testing.T) {
+func TestHomeHeroVisualShowcaseAcceptsNewLandscapeAndLegacySquareImageDimensions(t *testing.T) {
 	tests := []struct {
 		name      string
 		width     int
 		height    int
 		wantValid bool
 	}{
-		{name: "exact dimensions", width: HomeHeroVisualShowcaseImageDimension, height: HomeHeroVisualShowcaseImageDimension, wantValid: true},
-		{name: "smaller square", width: HomeHeroVisualShowcaseImageDimension - 1, height: HomeHeroVisualShowcaseImageDimension - 1},
-		{name: "non square", width: HomeHeroVisualShowcaseImageDimension, height: HomeHeroVisualShowcaseImageDimension - 1},
+		{name: "new landscape", width: 1600, height: 900, wantValid: true},
+		{name: "legacy square", width: 600, height: 600, wantValid: true},
+		{name: "smaller square", width: 599, height: 599},
+		{name: "mismatched aspect ratio", width: 1600, height: 899},
 	}
 
 	for _, test := range tests {

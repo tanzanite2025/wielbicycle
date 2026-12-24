@@ -5,7 +5,7 @@ import "commerce-platform/internal/pkg/upload"
 const (
 	HomeHeroVisualShowcaseTileSetKey              = "home-hero"
 	HomeHeroVisualShowcaseMaximumItemCount        = 9
-	HomeHeroVisualShowcaseImageDimension          = 600
+	HomeHeroLegacySquareImageDimension            = 600
 	HomeMainProductCategoriesTileSetKey           = "home-main-product-categories"
 	HomeWheelsetBuildsVisualShowcaseCollectionKey = "home-wheelset-builds"
 	HomeWheelsetBuildsMaximumItemCount            = 12
@@ -37,12 +37,10 @@ var visualShowcaseCollectionDefinitions = map[string]visualShowcaseCollectionDef
 	HomeHeroVisualShowcaseTileSetKey: {
 		maximumItemCount:              HomeHeroVisualShowcaseMaximumItemCount,
 		uploadSpec:                    upload.SpecVisualShowcaseHomeHero,
-		defaultImageWidth:             HomeHeroVisualShowcaseImageDimension,
-		defaultImageHeight:            HomeHeroVisualShowcaseImageDimension,
-		exactImageWidth:               HomeHeroVisualShowcaseImageDimension,
-		exactImageHeight:              HomeHeroVisualShowcaseImageDimension,
-		imageAspectRatioWidth:         1,
-		imageAspectRatioHeight:        1,
+		defaultImageWidth:             HomeHeroLegacySquareImageDimension,
+		defaultImageHeight:            HomeHeroLegacySquareImageDimension,
+		exactImageWidth:               upload.HomeHeroShowcaseUploadWidth,
+		exactImageHeight:              upload.HomeHeroShowcaseUploadHeight,
 		forcesPublished:               true,
 		includesUnpublishedInResponse: true,
 		keepsRequestedLocaleEmpty:     true,

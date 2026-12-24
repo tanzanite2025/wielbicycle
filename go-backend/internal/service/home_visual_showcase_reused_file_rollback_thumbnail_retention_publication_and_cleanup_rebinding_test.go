@@ -28,7 +28,7 @@ func createDedicatedVisualShowcaseObjectLifecycleTestEnvironment(t *testing.T) (
 
 func uploadDedicatedVisualShowcaseImageAndCreateSlotInputForLifecycleTest(t *testing.T, service *HomeVisualTileService, slot int) HomeVisualTileInput {
 	t.Helper()
-	upload, err := service.UploadAdminImage(t.Context(), HomeHeroVisualShowcaseTileSetKey, "en", multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 600, 600)))
+	upload, err := service.UploadAdminImage(t.Context(), HomeHeroVisualShowcaseTileSetKey, "en", multipartFileHeader(t, "showcase.png", "image/png", testOpaquePNG(t, 1600, 900)))
 	require.NoError(t, err)
 	return HomeVisualTileInput{ImageURL: upload.ImageURL, ThumbnailURL: upload.ThumbnailURL, StorageKey: upload.StorageKey,
 		Title: "Showcase", AltText: "Showcase image", DesktopOrder: slot, Width: upload.Width, Height: upload.Height, IsPublished: true}

@@ -12,6 +12,11 @@ import (
 type SpecCode string
 
 const (
+	HomeHeroShowcaseUploadWidth  = 1600
+	HomeHeroShowcaseUploadHeight = 900
+)
+
+const (
 	SpecProductImage                 SpecCode = "product_image"
 	SpecProductDescriptionImage      SpecCode = "product_description_image"
 	SpecProductVariantSwatch         SpecCode = "product_variant_swatch"
@@ -118,13 +123,13 @@ var uploadSpecDefinitions = map[SpecCode]uploadSpecDefinition{
 	SpecVisualShowcaseHomeHero: makeExactAspectImageSpec(
 		SpecVisualShowcaseHomeHero,
 		"Home hero visual showcase image",
-		"Exactly 600x600 image used by the home hero visual showcase.",
+		"16:9 landscape image used by the home hero visual showcase.",
 		ProductImageRule,
-		600,
-		600,
-		1,
-		1,
-		"Upload exactly 600x600 px for the nine fixed home hero showcase positions.",
+		HomeHeroShowcaseUploadWidth,
+		HomeHeroShowcaseUploadHeight,
+		16,
+		9,
+		"Upload exactly 1600x900 px (16:9) for the home hero visual showcase.",
 	),
 	SpecVisualShowcaseWheelsetBuilds: makeAspectImageSpec(
 		SpecVisualShowcaseWheelsetBuilds,

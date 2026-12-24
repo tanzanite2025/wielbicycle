@@ -99,7 +99,7 @@ func (env dedicatedPublicUploadFailureCompensationRegressionEnvironment) uploadT
 		_, err := env.favicons.UploadCurrent(ctx, file, 11)
 		return err
 	default:
-		_, err := env.visuals.UploadAdminImage(ctx, "home-hero", "en", multipartFileHeader(t, "upload.png", "image/png", testOpaquePNG(t, 600, 600)))
+		_, err := env.visuals.UploadAdminImage(ctx, "home-hero", "en", multipartFileHeader(t, "upload.png", "image/png", testOpaquePNG(t, 1600, 900)))
 		return err
 	}
 }

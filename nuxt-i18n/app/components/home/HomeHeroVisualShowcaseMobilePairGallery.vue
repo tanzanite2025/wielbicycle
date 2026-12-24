@@ -71,7 +71,9 @@ const props = defineProps<{
   ariaLabel: string
 }>()
 
-const mobileItems = computed(() => props.items.slice(0, HOME_HERO_VISUAL_SHOWCASE_MOBILE_ITEM_COUNT))
+const mobileItems = computed(() => props.items
+  .slice(0, HOME_HERO_VISUAL_SHOWCASE_MOBILE_ITEM_COUNT)
+  .map(item => item.src && !item.title ? { ...item, title: 'Wheelset manufacturing' } : item))
 const activePairIndex = ref(0)
 const activeItemIndex = ref(0)
 const mobilePairCount = computed(() => Math.ceil(mobileItems.value.length / 2))

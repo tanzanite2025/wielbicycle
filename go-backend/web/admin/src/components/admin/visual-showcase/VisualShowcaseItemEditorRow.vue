@@ -1,12 +1,12 @@
 <template>
   <div class="grid gap-3 rounded-xl border border-border/80 bg-background p-3 lg:grid-cols-[9rem_minmax(0,1fr)] lg:items-start">
     <div class="min-w-0 space-y-2">
-      <div class="aspect-square overflow-hidden rounded-lg bg-muted">
+      <div class="aspect-video overflow-hidden rounded-lg bg-muted">
         <img
           v-if="item.image_url"
           :src="item.image_url"
           :alt="item.alt_text"
-          class="size-full object-cover"
+          class="size-full object-contain"
         />
         <div v-else class="flex size-full items-center justify-center text-muted-foreground">
           <ImagePlus class="size-6 opacity-50" />
@@ -94,7 +94,10 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { translateAdmin as t } from '@/i18n'
 import { formatBytes, UPLOAD_SPECS, uploadSpecAccept, validateUploadFile, type UploadValidationResult } from '@/lib/uploadSpecs'
-import { HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION } from '@/modules/visual-showcase/visualShowcaseTypes'
+import {
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+} from '@/modules/visual-showcase/visualShowcaseTypes'
 import type {
   VisualShowcaseAdministrationItemFormState,
   VisualShowcaseAdministrationUploadRequest,
@@ -145,7 +148,8 @@ const visualShowcaseImageValidationMessage = (validation: UploadValidationResult
       return t('visualShowcase.validation.imageRead')
     case 'exactDimensions':
       return t('visualShowcase.validation.fileDimensions', {
-        dimension: HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION,
+        width: HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+        height: HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
         actualWidth: validation.width ?? '-',
         actualHeight: validation.height ?? '-',
       })

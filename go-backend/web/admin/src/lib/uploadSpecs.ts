@@ -1,3 +1,8 @@
+import {
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
+  HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+} from '@/modules/visual-showcase/visualShowcaseTypes'
+
 export type UploadSpecCode =
   | 'product_image'
   | 'product_description_image'
@@ -126,18 +131,16 @@ export const UPLOAD_SPECS: Record<UploadSpecCode, UploadSpec> = {
     code: 'visual_showcase_home_hero',
     kind: 'image',
     label: '首页首屏视觉展示图片',
-    description: '首页首屏 9 个固定位置的视觉展示',
+    description: '首页首屏轮播图片',
     acceptedExtensions: imageExtensions,
     acceptedContentTypes: imageTypes,
     ...productLimits,
-    exactWidth: 600,
-    exactHeight: 600,
-    recommendedWidth: 600,
-    recommendedHeight: 600,
-    aspectRatioWidth: 1,
-    aspectRatioHeight: 1,
-    aspectRatioLabel: '1:1',
-    qualityNote: '必须是 600×600 px，供首页首屏 9 个固定位置使用。',
+    exactWidth: HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH,
+    exactHeight: HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT,
+    aspectRatioWidth: 16,
+    aspectRatioHeight: 9,
+    aspectRatioLabel: '16:9',
+    qualityNote: `新上传图片必须为 ${HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH} × ${HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT} 像素。`,
   },
   visual_showcase_editorial: {
     code: 'visual_showcase_editorial',
