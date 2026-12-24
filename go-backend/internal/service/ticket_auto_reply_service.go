@@ -114,6 +114,9 @@ func (s *TicketService) deliverAutoReply(t *ticket.Ticket, rule ticket.AutoReply
 	if s.customerServiceRealtimeOutbox == nil {
 		return "", false, nil, errors.New("customer-service realtime outbox is unavailable")
 	}
+	// FAQ metadata is expanded for the delivered message. The locked snapshot
+	// must stay byte-for-byte comparable with the normalized database rule.
+	authoritativeRule := rule
 	var selectedFAQ *faq.FAQ
 	if strings.EqualFold(strings.TrimSpace(rule.MessageType), "faq") {
 		var err error
@@ -176,7 +179,7 @@ func (s *TicketService) deliverAutoReply(t *ticket.Ticket, rule ticket.AutoReply
 				CustomerServiceRealtimeActor{Kind: "system"},
 			)
 		},
-		&rule,
+		&authoritativeRule,
 	)
 	if errors.Is(err, repository.ErrAutoReplyRuleChangedBeforeDelivery) {
 		return "", false, nil, nil

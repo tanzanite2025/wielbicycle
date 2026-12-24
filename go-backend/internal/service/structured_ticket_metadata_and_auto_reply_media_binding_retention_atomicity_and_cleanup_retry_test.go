@@ -53,7 +53,7 @@ func structuredProductMetadataForMediaTest(t *testing.T, reference string) strin
 }
 
 func structuredAutoReplyInputForMediaTest(metadata string) AutoReplyRuleInput {
-	return AutoReplyRuleInput{Type: "welcome", ReplyMessage: "Synthetic structured reply", Locale: "en", MessageType: "product", Metadata: metadata, IsActive: true}
+	return AutoReplyRuleInput{Type: "keyword", TriggerKeyword: "structured-media", ReplyMessage: "Synthetic structured reply", Locale: "en", MessageType: "product", Metadata: metadata, IsActive: true}
 }
 
 func TestStructuredTicketAndAutoReplyMetadataExactReferenceCoverageAndNavigationExclusion(t *testing.T) {
@@ -194,7 +194,7 @@ func TestStructuredAutoReplyCanonicalMediaDeliveryAndStaleRuleSnapshotsCannotRes
 	rule, err := tickets.CreateAutoReplyRule(structuredAutoReplyInputForMediaTest(structuredProductMetadataForMediaTest(t, "https://shop.example.test/uploads/"+asset.StorageKey)))
 	require.NoError(t, err)
 	require.Contains(t, rule.Metadata, asset.URL)
-	_, _, message, err := tickets.deliverAutoReply(&conversation, *rule, "en", "welcome")
+	_, _, message, err := tickets.deliverAutoReply(&conversation, *rule, "en", "keyword")
 	require.NoError(t, err)
 	require.NotNil(t, message)
 	require.Contains(t, message.Metadata, `9007199254740997`)
@@ -203,11 +203,11 @@ func TestStructuredAutoReplyCanonicalMediaDeliveryAndStaleRuleSnapshotsCannotRes
 	require.Equal(t, 2, report.Total)
 	_, err = tickets.UpdateAutoReplyRule(rule.ID, structuredAutoReplyInputForMediaTest(`{"url":"/products/detached"}`))
 	require.NoError(t, err)
-	_, _, stale, err := tickets.deliverAutoReply(&conversation, *rule, "en", "welcome")
+	_, _, stale, err := tickets.deliverAutoReply(&conversation, *rule, "en", "keyword")
 	require.NoError(t, err)
 	require.Nil(t, stale)
 	require.NoError(t, tickets.DeleteAutoReplyRule(rule.ID))
-	_, _, stale, err = tickets.deliverAutoReply(&conversation, *rule, "en", "welcome")
+	_, _, stale, err = tickets.deliverAutoReply(&conversation, *rule, "en", "keyword")
 	require.NoError(t, err)
 	require.Nil(t, stale)
 	report, err = assets.GetAssetReferences(asset.ID)
@@ -224,6 +224,7 @@ func TestStructuredAutoReplyExactHistoricalFieldsMayRemainButCannotBeMovedRestor
 			rule := ticket.AutoReplyRule{Type: "welcome", ReplyMessage: "Historical card", MessageType: "product", Metadata: structuredProductMetadataForMediaTest(t, reference), IsActive: true, Locale: "en"}
 			require.NoError(t, db.Create(&rule).Error)
 			input := structuredAutoReplyInputForMediaTest(rule.Metadata)
+			input.Type = rule.Type
 			input.ReplyMessage = "Edited caption"
 			retained, err := tickets.UpdateAutoReplyRule(rule.ID, input)
 			require.NoError(t, err)
@@ -239,7 +240,9 @@ func TestStructuredAutoReplyExactHistoricalFieldsMayRemainButCannotBeMovedRestor
 			moved.Metadata = fmt.Sprintf(`{"url":%q}`, reference)
 			_, err = tickets.UpdateAutoReplyRule(rule.ID, moved)
 			require.ErrorIs(t, err, ErrInvalidAutoReplyRule)
-			_, err = tickets.UpdateAutoReplyRule(rule.ID, structuredAutoReplyInputForMediaTest(`{"url":"/products/no-image"}`))
+			detached := structuredAutoReplyInputForMediaTest(`{"url":"/products/no-image"}`)
+			detached.Type = rule.Type
+			_, err = tickets.UpdateAutoReplyRule(rule.ID, detached)
 			require.NoError(t, err)
 			_, err = tickets.UpdateAutoReplyRule(rule.ID, input)
 			require.ErrorIs(t, err, ErrInvalidAutoReplyRule)

@@ -299,7 +299,7 @@ func TestPostgreSQLStructuredAutoReplyRechecksLockedRuleAfterConcurrentDetachmen
 			}
 			results := make(chan error, 1)
 			go func() {
-				_, _, message, err := tickets.deliverAutoReply(&env.conversation, *rule, "en", "welcome")
+				_, _, message, err := tickets.deliverAutoReply(&env.conversation, *rule, "en", "keyword")
 				if err == nil && message != nil {
 					err = fmt.Errorf("stale rule created a new message")
 				}
@@ -331,7 +331,7 @@ func TestPostgreSQLStructuredAutoReplyFreshCreateAndUpdateSnapshotsRespectDataba
 			rule, err = tickets.UpdateAutoReplyRule(rule.ID, input)
 			require.NoError(t, err)
 		}
-		_, _, message, err := tickets.deliverAutoReply(&env.conversation, *rule, "en", "welcome")
+		_, _, message, err := tickets.deliverAutoReply(&env.conversation, *rule, "en", "keyword")
 		require.NoError(t, err)
 		require.NotNil(t, message, "a current rule must send successfully with database timestamp precision")
 		require.Contains(t, message.Metadata, "9007199254740997")
