@@ -155,7 +155,7 @@ func (client *AzureTranslatorTextHTTPClient) TranslateTextsToLocales(ctx context
 			Message:   "Azure Translator request failed before receiving a response",
 		}
 	}
-	defer httpResponse.Body.Close()
+	defer func() { _ = httpResponse.Body.Close() }()
 
 	if httpResponse.StatusCode < http.StatusOK || httpResponse.StatusCode >= http.StatusMultipleChoices {
 		return nil, azureTranslatorHTTPError(httpResponse.StatusCode)

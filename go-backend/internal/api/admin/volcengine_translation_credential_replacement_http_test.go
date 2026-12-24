@@ -55,7 +55,7 @@ func TestVolcengineTranslationCredentialsCanBeReplacedWithoutRestartingThePrevie
 	const previewURL = "/api/admin/seo/home/translation-preview"
 	sendRequest := func(method, path, role, body string, expectedStatus int) string {
 		t.Helper()
-		req := httptest.NewRequest(method, path, strings.NewReader(body))
+		req := httptest.NewRequestWithContext(t.Context(), method, path, strings.NewReader(body))
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Test-Role", role)
 		rec := httptest.NewRecorder()

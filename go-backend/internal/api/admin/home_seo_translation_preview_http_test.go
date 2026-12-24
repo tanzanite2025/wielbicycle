@@ -42,7 +42,7 @@ func requestHomeSEOTranslationPreviewForRole(t *testing.T, provider translation.
 	registerBusinessRoutes(adminGroup, nil, nil, handler, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 	payload, err := json.Marshal(body)
 	require.NoError(t, err)
-	request := httptest.NewRequest(http.MethodPost, "/api/admin/seo/home/translation-preview", bytes.NewReader(payload))
+	request := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/api/admin/seo/home/translation-preview", bytes.NewReader(payload))
 	request.Header.Set("Content-Type", "application/json")
 	recorder := httptest.NewRecorder()
 	router.ServeHTTP(recorder, request)

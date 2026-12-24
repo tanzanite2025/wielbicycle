@@ -1,12 +1,13 @@
 package service
 
 import (
-	"commerce-platform/internal/domain/ticket"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"net/url"
 	"strings"
+
+	"commerce-platform/internal/domain/ticket"
 )
 
 func normalizeAutoReplyRuleInput(input AutoReplyRuleInput, existing *ticket.AutoReplyRule) (*ticket.AutoReplyRule, error) {
@@ -136,21 +137,21 @@ func validateAutoReplyMetadata(ruleType, messageType, raw string) error {
 	}
 	switch messageType {
 	case "link":
-		if err := validateStructuredURL(payload, "url", true, true); err != nil {
+		if err := validateStructuredURL(payload, "url", true); err != nil {
 			return fmt.Errorf("%w: link url is invalid: %v", ErrInvalidAutoReplyRule, err)
 		}
-		if err := validateStructuredURL(payload, "thumbnail", true, false); err != nil {
+		if err := validateStructuredURL(payload, "thumbnail", false); err != nil {
 			return fmt.Errorf("%w: link thumbnail is invalid: %v", ErrInvalidAutoReplyRule, err)
 		}
 	case "product":
-		if err := validateStructuredURL(payload, "url", true, false); err != nil {
+		if err := validateStructuredURL(payload, "url", false); err != nil {
 			return fmt.Errorf("%w: product url is invalid: %v", ErrInvalidAutoReplyRule, err)
 		}
-		if err := validateStructuredURL(payload, "thumbnail", true, false); err != nil {
+		if err := validateStructuredURL(payload, "thumbnail", false); err != nil {
 			return fmt.Errorf("%w: product thumbnail is invalid: %v", ErrInvalidAutoReplyRule, err)
 		}
 	case "order":
-		if err := validateStructuredURL(payload, "url", true, false); err != nil {
+		if err := validateStructuredURL(payload, "url", false); err != nil {
 			return fmt.Errorf("%w: order url is invalid: %v", ErrInvalidAutoReplyRule, err)
 		}
 	case "faq":
@@ -160,10 +161,10 @@ func validateAutoReplyMetadata(ruleType, messageType, raw string) error {
 		if err := validateStructuredString(payload, "question", true); err != nil {
 			return fmt.Errorf("%w: faq question is invalid: %v", ErrInvalidAutoReplyRule, err)
 		}
-		if err := validateStructuredURL(payload, "url", true, true); err != nil {
+		if err := validateStructuredURL(payload, "url", true); err != nil {
 			return fmt.Errorf("%w: faq url is invalid: %v", ErrInvalidAutoReplyRule, err)
 		}
-		if err := validateStructuredURL(payload, "answer_image_url", true, false); err != nil {
+		if err := validateStructuredURL(payload, "answer_image_url", false); err != nil {
 			return fmt.Errorf("%w: faq answer_image_url is invalid: %v", ErrInvalidAutoReplyRule, err)
 		}
 	}
@@ -208,7 +209,7 @@ func validateStructuredString(payload map[string]interface{}, key string, requir
 	return nil
 }
 
-func validateStructuredURL(payload map[string]interface{}, key string, allowRelative, required bool) error {
+func validateStructuredURL(payload map[string]interface{}, key string, required bool) error {
 	value, exists := payload[key]
 	if !exists {
 		if required {
@@ -224,10 +225,10 @@ func validateStructuredURL(payload map[string]interface{}, key string, allowRela
 	if raw == "" && !required {
 		return nil
 	}
-	return validateAutoReplyURL(raw, allowRelative)
+	return validateAutoReplyURL(raw)
 }
 
-func validateAutoReplyURL(value string, allowRelative bool) error {
+func validateAutoReplyURL(value string) error {
 	value = strings.TrimSpace(value)
 	if value == "" || strings.IndexFunc(value, func(r rune) bool { return r < 0x20 }) >= 0 {
 		return errors.New("url is empty or contains control characters")
@@ -236,7 +237,7 @@ func validateAutoReplyURL(value string, allowRelative bool) error {
 	if err != nil {
 		return err
 	}
-	if allowRelative && strings.HasPrefix(value, "/") && !strings.HasPrefix(value, "//") {
+	if strings.HasPrefix(value, "/") && !strings.HasPrefix(value, "//") {
 		return nil
 	}
 	if parsed.Scheme != "http" && parsed.Scheme != "https" {

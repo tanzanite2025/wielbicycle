@@ -23,7 +23,7 @@ const volcengineTranslateTextEndpoint = "https://translate.volcengineapi.com/?Ac
 var volcengineTranslateErrorCodeFormat = regexp.MustCompile(`^(-?[0-9]{1,8}|[A-Za-z][A-Za-z0-9_.-]{0,63})$`)
 
 var ErrMalformedVolcengineAccessKeyID = errors.New("请在第一栏填写火山引擎「访问密钥」中的完整 Access Key ID（长期密钥 ID 以 AKLT 开头）")
-var ErrMalformedVolcengineSecretAccessKey = errors.New("Secret Access Key 含有空白或不可见字符，请重新粘贴对应的密钥值")
+var ErrMalformedVolcengineSecretAccessKey = errors.New("提供的 Secret Access Key 含有空白或不可见字符，请重新粘贴对应的密钥值")
 
 func ValidateVolcengineTranslationCredentialFormat(accessKeyID, secretAccessKey string) error {
 	if strings.Contains(accessKeyID, "=") {
@@ -51,7 +51,7 @@ type VolcengineTextTranslationClient struct {
 func NewVolcengineTextTranslationClient(accessKeyID, secretAccessKey string) (*VolcengineTextTranslationClient, error) {
 	accessKeyID, secretAccessKey = strings.TrimSpace(accessKeyID), strings.TrimSpace(secretAccessKey)
 	if accessKeyID == "" || secretAccessKey == "" {
-		return nil, errors.New("Volcengine TranslateText requires both an access key ID and a secret access key")
+		return nil, errors.New("volcengine TranslateText requires both an access key ID and a secret access key")
 	}
 	return &VolcengineTextTranslationClient{
 		credentials: base.Credentials{
@@ -140,7 +140,7 @@ func validateVolcengineTranslateTextRequest(request BatchTextTranslationRequest)
 		return TranslationProviderError{Kind: TranslationProviderErrorKindInvalidInput, Message: message}
 	}
 	if request.ContentType != "" && request.ContentType != TranslationProviderContentTypePlainText {
-		return invalidInput("Volcengine TranslateText requires plain text")
+		return invalidInput("volcengine TranslateText requires plain text")
 	}
 	if volcengineTranslateLanguageCode(request.SourceLocale) == "" || len(request.TargetLocales) == 0 {
 		return invalidInput("source and target languages are required")
@@ -195,7 +195,7 @@ func (client *VolcengineTextTranslationClient) translateTextsToOneVolcengineLang
 			return nil, TranslationProviderError{Kind: TranslationProviderErrorKindNetwork, Retryable: true, Message: "Volcengine translation request failed"}
 		}
 	}
-	defer response.Body.Close()
+	defer func() { _ = response.Body.Close() }()
 	var decoded struct {
 		ResponseMetadata struct{ Error *struct{ Code string } }
 		TranslationList  []struct{ Translation string }

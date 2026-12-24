@@ -1,14 +1,15 @@
 package service
 
 import (
-	"commerce-platform/internal/domain/faq"
-	"commerce-platform/internal/domain/ticket"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"net/url"
 	"strconv"
 	"strings"
+
+	"commerce-platform/internal/domain/faq"
+	"commerce-platform/internal/domain/ticket"
 )
 
 func (s *TicketService) validateSelectedWebsiteFAQsBeforeSavingAutoReply(rule ticket.AutoReplyRule) error {

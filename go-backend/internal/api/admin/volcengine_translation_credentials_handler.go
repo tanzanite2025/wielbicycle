@@ -24,7 +24,7 @@ func (h *ServiceCenterHandler) GetVolcengineTranslationCredentialStatus(c *gin.C
 func (h *ServiceCenterHandler) ReplaceVolcengineTranslationCredentials(c *gin.Context) {
 	c.Header("Cache-Control", "no-store")
 	event := adminAuditEvent{StartedAt: adminAuditStartedAt(), Action: adminAuditActionUpdate, Resource: "volcengine_translation_credentials", Status: adminAuditStatusFailed}
-	defer func() { recordAdminAudit(h.auditService, c, event) }()
+	defer func() { _ = recordAdminAudit(h.auditService, c, event) }()
 	var credentials service.VolcengineTranslationCredentials
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 16<<10)
 	if err := c.ShouldBindJSON(&credentials); err != nil {

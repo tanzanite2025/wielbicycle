@@ -1,12 +1,13 @@
 package service
 
 import (
-	"commerce-platform/internal/domain/ticket"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"strconv"
 	"strings"
+
+	"commerce-platform/internal/domain/ticket"
 )
 
 func buildAutoReplyMetadata(rule ticket.AutoReplyRule, locale, trigger, dedupeKey string) string {

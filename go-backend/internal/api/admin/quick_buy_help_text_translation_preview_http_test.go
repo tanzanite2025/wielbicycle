@@ -67,7 +67,7 @@ func TestQuickBuyHelpTextTranslationPreviewValidatesTheSourcePermissionsAndAllTa
 			registerProductRoutes(group, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, handler, nil)
 			body, err := json.Marshal(gin.H{"source_locale": tc.sourceLocale, "help_text": tc.sourceText})
 			require.NoError(t, err)
-			request := httptest.NewRequest(http.MethodPost, "/api/admin/quick-buy/help-text/translation-preview", bytes.NewReader(body))
+			request := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/api/admin/quick-buy/help-text/translation-preview", bytes.NewReader(body))
 			request.Header.Set("Content-Type", "application/json")
 			response := httptest.NewRecorder()
 			router.ServeHTTP(response, request)

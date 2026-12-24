@@ -2,21 +2,23 @@ package admin
 
 import (
 	"bytes"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+
+	"github.com/gin-gonic/gin"
+	"github.com/glebarez/sqlite"
+	"github.com/stretchr/testify/require"
+	"gorm.io/gorm"
+
 	seoapi "commerce-platform/internal/api/admin/seo"
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/domain/seo"
 	"commerce-platform/internal/pkg/locales"
 	"commerce-platform/internal/repository"
 	"commerce-platform/internal/service"
-	"encoding/json"
-	"fmt"
-	"github.com/gin-gonic/gin"
-	"github.com/glebarez/sqlite"
-	"github.com/stretchr/testify/require"
-	"gorm.io/gorm"
-	"net/http"
-	"net/http/httptest"
-	"testing"
 )
 
 func TestCategorySEOAllTwentyLocalesCommitTogetherAndCanRetryAfterALateWriteFails(t *testing.T) {
@@ -47,7 +49,7 @@ func TestCategorySEOAllTwentyLocalesCommitTogetherAndCanRetryAfterALateWriteFail
 		body, err := json.Marshal(gin.H{"changes": changes})
 		require.NoError(t, err)
 		response := httptest.NewRecorder()
-		router.ServeHTTP(response, httptest.NewRequest(http.MethodPut, fmt.Sprintf("/api/admin/seo/categories/%d/locales", category.ID), bytes.NewReader(body)))
+		router.ServeHTTP(response, httptest.NewRequestWithContext(t.Context(), http.MethodPut, fmt.Sprintf("/api/admin/seo/categories/%d/locales", category.ID), bytes.NewReader(body)))
 		return response
 	}
 	var changes []seo.CategoryResourceUpdateRequest

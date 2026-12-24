@@ -1,10 +1,11 @@
 package service
 
 import (
-	"commerce-platform/internal/domain/ticket"
 	"errors"
 	"fmt"
 	"strings"
+
+	"commerce-platform/internal/domain/ticket"
 )
 
 var (
