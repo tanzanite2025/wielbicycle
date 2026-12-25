@@ -18,6 +18,7 @@ type HomeVisualTileRepository struct {
 }
 
 var ErrVisualShowcaseTransactionalImageBindingValidationUnavailable = errors.New("transactional visual showcase image binding validation is unavailable")
+var ErrVisualShowcaseCardConfigurationStale = errors.New("visual showcase cards changed since they were loaded")
 
 func NewHomeVisualTileRepository(db *gorm.DB) *HomeVisualTileRepository {
 	return &HomeVisualTileRepository{db: db}
@@ -111,6 +112,7 @@ func (r *HomeVisualTileRepository) ReplaceItems(
 	locale string,
 	items []homevisualtile.Tile,
 	afterReplace func(tx *gorm.DB, previous []homevisualtile.Tile) error,
+	loadedVersions ...[]homevisualtile.VisualShowcaseCardVersion,
 ) error {
 	key := strings.TrimSpace(tileSetKey)
 	normalizedLocale := strings.TrimSpace(locale)
@@ -121,6 +123,20 @@ func (r *HomeVisualTileRepository) ReplaceItems(
 			Where("showcase_key = ? AND locale = ?", key, normalizedLocale).
 			Order("id ASC").Find(&previous).Error; err != nil {
 			return err
+		}
+		if len(loadedVersions) > 0 {
+			versionsBySlot := make(map[int]homevisualtile.VisualShowcaseCardVersion, len(loadedVersions[0]))
+			for _, version := range loadedVersions[0] {
+				versionsBySlot[version.DesktopOrder] = version
+			}
+			if len(previous) != len(versionsBySlot) {
+				return ErrVisualShowcaseCardConfigurationStale
+			}
+			for _, card := range previous {
+				if !versionsBySlot[card.DesktopOrder].MatchesCard(card) {
+					return ErrVisualShowcaseCardConfigurationStale
+				}
+			}
 		}
 		for index := range items {
 			items[index].ID = 0
@@ -156,6 +172,7 @@ func (r *HomeVisualTileRepository) ReplaceItems(
 func (r *HomeVisualTileRepository) SaveSingleVisualShowcaseItem(
 	tile *homevisualtile.Tile,
 	afterSave func(tx *gorm.DB, previous *homevisualtile.Tile) error,
+	loadedVersion ...homevisualtile.VisualShowcaseCardVersion,
 ) error {
 	if r == nil || r.db == nil {
 		return gorm.ErrInvalidDB
@@ -171,6 +188,9 @@ func (r *HomeVisualTileRepository) SaveSingleVisualShowcaseItem(
 			First(&current).Error
 		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 			return err
+		}
+		if len(loadedVersion) > 0 && (loadedVersion[0].DesktopOrder != tile.DesktopOrder || !loadedVersion[0].MatchesCard(current)) {
+			return ErrVisualShowcaseCardConfigurationStale
 		}
 
 		var previous *homevisualtile.Tile

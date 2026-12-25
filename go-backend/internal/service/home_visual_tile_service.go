@@ -280,6 +280,7 @@ func (s *HomeVisualTileService) ReplaceAdminItems(
 	tileSetKey string,
 	locale string,
 	inputs []HomeVisualTileInput,
+	loadedVersions ...[]homevisualtile.VisualShowcaseCardVersion,
 ) ([]homevisualtile.Tile, error) {
 	key := strings.TrimSpace(tileSetKey)
 	normalizedLocale := strings.TrimSpace(locale)
@@ -321,7 +322,7 @@ func (s *HomeVisualTileService) ReplaceAdminItems(
 			return eventErr
 		}
 		return s.outbox.WithTx(tx).CreateEvent(event)
-	}); err != nil {
+	}, loadedVersions...); err != nil {
 		return nil, err
 	}
 	items, err := s.repo.ListItems(key, normalizedLocale, false)
@@ -337,6 +338,7 @@ func (s *HomeVisualTileService) SaveSingleVisualShowcaseAdminItem(
 	tileSetKey string,
 	locale string,
 	input HomeVisualTileInput,
+	loadedVersion ...homevisualtile.VisualShowcaseCardVersion,
 ) ([]homevisualtile.Tile, error) {
 	key := strings.TrimSpace(tileSetKey)
 	normalizedLocale := strings.TrimSpace(locale)
@@ -385,7 +387,7 @@ func (s *HomeVisualTileService) SaveSingleVisualShowcaseAdminItem(
 			return eventErr
 		}
 		return s.outbox.WithTx(tx).CreateEvent(event)
-	})
+	}, loadedVersion...)
 	if err != nil {
 		return nil, err
 	}
@@ -415,7 +417,7 @@ func (s *HomeVisualTileService) buildHomeVisualTile(
 		title, caption, altText = "", "", ""
 	} else if title == "" {
 		return homevisualtile.Tile{}, ErrHomeVisualTileTitleRequired
-	} else if altText == "" {
+	} else if altText == "" && !definition.allowsEmptyAltText {
 		return homevisualtile.Tile{}, ErrHomeVisualTileAltTextRequired
 	}
 	imageURL := strings.TrimSpace(input.ImageURL)

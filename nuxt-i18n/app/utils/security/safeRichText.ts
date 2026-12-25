@@ -14,6 +14,7 @@ interface ParsedHtmlNode {
 
 export interface SafeRichTextOptions {
   mediaOrigins?: Iterable<string | null | undefined>
+  anchorIdPrefix?: string
 }
 
 interface SafeRichTextRuntimeConfig {
@@ -25,6 +26,7 @@ interface SafeRichTextRuntimeConfig {
 
 interface RenderContext {
   mediaOrigins: ReadonlySet<string>
+  anchorIdPrefix?: string
 }
 
 const allowedTags = new Set([
@@ -179,6 +181,7 @@ const renderContext = (options: SafeRichTextOptions = {}): RenderContext => {
 
   return {
     mediaOrigins: new Set(mediaOrigins),
+    anchorIdPrefix: options.anchorIdPrefix,
   }
 }
 
@@ -305,6 +308,11 @@ const attributesForNode = (
 
   for (const attribute of node.attrs || []) {
     const name = attribute.name.toLowerCase()
+    if (name === 'id' && tagName === 'div' && context.anchorIdPrefix
+      && attribute.value.startsWith(context.anchorIdPrefix) && /^[a-z0-9_-]+$/.test(attribute.value)) {
+      attributes.id = attribute.value
+      continue
+    }
     const isAllowed = name === 'class'
       || name === 'style'
       || name.startsWith('aria-')

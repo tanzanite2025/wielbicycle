@@ -33,6 +33,7 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   placeholder?: string
   ariaLabel?: string
+  sectionAnchorPrefix?: string
   uploadImage?: (formData: FormData) => Promise<MediaAsset>
   uploadSpecCode?: UploadSpecCode
 }>(), {
@@ -124,6 +125,10 @@ const sanitizeRichTextHTML = (html: string): string => {
     if (!allowedRichTextTags.has(tagName)) return children
 
     const cleanElement = document.createElement(tagName)
+    const sectionAnchor = node.getAttribute('id') || ''
+    if (props.sectionAnchorPrefix && tagName === 'div' && sectionAnchor.startsWith(props.sectionAnchorPrefix) && /^[a-z0-9_-]+$/.test(sectionAnchor)) {
+      cleanElement.id = sectionAnchor
+    }
     for (const attribute of ['dir', 'lang', 'title']) {
       const value = node.getAttribute(attribute)
       if (value) cleanElement.setAttribute(attribute, value.slice(0, 500))
@@ -148,7 +153,7 @@ const sanitizeRichTextHTML = (html: string): string => {
       const src = safeRichTextURL(node.getAttribute('src') || '', true)
       if (!src) return []
       cleanElement.setAttribute('src', src)
-      cleanElement.setAttribute('alt', '')
+      cleanElement.setAttribute('alt', node.getAttribute('alt') || '')
       cleanElement.setAttribute('loading', 'lazy')
     }
 

@@ -39,6 +39,8 @@ func TestAdminRouteRegistrationHasNoDuplicateRoutes(t *testing.T) {
 		registerMediaAndPreflightRoutes(authenticated, nil, nil, nil, nil, nil)
 		registerCommerceRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerContentRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
+		registerEditableStorefrontPolicyRoutes(authenticated, "/content/warranty-coverage-policy", nil, nil, nil)
+		registerEditableStorefrontPolicyRoutes(authenticated, "/content/accidental-damage-crash-replacement-policy", nil, nil, nil)
 		registerBusinessRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerSystemRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerOperationsRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil)
@@ -59,9 +61,15 @@ func TestAdminRouteRegistrationHasNoDuplicateRoutes(t *testing.T) {
 		"POST /api/admin/shipping/tax-rates/rules",
 		"PUT /api/admin/shipping/tax-rates/rules/:id",
 		"DELETE /api/admin/shipping/tax-rates/rules/:id",
+		"GET /api/admin/content/warranty-coverage-policy",
+		"PUT /api/admin/content/warranty-coverage-policy",
+		"GET /api/admin/content/accidental-damage-crash-replacement-policy",
+		"PUT /api/admin/content/accidental-damage-crash-replacement-policy",
+		"POST /api/admin/content/accidental-damage-crash-replacement-policy/translation-preview",
+		"POST /api/admin/content/accidental-damage-crash-replacement-policy/assets",
 	} {
 		if _, exists := seen[requiredRoute]; !exists {
-			t.Errorf("required tax rate rule route is not registered: %s", requiredRoute)
+			t.Errorf("required admin route is not registered: %s", requiredRoute)
 		}
 	}
 	for _, removedWorkflowRoute := range []string{

@@ -11,12 +11,16 @@ import (
 	"commerce-platform/internal/pkg/websitecontent"
 )
 
+func isEditableStorefrontPolicySettingKey(key string) bool {
+	return key == refundcancellation.Key || key == setting.WarrantyCoveragePolicyKey || key == setting.AccidentalDamageCrashReplacementPolicyKey
+}
+
 func (r *MediaRepository) websiteProfileSettingMediaReferences(query mediaAssetReferenceQuery) ([]media.AssetReference, error) {
 	references := make([]media.AssetReference, 0)
 	if !r.hasTable("settings") {
 		return references, nil
 	}
-	keys := []string{setting.WebsiteProfileKeyAvatarURL, setting.WebsiteProfileKeyFactoryImageURL, setting.WebsiteProfileKeyStatementBody, setting.WebsiteProfileKeyStatementParagraph1, setting.WebsiteProfileKeyStatementParagraph2, refundcancellation.Key}
+	keys := []string{setting.WebsiteProfileKeyAvatarURL, setting.WebsiteProfileKeyFactoryImageURL, setting.WebsiteProfileKeyStatementBody, setting.WebsiteProfileKeyStatementParagraph1, setting.WebsiteProfileKeyStatementParagraph2, refundcancellation.Key, setting.WarrantyCoveragePolicyKey, setting.AccidentalDamageCrashReplacementPolicyKey}
 	for afterID := uint(0); ; {
 		var rows []setting.Setting
 		if err := r.db.Unscoped().Select("id", "key", "locale", "value", "is_public", "deleted_at").Where("id > ? AND key IN ?", afterID, keys).Order("id ASC").Limit(256).Find(&rows).Error; err != nil {
@@ -24,14 +28,17 @@ func (r *MediaRepository) websiteProfileSettingMediaReferences(query mediaAssetR
 		}
 		for _, row := range rows {
 			matches := false
-			if row.Key == refundcancellation.Key {
+			if isEditableStorefrontPolicySettingKey(row.Key) {
 				var policy refundcancellation.Policy
 				if err := json.Unmarshal([]byte(row.Value), &policy); err != nil {
-					return nil, fmt.Errorf("decode retained refund policy media references: %w", err)
+					return nil, fmt.Errorf("decode retained %s media references: %w", row.Key, err)
 				}
-				matches = r.matchesExactRegisteredOrTrustedMediaReference(query, policy.ContactURL)
-				for _, section := range policy.Sections {
-					if section.Image != nil && r.matchesExactRegisteredOrTrustedMediaReference(query, section.Image.URL) {
+				policyMedia, err := collectRefundCancellationPolicyMediaReferences(&policy)
+				if err != nil {
+					return nil, err
+				}
+				for _, reference := range policyMedia.references {
+					if r.matchesExactRegisteredOrTrustedMediaReference(query, *reference.URL) {
 						matches = true
 						break
 					}
@@ -61,6 +68,12 @@ func (r *MediaRepository) websiteProfileSettingMediaReferences(query mediaAssetR
 			if row.Key == refundcancellation.Key {
 				reference.ResourceType = "refund_cancellation_policy_setting"
 				reference.Label = fmt.Sprintf("退款取消政策 · %s", row.Locale)
+			} else if row.Key == setting.WarrantyCoveragePolicyKey {
+				reference.ResourceType = "warranty_coverage_policy_setting"
+				reference.Label = fmt.Sprintf("保修范围 · %s", row.Locale)
+			} else if row.Key == setting.AccidentalDamageCrashReplacementPolicyKey {
+				reference.ResourceType = "accidental_damage_crash_replacement_policy_setting"
+				reference.Label = fmt.Sprintf("意外损坏与撞车替换 · %s", row.Locale)
 			}
 			reference.UsageState = "active"
 			if !row.IsPublic {

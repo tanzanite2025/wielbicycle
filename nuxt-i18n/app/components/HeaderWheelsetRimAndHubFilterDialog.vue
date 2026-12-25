@@ -3,7 +3,7 @@
     <Transition name="header-wheelset-rim-and-hub-filter">
       <div
         v-if="open"
-        class="header-wheelset-rim-and-hub-filter-backdrop tz-mobile-dialog-mask"
+        class="header-wheelset-rim-and-hub-filter-backdrop"
         @click.self="closeDialog"
         @wheel.self.prevent
       >
@@ -34,14 +34,22 @@
             </button>
           </header>
 
+          <ReusablePageSectionUnderlineTabs
+            class="header-wheelset-rim-and-hub-filter-tabs"
+            :tabs="productFinderTabs"
+            :active-id="activeProductFinderTab"
+            :tab-list-label="t('sidebar.productSearch', 'Find products')"
+            @select="selectProductFinderTab"
+          />
+
           <div
-            ref="filterContentRef"
+            v-show="activeProductFinderTab === 'quick-search'"
+            :id="productFinderTabs[0].panelId"
             class="header-wheelset-rim-and-hub-filter-content"
+            role="tabpanel"
+            :aria-labelledby="productFinderTabs[0].tabId"
           >
-            <section class="header-wheelset-rim-and-hub-filter-keyword-card" aria-labelledby="header-product-keyword-search-heading">
-              <h3 id="header-product-keyword-search-heading">
-                {{ t('sidebar.quickSearch', 'Quick Search') }}
-              </h3>
+            <div class="header-wheelset-rim-and-hub-filter-keyword-card">
               <form class="header-wheelset-rim-and-hub-filter-keyword-form" role="search" @submit.prevent="submitKeywordSearch()">
                 <div ref="keywordSearchAreaRef" class="header-wheelset-rim-and-hub-filter-keyword-search-area">
                   <div class="header-wheelset-rim-and-hub-filter-keyword-field">
@@ -112,61 +120,11 @@
                   {{ t('sidebar.productFinder.directSearch', 'Search directly') }}
                 </button>
               </form>
-              <div
-                class="header-wheelset-rim-and-hub-filter-price-row"
-                :aria-label="`${t('filter.price', 'Price')} (${displayCurrency})`"
-              >
-                <span class="header-wheelset-rim-and-hub-filter-price-label">
-                  <span>{{ t('filter.price', 'Price') }}</span>
-                  <strong>{{ displayCurrency }}</strong>
-                </span>
-                <label class="header-wheelset-rim-and-hub-filter-price-input">
-                  <span class="sr-only">{{ t('filter.from', 'From') }}</span>
-                  <input
-                    v-model.number="priceMinimumInput"
-                    type="number"
-                    min="0"
-                    step="1"
-                    inputmode="numeric"
-                    aria-label="Minimum price"
-                    @change="normalizePriceInputs"
-                  >
-                </label>
-                <div class="header-wheelset-rim-and-hub-filter-price-slider" :style="globalPriceTrackStyle">
-                  <input
-                    class="header-wheelset-rim-and-hub-filter-price-slider-input"
-                    type="range"
-                    min="0"
-                    :max="priceSliderMaximum"
-                    :step="priceRangeStep"
-                    :value="priceMinimumSlider"
-                    aria-label="Minimum price slider"
-                    @input="updateMinimumPriceFromSliderEvent"
-                  >
-                  <input
-                    class="header-wheelset-rim-and-hub-filter-price-slider-input"
-                    type="range"
-                    min="0"
-                    :max="priceSliderMaximum"
-                    :step="priceRangeStep"
-                    :value="priceMaximumSlider"
-                    aria-label="Maximum price slider"
-                    @input="updateMaximumPriceFromSliderEvent"
-                  >
-                </div>
-                <label class="header-wheelset-rim-and-hub-filter-price-input">
-                  <span class="sr-only">{{ t('filter.to', 'To') }}</span>
-                  <input
-                    v-model.number="priceMaximumInput"
-                    type="number"
-                    min="0"
-                    step="1"
-                    inputmode="numeric"
-                    aria-label="Maximum price"
-                    @change="normalizePriceInputs"
-                  >
-                </label>
-              </div>
+              <ProductFinderPriceRangeControls
+                v-model="quickSearchPriceRange"
+                :currency="displayCurrency"
+                :default-maximum="defaultPriceRange[1]"
+              />
               <div class="header-wheelset-rim-and-hub-filter-keywords" role="group" :aria-label="t('sidebar.quickSearch', 'Quick Search')">
                 <button
                   v-for="keyword in popularProductSearchKeywords"
@@ -178,120 +136,137 @@
                   {{ keyword }}
                 </button>
               </div>
-            </section>
-
-            <section
-              class="header-wheelset-rim-and-hub-filter-specification-card"
-              aria-labelledby="header-product-specification-filter-heading"
-              :aria-busy="loading || categoriesLoading || isInitializing"
-            >
-              <div class="header-wheelset-rim-and-hub-filter-specification-heading">
-                <h3 id="header-product-specification-filter-heading">
-                  {{ t('sidebar.productFinder.title', 'Filter products by specification') }}
-                </h3>
-              </div>
-
-              <div v-if="!isSelectingCategory" class="header-wheelset-rim-and-hub-filter-category-bar">
-                <button type="button" class="header-wheelset-rim-and-hub-filter-back" @click="isSelectingCategory = true">
-                  <Icon name="lucide:chevron-left" class="rtl:rotate-180" aria-hidden="true" />
-                  {{ t('sidebar.categories', 'Categories') }}
-                </button>
-                <h4 ref="selectedCategoryHeadingRef" tabindex="-1">{{ selectedCategoryName }}</h4>
-              </div>
-
-              <Transition
-                name="header-product-filter-stage"
-                mode="out-in"
-                @after-enter="focusCurrentFilterStageHeading"
-              >
-                <section
-                  v-if="isSelectingCategory"
-                  key="category-picker"
-                  aria-labelledby="header-product-filter-category-heading"
-                >
-                  <h4 id="header-product-filter-category-heading" ref="categoryPickerHeadingRef" tabindex="-1" class="sr-only">
-                    {{ t('sidebar.categories', 'Categories') }}
-                  </h4>
-                  <div v-if="categoriesLoading" class="header-wheelset-rim-and-hub-filter-state" role="status">
-                    {{ t('shopCategoryMenu.loading', 'Loading categories...') }}
-                  </div>
-                  <div v-else-if="categoryLoadError" class="header-wheelset-rim-and-hub-filter-state" role="alert">
-                    <span>{{ t('sidebar.productFinder.loadFailed', 'Product filters could not be loaded.') }}</span>
-                    <button type="button" class="header-wheelset-rim-and-hub-filter-retry" @click="loadCategories()">
-                      {{ t('sidebar.productFinder.retry', 'Try again') }}
-                    </button>
-                  </div>
-                  <div
-                    v-else
-                    class="header-wheelset-rim-and-hub-filter-category-tree-card"
-                    role="radiogroup"
-                    :aria-label="t('sidebar.categories', 'Categories')"
-                  >
-                    <StorefrontProductFilterCategoryTreeBranch
-                      :categories="productCategoryTree"
-                      :selected-category-slug="selectedCategoryFilterSlug"
-                      :selectable-category-slugs="categoriesWithProductFilterDefinitions"
-                      @select="selectProductFilterCategory"
-                    />
-                  </div>
-                </section>
-                <section
-                  v-else
-                  key="specification-filters"
-                  class="header-wheelset-rim-and-hub-filter-specification-options"
-                  :aria-label="selectedCategoryName"
-                >
-                  <div v-if="loading" class="header-wheelset-rim-and-hub-filter-state" role="status">
-                    <Icon name="lucide:loader-circle" class="animate-spin" aria-hidden="true" />
-                    <span>{{ t('sidebar.productFinder.loading', 'Loading product filters…') }}</span>
-                  </div>
-
-                  <div v-else-if="error" class="header-wheelset-rim-and-hub-filter-state header-wheelset-rim-and-hub-filter-state--error" role="alert">
-                    <span>{{ t('sidebar.productFinder.loadFailed', 'Product filters could not be loaded.') }}</span>
-                    <button
-                      type="button"
-                      class="header-wheelset-rim-and-hub-filter-retry"
-                      @click="load(true)"
-                    >
-                      {{ t('sidebar.productFinder.retry', 'Try again') }}
-                    </button>
-                  </div>
-
-                  <div v-else-if="!hasAvailableFilterSections" class="header-wheelset-rim-and-hub-filter-state">
-                    {{ t('sidebar.productFinder.empty', 'No filter options are available for this category yet.') }}
-                  </div>
-                  <ProductSpecificationFilterPanel
-                    v-else
-                    v-model="filterSelection"
-                    :specifications="options?.specifications || []"
-                    :riding-uses="ridingUseOptions"
-                    :wheel-size-options="options?.wheelSizeOptions || []"
-                    :wheel-size-specification-groups="wheelSizeSpecificationGroups"
-                  />
-                </section>
-              </Transition>
-            </section>
+            </div>
           </div>
 
-          <footer class="header-wheelset-rim-and-hub-filter-footer">
-            <button
-              type="button"
-              class="header-wheelset-rim-and-hub-filter-reset"
-              :disabled="!selectedCategoryFilterSlug"
-              @click="resetFilters"
-            >
-              {{ t('sidebar.productFinder.reset', 'Clear filters') }}
-            </button>
-            <button
-              type="button"
-              class="header-wheelset-rim-and-hub-filter-submit"
-              :disabled="isSelectingCategory || isInitializing"
-              @click="submitProductFilter"
-            >
-              {{ t('sidebar.productFinder.viewResults', 'View matching products') }}
-              <Icon name="lucide:arrow-right" aria-hidden="true" />
-            </button>
-          </footer>
+          <div
+            v-show="activeProductFinderTab === 'specification-filters'"
+            :id="productFinderTabs[1].panelId"
+            class="header-wheelset-rim-and-hub-filter-panel"
+            role="tabpanel"
+            :aria-labelledby="productFinderTabs[1].tabId"
+          >
+            <div ref="filterContentRef" class="header-wheelset-rim-and-hub-filter-content">
+              <section
+                class="header-wheelset-rim-and-hub-filter-specification-card"
+                aria-labelledby="header-product-specification-filter-heading"
+                :aria-busy="loading || categoriesLoading"
+              >
+                <div class="header-wheelset-rim-and-hub-filter-specification-heading">
+                  <h3 id="header-product-specification-filter-heading">
+                    {{ t('sidebar.productFinder.title', 'Filter products by specification') }}
+                  </h3>
+                </div>
+
+                <ProductFinderPriceRangeControls
+                  v-model="specificationFilterPriceRange"
+                  class="header-wheelset-rim-and-hub-filter-specification-price"
+                  :currency="displayCurrency"
+                  :default-maximum="defaultPriceRange[1]"
+                />
+
+                <div v-if="!isSelectingCategory" class="header-wheelset-rim-and-hub-filter-category-bar">
+                  <button type="button" class="header-wheelset-rim-and-hub-filter-back" @click="isSelectingCategory = true">
+                    <Icon name="lucide:chevron-left" class="rtl:rotate-180" aria-hidden="true" />
+                    {{ t('sidebar.categories', 'Categories') }}
+                  </button>
+                  <h4 ref="selectedCategoryHeadingRef" tabindex="-1">{{ selectedCategoryName }}</h4>
+                </div>
+
+                <Transition
+                  name="header-product-filter-stage"
+                  mode="out-in"
+                  @after-enter="focusCurrentFilterStageHeading"
+                >
+                  <section
+                    v-if="isSelectingCategory"
+                    key="category-picker"
+                    aria-labelledby="header-product-filter-category-heading"
+                  >
+                    <h4 id="header-product-filter-category-heading" ref="categoryPickerHeadingRef" tabindex="-1" class="sr-only">
+                      {{ t('sidebar.categories', 'Categories') }}
+                    </h4>
+                    <div v-if="categoriesLoading" class="header-wheelset-rim-and-hub-filter-state" role="status">
+                      {{ t('shopCategoryMenu.loading', 'Loading categories...') }}
+                    </div>
+                    <div v-else-if="categoryLoadError" class="header-wheelset-rim-and-hub-filter-state" role="alert">
+                      <span>{{ t('sidebar.productFinder.loadFailed', 'Product filters could not be loaded.') }}</span>
+                      <button type="button" class="header-wheelset-rim-and-hub-filter-retry" @click="loadCategories()">
+                        {{ t('sidebar.productFinder.retry', 'Try again') }}
+                      </button>
+                    </div>
+                    <div
+                      v-else
+                      class="header-wheelset-rim-and-hub-filter-category-tree-card"
+                      role="radiogroup"
+                      :aria-label="t('sidebar.categories', 'Categories')"
+                    >
+                      <StorefrontProductFilterCategoryTreeBranch
+                        :categories="productCategoryTree"
+                        :selected-category-slug="selectedCategoryFilterSlug"
+                        :selectable-category-slugs="categoriesWithProductFilterDefinitions"
+                        @select="selectProductFilterCategory"
+                      />
+                    </div>
+                  </section>
+                  <section
+                    v-else
+                    key="specification-filters"
+                    class="header-wheelset-rim-and-hub-filter-specification-options"
+                    :aria-label="selectedCategoryName"
+                  >
+                    <div v-if="loading" class="header-wheelset-rim-and-hub-filter-state" role="status">
+                      <Icon name="lucide:loader-circle" class="animate-spin" aria-hidden="true" />
+                      <span>{{ t('sidebar.productFinder.loading', 'Loading product filters…') }}</span>
+                    </div>
+
+                    <div v-else-if="error" class="header-wheelset-rim-and-hub-filter-state header-wheelset-rim-and-hub-filter-state--error" role="alert">
+                      <span>{{ t('sidebar.productFinder.loadFailed', 'Product filters could not be loaded.') }}</span>
+                      <button
+                        type="button"
+                        class="header-wheelset-rim-and-hub-filter-retry"
+                        @click="load(true)"
+                      >
+                        {{ t('sidebar.productFinder.retry', 'Try again') }}
+                      </button>
+                    </div>
+
+                    <div v-else-if="!hasAvailableFilterSections" class="header-wheelset-rim-and-hub-filter-state">
+                      {{ t('sidebar.productFinder.empty', 'No filter options are available for this category yet.') }}
+                    </div>
+                    <ProductSpecificationFilterPanel
+                      v-else
+                      v-model="filterSelection"
+                      :specifications="options?.specifications || []"
+                      :riding-uses="ridingUseOptions"
+                      :wheel-size-options="options?.wheelSizeOptions || []"
+                      :wheel-size-specification-groups="wheelSizeSpecificationGroups"
+                    />
+                  </section>
+                </Transition>
+              </section>
+            </div>
+
+            <footer class="header-wheelset-rim-and-hub-filter-footer">
+              <button
+                type="button"
+                class="header-wheelset-rim-and-hub-filter-reset"
+                :disabled="!canResetSpecificationFilters"
+                @click="resetSpecificationFilters"
+              >
+                {{ t('sidebar.productFinder.reset', 'Clear filters') }}
+              </button>
+              <button
+                type="button"
+                class="header-wheelset-rim-and-hub-filter-submit"
+                :disabled="isSelectingCategory"
+                @click="submitProductFilter"
+              >
+                {{ t('sidebar.productFinder.viewResults', 'View matching products') }}
+                <Icon name="lucide:arrow-right" aria-hidden="true" />
+              </button>
+            </footer>
+          </div>
         </section>
       </div>
     </Transition>
@@ -302,6 +277,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { navigateTo, useI18n, useLocalePath } from '#imports'
 import { onClickOutside, useScrollLock } from '@vueuse/core'
+import ReusablePageSectionUnderlineTabs from '~/components/ReusablePageSectionUnderlineTabs.vue'
+import ProductFinderPriceRangeControls from '~/components/product-filters/ProductFinderPriceRangeControls.vue'
 import ProductSpecificationFilterPanel from '~/components/product-filters/ProductSpecificationFilterPanel.vue'
 import StorefrontProductFilterCategoryTreeBranch from '~/components/product-filters/StorefrontProductFilterCategoryTreeBranch.vue'
 import { useProductCategories } from '~/composables/useProductCategories'
@@ -325,6 +302,8 @@ const emit = defineEmits<{
   submit: [payload: ShopSearchPayload]
 }>()
 
+type ProductFinderTab = 'quick-search' | 'specification-filters'
+
 interface ProductSpecificationFilterSelection {
   attributes: Record<string, string[]>
   ridingUses?: string[]
@@ -334,6 +313,21 @@ interface ProductSpecificationFilterSelection {
 const categoriesWithProductFilterDefinitions = new Set(['wheelset', 'carbon-rim', 'hub', 'tire'])
 
 const { t, locale } = useI18n()
+const activeProductFinderTab = ref<ProductFinderTab>('quick-search')
+const productFinderTabs = computed(() => ([
+  {
+    id: 'quick-search',
+    label: t('sidebar.quickSearch', 'Quick Search'),
+    tabId: 'header-product-quick-search-tab',
+    panelId: 'header-product-quick-search-panel',
+  },
+  {
+    id: 'specification-filters',
+    label: t('filter.title', 'Advanced Filters'),
+    tabId: 'header-product-specification-filters-tab',
+    panelId: 'header-product-specification-filters-panel',
+  },
+] as const))
 const localePath = useLocalePath()
 const { displayCurrency } = useStorefrontContext()
 const { fetchShopProducts } = useShopProducts()
@@ -352,14 +346,17 @@ const keywordSuggestionsError = ref(false)
 const keywordSuggestionsSearchCompleted = ref(false)
 const keywordSuggestionsDismissed = ref(false)
 const defaultPriceRange = computed<[number, number]>(() => defaultPriceRangeForCurrency(displayCurrency.value))
-const priceMinimumInput = ref(0)
-const priceMaximumInput = ref(defaultPriceRange.value[1])
-const priceMinimumSlider = ref(0)
-const priceMaximumSlider = ref(defaultPriceRange.value[1])
-const priceRangeStep = 10
+const quickSearchPriceRange = ref<[number, number]>([...defaultPriceRange.value])
+const specificationFilterPriceRange = ref<[number, number]>([...defaultPriceRange.value])
+const canResetSpecificationFilters = computed(() => {
+  const [minimum, maximum] = specificationFilterPriceRange.value
+  const [defaultMinimum, defaultMaximum] = defaultPriceRange.value
+  return Boolean(selectedCategoryFilterSlug.value) || minimum !== defaultMinimum || maximum !== defaultMaximum
+})
 const keywordSearchAreaRef = ref<HTMLElement | null>(null)
 const showKeywordSuggestions = computed(() => (
-  keywordQuery.value.trim().length >= 2
+  activeProductFinderTab.value === 'quick-search'
+  && keywordQuery.value.trim().length >= 2
   && !keywordSuggestionsDismissed.value
   && (keywordSuggestionsLoading.value || keywordSuggestionsSearchCompleted.value)
 ))
@@ -370,80 +367,25 @@ const filterContentRef = ref<HTMLElement | null>(null)
 const categoryPickerHeadingRef = ref<HTMLElement | null>(null)
 const selectedCategoryHeadingRef = ref<HTMLElement | null>(null)
 const isSelectingCategory = ref(true)
-const isInitializing = ref(false)
-let dialogInitializationSequence = 0
 const categorySelectionConfirmationDelayMs = 220
 let categorySelectionTransitionSequence = 0
 let categorySelectionTransitionTimer: ReturnType<typeof setTimeout> | null = null
 const ridingUseOptions = computed(() => selectedCategoryFilterSlug.value === 'hub' ? [] : options.value?.ridingUses || [])
 const wheelSizeSpecificationGroups = computed(() => getSelectableWheelSizeSpecificationGroups(options.value))
 
-const normalizeGlobalPriceRange = (minimum: unknown, maximum: unknown): [number, number] => {
-  const defaultMaximum = defaultPriceRange.value[1]
-  const rawMinimum = Number(minimum)
-  const rawMaximum = Number(maximum)
-  const normalizedMinimum = Number.isFinite(rawMinimum) ? Math.max(0, Math.round(rawMinimum)) : 0
-  const normalizedMaximum = Number.isFinite(rawMaximum) ? Math.max(0, Math.round(rawMaximum)) : defaultMaximum
-  return normalizedMinimum <= normalizedMaximum
-    ? [normalizedMinimum, normalizedMaximum]
-    : [normalizedMaximum, normalizedMinimum]
-}
-
-const setGlobalPriceRange = (minimum: unknown, maximum: unknown) => {
-  const [normalizedMinimum, normalizedMaximum] = normalizeGlobalPriceRange(minimum, maximum)
-  priceMinimumInput.value = normalizedMinimum
-  priceMaximumInput.value = normalizedMaximum
-  priceMinimumSlider.value = normalizedMinimum
-  priceMaximumSlider.value = normalizedMaximum
-}
-
-const globalPriceTrackStyle = computed(() => {
-  const maximum = priceSliderMaximum.value
-  const start = Math.min(100, Math.max(0, (priceMinimumSlider.value / maximum) * 100))
-  const end = Math.min(100, Math.max(start, (priceMaximumSlider.value / maximum) * 100))
-  return {
-    background: `linear-gradient(to right, var(--tz-border-subtle, #d8e0e5) ${start}%, #059669 ${start}%, #059669 ${end}%, var(--tz-border-subtle, #d8e0e5) ${end}%)`,
+watch(defaultPriceRange, (range, previousRange) => {
+  for (const priceRange of [quickSearchPriceRange, specificationFilterPriceRange]) {
+    const [minimum, maximum] = priceRange.value
+    if (minimum === previousRange[0] && maximum === previousRange[1]) priceRange.value = [...range]
   }
 })
 
-const priceSliderMaximum = computed(() => Math.max(
-  defaultPriceRange.value[1],
-  priceMinimumInput.value,
-  priceMaximumInput.value,
-  priceMinimumSlider.value,
-  priceMaximumSlider.value,
-  priceRangeStep,
-))
-
-const updateMinimumPriceFromSlider = (value: number) => {
-  const maximum = Math.max(priceMaximumSlider.value, 0)
-  priceMinimumSlider.value = Math.min(Math.max(0, value), maximum)
-  priceMinimumInput.value = priceMinimumSlider.value
+const selectProductFinderTab = (tab: ProductFinderTab) => {
+  if (activeProductFinderTab.value === tab) return
+  activeProductFinderTab.value = tab
+  keywordSuggestionsDismissed.value = true
+  if (tab === 'specification-filters') void loadCategories()
 }
-
-const updateMinimumPriceFromSliderEvent = (event: Event) => {
-  updateMinimumPriceFromSlider(Number((event.target as HTMLInputElement).value))
-}
-
-const updateMaximumPriceFromSlider = (value: number) => {
-  const minimum = Math.max(priceMinimumSlider.value, 0)
-  priceMaximumSlider.value = Math.max(minimum, value)
-  priceMaximumInput.value = priceMaximumSlider.value
-}
-
-const updateMaximumPriceFromSliderEvent = (event: Event) => {
-  updateMaximumPriceFromSlider(Number((event.target as HTMLInputElement).value))
-}
-
-const normalizePriceInputs = () => {
-  setGlobalPriceRange(priceMinimumInput.value, priceMaximumInput.value)
-}
-
-watch(defaultPriceRange, (range, previousRange) => {
-  const isUsingPreviousDefault = priceMinimumInput.value === (previousRange?.[0] ?? 0)
-    && priceMaximumInput.value === (previousRange?.[1] ?? range[1])
-  if (isUsingPreviousDefault) setGlobalPriceRange(range[0], range[1])
-})
 
 onClickOutside(keywordSearchAreaRef, () => {
   keywordSuggestionsDismissed.value = true
@@ -464,10 +406,7 @@ watch(keywordQuery, (rawQuery, _previousQuery, onCleanup) => {
   keywordSuggestionsLoading.value = true
   const requestController = new AbortController()
   const debounceTimer = setTimeout(() => {
-    const [priceMinimum, priceMaximum] = normalizeGlobalPriceRange(
-      priceMinimumInput.value,
-      priceMaximumInput.value,
-    )
+    const [priceMinimum, priceMaximum] = quickSearchPriceRange.value
     void fetchShopProducts({
       keyword: query,
       page: 1,
@@ -529,22 +468,22 @@ const hasAvailableFilterSections = computed(() => Boolean(
   )),
 ))
 
-watch(isSelectingCategory, (showCategoryPicker) => {
+watch(isSelectingCategory, () => {
   if (filterContentRef.value) filterContentRef.value.scrollTop = 0
   void nextTick(focusCurrentFilterStageHeading)
 }, { flush: 'post' })
 
 const focusCurrentFilterStageHeading = () => {
+  if (!props.open || activeProductFinderTab.value !== 'specification-filters') return
   const heading = isSelectingCategory.value ? categoryPickerHeadingRef.value : selectedCategoryHeadingRef.value
   heading?.focus({ preventScroll: true })
 }
 
-const resetFilters = () => {
+const resetSpecificationFilters = () => {
   cancelCategorySelectionTransition()
-  keywordQuery.value = ''
   selectedCategoryFilterSlug.value = ''
   filterSelection.value = { attributes: {}, unknownAxlePositions: [] }
-  setGlobalPriceRange(0, defaultPriceRange.value[1])
+  specificationFilterPriceRange.value = [...defaultPriceRange.value]
   isSelectingCategory.value = true
 }
 
@@ -573,14 +512,11 @@ const closeDialog = () => {
 const submitKeywordSearch = (rawKeyword = keywordQuery.value) => {
   const query = rawKeyword.trim()
   if (!query) return
-  const priceRange = normalizeGlobalPriceRange(priceMinimumInput.value, priceMaximumInput.value)
-  setGlobalPriceRange(...priceRange)
-
   emit('submit', {
     query,
     filters: {
       attributes: {},
-      priceRange,
+      priceRange: [...quickSearchPriceRange.value],
       currency: displayCurrency.value,
     },
   })
@@ -595,15 +531,13 @@ const selectKeywordProductSuggestion = async (product: ShopProduct) => {
 }
 
 const submitProductFilter = () => {
-  if (isSelectingCategory.value || !selectedCategoryFilterSlug.value || isInitializing.value) return
-  const priceRange = normalizeGlobalPriceRange(priceMinimumInput.value, priceMaximumInput.value)
-  setGlobalPriceRange(...priceRange)
+  if (isSelectingCategory.value || !selectedCategoryFilterSlug.value) return
   const attributes = normalizeWheelSizeFilterAttributes(
     filterSelection.value.attributes,
     options.value?.wheelSizeOptions || [],
   )
   const filters: ShopSearchFiltersPayload = {
-    priceRange,
+    priceRange: [...specificationFilterPriceRange.value],
     currency: displayCurrency.value,
     attributes: Object.fromEntries(Object.entries(attributes)
       .filter(([, values]) => values.length)
@@ -620,34 +554,14 @@ const submitProductFilter = () => {
 watch(
   [() => props.open, locale],
   async ([isOpen]) => {
-    const initializationSequence = ++dialogInitializationSequence
-    if (!isOpen) {
-      isInitializing.value = false
-      keywordQuery.value = ''
-      keywordSuggestionProducts.value = []
-      keywordSuggestionsLoading.value = false
-      keywordSuggestionsSearchCompleted.value = false
-      return
-    }
+    keywordQuery.value = ''
+    if (!isOpen) return
 
-    isInitializing.value = true
-    cancelCategorySelectionTransition()
-    resetFilters()
-
-    try {
-      await nextTick()
-      if (initializationSequence !== dialogInitializationSequence) return
-      closeButtonRef.value?.focus()
-
-      await loadCategories()
-      if (initializationSequence !== dialogInitializationSequence) return
-
-      // Global search always starts with an explicit category choice from the user.
-    } finally {
-      if (initializationSequence === dialogInitializationSequence) {
-        isInitializing.value = false
-      }
-    }
+    activeProductFinderTab.value = 'quick-search'
+    quickSearchPriceRange.value = [...defaultPriceRange.value]
+    resetSpecificationFilters()
+    await nextTick()
+    if (props.open) closeButtonRef.value?.focus()
   },
   { immediate: true, flush: 'post' },
 )
@@ -737,15 +651,28 @@ watch(
   flex: 0 0 auto;
 }
 
+.header-wheelset-rim-and-hub-filter-tabs {
+  flex: 0 0 auto;
+  margin: 0.4rem 1.1rem 0;
+}
+
+.header-wheelset-rim-and-hub-filter-tabs :deep(.reusable-page-section-underline-tabs__tab) {
+  min-height: 2.75rem;
+  font-size: 1rem;
+}
+
+.header-wheelset-rim-and-hub-filter-panel,
 .header-wheelset-rim-and-hub-filter-content {
   display: flex;
   min-height: 0;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 1rem;
+}
+
+.header-wheelset-rim-and-hub-filter-content {
   overflow-y: auto;
   scrollbar-gutter: stable;
-  padding: 1.2rem 3px;
+  padding: 0.8rem 3px;
   overscroll-behavior: contain;
 }
 
@@ -759,7 +686,6 @@ watch(
   box-shadow: 0 8px 22px rgba(15, 23, 42, 0.045);
 }
 
-.header-wheelset-rim-and-hub-filter-keyword-card > h3,
 .header-wheelset-rim-and-hub-filter-specification-heading h3 {
   margin: 0;
   color: var(--tz-text-primary, #18212b);
@@ -772,99 +698,14 @@ watch(
   margin-inline: -1.1rem;
 }
 
+.header-wheelset-rim-and-hub-filter-specification-price {
+  margin-bottom: 0.75rem;
+}
+
 .header-wheelset-rim-and-hub-filter-keyword-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.65rem;
-  margin-top: 0.8rem;
-}
-
-.header-wheelset-rim-and-hub-filter-price-row {
-  display: grid;
-  grid-template-columns: auto minmax(4rem, 6rem) minmax(8rem, 1fr) minmax(4rem, 6rem);
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 0.75rem;
-}
-
-.header-wheelset-rim-and-hub-filter-price-label {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
-  color: var(--tz-text-primary, #18212b);
-  font-size: 0.78rem;
-  font-weight: 760;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.header-wheelset-rim-and-hub-filter-price-label strong {
-  color: #047857;
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-}
-
-.header-wheelset-rim-and-hub-filter-price-input {
-  min-width: 0;
-}
-
-.header-wheelset-rim-and-hub-filter-price-input input {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 2.25rem;
-  padding: 0.25rem 0.45rem;
-  border: 1px solid rgba(20, 32, 43, 0.16);
-  border-radius: 0.55rem;
-  background: var(--tz-surface-subtle, #f8fafb);
-  color: var(--tz-text-primary, #18212b);
-  font: inherit;
-  font-size: 0.82rem;
-  text-align: center;
-}
-
-.header-wheelset-rim-and-hub-filter-price-slider {
-  position: relative;
-  display: flex;
-  height: 1.5rem;
-  min-width: 0;
-  align-items: center;
-  border-radius: 999px;
-  background: var(--tz-border-subtle, #d8e0e5);
-}
-
-.header-wheelset-rim-and-hub-filter-price-slider-input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 1.5rem;
-  margin: 0;
-  appearance: none;
-  background: transparent;
-  pointer-events: none;
-}
-
-.header-wheelset-rim-and-hub-filter-price-slider-input::-webkit-slider-thumb {
-  width: 1rem;
-  height: 1rem;
-  appearance: none;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #059669;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.header-wheelset-rim-and-hub-filter-price-slider-input::-moz-range-thumb {
-  width: 0.75rem;
-  height: 0.75rem;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #059669;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
-  cursor: pointer;
-  pointer-events: auto;
 }
 
 .header-wheelset-rim-and-hub-filter-keyword-search-area {
@@ -1251,24 +1092,28 @@ watch(
   opacity: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .header-wheelset-rim-and-hub-filter-backdrop {
     align-items: flex-end;
+    padding: 0;
   }
 
-  .header-wheelset-rim-and-hub-filter-backdrop .header-wheelset-rim-and-hub-filter-dialog {
-    box-sizing: border-box;
+  .header-wheelset-rim-and-hub-filter-dialog {
     width: 100%;
-    height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
-    max-height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
-    border-radius: 1rem;
+    height: 80vh;
+    height: 80dvh;
+    max-height: none;
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    border-radius: 1rem 1rem 0 0;
   }
 
   .header-wheelset-rim-and-hub-filter-enter-from .header-wheelset-rim-and-hub-filter-dialog,
   .header-wheelset-rim-and-hub-filter-leave-to .header-wheelset-rim-and-hub-filter-dialog {
     transform: translateY(100%);
   }
+}
 
+@media (max-width: 600px) {
   .header-wheelset-rim-and-hub-filter-header {
     gap: 0.65rem;
     padding: 0.35rem 0.9rem 0.3rem;
@@ -1288,9 +1133,8 @@ watch(
     font-size: 0.75rem;
   }
 
-  .header-wheelset-rim-and-hub-filter-content {
-    gap: 0.75rem;
-    padding: 1rem 3px;
+  .header-wheelset-rim-and-hub-filter-tabs {
+    margin-inline: 0.85rem;
   }
 
   .header-wheelset-rim-and-hub-filter-keyword-card,
@@ -1330,26 +1174,6 @@ watch(
     gap: 0.45rem;
   }
 
-  .header-wheelset-rim-and-hub-filter-price-row {
-    grid-template-columns: auto minmax(3.5rem, 4rem) minmax(5rem, 1fr) minmax(3.5rem, 4rem);
-    gap: 0.3rem;
-  }
-
-  .header-wheelset-rim-and-hub-filter-price-label {
-    gap: 0.2rem;
-    font-size: 0.7rem;
-  }
-
-  .header-wheelset-rim-and-hub-filter-price-label strong {
-    font-size: 0.66rem;
-  }
-
-  .header-wheelset-rim-and-hub-filter-price-input input {
-    min-height: 2.1rem;
-    padding-inline: 0.25rem;
-    font-size: 0.76rem;
-  }
-
   .header-wheelset-rim-and-hub-filter-keyword-suggestions {
     max-height: min(14rem, 36vh);
   }
@@ -1362,7 +1186,7 @@ watch(
 
   .header-wheelset-rim-and-hub-filter-footer {
     gap: 0.5rem;
-    padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
+    padding: 0.55rem 0.75rem;
   }
 
   .header-wheelset-rim-and-hub-filter-submit {

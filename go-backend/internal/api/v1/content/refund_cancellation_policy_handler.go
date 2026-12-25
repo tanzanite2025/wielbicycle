@@ -9,6 +9,7 @@ import (
 )
 
 func (h *Handler) GetRefundCancellationPolicy(c *gin.Context) {
+	c.Header("Cache-Control", "no-store, max-age=0")
 	if h.refundCancellationPolicyService == nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "refund and cancellation policy service unavailable"})
 		return
@@ -19,17 +20,20 @@ func (h *Handler) GetRefundCancellationPolicy(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-	c.JSON(http.StatusOK, h.publicRefundCancellationPolicy(result))
+	c.JSON(http.StatusOK, h.publicStorefrontPolicy(result))
 }
 
-func (h *Handler) publicRefundCancellationPolicy(result service.RefundCancellationPolicyResult) service.RefundCancellationPolicyResult {
+func (h *Handler) publicStorefrontPolicy(result service.RefundCancellationPolicyResult) service.RefundCancellationPolicyResult {
+	result.Policy.Intro = storefrontPolicyRichTextWithPublicMediaURLs(h.mediaService, result.Policy.Intro)
 	for index := range result.Policy.Sections {
-		if result.Policy.Sections[index].Image == nil {
+		section := &result.Policy.Sections[index]
+		section.Body = storefrontPolicyRichTextWithPublicMediaURLs(h.mediaService, section.Body)
+		if section.Image == nil {
 			continue
 		}
-		image := *result.Policy.Sections[index].Image
+		image := *section.Image
 		image.URL = publicmedia.URL(h.mediaService, image.URL)
-		result.Policy.Sections[index].Image = &image
+		section.Image = &image
 	}
 	return result
 }

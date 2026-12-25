@@ -15,27 +15,27 @@ import {
 } from '@/modules/visual-showcase/visualShowcaseTypes'
 
 const homeHeroEnglishFallbackLabels = [
-  ['Factory-direct engineering', 'Engineering decisions made close to production.', 'Factory meeting and wheelset engineering discussion'],
-  ['Carbon layup workshop', 'Controlled preparation for consistent carbon wheel parts.', 'Carbon layup workshop for wheelset production'],
-  ['Hub and spoke options', 'Compare the component choices behind a complete wheelset.', 'Hub and spoke parts for carbon wheelsets'],
-  ['Finished carbon rim', 'A close look at the surface and finish of the final rim.', 'Finished carbon rim detail'],
-  ['Final inspection', 'Every wheelset passes final inspection before packing.', 'Wheelset inspection and packing process'],
-  ['Rim profile choices', 'Hooked and hookless profiles for different riding needs.', 'Carbon rim profile choices'],
-  ['CNC machining', 'Accurate drilling supports clean assembly and reliable tension.', 'CNC machining for carbon wheel components'],
-  ['Wheel building and tension', 'Assembly and spoke tension are checked by the wheel builder.', 'Wheel building and spoke tension check'],
-  ['Carbon prepreg preparation', 'Material preparation is part of the finished wheelset story.', 'Carbon prepreg preparation workshop'],
+  ['Factory-direct engineering', 'Engineering decisions made close to production.'],
+  ['Carbon layup workshop', 'Controlled preparation for consistent carbon wheel parts.'],
+  ['Hub and spoke options', 'Compare the component choices behind a complete wheelset.'],
+  ['Finished carbon rim', 'A close look at the surface and finish of the final rim.'],
+  ['Final inspection', 'Every wheelset passes final inspection before packing.'],
+  ['Rim profile choices', 'Hooked and hookless profiles for different riding needs.'],
+  ['CNC machining', 'Accurate drilling supports clean assembly and reliable tension.'],
+  ['Wheel building and tension', 'Assembly and spoke tension are checked by the wheel builder.'],
+  ['Carbon prepreg preparation', 'Material preparation is part of the finished wheelset story.'],
 ] as const
 
 const homeHeroChineseFallbackLabels = [
-  ['工厂直供的工程设计', '工程设计紧贴实际生产。', '工厂会议与轮组工程设计讨论'],
-  ['碳纤维铺层车间', '严格控制准备工序，保持碳纤维轮组零部件的一致性。', '轮组生产中的碳纤维铺层车间'],
-  ['花鼓与辐条选配', '了解整组车轮可使用的不同零部件。', '碳纤维轮组使用的花鼓和辐条零件'],
-  ['碳纤维轮圈成品', '近距离查看轮圈成品的表面和质感。', '碳纤维轮圈成品细节'],
-  ['出厂检验', '每组车轮在包装前都要经过最终检查。', '轮组检查和包装过程'],
-  ['轮圈结构选项', '有钩和无钩轮圈适合不同的骑行需求。', '碳纤维轮圈结构选项'],
-  ['数控加工', '精确钻孔有助于顺利装配并保持可靠的辐条张力。', '碳纤维轮组零部件的数控加工'],
-  ['编轮与张力检查', '编轮师负责检查装配和辐条张力。', '轮组装配和辐条张力检查'],
-  ['碳纤维预浸料准备', '材料准备是轮组生产的一环。', '碳纤维预浸料准备车间'],
+  ['工厂直供的工程设计', '工程设计紧贴实际生产。'],
+  ['碳纤维铺层车间', '严格控制准备工序，保持碳纤维轮组零部件的一致性。'],
+  ['花鼓与辐条选配', '了解整组车轮可使用的不同零部件。'],
+  ['碳纤维轮圈成品', '近距离查看轮圈成品的表面和质感。'],
+  ['出厂检验', '每组车轮在包装前都要经过最终检查。'],
+  ['轮圈结构选项', '有钩和无钩轮圈适合不同的骑行需求。'],
+  ['数控加工', '精确钻孔有助于顺利装配并保持可靠的辐条张力。'],
+  ['编轮与张力检查', '编轮师负责检查装配和辐条张力。'],
+  ['碳纤维预浸料准备', '材料准备是轮组生产的一环。'],
 ] as const
 
 const toInteger = (value: unknown, fallback: number): number => {
@@ -62,10 +62,10 @@ const mobilePairIndex = (value: unknown, fallback: number): number => {
 
 const fallbackForIndex = (
   index: number,
-  labels: readonly (readonly [string, string, string])[],
-): readonly [string, string, string] => labels.length
+  labels: readonly (readonly [string, string])[],
+): readonly [string, string] => labels.length
   ? labels[index % labels.length]
-  : ['', '', '']
+  : ['', '']
 
 const imageURLFromSource = (source: VisualShowcaseAdministrationItemApiRecord): string => (
   text(source.image_url || source.thumbnail_url)
@@ -74,12 +74,12 @@ const imageURLFromSource = (source: VisualShowcaseAdministrationItemApiRecord): 
 const createVisualShowcaseAdministrationItemFormState = (
   index: number,
   source: VisualShowcaseAdministrationItemApiRecord,
-  labels: readonly (readonly [string, string, string])[],
+  labels: readonly (readonly [string, string])[],
   clientIdPrefix = 'home-hero-visual-showcase-item',
   defaultWidth = 900,
   defaultHeight = 1200,
 ): VisualShowcaseAdministrationItemFormState => {
-  const [fallbackTitle, fallbackCaption, fallbackAltText] = fallbackForIndex(index, labels)
+  const [fallbackTitle, fallbackCaption] = fallbackForIndex(index, labels)
   const imageURL = imageURLFromSource(source)
   const thumbnailURL = text(source.thumbnail_url || source.image_url)
 
@@ -93,7 +93,7 @@ const createVisualShowcaseAdministrationItemFormState = (
     storage_key: text(source.storage_key),
     title: text(source.title) || fallbackTitle,
     caption: text(source.caption ?? fallbackCaption),
-    alt_text: text(source.alt_text) || fallbackAltText,
+    alt_text: text(source.alt_text),
     desktop_order: positiveInteger(source.desktop_order, index + 1),
     mobile_pair_index: mobilePairIndex(source.mobile_pair_index, Math.floor(index / 2)),
     target_url: text(source.target_url),
@@ -136,7 +136,6 @@ export const createVisualShowcaseHomeMainProductCategoryAdministrationItemFormSt
   ),
   title: text(source.title),
   caption: text(source.caption),
-  alt_text: text(source.alt_text),
   target_label: '',
   storage_key: '',
   width: 1,
@@ -272,7 +271,6 @@ export const visualShowcaseHomeHeroAdministrationValidationMessage = (
     const position = positiveInteger(row.desktop_order, index + 1)
     if (!imageURL || !storageKey) return translateAdmin('visualShowcase.validation.imageRequired', { position })
     if (!text(row.title)) return translateAdmin('visualShowcase.validation.titleRequired', { position })
-    if (!text(row.alt_text)) return translateAdmin('visualShowcase.validation.altTextRequired', { position })
     const isHorizontalImage = row.width === HOME_HERO_VISUAL_SHOWCASE_IMAGE_WIDTH
       && row.height === HOME_HERO_VISUAL_SHOWCASE_IMAGE_HEIGHT
     const isLegacySquareImage = row.width === HOME_HERO_VISUAL_SHOWCASE_LEGACY_SQUARE_IMAGE_DIMENSION
@@ -319,7 +317,6 @@ export const applyVisualShowcaseUploadToFormState = (
     thumbnail_url: text(upload.thumbnail_url) || text(upload.image_url) || row.thumbnail_url,
     storage_key: text(upload.storage_key) || row.storage_key,
     title: text(row.title) || fallbackTitle,
-    alt_text: text(row.alt_text) || fallbackTitle,
     width: positiveInteger(upload.width, row.width),
     height: positiveInteger(upload.height, row.height),
   }

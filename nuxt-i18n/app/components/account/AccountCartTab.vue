@@ -72,6 +72,7 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import type { CartItem } from '~~/types/cart'
 import { useCart } from '~/composables/useCart'
@@ -92,10 +93,15 @@ const {
   couponOrderCurrency,
   cartCouponInputsLoading,
   isLoadingCart,
+  loadCartForInteraction,
   incrementQuantity,
   decrementQuantity,
   removeFromCart,
 } = useCart()
+
+onMounted(() => {
+  void loadCartForInteraction()
+})
 
 const emit = defineEmits<{
   (event: 'close'): void

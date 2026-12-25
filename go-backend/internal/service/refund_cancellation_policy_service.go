@@ -21,32 +21,47 @@ type RefundCancellationPolicyResult struct {
 	Locale          string                          `json:"locale"`
 	RequestedLocale string                          `json:"requested_locale"`
 	Fallback        bool                            `json:"fallback"`
+	Version         *string                         `json:"version,omitempty"`
 }
 
 type RefundCancellationPolicyService struct {
+	*EditableStorefrontPolicyService
+}
+
+type EditableStorefrontPolicyService struct {
 	settings                       *repository.SettingRepository
 	storefrontHTMLCacheInvalidator *StorefrontHTMLCacheInvalidator
+	settingsKey                    string
+	settingsGroup                  string
+	policyName                     string
+	defaultEnglishPolicy           func() refundcancellationdomain.Policy
 }
 
 func NewRefundCancellationPolicyService(settings *repository.SettingRepository) *RefundCancellationPolicyService {
-	return &RefundCancellationPolicyService{settings: settings}
+	return &RefundCancellationPolicyService{&EditableStorefrontPolicyService{
+		settings:             settings,
+		settingsKey:          refundcancellationdomain.Key,
+		settingsGroup:        refundcancellationdomain.Group,
+		policyName:           "refund and cancellation policy",
+		defaultEnglishPolicy: refundcancellationdomain.DefaultPolicy,
+	}}
 }
 
-func (s *RefundCancellationPolicyService) SetStorefrontHTMLCacheInvalidator(invalidator *StorefrontHTMLCacheInvalidator) {
+func (s *EditableStorefrontPolicyService) SetStorefrontHTMLCacheInvalidator(invalidator *StorefrontHTMLCacheInvalidator) {
 	s.storefrontHTMLCacheInvalidator = invalidator
 }
 
-func (s *RefundCancellationPolicyService) GetPublic(locale string) (RefundCancellationPolicyResult, error) {
+func (s *EditableStorefrontPolicyService) GetPublic(locale string) (RefundCancellationPolicyResult, error) {
 	return s.get(locale, true)
 }
 
-func (s *RefundCancellationPolicyService) GetAdmin(locale string) (RefundCancellationPolicyResult, error) {
+func (s *EditableStorefrontPolicyService) GetAdmin(locale string) (RefundCancellationPolicyResult, error) {
 	return s.get(locale, false)
 }
 
-func (s *RefundCancellationPolicyService) Update(locale string, policy refundcancellationdomain.Policy) (RefundCancellationPolicyResult, error) {
+func (s *EditableStorefrontPolicyService) Update(locale string, policy refundcancellationdomain.Policy, expectedVersion ...string) (RefundCancellationPolicyResult, error) {
 	if s == nil || s.settings == nil {
-		return RefundCancellationPolicyResult{}, errors.New("refund and cancellation policy service is unavailable")
+		return RefundCancellationPolicyResult{}, errors.New("editable storefront policy service is unavailable")
 	}
 
 	locale = normalizePolicyLocale(locale)
@@ -60,24 +75,43 @@ func (s *RefundCancellationPolicyService) Update(locale string, policy refundcan
 	if err != nil {
 		return RefundCancellationPolicyResult{}, err
 	}
-	if err := s.settings.BatchSet([]setting.Setting{{
-		Key:         refundcancellationdomain.Key,
+	record := setting.Setting{
+		Key:         s.settingsKey,
 		Value:       string(payload),
 		Type:        "json",
 		Locale:      locale,
-		Group:       refundcancellationdomain.Group,
+		Group:       s.settingsGroup,
 		IsPublic:    true,
-		Description: "Editable refund and cancellation policy content",
-	}}); err != nil {
-		return RefundCancellationPolicyResult{}, err
+		Description: "Editable " + s.policyName + " content",
 	}
-	s.storefrontHTMLCacheInvalidator.PurgeAllAsync("refund and cancellation policy updated")
+	var version *string
+	if len(expectedVersion) != 0 {
+		if err := s.settings.SetWithExpectedVersion(&record, expectedVersion[0]); err != nil {
+			return RefundCancellationPolicyResult{}, err
+		}
+		storedVersion := record.UpdatedAt.UTC().Format(time.RFC3339Nano)
+		version = &storedVersion
+	} else {
+		records := []setting.Setting{record}
+		if err := s.settings.BatchSet(records); err != nil {
+			return RefundCancellationPolicyResult{}, err
+		}
+		record = records[0]
+	}
+	if record.Value != string(payload) {
+		normalized, err = decodePolicy(record.Value)
+		if err != nil {
+			return RefundCancellationPolicyResult{}, err
+		}
+	}
+	s.storefrontHTMLCacheInvalidator.PurgeAllAsync(s.policyName + " updated")
 
 	return RefundCancellationPolicyResult{
 		Policy:          normalized,
 		Locale:          locale,
 		RequestedLocale: locale,
 		Fallback:        false,
+		Version:         version,
 	}, nil
 }
 
@@ -137,58 +171,88 @@ func (s *RefundCancellationPolicyService) BuildOrderDisclosure(
 	}, nil
 }
 
-func (s *RefundCancellationPolicyService) get(locale string, publicOnly bool) (RefundCancellationPolicyResult, error) {
+func (s *EditableStorefrontPolicyService) get(locale string, publicOnly bool) (RefundCancellationPolicyResult, error) {
 	if s == nil || s.settings == nil {
-		return RefundCancellationPolicyResult{}, errors.New("refund and cancellation policy service is unavailable")
+		return RefundCancellationPolicyResult{}, errors.New("editable storefront policy service is unavailable")
 	}
 	return s.getWithSettings(s.settings, locale, publicOnly)
 }
 
-func (s *RefundCancellationPolicyService) getWithSettings(settings *repository.SettingRepository, locale string, publicOnly bool) (RefundCancellationPolicyResult, error) {
+func (s *EditableStorefrontPolicyService) getWithSettings(settings *repository.SettingRepository, locale string, publicOnly bool) (RefundCancellationPolicyResult, error) {
 	requestedLocale := normalizePolicyLocale(locale)
-	for _, candidateLocale := range policyLocaleFallbacks(requestedLocale) {
+	candidateLocales := policyLocaleFallbacks(requestedLocale)
+	// The storefront already has a localized warranty policy for every language.
+	// Use it until an administrator publishes that language's editable version.
+	if publicOnly && s.defaultEnglishPolicy == nil {
+		candidateLocales = []string{requestedLocale}
+	}
+	for _, candidateLocale := range candidateLocales {
 		var record *setting.Setting
 		var err error
 		if publicOnly {
-			record, err = settings.GetPublic(refundcancellationdomain.Key, candidateLocale)
+			record, err = settings.GetPublic(s.settingsKey, candidateLocale)
 		} else {
-			record, err = settings.Get(refundcancellationdomain.Key, candidateLocale)
+			record, err = settings.Get(s.settingsKey, candidateLocale)
 		}
 		if err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {
 				continue
 			}
-			return RefundCancellationPolicyResult{}, fmt.Errorf("load refund and cancellation policy for locale %q: %w", candidateLocale, err)
+			return RefundCancellationPolicyResult{}, fmt.Errorf("load %s for locale %q: %w", s.settingsKey, candidateLocale, err)
 		}
 
 		policy, err := decodePolicy(record.Value)
 		if err != nil {
 			return RefundCancellationPolicyResult{}, err
 		}
+		if publicOnly && s.defaultEnglishPolicy == nil && !refundCancellationPolicyHasPublishedBody(policy) {
+			continue
+		}
+		var version *string
+		if !publicOnly {
+			storedVersion := ""
+			if candidateLocale == requestedLocale {
+				storedVersion = record.UpdatedAt.UTC().Format(time.RFC3339Nano)
+			}
+			version = &storedVersion
+		}
 		return RefundCancellationPolicyResult{
 			Policy:          policy,
 			Locale:          candidateLocale,
 			RequestedLocale: requestedLocale,
 			Fallback:        candidateLocale != requestedLocale,
+			Version:         version,
 		}, nil
 	}
 
-	policy, err := refundcancellationdomain.Normalize(refundcancellationdomain.DefaultPolicy())
+	var defaultPolicy refundcancellationdomain.Policy
+	defaultLocale := requestedLocale
+	if s.defaultEnglishPolicy != nil {
+		defaultPolicy = s.defaultEnglishPolicy()
+		defaultLocale = "en"
+	}
+	policy, err := refundcancellationdomain.Normalize(defaultPolicy)
 	if err != nil {
 		return RefundCancellationPolicyResult{}, err
 	}
+	var version *string
+	if !publicOnly {
+		missingVersion := ""
+		version = &missingVersion
+	}
 	return RefundCancellationPolicyResult{
 		Policy:          policy,
-		Locale:          "en",
+		Locale:          defaultLocale,
 		RequestedLocale: requestedLocale,
 		Fallback:        true,
+		Version:         version,
 	}, nil
 }
 
 func decodePolicy(value string) (refundcancellationdomain.Policy, error) {
 	var policy refundcancellationdomain.Policy
 	if err := json.Unmarshal([]byte(value), &policy); err != nil {
-		return refundcancellationdomain.Policy{}, errors.New("stored refund and cancellation policy is invalid JSON")
+		return refundcancellationdomain.Policy{}, errors.New("stored policy is invalid JSON")
 	}
 	return refundcancellationdomain.Normalize(policy)
 }

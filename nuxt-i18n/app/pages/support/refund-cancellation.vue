@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import { watch } from 'vue'
-import { definePageMeta, useI18n } from '#imports'
+import { definePageMeta, useHead, useI18n } from '#imports'
 import RefundCancellationPolicyContent from '~/components/RefundCancellationPolicyContent.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 
@@ -19,10 +19,11 @@ definePageMeta({
   footerLabelFallback: 'Refunds, returns and cancellations',
 })
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const { loadPageMessages } = usePageMessages('refundCancellation')
 
 await loadPageMessages(locale.value)
+useHead(() => ({ title: t('refundCancellation.title') }))
 
 watch(locale, (nextLocale) => {
   void loadPageMessages(nextLocale)

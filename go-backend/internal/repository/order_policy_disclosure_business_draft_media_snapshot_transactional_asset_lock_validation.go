@@ -26,25 +26,27 @@ func lockBusinessDraftMediaBeforeCapturingImmutableOrderPolicyDisclosure(tx *gor
 		}
 		return nil
 	}
+	policyMedia, err := collectRefundCancellationPolicyMediaReferences(&policy)
+	if err != nil {
+		return err
+	}
 	var references []string
-	imageReferences := make(map[string]bool)
-	for _, section := range policy.Sections {
-		if section.Image == nil {
-			continue
-		}
-		parsed, err := url.Parse(section.Image.URL)
+	var bindings []publicBusinessMediaReferenceBinding
+	for _, placement := range policyMedia.references {
+		reference := *placement.URL
+		parsed, err := url.Parse(reference)
 		if err != nil {
-			return err
+			if strings.Contains(reference, storage.BusinessDraftMediaObjectPrefix) {
+				return err
+			}
+			continue
 		}
 		// Detection also covers configured base-URL subpaths. It grants no object
 		// authority: the exact registration below must still resolve and be active.
 		if strings.Contains("/"+strings.TrimPrefix(parsed.Path, "/"), "/"+storage.BusinessDraftMediaObjectPrefix+"/") {
-			references = append(references, section.Image.URL)
-			imageReferences[section.Image.URL] = true
+			references = append(references, reference)
+			bindings = append(bindings, publicBusinessMediaReferenceBinding{URL: &reference, ExpectedMediaType: placement.ExpectedMediaType})
 		}
-	}
-	if parsed, err := url.Parse(policy.ContactURL); err == nil && strings.Contains("/"+strings.TrimPrefix(parsed.Path, "/"), "/"+storage.BusinessDraftMediaObjectPrefix+"/") {
-		references = append(references, policy.ContactURL)
 	}
 	if len(references) == 0 {
 		return nil
@@ -53,16 +55,11 @@ func lockBusinessDraftMediaBeforeCapturingImmutableOrderPolicyDisclosure(tx *gor
 	if err != nil {
 		return err
 	}
-	for _, reference := range references {
-		if resolved.identities[reference].AssetID == 0 {
+	for _, binding := range bindings {
+		if resolved.identities[*binding.URL].AssetID == 0 {
 			return fmt.Errorf("%w: draft policy snapshot media is unavailable", ErrProductMediaReferenceInvalid)
 		}
-		unchangedSnapshotReference := reference
-		expectedMediaType := ""
-		if imageReferences[reference] {
-			expectedMediaType = "image"
-		}
-		if err := resolved.validateAndCanonicalizePublicBusinessMediaReferenceBinding(publicBusinessMediaReferenceBinding{URL: &unchangedSnapshotReference, ExpectedMediaType: expectedMediaType}); err != nil {
+		if err := resolved.validateAndCanonicalizePublicBusinessMediaReferenceBinding(binding); err != nil {
 			return err
 		}
 	}

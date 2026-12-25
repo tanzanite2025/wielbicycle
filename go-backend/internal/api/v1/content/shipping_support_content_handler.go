@@ -7,6 +7,7 @@ import (
 )
 
 func (h *Handler) GetShippingSupportContent(c *gin.Context) {
+	c.Header("Cache-Control", "no-store, max-age=0")
 	if h.shippingSupportContentService == nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "shipping support content service unavailable"})
 		return

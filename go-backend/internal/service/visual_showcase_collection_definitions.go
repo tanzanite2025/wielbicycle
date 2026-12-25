@@ -28,6 +28,7 @@ type visualShowcaseCollectionDefinition struct {
 	requiresHomeProductTargetURL  bool
 	forcesPublished               bool
 	usesImageOnlyItems            bool
+	allowsEmptyAltText            bool
 	includesUnpublishedInResponse bool
 	keepsRequestedLocaleEmpty     bool
 	usesFixedPositionSlots        bool
@@ -42,6 +43,7 @@ var visualShowcaseCollectionDefinitions = map[string]visualShowcaseCollectionDef
 		exactImageWidth:               upload.HomeHeroShowcaseUploadWidth,
 		exactImageHeight:              upload.HomeHeroShowcaseUploadHeight,
 		forcesPublished:               true,
+		allowsEmptyAltText:            true,
 		includesUnpublishedInResponse: true,
 		keepsRequestedLocaleEmpty:     true,
 		usesFixedPositionSlots:        true,

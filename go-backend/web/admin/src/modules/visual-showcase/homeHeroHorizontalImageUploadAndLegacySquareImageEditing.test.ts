@@ -22,6 +22,18 @@ function mockBrowserDecodedImageDimensions(width: number, height: number) {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('homepage hero image upload and editing', () => {
+  it('leaves alt text empty when loading an existing card or uploading a new image', () => {
+    const row = createVisualShowcaseHomeHeroAdministrationItemFormState(0, { title: 'Wheelset inspection', alt_text: '' }, 'zh_cn')
+    expect(row.alt_text).toBe('')
+
+    const imageRow = applyVisualShowcaseUploadToFormState(row, {
+      image_url: '/uploads/hero.webp', thumbnail_url: '/uploads/hero-thumb.webp', storage_key: 'hero.webp',
+      width: 1600, height: 900, original_filename: 'wheelset-inspection.webp',
+    }, 'zh_cn')
+    expect(visualShowcaseHomeHeroAdministrationValidationMessage([imageRow])).toBe('')
+    expect(visualShowcaseHomeHeroAdministrationSavePayloadFromFormRow(imageRow, 0).alt_text).toBe('')
+  })
+
   it('accepts a 1600 × 900 upload and rejects a new 600 × 600 upload', async () => {
     const image = new File(['browser decodes this image'], 'hero.webp', { type: 'image/webp' })
 

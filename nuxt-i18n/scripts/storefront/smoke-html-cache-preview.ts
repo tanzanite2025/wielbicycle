@@ -26,7 +26,7 @@ const serverLauncher = resolve(projectRoot, 'scripts/storefront/run-production-s
 
 const port = Number.parseInt(process.env.HTML_CACHE_SMOKE_PORT || '4020', 10)
 const token = process.env.NUXT_HTML_CACHE_PURGE_TOKEN || 'codex-html-cache-smoke-token'
-const targetPath = process.env.HTML_CACHE_SMOKE_PATH || '/support/shipping'
+const targetPath = process.env.HTML_CACHE_SMOKE_PATH || '/support/payment'
 const driver = String(process.env.HTML_CACHE_SMOKE_DRIVER || process.env.NUXT_HTML_CACHE_DRIVER || 'memory').toLowerCase()
 const redisPrefix = process.env.HTML_CACHE_SMOKE_REDIS_PREFIX || process.env.NUXT_HTML_CACHE_PREFIX || 'wielbicycle:storefront:html-cache:smoke'
 const origin = `http://127.0.0.1:${port}`
@@ -242,6 +242,12 @@ if (!existsSync(serverEntry)) {
     const cachedResponse = await requestCachedPage()
     if (cachedResponse.contentSecurityPolicy !== firstResponse.contentSecurityPolicy) {
       throw new Error('Cached HTML response did not retain the CSP bound to its body')
+    }
+    const editablePolicyResponse = await fetch(`${origin}/zh_cn/support/warranty`)
+    const editablePolicyCache = editablePolicyResponse.headers.get('cache-control') || ''
+    await editablePolicyResponse.body?.cancel()
+    if (!editablePolicyResponse.ok || !editablePolicyCache.includes('no-store') || editablePolicyCache.includes('s-maxage=')) {
+      throw new Error(`Editable warranty policy did not bypass the HTML cache: HTTP ${editablePolicyResponse.status}, ${editablePolicyCache || '(empty)'}`)
     }
     const payload = await purge()
     assertRuntimeLogs(logs)

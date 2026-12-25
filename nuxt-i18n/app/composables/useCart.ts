@@ -26,7 +26,10 @@ const isCartOpen = ref(false)
 const isCheckoutOpen = ref(false)
 const cartVariant = ref<'default' | 'checkout-bottom' | 'lever-bottom' | 'chat-bottom'>('default')
 const preferredCheckoutPaymentMethod = ref('')
-const isLoadingCart = ref(false)
+const hasLoadedCartSummary = ref(false)
+const isLoadingCartSummary = ref(false)
+const isLoadingCartForInteraction = ref(false)
+const isLoadingCart = computed(() => isLoadingCartSummary.value || isLoadingCartForInteraction.value)
 const cartShippingQuote = ref<ShippingQuoteResult | null>(null)
 const isRefreshingCartShippingQuote = ref(false)
 const pendingCartWrites = ref(0)
@@ -34,7 +37,7 @@ let cartShippingQuoteRevision = 0
 let cartShippingQuoteRefreshTimer: ReturnType<typeof setTimeout> | null = null
 let cartShippingQuoteExpiryTimer: ReturnType<typeof setTimeout> | null = null
 let pendingCartShippingQuoteRefresh: (() => Promise<ShippingQuoteResult | null>) | null = null
-let cartShippingQuoteWatchScope: EffectScope | null = null
+let cartLifecycleWatchScope: EffectScope | null = null
 
 const invalidateCartShippingQuote = () => {
   cartShippingQuoteRevision += 1
@@ -43,7 +46,7 @@ const invalidateCartShippingQuote = () => {
 }
 
 let eventListenersAdded = false
-let cartBackendLoaded = false
+let hasRequestedCartSummary = false
 
 const cartItemKey = (variantId: number) => variantId
 
@@ -146,24 +149,25 @@ export const useCart = () => {
   const overlayBackStack = useOverlayBackStack()
 
   const loadCartFromBackend = async () => {
-    isLoadingCart.value = true
+    hasRequestedCartSummary = true
+    isLoadingCartSummary.value = true
     try {
       const summary = await auth.request<any>('/cart/summary')
       invalidateCartShippingQuote()
       cartItems.value = extractCartSummaryItems(summary)
         .map((item: any) => normalizeBackendCartItem(item, baseCurrency.value, mediaContext))
         .filter((item): item is CartItem => Boolean(item))
-      cartBackendLoaded = true
+      hasLoadedCartSummary.value = true
     } catch (e) {
       if (isExpectedAnonymousApiMiss(e)) {
         invalidateCartShippingQuote()
         cartItems.value = []
-        cartBackendLoaded = true
+        hasLoadedCartSummary.value = true
         return
       }
       logUnexpectedApiError('Failed to load cart from backend', e, isExpectedAnonymousApiMiss)
     } finally {
-      isLoadingCart.value = false
+      isLoadingCartSummary.value = false
     }
   }
 
@@ -172,17 +176,15 @@ export const useCart = () => {
   }
 
   const loadCartForInteraction = async () => {
-    if (!import.meta.client) return
-    if (cartBackendLoaded || isLoadingCart.value) return
-    if (!auth.initialized.value) {
-      await auth.ensureSession()
+    if (!import.meta.client || hasLoadedCartSummary.value || isLoadingCart.value) return
+    isLoadingCartForInteraction.value = true
+    try {
+      if (!auth.initialized.value) await auth.ensureSession()
+      const result = await syncGuestCart()
+      if (result.success || !result.itemsCount) await loadCartFromBackend()
+    } finally {
+      isLoadingCartForInteraction.value = false
     }
-    const saved = localStorage.getItem('commerce_platform_cart')
-    if (saved && !auth.isAuthenticated.value) {
-      await syncGuestCart()
-      return
-    }
-    await loadCartFromBackend()
   }
 
   const syncGuestCart = async (): Promise<{
@@ -194,12 +196,10 @@ export const useCart = () => {
       return { success: false, error: 'Not in client' }
     }
 
-    const saved = localStorage.getItem('commerce_platform_cart')
-    if (!saved) {
-      return { success: true, itemsCount: 0 }
-    }
-
     try {
+      const saved = localStorage.getItem('commerce_platform_cart')
+      if (!saved) return { success: true, itemsCount: 0 }
+
       const storedItems = JSON.parse(saved)
       if (!Array.isArray(storedItems) || storedItems.length === 0) {
         localStorage.removeItem('commerce_platform_cart')
@@ -222,7 +222,6 @@ export const useCart = () => {
 
       if (payload.length === 0) {
         localStorage.removeItem('commerce_platform_cart')
-        await loadCartFromBackend()
         return { success: true, itemsCount: 0 }
       }
 
@@ -235,7 +234,6 @@ export const useCart = () => {
           })
 
           localStorage.removeItem('commerce_platform_cart')
-          await loadCartFromBackend()
 
           return {
             success: true,
@@ -310,32 +308,6 @@ export const useCart = () => {
     })
   }
 
-  watch(() => auth.isAuthenticated.value, async (newVal, oldVal) => {
-    if (newVal && !oldVal) {
-      const result = await syncGuestCart()
-
-      if (!result.success && result.itemsCount && result.itemsCount > 0) {
-        console.error('[Cart] Failed to sync cart:', result.error)
-
-        if (typeof window !== 'undefined') {
-          const retry = window.confirm(
-            `Cart sync failed for ${result.itemsCount} item(s). Local data is kept.\n\nRefresh and retry?`,
-          )
-
-          if (retry) {
-            window.location.reload()
-          }
-        }
-      } else if (!result.itemsCount) {
-        await loadCartFromBackend()
-      }
-    } else if (!newVal && oldVal) {
-      invalidateCartShippingQuote()
-      cartItems.value = []
-      cartBackendLoaded = false
-    }
-  })
-
   const cartCount = computed(() => cartItems.value.reduce((sum, item) => sum + item.quantity, 0))
   const subtotal = computed(() => calculation.calculateSubtotal(cartItems.value))
   const cartCurrency = computed(() => {
@@ -386,9 +358,31 @@ export const useCart = () => {
     }, 300)
   }
 
-  if (import.meta.client && !cartShippingQuoteWatchScope) {
-    cartShippingQuoteWatchScope = effectScope(true)
-    cartShippingQuoteWatchScope.run(() => {
+  if (import.meta.client && !cartLifecycleWatchScope) {
+    cartLifecycleWatchScope = effectScope(true)
+    cartLifecycleWatchScope.run(() => {
+      watch(auth.isAuthenticated, async (isAuthenticated) => {
+        if (!isAuthenticated) {
+          invalidateCartShippingQuote()
+          cartItems.value = []
+          hasLoadedCartSummary.value = false
+          return
+        }
+
+        // Restoring a session on page load should leave the cart idle.
+        if (!hasRequestedCartSummary || isLoadingCartForInteraction.value) return
+        hasLoadedCartSummary.value = false
+        const result = await syncGuestCart()
+        if (!result.success && result.itemsCount) {
+          console.error('[Cart] Failed to sync cart:', result.error)
+          const retry = window.confirm(
+            `Cart sync failed for ${result.itemsCount} item(s). Local data is kept.\n\nRefresh and retry?`,
+          )
+          if (retry) window.location.reload()
+          return
+        }
+        await loadCartFromBackend()
+      })
       watch(() => auth.user.value?.id, calculation.removeCoupon)
       watch([
         () => JSON.stringify(cartItems.value.map(item => [item.variant_id, item.quantity, item.price_minor, item.currency])),
@@ -626,6 +620,7 @@ export const useCart = () => {
     isCheckoutOpen,
     cartVariant,
     preferredCheckoutPaymentMethod,
+    hasLoadedCartSummary,
     isLoadingCart,
 
     cartCount,
@@ -638,6 +633,7 @@ export const useCart = () => {
     isRefreshingCartShippingQuote,
     refreshShippingQuote,
     calculation,
+    loadCartForInteraction,
     reloadCartFromBackend,
 
     addToCart,

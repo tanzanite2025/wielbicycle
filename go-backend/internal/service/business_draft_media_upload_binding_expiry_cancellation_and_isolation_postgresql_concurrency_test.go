@@ -36,7 +36,7 @@ func TestPostgreSQLBusinessDraftMediaRefundPolicySaveAndOrderSnapshotCreationSer
 				ctx, cancel := context.WithTimeout(t.Context(), 20*time.Second)
 				defer cancel()
 				bind := func() error {
-					_, err := policies.Update("en", businessDraftMediaRefundPolicyTestContent(asset.URL))
+					_, err := policies.Update("en", businessDraftMediaRefundPolicySingleBodyTestContent(asset.URL))
 					return err
 				}
 				var expired BusinessDraftMediaUploadExpiryBatchResult
@@ -46,7 +46,7 @@ func TestPostgreSQLBusinessDraftMediaRefundPolicySaveAndOrderSnapshotCreationSer
 					return err
 				}
 				if source == "order snapshot" {
-					_, err := policies.Update("en", businessDraftMediaRefundPolicyTestContent(asset.URL))
+					_, err := policies.Update("en", businessDraftMediaRefundPolicySingleBodyTestContent(asset.URL))
 					require.NoError(t, err)
 					snapshot, err := policies.BuildOrderDisclosure(settings, 91, "en", "", "", nil)
 					require.NoError(t, err)

@@ -5,7 +5,20 @@
     </h2>
 
     <div class="w-full max-w-none text-left space-y-10">
-      <div class="space-y-8">
+      <div v-if="publishedCrashReplacementPolicy" class="space-y-5">
+        <PublishedWarrantyPolicyRichText
+          :sections="publishedCrashReplacementPolicy.sections"
+          anchor-id-prefix="crash-replacement-"
+        />
+        <NuxtLink
+          :id="publishedCrashReplacementAnchors.has('crash-replacement-claim-process') ? undefined : 'crash-replacement-claim-process'"
+          :to="localePath('/support/warranty/submit-warranty')"
+          class="inline-flex scroll-mt-[calc(var(--tz-site-header-spacer-height)+1rem)] items-center gap-1 text-sm font-bold text-emerald-600 transition-colors hover:text-emerald-700"
+        >
+          {{ t('warrantyAccidentalDamage.sections.claimProcess.submitClaim') }}
+        </NuxtLink>
+      </div>
+      <div v-else class="space-y-8">
          <div class="relative pl-12">
            <div class="absolute left-0 top-0 w-8 h-8 rounded-full tz-surface-panel border tz-border-subtle flex items-center justify-center tz-text-secondary font-bold text-sm shadow-md">1</div>
            <h3 class="tz-text-secondary font-bold text-lg mb-2 pt-0.5">
@@ -71,7 +84,7 @@
            </ul>
          </div>
       </div>
-      <PageFaq :page-id="accidentalDamageFaq.pageId" :data="accidentalDamageFaq" heading-tag="h3" />
+      <PageFaq v-if="accidentalDamageFaq.items.length" :page-id="accidentalDamageFaq.pageId" :data="accidentalDamageFaq" heading-tag="h3" />
     </div>
   </section>
 </template>
@@ -80,34 +93,90 @@
 import { computed, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import PageFaq from '~/components/PageFaq.vue'
+import PublishedWarrantyPolicyRichText from '~/components/warranty/PublishedWarrantyPolicyRichText.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
+import { usePublishedAccidentalDamageCrashReplacementPolicy } from '~/composables/usePublishedAccidentalDamageCrashReplacementPolicy'
+import { normalizeRefundCancellationPolicy } from '~/composables/useRefundCancellationPolicy'
+import { readCrashReplacementPolicyFaqAnswersFromPublishedSections } from '~/utils/readCrashReplacementPolicyFaqAnswersFromPublishedSections'
+import { normalizeStorefrontLocaleCode } from '~/utils/storefrontLocales'
 
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const { loadPageMessages } = usePageMessages('warrantyAccidentalDamage')
+const crashReplacementPolicyRequest = usePublishedAccidentalDamageCrashReplacementPolicy()
 
-await loadPageMessages(locale.value)
+const [{ data: crashReplacementPolicyResponse }] = await Promise.all([
+  crashReplacementPolicyRequest,
+  loadPageMessages(locale.value),
+])
+
+const publishedCrashReplacementPolicy = computed(() => {
+  const response = crashReplacementPolicyResponse.value
+  const storefrontLocale = normalizeStorefrontLocaleCode(locale.value) || 'en'
+  if (!response?.policy || response.fallback || response.locale !== storefrontLocale) return null
+  const policy = normalizeRefundCancellationPolicy(response.policy)
+  return policy.sections.length ? policy : null
+})
+const publishedCrashReplacementAnchors = computed(() => readCrashReplacementPolicyFaqAnswersFromPublishedSections(
+  publishedCrashReplacementPolicy.value?.sections ?? [],
+))
 
 const policySectionsByFaqQuestion = {
-  eligibleProducts: 'productGroup.body',
-  secondhandPurchase: 'conditions.items.0',
-  claimDeadline: 'coverage.items.0',
-  replacementDiscount: 'coverage.items.1',
-  shippingAndTaxes: 'conditions.items.2',
-  returnDamagedProduct: 'claimProcess.items.1',
-  replacementWarranty: 'conditions.note',
-  reportReplacementIssue: 'conditions.items.1',
+  eligibleProducts: {
+    anchor: 'eligible-products',
+    question: () => t('warrantyAccidentalDamage.faqQuestions.eligibleProducts'),
+    fallbackAnswer: () => t('warrantyAccidentalDamage.sections.productGroup.body'),
+  },
+  secondhandPurchase: {
+    anchor: 'secondhand-purchase',
+    question: () => t('warrantyAccidentalDamage.faqQuestions.secondhandPurchase'),
+    fallbackAnswer: () => t('warrantyAccidentalDamage.sections.conditions.items.0'),
+  },
+  claimDeadline: {
+    anchor: 'claim-deadline',
+    question: () => t('warrantyAccidentalDamage.faqQuestions.claimDeadline'),
+    fallbackAnswer: () => t('warrantyAccidentalDamage.sections.coverage.items.0'),
+  },
+  replacementDiscount: {
+    anchor: 'replacement-discount',
+    question: () => t('warrantyAccidentalDamage.faqQuestions.replacementDiscount'),
+    fallbackAnswer: () => t('warrantyAccidentalDamage.sections.coverage.items.1'),
+  },
+  shippingAndTaxes: {
+    anchor: 'shipping-and-taxes',
+    question: () => t('warrantyAccidentalDamage.faqQuestions.shippingAndTaxes'),
+    fallbackAnswer: () => t('warrantyAccidentalDamage.sections.conditions.items.2'),
+  },
+  returnDamagedProduct: {
+    anchor: 'return-damaged-product',
+    question: () => t('warrantyAccidentalDamage.faqQuestions.returnDamagedProduct'),
+    fallbackAnswer: () => t('warrantyAccidentalDamage.sections.claimProcess.items.1'),
+  },
+  replacementWarranty: {
+    anchor: 'replacement-warranty',
+    question: () => t('warrantyAccidentalDamage.faqQuestions.replacementWarranty'),
+    fallbackAnswer: () => t('warrantyAccidentalDamage.sections.conditions.note'),
+  },
+  reportReplacementIssue: {
+    anchor: 'report-replacement-issue',
+    question: () => t('warrantyAccidentalDamage.faqQuestions.reportReplacementIssue'),
+    fallbackAnswer: () => t('warrantyAccidentalDamage.sections.conditions.items.1'),
+  },
 }
 
-const accidentalDamageFaq = computed(() => ({
-  pageId: 'support-warranty-accidental-damage',
-  title: t('faq.title'),
-  items: Object.entries(policySectionsByFaqQuestion).map(([questionKey, policySection]) => ({
-    id: questionKey,
-    question: t(`warrantyAccidentalDamage.faqQuestions.${questionKey}`),
-    answer: t(`warrantyAccidentalDamage.sections.${policySection}`),
-  })),
-}))
+const accidentalDamageFaq = computed(() => {
+  const publishedAnswers = publishedCrashReplacementPolicy.value && publishedCrashReplacementAnchors.value
+  return {
+    pageId: 'support-warranty-accidental-damage',
+    title: t('faq.title'),
+    items: Object.entries(policySectionsByFaqQuestion).flatMap(([questionKey, policySection]) => {
+      const answer = publishedAnswers
+        ? publishedAnswers.get('crash-replacement-' + policySection.anchor)
+        : policySection.fallbackAnswer()
+      return answer ? [{ id: questionKey, question: policySection.question(), answer }] : []
+    }),
+  }
+})
 
 watch(locale, (nextLocale) => {
   void loadPageMessages(nextLocale)

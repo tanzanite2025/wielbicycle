@@ -27,7 +27,8 @@
       <SafeRichText
         v-else
         class="shipping-page__rich-text"
-        :html="activeTab === 'overview' ? shippingContent.overview : shippingContent.delivery_issues"
+        :html="shippingContent[activeShippingContentTab]"
+        v-bind="shippingContentLanguageAttributes"
       />
     </section>
 
@@ -53,7 +54,7 @@ definePageMeta({
 })
 
 const { locale, t } = useI18n()
-const { content: shippingContent, pending: shippingContentPending, error: shippingContentError, retry: retryShippingContent } = useShippingSupportContent()
+const { content: shippingContent, tabStatuses, pending: shippingContentPending, error: shippingContentError, retry: retryShippingContent } = useShippingSupportContent()
 const isChineseLocale = computed(() => isSimplifiedChineseStorefrontLocale(locale.value))
 const shippingTabs = [
   { id: 'overview', labelKey: 'support.nav.shippingTabDelivery', fallback: 'Delivery' },
@@ -73,6 +74,11 @@ const localizedShippingTabs = computed(() => shippingTabs.map(tab => ({
 })))
 const activeShippingTabId = computed(() => `shipping-tab-${activeTab.value}`)
 const activeShippingTabPanelId = computed(() => `shipping-tab-panel-${activeTab.value}`)
+const activeShippingContentTab = computed(() => activeTab.value === 'overview' ? 'overview' : 'delivery_issues')
+const shippingContentLanguageAttributes = computed(() => {
+  const status = tabStatuses.value?.[activeShippingContentTab.value]
+  return status?.fallback && status.locale === 'en' && locale.value !== 'en' ? { lang: 'en-US', dir: 'ltr' } : {}
+})
 
 useHead(() => ({
   title: activeTab.value === 'delivery-issues'

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import locales from '../../app/i18n/locales.manifest.ts'
+import { storefrontEditablePolicyPagePaths } from '../../config/storefront/html-cache-policies.ts'
 
 interface RouteCacheRule {
   base?: string
@@ -12,7 +13,7 @@ interface RouteCacheRule {
 
 interface RouteRule {
   headers?: Record<string, string | number | boolean | undefined>
-  cache?: RouteCacheRule
+  cache?: RouteCacheRule | false
 }
 
 type RouteRules = Record<string, RouteRule | undefined>
@@ -122,6 +123,7 @@ const assertHtmlCache = (
 ): void => {
   const cache = routeRules[routePath]?.cache
   assert(cache, `${routePath} must have Nitro route cache`)
+  if (!cache) return
   assert(cache?.base === '/cache/html', `${routePath} cache base must be /cache/html`)
   assert(cache?.maxAge === expectedMaxAge, `${routePath} maxAge must be ${expectedMaxAge}`)
   assert(cache?.staleMaxAge === expectedStaleMaxAge, `${routePath} staleMaxAge must be ${expectedStaleMaxAge}`)
@@ -146,8 +148,17 @@ if (runtimeConfig) {
     assertNoStore(routeRules, `/${code}/products/**`)
   }
 
-  assertHtmlCache(routeRules, '/support/shipping', 86400, 604800)
-    assertHtmlCache(routeRules, '/resources/blog/**', 3600, 86400)
+  for (const { code } of locales) {
+    const localePrefix = code === 'en' ? '' : '/' + code
+    for (const path of storefrontEditablePolicyPagePaths) {
+      const routePath = localePrefix + path
+      assertNoStore(routeRules, routePath)
+      assert(routeRules[routePath]?.cache === false, `${routePath} must disable Nitro route cache`)
+    }
+  }
+
+  assertHtmlCache(routeRules, '/support/payment', 86400, 604800)
+  assertHtmlCache(routeRules, '/resources/blog/**', 3600, 86400)
 }
 
 if (purgeRouteSource) {

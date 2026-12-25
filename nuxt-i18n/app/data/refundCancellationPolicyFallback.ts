@@ -1,7 +1,6 @@
 import type { RefundCancellationPolicy } from '~/types/refundCancellationPolicy'
 
 export const refundCancellationPolicyFallback: RefundCancellationPolicy = {
-  title: 'Refunds, Returns and Cancellations Policy',
   intro: 'How we handle cancellations, refunds, returns, and exchanges to keep your experience predictable and fair.',
   sections: [
     {

@@ -338,6 +338,8 @@ func (b *dependencyServicesBuilder) build() error {
 		Setting:                           settingService,
 		WebsiteName:                       service.NewWebsiteNameService(settingService),
 		RefundCancellationPolicy:          refundCancellationPolicyService,
+		WarrantyCoveragePolicy:            service.NewWarrantyCoveragePolicyService(b.repos.Setting),
+		CrashReplacementPolicy:            service.NewAccidentalDamageCrashReplacementPolicyService(b.repos.Setting),
 		ShippingSupportContent:            shippingSupportContentService,
 		PayPalDisputeInvoiceSellerProfile: service.NewPayPalDisputeInvoiceSellerProfileService(settingService),
 		SEO:                               seoService,

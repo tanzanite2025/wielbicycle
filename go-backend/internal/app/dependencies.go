@@ -165,6 +165,8 @@ type Services struct {
 	Setting                            *service.SettingService
 	WebsiteName                        *service.WebsiteNameService
 	RefundCancellationPolicy           *service.RefundCancellationPolicyService
+	WarrantyCoveragePolicy             *service.EditableStorefrontPolicyService
+	CrashReplacementPolicy             *service.EditableStorefrontPolicyService
 	ShippingSupportContent             *service.ShippingSupportContentService
 	PayPalDisputeInvoiceSellerProfile  *service.PayPalDisputeInvoiceSellerProfileService
 	AdminSettings                      *service.AdminSettingsService

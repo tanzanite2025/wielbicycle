@@ -135,6 +135,11 @@ func volcengineTranslateLanguageCode(locale string) string {
 	}
 }
 
+const (
+	VolcengineTranslateTextMaximumBatchEntries    = 16
+	VolcengineTranslateTextMaximumBatchCharacters = 5000
+)
+
 func validateVolcengineTranslateTextRequest(request BatchTextTranslationRequest) error {
 	invalidInput := func(message string) error {
 		return TranslationProviderError{Kind: TranslationProviderErrorKindInvalidInput, Message: message}
@@ -145,7 +150,7 @@ func validateVolcengineTranslateTextRequest(request BatchTextTranslationRequest)
 	if volcengineTranslateLanguageCode(request.SourceLocale) == "" || len(request.TargetLocales) == 0 {
 		return invalidInput("source and target languages are required")
 	}
-	if len(request.Texts) == 0 || len(request.Texts) > 16 {
+	if len(request.Texts) == 0 || len(request.Texts) > VolcengineTranslateTextMaximumBatchEntries {
 		return invalidInput("Volcengine TranslateText accepts between 1 and 16 source texts")
 	}
 	characters := 0
@@ -155,7 +160,7 @@ func validateVolcengineTranslateTextRequest(request BatchTextTranslationRequest)
 		}
 		characters += utf8.RuneCountInString(text)
 	}
-	if characters > 5000 {
+	if characters > VolcengineTranslateTextMaximumBatchCharacters {
 		return invalidInput("Volcengine TranslateText source texts exceed 5000 characters")
 	}
 	targets := make(map[string]bool, len(request.TargetLocales))

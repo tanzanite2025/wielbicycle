@@ -11,104 +11,80 @@
           :language-options="languageOptions"
           :disabled="operationInProgress"
           :loading="loading || saving"
-          :aria-label="t('refundCancellationPolicy.contentLanguage')"
+          :aria-label="t(contentLanguageLabelKey ?? 'refundCancellationPolicy.contentLanguage')"
           @update:model-value="emit('locale-change', $event)"
         />
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <p v-if="publishedTargetLocales !== null" role="status" class="font-medium text-foreground">
+            {{ t('refundCancellationPolicy.publicationProgress.summary', { published: publishedTargetCount, total: targetLanguages.length }) }}
+          </p>
+          <p v-else-if="loadingPublicationStatus" role="status" class="text-muted-foreground">
+            {{ t('refundCancellationPolicy.publicationProgress.loading') }}
+          </p>
+          <Button v-else type="button" variant="ghost" size="sm" @click="emit('refresh-publication-status')">
+            {{ t('refundCancellationPolicy.publicationProgress.retry') }}
+          </Button>
+          <DropdownMenu v-if="publishedTargetLocales !== null && pendingTargetLanguages.length">
+            <DropdownMenuTrigger as-child>
+              <Button type="button" variant="outline" size="sm" :disabled="operationInProgress || loadingPublicationStatus">
+                {{ t('refundCancellationPolicy.publicationProgress.showPending', { count: pendingTargetLanguages.length }) }}
+                <ChevronDown class="size-4" aria-hidden="true" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" class="max-h-72 min-w-40 overflow-y-auto">
+              <DropdownMenuItem v-for="language in pendingTargetLanguages" :key="language.value" @select="emit('locale-change', language.value)">
+                {{ language.label }}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
         <div class="text-[14px] text-muted-foreground">
           <span v-if="loading">{{ t('common.loading') }}</span>
-          <span v-else-if="fallback">{{ t('refundCancellationPolicy.englishFallback') }}</span>
-          <span v-else-if="policy.title">{{ t('refundCancellationPolicy.localizedContent') }}</span>
+          <span v-else-if="translatedDraft">{{ t('refundCancellationPolicy.translation.draftStatus') }}</span>
+          <span v-else-if="fallback">{{ t(fallbackLabelKey ?? 'refundCancellationPolicy.englishFallback') }}</span>
+          <span v-else-if="policy.body || policy.updated_at">{{ t('refundCancellationPolicy.localizedContent') }}</span>
         </div>
-      </div>
-
-      <div class="grid gap-4 md:grid-cols-2">
-        <AdminFormField :label="t('refundCancellationPolicy.pageTitle')" required>
-          <Input v-model="policy.title" :disabled="!canEdit || saving || loading" />
-        </AdminFormField>
-        <AdminFormField :label="t('refundCancellationPolicy.updatedAt')" :description="t('refundCancellationPolicy.updatedAutomatically')">
-          <Input :model-value="formattedUpdatedAt" disabled />
-        </AdminFormField>
-        <AdminFormField :label="t('refundCancellationPolicy.intro')" class="md:col-span-2">
-          <RefundCancellationPolicyRichTextEditor
-            v-model="policy.intro"
-            :disabled="!canEdit || saving || loading"
-            :aria-label="t('refundCancellationPolicy.intro')"
-            @uploading-change="setRichTextImageUploading('intro', $event)"
-          />
-        </AdminFormField>
-      </div>
-
-      <div class="space-y-3">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h3 class="text-sm font-black">{{ t('refundCancellationPolicy.sections') }}</h3>
-            <p class="mt-1 text-[14px] text-muted-foreground">{{ t('refundCancellationPolicy.sectionContents') }}</p>
-          </div>
-          <Button v-if="canEdit" type="button" variant="outline" size="sm" :disabled="operationInProgress" @click="addSection">
-            <Plus class="size-4" />
-            {{ t('refundCancellationPolicy.addSection') }}
+        <div v-if="policyLoadErrorMessage" role="alert" class="flex flex-wrap items-center gap-2 text-sm text-destructive">
+          <span>{{ policyLoadErrorMessage }}</span>
+          <Button type="button" variant="outline" size="sm" :disabled="operationInProgress" @click="emit('retry-load')">
+            {{ t('common.retry') }}
           </Button>
         </div>
-
-        <div v-if="policy.sections.length === 0" class="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-          {{ t('refundCancellationPolicy.emptySections') }}
-        </div>
-
-        <article
-          v-for="(section, index) in policy.sections"
-          :key="section.id"
-          class="space-y-4 rounded-lg border border-border bg-card/60 p-4"
-        >
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('refundCancellationPolicy.sectionNumber', { number: index + 1 }) }}</span>
-              <AdminFormField class="mt-2" :label="t('refundCancellationPolicy.sectionTitle')" required>
-                <Input v-model="section.title" :disabled="!canEdit || saving || loading" />
-              </AdminFormField>
-            </div>
-            <div class="flex items-center gap-1">
-              <Button type="button" variant="ghost" size="icon" :disabled="!canEdit || operationInProgress || index === 0" :title="t('refundCancellationPolicy.moveUp')" :aria-label="t('refundCancellationPolicy.moveUp')" @click="moveSection(index, -1)">
-                <ArrowUp class="size-4" />
-              </Button>
-              <Button type="button" variant="ghost" size="icon" :disabled="!canEdit || operationInProgress || index === policy.sections.length - 1" :title="t('refundCancellationPolicy.moveDown')" :aria-label="t('refundCancellationPolicy.moveDown')" @click="moveSection(index, 1)">
-                <ArrowDown class="size-4" />
-              </Button>
-              <Button type="button" variant="ghost" size="icon" :disabled="!canEdit || operationInProgress" :title="t('refundCancellationPolicy.deleteSection')" :aria-label="t('refundCancellationPolicy.deleteSection')" @click="removeSection(index)">
-                <Trash2 class="size-4" />
-              </Button>
-            </div>
-          </div>
-
-          <div class="grid gap-4 md:grid-cols-2">
-            <AdminFormField :label="t('refundCancellationPolicy.sectionId')" :description="t('refundCancellationPolicy.sectionIdHelp')">
-              <Input v-model="section.id" :disabled="!canEdit || saving || loading" class="font-mono" />
-            </AdminFormField>
-            <AdminFormField :label="t('refundCancellationPolicy.body')" class="md:col-span-2">
-              <RefundCancellationPolicyRichTextEditor
-                v-model="section.body"
-                :disabled="!canEdit || saving || loading"
-                :aria-label="t('refundCancellationPolicy.body')"
-                @uploading-change="setRichTextImageUploading(`section-${index}`, $event)"
-              />
-            </AdminFormField>
-          </div>
-        </article>
+        <Button v-if="canEdit && locale === 'zh_cn' && !fallback" type="button" variant="outline" size="sm" :disabled="operationInProgress || !policy.body.trim()" @click="emit('translate')">
+          <Languages class="size-4" />
+          {{ t(translationStartLabelKey ?? 'refundCancellationPolicy.translation.start') }}
+        </Button>
       </div>
 
-      <div class="grid gap-4 border-t border-dashed border-border pt-5 md:grid-cols-2">
-        <AdminFormField :label="t('refundCancellationPolicy.contactLabel')">
-          <Textarea v-model="policy.contact_label" class="min-h-20" :disabled="!canEdit || saving || loading" />
-        </AdminFormField>
-        <AdminFormField :label="t('refundCancellationPolicy.contactUrl')">
-          <Input v-model="policy.contact_url" :disabled="!canEdit || saving || loading" placeholder="/company/contact" />
-        </AdminFormField>
-      </div>
+      <AdminFormField :label="t('refundCancellationPolicy.body')">
+        <RefundCancellationPolicyRichTextEditor
+          :key="locale"
+          v-model="policy.body"
+          :disabled="!canEdit || saving || loading"
+          :aria-label="t('refundCancellationPolicy.body')"
+          :upload-image="uploadImage"
+          :section-anchor-prefix="sectionAnchorPrefix ?? 'refund-cancellation-'"
+          @uploading-change="emit('uploading-change', $event)"
+        />
+      </AdminFormField>
 
-      <div class="flex justify-end border-t border-dashed border-border pt-5">
-        <Button type="button" :disabled="!canEdit || operationInProgress" @click="emit('save')">
+      <div v-if="policyVersionConflict && canEdit" role="alert" class="flex flex-wrap items-center gap-2 text-sm text-destructive">
+        <p>{{ t('refundCancellationPolicy.translation.versionChanged') }}</p>
+        <Button type="button" variant="outline" size="sm" :disabled="operationInProgress" @click="emit('reload-conflicted-policy')">
+          {{ t('refundCancellationPolicy.translation.discardAndReload') }}
+        </Button>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2 border-t border-dashed border-border pt-5">
+        <p v-if="policy.updated_at" class="me-auto text-sm text-muted-foreground">
+          {{ t('refundCancellationPolicy.updatedAt') }} {{ formattedUpdatedAt }}
+        </p>
+        <Button v-if="translatedDraft && !policyVersionConflict" type="button" variant="outline" :disabled="operationInProgress" @click="emit('discard-draft')">
+          {{ t('refundCancellationPolicy.translation.discardDraft') }}
+        </Button>
+        <Button type="button" :disabled="!canEdit || operationInProgress || policyVersionConflict" @click="emit('save')">
           <LoaderCircle v-if="saving" class="size-4 animate-spin" />
           <Save v-else class="size-4" />
-          {{ saving ? t('common.saving') : t('refundCancellationPolicy.savePolicy') }}
+          {{ saving ? t('common.saving') : t(saveLabelKey ?? 'refundCancellationPolicy.savePolicy') }}
         </Button>
       </div>
     </div>
@@ -116,23 +92,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import {
-  ArrowDown,
-  ArrowUp,
-  LoaderCircle,
-  Plus,
-  Save,
-  Trash2,
-} from '@lucide/vue'
+import { computed } from 'vue'
+import { ChevronDown, Languages, LoaderCircle, Save } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import AdminStorefrontLanguageDisplayCard from '@/components/admin/AdminStorefrontLanguageDisplayCard.vue'
 import RefundCancellationPolicyRichTextEditor from '@/components/admin/settings/RefundCancellationPolicyRichTextEditor.vue'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useAdminI18n } from '@/i18n'
 import { STOREFRONT_SUPPORTED_LANGUAGES, buildLocalizedStorefrontLanguageOptions } from '@/lib/languages'
-import type { RefundCancellationPolicyEditor, RefundCancellationPolicyEditorSection } from '@/api/refundCancellationPolicy'
+import type { EditableStorefrontPolicyApi, RefundCancellationPolicyEditor } from '@/api/refundCancellationPolicy'
 
 const props = withDefaults(defineProps<{
   policy: RefundCancellationPolicyEditor
@@ -141,7 +110,18 @@ const props = withDefaults(defineProps<{
   loading?: boolean
   saving?: boolean
   canEdit?: boolean
+  policyLoadErrorMessage?: string
+  policyVersionConflict?: boolean
   uploading?: boolean
+  translatedDraft?: boolean
+  publishedTargetLocales: string[] | null
+  loadingPublicationStatus: boolean
+  contentLanguageLabelKey?: string
+  fallbackLabelKey?: string
+  saveLabelKey?: string
+  uploadImage?: EditableStorefrontPolicyApi['uploadImage']
+  sectionAnchorPrefix?: string
+  translationStartLabelKey?: string
 }>(), {
   fallback: false,
   loading: false,
@@ -152,46 +132,27 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   (event: 'locale-change', value: string): void
+  (event: 'refresh-publication-status'): void
+  (event: 'retry-load'): void
+  (event: 'reload-conflicted-policy'): void
   (event: 'save'): void
+  (event: 'translate'): void
+  (event: 'discard-draft'): void
   (event: 'uploading-change', value: boolean): void
 }>()
 
 const { locale: adminLocale, t } = useAdminI18n()
 const languageOptions = computed(() => buildLocalizedStorefrontLanguageOptions(STOREFRONT_SUPPORTED_LANGUAGES, adminLocale.value))
-const uploadingRichTextImages = ref(new Set<string>())
-const operationInProgress = computed(() => props.loading || props.saving || props.uploading || uploadingRichTextImages.value.size > 0)
+const targetLanguages = computed(() => languageOptions.value.filter(language => language.value !== 'zh_cn'))
+const pendingTargetLanguages = computed(() => {
+  const publishedLocales = new Set(props.publishedTargetLocales)
+  return targetLanguages.value.filter(language => !publishedLocales.has(language.value))
+})
+const publishedTargetCount = computed(() => targetLanguages.value.length - pendingTargetLanguages.value.length)
+const operationInProgress = computed(() => props.loading || props.saving || props.uploading)
 const formattedUpdatedAt = computed(() => {
   const date = new Date(props.policy.updated_at)
   return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString(adminLocale.value)
 })
-
-const createSection = (): RefundCancellationPolicyEditorSection => ({
-  id: `section-${props.policy.sections.length + 1}`,
-  title: '',
-  body: '',
-})
-
-const addSection = () => {
-  props.policy.sections.push(createSection())
-}
-
-const setRichTextImageUploading = (editorKey: string, uploading: boolean): void => {
-  const nextEditors = new Set(uploadingRichTextImages.value)
-  if (uploading) nextEditors.add(editorKey)
-  else nextEditors.delete(editorKey)
-  uploadingRichTextImages.value = nextEditors
-  emit('uploading-change', nextEditors.size > 0)
-}
-
-const removeSection = (index: number) => {
-  props.policy.sections.splice(index, 1)
-}
-
-const moveSection = (index: number, direction: -1 | 1) => {
-  const target = index + direction
-  if (target < 0 || target >= props.policy.sections.length) return
-  const [section] = props.policy.sections.splice(index, 1)
-  props.policy.sections.splice(target, 0, section)
-}
 
 </script>

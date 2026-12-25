@@ -164,14 +164,24 @@
     <TabsContent value="refund_cancellation" class="space-y-4">
       <RefundCancellationPolicySettingsPanel
         :policy="refundCancellationPolicy"
+        :policy-load-error-message="refundCancellationPolicyLoadErrorMessage"
+        :policy-version-conflict="refundCancellationPolicyVersionConflict"
         :locale="refundCancellationPolicyLocale"
         :fallback="refundCancellationPolicyFallback"
+        :translated-draft="refundCancellationPolicyTranslatedDraft"
+        :published-target-locales="refundCancellationPublishedTargetLocales"
+        :loading-publication-status="loadingRefundCancellationPublicationStatus"
         :loading="loadingRefundCancellationPolicy"
         :saving="savingRefundCancellationPolicy"
-        :can-edit="canEdit"
+        :can-edit="canEdit && refundCancellationPolicyReady"
         :uploading="uploadingRefundCancellationPolicy"
+        @retry-load="emit('retry-refund-cancellation-policy-load')"
+        @reload-conflicted-policy="emit('reload-conflicted-refund-cancellation-policy')"
         @locale-change="emit('refund-cancellation-locale-change', $event)"
+        @refresh-publication-status="emit('refresh-refund-cancellation-publication-status')"
         @save="emit('save-refund-cancellation-policy')"
+        @translate="emit('translate-refund-cancellation-policy')"
+        @discard-draft="emit('discard-refund-cancellation-policy-draft')"
         @uploading-change="emit('refund-cancellation-uploading-change', $event)"
       />
     </TabsContent>
@@ -229,8 +239,14 @@ const props = defineProps({
   publicChatGroups: { type: Array as PropType<PublicChatGroup[]>, default: () => [] },
   publicChatAgentWarnings: { type: Array as PropType<string[]>, default: () => [] },
   refundCancellationPolicy: { type: Object as PropType<RefundCancellationPolicyEditor>, required: true },
+  refundCancellationPolicyLoadErrorMessage: { type: String, default: '' },
+  refundCancellationPolicyVersionConflict: { type: Boolean, default: false },
+  refundCancellationPolicyReady: { type: Boolean, default: false },
   refundCancellationPolicyLocale: { type: String, default: 'en' },
   refundCancellationPolicyFallback: { type: Boolean, default: false },
+  refundCancellationPolicyTranslatedDraft: { type: Boolean, default: false },
+  refundCancellationPublishedTargetLocales: { type: Array as PropType<string[] | null>, default: null },
+  loadingRefundCancellationPublicationStatus: { type: Boolean, default: false },
   loadingRefundCancellationPolicy: { type: Boolean, default: false },
   savingRefundCancellationPolicy: { type: Boolean, default: false },
   uploadingRefundCancellationPolicy: { type: Boolean, default: false },
@@ -251,7 +267,12 @@ const emit = defineEmits([
   'refresh-public-chat',
   'refresh-commercial-crawler-protection',
   'refund-cancellation-locale-change',
+  'retry-refund-cancellation-policy-load',
+  'reload-conflicted-refund-cancellation-policy',
+  'refresh-refund-cancellation-publication-status',
   'save-refund-cancellation-policy',
+  'translate-refund-cancellation-policy',
+  'discard-refund-cancellation-policy-draft',
   'refund-cancellation-uploading-change',
 ])
 

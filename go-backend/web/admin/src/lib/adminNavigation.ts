@@ -371,6 +371,8 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     icon: ScrollText,
     children: [
       { id: 'policies-refund-cancellation', path: '/policies/refund-cancellation', routeName: 'PolicyRefundCancellation', label: '退款退货与取消政策', permission: 'content:view' },
+      { id: 'policies-warranty-coverage', path: '/policies/warranty-coverage', routeName: 'PolicyWarrantyCoverage', label: '保修范围', permission: 'content:view' },
+      { id: 'policies-accidental-damage-crash-replacement', path: '/policies/accidental-damage-crash-replacement', routeName: 'PolicyAccidentalDamageCrashReplacement', label: '意外损坏与撞车替换', permission: 'content:view' },
       { id: 'policies-shipping-support', path: '/policies/shipping-support', routeName: 'PolicyShippingSupport', label: '物流与异常处理', permission: 'content:view' },
     ],
   },

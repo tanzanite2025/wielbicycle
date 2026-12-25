@@ -42,12 +42,19 @@ export const storefrontHtmlCachePolicies: StorefrontHtmlCachePolicy[] = [
       '/policies/**',
       '/support/faqs',
       '/support/payment',
-      '/support/shipping',
-      '/support/warranty',
     ],
     ...storefrontHtmlCacheDurations.stablePolicyPage,
   },
 ]
+
+// These pages render policy text published from the admin API. A fresh visit
+// must not depend on an asynchronous purge or serve a cached fallback.
+export const storefrontEditablePolicyPagePaths = [
+  '/support/refund-cancellation',
+  '/support/shipping',
+  '/support/warranty',
+  '/support/warranty/**',
+] as const
 
 export const storefrontNoStorePagePaths = [
   // Home HTML carries build-specific modulepreload links. Keep localized home pages

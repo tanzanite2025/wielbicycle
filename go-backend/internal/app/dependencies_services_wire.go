@@ -93,6 +93,8 @@ func (b *dependencyServicesBuilder) wire() error {
 	services.Post.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)
 	services.FAQ.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)
 	services.RefundCancellationPolicy.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)
+	services.WarrantyCoveragePolicy.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)
+	services.CrashReplacementPolicy.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)
 	services.ShippingSupportContent.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)
 	services.FAQ.SetStorefrontContentReleaseNotifier(support.StorefrontContentReleaseNotifier)
 	services.SEO.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)

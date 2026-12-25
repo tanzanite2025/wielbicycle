@@ -57,26 +57,46 @@
     </div>
 
     <div class="grid min-w-0 gap-3 md:grid-cols-2">
-      <AdminFormField :label="t('visualShowcase.card.title')" required class="md:col-span-2">
+      <AdminFormField
+        :label="t('visualShowcase.card.title')"
+        :for-id="item.client_id + '-title'"
+        :description="t('visualShowcase.card.titleDescription')"
+        required
+        class="md:col-span-2"
+      >
         <Input
+          :id="item.client_id + '-title'"
           :model-value="item.title"
+          aria-required="true"
           :disabled="!canEdit || busy"
           @update:model-value="updateText('title', $event)"
         />
       </AdminFormField>
-      <AdminFormField :label="t('visualShowcase.card.altText')" required class="md:col-span-2">
-        <Input
-          :model-value="item.alt_text"
-          :disabled="!canEdit || busy"
-          @update:model-value="updateText('alt_text', $event)"
-        />
-      </AdminFormField>
-      <AdminFormField :label="t('visualShowcase.card.caption')" class="md:col-span-2">
+      <AdminFormField
+        :label="t('visualShowcase.card.caption')"
+        :for-id="item.client_id + '-caption'"
+        :description="t('visualShowcase.card.captionDescription')"
+        class="md:col-span-2"
+      >
         <Textarea
+          :id="item.client_id + '-caption'"
           :model-value="item.caption"
           class="min-h-16"
           :disabled="!canEdit || busy"
           @update:model-value="updateText('caption', $event)"
+        />
+      </AdminFormField>
+      <AdminFormField
+        :label="t('visualShowcase.card.altText')"
+        :for-id="item.client_id + '-alt-text'"
+        :description="t('visualShowcase.card.altTextDescription')"
+        class="md:col-span-2"
+      >
+        <Input
+          :id="item.client_id + '-alt-text'"
+          :model-value="item.alt_text"
+          :disabled="!canEdit || busy"
+          @update:model-value="updateText('alt_text', $event)"
         />
       </AdminFormField>
     </div>

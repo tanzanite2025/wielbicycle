@@ -1,15 +1,9 @@
 <template>
   <article class="refund-cancellation-policy-content" :class="{ 'refund-cancellation-policy-content--compact': compact }">
-    <header v-if="canShowPolicy && (policy.title || policy.intro)" class="refund-cancellation-policy-content__header">
-      <h1 v-if="showTitle && policy.title" class="refund-cancellation-policy-content__title">
-        {{ policy.title }}
+    <header v-if="showTitle" class="refund-cancellation-policy-content__header">
+      <h1 class="refund-cancellation-policy-content__title">
+        {{ t('refundCancellation.title') }}
       </h1>
-      <SafeRichText
-        v-if="policy.intro"
-        class="refund-cancellation-policy-content__rich-text"
-        :html="policy.intro"
-        v-bind="publishedPolicyLanguageAttributes"
-      />
     </header>
 
     <StorefrontDataNotice
@@ -58,15 +52,16 @@
     </div>
 
     <div v-else class="refund-cancellation-policy-content__sections" v-bind="publishedPolicyLanguageAttributes">
+      <SafeRichText v-if="policy.intro" class="refund-cancellation-policy-content__rich-text" :html="policy.intro" />
       <section
         v-for="(section, index) in policy.sections"
-        :id="sectionAnchor(section.id, index)"
+        :id="section.id === 'policy-body' && !section.title ? undefined : sectionAnchor(section.id, index)"
         :key="`${section.id}-${index}`"
         class="refund-cancellation-policy-content__section"
       >
         <div class="refund-cancellation-policy-content__section-copy">
-          <h3 class="refund-cancellation-policy-content__section-title">{{ section.title }}</h3>
-          <SafeRichText class="refund-cancellation-policy-content__rich-text" :html="section.body" />
+          <h3 v-if="section.title" class="refund-cancellation-policy-content__section-title">{{ section.title }}</h3>
+          <SafeRichText class="refund-cancellation-policy-content__rich-text" :html="section.body" anchor-id-prefix="refund-cancellation-" />
         </div>
       </section>
     </div>
@@ -100,7 +95,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useHead, useI18n } from '#imports'
+import { useI18n } from '#imports'
 import StorefrontDataNotice from '~/components/StorefrontDataNotice.vue'
 import SafeRichText from '~/components/SafeRichText.vue'
 import { useRefundCancellationPolicy } from '~/composables/useRefundCancellationPolicy'
@@ -128,7 +123,6 @@ const {
   resolvedPolicyLocale,
 } = useRefundCancellationPolicy()
 const policy = computed(() => props.policy || fetchedPolicy.value)
-useHead(() => ({ title: policy.value.title || t('refundCancellation.title') }))
 const hasProvidedPolicy = computed(() => Boolean(props.policy))
 const hasResolvedPolicy = computed(() => hasProvidedPolicy.value || hasRemotePolicy.value)
 const loadError = computed(() => !hasProvidedPolicy.value && Boolean(error.value))
@@ -187,15 +181,16 @@ const retryPolicy = () => {
 }
 
 .refund-cancellation-policy-content__title {
-  margin: 0 0 0.75rem;
+  margin: 0;
   color: var(--tz-text-primary);
   font-size: clamp(1.35rem, 2vw, 2rem);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
-.refund-cancellation-policy-content__intro,
 .refund-cancellation-policy-content__contact {
   margin: 0;
   font-size: 0.95rem;
@@ -223,6 +218,14 @@ const retryPolicy = () => {
   color: var(--tz-text-primary);
   font-weight: 800;
   line-height: 1.3;
+}
+
+.refund-cancellation-policy-content__rich-text :deep(h2) {
+  font-size: 1.15rem;
+}
+
+.refund-cancellation-policy-content__rich-text :deep(div[id^='refund-cancellation-'] + div[id^='refund-cancellation-']) {
+  margin-top: 2rem;
 }
 
 .refund-cancellation-policy-content__rich-text :deep(blockquote) {

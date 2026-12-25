@@ -5,6 +5,8 @@ export const adminPageSearchDescriptionAndKeywordMetadata: Record<string, { desc
   'media-library': { descriptionKey: 'media-library', keywords: '媒体 图片 视频 文件 素材 media images videos files assets' },
   'content-blog': { descriptionKey: 'content-blog', keywords: '博客 文章 内容 blog articles content' },
   'policies-refund-cancellation': { descriptionKey: 'policies-refund-cancellation', keywords: '退款 退货 取消 政策 条款 refund return cancellation policy terms' },
+  'policies-warranty-coverage': { descriptionKey: 'policies-warranty-coverage', keywords: '保修 质保 范围 政策 warranty coverage policy' },
+  'policies-accidental-damage-crash-replacement': { descriptionKey: 'policies-accidental-damage-crash-replacement', keywords: '意外 损坏 撞车 替换 政策 accidental damage crash replacement policy' },
   'policies-shipping-support': { descriptionKey: 'policies-shipping-support', keywords: '物流 配送 异常 运输 shipping delivery issues policy' },
   'shipping-tracking-shipments': { descriptionKey: 'shipping-tracking-shipments', keywords: '物流 快递 运单 追踪 tracking shipping shipments delivery' },
   'marketing-coupons': { descriptionKey: 'marketing-coupons', keywords: '优惠券 折扣 营销 coupons discounts marketing' },

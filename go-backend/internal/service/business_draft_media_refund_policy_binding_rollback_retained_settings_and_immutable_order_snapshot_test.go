@@ -3,6 +3,7 @@ package service
 import (
 	"encoding/json"
 	"errors"
+	"html"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -31,6 +32,56 @@ func businessDraftMediaRefundPolicyTestContent(reference string) refundcancellat
 	policy := refundcancellation.DefaultPolicy()
 	policy.Sections = []refundcancellation.Section{{ID: "proof", Title: "Proof", Body: "Keep this evidence", Image: &refundcancellation.Image{URL: reference, Alt: "Proof"}}}
 	return policy
+}
+
+func businessDraftMediaRefundPolicySingleBodyTestContent(reference string) refundcancellation.Policy {
+	return refundcancellation.Policy{Sections: []refundcancellation.Section{{
+		ID: "policy-body", Body: `<p>Keep this evidence</p><img src="` + html.EscapeString(reference) + `" alt="Proof">`,
+	}}}
+}
+
+func TestRefundPolicyInlineImageBindsAndRetainsTheSameAssetAfterConsolidation(t *testing.T) {
+	for _, legacy := range []bool{false, true} {
+		t.Run(map[bool]string{false: "fresh image", true: "legacy structured image"}[legacy], func(t *testing.T) {
+			env := createBusinessDraftMediaReceiptTestEnvironment(t, nil)
+			policies, settings := configureBusinessDraftMediaRefundPolicyTestService(t, env)
+			asset := uploadBusinessDraftMediaReceiptTestAsset(t, env)
+			if legacy {
+				_, err := policies.Update("en", businessDraftMediaRefundPolicyTestContent(asset.URL))
+				require.NoError(t, err)
+			}
+			current, err := policies.GetAdmin("en")
+			require.NoError(t, err)
+			saved, err := policies.Update("en", businessDraftMediaRefundPolicySingleBodyTestContent(asset.URL), *current.Version)
+			require.NoError(t, err)
+			var receipt media.BusinessDraftMediaUploadReceipt
+			require.NoError(t, env.db.First(&receipt).Error)
+			require.Equal(t, "bound", receipt.Status)
+			published, err := policies.GetPublic("en")
+			require.NoError(t, err)
+			require.Equal(t, saved.Policy, published.Policy)
+			require.Contains(t, published.Policy.Sections[0].Body, asset.URL)
+			require.ErrorIs(t, env.service.DeleteAsset(t.Context(), asset.ID, MediaAssetDeleteConfirmation(asset.ID)), ErrMediaAssetInUse)
+
+			snapshot, err := policies.BuildOrderDisclosure(settings, 91, "en", "", "", nil)
+			require.NoError(t, err)
+			originalJSON, originalHash := snapshot.PolicyJSON, snapshot.PolicyHash
+			snapshots := repository.NewOrderPolicyDisclosureRepository(env.db)
+			require.NoError(t, snapshots.Create(snapshot))
+			_, err = policies.Update("en", refundcancellation.DefaultPolicy(), *saved.Version)
+			require.NoError(t, err)
+			stored, err := snapshots.FindByOrderID(91)
+			require.NoError(t, err)
+			require.Equal(t, originalJSON, stored.PolicyJSON)
+			require.Equal(t, originalHash, stored.PolicyHash)
+			require.ErrorIs(t, env.service.DeleteAsset(t.Context(), asset.ID, MediaAssetDeleteConfirmation(asset.ID)), ErrMediaAssetInUse)
+			require.NoError(t, env.db.Delete(snapshot).Error)
+			require.NoError(t, env.service.DeleteAsset(t.Context(), asset.ID, MediaAssetDeleteConfirmation(asset.ID)))
+			stale := *snapshot
+			stale.ID, stale.OrderID = 0, 92
+			require.Error(t, snapshots.Create(&stale))
+		})
+	}
 }
 
 func TestBusinessDraftMediaRefundPolicyBindingAndSettingsWriteCommitOrRollBackTogether(t *testing.T) {

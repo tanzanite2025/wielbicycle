@@ -50,6 +50,7 @@ import {
   storefrontAdditionalFontPreloadLinkForLocale,
   storefrontFirstViewportCjkFontPreloadLinksForLocale,
 } from '~/utils/storefrontFonts'
+import { storefrontPageFontLoadingStyle, storefrontPageFontVisibilityBootstrapScript } from '~/utils/storefrontPageFontVisibilityBootstrap'
 
 const auth = useAuth()
 scheduleStorefrontChatUnreadCountUpdates(() => auth.user.value?.id, auth.request)
@@ -57,7 +58,7 @@ const runtimeConfig = useRuntimeConfig()
 const requestUrl = useRequestURL()
 const { siteSettings } = useSiteSettings()
 const { loadCategories: prefetchProductCategories } = useProductCategories()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const siteHeaderRef = ref<InstanceType<typeof SiteHeader> | null>(null)
 const activeLocaleEntry = computed(() => {
@@ -132,7 +133,11 @@ useHead(() => ({
     lang: htmlLanguage.value,
     dir: htmlDirection.value,
     'data-storefront-font-family': htmlFontFamily.value,
+    'data-storefront-font-loading-label': t('common.loading'),
+    'data-storefront-font-retry-label': t('common.retry'),
   },
+  style: [{ key: 'storefront-page-font-loading-style', textContent: storefrontPageFontLoadingStyle, tagPriority: 'critical' }],
+  script: [{ key: 'storefront-page-font-visibility-bootstrap', textContent: storefrontPageFontVisibilityBootstrapScript, tagPriority: 'critical' }],
   link: [
     ...preconnectLinks.value,
     ...htmlAdditionalFontPreloadLinks.value,

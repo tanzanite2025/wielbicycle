@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"strings"
 
 	"gorm.io/gorm"
 
@@ -22,6 +21,7 @@ func (r *SettingRepository) validateAndCanonicalizeSharedImageAndWebsiteProfileR
 	imageReferences := make(map[settingKeyAndLocaleIdentity]*string)
 	documents := make(map[settingKeyAndLocaleIdentity]*safehtml.RichTextMediaReferenceDocument)
 	policies := make(map[settingKeyAndLocaleIdentity]*refundcancellation.Policy)
+	policyMedia := make(map[settingKeyAndLocaleIdentity]refundCancellationPolicyMediaReferences)
 	for _, identity := range identities {
 		value, old := requested[identity], previous[identity]
 		retainsPlacement := value.Group == old.Group && (!value.IsPublic || old.IsPublic)
@@ -39,33 +39,27 @@ func (r *SettingRepository) validateAndCanonicalizeSharedImageAndWebsiteProfileR
 			imageReferences[identity] = &reference
 			continue
 		}
-		if value.Key == refundcancellation.Key && (r.businessMediaReferenceResolver != nil || tx.Migrator().HasTable(&media.MediaAsset{})) {
+		if isEditableStorefrontPolicySettingKey(value.Key) && (r.businessMediaReferenceResolver != nil || tx.Migrator().HasTable(&media.MediaAsset{})) {
 			var policy, previousPolicy refundcancellation.Policy
 			if err := json.Unmarshal([]byte(value.Value), &policy); err != nil {
-				return fmt.Errorf("%w: invalid refund policy JSON", ErrSettingMediaReferenceInvalid)
+				return fmt.Errorf("%w: invalid policy JSON for %s", ErrSettingMediaReferenceInvalid, value.Key)
 			}
 			if retainsPlacement && old.Value != "" {
 				if err := json.Unmarshal([]byte(old.Value), &previousPolicy); err != nil {
-					return fmt.Errorf("%w: invalid previous refund policy JSON", ErrSettingMediaReferenceInvalid)
+					return fmt.Errorf("%w: invalid previous policy JSON for %s", ErrSettingMediaReferenceInvalid, value.Key)
 				}
 			}
-			previousImages := make(map[string]string)
-			for _, section := range previousPolicy.Sections {
-				if section.Image != nil {
-					previousImages[section.ID] = section.Image.URL
-				}
+			requestedMedia, err := collectRefundCancellationPolicyMediaReferences(&policy)
+			if err != nil {
+				return err
 			}
-			for index := range policy.Sections {
-				section := &policy.Sections[index]
-				if section.Image == nil {
-					continue
-				}
-				bindings = append(bindings, publicBusinessMediaReferenceBinding{URL: &section.Image.URL, ExpectedMediaType: "image", PreviousURL: previousImages[section.ID], RetainsExistingPlacement: retainsPlacement})
+			previousMedia, err := collectRefundCancellationPolicyMediaReferences(&previousPolicy)
+			if err != nil {
+				return err
 			}
-			if policy.ContactURL != "" && !strings.HasPrefix(strings.ToLower(policy.ContactURL), "mailto:") {
-				bindings = append(bindings, publicBusinessMediaReferenceBinding{URL: &policy.ContactURL, PreviousURL: previousPolicy.ContactURL, RetainsExistingPlacement: retainsPlacement})
-			}
+			bindings = append(bindings, buildPublicBusinessMediaBindingsForRetainedRichTextReferences(requestedMedia.references, previousMedia.references)...)
 			policies[identity] = &policy
+			policyMedia[identity] = requestedMedia
 		}
 		if setting.IsWebsiteProfileSharedMediaRichTextSettingKey(value.Key) {
 			content, err := websitecontent.NormalizeWebsiteBody(value.Value)
@@ -116,6 +110,9 @@ func (r *SettingRepository) validateAndCanonicalizeSharedImageAndWebsiteProfileR
 			}
 		}
 		if policy := policies[identity]; policy != nil {
+			if err := policyMedia[identity].renderRefundCancellationPolicyCanonicalMediaURLs(); err != nil {
+				return err
+			}
 			encoded, marshalErr := json.Marshal(policy)
 			if marshalErr != nil {
 				return marshalErr

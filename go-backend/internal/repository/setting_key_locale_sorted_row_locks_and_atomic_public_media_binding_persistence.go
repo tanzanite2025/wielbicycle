@@ -3,6 +3,7 @@ package repository
 import (
 	"errors"
 	"sort"
+	"time"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -22,10 +23,21 @@ func (r *SettingRepository) SetMultipleValuesPreservingExistingVisibilityAndDesc
 
 type settingKeyAndLocaleIdentity struct{ Key, Locale string }
 
+var ErrSettingVersionChanged = errors.New("setting changed since it was loaded")
+
+func (r *SettingRepository) SetWithExpectedVersion(record *setting.Setting, expectedVersion string) error {
+	values := []setting.Setting{*record}
+	if err := r.persistSettingsWithOneTransactionalMediaBindingPlan(values, true, expectedVersion); err != nil {
+		return err
+	}
+	*record = values[0]
+	return nil
+}
+
 // Empty rows are transaction-local reservations for missing keys. The existing
 // unique index also serializes concurrent first writes without another table.
 // All parents are locked before the single sorted asset lock plan.
-func (r *SettingRepository) persistSettingsWithOneTransactionalMediaBindingPlan(values []setting.Setting, updateVisibilityAndDescription bool) error {
+func (r *SettingRepository) persistSettingsWithOneTransactionalMediaBindingPlan(values []setting.Setting, updateVisibilityAndDescription bool, expectedVersions ...string) error {
 	if len(values) == 0 {
 		return nil
 	}
@@ -62,6 +74,15 @@ func (r *SettingRepository) persistSettingsWithOneTransactionalMediaBindingPlan(
 			if err != nil {
 				return err
 			}
+			if len(expectedVersions) != 0 {
+				version := ""
+				if !created {
+					version = current.UpdatedAt.UTC().Format(time.RFC3339Nano)
+				}
+				if version != expectedVersions[0] {
+					return ErrSettingVersionChanged
+				}
+			}
 			previous[identity] = current
 			newlyReserved[identity] = created
 			value := requested[identity]
@@ -84,8 +105,22 @@ func (r *SettingRepository) persistSettingsWithOneTransactionalMediaBindingPlan(
 		for _, identity := range identities {
 			value := committed[identity]
 			updates := map[string]interface{}{"value": value.Value, "type": value.Type, "group": value.Group, "is_public": value.IsPublic, "description": value.Description}
+			if len(expectedVersions) != 0 {
+				// Preserve version changes even when two saves share a clock tick.
+				updatedAt := tx.NowFunc().UTC().Truncate(time.Microsecond)
+				previousVersion := previous[identity].UpdatedAt.UTC().Truncate(time.Microsecond)
+				if !updatedAt.After(previousVersion) {
+					updatedAt = previousVersion.Add(time.Microsecond)
+				}
+				updates["updated_at"] = updatedAt
+			}
 			if err := tx.Model(&value).Where("id = ?", value.ID).Updates(updates).Error; err != nil {
 				return err
+			}
+			if len(expectedVersions) != 0 {
+				if err := tx.Select("updated_at").First(&value, value.ID).Error; err != nil {
+					return err
+				}
 			}
 			committed[identity] = value
 		}

@@ -82,12 +82,16 @@ func registerContentRoutes(
 		homeVisualTileGroup := contentGroup.Group("/visual-showcases")
 		{
 			homeVisualTileGroup.GET("/:showcase_key", homeVisualTileHandler.GetItems)
+			homeVisualTileGroup.POST("/:showcase_key/translation-preview", middleware.RequirePermission(auth.PermContentEdit), homeVisualTileHandler.PreviewHomeHeroCardTranslations)
+			homeVisualTileGroup.PUT("/:showcase_key/translations", middleware.RequirePermission(auth.PermContentEdit), homeVisualTileHandler.SaveReviewedHomeHeroCardTranslations)
 			homeVisualTileGroup.POST("/:showcase_key/assets", middleware.RequirePermission(auth.PermContentEdit), middleware.RateLimitByUserPerMinute(3, 2), homeVisualTileHandler.UploadImage)
 			homeVisualTileGroup.PUT("/:showcase_key/items/:desktop_order", middleware.RequirePermission(auth.PermContentEdit), homeVisualTileHandler.SaveSingleVisualShowcaseItem)
 			homeVisualTileGroup.PUT("/:showcase_key", middleware.RequirePermission(auth.PermContentEdit), homeVisualTileHandler.ReplaceItems)
 		}
 
 		contentGroup.GET("/refund-cancellation-policy", refundCancellationPolicyHandler.Get)
+		contentGroup.GET("/refund-cancellation-policy/publication-status", refundCancellationPolicyHandler.GetPublicationStatus)
+		contentGroup.POST("/refund-cancellation-policy/translation-preview", middleware.RequirePermission(auth.PermContentEdit), refundCancellationPolicyHandler.PreviewTranslation)
 		contentGroup.PUT("/refund-cancellation-policy", middleware.RequirePermission(auth.PermContentEdit), refundCancellationPolicyHandler.Update)
 		contentGroup.POST(
 			"/refund-cancellation-policy/assets",
@@ -96,6 +100,8 @@ func registerContentRoutes(
 			mediaHandler.UploadRefundCancellationPolicyImage,
 		)
 		contentGroup.GET("/shipping-support-content", shippingSupportContentHandler.Get)
+		contentGroup.POST("/shipping-support-content/translation-preview", middleware.RequirePermission(auth.PermContentEdit), shippingSupportContentHandler.PreviewTabTranslation)
+		contentGroup.PUT("/shipping-support-content/tabs/:tab", middleware.RequirePermission(auth.PermContentEdit), shippingSupportContentHandler.UpdateTab)
 		contentGroup.PUT("/shipping-support-content", middleware.RequirePermission(auth.PermContentEdit), shippingSupportContentHandler.Update)
 		contentGroup.POST("/shipping-support-content/assets", middleware.RequirePermission(auth.PermContentEdit), middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadShippingSupportContentImage)
 	}

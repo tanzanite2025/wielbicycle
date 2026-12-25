@@ -13,7 +13,6 @@ export interface RefundCancellationPolicySection {
 }
 
 export interface RefundCancellationPolicy {
-  title: string
   intro?: string
   sections: RefundCancellationPolicySection[]
   contact_label?: string

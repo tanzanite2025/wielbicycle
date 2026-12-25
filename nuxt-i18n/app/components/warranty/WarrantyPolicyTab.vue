@@ -6,6 +6,12 @@
 
     <div class="w-full max-w-none text-left space-y-10">
       <div class="space-y-8">
+        <PublishedWarrantyPolicyRichText
+          v-if="publishedWarrantyCoverage"
+          :sections="publishedWarrantyCoverage.sections"
+          anchor-id-prefix="warranty-coverage-"
+        />
+        <template v-else>
          <div class="relative pl-12">
            <div class="absolute left-0 top-0 w-8 h-8 rounded-full tz-surface-panel border tz-border-subtle flex items-center justify-center tz-text-secondary font-bold text-sm shadow-md">1</div>
            <h3 class="tz-text-secondary font-bold text-lg mb-2 pt-0.5">
@@ -88,9 +94,10 @@
               <li>{{ t('warrantyPolicy.sections.exclusions.items.4') }}</li>
            </ul>
          </div>
+        </template>
 
-         <div class="relative pl-12">
-           <div class="absolute left-0 top-0 w-8 h-8 rounded-full tz-surface-panel border tz-border-subtle flex items-center justify-center tz-text-secondary font-bold text-sm shadow-md">5</div>
+         <div class="relative" :class="{ 'pl-12': !publishedWarrantyCoverage }">
+           <div v-if="!publishedWarrantyCoverage" class="absolute left-0 top-0 w-8 h-8 rounded-full tz-surface-panel border tz-border-subtle flex items-center justify-center tz-text-secondary font-bold text-sm shadow-md">5</div>
            <h3 class="tz-text-secondary font-bold text-lg mb-2 pt-0.5">
              {{ t('warrantyPolicy.sections.contact.title') }}
            </h3>
@@ -113,10 +120,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
+import PublishedWarrantyPolicyRichText from '~/components/warranty/PublishedWarrantyPolicyRichText.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
+import { usePublishedWarrantyCoveragePolicy } from '~/composables/usePublishedWarrantyCoveragePolicy'
+import { normalizeRefundCancellationPolicy } from '~/composables/useRefundCancellationPolicy'
+import { normalizeStorefrontLocaleCode } from '~/utils/storefrontLocales'
 
 const props = defineProps<{
   contactEmail?: string
@@ -125,8 +135,12 @@ const props = defineProps<{
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const { loadPageMessages } = usePageMessages('warrantyPolicy')
+const warrantyCoverageRequest = usePublishedWarrantyCoveragePolicy()
 
-await loadPageMessages(locale.value)
+const [{ data: warrantyCoverageResponse }] = await Promise.all([
+  warrantyCoverageRequest,
+  loadPageMessages(locale.value),
+])
 
 watch(locale, (nextLocale) => {
   void loadPageMessages(nextLocale)
@@ -134,4 +148,11 @@ watch(locale, (nextLocale) => {
 
 const contactEmail = computed(() => props.contactEmail?.trim() || '')
 const contactEmailHref = computed(() => `mailto:${contactEmail.value}`)
+const publishedWarrantyCoverage = computed(() => {
+  const response = warrantyCoverageResponse.value
+  const storefrontLocale = normalizeStorefrontLocaleCode(locale.value) || 'en'
+  if (!response?.policy || response.fallback || response.locale !== storefrontLocale) return null
+  const policy = normalizeRefundCancellationPolicy(response.policy)
+  return policy.sections.length ? policy : null
+})
 </script>

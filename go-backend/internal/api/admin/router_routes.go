@@ -137,10 +137,19 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	notificationTemplateHandler := NewNotificationTemplateHandler(services.TransactionalNotificationTemplates)
 	emailDeliveryRecordHandler := NewEmailDeliveryRecordHandler(services.EmailDeliveryRecords)
 	refundCancellationPolicyHandler := NewRefundCancellationPolicyHandler(services.RefundCancellationPolicy)
+	if services.VolcengineTranslationCredentials != nil {
+		refundCancellationPolicyHandler.translationProvider = services.VolcengineTranslationCredentials
+	}
 	shippingSupportContentHandler := NewShippingSupportContentHandler(services.ShippingSupportContent)
+	if services.VolcengineTranslationCredentials != nil {
+		shippingSupportContentHandler.translationProvider = services.VolcengineTranslationCredentials
+	}
 	siteLogoHandler := NewSiteLogoHandler(services.SiteLogo)
 	siteFaviconHandler := NewSiteFaviconHandler(services.SiteFavicon, services.AdminSettings)
 	homeVisualTileHandler := NewHomeVisualTileHandler(services.HomeVisualTiles)
+	if services.VolcengineTranslationCredentials != nil {
+		homeVisualTileHandler.homeHeroTranslationProvider = services.VolcengineTranslationCredentials
+	}
 	websiteNameHandler := NewWebsiteNameHandler(services.WebsiteName)
 	seoHomeHandler := seoapi.NewHomeHandler(services.SEO, services.HomeSEOTranslationPreview)
 	seoArticlesHandler := seoapi.NewArticlesHandler(services.SEOResources)
@@ -315,6 +324,8 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		blogCategoryHandler,
 	)
 	registerDownloadDocumentRoutes(authenticated, downloadDocumentHandler)
+	registerEditableStorefrontPolicyRoutes(authenticated, "/content/warranty-coverage-policy", services.WarrantyCoveragePolicy, refundCancellationPolicyHandler.translationProvider, mediaHandler)
+	registerEditableStorefrontPolicyRoutes(authenticated, "/content/accidental-damage-crash-replacement-policy", services.CrashReplacementPolicy, refundCancellationPolicyHandler.translationProvider, mediaHandler)
 	registerBusinessRoutes(
 		authenticated,
 		marketingHandler,

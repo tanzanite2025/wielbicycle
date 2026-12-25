@@ -21,6 +21,7 @@ const requestShippingSupportContent = async (
   const timeout = setTimeout(() => controller.abort(new DOMException('Shipping content request timed out', 'TimeoutError')), 10_000)
   try {
     return await request<ShippingSupportContentResponse>('/content/shipping-support-content', {
+      cache: 'no-store',
       headers: { accept: 'application/json' },
       query: { locale },
       signal: controller.signal,
@@ -55,8 +56,9 @@ export function useShippingSupportContent() {
     { default: () => null },
   )
   const content = computed(() => data.value?.content || emptyContent)
+  const tabStatuses = computed(() => data.value?.tabs)
   const retry = async (): Promise<void> => {
     await refresh()
   }
-  return { content, pending, error, retry }
+  return { content, tabStatuses, pending, error, retry }
 }

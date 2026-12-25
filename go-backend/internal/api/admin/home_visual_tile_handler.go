@@ -4,9 +4,14 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"strings"
 
+	"commerce-platform/internal/domain/homevisualtile"
+	"commerce-platform/internal/pkg/apierror"
 	"commerce-platform/internal/pkg/response"
+	"commerce-platform/internal/pkg/translation"
 	"commerce-platform/internal/pkg/upload"
+	"commerce-platform/internal/repository"
 	"commerce-platform/internal/service"
 
 	"github.com/gin-gonic/gin"
@@ -18,7 +23,8 @@ const (
 )
 
 type HomeVisualTileHandler struct {
-	HomeVisualTileService *service.HomeVisualTileService
+	HomeVisualTileService       *service.HomeVisualTileService
+	homeHeroTranslationProvider translation.BatchTextTranslationProvider
 }
 
 func NewHomeVisualTileHandler(homeVisualTileService *service.HomeVisualTileService) *HomeVisualTileHandler {
@@ -63,6 +69,8 @@ func homeVisualTileInputFromRequest(item visualShowcaseItemRequest) service.Home
 
 func respondVisualShowcaseError(c *gin.Context, err error) {
 	switch {
+	case errors.Is(err, repository.ErrVisualShowcaseCardConfigurationStale):
+		apierror.RespondError(c, http.StatusConflict, "visual_showcase_cards_changed", "Reload the visual showcase before saving")
 	case errors.Is(err, service.ErrHomeVisualTileStorageUnavailable),
 		errors.Is(err, service.ErrHomeVisualTileProductRepositoryUnavailable):
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": err.Error()})
@@ -143,8 +151,9 @@ func (h *HomeVisualTileHandler) UploadImage(c *gin.Context) {
 func (h *HomeVisualTileHandler) ReplaceItems(c *gin.Context) {
 	tileSetKey := c.Param("showcase_key")
 	var req struct {
-		Locale string                      `json:"locale"`
-		Items  []visualShowcaseItemRequest `json:"items"`
+		Locale         string                                      `json:"locale"`
+		Items          []visualShowcaseItemRequest                 `json:"items"`
+		LoadedVersions *[]homevisualtile.VisualShowcaseCardVersion `json:"loaded_versions"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -156,7 +165,11 @@ func (h *HomeVisualTileHandler) ReplaceItems(c *gin.Context) {
 		inputs = append(inputs, homeVisualTileInputFromRequest(item))
 	}
 
-	items, err := h.HomeVisualTileService.ReplaceAdminItems(c.Request.Context(), tileSetKey, req.Locale, inputs)
+	var loadedVersions [][]homevisualtile.VisualShowcaseCardVersion
+	if strings.TrimSpace(tileSetKey) == service.HomeHeroVisualShowcaseTileSetKey && req.LoadedVersions != nil {
+		loadedVersions = append(loadedVersions, *req.LoadedVersions)
+	}
+	items, err := h.HomeVisualTileService.ReplaceAdminItems(c.Request.Context(), tileSetKey, req.Locale, inputs, loadedVersions...)
 	if err != nil {
 		respondVisualShowcaseError(c, err)
 		return
@@ -177,8 +190,9 @@ func (h *HomeVisualTileHandler) SaveSingleVisualShowcaseItem(c *gin.Context) {
 
 	tileSetKey := c.Param("showcase_key")
 	var req struct {
-		Locale string                    `json:"locale"`
-		Item   visualShowcaseItemRequest `json:"item"`
+		Locale        string                                    `json:"locale"`
+		Item          visualShowcaseItemRequest                 `json:"item"`
+		LoadedVersion *homevisualtile.VisualShowcaseCardVersion `json:"loaded_version"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
@@ -186,7 +200,11 @@ func (h *HomeVisualTileHandler) SaveSingleVisualShowcaseItem(c *gin.Context) {
 	}
 	input := homeVisualTileInputFromRequest(req.Item)
 	input.DesktopOrder = desktopOrder
-	items, err := h.HomeVisualTileService.SaveSingleVisualShowcaseAdminItem(c.Request.Context(), tileSetKey, req.Locale, input)
+	var loadedVersion []homevisualtile.VisualShowcaseCardVersion
+	if strings.TrimSpace(tileSetKey) == service.HomeHeroVisualShowcaseTileSetKey && req.LoadedVersion != nil {
+		loadedVersion = append(loadedVersion, *req.LoadedVersion)
+	}
+	items, err := h.HomeVisualTileService.SaveSingleVisualShowcaseAdminItem(c.Request.Context(), tileSetKey, req.Locale, input, loadedVersion...)
 	if err != nil {
 		respondVisualShowcaseError(c, err)
 		return

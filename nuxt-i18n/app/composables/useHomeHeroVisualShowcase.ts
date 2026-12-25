@@ -78,7 +78,7 @@ const normalizeShowcaseItem = (
     showcaseKey: String(raw.showcase_key || 'home-hero'),
     locale: String(raw.locale || locale),
     src,
-    altText: String(raw.alt_text || raw.title || 'Wheelset manufacturing and inspection'),
+    altText: String(raw.alt_text ?? '').trim(),
     title: String(raw.title || '').trim(),
     caption: String(raw.caption || '').trim(),
     width,

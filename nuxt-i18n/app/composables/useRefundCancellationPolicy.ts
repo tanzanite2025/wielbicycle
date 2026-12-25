@@ -34,16 +34,18 @@ const normalizeSection = (value: unknown, index: number): RefundCancellationPoli
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
   const record = value as Record<string, unknown>
   const title = asString(record.title)
-  if (!title) return null
   const bullets = Array.isArray(record.bullets)
     ? record.bullets.map(asString).filter(Boolean)
     : []
+  const body = asString(record.body)
+  const image = normalizeImage(record.image)
+  if (!body && !bullets.length && !image) return null
   return {
     id: asString(record.id) || `section-${index + 1}`,
     title,
-    body: asString(record.body),
+    body,
     bullets,
-    image: normalizeImage(record.image),
+    image,
   }
 }
 
@@ -58,7 +60,6 @@ export const normalizeRefundCancellationPolicy = (value: unknown): RefundCancell
     : []
 
   return {
-    title: asString(source.title) || refundCancellationPolicyFallback.title,
     intro: asString(source.intro),
     sections,
     contact_label: asString(source.contact_label),
@@ -81,6 +82,7 @@ export function useRefundCancellationPolicy(localeInput?: LocaleInput) {
     () => request<RefundCancellationPolicyResponse>(
       '/content/refund-cancellation-policy',
       {
+        cache: 'no-store',
         headers: { accept: 'application/json' },
         query: { locale: requestedLocale.value },
       },

@@ -130,16 +130,20 @@
       <button
         class="dock-cart-button"
         type="button"
-        :class="{ 'dock-cart-button--active': itemsCount > 0 }"
+        :class="{ 'dock-cart-button--active': hasLoadedCartSummary && cartCount > 0 }"
         @click="openCartDrawer"
         :aria-label="cartActionAriaLabel"
+        :aria-busy="!hasLoadedCartSummary && isLoadingCart"
       >
-        <span class="dock-cart-content">
-          <span class="dock-cart-currency notranslate" translate="no" aria-hidden="true">
-            <Icon :name="currencyIconName" class="h-full w-full" />
-          </span>
-          <span class="dock-cart-total notranslate" translate="no">{{ priceDisplay }}</span>
-          <span class="dock-cart-count">{{ itemsCount }}</span>
+        <span class="dock-cart-content" aria-hidden="true">
+          <template v-if="hasLoadedCartSummary">
+            <span class="dock-cart-currency notranslate" translate="no">
+              <Icon :name="currencyIconName" class="h-full w-full" />
+            </span>
+            <span class="dock-cart-total notranslate" translate="no">{{ priceDisplay }}</span>
+            <span class="dock-cart-count">{{ cartCount }}</span>
+          </template>
+          <span v-else class="dock-cart-summary-placeholder" />
         </span>
       </button>
     </div>
@@ -157,6 +161,7 @@ import { useStorefrontChatUnreadCount } from '~/composables/useStorefrontChatUnr
 import { useWheelsetSelectionAssistantModalState } from '~/composables/useWheelsetSelectionAssistantModalState'
 import { isStorefrontMobileUserAgent } from '~/utils/storefrontLoadingPolicy'
 import { loadStorefrontCustomerServiceChatModal } from '~/utils/loadStorefrontCustomerServiceChatModal'
+import { minorToMajor } from '~/utils/money'
 import {
   dispatchSiteHeaderMegaNavigationToggleEvent,
   dispatchSiteHeaderMegaNavigationWarmEvent,
@@ -229,21 +234,21 @@ const openUserCenterFromDock = () => {
   openLeft()
 }
 
-const { cartCount, subtotal, cartCurrency, openCart } = useCart()
-const itemsCount = computed(() => cartCount.value)
+const { cartCount, subtotal, cartCurrency, hasLoadedCartSummary, isLoadingCart, openCart } = useCart()
 
 const priceDisplay = computed(() => {
+  const amount = minorToMajor(subtotal.value, cartCurrency.value)
   try {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: cartCurrency.value || 'USD',
-    }).formatToParts(subtotal.value)
+    }).formatToParts(amount)
       .filter(part => part.type !== 'currency' && part.type !== 'literal')
       .map(part => part.value)
       .join('')
       .trim()
   } catch {
-    return Number(subtotal.value || 0).toFixed(2)
+    return amount.toFixed(2)
   }
 })
 
@@ -278,8 +283,8 @@ const currencyIconName = computed(() => {
 
 const cartActionAriaLabel = computed(() => {
   const openCartLabel = String($t('dockMenu.openCart'))
-  if (itemsCount.value <= 0) return openCartLabel
-  return `${openCartLabel}: ${itemsCount.value} ${String($t('cart.summary.items', 'Items'))}, ${priceDisplay.value} ${cartCurrency.value || 'USD'}`
+  if (!hasLoadedCartSummary.value || cartCount.value <= 0) return openCartLabel
+  return `${openCartLabel}: ${cartCount.value} ${String($t('cart.summary.items', 'Items'))}, ${priceDisplay.value} ${cartCurrency.value || 'USD'}`
 })
 
 const openCartDrawer = () => {
@@ -440,12 +445,34 @@ onBeforeUnmount(() => {
 }
 
 .dock-cart-content {
+  --dock-cart-summary-height: 1.875rem;
   display: inline-flex;
+  width: 100%;
   min-width: 0;
-  max-width: 100%;
+  height: var(--dock-cart-summary-height);
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
+}
+
+.dock-cart-summary-placeholder {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--tz-border-strong);
+  border-block-start-color: var(--tz-site-accent, #059669);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dock-cart-button[aria-busy="true"] .dock-cart-summary-placeholder {
+    animation: dock-cart-summary-loading 0.8s linear infinite;
+  }
+}
+
+@keyframes dock-cart-summary-loading {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 .dock-cart-currency {
@@ -476,7 +503,7 @@ onBeforeUnmount(() => {
 .dock-cart-count {
   display: inline-flex;
   min-width: 1.875rem;
-  height: 1.875rem;
+  height: var(--dock-cart-summary-height);
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
@@ -574,6 +601,7 @@ onBeforeUnmount(() => {
   }
 
   .dock-cart-content {
+    --dock-cart-summary-height: 1.75rem;
     gap: 0.25rem;
   }
 
@@ -584,7 +612,6 @@ onBeforeUnmount(() => {
 
   .dock-cart-count {
     min-width: 1.75rem;
-    height: 1.75rem;
     font-size: 0.95rem;
     padding-inline: 0.3rem;
   }

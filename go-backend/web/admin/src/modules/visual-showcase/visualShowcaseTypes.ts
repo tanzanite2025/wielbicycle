@@ -36,6 +36,12 @@ export interface VisualShowcaseAdministrationResponse {
   items: VisualShowcaseAdministrationItemApiRecord[]
 }
 
+export interface VisualShowcaseCardVersion {
+  desktop_order: number
+  id: number
+  updated_at?: string
+}
+
 export interface VisualShowcaseAdministrationImageUploadResponse {
   image_url: string
   thumbnail_url: string

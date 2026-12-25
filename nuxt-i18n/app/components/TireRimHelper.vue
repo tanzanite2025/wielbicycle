@@ -167,13 +167,14 @@
           <template #best-fitment-action>
             <button
               type="button"
-              class="tire-rim-helper__tire-products-button tire-rim-helper__tire-products-button--matched inline-flex items-center justify-center rounded-full px-4 py-1.5 text-[14px] font-semibold shadow-md transition-all"
+              class="tire-rim-helper__tire-products-button tire-rim-helper__tire-products-button--matched tz-action-primary min-h-11 gap-2 rounded-full px-4 py-2 text-center text-[14px] font-semibold shadow-md"
               :disabled="!canOpenMatchedTireProductsDialog"
               :aria-label="t('guidesTireRimHelper.matchedTireProducts')"
               :title="t('guidesTireRimHelper.matchedTireProducts')"
               @click="openMatchedTireProductsDialog"
             >
-              {{ t('guidesTireRimHelper.matchedTireProducts') }}
+              <span>{{ t('guidesTireRimHelper.matchedTireProducts') }}</span>
+              <Icon name="lucide:arrow-right" class="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
             </button>
           </template>
         </TireRimLayeredFitmentResults>
@@ -993,7 +994,6 @@ const selectTireWidthMillimetersFromDialog = (widthMm: number): void => {
   opacity: 0.5;
 }
 
-.tire-rim-helper__tire-products-button--matched,
 .tire-rim-helper__tire-products-button--all {
   min-width: 0;
   max-width: 100%;
@@ -1004,5 +1004,7 @@ const selectTireWidthMillimetersFromDialog = (widthMm: number): void => {
 
 .tire-rim-helper__tire-products-button--matched {
   width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 </style>

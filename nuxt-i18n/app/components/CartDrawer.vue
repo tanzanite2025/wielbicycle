@@ -29,7 +29,7 @@
         <!-- 头部 -->
         <div class="wa-drawer-header relative z-10">
           <h2 class="wa-drawer-title text-base sm:text-xl">
-            🛒 {{ t('cartDrawer.title') }} ({{ cartCount }})
+            🛒 {{ t('cartDrawer.title') }}<template v-if="hasLoadedCartSummary || cartCount"> ({{ cartCount }})</template>
           </h2>
           <button
             @click="closeCart"
@@ -125,6 +125,13 @@
         </div>
 
         <!-- 空购物车 -->
+        <div
+          v-else-if="isLoadingCart"
+          class="wa-drawer-content cart-drawer-content cart-drawer-content--empty relative z-10"
+          role="status"
+        >
+          <p class="tz-text-secondary text-sm">{{ t('cartDrawer.loading') }}</p>
+        </div>
         <div v-else class="wa-drawer-content cart-drawer-content cart-drawer-content--empty relative z-10">
           <div class="cart-drawer-empty-state">
             <Icon name="lucide:shopping-bag" class="w-24 h-24 tz-text-muted mb-4" />
@@ -255,6 +262,8 @@ const {
   couponOrderCurrency,
   cartCouponInputsLoading,
   isCartOpen,
+  hasLoadedCartSummary,
+  isLoadingCart,
   cartVariant,
   cartCount,
   subtotal,

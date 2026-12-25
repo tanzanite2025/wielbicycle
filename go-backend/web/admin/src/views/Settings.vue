@@ -38,8 +38,14 @@
         :public-chat-groups="publicChatGroups"
         :public-chat-agent-warnings="publicChatAgentWarnings"
         :refund-cancellation-policy="refundCancellationPolicy"
+        :refund-cancellation-policy-load-error-message="refundCancellationPolicyLoadError?.message"
+        :refund-cancellation-policy-version-conflict="refundCancellationPolicyVersionConflict"
+        :refund-cancellation-policy-ready="refundCancellationPolicyReady"
         :refund-cancellation-policy-locale="refundCancellationPolicyLocale"
         :refund-cancellation-policy-fallback="refundCancellationPolicyFallback"
+        :refund-cancellation-policy-translated-draft="refundCancellationDrafts.get(refundCancellationPolicyLocale)?.translated === true"
+        :refund-cancellation-published-target-locales="refundCancellationPublishedTargetLocales"
+        :loading-refund-cancellation-publication-status="loadingRefundCancellationPublicationStatus"
         :loading-refund-cancellation-policy="loadingRefundCancellationPolicy"
         :saving-refund-cancellation-policy="savingRefundCancellationPolicy"
         :uploading-refund-cancellation-policy="uploadingRefundCancellationPolicy"
@@ -56,10 +62,24 @@
         @upload-site-favicon="uploadSiteFavicon"
         @clear-site-favicon="clearSiteFavicon"
         @refund-cancellation-locale-change="changeRefundCancellationPolicyLocale"
+        @retry-refund-cancellation-policy-load="retryRefundCancellationPolicyLoad"
+        @reload-conflicted-refund-cancellation-policy="reloadConflictedRefundCancellationPolicy"
+        @refresh-refund-cancellation-publication-status="fetchRefundCancellationPublicationStatus"
         @save-refund-cancellation-policy="saveRefundCancellationPolicy"
+        @translate-refund-cancellation-policy="openRefundCancellationTranslation"
+        @discard-refund-cancellation-policy-draft="discardRefundCancellationPolicyDraft"
         @refund-cancellation-uploading-change="uploadingRefundCancellationPolicy = $event"
       />
     </div>
+
+    <RefundCancellationPolicyTranslationReviewDialog
+      v-if="refundCancellationTranslationSource && canEditActiveTab && activeTab === 'refund_cancellation'"
+      :source-policy="refundCancellationTranslationSource"
+      :locales-with-drafts="refundCancellationDraftLocales"
+      :published-target-locales="refundCancellationPublishedTargetLocales"
+      @close="refundCancellationTranslationSource = null"
+      @use-draft="useRefundCancellationTranslationDraft"
+    />
 
     <PublicChatAgentDialog
       v-model:open="publicChatAgentDialogOpen"
@@ -86,23 +106,18 @@
 
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
-import { isAxiosError } from 'axios'
 import { toast } from 'vue-sonner'
 import { LoaderCircle, Save } from '@lucide/vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import PublicChatAgentDialog from '@/components/admin/settings/PublicChatAgentDialog.vue'
 import PublicChatGroupDialog from '@/components/admin/settings/PublicChatGroupDialog.vue'
 import SettingsTabsPanel from '@/components/admin/settings/SettingsTabsPanel.vue'
+import RefundCancellationPolicyTranslationReviewDialog from '@/components/admin/settings/RefundCancellationPolicyTranslationReviewDialog.vue'
 import { Button } from '@/components/ui/button'
 import { useRouteTab } from '@/composables/useRouteTab'
 import { useAdminI18n } from '@/i18n'
 import refundCancellationPolicyApi from '@/api/refundCancellationPolicy'
-import type {
-  RefundCancellationPolicy,
-  RefundCancellationPolicyEditor,
-  RefundCancellationPolicyEditorSection,
-  RefundCancellationPolicySection,
-} from '@/api/refundCancellationPolicy'
+import { useEditableStorefrontPolicy } from '@/composables/useEditableStorefrontPolicy'
 import mediaApi from '@/api/media'
 import { validateUploadFile } from '@/lib/uploadSpecs'
 import { useAuthStore } from '@/stores/auth'
@@ -194,16 +209,31 @@ const apiSettings = reactive<ApiManagementSettings>({
 })
 const commercialCrawlerProtection = ref(null)
 const loadingCommercialCrawlerProtection = ref(false)
-const refundCancellationPolicyLocale = ref('en')
-const refundCancellationPolicyFallback = ref(false)
-const loadingRefundCancellationPolicy = ref(false)
-const savingRefundCancellationPolicy = ref(false)
-const uploadingRefundCancellationPolicy = ref(false)
-const refundCancellationPolicyOperationInProgress = computed(() => (
-  loadingRefundCancellationPolicy.value
-  || savingRefundCancellationPolicy.value
-  || uploadingRefundCancellationPolicy.value
-))
+const {
+  policyForm: refundCancellationPolicy,
+  policyLoadError: refundCancellationPolicyLoadError,
+  currentPolicyHasVersionConflict: refundCancellationPolicyVersionConflict,
+  policyReady: refundCancellationPolicyReady,
+  retryPolicyLoad: retryRefundCancellationPolicyLoad,
+  reloadConflictedPolicyVersion: reloadConflictedRefundCancellationPolicy,
+  policyLocale: refundCancellationPolicyLocale,
+  showingPolicyFallback: refundCancellationPolicyFallback,
+  translationSourcePolicy: refundCancellationTranslationSource,
+  policyDraftsByLocale: refundCancellationDrafts,
+  policyDraftLocales: refundCancellationDraftLocales,
+  publishedPolicyTargetLocales: refundCancellationPublishedTargetLocales,
+  loadingPolicyPublicationStatus: loadingRefundCancellationPublicationStatus,
+  loadingPolicy: loadingRefundCancellationPolicy,
+  savingPolicy: savingRefundCancellationPolicy,
+  uploadingPolicyImage: uploadingRefundCancellationPolicy,
+  fetchPolicyPublicationStatus: fetchRefundCancellationPublicationStatus,
+  fetchPolicyForLocale: fetchRefundCancellationPolicy,
+  openPolicyTranslationReview: openRefundCancellationTranslation,
+  applyReviewedPolicyTranslationDraft: useRefundCancellationTranslationDraft,
+  discardPolicyTranslationDraft: discardRefundCancellationPolicyDraft,
+  publishEditedPolicy: saveRefundCancellationPolicy,
+  changePolicyEditorLocale: changeRefundCancellationPolicyLocale,
+} = useEditableStorefrontPolicy(refundCancellationPolicyApi, () => hasPermission('content:edit'))
 
 const loadingPublicChatAgents = ref(false)
 const publicChatAgentsOverview = ref(null)
@@ -242,16 +272,6 @@ const selectedPublicChatAgentCandidate = computed(() =>
   publicChatAgentCandidates.value.find((candidate) => String(candidate.user_id) === String(publicChatAgentForm.user_id))
 )
 
-const createRefundCancellationPolicyForm = (): RefundCancellationPolicyEditor => ({
-  title: '',
-  intro: '',
-  sections: [],
-  contact_label: '',
-  contact_url: '/company/contact',
-  updated_at: '',
-})
-
-const refundCancellationPolicy = reactive<RefundCancellationPolicyEditor>(createRefundCancellationPolicyForm())
 
 const applyTimezoneDefaults = (clearExternalConfig = false) => {
   apiSettings.time_api_default_timezone = String(apiSettings.time_api_default_timezone || '').trim() || 'Asia/Shanghai'
@@ -402,171 +422,6 @@ const fetchCommercialCrawlerProtection = async () => {
   } finally {
     loadingCommercialCrawlerProtection.value = false
   }
-}
-
-const escapePolicyHTML = (value: string): string => value
-  .replace(/&/g, '&amp;')
-  .replace(/</g, '&lt;')
-  .replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;')
-  .replace(/'/g, '&#39;')
-
-const legacyPolicyTextToHTML = (value: string): string => {
-  const text = value.trim()
-  if (!text || /<\/?[a-z][^>]*>/i.test(text)) return text
-  return text.split(/\r?\n+/).map(line => line.trim()).filter(Boolean).map(line => `<p>${escapePolicyHTML(line)}</p>`).join('')
-}
-
-const hasRichTextContent = (value: string): boolean => {
-  const text = value
-    .replace(/<[^>]*>/g, '')
-    .replace(/&nbsp;|&#160;/gi, ' ')
-    .replace(/\u00a0/g, ' ')
-    .trim()
-  return Boolean(text || /<(?:img|hr)\b/i.test(value))
-}
-
-const normalizePolicySection = (section: Partial<RefundCancellationPolicySection>, index: number): RefundCancellationPolicyEditorSection => {
-  const legacyParts = [
-    ...((section.bullets || []).map(item => `<li>${escapePolicyHTML(String(item || '').trim())}</li>`)),
-  ]
-  const legacyBody = legacyPolicyTextToHTML(String(section.body || ''))
-  const legacyImage = section.image?.url
-    ? `<figure><img src="${escapePolicyHTML(section.image.url)}" alt="" loading="lazy">${section.image.caption ? `<figcaption>${escapePolicyHTML(section.image.caption)}</figcaption>` : ''}</figure>`
-    : ''
-  const body = [legacyBody, legacyParts.length ? `<ul>${legacyParts.join('')}</ul>` : '', legacyImage].filter(Boolean).join('')
-  return {
-    id: String(section?.id || `section-${index + 1}`).trim(),
-    title: String(section?.title || '').trim(),
-    body,
-  }
-}
-
-const defaultRefundCancellationSectionIds = new Set([
-  'eligibility',
-  'condition',
-  'special-orders',
-  'high-value-signature',
-  'process',
-  'refund-timing',
-  'shipping-costs',
-  'restocking-fee',
-  'other-costs',
-  'exchanges',
-])
-
-const combineDefaultPolicySections = (sections: RefundCancellationPolicyEditorSection[]): RefundCancellationPolicyEditorSection[] => {
-  if (sections.length < 2 || sections.some(section => !defaultRefundCancellationSectionIds.has(section.id))) {
-    return sections
-  }
-
-  const body = sections.map((section, index) => {
-    if (index === 0) return section.body
-    return `<h2>${escapePolicyHTML(section.title)}</h2>${section.body}`
-  }).join('')
-
-  return [{ id: 'policy-content', title: sections[0].title, body }]
-}
-
-const applyRefundCancellationPolicy = (policy: Partial<RefundCancellationPolicy> = {}) => {
-  Object.assign(refundCancellationPolicy, {
-    title: String(policy.title || '').trim(),
-    intro: legacyPolicyTextToHTML(String(policy.intro || '')),
-    sections: combineDefaultPolicySections(Array.isArray(policy.sections)
-      ? policy.sections.map((section, index) => normalizePolicySection(section, index))
-      : []),
-    contact_label: String(policy.contact_label || '').trim(),
-    contact_url: String(policy.contact_url || '/company/contact').trim(),
-    updated_at: String(policy.updated_at || '').trim(),
-  })
-}
-
-const fetchRefundCancellationPolicy = async (requestedLocale = refundCancellationPolicyLocale.value) => {
-  if (refundCancellationPolicyOperationInProgress.value) return
-  loadingRefundCancellationPolicy.value = true
-  try {
-    const response = await refundCancellationPolicyApi.get(requestedLocale)
-    applyRefundCancellationPolicy(response.policy || {})
-    refundCancellationPolicyFallback.value = Boolean(response.fallback)
-    refundCancellationPolicyLocale.value = requestedLocale
-  } catch (error) {
-    console.error('Failed to fetch refund cancellation policy:', error)
-    const message = isAxiosError(error) && error.response?.status === 403
-      ? 'refundCancellationPolicy.errors.forbidden'
-      : 'refundCancellationPolicy.errors.loadFailed'
-    toast.error(t(message))
-  } finally {
-    loadingRefundCancellationPolicy.value = false
-  }
-}
-
-const normalizePolicyForSave = (): RefundCancellationPolicy => ({
-  title: refundCancellationPolicy.title.trim(),
-  intro: hasRichTextContent(refundCancellationPolicy.intro) ? refundCancellationPolicy.intro.trim() : '',
-  sections: refundCancellationPolicy.sections.map((section, index) => ({
-    id: section.id.trim() || `section-${index + 1}`,
-    title: section.title.trim(),
-    body: hasRichTextContent(section.body) ? section.body.trim() : '',
-    bullets: [],
-  })),
-  contact_label: refundCancellationPolicy.contact_label.trim(),
-  contact_url: refundCancellationPolicy.contact_url.trim(),
-  updated_at: refundCancellationPolicy.updated_at,
-})
-
-const getRefundCancellationPolicySaveErrorMessage = (error: unknown): string => {
-  const response = isAxiosError<{ error?: string }>(error) ? error.response : undefined
-  if (response?.status === 403) return t('refundCancellationPolicy.errors.forbidden')
-
-  const message = response?.status === 400 ? response.data?.error : undefined
-  switch (message) {
-    case 'policy title is required':
-      return t('refundCancellationPolicy.errors.titleRequired')
-    case 'policy cannot contain more than 50 sections':
-      return t('refundCancellationPolicy.errors.tooManySections')
-    case 'contact URL must be a relative path, mailto URL, or absolute HTTP(S) URL':
-      return t('refundCancellationPolicy.errors.invalidContactUrl')
-    case 'contact URL must not contain credentials':
-      return t('refundCancellationPolicy.errors.contactUrlCredentials')
-  }
-
-  const sectionError = typeof message === 'string' && message.match(/^section(?: id)? "(.*)" (.+)$/)
-  if (sectionError) {
-    const [, sectionId, reason] = sectionError
-    switch (reason) {
-      case 'is duplicated':
-        return t('refundCancellationPolicy.errors.duplicateSectionId', { sectionId })
-      case 'produces a duplicated page anchor':
-        return t('refundCancellationPolicy.errors.duplicateSectionAnchor', { sectionId })
-      case 'title is required':
-        return t('refundCancellationPolicy.errors.sectionTitleRequired', { sectionId })
-      case 'must contain text, bullets, or an image':
-        return t('refundCancellationPolicy.errors.sectionContentRequired', { sectionId })
-    }
-  }
-  return t('refundCancellationPolicy.errors.saveFailed')
-}
-
-const saveRefundCancellationPolicy = async () => {
-  if (!hasPermission('content:edit') || refundCancellationPolicyOperationInProgress.value) return
-  savingRefundCancellationPolicy.value = true
-  try {
-    const response = await refundCancellationPolicyApi.update(refundCancellationPolicyLocale.value, normalizePolicyForSave())
-    applyRefundCancellationPolicy(response.policy || {})
-    refundCancellationPolicyFallback.value = Boolean(response.fallback)
-    toast.success(t('refundCancellationPolicy.saved'))
-  } catch (error) {
-    console.error('Failed to save refund cancellation policy:', error)
-    toast.error(getRefundCancellationPolicySaveErrorMessage(error))
-  } finally {
-    savingRefundCancellationPolicy.value = false
-  }
-}
-
-const changeRefundCancellationPolicyLocale = async (locale: string) => {
-  const nextLocale = locale.trim()
-  if (!nextLocale || nextLocale === refundCancellationPolicyLocale.value) return
-  await fetchRefundCancellationPolicy(nextLocale)
 }
 
 const fetchPublicChatAgentCandidates = async () => {
@@ -886,7 +741,8 @@ watch(activeTab, (tab) => {
     fetchCommercialCrawlerProtection()
   }
   else if (tab === 'refund_cancellation') {
-    fetchRefundCancellationPolicy()
+    if (!refundCancellationPolicyReady.value) void fetchRefundCancellationPolicy()
+    void fetchRefundCancellationPublicationStatus()
   }
   else {
     fetchSettings(tab)

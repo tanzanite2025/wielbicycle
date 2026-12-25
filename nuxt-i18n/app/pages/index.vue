@@ -76,10 +76,6 @@
       :root-margin="sectionMountRootMargin"
     />
 
-    <div class="page-content-shell home-section-shell my-6 lg:my-8">
-      <StorefrontPageShareToolbar />
-    </div>
-
     <!-- FAQ Preview Section -->
     <div>
       <div class="page-content-shell home-section-shell home-section-panel">
@@ -102,6 +98,10 @@
       :loader="loadHomeFinalCta"
       :root-margin="sectionMountRootMargin"
     />
+
+    <div class="page-content-shell home-section-shell my-6 lg:my-8">
+      <StorefrontPageShareToolbar />
+    </div>
   </div>
 </template>
 

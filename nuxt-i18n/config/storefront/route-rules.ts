@@ -1,5 +1,6 @@
 import {
   storefrontHtmlCachePolicies,
+  storefrontEditablePolicyPagePaths,
   storefrontNoStorePagePaths,
   type StorefrontHtmlCachePolicy,
 } from './html-cache-policies.js'
@@ -215,6 +216,11 @@ export const buildStorefrontRouteRules = ({
 
   addLocalizedRule(routeRules, storefrontNoStorePagePaths, localeCodes, defaultLocale, {
     headers: noStoreHeaders,
+  })
+
+  addLocalizedRule(routeRules, storefrontEditablePolicyPagePaths, localeCodes, defaultLocale, {
+    headers: noStoreHeaders,
+    cache: false,
   })
 
   // Retired guide paths inherit /guides/** otherwise. Disable route caching

@@ -1,4 +1,4 @@
-import { defineNitroPlugin } from 'nitropack/runtime'
+import { defineNitroPlugin, getRouteRules } from 'nitropack/runtime'
 import { getResponseHeader, setResponseHeader } from 'h3'
 import { secureHtmlWithContentSecurityPolicy } from '../security/content-security-policy'
 import { appendNoTransformDirectiveToHtmlCacheControl } from '../security/html-cache-control-proxy-transformation-protection'
@@ -34,8 +34,10 @@ export default defineNitroPlugin((nitroApp) => {
     // Nitro's route-cache wrapper overwrites Cache-Control after render:response.
     // Apply the directive to the final headers for both cold renders and cache
     // hits, without changing s-maxage, stale-while-revalidate or no-store.
-    setResponseHeader(event, 'cache-control', appendNoTransformDirectiveToHtmlCacheControl(
-      getResponseHeader(event, 'cache-control'),
-    ))
+    const routeCacheControl = getRouteRules(event).headers?.['cache-control']
+    const cacheControl = typeof routeCacheControl === 'string' && routeCacheControl.split(',').some(directive => directive.trim() === 'no-store')
+      ? routeCacheControl
+      : getResponseHeader(event, 'cache-control')
+    setResponseHeader(event, 'cache-control', appendNoTransformDirectiveToHtmlCacheControl(cacheControl))
   })
 })

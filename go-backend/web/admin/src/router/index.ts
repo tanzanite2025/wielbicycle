@@ -609,6 +609,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '退款退货与取消政策', permission: 'content:view' }
       },
       {
+        path: 'policies/warranty-coverage',
+        name: 'PolicyWarrantyCoverage',
+        component: () => import('@/views/WarrantyCoveragePolicySettings.vue'),
+        meta: { title: '保修范围', permission: 'content:view' }
+      },
+      {
+        path: 'policies/accidental-damage-crash-replacement',
+        name: 'PolicyAccidentalDamageCrashReplacement',
+        component: () => import('@/views/AccidentalDamageCrashReplacementPolicySettings.vue'),
+        meta: { title: '意外损坏与撞车替换', permission: 'content:view' }
+      },
+      {
         path: 'policies/shipping-support',
         name: 'PolicyShippingSupport',
         component: () => import('@/views/ShippingSupportContent.vue'),

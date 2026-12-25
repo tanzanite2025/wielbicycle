@@ -9,11 +9,36 @@ export interface ShippingSupportContent {
   updated_at: string
 }
 
+export type ShippingSupportContentTab = 'overview' | 'delivery_issues'
+
+export interface ShippingSupportContentTabStatus {
+  locale: string
+  fallback: boolean
+  version: string
+}
+
+export interface ShippingSupportTabTranslationPreview {
+  tab: ShippingSupportContentTab
+  target_locale: string
+  html: string
+  expected_version: string
+  has_target_content: boolean
+}
+
 export interface ShippingSupportContentResponse {
   content: ShippingSupportContent
   locale: string
   requested_locale: string
   fallback: boolean
+  tabs: Record<ShippingSupportContentTab, ShippingSupportContentTabStatus>
+}
+
+export interface SavedShippingSupportTab {
+  tab: ShippingSupportContentTab
+  locale: string
+  html: string
+  version: string
+  updated_at: string
 }
 
 const endpoint = '/api/admin/content/shipping-support-content'
@@ -42,10 +67,23 @@ export const shippingSupportContentApi = {
     const response = await retryRequest(() => axios.get<ShippingSupportContentResponse>(endpoint, { params: { locale }, timeout: 10000, suppressGlobalErrorToast: true }))
     return response.data
   },
-  async update(locale: string, content: ShippingSupportContent): Promise<ShippingSupportContentResponse> {
-    // Repeating this PUT is safe because it replaces the same locale's complete content.
-    const response = await retryRequest(() => axios.put<ShippingSupportContentResponse>(endpoint, { locale, content }, { timeout: 10000, suppressGlobalErrorToast: true }))
-    return response.data
+  async updateTab(locale: string, tab: ShippingSupportContentTab, html: string, expectedVersion: string): Promise<SavedShippingSupportTab> {
+    const { data } = await axios.put<SavedShippingSupportTab>(`${endpoint}/tabs/${tab}`, {
+      locale, html, expected_version: expectedVersion,
+    }, { timeout: 10000, suppressGlobalErrorToast: true })
+    if (data?.tab !== tab || data?.locale !== locale || typeof data.html !== 'string' || !data.version) {
+      throw new Error('Invalid shipping support tab save response')
+    }
+    return data
+  },
+  async previewTabTranslation(tab: ShippingSupportContentTab, html: string, targetLocale: string, signal: AbortSignal): Promise<ShippingSupportTabTranslationPreview> {
+    const { data } = await axios.post<ShippingSupportTabTranslationPreview>(`${endpoint}/translation-preview`, {
+      tab, html, source_locale: 'zh_cn', target_locale: targetLocale,
+    }, { signal, timeout: 50000, suppressGlobalErrorToast: true })
+    if (data?.tab !== tab || data?.target_locale !== targetLocale || !data.html?.trim() || typeof data.expected_version !== 'string') {
+      throw new Error('Invalid shipping support tab translation response')
+    }
+    return data
   },
   async uploadImage(formData: FormData): Promise<MediaAsset> {
     const path = `${endpoint}/assets`

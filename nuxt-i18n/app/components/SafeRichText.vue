@@ -18,6 +18,7 @@ export default defineComponent({
       type: String,
       default: '',
     },
+    anchorIdPrefix: String,
   },
   setup(props, { attrs }) {
     const runtimeConfig = useRuntimeConfig()
@@ -28,6 +29,7 @@ export default defineComponent({
 
     return () => h(props.as, attrs, renderRichText(props.html, {
       mediaOrigins: mediaOrigins.value,
+      anchorIdPrefix: props.anchorIdPrefix,
     }))
   },
 })

@@ -173,7 +173,7 @@ func (r *MediaRepository) dedicatedPublicObjectReferenceHasPublishedConsumer(ref
 			return false, nil
 		}
 		query = query.Table("gallery_images AS placements").Joins("JOIN galleries AS owners ON owners.id = placements.gallery_id").Where("placements.id = ? AND placements.deleted_at IS NULL AND owners.deleted_at IS NULL AND owners.status = ?", reference.ResourceID, "published")
-	case "website_profile_setting", "refund_cancellation_policy_setting":
+	case "website_profile_setting", "refund_cancellation_policy_setting", "warranty_coverage_policy_setting", "accidental_damage_crash_replacement_policy_setting":
 		query = query.Table("settings").Where("id = ? AND deleted_at IS NULL AND is_public = ?", reference.ResourceID, true)
 	case "workbench_feed_media":
 		if !r.hasTable("workbench_feed_entries") || !r.db.Migrator().HasColumn("workbench_feed_media", "deleted_at") {

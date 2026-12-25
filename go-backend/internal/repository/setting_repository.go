@@ -1,9 +1,12 @@
 package repository
 
 import (
+	"context"
+
 	"commerce-platform/internal/domain/setting"
 
 	"gorm.io/gorm"
+	"gorm.io/plugin/dbresolver"
 )
 
 type SettingRepository struct {
@@ -37,6 +40,13 @@ func (r *SettingRepository) GetPublic(key, locale string) (*setting.Setting, err
 		return nil, err
 	}
 	return &s, nil
+}
+
+func (r *SettingRepository) ListPublicSettingsByKeyAndLocales(ctx context.Context, key string, locales []string) ([]setting.Setting, error) {
+	var records []setting.Setting
+	err := r.db.WithContext(ctx).Clauses(dbresolver.Write).Select("locale", "value").
+		Where("key = ? AND is_public = ? AND locale IN ?", key, true, locales).Order("locale").Find(&records).Error
+	return records, err
 }
 
 // GetByGroup 获取分组设置

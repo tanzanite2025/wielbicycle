@@ -32,8 +32,8 @@ type Section struct {
 }
 
 type Policy struct {
-	Title        string    `json:"title"`
-	Intro        string    `json:"intro"`
+	Title        string    `json:"title,omitempty"` // Legacy title in stored records and order snapshots.
+	Intro        string    `json:"intro,omitempty"` // Legacy opening text, moved into Sections by Normalize.
 	Sections     []Section `json:"sections"`
 	ContactLabel string    `json:"contact_label,omitempty"`
 	ContactURL   string    `json:"contact_url,omitempty"`
@@ -112,16 +112,18 @@ func Normalize(policy Policy) (Policy, error) {
 	policy.ContactLabel = strings.TrimSpace(policy.ContactLabel)
 	policy.ContactURL = strings.TrimSpace(policy.ContactURL)
 
-	if policy.Title == "" {
-		return Policy{}, errors.New("policy title is required")
+	sectionCount := len(policy.Sections)
+	if policy.Intro != "" {
+		sectionCount++
 	}
-	if len(policy.Sections) > 50 {
-		return Policy{}, errors.New("policy cannot contain more than 50 sections")
+	// Allow a legacy policy with 50 sections to retain its opening text as well.
+	if sectionCount > 51 {
+		return Policy{}, errors.New("policy cannot contain more than 51 sections")
 	}
 
 	seenIDs := make(map[string]struct{}, len(policy.Sections))
 	seenAnchorIDs := make(map[string]struct{}, len(policy.Sections))
-	normalizedSections := make([]Section, 0, len(policy.Sections))
+	normalizedSections := make([]Section, 0, sectionCount)
 	for index, section := range policy.Sections {
 		section.ID = strings.TrimSpace(section.ID)
 		if section.ID == "" {
@@ -157,14 +159,26 @@ func Normalize(policy Policy) (Policy, error) {
 			}
 		}
 
-		if section.Title == "" {
-			return Policy{}, fmt.Errorf("section %q title is required", section.ID)
-		}
 		if section.Body == "" && len(section.Bullets) == 0 && section.Image == nil {
 			return Policy{}, fmt.Errorf("section %q must contain text, bullets, or an image", section.ID)
 		}
 
+		// The legacy opening text shifts the index of every original section by one.
+		if policy.Intro != "" && normalizeAnchorID(section.ID) == "" {
+			section.ID = fmt.Sprintf("section-%d", index+1)
+		}
 		normalizedSections = append(normalizedSections, section)
+	}
+	if policy.Intro != "" {
+		openingSectionID := "policy-opening-paragraph"
+		for suffix := 2; ; suffix++ {
+			if _, exists := seenAnchorIDs[sectionAnchorID(openingSectionID, 0)]; !exists {
+				break
+			}
+			openingSectionID = fmt.Sprintf("policy-opening-paragraph-%d", suffix)
+		}
+		normalizedSections = append([]Section{{ID: openingSectionID, Body: policy.Intro}}, normalizedSections...)
+		policy.Intro = ""
 	}
 	policy.Sections = normalizedSections
 
@@ -193,7 +207,7 @@ func sectionAnchorID(value string, index int) string {
 }
 
 func normalizeLines(lines []string) []string {
-	normalized := make([]string, 0, len(lines))
+	var normalized []string
 	for _, line := range lines {
 		line = strings.TrimSpace(line)
 		if line != "" {

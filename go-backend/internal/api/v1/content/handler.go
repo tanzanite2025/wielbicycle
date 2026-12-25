@@ -7,6 +7,8 @@ type Handler struct {
 	faqService                      *service.FAQService
 	mediaService                    *service.MediaService
 	refundCancellationPolicyService *service.RefundCancellationPolicyService
+	warrantyCoveragePolicyService   *service.EditableStorefrontPolicyService
+	crashReplacementPolicyService   *service.EditableStorefrontPolicyService
 	shippingSupportContentService   *service.ShippingSupportContentService
 	categoryService                 *service.BlogCategoryService
 }
