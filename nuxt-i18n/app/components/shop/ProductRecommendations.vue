@@ -105,6 +105,7 @@ const props = withDefaults(defineProps<{
   excludeProductIds?: Array<number | null | undefined>
   limit?: number
   density?: 'default' | 'compact'
+  forceHorizontalCarousel?: boolean
   emptyText?: string
 }>(), {
   title: '',
@@ -114,6 +115,7 @@ const props = withDefaults(defineProps<{
   excludeProductIds: () => [],
   limit: 6,
   density: 'default',
+  forceHorizontalCarousel: false,
   emptyText: '',
 })
 
@@ -170,7 +172,11 @@ const emptyText = computed(() => {
 })
 
 const skeletonCount = computed(() => Math.min(normalizedLimit.value, 6))
-const showCarouselControls = computed(() => displayedProductCards.value.length > minimumVisibleCards)
+const showCarouselControls = computed(() => (
+  props.forceHorizontalCarousel
+    ? displayedProductCards.value.length > 1
+    : displayedProductCards.value.length > minimumVisibleCards
+))
 
 const updateScrollControls = () => {
   const viewport = recommendationViewport.value

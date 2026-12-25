@@ -5,7 +5,7 @@
     class="bg-transparent py-6 lg:py-8 tz-text-primary"
     :aria-busy="showCategoryLoadingSkeleton || undefined"
   >
-    <div class="page-content-shell home-section-shell px-0 lg:px-6">
+    <div class="page-content-shell home-section-shell home-section-panel px-0 lg:px-6">
       <StorefrontSectionHeadingWithDescription
         v-if="props.sectionHeading"
         :heading-id="sectionHeadingId"

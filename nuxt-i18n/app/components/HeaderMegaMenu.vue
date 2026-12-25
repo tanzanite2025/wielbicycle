@@ -154,6 +154,11 @@
 
             </template>
           </div>
+          <PrimaryTechnologyNavigationCards
+            v-else-if="section.id === 'technology'"
+            :cards="section.cards"
+            @navigate="scheduleNavigateClose"
+          />
           <PrimaryToolNavigationCards
             v-else-if="section.id === 'tools'"
             :cards="section.cards"
@@ -263,6 +268,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { preloadHeaderPrimaryNavigationShopComponents } from '~/utils/headerPrimaryNavigationShopComponentPreloading'
+import PrimaryTechnologyNavigationCards from '~/components/PrimaryTechnologyNavigationCards.vue'
 import PrimaryToolNavigationCards from '~/components/PrimaryToolNavigationCards.vue'
 import type {
   PrimaryMegaNavCard,

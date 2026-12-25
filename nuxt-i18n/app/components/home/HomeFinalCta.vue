@@ -1,6 +1,6 @@
 <template>
   <section class="bg-transparent py-6 tz-text-primary lg:py-8">
-    <div class="page-content-shell home-section-shell">
+    <div class="page-content-shell home-section-shell home-section-panel">
       <StorefrontSectionHeadingWithDescription
         :title="t('home.finalCta.readyToRide')"
         :description="t('home.finalCta.subtitle')"

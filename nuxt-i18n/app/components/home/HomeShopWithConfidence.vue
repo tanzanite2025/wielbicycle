@@ -1,6 +1,6 @@
 <template>
   <section id="home-shop-with-confidence" class="home-shop-with-confidence bg-transparent py-6 tz-text-primary lg:py-8">
-    <div class="page-content-shell home-section-shell">
+    <div class="page-content-shell home-section-shell home-section-panel">
       <StorefrontSectionHeadingWithDescription
         :title="t('home.shopWithConfidence.eyebrow')"
         :description="t('home.shopWithConfidence.subtitle')"

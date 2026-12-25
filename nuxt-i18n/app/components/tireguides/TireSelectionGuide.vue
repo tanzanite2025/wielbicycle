@@ -58,7 +58,7 @@
         <div class="tire-selection-guide__calculator-section">
           <div class="tire-selection-guide__calculator-layout" id="tire-rim-width-calculator">
             <TireRimHelper
-              hide-search-button
+              hide-all-tire-products-button
               compact-results
               split-results-layout
               initial-calculation-mode="rim"

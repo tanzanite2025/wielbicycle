@@ -1,6 +1,6 @@
 <template>
   <section :id="sectionAnchorId" class="bg-transparent py-6 tz-text-primary lg:py-8">
-    <div class="page-content-shell home-section-shell px-0 md:px-6">
+    <div class="page-content-shell home-section-shell home-section-panel px-0 md:px-6">
       <StorefrontSectionHeadingWithDescription
         v-if="showHeading && sectionDescription"
         :heading-id="featuredCardsHeadingId"

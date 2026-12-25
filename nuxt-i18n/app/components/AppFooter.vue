@@ -119,14 +119,14 @@ const paymentIcons: PaymentIcon[] = [
 <style scoped>
 .app-footer {
   /* Keep the final footer row clear of the fixed bottom dock. */
-  padding: 1rem 1.5rem var(--tz-bottom-dock-content-clearance, 6.5rem);
+  padding: 1rem clamp(2.5rem, 4vw, 5rem) var(--tz-bottom-dock-content-clearance, 6.5rem);
   color: var(--tz-text-primary);
   content-visibility: auto;
   contain-intrinsic-size: 32rem;
 }
 
  .app-footer-background-surface {
-  background: var(--tz-card-surface);
+  background: color-mix(in srgb, var(--tz-surface-page) 40%, var(--tz-border-subtle));
  }
 
 .footer-content {
@@ -164,6 +164,11 @@ const paymentIcons: PaymentIcon[] = [
 
 .footer-menus-wrapper {
   width: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem clamp(0.5rem, 1.8vw, 2rem);
+  border-block: 1px solid var(--tz-border-subtle);
+  border-radius: 1rem;
+  background: var(--tz-surface-subtle);
 }
 
 .footer-subscription :deep(form) {
@@ -330,7 +335,7 @@ const paymentIcons: PaymentIcon[] = [
   }
 
   .app-footer-background-surface {
-    background: var(--tz-card-surface);
+    background: color-mix(in srgb, var(--tz-surface-page) 40%, var(--tz-border-subtle));
   }
   
   .footer-feature-row {

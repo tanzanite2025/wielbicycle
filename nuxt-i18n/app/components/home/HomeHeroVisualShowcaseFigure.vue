@@ -53,7 +53,7 @@ withDefaults(defineProps<{
 <style scoped>
 .home-hero-visual-showcase-figure {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 16 / 9;
   min-width: 0;
   overflow: hidden;
   margin: 0;

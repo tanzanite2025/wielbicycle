@@ -1,6 +1,6 @@
 <template>
   <section id="home-buying-path" class="bg-transparent py-6 tz-text-primary lg:py-8">
-      <div class="page-content-shell home-section-shell">
+      <div class="page-content-shell home-section-shell home-section-panel">
         <StorefrontSectionHeadingWithDescription
           :title="section.title"
           :description="t('home.purchasePath.description')"

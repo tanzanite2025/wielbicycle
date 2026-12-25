@@ -9,7 +9,7 @@
     class="home-wheelset-builds-image-collection bg-transparent py-7 tz-text-primary lg:py-10"
     :aria-label="props.title"
   >
-    <div class="page-content-shell home-section-shell">
+    <div class="page-content-shell home-section-shell home-section-panel">
       <StorefrontSectionHeadingWithDescription :title="props.title" :description="props.description" />
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:gap-5">

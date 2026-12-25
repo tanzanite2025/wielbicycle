@@ -59,10 +59,19 @@ export interface ShopProduct {
   productCategoryId?: number
   productCategorySlug?: string
   wheelsetSpecification?: import('~/types/productDetail').WheelsetProductSpecification
+  bicycleTireSpecification?: ShopProductBicycleTireSpecification
   brand?: ShopProductBrand | null
   productSpecificationTemplate?: ShopProductSpecificationTemplate | null
   reviewSummary?: ShopProductReviewSummary | null
   variants: ShopProductVariant[]
+}
+
+export interface ShopProductBicycleTireSpecification {
+  schema_version: number
+  model_name?: string
+  article_no?: string
+  etrto?: string
+  inch_designation?: string
 }
 
 export interface ShopProductImageVariant {
@@ -338,6 +347,27 @@ const normalizeProductSpecificationTemplate = (item: any): ShopProductSpecificat
   }
 }
 
+const normalizeBicycleTireSpecification = (value: unknown): ShopProductBicycleTireSpecification | undefined => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
+
+  const specification = value as Record<string, unknown>
+  const schemaVersion = toFiniteNumber(specification.schema_version)
+  if (schemaVersion !== 1) return undefined
+
+  const modelName = String(specification.model_name || '').trim()
+  const articleNumber = String(specification.article_no || '').trim()
+  const etrto = String(specification.etrto || '').trim()
+  const inchDesignation = String(specification.inch_designation || '').trim()
+
+  return {
+    schema_version: schemaVersion,
+    ...(modelName ? { model_name: modelName } : {}),
+    ...(articleNumber ? { article_no: articleNumber } : {}),
+    ...(etrto ? { etrto } : {}),
+    ...(inchDesignation ? { inch_designation: inchDesignation } : {}),
+  }
+}
+
 const normalizeImageVariants = (
   value: any,
   mediaContext: StorefrontMediaContext,
@@ -511,6 +541,7 @@ export const normalizeShopProduct = (
   const productCategorySlug = String(
     item?.product_category?.slug || item?.category?.slug || item?.product_category_slug || '',
   ).trim().toLowerCase() || undefined
+  const bicycleTireSpecification = normalizeBicycleTireSpecification(item?.bicycle_tire_specification)
   return {
     id,
     productId: id,
@@ -541,6 +572,7 @@ export const normalizeShopProduct = (
     ...(item?.wheelset_specification && typeof item.wheelset_specification === 'object'
       ? { wheelsetSpecification: item.wheelset_specification }
       : {}),
+    ...(bicycleTireSpecification ? { bicycleTireSpecification } : {}),
     brand: item?.brand?.name
       ? {
           id: toOptionalPositiveNumber(item.brand.id) || undefined,

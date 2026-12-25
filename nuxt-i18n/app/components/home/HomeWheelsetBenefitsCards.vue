@@ -58,6 +58,10 @@ const wheelsetBenefitsCards = [
 </script>
 
 <style scoped>
+.wheelset-benefits {
+  background-color: color-mix(in srgb, var(--tz-surface-page) 65%, var(--tz-surface-card));
+}
+
 .benefit-card {
   display: grid;
   grid-template-columns: clamp(4.5rem, 22%, 7rem) minmax(0, 1fr);
@@ -65,7 +69,10 @@ const wheelsetBenefitsCards = [
   gap: 1rem;
   min-height: 6rem;
   overflow: hidden;
-  border-radius: 0.75rem;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 .benefit-card__icon-panel {
@@ -74,7 +81,7 @@ const wheelsetBenefitsCards = [
   min-height: 6rem;
   place-items: center;
   align-self: stretch;
-  background: var(--tz-site-accent-soft-surface);
+  background: transparent;
   color: var(--tz-site-accent);
 }
 
@@ -88,19 +95,4 @@ const wheelsetBenefitsCards = [
   color: var(--tz-site-accent);
 }
 
-@media (min-width: 1024px) {
-  .wheelset-benefits {
-    background-color: color-mix(in srgb, var(--tz-surface-page) 65%, var(--tz-surface-card));
-  }
-
-  .benefit-card {
-    background-color: transparent;
-    border: none;
-    box-shadow: none;
-  }
-
-  .benefit-card__icon-panel {
-    background: transparent;
-  }
-}
 </style>

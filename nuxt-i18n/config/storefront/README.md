@@ -224,7 +224,8 @@ STOREFRONT_HTML_CACHE_PURGE_DEBOUNCE_MS=500
 | `/products/**` | Go 商品详情、商品媒体、SKU 等公开数据 | 不缓存 HTML；购物车和结账 API 实时校验价格、配置和库存 |
 | `/resources/blog/**` | Go 文章列表和文章详情 | 文章写操作触发 HTML purge |
 | `/support/faqs` 和各页面 `PageFaq` | Go FAQ；路由和页面壳由 storefront route manifest 同步 | FAQ 写操作、排序操作和 FAQ 路由同步触发 HTML purge |
-| `/guides/**` | 静态指南内容 + `PageFaq`；商品搜索抽屉是用户点击后才请求 API | FAQ 写操作触发 HTML purge；点击后搜索结果不进 HTML cache |
+| `/guides/**` | 静态指南内容 + `PageFaq`；全站商品搜索及指南内胎宽计算器的专用匹配弹窗在用户交互后请求 API，全部外胎弹窗按页面配置启用 | FAQ 写操作触发 HTML purge；交互后取得的商品结果不进 HTML cache |
+| `/tools/tire-rim-width-compatibility-engine` | 胎宽兼容计算器调用推荐 API；匹配弹窗分为匹配商品区和商品推荐区，全部外胎使用另一个弹窗。外胎目录按 `bicycle_tire` 类型、`tire` 分类和 `bicycle_tire_specification` Schema v1 筛选 | 页面为 `no-store`；用户交互后取得的推荐和商品结果不进 HTML cache |
 | `/company/**` | 静态公司内容 + `PageFaq` | FAQ 写操作触发 HTML purge；公司静态文案变更需要重新构建部署 |
 | `/resources/picture-warehouse/**` | SSR 只输出页面壳；图片库列表、评论和上传在客户端挂载或交互后请求 API | showcase 数据不进 SSR HTML cache；无需触发 HTML purge |
 | `/faq` | routeRules 301 到 FAQ 汇总页 | 目标页面 FAQ 写操作触发 HTML purge |

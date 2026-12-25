@@ -82,7 +82,7 @@
 
     <!-- FAQ Preview Section -->
     <div>
-      <div class="page-content-shell home-section-shell">
+      <div class="page-content-shell home-section-shell home-section-panel">
         <HomeDeferredSection
           min-height="23rem"
           module-id="components/HomeFaqPreview.vue"
@@ -178,6 +178,17 @@ await usePageMessages('home').loadPageMessages(locale.value)
 .storefront-home :deep(.home-section-shell) {
   width: min(calc(100% - 2rem), 95%);
   padding-inline: 0;
+}
+
+.storefront-home :deep(.home-section-panel) {
+  box-sizing: border-box;
+  padding: clamp(1rem, 1.5vw, 1.5rem);
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--tz-surface-inset);
+  box-shadow:
+    0 2px 8px rgb(15 23 42 / 0.06),
+    0 16px 32px -24px rgb(15 23 42 / 0.18);
 }
 
 @media (min-width: 768px) {

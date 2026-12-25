@@ -1,6 +1,6 @@
 <template>
   <section id="home-why-choose-us" class="home-features-tabs bg-transparent tz-text-primary py-6 lg:py-8">
-    <div class="page-content-shell home-section-shell">
+    <div class="page-content-shell home-section-shell home-section-panel">
       <section
         class="home-features-tabs__group grid"
         aria-labelledby="why-us-features-title"

@@ -29,6 +29,12 @@
       <template v-else>
         <strong class="tire-rim-layered-results__empty-title">{{ t(`guidesTireRimHelper.layered.${resolvedProfile === 'fat_snow' ? 'noFatBestNote' : 'noBestNote'}`) }}</strong>
       </template>
+      <div
+        v-if="isKnownRim && suggestion.bestFitment && $slots['best-fitment-action']"
+        class="tire-rim-layered-results__best-action"
+      >
+        <slot name="best-fitment-action" />
+      </div>
     </section>
 
     <section v-else class="tire-rim-layered-results__best" :class="{ 'tire-rim-layered-results__best--empty': !suggestion.bestFitment }">
@@ -57,6 +63,12 @@
         <strong class="tire-rim-layered-results__empty-title">{{ t('guidesTireRimHelper.layered.noBestTitle') }}</strong>
         <p>{{ t(`guidesTireRimHelper.layered.${resolvedProfile === 'fat_snow' ? 'noFatBestNote' : 'noBestNote'}`) }}</p>
       </template>
+      <div
+        v-if="isKnownRim && suggestion.bestFitment && $slots['best-fitment-action']"
+        class="tire-rim-layered-results__best-action"
+      >
+        <slot name="best-fitment-action" />
+      </div>
       <p v-if="rimOuterWidthEstimate" class="tire-rim-layered-results__note">
         {{ t('guidesTireRimHelper.reverseRimOuterWidthEstimate', {
           innerWidth: rimOuterWidthEstimate.rimInnerWidthMm,
@@ -210,6 +222,7 @@ const formatTireWidthCMarkingEquivalent = (widthInMillimeters: number): string =
 .tire-rim-layered-results .tire-rim-layered-results__best { border-color: color-mix(in srgb, var(--tz-site-accent) 40%, transparent); background: color-mix(in srgb, var(--tz-site-accent) 7%, var(--tz-form-panel-surface)); }
 .tire-rim-layered-results .tire-rim-layered-results__best--empty { border-color: var(--tz-border-subtle); background: var(--tz-form-panel-surface); }
 .tire-rim-layered-results h4 { margin: 0; font-size: 14px; font-weight: 700; color: var(--tz-text-primary); }
+.tire-rim-layered-results__best-action { display: flex; min-width: 0; margin-top: 0.7rem; }
 .tire-rim-layered-results__heading { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
 .tire-rim-layered-results__heading span { font-size: 14px; color: var(--tz-text-muted); }
 .tire-rim-layered-results__value { display: block; margin: 0.45rem 0; color: var(--tz-site-accent); font-size: 2rem; line-height: 1.1; }

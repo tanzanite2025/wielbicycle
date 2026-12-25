@@ -1,6 +1,6 @@
 <template>
   <section class="home-interactive-tools" :aria-labelledby="toolsHeadingId">
-    <div class="page-content-shell home-section-shell">
+    <div class="page-content-shell home-section-shell home-section-panel">
       <StorefrontSectionHeadingWithDescription
         :heading-id="toolsHeadingId"
         :title="t('toolsNavigation.label', 'Tools')"

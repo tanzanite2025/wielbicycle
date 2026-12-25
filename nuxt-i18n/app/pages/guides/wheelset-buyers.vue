@@ -90,7 +90,7 @@
                   <p>{{ t('guidesWheelsetBuyersOverview.step2.tireWidth.body') }}</p>
                   <div class="wheelset-overview-tool">
                     <TireRimHelper
-                      hideSearchButton
+                      hideAllTireProductsButton
                       :title="t('guidesWheelsetBuyersOverview.step2.tireWidth.helperTitle')"
                       :description="t('guidesWheelsetBuyersOverview.step2.tireWidth.helperDescription')"
                     />

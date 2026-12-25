@@ -271,8 +271,8 @@
     }
   },
   "brandPhotoCarousel": {
-    "description": "从实拍图中看轮组和零件细节。",
-    "title": "图库",
+    "description": "展示 WIEL 品牌产品与轮组的实拍图片。",
+    "title": "品牌图库",
     "viewMore": "查看更多",
     "ariaLabel": "品牌图片轮播",
     "previous": "显示上一张品牌图片",

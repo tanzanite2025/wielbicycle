@@ -163,7 +163,20 @@
           :compact-best-fitment-aero-note="compactBestFitmentAeroNote"
           :compact-best-fitment-general-note="compactBestFitmentGeneralNote"
           :compact-normal-range-note="compactNormalRangeNote"
-        />
+        >
+          <template #best-fitment-action>
+            <button
+              type="button"
+              class="tire-rim-helper__tire-products-button tire-rim-helper__tire-products-button--matched inline-flex items-center justify-center rounded-full px-4 py-1.5 text-[14px] font-semibold shadow-md transition-all"
+              :disabled="!canOpenMatchedTireProductsDialog"
+              :aria-label="t('guidesTireRimHelper.matchedTireProducts')"
+              :title="t('guidesTireRimHelper.matchedTireProducts')"
+              @click="openMatchedTireProductsDialog"
+            >
+              {{ t('guidesTireRimHelper.matchedTireProducts') }}
+            </button>
+          </template>
+        </TireRimLayeredFitmentResults>
         <div v-if="activeRecommendationPending" class="tire-rim-helper__updating-status" role="status">
           <Icon name="lucide:loader-circle" class="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
           <span>{{ t('guidesTireRimHelper.loading') }}</span>
@@ -196,17 +209,24 @@
       <p v-else class="text-[14px] tz-text-muted">{{ t(calculationMode === 'tire' ? 'guidesTireRimHelper.empty' : 'guidesTireRimHelper.reverseEmpty') }}</p>
     </div>
 
-    <div v-if="!hideSearchButton" class="mt-4 flex justify-center">
+    <div v-if="!hideAllTireProductsButton" class="mt-4 flex justify-center">
       <button
         type="button"
-        class="tire-rim-helper__search inline-flex items-center justify-center rounded-full px-4 py-1.5 text-[14px] font-semibold shadow-md transition-all"
-        @click="tireRimSearchSheetOpen = true"
+        class="tire-rim-helper__tire-products-button tire-rim-helper__tire-products-button--all inline-flex items-center justify-center rounded-full px-4 py-1.5 text-[14px] font-semibold shadow-md transition-all"
+        :aria-label="t('guidesTireRimHelper.findAllTires')"
+        :title="t('guidesTireRimHelper.findAllTires')"
+        @click="openAllBicycleTireProductsDialog"
       >
-        {{ t('guidesTireRimHelper.search') }}
+        {{ t('guidesTireRimHelper.findAllTires') }}
       </button>
     </div>
 
-    <TireRimProductSearchSheet v-model="tireRimSearchSheetOpen" />
+    <TireRimWidthMatchedTireProductsDialog
+      v-model="matchedTireProductsDialogOpen"
+      :exact-tire-width-mm="matchedTireProductsExactWidthMm"
+      :matching-tire-width-range="matchedTireProductsWidthRange"
+    />
+    <AllBicycleTireProductsDialog v-model="allBicycleTireProductsDialogOpen" />
   </div>
 
   <slot name="calculation-guidance" :suggestion="activeSuggestion" />
@@ -345,7 +365,8 @@ import {
   type TireWidthInputPreset,
   type TireWidthInputUnit,
 } from '~/data/tireguides/tireRimWidthInputConversion'
-import TireRimProductSearchSheet from '~/components/TireRimProductSearchSheet.vue'
+import TireRimWidthMatchedTireProductsDialog from '~/components/TireRimWidthMatchedTireProductsDialog.vue'
+import AllBicycleTireProductsDialog from '~/components/AllBicycleTireProductsDialog.vue'
 import TireRimLayeredFitmentResults from '~/components/tireguides/TireRimLayeredFitmentResults.vue'
 import TireRimWidthSelectionDialog from '~/components/tireguides/TireRimWidthSelectionDialog.vue'
 import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
@@ -364,7 +385,7 @@ watch(locale, (nextLocale) => {
 })
 
 const props = withDefaults(defineProps<{
-  hideSearchButton?: boolean
+  hideAllTireProductsButton?: boolean
   compactResults?: boolean
   splitResultsLayout?: boolean
   compactBestFitmentAeroNote?: string
@@ -376,7 +397,7 @@ const props = withDefaults(defineProps<{
   title?: string
   description?: string
 }>(), {
-  hideSearchButton: false,
+  hideAllTireProductsButton: false,
   compactResults: false,
   splitResultsLayout: false,
   compactBestFitmentAeroNote: '',
@@ -393,7 +414,8 @@ const tireWidthInput = ref<string>('')
 const tireWidthInputUnit = ref<TireWidthInputUnit>('mm')
 const tireWidthPickerOpen = ref(false)
 const tireRimSystemHelpOpen = ref(false)
-const tireRimSearchSheetOpen = ref(false)
+const matchedTireProductsDialogOpen = ref(false)
+const allBicycleTireProductsDialogOpen = ref(false)
 const rimType = ref<RimType>(props.initialRimType)
 const calculationMode = ref<'tire' | 'rim'>(props.initialCalculationMode)
 const initialRimInnerWidthMm = tireSelectionGuideDefaultRimRecommendationInput.rim_inner_width_mm
@@ -462,6 +484,26 @@ const {
 const activeSuggestion = computed(() => calculationMode.value === 'tire' ? tireRimSuggestion.value : reverseTireRimSuggestion.value)
 const activeRecommendationPending = computed(() => calculationMode.value === 'tire' ? recommendationPending.value : reverseRecommendationPending.value)
 const activeRecommendationError = computed(() => calculationMode.value === 'tire' ? recommendationError.value : reverseRecommendationError.value)
+const matchedTireProductsExactWidthMm = computed(() => (
+  reverseTireRimSuggestion.value?.bestFitment?.tireWidthMm
+    ?? reverseTireRimSuggestion.value?.bestMatch?.tireWidthMm
+    ?? null
+))
+const matchedTireProductsWidthRange = computed(() => (
+  calculationMode.value === 'rim'
+    ? reverseTireRimSuggestion.value?.recommendedFitmentTireWidthRange
+      ?? reverseTireRimSuggestion.value?.normalFitmentTireWidthRange
+      ?? null
+    : null
+))
+const canOpenMatchedTireProductsDialog = computed(() => {
+  if (calculationMode.value !== 'rim') return false
+  if (reverseRecommendationPending.value || reverseRecommendationError.value) return false
+
+  return (Number.isSafeInteger(matchedTireProductsExactWidthMm.value)
+    && Number(matchedTireProductsExactWidthMm.value) > 0)
+    || Boolean(matchedTireProductsWidthRange.value)
+})
 
 const formatTireWidthInches = (widthInMillimeters: number): string => (
   String(Number((widthInMillimeters / 25.4).toFixed(2)))
@@ -521,6 +563,15 @@ const openTireRimSystemHelp = (): void => {
 
 const closeTireRimSystemHelp = (): void => {
   tireRimSystemHelpOpen.value = false
+}
+
+const openMatchedTireProductsDialog = (): void => {
+  if (!canOpenMatchedTireProductsDialog.value) return
+  matchedTireProductsDialogOpen.value = true
+}
+
+const openAllBicycleTireProductsDialog = (): void => {
+  allBicycleTireProductsDialogOpen.value = true
 }
 
 useVisibleOverlayBackRegistration('tire-rim-system-help', () => tireRimSystemHelpOpen.value, closeTireRimSystemHelp)
@@ -935,5 +986,23 @@ const selectTireWidthMillimetersFromDialog = (widthMm: number): void => {
   box-shadow: 0 8px 22px -6px rgb(15 23 42 / 0.24);
   transform: translateY(-1px);
   outline: none;
+}
+
+.tire-rim-helper__tire-products-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.tire-rim-helper__tire-products-button--matched,
+.tire-rim-helper__tire-products-button--all {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tire-rim-helper__tire-products-button--matched {
+  width: 100%;
 }
 </style>

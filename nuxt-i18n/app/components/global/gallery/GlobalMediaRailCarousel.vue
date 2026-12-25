@@ -340,7 +340,6 @@ const updateActiveSlide = () => {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
 }
 
 .global-media-rail-carousel__rail::-webkit-scrollbar {

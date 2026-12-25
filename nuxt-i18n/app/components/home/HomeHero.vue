@@ -127,10 +127,12 @@
           </div>
 
           <div v-if="!showDesktopHero || activeDesktopHeroImage || heroVisualNotice" class="home-hero__media relative w-full min-w-0">
-            <HomeHeroVisualShowcaseMobilePairGallery
+            <HomeHeroVisualShowcaseMobileCarousel
               v-if="!showDesktopHero"
               :items="homeHeroVisualShowcaseItems"
               :ariaLabel="t('home.hero.stackAriaLabel')"
+              :previous-label="t('home.brandPhotoCarousel.lightboxPreviousImage')"
+              :next-label="t('home.brandPhotoCarousel.lightboxNextImage')"
             />
 
             <template v-else-if="activeDesktopHeroImage">
@@ -191,7 +193,7 @@
 import { computed, onMounted, ref, useI18n, useLocalePath, useRequestHeaders, useState } from '#imports'
 import StorefrontDataNotice from '~/components/StorefrontDataNotice.vue'
 import StorefrontImage from '~/components/StorefrontImage.vue'
-import HomeHeroVisualShowcaseMobilePairGallery from '~/components/home/HomeHeroVisualShowcaseMobilePairGallery.vue'
+import HomeHeroVisualShowcaseMobileCarousel from '~/components/home/HomeHeroVisualShowcaseMobileCarousel.vue'
 import { useHomeHeroVisualShowcase } from '~/composables/useHomeHeroVisualShowcase'
 import { isStorefrontMobileUserAgent } from '~/utils/storefrontLoadingPolicy'
 
