@@ -391,28 +391,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 767px) {
   .wheelset-standards__controls {
-    gap: 1rem;
-  }
-
-  .wheelset-standards__arrow {
-    width: var(--tz-mobile-directional-arrow-button-size);
-    height: var(--tz-mobile-directional-arrow-button-size);
-    border-color: #748399;
-    background: var(--tz-surface-muted);
-    color: var(--tz-text-secondary);
-  }
-
-  .wheelset-standards__arrow:hover,
-  .wheelset-standards__arrow:focus-visible {
-    border-color: #64748b;
-    background: var(--tz-site-accent-soft-surface);
-    color: var(--tz-text-secondary);
-  }
-
-  .wheelset-standards__arrow :deep(svg) {
-    width: 1.375rem;
-    height: 1.375rem;
-    stroke-width: 2.25;
+    display: none;
   }
 
   .wheelset-standards__card {
